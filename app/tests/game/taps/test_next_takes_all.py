@@ -71,7 +71,9 @@ def test_an_everyday_job_that_is_no_line_is_tapped_by_an_entry_and_by_a_rule(tow
 def test_a_build_gets_the_hands_and_is_paid_for_once(town: Save, made: Catalogue, how: str) -> None:
     """As the player's own tap of it does."""
     tapped = did(town, made, Send(FLOOR, ()))
-    sent = queue(town, made, QueuedTap(FLOOR)) if how == "entry" else ruled(town, made, TapRule(HOLDS, FLOOR))
+    steps = seen(town, made, FLOOR).steps
+    assert steps
+    sent = queue(town, made, QueuedTap(FLOOR, times=steps)) if how == "entry" else ruled(town, made, TapRule(HOLDS, FLOOR))
     assert hands(sent) == FLOOR and sent.economy.cards == tapped.economy.cards and sent.economy.stores == tapped.economy.stores
     ready = seen(tapped, made, FLOOR).ready_at
     assert ready is not None and seen(sent, made, FLOOR).ready_at == ready

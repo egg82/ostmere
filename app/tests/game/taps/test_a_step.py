@@ -11,13 +11,13 @@ from ashfall_app.design.ids import PLAYER, PersonId
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.cardlife.run_in import steps
 from ashfall_app.economy.settling.alike import Known
-from ashfall_app.economy.state import CardShare, Queued, QueuedTap, Rule, TapRule
+from ashfall_app.economy.state import CardShare, Queued, QueuedMix, QueuedTap, Rule, TapRule
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.engine.core.units import RATE_SCALE
-from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, Send, SetQueue, SetRules, Why
-from ashfall_app.game.api import act, advance, view
+from ashfall_app.game.actions import Action, RunMix, SaveMix, Send, SetQueue, SetRules
+from ashfall_app.game.api import advance, view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.show.desk import desk
@@ -103,7 +103,7 @@ def test_under_a_tenth_of_a_step_goes_with_the_next(town: Save, made: Catalogue)
 
 @pytest.mark.parametrize("card", (TRACK, WATCH))
 def test_an_entry_goes_on_step_by_step_and_a_rule_has_its_turn_between(town: Save, made: Catalogue, card: CardId) -> None:
-    listed = did(town, made, SetQueue((QueuedTap(card),)))
+    listed = did(town, made, SetQueue((QueuedTap(card, times=2),)))
     assert hands(listed) == card
     ruled = on(did(listed, made, SetRules(PLAYER, (TapRule(HOLDS, FLOOR),))), made, 60)
     assert hands(ruled) == card, "the step that Next started is finished first"
@@ -176,8 +176,9 @@ def test_a_town_is_never_taken_for_one_with_another_step(town: Save, made: Catal
 def test_a_step_and_a_round_are_finished_before_any_other_tap(town: Save, made: Catalogue, busy: CardId) -> None:
     save = on(did(town, made, round_of(town, SNARES) if busy == SNARES else Send(busy, ())), made, 60)
     for action in (Send(FLOOR, ()), round_of(save, WOOD)):
-        got = act(save, made, save.economy.time, action, save.actions)
-        assert isinstance(got, Refusal) and got.why is Why.BUSY and got.card == busy
+        got = did(save, made, action)
+        assert hands(got) == busy and got.economy.orders.queue[:1] == save.economy.orders.queue
+        assert [entry.times for entry in got.economy.orders.queue if not isinstance(entry, QueuedMix)] == [1, 1], "it waits in Next"
     assert seen(save, made, FLOOR).may_queue and hands(did(save, made, SetQueue((*save.economy.orders.queue, QueuedTap(FLOOR))))) == busy
 
 

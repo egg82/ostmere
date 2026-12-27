@@ -16,7 +16,7 @@ assert.equal(untilNext(still(view)), 10_000, "nothing is due: the steady beat");
 assert.equal(untilNext(first(still(view), { ready_at: view.at + 3 })), 3000);
 assert.equal(untilNext(first(still(view), { back_at: view.at + 4 })), 4000);
 assert.equal(untilNext(first(still(view), { ready_at: view.at - 5 })), 1000, "what is late isn't asked for without a pause");
-const run = { kind: "run" as const, times: 1, held: null, card: "c01", name: "the c01", done_work: 1, work: 6, lacks: [] };
+const run = { kind: "run" as const, times: 1, before_rules: false, after: null, held: null, card: "c01", name: "the c01", done_work: 1, work: 6, lacks: [] };
 // a round by hand has no end time: its bar says when it is full, and one that stands never is
 const bar = (done: number, rate: number): View["cards"][number]["progress"] => ({ since: view.at, done_ms: done, gain_ms: rate, whole_ms: 6000 });
 assert.equal(untilNext(first(still(view), { progress: bar(1000, 1000) })), 5000);
@@ -32,11 +32,11 @@ await until(() => asked > 1);
 assert.equal(asked, 2, "asked again once the task was due");
 
 const line = { ...view.cards[0]!, queue_as: "run" as const, one_tap: null, blocked: null };
-assert.deepEqual(runOnce(still(view), line), { kind: "set_queue", queue: [{ kind: "run", times: 1, card: line.card }], tapped: true });
+assert.deepEqual(runOnce(still(view), line), { kind: "set_queue", queue: [{ kind: "run", times: 1, before_rules: false, card: line.card }], tapped: true });
 assert.deepEqual(runOnce({ ...still(view), queued: [run] }, { ...line, card: "c02" }),
-  { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "c02" }, { kind: "run", times: 1, card: "c01" }], tapped: true }, "it goes before what waits, as a tap does");
+  { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "c02", before_rules: false }, { kind: "run", times: 1, card: "c01", before_rules: false }], tapped: true }, "it goes before what waits, as a tap does");
 assert.deepEqual(runOnce({ ...still(view), queued: [{ ...run, card: line.card }] }, line),
-  { kind: "set_queue", queue: [{ kind: "run", times: 2, card: line.card }], tapped: true }, "one more on the entry in front");
+  { kind: "set_queue", queue: [{ kind: "run", times: 2, card: line.card, before_rules: false }], tapped: true }, "one more on the entry in front");
 assert.equal(runOnce(still(view), { ...line, queue_as: "tap" }), null);
 
 const sent: unknown[] = [];
@@ -52,4 +52,4 @@ const top = q.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] 
 top.click();
 openSheetOf(q).querySelector(".card-start .main-button")!.click();
 await until(() => sent.length > 0);
-assert.deepEqual(sent, [{ kind: "set_queue", queue: [{ kind: "run", times: 1, card: id }], tapped: true }]);
+assert.deepEqual(sent, [{ kind: "set_queue", queue: [{ kind: "run", times: 1, before_rules: false, card: id }], tapped: true }]);

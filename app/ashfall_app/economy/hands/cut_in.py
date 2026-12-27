@@ -8,13 +8,13 @@ from ..cardlife.comes_round import called_off
 from ..cardlife.parties import comes_off
 from ..cards import Wait, all_day, send, start, state_of, waits
 from ..changes import unlaid
-from ..settling.finishing import ruled_round
+from ..settling.finishing import rule_due, ruled_card, ruled_round
 from ..needs.cures import cures_shown
 from ..stages import counts_taps, started_once, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
-from .days import begun, one_off, same_job
+from .days import begun, one_off, placed, same_job
 from .line_runs import can_begin, running, sent_again, tapped
 from .mixes import in_hand, rule_holds
 
@@ -69,7 +69,7 @@ def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
     stops = not people and (job.stages is None or job.between is not None) and comes_off(town, job)
     if not people and counts_taps(job, town.facts):
         if waits_its_turn(town, job):
-            return _with(town.economy, add_last(town.economy.orders.queue, QueuedTap(card)))
+            return _with(town.economy, _lined_up(town, QueuedTap(card)))
         town = replace(town, economy=_cut(town, card) if cuts_in(town, job) else town.economy)
         town = begin(replace(town, economy=_with(town.economy, add_first(town.economy.orders.queue, QueuedTap(card)))), QueuedTap(card))
     economy = send(town.economy, card, people, stops)
@@ -93,7 +93,25 @@ def add_last(queue: tuple[Queued, ...], entry: QueuedTap | QueuedRun) -> tuple[Q
 
 
 def _joins(there: Queued, entry: Queued) -> bool:
-    return same_job(there, entry) and not (isinstance(there, QueuedTap) and there.answered)
+    return same_job(there, entry) and not (isinstance(there, QueuedTap) and there.answered) and placed((there, entry)) is None
+
+
+def _lined_up(town: Town, entry: QueuedTap | QueuedRun) -> tuple[Queued, ...]:
+    """The queue with a tap that waits: it takes the place before the rules, in front of all but what is under way, if a rule holds and none is
+    there, and else it is last (914)."""
+    economy = town.economy
+    queue, now, tap = economy.orders.queue, running(economy), busy_with(town)
+    if placed(queue) is not None or not rule_due(town):
+        return add_last(queue, entry)
+    on = now[0] if now else begun(queue, tap) if tap else None
+    n = 0 if on is None else on + 1
+    return (*queue[:n], replace(entry, before_rules=True, rule_first=ruled_card(economy) is None), *queue[n:])
+
+
+def tap_it(town: Town, card: CardId) -> Economy:
+    """An entry or a rule taps it."""
+    there = replace(town.economy, cards={**town.economy.cards, card: replace(state_of(town.economy, card), tapped=True)})
+    return hands_on(replace(town, economy=there), town.plan.catalogue.cards[card])
 
 
 def _one_more(entry: Queued) -> Queued:
@@ -130,7 +148,7 @@ def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
     economy, run = _with(town.economy, sent_again(town.economy, one_off(queue, 0))), QueuedRun(queue[0].card)
     town, line = replace(town, economy=economy), town.plan.catalogue.cards[run.card]
     if waits_its_turn(town, line):
-        return _with(economy, add_last(economy.orders.queue, run))
+        return _with(economy, _lined_up(town, run))
     economy = _cut(town, run.card) if cuts_in(town, line) else economy
     return tapped(replace(town, economy=_with(economy, add_first(economy.orders.queue, run))), run.card)
 

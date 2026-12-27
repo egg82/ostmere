@@ -124,10 +124,11 @@ def test_thirty_steps_are_one(town: Save, made: Catalogue) -> None:
     assert later(run, made, 3000, 30).economy == later(run, made, 3000).economy
 
 
-def test_a_second_tap_is_refused_for_the_hands(town: Save, made: Catalogue) -> None:
+def test_a_second_tap_waits_for_the_hands_in_next(town: Save, made: Catalogue) -> None:
     run = later(tap(town, made, "dig_roots"), made, 60)
     got = act(run, made, run.economy.time, SetQueue((QueuedRun(CardId("cut_wood")), QueuedRun(CardId("dig_roots"))), True), run.actions)
-    assert not isinstance(got, Done) and got.why is Why.BUSY
+    assert isinstance(got, Done) and got.save.economy.days[PLAYER].tap == "dig_roots"
+    assert [(e.card, e.times) for e in got.save.economy.orders.queue if isinstance(e, QueuedRun)] == [("dig_roots", 1), ("cut_wood", 1)]
     assert (why := shown(run, made, "cut_wood").lacks) and why.why is Why.BUSY
 
 

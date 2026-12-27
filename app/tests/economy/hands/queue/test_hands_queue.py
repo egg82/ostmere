@@ -38,7 +38,7 @@ def cutting(level: int) -> QueuedMix:
 
 def test_the_head_has_all_the_hands_until_its_bar_is_full_and_then_the_mix_goes_on() -> None:
     loop = through(lined(run("rest")), HOUR)
-    assert on(loop) == {PLAYER: {"rest": 1}} and loop.economy.orders.queue == (run("rest"),), "it stays until its tap completes"
+    assert on(loop) == {PLAYER: {"rest": 1}} and loop.economy.orders.queue == (replace(run("rest"), began=0),), "it stays until its tap completes"
     through(loop, 3 * HOUR)
     assert loop.economy.orders.queue == () and there(loop.economy, "stone") == 1
 

@@ -2205,6 +2205,12 @@ export interface components {
              * @description As a tap's.
              */
             times: number;
+            /**
+             * Before Rules
+             * @description As a tap's.
+             * @default false
+             */
+            before_rules: boolean;
         };
         /** RunMix */
         RunMix: {
@@ -2233,6 +2239,13 @@ export interface components {
              * @description As on a tap's row.
              */
             times: number;
+            /**
+             * Before Rules
+             * @description As on a tap's row.
+             */
+            before_rules: boolean;
+            /** @description As on a tap's row. */
+            after: components["schemas"]["Thing"] | null;
             /**
              * Lacks
              * @description As on a tap's row.
@@ -2795,6 +2808,12 @@ export interface components {
              * @description How often it is still to be done, with the one under way: that one stays, whatever is sent.
              */
             times: number;
+            /**
+             * Before Rules
+             * @description As its row has it. It keeps the place, or leaves it by being left out, and none is put there by a list.
+             * @default false
+             */
+            before_rules: boolean;
         };
         /**
          * TapOn
@@ -2821,6 +2840,13 @@ export interface components {
              * @description How often it is still to be done, with the one under way. A step of a build is one time, and so is a whole bar that has no steps.
              */
             times: number;
+            /**
+             * Before Rules
+             * @description It has the one place before the rules: it is done at the end of the round or step under way, and then the rule goes on.
+             */
+            before_rules: boolean;
+            /** @description The rule's job that it waits for there, as `rule_after` names it. Null: it isn't there, or no rule has a job for the hands. */
+            after: components["schemas"]["Thing"] | null;
             /**
              * Answered
              * @description An answer picked it: it can't be moved or taken out.

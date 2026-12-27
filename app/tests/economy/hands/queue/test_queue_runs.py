@@ -58,9 +58,12 @@ def test_a_queue_that_is_sent_again_keeps_what_was_done_and_takes_none_from_the_
     assert there(through(loop, 4 * HOUR + 1).economy, "stone") == 4 and loop.economy.orders.queue == ()
 
 
-def test_one_that_is_taken_out_of_the_queue_lets_go_of_the_hands() -> None:
-    loop = through(replace_queue(through(lined(ONE), HOUR)), 2 * HOUR)
-    assert (there(loop.economy, "stone"), there(loop.economy, "wood")) == (1, 1)
+def test_one_under_way_cannot_be_taken_out_of_the_queue_and_ends_its_round() -> None:
+    """Only a time that waits can be."""
+    once = through(lined(ONE), HOUR).economy.orders.queue
+    loop = replace_queue(through(lined(replace(ONE, times=2)), HOUR))
+    assert loop.economy.orders.queue == once
+    assert through(loop, 4 * HOUR).economy == through(lined(ONE), 4 * HOUR).economy and loop.economy.orders.queue == ()
 
 
 def test_it_begins_once_the_stores_hold_all_that_it_takes() -> None:

@@ -6,7 +6,7 @@ import { at, row, send, tap, up, type Card, type View } from "../tiles";
 
 const busy: Partial<Card> = { one_tap: null, may_queue: true, blocked: { reason: "busy", unmet: [], halves: [], short: [], waits_for: [], unfelt: null } };
 const season: Partial<Card> = { one_tap: null, blocked: { reason: "winter", unmet: [], halves: [], short: [], waits_for: ["day"], unfelt: null } };
-const mine = (card: string, times: number): View["queued"][number] => ({ kind: "run", card, name: card, times, held: null, lacks: [], work: 5, done_work: 0 });
+const mine = (card: string, times: number, before_rules = false): View["queued"][number] => ({ kind: "run", card, name: card, times, before_rules, after: null, held: null, lacks: [], work: 5, done_work: 0 });
 const line = { queue_as: "run" } as const;
 const cards: Partial<Card>[] = [{ ...line, one_tap: null, blocked: busy.blocked!, in_next: 1 }, line, { ...busy, ...line }, { ...season, ...line }];
 /** x0 has the hands. */
@@ -49,6 +49,13 @@ assert.deepEqual(["x0", "x1", "x2", "x3"].map((id) => !way(id).hidden), [true, t
 assert.deepEqual([way("x1").getAttribute("title"), way("x2").getAttribute("title"), way("x2").getAttribute("aria-pressed")], ["Next ×1", "Next ×2", null]);
 send(p, view = at(cards.map((c) => ({ ...c, in_next: 0 }))));
 assert.deepEqual([way("x1").getAttribute("title"), way("x1").hidden], ["Add to Next", false]);
+
+// the one tap before the rules is never added to: a press of the button is an entry of its own, after them (914)
+send(p, view = at(cards, { queued: [mine("x0", 1), mine("x2", 1, true)], queued_on: null }));
+sent();
+way("x2").click();
+await wait();
+assert.deepEqual(sent(), ["x0*1 x2*1 x2*1"]);
 
 // one that can't start opens, as before
 await tap(p, "x3");

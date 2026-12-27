@@ -9,7 +9,7 @@ from ...economy.cards import state_of
 from ...economy.hands.people import crews_now, day_key, in_town
 from ...economy.limits.asked import rule_fits, until_fits
 from ...economy.stages import mixable
-from ...economy.state import CardShare, Mix, MixShare, Queued, QueuedRun, QueuedTap, TapRule
+from ...economy.state import CardShare, Mix, MixShare, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ...economy.steps import Change
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, MixId
@@ -81,7 +81,7 @@ def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
 
 def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refusal:
     queue = action.queue
-    if len(queue) - sum(isinstance(entry, QueuedTap) and entry.answered for entry in town.economy.orders.queue) > MOST_QUEUED:
+    if len(queue) - sum(not isinstance(entry, QueuedMix) and (entry.before_rules or isinstance(entry, QueuedTap) and entry.answered) for entry in town.economy.orders.queue) > MOST_QUEUED:
         return Refusal(Why.QUEUE_FULL)
     for entry in added(map(_uncounted, queue), map(_uncounted, town.economy.orders.queue)):
         if isinstance(entry, QueuedTap | QueuedRun):

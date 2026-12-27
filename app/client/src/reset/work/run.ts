@@ -11,8 +11,8 @@ type Card = Wire["Card"];
 export function runOnce(view: View, card: Card): Action | null {
   if (card.queue_as !== "run" || card.blocked) return null;
   const rows = view.queued.map(entryOf), first = rows[0];
-  const joins = first?.kind === "run" && first.card === card.card;
-  return setQueue([{ kind: "run", card: card.card, times: joins ? first.times + 1 : 1 }, ...(joins ? rows.slice(1) : rows)], true);
+  const joins = first?.kind === "run" && first.card === card.card && !first.before_rules;
+  return setQueue([{ kind: "run", card: card.card, times: joins ? first.times + 1 : 1, before_rules: false }, ...(joins ? rows.slice(1) : rows)], true);
 }
 
 /** The card at the end of Next. What is begun of it, by others too, is taken up where it stands. */
