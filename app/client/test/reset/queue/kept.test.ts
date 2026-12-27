@@ -32,10 +32,18 @@ assert.deepEqual(rows.map((r) => r.querySelectorAll(".tq-kept").map((k) => k.tex
 
 await press(p.root.querySelector(".tq-lack")!);   // the line leads to the store, as what a row lacks does
 assert.ok(popup.hidden);
-if (p.root.querySelectorAll(".rate-held").length === 0) await press(p.root.querySelector(`.store-row[data-store="${store.store}"] .store-top`)!);
+assert.equal(p.root.querySelector(`.store-row[data-store="${store.store}"] .store-top`)!.getAttribute("aria-expanded"), "true", "that store is open");
 const lines = p.root.querySelectorAll(".rate-held");
 assert.deepEqual(lines.map((l) => l.textContent), ["9 kept for: Mend", "2 kept for: Patch"]);
 
 await press(lines[1]!.querySelector("button")!);
 assert.ok(!popup.hidden, "Next is open");
 assert.equal(fakeDocument.activeElement, p.root.querySelectorAll(".tq-queue-list .tq-row")[1], "at the entry that holds it");
+
+// Under one whole thing there is no line, in a store that says its count rounded up too.
+const half = [{ card: "c01", name: "Mend", units: 1_800_000 }];
+for (const rounded_up of [false, true]) {
+  p.held.take(changed({ kind: "view", view: first } as Wire["Shown"], (v) => ({ ...v, queued: queue, queued_on: null, stores: v.stores.map((s) => (s.store === store.store ? { ...s, held_by: half, rounded_up } : s)) })));
+  await wait(10);
+  assert.equal(p.root.querySelectorAll(".rate-held").length, 0, `rounded up: ${rounded_up}`);
+}

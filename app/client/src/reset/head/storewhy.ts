@@ -7,7 +7,7 @@ import { onStore, rulesOpen } from "../mixes/rules/ruleset";
 import { keyOf, refOf, shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
-import { itemsStored } from "../shell/amounts";
+import { itemsStored, UNITS_PER_ITEM } from "../shell/amounts";
 import type { ScreenContext, View, Where } from "../shell/screen";
 import { rateOf, writeRate, type Store } from "./rates";
 import { emptyAt, wasteAt } from "./storeorder";
@@ -50,8 +50,8 @@ function sourceLines(ctx: ScreenContext, view: View, store: Store): Line[] {
 /** What each entry of Next holds of it, which leads to Next at that entry. */
 function heldLines(ctx: ScreenContext, store: Store): Line[] {
   return store.held_by.flatMap((h) => {
+    if (h.units < UNITS_PER_ITEM) return [];
     const n = itemsStored(store, h.units);
-    if (n === "0") return [];
     return [{ key: `held ${h.card}`, cls: "rate-held", says: [text("span", ctx.word("held_for", { n, card: h.name }))], to: { page: "next" as const, id: h.card } }];
   });
 }
