@@ -48,14 +48,8 @@ t.done();
 for (const d of hard.days.slice(1)) {
   t = await from("another's day", 2);
   t.tap('.tab[data-tab="town"]');
-  if (d.kind === "person") {
-    // their day is on their sheet
-    t.tap(`.town-tile .person-main[data-person="${d.person ?? d.owner}"]`);
-    shown(t.p, ".person-sheet .person-day .person-mix");
-  } else {
-    t.tap(`.to-person[data-owner="${d.owner}"]`);
-    shown(t.p, ".mix-page");
-  }
+  t.tap(d.kind === "person" ? `.town-tile .person-main[data-person="${d.person ?? d.owner}"]` : `.to-person[data-owner="${d.owner}"]`);
+  shown(t.p, ".rules-page .rule-mix");
   t.done();
 }
 

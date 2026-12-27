@@ -54,12 +54,12 @@ function nameOf(view: View, { to, id }: Wire["Beside"]): string | undefined {
   }
 }
 
-/** Where the row of an answer that can still be changed stands, and the name of what it stands on (SC85). Somebody's is on Town. */
+/** Where the row of an answer that can still be changed stands, and the name of what it stands on (SC85). Somebody's is on their day. */
 export function standsAt(view: View, question: string): { name: string; where: Where } | null {
   const on = view.changeable.find((c) => c.question === question)?.beside;
   if (!on) return null;
   const name = nameOf(view, on);
-  const where: Where | null = on.to === "person" && townOpen(view) ? { page: "place", id: TOWN } : pageOf(view, on);
+  const where: Where | null = on.to === "person" && townOpen(view) ? { page: "rules", id: view.days.find((d) => d.person === on.id)?.owner ?? on.id } : pageOf(view, on);
   return name !== undefined && where ? { name, where: { ...where, answer: { question, on } } } : null;
 }
 
@@ -67,7 +67,7 @@ export function standsAt(view: View, question: string): { name: string; where: W
 export const onATab = (to: Where): boolean => ["card", "next", "skill", "rules", "book", "day"].includes(to.page) || to.page === "store" || (to.page === "place" && to.id === TOWN);
 
 /** Opens what holds an answer's row on the page that a link has come to, and brings the row into sight (SC85). A store's row and a
- * person's sheet are open by then. */
+ * person's day are open by then. */
 export function showAnswer(root: HTMLElement, { question, on }: NonNullable<Where["answer"]>): void {
   if (on.to === "card") root.querySelector<HTMLButtonElement>(`button.card-more[data-card="${on.id}"]`)?.click();
   const rows = Array.from(root.querySelectorAll<HTMLElement>(`.changeable.can-change[data-question="${question}"]`));

@@ -8,7 +8,7 @@ import { Ahead, marksOn } from "./ahead";
 import { found, isSet, moveRule, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
 import { canMake, close, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow, type RuleRow } from "./rulerow";
-import { setRules, type Draft, type Rule } from "./ruleset";
+import { rulesOpen, setRules, type Draft, type Rule } from "./ruleset";
 import { nextRow } from "./next";
 import { DRAFT, entries, shownOf } from "./shown";
 
@@ -137,7 +137,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     placeIn(ol, withNext(seen, all, all.map((e) => rowOf(list, e.id)!.node)));
     moves.drawn();
     if (holds?.isConnected && document.activeElement !== holds) holds.focus({ preventScroll: true });
-    start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !canMake(view);
+    start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !rulesOpen(view) || !canMake(view);
     full.hidden = day.rules.length < MOST_RULES;
     setText(start, ctx.word("new_rule"));
     setText(full, ctx.word("rules_full"));

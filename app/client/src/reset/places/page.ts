@@ -32,11 +32,10 @@ function section(word: Word): Section {
   return { box, body, word, head };
 }
 
-/** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. */
-type PlaceTab = Screen & { showSkill(id: string): void; showWork(): void; showPerson(person: string): void; showCard(card: string): void; fresh(view: View, up: boolean): number };
+type PlaceTab = Screen & { showSkill(id: string): void; showWork(): void; showCard(card: string): void; fresh(view: View, up: boolean): number };
 
-export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string, mix?: string, made?: (mix: string) => void) => void): PlaceTab {
-  return new PlacePage(ctx, id, toDay);
+export function placePage(ctx: ScreenContext, id: string): PlaceTab {
+  return new PlacePage(ctx, id);
 }
 
 class PlacePage implements Screen {
@@ -66,12 +65,12 @@ class PlacePage implements Screen {
   private readonly townsfolk: Townsfolk | null;
   private readonly skills: SkillList | null;
 
-  constructor(private readonly ctx: ScreenContext, readonly place: string, toDay?: (owner: string, mix?: string, made?: (mix: string) => void) => void) {
+  constructor(private readonly ctx: ScreenContext, readonly place: string) {
     this.picture = new Looking(ctx);
     this.count = counter(ctx, () => { if (this.node.isConnected && this.shown) this.draw(this.shown); });
     this.storeList = new Stores(ctx);
     this.looked = new Looked(ctx);
-    this.townsfolk = place === TOWN ? new Townsfolk(ctx, TOWN, toDay) : null;
+    this.townsfolk = place === TOWN ? new Townsfolk(ctx, TOWN) : null;
     this.skills = place === TOWN ? new SkillList(ctx) : null;
     this.stores.body.append(this.storeList.node);
     this.others.body.append(this.othersList);
@@ -92,10 +91,6 @@ class PlacePage implements Screen {
 
   showWork(): void {
     this.cards.box.scrollIntoView({ block: "start" });
-  }
-
-  showPerson(person: string): void {
-    this.townsfolk?.show(person);
   }
 
   showCard(card: string): void {
