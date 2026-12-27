@@ -9,7 +9,7 @@ import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
 import { timeBar } from "./bar";
 import { facesOf } from "./who";
-import { type Card, going, handsOn, unworked } from "./facts";
+import { type Card, going, hasHands, unworked } from "./facts";
 import { everyDay } from "./every/day";
 import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
@@ -142,7 +142,7 @@ export class CardRow {
     this.go.draw(card, view);
     this.bar.draw(card, view);
     this.who.draw(card, view);
-    this.node.classList.toggle("hands", !goal && handsOn(view, card));
+    this.node.classList.toggle("hands", !goal && hasHands(view)?.card === card.card);
     this.node.classList.toggle("build", !this.who.node.hidden);
     this.why.hidden = !card.in_sight;
     fill(this.why, [card.in_sight, card.paragraphs, ledTo(view, card.links), this.here], () => (card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));
