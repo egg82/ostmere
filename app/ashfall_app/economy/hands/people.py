@@ -228,7 +228,7 @@ class Folk:
         if mix and mix == self.town_mix_of.get(who) and not self._that_can(shares_now(self.town, who), {*open_}):
             return split.split(self.town, mix, without(alike(firsts(self.town, who, self.own(who))), off), open_, off, claims)
         day = without(self.day_of(who), off)
-        return ((*part, False) for part in parted(self.rest_of(who, day), day, claims, self.in_order(who)))
+        return parted(self.rest_of(who, day), day, claims, self.in_order(who))
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""
@@ -271,13 +271,13 @@ def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], froze
 def hands_now(town: Town) -> tuple[Worker, ...]:
     """Everybody who works, those who spend their time alike together. Whoever rests for a part of it is there twice."""
     folk = Folk(town)
-    out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...], bool], list[tuple[PersonId, Fraction]]] = {}
+    out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...]], list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
         able = fit(town, who) * folk.quick(who)
-        for part, plans, on, keeps in folk.times_of(who, off_work(town, who)):
+        for part, plans, on in folk.times_of(who, off_work(town, who)):
             if able and (plans or on):
-                out.setdefault((tuple(tuple(plan.items()) for plan in plans), on, keeps), []).append((who, able * part))
-    return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims, keeps) for (plans, claims, keeps), people in out.items())
+                out.setdefault((tuple(tuple(plan.items()) for plan in plans), on), []).append((who, able * part))
+    return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims), people in out.items())
 
 
 def crews_by(town: Town) -> Mapping[PersonId, CrewId]:

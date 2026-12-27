@@ -2,7 +2,7 @@
 
 First each card slows to what its part of the empty and the full stores feeds (parts.py). Then the hands that frees go on, once: to the
 cards of the same plan that nothing holds back, by the plan's own shares, and where there are none to the next plan. After the last
-they are idle. So are those of a worker that `keeps`. Then the cards slow again to what the stores feed with the hands they now have, and what that frees stays idle until
+they are idle. Then the cards slow again to what the stores feed with the hands they now have, and what that frees stays idle until
 something else in the town changes."""
 from collections.abc import Iterable, Mapping, Set
 from dataclasses import replace
@@ -26,9 +26,6 @@ def _given(workers: tuple[Worker, ...], stay: Hands, shut: Set[CardId]) -> Hands
         left, plans = worker.whole, list[Mapping[CardId, Fraction]]()
         for plan, had in zip(worker.plans, kept, strict=True):
             hands = {c: had.get(c, NONE) for c in plan if c in shut}
-            if worker.keeps and len(plans) == len(worker.plans) - 1:
-                plans.append(hands | {c: left * n for c, n in plan.items() if c not in shut})
-                break
             left = left * total(plan.values()) - total(hands.values())
             if open_ := total(n for c, n in plan.items() if c not in shut):
                 hands |= {c: left * n / open_ for c, n in plan.items() if c not in shut}

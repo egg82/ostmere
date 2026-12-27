@@ -82,8 +82,6 @@ class Worker:
     a plan leaves of the whole is idle."""
     claims: tuple[Part, ...] = ()
     """What goes before all of `plans`, which come to no more than these leave."""
-    keeps: bool = False
-    """The hands that a card of the last plan can't use stay idle, and go to none of the others."""
 
     @cached_property
     def whole(self) -> Fraction:
