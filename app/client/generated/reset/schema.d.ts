@@ -787,13 +787,18 @@ export interface components {
         };
         /**
          * Changeable
-         * @description An answer that can still be changed. It is on the page of the person or place it is about, never with the open questions.
+         * @description An answer that can still be changed. Its row is on what it changes or else with whoever asked, never with the open questions.
          */
         Changeable: {
             question: components["schemas"]["Id"];
             place: components["schemas"]["Id"];
-            /** @description On this person's page. Null: on the place's. */
-            person: components["schemas"]["Id"] | null;
+            /** @description Where its row stands (SC85): a store, a card, a place or a person. */
+            beside: components["schemas"]["Beside"];
+            /**
+             * Asks
+             * @description The people who asked, of those the player has met.
+             */
+            asks: components["schemas"]["Thing"][];
             /** Paragraphs */
             paragraphs: components["schemas"]["Words"][];
             /** Answers */

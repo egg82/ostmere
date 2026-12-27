@@ -10,7 +10,7 @@ from ashfall_app.game.actions import Refusal, Why
 from ashfall_app.game.drawn import Light, PersonView, Picture
 from ashfall_app.game.screen import DayBar, StoreView, View
 from ashfall_app.game.views.choices import AnswerView, CardView, Party, QuestionView
-from ashfall_app.game.told import SceneView, SeasonView, Spoken, Voice
+from ashfall_app.game.told import Beside, LinkTo, SceneView, SeasonView, Spoken, Voice
 from ashfall_app.game.work import CardGroup, DayKind, DayView, Matters, Named, StageView
 
 SECRETS = ("secret_wait", "secret_name", "secret_state")
@@ -35,7 +35,7 @@ def made_view() -> View:
     answers = tuple(AnswerView(AnswerId(a), ("Yes",), r, ((STORE, 5, 1),), 0, ((None, "It is."),), False)
                     for a, r in (("a1", None), ("a2", greyed), ("a3", Refusal(Why.SHORT, short=((STORE, 4),)))))
     question = QuestionView(
-        question=OfferId("q1"), lines=("Well?",), answers=answers, told="Noted.", change=False, asks=(ANN,), place=SHED, about=None,
+        question=OfferId("q1"), lines=("Well?",), answers=answers, told="Noted.", change=False, asks=(ANN,), place=SHED, beside=Beside(LinkTo.PLACE, SHED),
         asked_days=2, new=True, again=False, holds=None, soon=False, links=())
     names = {
         (Named.PERSON, ANN): "Ann", (Named.PERSON, BO): "Bo", (Named.PLACE, SHED): "The shed", (Named.CARD, CARD): "Paint the gate",

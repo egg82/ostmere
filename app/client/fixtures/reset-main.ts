@@ -4,7 +4,7 @@
 import { follow } from "../src/prefs/page";
 import { start } from "../src/reset/index";
 import type { Wire } from "../src/api/reset";
-import { decidedRow } from "../src/reset/questions/changeable";
+import { changing, decidedRow } from "../src/reset/questions/changeable";
 import type { ScreenRow } from "../src/reset/shell/screen";
 import { fixtureAccount } from "./reset-account";
 import { fixtureArt } from "./reset-art";
@@ -37,7 +37,7 @@ if (!root) throw new Error("reset.html has no #page");
 const part: ScreenRow = {
   id: "part", when: () => true, make: (ctx) => {
     const node = document.createElement("main");
-    return { node, draw: (view) => node.replaceChildren(...view.changeable.map((c) => decidedRow(ctx, c))) };
+    return { node, draw: (view) => node.replaceChildren(...view.changeable.map((c) => decidedRow(ctx, changing(view, c)))) };
   },
 };
 follow();

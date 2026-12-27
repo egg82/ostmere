@@ -6,7 +6,7 @@ from ...game.actions import OrderList
 from ...game.screen import EATING, View
 from ...game.told import FeltOutView, FeltView, SeasonView
 from ...game.work import REST, TURNED_AWAY, Named
-from . import around, questions, view
+from . import around, questions, view, words
 from .day import days
 from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row, tap_rule
@@ -82,8 +82,8 @@ def _changeable(n: Names, v: View) -> list[questions.Changeable]:
     for q in v.questions:
         if not q.change:
             continue
-        out.append(questions.Changeable(question=q.question, place=q.place, person=q.about, paragraphs=list(q.lines),
-                                   answers=answers(n, q), told=q.told, row_line=q.row_line or "", in_full=list(q.in_full)))
+        out.append(questions.Changeable(question=q.question, place=q.place, beside=words.Beside(to=q.beside.to, id=q.beside.id),
+                                   asks=n.things(Named.PERSON, q.asks), paragraphs=list(q.lines), answers=answers(n, q), told=q.told, row_line=q.row_line or "", in_full=list(q.in_full)))
     return out
 
 

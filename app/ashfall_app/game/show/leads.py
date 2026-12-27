@@ -2,9 +2,11 @@
 from collections.abc import Collection
 from dataclasses import dataclass
 
+from ...design.opening.opens import PagePart
 from ...design.parts.tap import Lead, LeadTo
-from ..drawn import PlaceView
-from ..told import Beside, LinkTo
+from ..drawn import PersonView, PlaceView
+from ..screen import StoreView
+from ..told import Beside, LinkTo, OpenView
 from ..views.choices import CardView, QuestionView
 from ..work import ScreenView
 
@@ -23,6 +25,16 @@ class OnScreen:
 
 NOWHERE = OnScreen(())
 """For a reader of the words alone."""
+
+
+def rows_beside(cards: tuple[CardView, ...], places: tuple[PlaceView, ...], stores: tuple[StoreView, ...], folk: tuple[PersonView, ...],
+                opened: OpenView | None) -> set[tuple[LinkTo, str]]:
+    """What a changeable answer's row can stand on (SC85). The stores are those that the page lists (SC46)."""
+    there = set(on_screen(cards, (), places, ()).there) | {(LinkTo.PERSON, p.person) for p in folk}
+    if opened is None or PagePart.LEDGER in opened.parts:
+        there |= {(LinkTo.STORE, s.store) for s in stores
+                  if s.rated and not s.camp and (not s.find or s.now is not None and s.now.start_value > 0)}
+    return there
 
 
 def on_screen(cards: tuple[CardView, ...], asked: tuple[QuestionView, ...], places: tuple[PlaceView, ...], screens: tuple[ScreenView, ...]) -> OnScreen:

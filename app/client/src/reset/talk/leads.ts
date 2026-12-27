@@ -1,7 +1,8 @@
 // Where a link in what the game says leads, for everything that shows one: a line, a note, the coming home (SC2, SC48, SC54).
 import type { Wire } from "../../api/reset";
 import { el, tapFeedback } from "../../ui/dom";
-import { partOpen, storesShown } from "../shell/parts";
+import { TOWN } from "../places/town";
+import { storesShown, townOpen } from "../shell/parts";
 import type { ScreenContext, View, Where } from "../shell/screen";
 
 type Link = Wire["Link"];
@@ -21,7 +22,7 @@ function placeAt(view: View, id: string): Where | null {
 
 /** What decides which of these are to tap, and where each goes: a part that says the same need not be drawn again. */
 export function ledTo(view: View, links: readonly Link[]): unknown[] {
-  return links.map((l) => [l, l.to !== "question" ? pageOf(view, l) : [view.questions.some((q) => q.question === l.id), changedAt(view, l.id)]]);
+  return links.map((l) => [l, l.to !== "question" ? pageOf(view, l) : [view.questions.some((q) => q.question === l.id), standsAt(view, l.id)]]);
 }
 
 /** Where a card is shown: on the work page, or at the place it stands at. */
@@ -43,12 +44,34 @@ export function pageOf(view: View, link: To): Where | null {
   }
 }
 
-/** An answer that can still be changed is on the page of whoever or wherever it is about (SC20). */
-function changedAt(view: View, question: string): Where | null {
-  const c = view.changeable.find((x) => x.question === question);
-  if (!c) return null;
-  if (c.person === null) return c.place === null ? null : placeAt(view, c.place);
-  return partOpen(view, "book") && view.book.person_ids.includes(c.person) ? { page: "book", id: c.person } : whereIs(view, c.person);
+function nameOf(view: View, { to, id }: Wire["Beside"]): string | undefined {
+  switch (to) {
+    case "store": return view.stores.find((s) => s.store === id)?.name;
+    case "card": return view.cards.find((c) => c.card === id)?.name;
+    case "place": return view.places.find((p) => p.place === id)?.name;
+    case "person": return view.people.find((p) => p.person === id)?.name;
+    default: return undefined;
+  }
+}
+
+/** Where the row of an answer that can still be changed stands, and the name of what it stands on (SC85). Somebody's is on Town. */
+export function standsAt(view: View, question: string): { name: string; where: Where } | null {
+  const on = view.changeable.find((c) => c.question === question)?.beside;
+  if (!on) return null;
+  const name = nameOf(view, on);
+  const where: Where | null = on.to === "person" && townOpen(view) ? { page: "place", id: TOWN } : pageOf(view, on);
+  return name !== undefined && where ? { name, where: { ...where, answer: { question, on } } } : null;
+}
+
+/** Whether a link goes to one of the home screen's tabs rather than to a page over this one. The town's page is the Town tab. */
+export const onATab = (to: Where): boolean => ["card", "next", "skill", "rules", "book", "day"].includes(to.page) || to.page === "store" || (to.page === "place" && to.id === TOWN);
+
+/** Opens what holds an answer's row on the page that a link has come to, and brings the row into sight (SC85). A store's row and a
+ * person's sheet are open by then. */
+export function showAnswer(root: HTMLElement, { question, on }: NonNullable<Where["answer"]>): void {
+  if (on.to === "card") root.querySelector<HTMLButtonElement>(`button.card-more[data-card="${on.id}"]`)?.click();
+  const rows = Array.from(root.querySelectorAll<HTMLElement>(`.changeable.can-change[data-question="${question}"]`));
+  (rows.find((r) => r.closest("dialog[open]")) ?? rows.find((r) => r.offsetParent !== null))?.scrollIntoView({ block: "nearest" });
 }
 
 /** Null: what it names isn't on any page there is. */
@@ -58,8 +81,8 @@ export function leads(ctx: ScreenContext, view: View, link: To): Go | null {
     return tab ? () => { ctx.toTab(tab); } : null;
   }
   if (link.to === "question" && view.questions.some((q) => q.question === link.id)) return () => { ctx.asking.open(link.id); };
-  const to = link.to === "question" ? changedAt(view, link.id) : pageOf(view, link);
-  return to && (() => { ctx.goTo(to); });
+  const to = link.to === "question" ? standsAt(view, link.id)?.where : pageOf(view, link);
+  return to ? () => { ctx.goTo(to); } : null;
 }
 
 /** Every name on the page that leads somewhere is made here. `here`: the place whose page it is written on, which it doesn't lead to. */

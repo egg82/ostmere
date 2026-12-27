@@ -9,7 +9,7 @@ from ...economy.steps import Odds
 from ...engine.core.ids import AnswerId, CardId, OfferId, StoreId
 from ...engine.core.segments import Segment
 from ..actions import Refusal
-from ..told import HurtView, Link
+from ..told import Beside, HurtView, Link
 from ..work import CardChange, CardGroup, CardTap, Matters, Named, Queueing, SettingView, StageView
 
 
@@ -48,8 +48,8 @@ class QuestionView:
     change: bool
     asks: tuple[PersonId, ...]
     place: PlaceId
-    about: PersonId | None
-    """Whose page a changeable answer is on. None: the place's (SC20)."""
+    beside: Beside
+    """Where the row of a changeable answer stands (SC85)."""
     asked_days: int
     """Days since it was asked, 0 on the day itself: only the day is kept (SC16)."""
     new: bool
