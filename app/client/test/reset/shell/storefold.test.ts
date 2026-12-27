@@ -1,4 +1,4 @@
-// The phone's fold over many still stores on the town's page (SC46): a New store inside it has not been seen while it is shut, and what
+// The phone's fold over many still stores on the Stores tab (SC46): a New store inside it has not been seen while it is shut, and what
 // leads to a store opens the fold that holds it.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
@@ -27,10 +27,10 @@ const up = async (): Promise<Page> => {
     server.open = async () => changed(await open(), change);
     server.look = (request) => { seen.push(...request.other_ids); return look(request); };
   });
-  p.root.querySelector('.tab[data-tab="town"]')!.click();
+  p.root.querySelector('.tab[data-tab="stores"]')!.click();
   return p;
 };
-const inPage = (p: Page, sel: string): FakeEl => p.root.querySelector(`.place-page ${sel}`)!;
+const inPage = (p: Page, sel: string): FakeEl => p.root.querySelector(`.stores-page ${sel}`)!;
 
 let p = await up();
 const last = p.held.view!.stores.at(-1)!.store;

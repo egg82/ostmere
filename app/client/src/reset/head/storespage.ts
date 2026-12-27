@@ -1,4 +1,4 @@
-// The Stores tab of a wide page (SC46): every place's stores as full rows, with the column's whole height.
+// The Stores tab (SC46): every place's stores as full rows, with the column's whole height.
 import { el, setText } from "../../ui/dom";
 import type { Tab } from "../shell/home";
 import { storesShown } from "../shell/parts";
@@ -28,7 +28,7 @@ export function storesTab(ctx: ScreenContext): Tab {
       setText(title, ctx.word("tab_stores"));
       const all = storesShown(view);
       stores.draw(view, all);
-      ctx.fresh.openAll(all.map((s) => [s.store, s.new]));
+      ctx.fresh.openAll(stores.inSight(all).map((s) => [s.store, s.new]));
     },
     showStore: (id, at) => { stores.show(id, at); },
     left: () => { stores.left(); },
