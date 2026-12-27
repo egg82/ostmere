@@ -47,8 +47,7 @@
 16. The path doesn't say what becomes of a working that stood at the forge when the seam burst.
    Proposed: it feeds nothing and its share comes back, or under Ember it feeds the drying wall, until the rebuild is done.
    Ruled (design session 21): yes, and one line on the forge's card says where its share went (A1b).
-17. Older rates untrue from here: r_at_forge, r_at_gallery, r_at_beds and r_at_post read anchor_at, not what the working gives.
-   Proposed: they read fed_*, whole for all and lesser for half. r_at_beds has no lesser clause and wants one.
+17. What a working gives: iii-4's r_at_* until lists_on, r_fed_* from then on, whole for all and lesser for half. A rate counts only once its own stretch is open, so one set in iii-5 left the first day without any (design 99, 924).
    Ruled (design session 21): done: lists_on in III-4, set by spare; r_fed_* and r_post_* here say what each place gets.
 18. o_anchor can still be changed to the post after the seam is held, where there is nothing to draw on.
    Proposed: that answer gets `seam!=held` when III-4 is free.
