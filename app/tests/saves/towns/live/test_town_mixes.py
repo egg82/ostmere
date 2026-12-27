@@ -33,21 +33,27 @@ def test_a_save_from_before_has_none_and_comes_back_whole(name: str) -> None:
     assert decode(encode(save)) == save
 
 
-def test_with_nothing_set_the_town_is_as_if_never_touched(sheets: Catalogue) -> None:
-    start, made, (one, other) = _with_two_more(sheets)
+@pytest.fixture(scope="module")
+def mixed(sheets: Catalogue) -> tuple[Save, Catalogue, tuple[PersonId, PersonId]]:
+    """A town with a saved mix, nothing set in any town mix. Its first action lays out the sheets, which is most of the time here."""
+    start, made, two = _with_two_more(sheets)
+    return _done(start, made, SaveMix(MIX, (CardShare(CardId("cut_wood"), 10_000),))), made, two
 
-    def done(save: Save, *actions: Action) -> Save:
-        for action in actions:
-            got = act(save, made, save.economy.time, action, save.actions)
-            assert not isinstance(got, Refusal), got
-            save = got.save
-        return save
 
+def test_with_nothing_set_the_town_is_as_if_never_touched(mixed: tuple[Save, Catalogue, tuple[PersonId, PersonId]]) -> None:
+    never, made, (one, other) = mixed
     apart = (PlacePeople((one, other), None), NameTownMix(SECOND, "Theirs"))
-    never = done(start, SaveMix(MIX, (CardShare(CardId("cut_wood"), 10_000),)))
-    towns = never, done(never, *apart), done(never, RunMix(FIRST, MIX))
+    towns = never, _done(never, made, *apart), _done(never, made, RunMix(FIRST, MIX))
     untouched, same, set_ = [advance(town, made, town.economy.time + LATER).save.economy.stores for town in towns]
     assert same == untouched != set_
+
+
+def _done(save: Save, made: Catalogue, *actions: Action) -> Save:
+    for action in actions:
+        got = act(save, made, save.economy.time, action, save.actions)
+        assert not isinstance(got, Refusal), got
+        save = got.save
+    return save
 
 
 def _with_two_more(made: Catalogue) -> tuple[Save, Catalogue, tuple[PersonId, PersonId]]:
