@@ -59,12 +59,15 @@ assert.equal(upNote(), "a", "a scroll left room");
 
 // one that was up in a visit hasn't waited it through, though its room went
 const seen = stored();
-p = await open(stored(), seen);
+const same = stored();
+p = await open(same, seen);
 jobs(p, false);
 await pressed();
 jobs(p, true);
 await pressed();
 waits(p, "its room has gone");
+p = await open(same, seen);
+waits(p, "a reload after it was up");
 p = await open(stored(), seen);
 waits(p, "it was up in the last visit");
 

@@ -50,6 +50,8 @@ export class Notes {
   private readonly mention = new Mention();
   private readonly waited = new Waited();
   private up: Due | null = null;
+  /** The line of the note that found no room. */
+  private held: string | null = null;
   private latest: { ctx: ScreenContext; view: View } | null = null;
   private since: number | null = null;
   private timer = 0;
@@ -106,7 +108,9 @@ export class Notes {
     if (document.visibilityState !== "hidden") this.waited.here();
     if (covered()) return this.clear();
     const rank = (d: Due): number => (d.n.line === this.up?.n.line && d.at !== "tab" ? -1 : RANK[d.at]);
-    const due = this.mention.among(view).filter((n) => !this.gone.has(n.line))
+    const live = this.mention.among(view).filter((n) => !this.gone.has(n.line));
+    const waiting = live.some((n) => n.line === this.held);   // the next is behind it, in sight or not
+    const due = live.filter((n) => !waiting || n.line === this.held)
       .flatMap((n): Due[] => { const found = thingOf(view, n); return found ? [{ ...found, n }] : []; }).sort((a, b) => rank(a) - rank(b));
     const one = due[0];
     if (one && this.comes(one)) {
@@ -119,10 +123,10 @@ export class Notes {
       }
     }
     this.since = null;
-    if (one && this.stand(ctx, view, one)) return;
+    if (one && this.stand(ctx, view, one)) { this.held = null; return; }
     this.clear();
     if (!one) return;
-    this.up = one;   // its turn stays its own, wherever its thing goes
+    this.held = one.n.line;
     this.waited.waits(one.n.line);
   }
 
