@@ -4678,9 +4678,9 @@
             ],
             "title": "Until"
           },
-          "waits": {
+          "cant_start": {
             "description": "Nothing in it can run now: it keeps its place, and what is under it goes on.",
-            "title": "Waits",
+            "title": "Cant Start",
             "type": "boolean"
           },
           "job": {
@@ -4719,7 +4719,7 @@
           "mix",
           "name",
           "until",
-          "waits",
+          "cant_start",
           "job",
           "lacks",
           "held"

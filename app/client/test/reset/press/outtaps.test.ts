@@ -15,7 +15,7 @@ const opening = (v: View): View => ({ ...v, queued_on: null, opened: payload<Wir
 const goal: Wire["Preview"]["goals"][number] = { until: { kind: "skill", skill: "k1", name: "Painting", level: 5 }, lands_at: big.at + 3600 };
 
 const rowFor = (view: View, e: Entry): Row => {
-  if (e.kind === "mix") return view.queued.find((r) => r.kind === "mix" && r.mix === e.mix) ?? { kind: "mix", mix: e.mix, name: "Added", until: goal.until };
+  if (e.kind === "mix") return view.queued.find((r) => r.kind === "mix" && r.mix === e.mix) ?? { kind: "mix", mix: e.mix, name: "Added", until: goal.until, cant_start: false, job: null, lacks: [], held: null };
   return { ...view.queued.find((r) => r.kind === e.kind && r.card === e.card)!, times: e.times } as Row;
 };
 

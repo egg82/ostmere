@@ -1658,10 +1658,10 @@ export interface components {
             /** Until */
             until: components["schemas"]["StoreReached"] | components["schemas"]["ShareReached"] | components["schemas"]["SkillReached"];
             /**
-             * Waits
+             * Cant Start
              * @description Nothing in it can run now: it keeps its place, and what is under it goes on.
              */
-            waits: boolean;
+            cant_start: boolean;
             /** @description Of one that waits, its first job, whose reason the row gives. Null: it runs, or has none to give. */
             job: components["schemas"]["Id"] | null;
             /**

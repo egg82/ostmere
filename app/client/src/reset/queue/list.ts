@@ -188,7 +188,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
       if (what !== drawn) small.replaceChildren(...bits.flatMap((b) => [b, " "]));
       drawn = what;
       small.hidden = bits.length === 0;
-      node.classList.toggle("stopped", row.kind === "mix" && row.waits || bits.some((b) => b.className === "tq-stopped"));
+      node.classList.toggle("stopped", row.kind === "mix" && row.cant_start || bits.some((b) => b.className === "tq-stopped"));
       const why = shortOf(ctx, view, row);
       short = keyed(lacks, why, (p) => p.store, short, (p) => lack(p.store));
       for (const p of why) short.get(p.store)!.node.replaceChildren(p.says());

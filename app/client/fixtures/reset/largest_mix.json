@@ -3086,7 +3086,7 @@
      "name": "red paint",
      "level_units": 144000000
     },
-    "waits": false,
+    "cant_start": false,
     "job": null,
     "lacks": [],
     "held": null
