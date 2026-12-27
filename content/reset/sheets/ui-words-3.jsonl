@@ -181,21 +181,21 @@
 {"id": "map_hill_loaf", "kind": "heading", "text": "The Loaf", "where": "the map", "serves": "SC34", "from": "new"}
 {"id": "map_ashwood", "kind": "heading", "text": "The Ashwood", "where": "the map", "serves": "SC34", "from": "new"}
 {"id": "map_old_road", "kind": "heading", "text": "The old road", "where": "the map", "serves": "SC34", "from": "new"}
-{"id": "order_all", "kind": "heading", "text": "Jobs with one place", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_all", "kind": "heading", "text": "Jobs with one place", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
 {"id": "order_own", "kind": "button", "text": "A rule for this job", "where": "a card with one place", "serves": "SC27", "from": "new"}
 {"id": "order_none", "kind": "button", "text": "Use the rule for every job", "where": "a card with one place that has a rule of its own", "serves": "SC27", "from": "new"}
 {"id": "order_none_waits", "kind": "button", "text": "No rule: you pick", "where": "a card with one place that has a rule of its own and waits for the player to send somebody", "serves": "SC27", "from": "new"}
-{"id": "order_who", "kind": "setting", "text": "Who goes", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
-{"id": "order_who=hand", "kind": "value", "text": "You pick each time", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
-{"id": "order_who=rested", "kind": "value", "text": "The most rested", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
-{"id": "order_who=best", "kind": "value", "text": "The best at it", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
-{"id": "order_twice", "kind": "setting", "text": "The same person twice running", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
-{"id": "order_twice=off", "kind": "value", "text": "Can go", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
-{"id": "order_twice=on", "kind": "value", "text": "Never", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
-{"id": "order_me", "kind": "setting", "text": "You", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
-{"id": "order_me=never", "kind": "value", "text": "Never go", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
-{"id": "order_me=dark", "kind": "value", "text": "Not after dark", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
-{"id": "order_me=any", "kind": "value", "text": "Can go", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_who", "kind": "setting", "text": "Who goes", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_who=hand", "kind": "value", "text": "You pick each time", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_who=rested", "kind": "value", "text": "The most rested", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_who=best", "kind": "value", "text": "The best at it", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_twice", "kind": "setting", "text": "The same person twice running", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_twice=off", "kind": "value", "text": "Can go", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_twice=on", "kind": "value", "text": "Never", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_me", "kind": "setting", "text": "You", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_me=never", "kind": "value", "text": "Never go", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_me=dark", "kind": "value", "text": "Not after dark", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_me=any", "kind": "value", "text": "Can go", "where": "the Rules tab, the rule for jobs with one place", "serves": "SC27", "from": "new"}
 {"id": "order_nobody", "kind": "state", "text": "Waiting: nobody who can go is free.", "where": "a job with one place that the rule can't fill", "serves": "SC27", "from": "new"}
 {"id": "order_last", "kind": "state", "text": "Waiting: the only one free went last time.", "where": "a job with one place that the rule can't fill", "serves": "SC27", "from": "new"}
 {"id": "order_you", "kind": "state", "text": "Waiting: you're the only one free, and the rule leaves you out.", "where": "a job with one place that the rule can't fill", "serves": "SC27", "from": "new"}
@@ -309,3 +309,5 @@
 {"id": "high_fires", "kind": "upside", "text": "better odds against the wolves", "where": "cards", "serves": "SC23", "from": "new"}
 {"id": "queue_times", "kind": "state", "text": "{card} ×{n}", "where": "the list under Next: a job that is in it more than once in a row", "serves": "SC23", "from": "new"}
 {"id": "row_handle", "kind": "button", "text": "Move", "where": "the handle at the left of a row in the rules, in Next, in a mix and among what a store feeds: its name for a screen reader", "serves": "SC23", "from": "new"}
+{"id": "waits_fog", "kind": "state", "text": "Nobody goes out until everybody is back.", "where": "the dimmed tile of a walk or a post's work, while in_fog holds", "serves": "SC24 SC86", "from": "new"}
+{"id": "waits_naming", "kind": "state", "text": "Everybody's at home until the naming.", "where": "the dimmed tile of a walk or a stone's work, while full_days holds", "serves": "SC24 SC86", "from": "new"}

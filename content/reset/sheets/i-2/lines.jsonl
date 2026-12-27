@@ -236,14 +236,13 @@
 {"id": "built_seed_ground.1", "in": "built:seed_ground", "seq": 1, "who": "lucy", "when": "always", "text": "Mary's ground is dug.", "from": "new"}
 {"id": "built_seed_ground_again.1", "in": "built:seed_ground_again", "seq": 1, "who": "lucy", "when": "always", "text": "Mary's ground is dug in the new place.", "from": "new"}
 {"id": "screen_arcana", "in": "screen", "seq": 101, "who": "telling", "when": "seen:B6", "text": "You can dry wood with your hand on the warm stone. Arcana is the skill for it, and only you have it.", "from": "new", "silent": true}
-{"id": "screen_hand_share", "in": "screen", "seq": 104, "who": "telling", "when": "fog_way=hand", "text": "Drying wood by hand is in your mix now, at {n}% of your day. You can change that in the mix.", "from": "new", "fills": {"n": {"from": "r_hand_share", "example": "17"}}, "silent": true}
 {"id": "screen_combat", "in": "screen", "seq": 102, "who": "telling", "when": "done:hunt_wolf | done:stand_wolves", "text": "Combat is a skill now. It goes up each time you or anyone else fights something.", "from": "new", "silent": true}
 {"id": "card_o_fog.1", "in": "card:o_fog", "seq": 1, "who": "telling", "when": "always", "text": "The drying wood is getting wet in the fog. What do you do about it?", "from": "new"}
 {"id": "btn_fog_cover", "in": "card:o_fog.cover", "seq": 1, "who": "telling", "when": "always", "text": "Cover it with pelts", "from": "new"}
 {"id": "card_fog_cover", "in": "card:o_fog.cover", "seq": 2, "who": "telling", "when": "always", "text": "{n} pelts go over the drying wall, and wood dries there as fast as it did before the fog. You get the pelts back if you build a roof there.", "from": "new", "fills": {"n": "cost:o_fog.cover.pelts"}}
 {"id": "card_fog_roofed", "in": "card:o_fog.roofed", "seq": 1, "who": "telling", "when": "always", "text": "The drying wall has a roof now, so it doesn't need covering.", "from": "new"}
 {"id": "btn_fog_hand", "in": "card:o_fog.hand", "seq": 1, "who": "telling", "when": "always", "text": "Dry it by hand on the warm stone", "from": "new"}
-{"id": "card_fog_hand", "in": "card:o_fog.hand", "seq": 2, "who": "telling", "when": "always", "text": "You dry it the way you did on the night the fires went out. It takes {n} hours of your day, every day until you change it. It costs nothing else.", "from": "new", "fills": {"n": "cost:o_fog.hand.hours_of_your_work"}}
+{"id": "card_fog_hand", "in": "card:o_fog.hand", "seq": 2, "who": "telling", "when": "always", "text": "You dry it the way you did on the night the fires went out. An hour of it dries {n} damp wood. The drying wall goes on at half its pace.", "from": "new", "fills": {"n": "input:hand_on_stone.damp_wood"}}
 {"id": "card_o_mary.1", "in": "card:o_mary", "seq": 1, "who": "telling", "when": "always", "text": "Mary wants to dig ground for her seed. Where?", "from": "new"}
 {"id": "card_mary_told", "in": "card:o_mary", "seq": 2, "who": "telling", "when": "always", "text": "She only has one bag of seed.", "from": "new"}
 {"id": "btn_mary_stone", "in": "card:o_mary.stone", "seq": 1, "who": "telling", "when": "always", "text": "By the warm stone", "from": "new"}
@@ -266,7 +265,7 @@
 {"id": "card_pelt_cot", "in": "card:o_pelt.cot", "seq": 2, "who": "telling", "when": "always", "text": "He sleeps dry at night, and he works {h} longer each day.", "from": "new", "fills": {"h": {"from": "rate r_edward_hour, in digits with its hours", "example": "1 hour"}}}
 {"id": "card_hand_on_stone.1", "in": "card:hand_on_stone", "seq": 1, "who": "telling", "when": "always", "text": "Dry wood with your hand on the stone", "from": "new"}
 {"id": "card_hand_on_stone.2", "in": "card:hand_on_stone", "seq": 2, "who": "telling", "when": "always", "text": "Your hand dries the wood and leaves a little pale ash on the stone. Only your own hand leaves that kind. It goes in the ash store.", "from": "path"}
-{"id": "card_hand_on_stone.3", "in": "card:hand_on_stone", "seq": 3, "who": "telling", "when": "always", "text": "An hour of it dries {n} damp wood. Set how much of your day it gets.", "from": "new", "fills": {"n": "input:hand_on_stone.damp_wood"}}
+{"id": "card_hand_on_stone.3", "in": "card:hand_on_stone", "seq": 3, "who": "telling", "when": "always", "text": "An hour of it dries {n} damp wood.", "from": "new", "fills": {"n": "input:hand_on_stone.damp_wood"}}
 {"id": "card_fill_rack.1", "in": "card:fill_rack", "seq": 1, "who": "telling", "when": "always", "text": "Fill the smoking rack", "from": "new"}
 {"id": "card_fill_rack.2", "in": "card:fill_rack", "seq": 2, "who": "telling", "when": "always", "text": "The rack burns {w} dry wood an hour.", "from": "new", "fills": {"w": {"from": "rate r_rack_smoke", "example": "1"}}}
 {"id": "card_fill_rack.3", "in": "card:fill_rack", "seq": 3, "who": "telling", "when": "always", "text": "A row needs all its meat in the store at one time, and the pot takes from the same store.", "from": "new"}

@@ -14,7 +14,7 @@
 5. A pick made after spare and runs_on has no scene: the order is asked if something is short, or the thing joins silently.
    Proposed: a screen line, A1b's.
    Ruled (design session 21): yes, as proposed.
-6. A second working (30% of the share) is named in the path as a way out of a short order.
+6. A second working (30% of the share; 8 hours, design 96) is named in the path as a way out of a short order.
    Proposed: not offered here, where the math says it loses unless the post is joined. III-7 opens it.
    Ruled (design session 21): yes, as proposed.
 7. The frost is III-4's and lands on visit 1 to 4, so the crack is on visit 5 to 8, and a surged road takes 10 to 13 visits, not nine.
