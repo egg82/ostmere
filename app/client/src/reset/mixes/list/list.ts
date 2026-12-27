@@ -180,7 +180,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       waits = mix.parts.length === 0 && drafts.work(id).length > 0;   // nothing saved to put to work: the press opens the draft
       const day = view.days.find((d) => d.owner === owner);
       const runs = day?.running === id, chosen = day?.active === id;
-      const stopped = stoppedSaid(ctx, mix), held = runs && day.job !== null, off = runs && noMixOn(day);
+      const stopped = stoppedSaid(ctx, mix), held = day !== undefined && day.job !== null && (day.running ?? day.active) === id, off = runs && noMixOn(day);
       node.classList.toggle("on", runs && !held && !off && !stopped);
       node.classList.toggle("stopped", stopped !== "");
       setText(why, stopped);
@@ -192,7 +192,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       side.setAttribute("aria-label", `${ctx.word("edit")}: ${mix.name}`);
       side.classList.toggle("glow", mix.retired !== null);
       const notes = [
-        ...(stopped ? [] : held ? [afterJob(ctx, view, day), ...byRule(ctx, day)] : runs && !off ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
+        ...(stopped ? [] : held ? [afterJob(ctx, view, day), ...(runs ? byRule(ctx, day) : [])] : runs && !off ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
         ...(chosen && !runs && day?.running ? [ctx.word("rule_else")] : []),
         ...(drafts.has(id) ? [ctx.word("draft")] : []),
         ...view.days.filter((d) => d.owner !== owner && d.active === id).map((d) => d.name),
