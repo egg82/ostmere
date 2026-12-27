@@ -17,6 +17,8 @@ from ashfall_app.game.api import Done, act
 from ashfall_app.game.save import Save, decode, encode
 from tests.game.taps.test_tap_a_round import MIX, later, made, shown, tap, town
 
+__all__ = ["made", "town"]
+
 JOB, STONES, FULL = "scavenge", StoreId("stones"), 10**6 * ONE
 
 

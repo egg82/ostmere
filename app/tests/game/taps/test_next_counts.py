@@ -16,6 +16,8 @@ from tests.game.taps.test_tap_a_build import WOOD, did, hands, on
 from tests.game.taps.test_tap_a_build import made as made
 from tests.game.taps.test_tap_a_build import town as town
 
+__all__ = ["made", "town"]
+
 
 def counts(save: Save) -> list[tuple[str, int]]:
     return [(entry.card, entry.times) for entry in save.economy.orders.queue if not isinstance(entry, QueuedMix)]

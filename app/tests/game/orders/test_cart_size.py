@@ -14,6 +14,8 @@ from ashfall_app.story.state import Since
 from tests.game.shown.places.test_road_raid import raided_town, road
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 
 def sizing_town(made: Catalogue) -> Save:
     """The line's page offers the carts, and there is nothing to take but forty loads of charwood, less than a cart holds."""

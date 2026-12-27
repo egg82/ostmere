@@ -10,7 +10,7 @@ from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import visit
 from ashfall_app.game.save import Save
-from tests.game.opening.cut_in.test_ready_starts import kept
+from tests.game.opening.cut_in.ready_starts import kept
 from tests.game.opening.player import catalogue
 
 CATCH, SMOKED, SMOKE = StoreId("catch"), StoreId("smoked"), CardId("smoke_catch")

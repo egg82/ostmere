@@ -24,6 +24,8 @@ from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 MARTIN, MARY = PersonId("martin"), PersonId("mary")
 BAY, LYE, CUT, POLES = CardId("bay"), CardId("make_lye"), CardId("cut_poles"), StoreId("poles")
 MIX = MixId("m")

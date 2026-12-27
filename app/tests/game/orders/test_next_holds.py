@@ -11,7 +11,7 @@ from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import SetQueue, SetRules
 from ashfall_app.game.api import view, visit
 from ashfall_app.game.save import Save
-from tests.game.opening.cut_in.test_ready_starts import done, kept
+from tests.game.opening.cut_in.ready_starts import done, kept
 from tests.game.opening.player import catalogue
 
 LEAN_TO, LARDER, LAY = CardId("build_lean_to"), CardId("build_larder"), CardId("lay_to_dry")

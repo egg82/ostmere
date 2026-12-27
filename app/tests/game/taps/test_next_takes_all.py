@@ -18,6 +18,8 @@ from tests.game.taps.test_tap_a_build import MIX, WOOD, did, hands, on, seen
 from tests.game.taps.test_tap_a_build import town as built
 from tests.story.conftest import made as whole
 
+__all__ = ["built", "whole"]
+
 FLOOR, ROOFS, BEDS, OTHER = CardId("larder_floor"), CardId("shovel_roofs"), CardId("warm_beds"), MixId("other")
 STONES = StoreId("stones")
 HALF = 7 * HOUR

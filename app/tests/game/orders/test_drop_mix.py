@@ -8,9 +8,9 @@ from ashfall_app.economy.state import CardShare, Day, Economy, Mix, MixRule, Mix
 from ashfall_app.engine.core.ids import CardId, MixId, SkillId
 from ashfall_app.game.actions import DropMix, Refusal, SaveMix, Why
 from ashfall_app.game.api import act, view
-from tests.game.opening.cut_in.test_ready_starts import done
+from tests.game.opening.cut_in.ready_starts import done
 from tests.game.opening.player import catalogue
-from tests.game.opening.rules.test_rule_owners_case import opening
+from tests.game.opening.rules.rule_owners_case import opening
 
 WHOSE = (PLAYER, PersonId("nest"), CrewId("stone"))
 IDS = tuple(MixId(f"m{n}") for n in range(5))

@@ -9,7 +9,7 @@ from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game.actions import Action, SaveMix, SetRules
 from ashfall_app.game.api import Done, act, advance
 from ashfall_app.game.save import Save
-from tests.game.opening.cut_in.test_cut_in_opening import LINE, cut_at
+from tests.game.opening.cut_in.cut_in_opening import LINE, cut_at
 from tests.game.opening.player import catalogue
 
 OTHER, RULED = CardId("forage"), MixId("m")

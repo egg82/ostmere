@@ -21,6 +21,8 @@ from tests.game.past_opening import past_opening
 from tests.story.conftest import made as whole
 from tests.game.joined import done_work
 
+__all__ = ["whole"]
+
 
 LINES = ("cut_wood", "scavenge", "dig_clay", "cut_poles", "stream_bed", "dig_roots", "cook_pot", "twist_cord", "smoke_meat", "walk_snares")
 JOBS = ("hand_on_stone", "shovel_roofs")

@@ -25,6 +25,8 @@ from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made as whole
 
+__all__ = ["whole"]
+
 
 COOK, OTHER, ROOTS, WOOD = CardId("cook_roots"), CardId("cut_wood"), StoreId("roots"), StoreId("wood")
 MIX = MixId("m")

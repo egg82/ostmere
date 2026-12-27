@@ -12,7 +12,7 @@ from ashfall_app.game.api import advance, visit
 from ashfall_app.game.save import Save, decode, encode
 from tests.economy.small import DAY, HOUR
 from tests.game.opening import test_handover as handed
-from tests.game.opening.ends.test_answer_queues import answered, asked
+from tests.game.opening.ends.answer_queues import answered, asked
 from tests.game.opening.player import CREW
 
 ANSWERS = {"base": "go", "she_goes": "she_goes"}

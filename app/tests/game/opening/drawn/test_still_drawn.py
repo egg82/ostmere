@@ -4,7 +4,6 @@ from dataclasses import replace
 
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.compile.checks_names import names
 from ashfall_app.design.ids import BeatId, PlaceId, StateId
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId

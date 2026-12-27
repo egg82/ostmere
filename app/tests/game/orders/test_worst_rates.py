@@ -19,6 +19,8 @@ from tests.economy.small import DAY, HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 LESSON, WAY, FIRST_ANSWER = CardId("worst_lesson"), StateId("worst_way"), StateId("o_worst")
 NAMED, DARK = EffectId("after-the-ending/r_worst_named"), EffectId("after-the-ending/r_worst_dark")
 

@@ -23,7 +23,7 @@ from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import SaveMix, SetQueue, SetRules
 from ashfall_app.game.api import view, visit
 from ashfall_app.game.save import Save, decode, encode
-from tests.game.opening.cut_in.test_ready_starts import done, kept
+from tests.game.opening.cut_in.ready_starts import done, kept
 from tests.game.opening.player import catalogue
 
 SCREEN, WEAVE, FORAGE, MIX = CardId("screen_fire"), CardId("weave_wattle"), CardId("forage"), MixId("ww")

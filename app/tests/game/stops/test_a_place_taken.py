@@ -23,6 +23,8 @@ from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 OWN, WOOD, STONES = MixId("own"), CardId("cut_wood"), CardId("scavenge")
 HALF = Fraction(1, 2)
 

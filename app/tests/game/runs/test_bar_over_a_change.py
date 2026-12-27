@@ -20,7 +20,7 @@ from ashfall_app.game.api import advance, view
 from ashfall_app.game.save import Save
 from ashfall_app.game.views.choices import Progress
 from tests.economy.small import rate
-from tests.game.runs.test_bar_of_a_build import ZED, books, worked
+from tests.game.runs.bar_of_a_build import ZED, books, worked
 from tests.game.shown.test_view_small import SHED, word
 
 COLD, WARMTH = StateId("cold"), StoreId("warmth")

@@ -26,6 +26,8 @@ from tests.game.taps.test_tap_a_build import MIX, SNARES, WOOD, did, hands, on, 
 from tests.game.taps.test_tap_a_build import made as builds
 from tests.game.taps.test_tap_a_build import town as town
 
+__all__ = ["builds", "town"]
+
 TRACK, FLOOR, WATCH, THEIRS = CardId("field_track"), CardId("larder_floor"), CardId("shovel_roofs"), MixId("theirs")
 
 

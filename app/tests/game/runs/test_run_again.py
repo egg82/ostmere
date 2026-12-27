@@ -21,6 +21,8 @@ from tests.game.joined import start
 from tests.story import small as story
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 
 RUN = CardId("trade_run")
 TWO = (PersonId("william"), PersonId("ralph"))

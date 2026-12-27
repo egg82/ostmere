@@ -15,6 +15,8 @@ from tests.game.runs.test_run_again import RUN, TWO, looked_in, on, sent_once, t
 from tests.story import small as story
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 
 WILLIAM, RALPH = TWO
 ISABELLA = PersonId("isabella")

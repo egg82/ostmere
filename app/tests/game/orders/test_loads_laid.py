@@ -23,6 +23,8 @@ from tests.game.past_opening import past_opening
 from tests.game.test_start_share import PLAYER, did, later
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 DAMP, DRY, WALL = StoreId("damp_wood"), StoreId("dry_wood"), CardId("drying_wall")
 LAY = Send(WALL, ())
 LOAD = HOUR // 2

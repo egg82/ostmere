@@ -22,6 +22,8 @@ from tests.game.past_opening import past_opening
 from tests.game.test_start_share import BEFORE, JOB, MAIN, PLAYER, did, later, parts
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 DAMP, DRY, WALL = StoreId("damp_wood"), StoreId("dry_wood"), CardId("drying_wall")
 STONE = CardId("hand_on_stone")
 

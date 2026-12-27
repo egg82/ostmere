@@ -18,6 +18,8 @@ from tests.game.taps.test_a_step import town as town
 from tests.game.taps.test_next_counts import counts, tap
 from tests.game.taps.test_tap_a_build import WOOD, did, hands, on, seen
 
+__all__ = ["steps_made", "town"]
+
 STONES = StoreId("stones")
 
 

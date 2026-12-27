@@ -14,6 +14,8 @@ from tests.game.shown.leaks import leaks
 from tests.game.stops.test_a_place_taken import WOOD, before, gone, holding
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 OLD, LATER = CardId("cook_roots"), CardId("dig_ore_iron")
 
 

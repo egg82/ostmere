@@ -12,7 +12,7 @@ from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import SetQueue
 from ashfall_app.game.api import view
 from ashfall_app.game.save import Save
-from tests.game.opening.cut_in.test_ready_starts import done
+from tests.game.opening.cut_in.ready_starts import done
 from tests.game.opening.player import catalogue
 from tests.game.orders.test_next_holds import DAMP, bare, later, stoneless
 

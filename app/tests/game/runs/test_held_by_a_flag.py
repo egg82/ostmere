@@ -25,6 +25,8 @@ from tests.economy.small import HOUR
 from tests.game.joined import start, with_mix
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 
 SHUT_IN = StateId("shut_in")
 WORD = "state:waits_wolves"

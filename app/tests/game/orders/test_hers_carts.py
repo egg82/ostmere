@@ -23,6 +23,8 @@ from tests.game.runs.test_run_again import looked_in, on
 from tests.story import small as story
 from tests.story.conftest import made
 
+__all__ = ["made"]
+
 
 CARD, CARTS = CardId("hers_sales"), StateId("hers_carts")
 MEALS, CHARCOAL = StoreId("meals"), StoreId("charcoal")
