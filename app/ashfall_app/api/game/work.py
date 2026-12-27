@@ -243,8 +243,8 @@ class Card(Wire):
     tap_takes: int | None   # seconds that the next tap takes the player alone, one step of a build; null: it has the hands, or no tap of it takes them, or the opening is on
     rest_takes: int | None   # seconds that all that is left of a build's stage takes the player alone; null: it isn't done in steps, or the player can't work now
     steps: int | None   # the equal steps of a build's stage, each a tap, before it is begun too; null: it isn't done in steps
-    one_tap: CardTap | None
-    """What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."""
+    step_ends_at: At | None   # when the step or round ends that a tap, Next or a rule has the player's hands on: the running tile's time; `ready_at` stays the stage's end; null: they are on none
+    one_tap: CardTap | None   # what Send with nobody named does now, for its button; null: nothing, or somebody has to be picked
     blocked: Block | None
     """Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,
     or the card says so in `price` and `stages`."""

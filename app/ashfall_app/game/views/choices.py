@@ -213,4 +213,5 @@ class CardView:
     rest_takes: int | None = None
     """The seconds that all that is left of a build's stage takes the player alone. None: a tap does the whole of it, or none does."""
     steps: int | None = None
+    step_ends_at: int | None = None
     """The equal steps of a build's stage, each a tap, before it is begun too. None: as `rest_takes`, whether or not the player can work now."""
