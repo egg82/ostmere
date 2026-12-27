@@ -123,6 +123,8 @@ class PersonView:
     """The card on screen that they are on. None: on none that may be named."""
     idle: bool = False
     """Nothing in the mix that the player set for them can run (SC72)."""
+    short_jobs: tuple[CardId, ...] = ()
+    """The jobs they will go on by themselves that wait for a store (SC24). The card says what it lacks."""
 
 
 @dataclass(frozen=True)

@@ -1,14 +1,18 @@
 """The list of people (SC72, ruling 522): whoever is met and in town or at a place with a page (SC32), the player left out."""
 from collections.abc import Container, Mapping
 
+from ....design.cards import ByParty
 from ....design.catalogue import Catalogue
 from ....design.ids import PLAYER, PersonId, PlaceId, StateId
 from ....design.sides import TOWN as TOWN_PICTURES, words
 from ....economy.cardlife.hurts import in_bed
 from ....economy.cardlife.own_jobs import firsts
 from ....economy.cardlife.parties import busy_with
+from ....economy.cardlife.theirs import theirs
+from ....economy.cards import Wait, waits
 from ....economy.hands.bar import stands_idle
 from ....economy.hands.people import Folk, crews_by, getting_food, hands_now, in_town, one_named
+from ....engine.core.ids import CardId
 from ...actions import Refusal, Why
 from ...drawn import Light, PersonView
 from ...town import town_light
@@ -35,6 +39,7 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
     claiming, folk = _claiming(d), Folk(d.at.town)
     out = list[PersonView]()
     where = _where(d)
+    short = _short(d, d.met & where.keys() - {PLAYER})
     for who, place in where.items():
         if who == PLAYER or who not in d.met:
             continue
@@ -49,8 +54,22 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
         crew = crews.get(who)
         row = crew if f"crew:{crew}" in d.words.own and crew not in sole else None
         out.append(PersonView(who, face_of(who, d.words.looks.get(who, ()), d.words.drawn, d.facts), row, place, doing or None, kept,
-                              at or (out_on if out_on in shown else None), stands_idle(d.at.town, d.at.workers, d.at.table, who)))
+                              at or (out_on if out_on in shown else None), stands_idle(d.at.town, d.at.workers, d.at.table, who), short.get(who, ())))
     return tuple(out)
+
+
+def _short(d: Desk, listed: Container[PersonId]) -> Mapping[PersonId, tuple[CardId, ...]]:
+    """The jobs of others that go by themselves and are short of a store (934), in the sheets' order, each on the first listed of
+    those it sends by itself. One that waits for a tap is on Town's list of jobs instead (SC72)."""
+    others, out = theirs(d.at.town), dict[PersonId, tuple[CardId, ...]]()
+    for card in d.cards:
+        if card.id not in others or not isinstance(card.doer, ByParty):
+            continue
+        why = waits(d.at.town, card)
+        who = next((p for p in card.doer.if_empty if p in listed), None)
+        if who and Wait.PILE in why and Wait.TAP not in why:
+            out[who] = (*out.get(who, ()), card.id)
+    return out
 
 
 def _claiming(d: Desk) -> Mapping[PersonId, str]:
