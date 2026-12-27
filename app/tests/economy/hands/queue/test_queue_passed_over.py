@@ -82,10 +82,8 @@ def test_a_mix_behind_it_runs_and_gives_the_hands_up_as_it_can_start() -> None:
     assert has(through(loop, 5 * HOUR + 1)) == "cut" and loop.economy.orders.queue == (cutting(20),)
 
 
-def test_a_mix_behind_it_leaves_as_it_is_done_and_as_its_card_runs_dry() -> None:
+def test_a_mix_behind_it_leaves_as_it_is_done() -> None:
     assert through(lined(run("dear"), cutting(2)), 2 * HOUR + 1).economy.orders.queue == (run("dear"),)
-    pots = QueuedMix(MixId("pot"), StoreAt(StoreId("meals"), units(90)))
-    assert through(lined(run("dear"), pots, fed=False, roots=2), 3 * HOUR).economy.orders.queue == (run("dear"),)
 
 
 def test_nothing_makes_what_it_lacks_for_it() -> None:

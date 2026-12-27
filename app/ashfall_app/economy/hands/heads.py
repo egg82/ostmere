@@ -2,19 +2,20 @@
 
 from ...design.cards import ByParty, Card
 from ...design.ids import OPENING, PLAYER
-from ...engine.core.ids import CardId, StoreId
+from ...engine.core.ids import CardId, MixId, StoreId
 from ..cardlife.parties import busy_with, needs_player
 from ..cards import WAITS, Wait, is_open, state_of, waits
 from ..food import is_food
+from ..needs.cures import idle_need
 from ..loads.laying import stands
 from ..loads.lying import by_load
 from ..settling.free import kept_from, lacks
-from ..stages import between, own_days, runs_by_tap, takes_hands, under_way
+from ..stages import between, held_word, own_days, runs_by_tap, takes_hands, under_way
 from ..state import Queued, QueuedMix, QueuedRun
-from ..stores import Town
+from ..stores import Town, line_use
 from .by_share import lent
 from .line_runs import can_begin, has_hands
-from .mixes import retired_in
+from .mixes import retired, retired_in, shares_of
 from ..placing.on_crew import in_town
 
 HANDS = frozenset((Wait.TAP, Wait.DAY))
@@ -22,10 +23,11 @@ HANDS = frozenset((Wait.TAP, Wait.DAY))
 
 
 def cant_start(town: Town, entry: Queued) -> bool:
-    """Something else than the hands holds it back now, what stands above it too (SC23). A mix starts unless it has stopped (SC43), and one under way is no longer
-    held back, but by a later stretch's card that has closed."""
+    """Something else than the hands holds it back now, what stands above it too (SC23). A mix starts unless it has stopped (SC43) or each of its jobs
+    waits (991), and a job under way is no longer held back, but by a later stretch's card that has closed."""
     if isinstance(entry, QueuedMix):
-        return bool(retired_in(town, entry.mix))
+        jobs = mix_jobs(town, entry.mix)
+        return bool(retired_in(town, entry.mix)) or bool(jobs) and all(_job_waits(town, card) for card in jobs)
     if isinstance(entry, QueuedRun):
         return not has_hands(town.economy, entry.card) and (not can_begin(town, entry.card) or bool(kept_from(town, entry)))
     card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
@@ -33,7 +35,35 @@ def cant_start(town: Town, entry: Queued) -> bool:
         return not stands(town, card) or bool(kept_from(town, entry))
     if under_way(state) and (card.stretch == OPENING or is_open(town, card)):
         return False
-    return not is_open(town, card) or any(holds(town, card) for why, holds in WAITS if why not in HANDS) or bool(kept_from(town, entry))
+    return _shut(town, card) or bool(kept_from(town, entry))
+
+
+def _shut(town: Town, card: Card) -> bool:
+    return not is_open(town, card) or any(holds(town, card) for why, holds in WAITS if why not in HANDS)
+
+
+def mix_jobs(town: Town, mix: MixId) -> tuple[Card, ...]:
+    """Those that have some of its time, in its order. An emptied mix has none, and runs with the day idle under it (802)."""
+    return tuple(town.plan.catalogue.cards[card] for card, share in shares_of(town, mix).items() if share > 0)
+
+
+def _job_waits(town: Town, card: Card) -> bool:
+    """Nothing of it can be done now: it is shut or finished, or a store it takes has run out and waits to fill."""
+    if card.standing is None:
+        return not under_way(state_of(town.economy, card.id)) and _shut(town, card)
+    return (not town.facts.holds(card.when) or retired(town, card.id) or idle_need(town, card) is not None or held_word(town.plan.catalogue, town.facts, card.id) is not None
+            or any(pause.store in _line_takes(town, card) for pause in town.economy.pauses))
+
+
+def _line_takes(town: Town, card: Card) -> tuple[StoreId, ...]:
+    use = line_use(town, card, True)
+    return () if use is None else tuple(store for store, _ in use.takes)
+
+
+def queued_takes(town: Town, store: StoreId) -> bool:
+    """A job of a mix in the queue draws on the store."""
+    return any(card.standing and store in _line_takes(town, card)
+               for entry in town.economy.orders.queue if isinstance(entry, QueuedMix) for card in mix_jobs(town, entry.mix))
 
 
 def fed_lacks(town: Town) -> dict[tuple[CardId, StoreId], int]:
