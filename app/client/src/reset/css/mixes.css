@@ -113,7 +113,8 @@
 .mt:is(.finished, .waits) :is(.mt-tap, .mt-name, .mt-job-name, .row-field, .tile-mark) { color: var(--ink-dim); }
 .mt .change > .was { color: var(--ink-dim); }
 .mix-page[aria-busy="true"] .change > b { opacity: .6; }
-.mt.plain > .mt-tap { cursor: default; }
+.mt.plain > .mt-tap { min-height: 0; cursor: default; }   /* only read: its words stand level with what is at the right, and it lights up under no mouse */
+.mt.plain > .mt-tap::after { content: none; }
 .mt > .mt-waits { grid-column: 1 / -1; }
 .mt-waits:empty { display: none; }
 .mt-waits > .why-not { margin: 0; }
