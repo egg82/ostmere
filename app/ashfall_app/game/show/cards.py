@@ -44,7 +44,7 @@ from .seen import could_start
 from ..sharing import asks_share, later_stage, short_of, tapped_short
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, Named, queues_as
 from .desk import Desk
-from .tasks.everyday import everyday
+from .tasks.everyday import everyday, unused
 from .tasks.done import by_days, progress, turn_of
 from .tasks.fill import fill
 from .kept import found_at, run_waits, waited_on
@@ -67,8 +67,15 @@ def cards(d: Desk) -> tuple[CardView, ...]:
                          queue_as=None if card.id in barred else queues_as(card, d.facts), in_next=in_next(d.save.economy.orders.queue, card.id))
                  for card in d.cards)
     block = everyday(d)
+    new = unused(d, block)
     return _in_order(tuple(_theirs(d, card, others[card.card]) if card.card in others
-                           else replace(card, group=CardGroup.EVERY_DAY, nobody_on=False, fill=fill(d, card.card)) if card.card in block else _asking(d, card) for card in made), block)
+                           else replace(card, group=CardGroup.EVERY_DAY, nobody_on=False, fill=fill(d, card.card), changes=_news(card, new)) if card.card in block else _asking(d, card) for card in made), block)
+
+
+def _news(card: CardView, new: frozenset[CardId]) -> tuple[CardChange, ...]:
+    """An everyday job's "new" goes with its use, not with a look (SC24)."""
+    rest = tuple(c for c in card.changes if c is not CardChange.FIRST_SHOWN)
+    return (CardChange.FIRST_SHOWN, *rest) if card.card in new else rest
 
 
 def _in_order(made: tuple[CardView, ...], block: tuple[CardId, ...]) -> tuple[CardView, ...]:

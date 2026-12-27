@@ -237,5 +237,7 @@ class LookRequest(Wire):
     answer's reply and the coming home come again with every view, a reload included."""
     end_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)] = []
     """View.end.edge, once the player has gone on from that screen."""
+    used_ids: Annotated[list[Id], Field(max_length=MOST_ROWS)] = []
+    """Cards that the player has opened or tapped: an everyday job among them is new no more."""
 
 
