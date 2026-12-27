@@ -69,9 +69,10 @@ def spare_mixes(d: Desk) -> frozenset[MixId]:
 
 
 def greyed(d: Desk) -> dict[MixId, tuple[CardId, CardId]]:
-    """Each mix that has stopped, with the job that is over and the one that took its place."""
+    """Each mix that has stopped, with the job that is over and the one that took its place, once that one is open (SC43)."""
     gone = {m.id: retired_in(d.at.town, m.id) for m in d.save.economy.mixes}
-    return {mix: (cards[0], new) for mix, cards in gone.items() if cards and (new := share_to(d.at.town, cards[0]))}
+    return {mix: (cards[0], new) for mix, cards in gone.items()
+            if cards and (new := share_to(d.at.town, cards[0])) and d.facts.holds(d.catalogue.cards[new].when)}
 
 
 def days(d: Desk) -> tuple[DayView, ...]:
