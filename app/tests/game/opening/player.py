@@ -1,7 +1,9 @@
 """Plays the `act` rows of a recording on the new engine, through the game's own actions at the recorded seconds, and lists what came
 of them, each with its second. A tap there isn't enough for is tried again until there is, as main's player takes a step once it can.
 
-A line of the mix (`kind: standing`) has no tap here: for one the player runs a mix of it alone for as long as its bar takes."""
+A line of the mix (`kind: standing`) has no tap here: for one the player runs a mix of it alone for as long as its bar takes.
+
+It sets no rule of its own on drying_wall: a recording ends with the opening."""
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import cache
