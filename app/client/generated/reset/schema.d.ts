@@ -1868,6 +1868,11 @@ export interface components {
              * @description Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied.
              */
             stands_idle: boolean;
+            /**
+             * Short Jobs
+             * @description The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.
+             */
+            short_jobs: components["schemas"]["Id"][];
         };
         /**
          * Pick

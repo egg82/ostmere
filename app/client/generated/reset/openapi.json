@@ -5264,6 +5264,14 @@
             "description": "Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied.",
             "title": "Stands Idle",
             "type": "boolean"
+          },
+          "short_jobs": {
+            "description": "The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Short Jobs",
+            "type": "array"
           }
         },
         "required": [
@@ -5275,7 +5283,8 @@
           "doing",
           "kept",
           "card",
-          "stands_idle"
+          "stands_idle",
+          "short_jobs"
         ],
         "title": "Person",
         "type": "object"

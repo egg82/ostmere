@@ -1260,7 +1260,8 @@
     "doing": null,
     "kept": null,
     "card": null,
-    "stands_idle": false
+    "stands_idle": false,
+    "short_jobs": []
    },
    {
     "person": "p01",
@@ -1277,7 +1278,8 @@
     "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
     "card": null,
-    "stands_idle": false
+    "stands_idle": false,
+    "short_jobs": []
    },
    {
     "person": "p02",
@@ -1294,7 +1296,8 @@
     "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow.",
     "card": null,
-    "stands_idle": false
+    "stands_idle": false,
+    "short_jobs": []
    },
    {
     "person": "p03",
@@ -1311,7 +1314,8 @@
     "doing": null,
     "kept": null,
     "card": null,
-    "stands_idle": false
+    "stands_idle": false,
+    "short_jobs": []
    }
   ],
   "places": [

@@ -26,7 +26,7 @@ from ashfall_app.game.show.desk import desk
 from ashfall_app.game.show.seen import card_looks
 from ashfall_app.story.state import Since
 from ashfall_app.game.views.choices import CardView
-from ashfall_app.game.work import CardChange, CardTap, Named
+from ashfall_app.game.work import CardChange, CardTap
 from tests.game.opening.late.stretches import FILE
 from tests.game.opening.test_handover import PLAYS, pair
 from tests.game.opening.player import catalogue
@@ -223,7 +223,8 @@ def test_the_bay_goes_once_the_stores_can_pay_and_stands_on_the_row_of_who_walks
     assert (bay.group, bay.changes, bay.one_tap) == (None, (), None) and "bay" not in seen.others_jobs
     short = act(save, made, save.economy.time, Send(bay.card, (PersonId("martin"),)), seen.actions)
     assert isinstance(short, Refusal) and short.why is Why.SHORT, short
+    assert [(p.person, p.short_jobs) for p in seen.people if p.short_jobs] == [("martin", ("bay",))]
     paid = view(advance(with_stores(save, made), made, save.economy.time).save, made)
-    assert "bay" not in paid.others_jobs
+    assert "bay" not in paid.others_jobs and not any(p.short_jobs for p in paid.people)
     assert {p.person for p in paid.people if p.card == "bay"} == {"martin"}
     assert who in ((), ("martin",))
