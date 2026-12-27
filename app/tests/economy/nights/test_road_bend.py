@@ -14,7 +14,7 @@ from ashfall_app.economy.steps import measure, town
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from tests.economy.nights.road import ROAD_TOWN, dawns, raids_on
-from tests.economy.nights.test_road_where import BOTH, FOOD, went
+from tests.economy.nights.test_road_where import BOTH, went
 from tests.economy.small import there
 from tests.economy.towns import facts_of, holding
 
