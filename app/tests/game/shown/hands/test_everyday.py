@@ -102,7 +102,7 @@ def test_the_openings_roast_is_one_of_them_and_comes_first() -> None:
     story = replace(save.story, seen={**save.story.seen, BeatId("t_cook"): Since(0, 1)})
     lit = replace(save.economy, cards={**save.economy.cards, CardId("strike_fire"): CardState(stage=1)})
     there = block(replace(save, economy=lit, story=story), opening_made())
-    assert there == ["cook_roots", "cut_wood", "drying_wall", "scavenge", "dig_roots", "walk_snares"]
+    assert there == ["cook_roots", "cut_wood", "drying_wall", "scavenge", "dig_roots", "walk_snares", "rest_town"]
 
 
 WALK = CardId("walk_snares")
