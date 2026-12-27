@@ -16,7 +16,7 @@ assert.equal(untilNext(still(view)), 10_000, "nothing is due: the steady beat");
 assert.equal(untilNext(first(still(view), { ready_at: view.at + 3 })), 3000);
 assert.equal(untilNext(first(still(view), { back_at: view.at + 4 })), 4000);
 assert.equal(untilNext(first(still(view), { ready_at: view.at - 5 })), 1000, "what is late isn't asked for without a pause");
-const run = { kind: "run" as const, times: 1, before_rules: false, after: null, held: null, card: "c01", name: "the c01", done_work: 1, work: 6, lacks: [] };
+const run = { kind: "run" as const, times: 1, before_rules: false, after_job: null, held: null, card: "c01", name: "the c01", done_work: 1, work: 6, lacks: [] };
 // a round by hand has no end time: its bar says when it is full, and one that stands never is
 const bar = (done: number, rate: number): View["cards"][number]["progress"] => ({ since: view.at, done_ms: done, gain_ms: rate, whole_ms: 6000 });
 assert.equal(untilNext(first(still(view), { progress: bar(1000, 1000) })), 5000);

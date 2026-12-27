@@ -67,9 +67,9 @@ def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
     after = n.thing(Named.CARD, r.after) if r.after else None
     match r.entry:
         case QueuedTap(card):
-            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after=after, answered=r.entry.answered, lacks=lacks, held=held, all_day=r.all_day)
+            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, answered=r.entry.answered, lacks=lacks, held=held, all_day=r.all_day)
         case QueuedRun(card):
-            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, r.done), work=r.work, times=r.entry.times, before_rules=r.entry.before_rules, after=after, lacks=lacks, held=held)
+            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, r.done), work=r.work, times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, lacks=lacks, held=held)
         case QueuedMix(mix, until):
             return rows.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
 
