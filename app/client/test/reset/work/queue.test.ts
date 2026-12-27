@@ -67,14 +67,14 @@ const way = (id: string): FakeEl | null => { const b = card(id).querySelector(".
 const empty = as((v) => ({ ...v, queued: [], queued_on: null }));
 await (async () => { p = await page(["largest_mix"]); })();
 await as((v) => ({ ...v, cards: v.cards.map((c) => (c.card === "c01" ? { ...c, in_next: 2 } : c)) }))(p);
-assert.equal(way("c01")!.textContent, "Next ×2");
+assert.equal(way("c01")!.getAttribute("title"), "Next ×2");
 assert.equal(way("c00"), null);
 await empty(p);
 assert.equal(one(p, ".tq-queue-list").hidden, true);
 assert.equal(way("c01"), null, "it waits for something else too");
-assert.equal(way("c02")!.textContent, "Add to Next", "a line of the mix that can start");
-assert.equal(way("c04")!.textContent, "Add to Next", "though nobody can say when (672)");
-assert.equal(way("c03")!.textContent, "Add to Next");
+assert.equal(way("c02")!.getAttribute("title"), "Add to Next", "a line of the mix that can start");
+assert.equal(way("c04")!.getAttribute("title"), "Add to Next", "though nobody can say when (672)");
+assert.equal(way("c03")!.getAttribute("title"), "Add to Next");
 await as((v) => ({ ...v, queued: [], queued_on: null, cards: v.cards.map((c) => (c.card === "c01" ? { ...c, group: "under_way" as const, may_queue: true, opens_at: v.at + 60 } : c)) }))(p);
 way("c01")!.click();
 await wait(5);
@@ -85,7 +85,7 @@ way("c01")!.click();
 await wait(5);
 assert.deepEqual(sent(p), { kind: "set_queue", queue: [{ ...TAP, times: 1 }], tapped: false });
 await as((v) => ({ ...v, queued: [], cards: v.cards.map((c) => (c.card === "c01" ? { ...c, one_tap: "start" as const, opens_at: null } : c)) }))(p);
-assert.equal(way("c01")!.textContent, "Add to Next", "what can be started has it too");
+assert.equal(way("c01")!.getAttribute("title"), "Add to Next", "what can be started has it too");
 
 // after the opening none of it is there
 p = await page(["quiet"]);

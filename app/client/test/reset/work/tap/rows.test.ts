@@ -96,15 +96,15 @@ const queue: View["queued"] = [{ kind: "run", times: 1, card: "x9", name: "other
 const flat = { price: [price("roots", 3, 0)], one_tap: null, may_queue: true, opens_at: 60 };
 p = await up(at([flat], { queued: queue }));
 const way = () => row(p, "x0").querySelector(".card-queue")!;
-assert.equal(way().textContent, "Add to Next");
+assert.equal(way().getAttribute("title"), "Add to Next");
 const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", times: 1, held: null, lacks: [], all_day: false, answered: false };
 const button = way();
 send(p, at([{ ...flat, in_next: 2 }], { queued: [...queue, { ...mine, times: 2 }] }));
 assert.equal(way(), button);
-assert.deepEqual([way().textContent, way().getAttribute("aria-label")], ["Next ×2", "Next ×2: card 0"]);
+assert.deepEqual([way().getAttribute("title"), way().getAttribute("aria-label")], ["Next ×2", "Next ×2: card 0"]);
 way().click();
 await wait(5);
 assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "x9" }, { kind: "tap", card: "x0", times: 3 }], tapped: false });
 // one that waits in Next is flat while something keeps it
 p = await up(at([{ ...flat, in_next: 1 }], { queued: [mine] }));
-assert.deepEqual([raised(p, "x0"), way().textContent], [false, "Next ×1"]);
+assert.deepEqual([raised(p, "x0"), way().getAttribute("title")], [false, "Next ×1"]);

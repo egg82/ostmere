@@ -1,10 +1,10 @@
 // Where a lesson's box goes (SC53), apart from the page: beside its thing, whole and inside the screen, never over what is `never` to
-// be covered nor over a job that can be tapped now, and over as few other things to tap as may be.
+// be covered nor over what can be pressed now, and over as few other things to tap as may be.
 export interface Box { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
 export type Side = "under" | "over" | "right" | "left";
 export interface Spot { readonly left: number; readonly top: number; readonly side: Side }
 interface Size { readonly width: number; readonly height: number }
-/** What the box is placed among. `ready` are those of `taps` that can be tapped now. */
+/** What the box is placed among. `ready` are those of `taps` that it may not lie on, for they can be pressed. */
 export interface Round { readonly screen: Box; readonly never: readonly Box[]; readonly taps: readonly Box[]; readonly ready?: readonly Box[] }
 
 const GAP = 10;

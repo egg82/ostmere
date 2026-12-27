@@ -8,7 +8,7 @@ import { hueOf } from "../bar";
 import { drop } from "../../shell/pick/drop";
 import type { Drafts } from "../drafts";
 import { stoppedSaid } from "../says";
-import { nameOf, noMixOn } from "../facts";
+import { nameOf, noMixOn, stalled } from "../facts";
 import { offers, refOf, wholes, WHOLE } from "../shares";
 
 type Mix = View["mixes"][number];
@@ -165,13 +165,14 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       setText(note, notes);
       note.hidden = notes === "";
       const said = mix.parts.map((p) => ({ name: nameOf(view, mix, refOf(p)), share: p.share }));
-      const what = JSON.stringify(said);
+      const still = stalled(ctx, view, day, mix.parts);
+      const what = JSON.stringify([said, still]);
       if (what === drawn) return;
       drawn = what;
       const more = said.length - JOBS, percent = wholes(said).parts;
       jobs.replaceChildren(...[...said.slice(0, JOBS).map((p, i) => `${p.name} ${percent[i]}%`), ...(more > 0 ? [`+${more}`] : [])].flatMap((text) => [el("span", "", text), " "]));
       bar.replaceChildren(...said.map((p, i) => {
-        const seg = el("i", hueOf(i));
+        const seg = el("i", `${hueOf(i)}${still[i] ? " empty" : ""}`);
         seg.style.width = `${(p.share / WHOLE) * 100}%`;
         return seg;
       }));

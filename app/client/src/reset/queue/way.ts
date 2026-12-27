@@ -1,5 +1,5 @@
-// "Add to Next" on a card's row: each press puts one more of it in the list under Next (SC23). With some in it the button says how
-// many are.
+// "Add to Next" on a card's row, a plus in a narrow cell: each press puts one more of the job in the list under Next (SC23). With some
+// in it the count stands under the plus. A screen reader and the tip on hover have it in words.
 import { el, setText, tapFeedback } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
@@ -40,7 +40,8 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
       button.hidden = !offered(card, view);
       if (button.hidden) return;
       const words = card.in_next > 0 ? ctx.word("queue_place", { n: String(card.in_next) }) : ctx.word("when_ready");
-      setText(button, words);
+      setText(button, card.in_next > 0 ? String(card.in_next) : "");
+      button.setAttribute("title", words);
       button.setAttribute("aria-label", `${words}: ${card.name}`);
     },
   };

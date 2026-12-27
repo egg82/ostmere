@@ -1,6 +1,7 @@
 // Somebody's row on the town's page: a face, the name and what they are at. Where the player sets their day the row is a button to it.
 import { el, only, place } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
+import { stalled } from "../mixes/facts";
 import { dayName } from "../mixes/entry";
 import { noMixOn } from "../mixes/facts";
 import { WHOLE } from "../mixes/shares";
@@ -47,13 +48,14 @@ export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day
   button.dataset["owner"] = crew?.owner ?? day.owner;
   const on = held || noMixOn(day) ? undefined : mixOf(view, day), [first, ...rest] = on?.parts ?? [];
   const mix = first?.kind === "card" && first.card === beside && rest.length === 0 ? undefined : on, split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
-  fill(button, [says, mix?.name, split, mix?.retired?.id, whose, by], () => {
+  const still = mix ? stalled(ctx, view, day, mix.parts) : [];
+  fill(button, [says, mix?.name, split, still, mix?.retired?.id, whose, by], () => {
     const nodes = [...lead()];
     if (mix) {
       const at = el("span", mix.retired ? "person-mix stopped" : "person-mix"), bar = el("span", "mix-split");
       bar.setAttribute("aria-hidden", "true");
       bar.append(...split.map((share, i) => {
-        const part = el("span", hueOf(i));
+        const part = el("span", `${hueOf(i)}${still[i] ? " empty" : ""}`);
         part.style.flexGrow = String(share / WHOLE);
         return part;
       }));

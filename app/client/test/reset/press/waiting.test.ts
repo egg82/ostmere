@@ -20,7 +20,7 @@ const has = (node: FakeEl): string[] => STATES.filter((s) => node.classList.cont
 /** What a press asks for something with: a flat row and the dots only open the card. */
 const pressable = (node: FakeEl): string[] => node.querySelectorAll("button")
   .filter((b) => !b.hidden && !b.closest(".card-sheet, dialog") && !b.classList.contains("card-more") && !b.classList.contains("card-tap"))
-  .map((b) => b.textContent!);
+  .map((b) => b.getAttribute("title") ?? b.textContent!);
 
 const none = { reason: null, unmet: ["Stairs 2 · have 0"], halves: [], short: [], waits_for: [], unfelt: null };
 const waits = { blocked: none, at_place: null, unmet_need: null, settings: [], most: 0, one_tap: null, may_queue: true, opens_at: 100_000 } satisfies Partial<Card>;
