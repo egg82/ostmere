@@ -48,6 +48,7 @@ import { renewing } from "./renew";
 import type { ScreenRow } from "./shell/screen";
 import type { Server } from "./shell/server";
 import { Shell } from "./shell/shell";
+import { moveEndless } from "./motion/endless";
 import { pageSound } from "./sound/sound";
 
 /** The longest the first view waits for the page's own faces. */
@@ -62,6 +63,7 @@ export async function start(root: HTMLElement, server: Server, art: Art, pages?:
   const renewal = renewing(server, account);
   const actions = new Actions(renewal.server, held);
   renewal.watch(new Shell(root, held, actions, art, renewal.server, renewal.account, pages));
+  moveEndless(document);
   pageSound(held);
   keepUp(held, actions);
   // What a job said is measured as the first view is drawn: in the wrong face it would not be the page's own rows. A slow line

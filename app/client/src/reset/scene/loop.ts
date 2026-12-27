@@ -2,6 +2,7 @@
 // drawn again goes on where it was. For whoever wants no movement it is the one drawing that is made for them.
 import type { Wire } from "../../api/reset";
 import { reducedMotion } from "../../ui/dom";
+import { join, leave } from "../motion/beat";
 
 type Piece = Pick<Wire["Piece"], "state" | "loop">;
 type Loop = NonNullable<Piece["loop"]>;
@@ -21,22 +22,19 @@ export function frameAt({ frames, ms }: Loop, now: number): number {
 
 /** The loops of one picture. `show` is given anew each time it is drawn, and a loop ends with the picture it was in. */
 export class Loops {
-  private timers: number[] = [];
+  private turns: ((now: number) => number | null)[] = [];
 
   still(): boolean {
     return reducedMotion();
   }
 
   show(running: { loop: Loop; frames: Frame[] }[]): void {
-    this.timers.forEach((timer) => window.clearTimeout(timer));
-    this.timers = running.map(() => 0);
-    running.forEach(({ loop, frames }, i) => {
-      const turn = (): void => {
-        const at = frameAt(loop, Date.now());
-        frames.forEach((frame, n) => { frame.style.visibility = n === at ? "" : "hidden"; });
-        this.timers[i] = window.setTimeout(() => { if (frames[0]?.isConnected) turn(); }, loop.ms);
-      };
-      turn();
+    this.turns.forEach(leave);
+    this.turns = running.map(({ loop, frames }) => (now) => {
+      const clock = Date.now(), at = frameAt(loop, clock);
+      frames.forEach((frame, n) => { frame.style.visibility = n === at ? "" : "hidden"; });
+      return frames[0]?.isConnected ? now + loop.ms - clock % loop.ms : null;
     });
+    this.turns.forEach((turn) => { turn(performance.now()); join(turn); });
   }
 }
