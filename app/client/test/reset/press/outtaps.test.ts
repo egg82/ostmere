@@ -11,14 +11,19 @@ const big = payload<Wire["Shown"]>("largest_mix").view;
 const [TAP, RUN, MIX] = big.queued.map(entryOf) as [Entry, Entry, Entry];
 /** The opening, with two mixes to pick between: "Next mix" is there. */
 import { key } from "./handle";
-const opening = (v: View): View => ({ ...v, opened: payload<Wire["Shown"]>("first_day").view.opened, mixes: v.mixes.map((m) => ({ ...m, retired: null })) });
+const opening = (v: View): View => ({ ...v, queued_on: null, opened: payload<Wire["Shown"]>("first_day").view.opened, mixes: v.mixes.map((m) => ({ ...m, retired: null })) });
 const goal: Wire["Preview"]["goals"][number] = { until: { kind: "skill", skill: "k1", name: "Painting", level: 5 }, lands_at: big.at + 3600 };
 
-const rowFor = (view: View, e: Entry): Row =>
-  view.queued.find((r) => JSON.stringify(entryOf(r)) === JSON.stringify(e))
-  ?? { kind: "mix", mix: (e as { mix: string }).mix, name: "Added", until: goal.until } as Row;
+const rowFor = (view: View, e: Entry): Row => {
+  if (e.kind === "mix") return view.queued.find((r) => r.kind === "mix" && r.mix === e.mix) ?? { kind: "mix", mix: e.mix, name: "Added", until: goal.until };
+  return { ...view.queued.find((r) => r.kind === e.kind && r.card === e.card)!, times: e.times } as Row;
+};
 
-async function slow(change: (v: View) => View = (v) => v) {
+/** Nobody's hands are on a row, so every one of them can be moved and taken from. */
+const still = (v: View): View => ({ ...v, queued_on: null });
+const one = { ...TAP, times: 1 } as Entry, two = { ...RUN, times: 2 } as Entry;
+
+async function slow(change: (v: View) => View = still) {
   let now = change(big);
   const p = await page(["largest_mix"], (s) => {
     s.open = () => Promise.resolve({ kind: "view", view: now });
@@ -59,28 +64,29 @@ const plan = async (p: Page): Promise<void> => {
 };
 const added = (mix: string): Entry => ({ kind: "mix", mix, until: { kind: "skill", skill: "k1", level: 5 } });
 
-// two entries taken out: the second waits, and is taken from what the first left
+// one taken off two rows: the second waits, and is taken from what the first left
 let s = await slow();
 await out(s.p, 0);
 await out(s.p, 1);
 assert.equal(s.asked.length, 1, "one at a time");
 await s.all();
-assert.deepEqual([s.queues(), s.left()], [[[RUN, MIX], [MIX]], [MIX]]);
+assert.deepEqual([s.queues(), s.left()], [[[one, RUN, MIX], [one, two, MIX]], [one, two, MIX]]);
 
-// the same entry's button tapped twice takes out one
+// a row's button tapped more often than the row has: one off a tap, the row with the last, and no more
 s = await slow();
 await out(s.p, 0);
 await out(s.p, 0);
+await out(s.p, 0);
 await s.all();
-assert.deepEqual([s.asked.length, s.left()], [1, [RUN, MIX]]);
+assert.deepEqual([s.asked.length, s.left()], [2, [RUN, MIX]]);
 
-// the same entry twice in the queue: each of its two rows is taken out
+// the same job in two rows: one is taken off each
 const twice = (v: View): View => ({ ...v, queued: [v.queued[1]!, v.queued[1]!, v.queued[0]!], queued_on: null });
 s = await slow(twice);
 await out(s.p, 0);
 await out(s.p, 1);
 await s.all();
-assert.deepEqual(s.left(), [TAP]);
+assert.deepEqual(s.left(), [two, two, TAP]);
 
 // one entry moved twice before the answer: both count, the second from where the first put it
 s = await slow();
@@ -105,7 +111,7 @@ await s.all();
 assert.deepEqual([s.asked.length, s.left()], [1, [TAP, RUN, MIX]]);
 await out(s.p, 1);
 await s.all();
-assert.deepEqual(s.left(), [TAP, MIX]);
+assert.deepEqual(s.left(), [TAP, two, MIX]);
 
 // the page isn't told an answer while a finger is down: what follows is still made on that answer
 s = await slow();
@@ -114,19 +120,19 @@ await out(s.p, 0);
 await s.answer();
 await out(s.p, 1);
 await s.all();
-assert.deepEqual([s.queues()[1], s.left()], [[MIX], [MIX]]);
+assert.deepEqual([s.queues()[1], s.left()], [[one, two, MIX], [one, two, MIX]]);
 
 // "Next mix" picked while a take-out is out, and a take-out while that pick is out
 s = await slow(opening);
 await out(s.p, 0);
 await plan(s.p);
 await s.all();
-assert.deepEqual(s.left(), [RUN, MIX, added("m1")]);
+assert.deepEqual(s.left(), [one, RUN, MIX, added("m1")]);
 s = await slow(opening);
 await plan(s.p);
 await out(s.p, 0);
 await s.all();
-assert.deepEqual(s.left(), [RUN, MIX, added("m1")]);
+assert.deepEqual(s.left(), [one, RUN, MIX, added("m1")]);
 
 // two picks, the second before the first is answered: both are at the end
 s = await slow(opening);
