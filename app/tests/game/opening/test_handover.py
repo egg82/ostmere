@@ -259,7 +259,7 @@ def as_the_sheets_say(play: str) -> None:
     assert now.skills and {speed(had, made().effects) for had in now.skills.values()} == {1}
 
 
-GOES_ON = {"forage": "dig_roots", "n1_cut": "cut_wood", "n1_forage": "dig_roots", "n1_scavenge": "scavenge"}
+GOES_ON = {"lay_to_dry": "drying_wall", "forage": "dig_roots", "n1_cut": "cut_wood", "n1_forage": "dig_roots", "n1_scavenge": "scavenge"}
 """The cards that the plays' standing orders name and that go on."""
 
 
@@ -269,9 +269,13 @@ def orders(play: str, hers: bool) -> list[dict[str, Any]]:
 
 
 def runs_all(save: Save, who: PersonId) -> list[str]:
-    """The one card of each rule's mix."""
+    """The one card of each rule's mix. Background work is in no mix, so its rule goes on tapping it."""
     out = list[str]()
     for rule in save.economy.days[who].rules:
+        if isinstance(rule, TapRule):
+            assert rule.card == "drying_wall", rule
+            out.append(str(rule.card))
+            continue
         assert isinstance(rule, MixRule)
         ((card, share),) = shares(save, rule.mix).items()
         assert share == 10_000
@@ -521,8 +525,8 @@ def test_the_tap_and_the_queue_under_way_end_and_a_rule_that_goes_on_stays_on() 
     taps = [TapRule(at_most("roots", 5, 9), CardId(c)) for c in ("lay_to_dry", "forage", "rest", "woodcutting")]
     now = over(with_rules(*taps, on=(0, 1, 3))).economy
     assert now.orders.queue == () and now.days[PLAYER].tap is None
-    assert runs_all(over(with_rules(*taps)), PLAYER) == ["dig_roots", "cut_wood"] and now.days[PLAYER].on == (0, 1)
-    assert over(with_rules(*taps, on=(0, 3))).economy.days[PLAYER].on == (1,)
+    assert runs_all(over(with_rules(*taps)), PLAYER) == ["drying_wall", "dig_roots", "cut_wood"] and now.days[PLAYER].on == (0, 1, 2)
+    assert over(with_rules(*taps, on=(0, 3))).economy.days[PLAYER].on == (0, 2)
 
 
 def test_a_rule_that_tapped_takes_a_mix_that_is_the_card_alone_or_gets_one() -> None:

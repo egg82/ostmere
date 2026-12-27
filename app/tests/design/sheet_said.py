@@ -17,7 +17,7 @@ CASES = {"inputs": "inputs", "work_hh": "work_hh", "skill": "skill", "hours_out"
 """A field that may be a list of cases, and the key its value has in one."""
 DRAWN = {"spot": "spot", "caption": "caption", "instead": "spot", "name": "name", "picture": "picture"}
 """The same on a page's record, where one value stays as it is, and a card's `spot`."""
-NUMBERS = {"amount", "work_hh", "hours", "odds", "slots", "seq", "stones", "days", "sized_hh", "cart_days", "by_itself", "least",
+NUMBERS = {"amount", "work_hh", "hours", "odds", "slots", "seq", "stones", "days", "sized_hh", "cart_days", "by_itself", "load", "least",
            "stages", "stage", "order", "upto", "size", "by", "hands", "level"}
 NOTES = {
     "stretch": "hands_per_visit hands_source visits limit tinker starts_with title",
