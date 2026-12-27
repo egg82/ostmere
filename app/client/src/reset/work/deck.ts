@@ -1,6 +1,7 @@
 // The cards of the work page, group by group. Each stands where it stood as the page was opened (slots.ts), comes or goes only
 // with no finger near (shell/press.ts), and the screen holds still as one does (SC22).
 import { scrollPageBy, scrolled } from "../frame/scroll";
+import { lasting } from "../shell/clock";
 import { el, only, rekey, setText } from "../../ui/dom";
 import { GoneLines } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";
@@ -17,6 +18,21 @@ const GROUPS: readonly { group: Group; word: "heading/new" | "heading/projects" 
 ];
 /** Fewer cards than this have no headings (SC22). */
 const HEADED_FROM = 4;
+/** While the player is out: where they are and when they are home, and the job they are on first (SC86). */
+function outSection() {
+  const box = el("section", "work-out"), said = el("p", "away-home"), list = el("ul", "card-list");
+  box.hidden = true;
+  box.append(said, list);
+  return { box, said, list };
+}
+
+function drawOut(ctx: ScreenContext, to: ReturnType<typeof outSection>, view: View, row: HTMLElement | null): void {
+  const card = view.cards.find((c) => c.card === view.away_on), home = card?.back_at ?? card?.ready_at ?? null;
+  to.box.hidden = card === undefined || home === null;
+  if (card && home !== null) setText(to.said, ctx.word("away_home", { where: card.name, t: lasting(home - ctx.now()) }));
+  only(to.list, row ? [row] : []);
+}
+
 function section({ group, word }: (typeof GROUPS)[number]) {
   const box = el("section", word ? `work-group ${group}` : "work-goal");
   const title = el("h2", "group-title");
@@ -27,6 +43,7 @@ function section({ group, word }: (typeof GROUPS)[number]) {
 
 export class Deck {
   private readonly groups = GROUPS.map(section);
+  private readonly out = outSection();
   private readonly slots = new Slots(GROUPS.map((g) => g.group), ["every_day"]);
   private rows = new Map<string, CardRow>();
   private late: number | undefined;
@@ -55,7 +72,7 @@ export class Deck {
     this.lines = new GoneLines(ctx.press, ctx.last.cleared);
   }
 
-  get boxes(): HTMLElement[] { return this.groups.map((g) => g.box); }
+  get boxes(): HTMLElement[] { return [this.out.box, ...this.groups.map((g) => g.box)]; }
   row(card: string): CardRow | undefined {
     if (this.folded.delete(card)) this.again();
     return this.rows.get(card);
@@ -112,8 +129,10 @@ export class Deck {
     for (const id of placed) next.get(id)!.shut();
     // one with no place to keep stands first of what is new
     const loose = Array.from(lines).filter(([id]) => !placed.has(id)).map(([, node]) => node);
+    const out = view.away_on !== null && next.has(view.away_on) ? view.away_on : null;
+    drawOut(ctx, this.out, view, out === null ? null : next.get(out)!.node);
     for (const g of this.groups) {
-      const mine = stand.get(g.group)!, ahead = g.group === "changed" ? loose : [];
+      const mine = stand.get(g.group)!.filter((id) => id !== out), ahead = g.group === "changed" ? loose : [];
       const n = mine.length + ahead.length;
       // the block is in no count
       g.title.replaceChildren(...(g.word ? [ctx.word(g.word), ...(g.group === "every_day" ? [] : [" ", el("span", "group-n", String(n))])] : []));

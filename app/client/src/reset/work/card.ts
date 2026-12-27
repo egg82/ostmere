@@ -134,6 +134,7 @@ export class CardRow {
     this.node.classList.toggle("goal", goal);
     const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can);
     for (const [name, is] of Object.entries(states)) this.node.classList.toggle(name, is);
+    this.node.classList.toggle("needs-home", card.needs_home);
     this.node.classList.toggle("by-mix", hue !== null);
     for (let i = 0; i < HUES; i++) this.node.classList.toggle(hueOf(i), hueOf(i) === hue);
     this.way.draw(card, view);

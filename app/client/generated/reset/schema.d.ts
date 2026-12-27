@@ -564,6 +564,11 @@ export interface components {
             /** @description Why the rule that is to fill it sends nobody, as the page's own words name it. */
             unfilled: components["schemas"]["Unfilled"] | null;
             /**
+             * Needs Home
+             * @description It needs the player, who is out: it is dimmed and gives no reason of its own (SC86).
+             */
+            needs_home: boolean;
+            /**
              * All Day
              * @description It has the player's whole day: the strip stands with its time and its bar (SC78).
              */
@@ -3249,6 +3254,8 @@ export interface components {
             screens: components["schemas"]["Screen"][];
             /** @description Null: the opening is over, and all of it is open. */
             opened: components["schemas"]["Opened"] | null;
+            /** @description The job the player is out on, which the top of Tasks says (SC86). Null: they are in town. */
+            away_on: components["schemas"]["Id"] | null;
             /**
              * Stop Lesson
              * @description Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43).

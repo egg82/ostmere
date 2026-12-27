@@ -168,6 +168,8 @@ class CardView:
     """An everyday job's bar (show/tasks/fill.py)."""
     all_day: bool = False
     """It has the player's whole day (EN105)."""
+    needs_home: bool = False
+    """It needs the player, who is out (SC86)."""
     unmet_need: str | None = None
     """The first unmet need of the next stage that has words."""
     unmet_link: Link | None = None

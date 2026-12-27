@@ -123,6 +123,7 @@
     "one_place": false,
     "every_job": false,
     "unfilled": null,
+    "needs_home": false,
     "all_day": false,
     "nobody_on": false,
     "no_room": false,
@@ -219,6 +220,7 @@
     "one_place": false,
     "every_job": false,
     "unfilled": null,
+    "needs_home": false,
     "all_day": false,
     "nobody_on": false,
     "no_room": false,
@@ -315,6 +317,7 @@
     "one_place": false,
     "every_job": false,
     "unfilled": null,
+    "needs_home": false,
     "all_day": false,
     "nobody_on": false,
     "no_room": false,
@@ -1294,6 +1297,7 @@
    }
   ],
   "opened": null,
+  "away_on": null,
   "stop_lesson": false,
   "own_words": [
    {
@@ -1839,6 +1843,10 @@
    {
     "word": "ran_out_all",
     "text": "Nothing left for: {card}. Your mix has nothing to do now."
+   },
+   {
+    "word": "away_home",
+    "text": "{where}, home in {t}"
    },
    {
     "word": "picked_next",
