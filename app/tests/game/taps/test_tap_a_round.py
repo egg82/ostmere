@@ -40,13 +40,12 @@ def made(whole: Catalogue) -> Catalogue:
 
 @pytest.fixture(scope="module")
 def town(made: Catalogue) -> Save:
-    """Just past the opening and the short first rounds (863), with a mix of three jobs on, room for whatever is made and something of all that is taken."""
+    """Just past the opening, with a mix of three jobs on, room for whatever is made and something of all that is taken."""
     save = past_opening(new_save(made, 1, 6 * HOUR), made)
     work = [made.cards[CardId(c)].standing for c in LINES]
     stores = {**save.economy.stores, **{s: put(0, save.economy.time) for w in work if w for s, _ in w.makes}}
     stores |= {s: put(6 * ONE, save.economy.time) for w in work if w for s, _ in w.takes} | {StoreId("damp_wood"): put(30 * ONE, save.economy.time)}
-    done = {f"by_hand:{card}": 4 for card in (*LINES, *JOBS, *LATE)}
-    save = replace(save, economy=replace(save.economy, stores=stores, tallies={**save.economy.tallies, **done}))
+    save = replace(save, economy=replace(save.economy, stores=stores))
     parts = tuple(CardShare(CardId(c), 3333) for c in ("cut_wood", "scavenge", "dig_roots"))
     return did(did(save, made, SaveMix(MIX, parts, "m")), made, RunMix(PLAYER, MIX))
 

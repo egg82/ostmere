@@ -34,9 +34,8 @@ def row(shown: View, store: str) -> StoreView:
 
 @pytest.fixture(scope="module")
 def cutting(offered: Save, made: Catalogue) -> Save:
-    """There is room for what the jobs bring and for what the wall dries, and the short first rounds (863) are behind."""
-    past = replace(offered, economy=replace(offered.economy, tallies={**offered.economy.tallies, f"by_hand:{CUT}": 4}))
-    return later(holding(holding(holding(past, "damp_wood", 12.25), "dry_wood", 1.5), "meat", 7.25), made, 1)
+    """There is room for what the jobs bring and for what the wall dries."""
+    return later(holding(holding(holding(offered, "damp_wood", 12.25), "dry_wood", 1.5), "meat", 7.25), made, 1)
 
 
 @pytest.fixture(scope="module")

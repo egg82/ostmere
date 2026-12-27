@@ -9,7 +9,7 @@ from ...design.cards import Card
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
-from ..cardlife.run_in import steps
+from ..cardlife.stage_steps import steps
 from ..cards import state_of, work_of
 from ..hands.days import begun, one_off
 from ..stages import started_once, takes_hands, under_way
