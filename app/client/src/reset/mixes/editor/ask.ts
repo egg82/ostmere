@@ -54,8 +54,10 @@ export function askSheet(ctx: ScreenContext, on: SheetHooks): Sheet {
     node,
     draw: (asking, unanswered, refused) => {
       const opening = shown !== (asking?.kind ?? null);
+      const closing = !asking && shown !== null;
       shown = asking?.kind ?? null;
       node.hidden = asking === null;
+      if (closing) node.dispatchEvent(new Event("close"));   // as a dialog says it: what waits for the page comes back (talk/notes.ts)
       if (!asking) return;
       const more = asking.kind === "more";
       field.hidden = !more;

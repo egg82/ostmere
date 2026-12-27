@@ -26,6 +26,7 @@ export function popup(root: HTMLElement, handle: HTMLElement, panel: HTMLElement
     document.removeEventListener("click", elsewhere, true);
     document.removeEventListener("focusin", elsewhere, true);
     back.set(false);
+    document.body.dispatchEvent(new Event("close"));   // as a dialog says it: what waits for the page comes back (talk/notes.ts)
   }
   function show(): void {
     open = true;
