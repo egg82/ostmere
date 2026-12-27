@@ -2604,6 +2604,11 @@
             "title": "Claims",
             "type": "array"
           },
+          "stands_idle": {
+            "description": "Nothing can run in the mix that the player set, so whoever's day it is stands idle. False too for one that was emptied.",
+            "title": "Stands Idle",
+            "type": "boolean"
+          },
           "crew_has": {
             "anyOf": [
               {
@@ -2729,6 +2734,7 @@
           "job_parts",
           "line_waits",
           "claims",
+          "stands_idle",
           "crew_has",
           "mix_has",
           "job_has",
@@ -5202,6 +5208,11 @@
               }
             ],
             "description": "The card that they are on. Null: on none that may be named."
+          },
+          "stands_idle": {
+            "description": "Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied.",
+            "title": "Stands Idle",
+            "type": "boolean"
           }
         },
         "required": [
@@ -5212,7 +5223,8 @@
           "at_place",
           "doing",
           "kept",
-          "card"
+          "card",
+          "stands_idle"
         ],
         "title": "Person",
         "type": "object"

@@ -20,7 +20,7 @@ from ..cards import all_day, is_open, state_of
 from ..limits.pot import NO_MEAL, gets
 from .claims import after_claims, parts_of
 from .line_runs import held_line
-from .mixes import Shares, idle_by_choice, retired, runs, set_by_player, shares_now, shares_of
+from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
 from .pace import fit
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..skills.pupils import pupil
@@ -196,8 +196,7 @@ class Folk:
         own, work = self._that_can(mine, {*open_, *theirs}), self.work_of(crew) if crew else ()
         if work and crew and not mine and not idle and (also := rounds(self.town, who, self.own(who))):
             work = self.work_of(crew, also)
-        keeps = who == PLAYER or idle or any(whose and set_by_player(self.town, whose) for whose in (who, crew))
-        return (*alike(firsts(self.town, who, self.own(who))), *work, *own, *(() if keeps else alike(open_)))
+        return (*alike(firsts(self.town, who, self.own(who))), *work, *own, *(() if who == PLAYER or idle or keeps_to_mix(self.town, who, crew) else alike(open_)))
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""

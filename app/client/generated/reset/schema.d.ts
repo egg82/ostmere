@@ -879,6 +879,11 @@ export interface components {
              * @description On somebody else's day, the claims beside `job` or `job_parts`.
              */
             claims: components["schemas"]["Claim"][];
+            /**
+             * Stands Idle
+             * @description Nothing can run in the mix that the player set, so whoever's day it is stands idle. False too for one that was emptied.
+             */
+            stands_idle: boolean;
             /** @description The crew of several that has them while their own mix gets no hours. It may have no row of its own. */
             crew_has: components["schemas"]["Id"] | null;
             /**
@@ -1834,6 +1839,11 @@ export interface components {
             kept: components["schemas"]["Words"] | null;
             /** @description The card that they are on. Null: on none that may be named. */
             card: components["schemas"]["Id"] | null;
+            /**
+             * Stands Idle
+             * @description Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied.
+             */
+            stands_idle: boolean;
         };
         /**
          * Pick

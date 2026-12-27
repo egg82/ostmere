@@ -165,6 +165,8 @@ class DayView:
     """Of a crew of several: its lines that a store holds, each with what it is short of (823)."""
     jobs_over: tuple[int, ...] = ()
     """The positions in `rules` of those whose job is over for good."""
+    idle: bool = False
+    """Nothing in the mix that the player set can run (SC72): of a crew of several, for everybody in it."""
 
 
 @dataclass(frozen=True)
