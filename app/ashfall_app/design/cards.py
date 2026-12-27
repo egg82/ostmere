@@ -126,6 +126,8 @@ class Standing:
     says_left: SaysLeft | None = None
     out_of: StoreId | None = None
     """The count that the first thing in `makes` is carried out of, one for one (`Catalogue.heaps`)."""
+    load: Fraction | None = None
+    """How many of the first thing it takes are laid at a time. None: it isn't started by loads."""
 
 
 @dataclass(frozen=True)
