@@ -292,6 +292,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   Whoever leads is the player if they went, or else the first of those sent, in the order of `from`.
   `waits` is a condition: while it holds, nobody goes until the player sends somebody. After that the town sends `if_empty`,
   as many of them as there are slots, the first named first.
+  A job that takes something from the stores has `waits`, unless an answer of the player's picked it: nobody spends what the player has without being told to. One that was picked, or that takes nothing, has none, and whoever does it goes by themselves.
   A card with `outcomes` waits until the player sends somebody, unless its text says that somebody goes anyway.
   A job somebody has gone on isn't closed when its `when` stops holding. An answer that turns one job into another does close it where it stands, and whoever was on it is free.
 - One person has one job at a time. Whoever is out on an unfinished job can't be sent on another, and somebody a setting names for a job counts as being on it. A state that works out who does something, such as `mouth_by`, passes over whoever is out on a job, and for a job it is read once, as the job starts. A condition such as `john_is=town` still holds while John is out on one. (`play` and `check` don't enforce this.)
