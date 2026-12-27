@@ -44,6 +44,18 @@ export interface TownPart {
   /** There is a move to take back on this one. */
   moved(owner: string): boolean;
   takeBack(owner: string): void;
+  /** The moves to take back are dropped. */
+  forget(): void;
+}
+
+function personTile(id: string, press: (id: string) => void) {
+  const li = el("li", "could-go"), tap = el("button", "candidate"), words = el("span", "person-words"), name = el("span", "person-name");
+  tap.type = "button";
+  tap.dataset["who"] = id;
+  words.append(name);
+  tap.addEventListener("click", () => { press(id); });
+  li.append(tap);
+  return { node: li, tap, words, name };
 }
 
 /** `send` calls `done` once the move is made, and ends when nothing more will come of it. */
@@ -51,7 +63,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
   const node = el("section", "mt-who"), title = el("h2", "part-title"), list = el("ul", "could-go-list");
   const back = new Map<string, Move[]>();
   let now: { view: View; day: Day } | null = null;
-  let tiles = new Map<string, ReturnType<typeof tile>>();
+  let tiles = new Map<string, ReturnType<typeof personTile>>();
   node.append(title, list);
 
   const waiting: { id: string; owner: string }[] = [];
@@ -91,16 +103,6 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
     return done;
   }
 
-  function tile(id: string) {
-    const li = el("li", "could-go"), tap = el("button", "candidate"), words = el("span", "person-words"), name = el("span", "person-name");
-    tap.type = "button";
-    tap.dataset["who"] = id;
-    words.append(name);
-    tap.addEventListener("click", () => { void press(id); });
-    li.append(tap);
-    return { node: li, tap, words, name };
-  }
-
   return {
     node,
     draw: (view, day) => {
@@ -109,7 +111,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
       now = { view, day };
       setText(title, ctx.word("heading/who_is_on"));
       const people = view.people.filter((p) => p.can_go.length > 0);
-      tiles = keyed(list, people, (p) => p.person, tiles, (p) => tile(p.person));
+      tiles = keyed(list, people, (p) => p.person, tiles, (p) => personTile(p.person, (id) => { void press(id); }));
       for (const p of people) {
         const t = tiles.get(p.person)!;
         if (!t.tap.firstChild) t.tap.append(el("span", "person-box"), face(ctx.art, p.person, p.face, p.name), t.words);
@@ -125,5 +127,6 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
       const move = back.get(owner)?.at(-1);
       if (move) void send(move, () => { back.get(owner)!.pop(); });
     },
+    forget: () => { back.clear(); },
   };
 }
