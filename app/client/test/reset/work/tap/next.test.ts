@@ -37,7 +37,7 @@ for (const id of ["x4", "x5", "x6"]) {
 
 // the opened card's button does what a tap on the row does, and says so
 row(p, "x2").querySelector(".card-more")!.click();
-assert.equal(start("x2"), "When ready");
+assert.equal(start("x2"), "Add to Next");
 sheet(p, "x2").querySelector(".card-start .main-button")!.click();
 await new Promise((go) => { setTimeout(go, 5); });
 assert.deepEqual(sent(), [{ kind: "set_queue", queue: [...kept, { kind: "tap", card: "x2", until_stages: 1 }], tapped: false }]);

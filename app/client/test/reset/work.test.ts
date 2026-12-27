@@ -23,7 +23,7 @@ assert.deepEqual(p.root.querySelectorAll(".work-page .new-dot .heard-only").map(
 assert.ok(tab(p, "work").textContent.startsWith("Tasks1"));
 
 p = await page(["thirty_cards"]);
-assert.deepEqual(groups(p), [2, 8, 18]);
+assert.deepEqual(groups(p), [2, 26]);
 assert.equal(p.root.querySelectorAll(".card-more").some((h) => h.dataset["card"] === "c28"), false, "a standing card is on its place's page");
 assert.deepEqual(p.root.querySelectorAll(".to-place").map((n) => n.textContent), ["The mill at Farthing Bottom Work that goes on here: 2"]);
 const fact = (id: string): string => `${card(p, id).querySelector(".card-needs")!.textContent}|${card(p, id).querySelector(".card-foot")!.textContent}`;
@@ -66,7 +66,7 @@ assert.deepEqual(card(p, "c04").querySelectorAll(".price-title, .price-name").ma
 
 // opened is looked at, at once; the mark stays while the player is on the page, and one that was only seen is told on leaving
 assert.deepEqual(p.server.looked, ["c01"]);
-assert.deepEqual(groups(p), [2, 8, 18]);
+assert.deepEqual(groups(p), [2, 26]);
 watching.at(-1)!.sees(head(p, "c00"));
 watching.at(-1)!.sees(head(p, "c02"));
 assert.deepEqual(p.server.looked, ["c01"]);

@@ -1416,12 +1416,16 @@
     "text": "Under way"
    },
    {
-    "word": "heading/could_start",
-    "text": "Could be started"
+    "word": "heading/projects",
+    "text": "Projects"
    },
    {
     "word": "ready_in",
     "text": "About {t} left"
+   },
+   {
+    "word": "enough_in",
+    "text": "enough in {d}"
    },
    {
     "word": "goes_in",
