@@ -9,10 +9,10 @@ from ...design.cards import Standing
 from ...design.parts.town_needs import StoreEmpty
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..needs.town import counting, felt
+from ..hands.claims import after_claims
 from ..shares import NONE, WHOLE, Part, alike, without
 from ..stores import MEALS, Town, amount_in, cap, is_out, mouths
-from .claims import after_claims
+from .town import counting, felt
 
 type Plans = tuple[Mapping[CardId, Fraction], ...]
 LACKS = "meal_lacks:"

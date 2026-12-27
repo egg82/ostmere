@@ -17,7 +17,7 @@ from ..cardlife.own_jobs import firsts, makers, rounds
 from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from .claims import parts_of
-from .food_first import food_first, parted, rests
+from ..needs.food_first import food_first, parted, rests
 from .line_runs import held_line
 from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
 from .pace import fit
@@ -188,9 +188,13 @@ class Folk:
         own, work = self._that_can(mine, {*open_, *theirs}), self.work_of(crew) if crew else ()
         if work and crew and not mine and not idle and (also := rounds(self.town, who, self.own(who))):
             work = self.work_of(crew, also)
-        made = alike(makers(self.town, who, lambda named: self._is(named, who), (*open_, *theirs))) if (unset := who != PLAYER and not idle and not keeps_to_mix(self.town, who, crew)) else ()
+        unset = who != PLAYER and not idle and not keeps_to_mix(self.town, who, crew)
+        made = alike(self._makers(who, (*open_, *theirs))) if unset else ()
         food = food_first(self.town, (*open_, *theirs)) if self.mix_unset(who) else ()
-        return (*alike(firsts(self.town, who, self.own(who))), *food, *made, *work, *own, *(alike(open_) if unset else ()))
+        return (*alike(firsts(self.town, who, self.own(who))), *made, *food, *work, *own, *(alike(open_) if unset else ()))
+
+    def _makers(self, who: PersonId, could: tuple[CardId, ...]) -> tuple[CardId, ...]:
+        return makers(self.town, who, lambda named: self._is(named, who), could)
 
     def mix_unset(self, who: PersonId) -> bool:
         """The mix they are on isn't one that the player set, as EN81 has it, and no job has their whole day."""
@@ -200,8 +204,8 @@ class Folk:
         return not keeps_to_mix(self.town, who, crew) and all(runs(self.town, whose).card is None for whose in (who, crew) if whose)
 
     def rest_of(self, who: PersonId, day: tuple[Shares, ...]) -> Shares:
-        """The part of a tired town's rest in a mix that nobody has set, equal to that of each other job in it. A job of their own goes before it."""
-        if not self.mix_unset(who) or firsts(self.town, who, self.own(who)) or not (rest := rests(self.town, self.for_all)):
+        """The part of a tired town's rest in a mix that nobody has set, equal to that of each other job in it. A job of their own, and a store it waits for, go before it."""
+        if not self.mix_unset(who) or not (rest := rests(self.town, self.for_all)) or firsts(self.town, who, self.own(who)) or self._makers(who, tuple(card.id for card in self.open)):
             return {}
         mix = (self.work_of(crew) if (crew := self.crew_of.get(who)) else ()) or self._that_can(shares_now(self.town, who), {card.id for card in self.open})
         jobs = {*rest, *(mix or alike((*self.for_all, *self.own(who))))[0]}

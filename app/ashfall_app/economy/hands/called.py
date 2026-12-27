@@ -19,7 +19,7 @@ from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRu
 from ..stores import Town
 from .by_share import lent
 from .cut_in import begin, tap_it
-from . import food_first
+from ..needs import food_first
 from .days import one_off, only
 from .heads import away, tappable
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,

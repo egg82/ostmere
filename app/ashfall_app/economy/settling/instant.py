@@ -10,7 +10,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.state import Pause
 from ...engine.core.units import QUANTITY_SCALE
 from ..cards import state_of
-from ..hands.food_first import LACKS, lacking
+from ..needs.food_first import LACKS, lacking
 from ..hands.mixes import latched, ruled
 from ..limits import cellar
 from ..limits.levels import kept
