@@ -322,6 +322,3 @@
 {"id": "need_why_roots", "kind": "state", "text": "There are no roots left to eat.", "where": "hungry, opened, under Why, before the pot; leads to roots on Stores", "serves": "SC83", "from": "new"}
 {"id": "need_why_meals", "kind": "state", "text": "There are no meals left.", "where": "hungry, opened, under Why, once the pot hangs; leads to meals on Stores", "serves": "SC83", "from": "new"}
 {"id": "need_why_tired", "kind": "state", "text": "Everybody has about {h} hours of work to rest off.", "where": "tired, opened, under Why; {h} is what the pool is short of, for each pair of hands, rounded up; a 1 says hour", "serves": "SC83", "from": "new"}
-{"id": "need_why_lag", "kind": "state", "text": "There isn't enough to eat for everybody yet.", "where": "hungry, opened, under Why, while the store has something again and the need is still on; leads to the store it is about", "serves": "SC83", "from": "new"}
-{"id": "need_why_hungry_first", "kind": "state", "text": "You haven't had enough to eat.", "where": "the opening's hungry, opened, under Why; leads nowhere", "serves": "SC83", "from": "new"}
-{"id": "need_why_tired_first", "kind": "state", "text": "You've been on your feet too long without a rest.", "where": "the opening's tired, opened, under Why; leads nowhere", "serves": "SC83", "from": "new"}
