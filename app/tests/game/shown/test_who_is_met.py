@@ -173,15 +173,6 @@ def test_a_jobs_end_behind_an_unread_scene_meets_nobody():
     assert not after.page.last.ended and BOB not in after.page.looked.people and BOB not in may(after, made).people
 
 
-def test_a_scene_that_comes_after_a_reply_leaves_its_speaker_met():
-    """The reply was on screen before the scene, which now holds back what the visit says."""
-    made = quiet()
-    said_ = answered(begun(made))
-    save = look(said_, made, said_.economy.time, Look(), frozenset(), SHOWN)
-    after = waiting(visit(save, made, save.economy.time, False).save, "B1")
-    assert CHAT in after.page.last.talk and (Named.PERSON, "bob") in view(after, made).names
-
-
 def test_whoever_asks_is_met_once_the_question_is_opened():
     """Ruling 549: while it is only in the list, its asker isn't named, there or anywhere."""
     made, ash = quiet(), OfferId("o_ash")

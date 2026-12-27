@@ -20,9 +20,6 @@ from tests.game.shown.test_people_listed import DIG, SAW, WALK, game
 from tests.game.shown.test_view_small import begun
 
 A, B = MixId("a"), MixId("b")
-HALF = 5_000
-
-
 @cache
 def made() -> Catalogue:
     small = game(DIG, SAW, WALK)
