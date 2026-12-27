@@ -98,7 +98,7 @@
       "work_one": null,
       "blocked": null,
       "stands": true,
-      "picks": false
+      "picks_job": false
      },
      {
       "answer": "a8",
@@ -115,7 +115,7 @@
       "work_one": null,
       "blocked": null,
       "stands": false,
-      "picks": false
+      "picks_job": false
      }
     ],
     "told": "Somebody will remember what you say.",

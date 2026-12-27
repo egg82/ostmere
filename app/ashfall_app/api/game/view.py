@@ -5,7 +5,8 @@ from .day.days import Day, DayBar, Mix, OrderRows, PartyChoice, RuleNeed
 from .next.rows import QueueRow
 from .picture import MapSheet, Person, Picture, Place, Sound
 from .words import BookMarks, End, Ended, HomeLine, Line, Note, Scene, TalkLine
-from .work import Card, Changeable, Question
+from .questions import Changeable, Question
+from .work import Card
 
 
 class Word(Wire):

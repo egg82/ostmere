@@ -1009,9 +1009,9 @@
             "title": "Stands",
             "type": "boolean"
           },
-          "picks": {
+          "picks_job": {
             "description": "It picks a job, which goes to the top of Next (SC81).",
-            "title": "Picks",
+            "title": "Picks Job",
             "type": "boolean"
           }
         },
@@ -1025,7 +1025,7 @@
           "work_one",
           "blocked",
           "stands",
-          "picks"
+          "picks_job"
         ],
         "title": "Answer",
         "type": "object"

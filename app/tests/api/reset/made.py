@@ -5,7 +5,7 @@ from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 
-from ashfall_app.api.game import answers as r, around as a, picture as p, words as w, work as k
+from ashfall_app.api.game import answers as r, around as a, picture as p, questions as qs, words as w, work as k
 from ashfall_app.api.game.day import days as d
 from ashfall_app.api.game.next import rows as q
 from ashfall_app.api.game.base import Motion, Thing, Wire
@@ -122,15 +122,15 @@ def questions(have: float = 40, soon: bool = False) -> r.Shown:
         ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, have)],
                        blocked=k.Block(reason=None, short=[amount(0, 4 - have)], unmet=[], halves=[], waits_for=[], unfelt=None) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
                 answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work", work_one="hour of work")], None, False),
-        ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
+        ("q2", [answer(i, f"Plan {i}", "x", sections=[qs.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
          "The mill can't open until this is settled.", False),
         ("q3", [answer(7, "Yes", "She can have the biscuits.", stands=True), answer(8, "No", "They're for the painters.")], None, True)]
     return view(
-        questions=[k.Question(question=q, asks=[PEOPLE[i]], place=TOWN.id, paragraphs=["What colour, then?", LONG] if i else ["What colour?"],
+        questions=[qs.Question(question=q, asks=[PEOPLE[i]], place=TOWN.id, paragraphs=["What colour, then?", LONG] if i else ["What colour?"],
                               answers=given, told="Somebody will remember what you say.", asked_days=3 - i, new=i == 2,
                               again=again, holds=holds, soon=soon and i == 0, links=[link(LinkTo.PLACE, MILL, "the mill")] if i else [])
                    for i, (q, given, holds, again) in enumerate(asked)],
-        changeable=[k.Changeable(question="q4", place=MILL.id, person=who, paragraphs=["Who keeps the key to the paint shed?"],
+        changeable=[qs.Changeable(question="q4", place=MILL.id, person=who, paragraphs=["Who keeps the key to the paint shed?"],
                                  answers=[answer(9, "Orla", "She has it now.", stands=True),
                                           answer(10, "Nobody", "Leave it on the hook.", cost=[price(0, 2, 40)])],
                                  told="She'll notice.", row_line="The paint shed key",

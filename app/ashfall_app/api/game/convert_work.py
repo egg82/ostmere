@@ -8,7 +8,7 @@ from ...game.actions import Refusal, Why
 from ...economy.steps import Odds
 from ...game.views.choices import AnswerView, Asked, CardView, Hour, Party, QuestionView
 from ...game.work import WORK, Named, SettingView
-from . import work
+from . import questions, work
 from .convert_words import hurts, link
 from .names import Names
 
@@ -38,17 +38,17 @@ def _kept(n: Names, r: Refusal) -> str:
     return n(Named.KEEPS, r.people[0][1] if r.people else r.why.value)
 
 
-def answers(n: Names, q: QuestionView) -> list[work.Answer]:
+def answers(n: Names, q: QuestionView) -> list[questions.Answer]:
     """All but one that can't be picked, doesn't stand and has no reason to show: that one isn't on screen (SC18)."""
     out = [_answer(n, a) for a in q.answers]
     return [a for a in out if a.blocked is None or a.stands or a.blocked.reason is not None or a.blocked.short]
 
 
-def _answer(n: Names, a: AnswerView) -> work.Answer:
-    return work.Answer(
-        answer=a.answer, button=a.lines[0], sections=[work.Section(heading=h, text=t) for h, t in a.sections],
+def _answer(n: Names, a: AnswerView) -> questions.Answer:
+    return questions.Answer(
+        answer=a.answer, button=a.lines[0], sections=[questions.Section(heading=h, text=t) for h, t in a.sections],
         cost=priced(n, a.cost), cost_work=a.hours,
-        work_name=n(Named.STORE, WORK) if a.hours else None, work_one=n.maybe(Named.ONE_OF, WORK) if a.hours else None, blocked=block(n, a.refusal), stands=a.stands, picks=a.picks,
+        work_name=n(Named.STORE, WORK) if a.hours else None, work_one=n.maybe(Named.ONE_OF, WORK) if a.hours else None, blocked=block(n, a.refusal), stands=a.stands, picks_job=a.picks,
     )
 
 

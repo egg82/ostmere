@@ -6,7 +6,7 @@ from ...game.actions import OrderList
 from ...game.screen import View
 from ...game.told import FeltOutView, FeltView, SeasonView
 from ...game.work import REST, TURNED_AWAY, Named
-from . import around, view, work
+from . import around, questions, view
 from .day import days
 from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row, tap_rule
@@ -68,21 +68,21 @@ def landings(n: Names, rows: Iterable[Landing]) -> list[around.Landing]:
                            short_of=None if x.short_of is None else n.thing(Named.STORE, x.short_of)) for x in rows]
 
 
-def _questions(n: Names, v: View) -> list[work.Question]:
+def _questions(n: Names, v: View) -> list[questions.Question]:
     asked = sorted((q for q in v.questions if not q.change), key=lambda q: -q.asked_days)
-    return [work.Question(
+    return [questions.Question(
         question=q.question, asks=n.things(Named.PERSON, q.asks), place=q.place, paragraphs=list(q.lines), answers=answers(n, q),
         told=q.told, asked_days=q.asked_days, new=q.new, again=q.again, holds=q.holds,
         soon=q.soon and not q.again and q.holds is None, links=[link(k) for k in q.links],
     ) for q in asked]
 
 
-def _changeable(n: Names, v: View) -> list[work.Changeable]:
-    out: list[work.Changeable] = []
+def _changeable(n: Names, v: View) -> list[questions.Changeable]:
+    out: list[questions.Changeable] = []
     for q in v.questions:
         if not q.change:
             continue
-        out.append(work.Changeable(question=q.question, place=q.place, person=q.about, paragraphs=list(q.lines),
+        out.append(questions.Changeable(question=q.question, place=q.place, person=q.about, paragraphs=list(q.lines),
                                    answers=answers(n, q), told=q.told, row_line=q.row_line or "", in_full=list(q.in_full)))
     return out
 

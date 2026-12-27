@@ -1,6 +1,6 @@
 """Pieces of the made-up payloads (made.py). Nothing here is from the sheets: the people, places and words are invented for the
 screens to be tried on, and one id is never a name."""
-from ashfall_app.api.game import around as a, picture as p, words as w, work as k
+from ashfall_app.api.game import around as a, picture as p, questions as qs, words as w, work as k
 from ashfall_app.api.game.day import days as d
 from ashfall_app.api.game.base import Amount, Motion, Price, Progress, Thing
 from ashfall_app.engine.core.units import QUANTITY_SCALE as Q
@@ -94,10 +94,10 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
     return made.model_copy(update={"progress": Progress(since=NOW, done_ms=whole - left, gain_ms=1000, whole_ms=whole)})
 
 
-def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
-    base = {"answer": f"a{i}", "button": button, "sections": [k.Section(heading=None, text=text)], "cost": [], "cost_work": 0, "work_name": None, "work_one": None,
-            "blocked": None, "stands": False, "picks": False}
-    return k.Answer.model_validate({**base, **over})
+def answer(i: int, button: str, text: str, **over: object) -> qs.Answer:
+    base = {"answer": f"a{i}", "button": button, "sections": [qs.Section(heading=None, text=text)], "cost": [], "cost_work": 0, "work_name": None, "work_one": None,
+            "blocked": None, "stands": False, "picks_job": False}
+    return qs.Answer.model_validate({**base, **over})
 
 
 def day(i: int, crew: bool = False, **over: object) -> d.Day:

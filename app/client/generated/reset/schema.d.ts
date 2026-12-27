@@ -278,10 +278,10 @@ export interface components {
              */
             stands: boolean;
             /**
-             * Picks
+             * Picks Job
              * @description It picks a job, which goes to the top of Next (SC81).
              */
-            picks: boolean;
+            picks_job: boolean;
         };
         /**
          * AnswerQuestion

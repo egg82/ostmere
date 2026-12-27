@@ -82,7 +82,7 @@ def _left(town: Town) -> Economy:
     for n in reversed(range(len(counted_off))):
         counted_off = _stage_off(town, counted_off, n)
     queue = tuple(entry for entry in counted_off if not _gone(town, entry))
-    unstarted = {PICKED_GONE + e.card: 1 for e in counted_off if _gone(town, e) and _unstarted(town, e)}
+    unstarted = {PICKED_GONE + e.card: 1 for e in counted_off if isinstance(e, QueuedTap) and _gone(town, e) and _unstarted(town, e)}
     while (head := controlling(_queued(town, queue))) and isinstance(head, QueuedMix) and is_there(town, head.until):
         n = queue.index(head)
         queue = (*queue[:n], *queue[n + 1:])
