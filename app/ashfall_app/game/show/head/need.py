@@ -5,7 +5,7 @@ from dataclasses import replace
 
 from ....design.effects import StoreTarget
 from ....design.ids import EffectId, StateId
-from ....design.opening.needs import Need
+from ....design.opening.needs import Need, Tone
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ....economy.limits.held import gone_out
 from ....economy.needs.cures import opened
@@ -27,7 +27,7 @@ def opened_up(d: Desk, felt: tuple[FeltView, ...], jobs: tuple[RuleNeedView, ...
     for one in felt:
         need, cards, entry = needs[one.state], helps[one.state], town.get(one.state)
         behind = _behind(d, need, entry)
-        why = _why(d, one.state, need, entry) if entry else _why_opening(one, behind)
+        why = _why(d, one.state, need, entry) if entry else _why_opening(d, one, behind)
         new = TapRule(NeedIs(one.state), cards[0]) if ruled and cards else None
         out.append(replace(one, brought=why, helps=cards, waiting=_waiting(rules, one.state, behind), new_rule=new))
     return tuple(out)
@@ -51,7 +51,7 @@ def _behind(d: Desk, need: Need | TownNeed, entry: NeedOn | None) -> StoreId | N
 
 
 def _why(d: Desk, state: StateId, need: Need | TownNeed, entry: NeedOn) -> FeltOutView | None:
-    """None where what brought it on is no longer so: the sheets have no words for that."""
+    """None where what brought it on is no longer so and the sheets have no words for that."""
     said = d.words.own
     match entry.brought:
         case FiresOut(of=of):
@@ -59,7 +59,7 @@ def _why(d: Desk, state: StateId, need: Need | TownNeed, entry: NeedOn) -> FeltO
             what = _joined([said[f"state:{rate.out_as}"] for rate in rates if rate.out_as])
             return _leads(said["state:need_why_cold"].replace("{what}", what), DRY_WOOD) if what else None
         case StoreEmpty(store):
-            return None if amount_in(d.at.town.economy, store) else _leads(said[f"state:need_why_{store}"], store)
+            return _leads(said["state:need_why_lag" if amount_in(d.at.town.economy, store) else f"state:need_why_{store}"], store)
         case WorkedOut(hours):
             assert isinstance(need, TownNeed) and need.id == state
             short = math.ceil(hours * (RESTED - has_left(d.at.town, need)) / RESTED)
@@ -69,9 +69,11 @@ def _why(d: Desk, state: StateId, need: Need | TownNeed, entry: NeedOn) -> FeltO
             return FeltOutView(text.replace("{h}", str(short)), None)
 
 
-def _why_opening(one: FeltView, behind: StoreId | None) -> FeltOutView | None:
-    """Of the opening's needs only one with a fire that is out has a word for it, the chip's own line."""
-    return _leads(one.need_out.text, behind) if one.need_out and behind else None
+def _why_opening(d: Desk, one: FeltView, behind: StoreId | None) -> FeltOutView | None:
+    """Cold says the chip's own line about its fire. The others have a line that leads nowhere."""
+    if one.tone == Tone.COLD:
+        return _leads(one.need_out.text, behind) if one.need_out and behind else None
+    return FeltOutView(d.words.own[f"state:need_why_{one.tone}_first"], None)
 
 
 def _leads(text: str, store: StoreId) -> FeltOutView:
