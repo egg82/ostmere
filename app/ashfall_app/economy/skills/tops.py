@@ -7,7 +7,7 @@ from itertools import accumulate
 
 from ...design.cards import Card
 from ...design.conditions import Facts
-from ...design.effects import Effect, On, SkillTarget, Top
+from ...design.effects import CardTarget, Effect, On, SkillTarget, Top
 from ...design.evaluate import first
 from ...design.ids import EffectId
 from ...engine.core.ids import SkillId
@@ -93,7 +93,21 @@ def speed(learned: Learned, effects: Mapping[EffectId, Effect]) -> Fraction:
     return FASTER ** sum(_quickens(_ById(effects), learned.lifts)[:reach(learned, effects).level - learned.old])
 
 
+SLOWED = (EffectId("ii-7/r_traces_off"),)
+"""The rates on a card's speed that are done. The other cards' wait."""
+
+
+def slowed(card: Card, facts: Facts, effects: Mapping[EffectId, Effect]) -> Fraction:
+    """Times the card's pace by those, hands on it and time away alike."""
+    by = Fraction(1)
+    for name in SLOWED:
+        if (effect := effects.get(name)) and CardTarget(card.id) in effect.reaches and facts.holds(effect.when):
+            assert isinstance(effect.amount, Fraction)
+            by *= effect.amount
+    return by
+
+
 def faster(card: Card, facts: Facts, skills: Mapping[SkillId, Learned], effects: Mapping[EffectId, Effect]) -> Fraction:
-    """What the level of the card's skill makes an hour on it worth (EN60). A lesson takes as long at any level."""
+    """What an hour on it is worth, by the level of its skill (EN60) and the rates on its speed. A lesson takes as long at any level."""
     skill = None if card.lesson else first(card.skill, facts.holds)
-    return speed(skills.get(skill, NEW), effects) if skill else Fraction(1)
+    return slowed(card, facts, effects) * (speed(skills.get(skill, NEW), effects) if skill else 1)

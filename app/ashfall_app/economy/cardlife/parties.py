@@ -1,4 +1,5 @@
 """Who goes out on a card, who can't and why, and how long they are gone (EN41, EN42, EN43, EN46, EN106)."""
+import math
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from enum import Enum
@@ -12,7 +13,9 @@ from ...design.conditions import Fact
 from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
+from ...engine.core.units import RATE_SCALE
 from ..cards import base, leaves_out, set_now, state_of
+from ..skills.tops import slowed
 from ..stages import goes_again, only_read, price
 from ..state import Economy, Trip
 from ..stores import Town, acts, number_of
@@ -213,6 +216,21 @@ def lasts_now(town: Town, card: Card, trip: Trip) -> int | None:
         return 0
     whole = with_rates(town, card, trip.back_at - trip.left_at)
     return whole * (stage + 1) // stages - whole * stage // stages
+
+
+def repaced(town: Town) -> Economy:
+    """A party that is out on a job whose speed has changed goes on from where it is, at the new pace. The rate of its work is
+    the pace its end was last reckoned at, and none the usual one."""
+    out = {}
+    for name, state in town.economy.cards.items():
+        if state.trip is None or state.ends is None or state.held or state.work is None:
+            continue
+        pace = int(slowed(town.plan.catalogue.cards[name], town.facts, town.plan.catalogue.effects) * RATE_SCALE)
+        was = state.work.rate or RATE_SCALE
+        if pace != was:
+            ends = town.economy.time + math.ceil(Fraction((state.ends - town.economy.time) * was, pace))
+            out[name] = replace(state, ends=ends, work=replace(state.work, rate=0 if pace == RATE_SCALE else pace))
+    return replace(town.economy, cards={**town.economy.cards, **out}) if out else town.economy
 
 
 def with_rates(town: Town, card: Card, seconds: int) -> int:

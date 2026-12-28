@@ -12,7 +12,7 @@ from ..engine.core.ids import CardId, StoreId
 from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
-from .cardlife.parties import lasts_now, leaves_now
+from .cardlife.parties import lasts_now, leaves_now, repaced
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
 from .cardlife.rounds import GO_ON, Over as Over, unnoticed
 from .cardlife.comes_round import coming
@@ -262,9 +262,10 @@ class Loop:
             if self.afresh:
                 return None
             at = replace(at, town=replace(at.town, economy=self.economy))
-        if (lit := way_taken(at.town)) != self.economy:
-            self.economy = lit
-            return None
+        for step in (way_taken, repaced):
+            if (new := step(at.town)) != self.economy:
+                self.economy = new
+                return None
         self.economy, self.sets = withdrawn(at.town)
         if self.sets:
             return None
