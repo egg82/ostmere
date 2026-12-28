@@ -5,17 +5,16 @@ import type { ScreenContext, View } from "../../shell/screen";
 import { wishes } from "../../shell/turn/wishes";
 import { Doing } from "../../work/doing";
 import { holding, hoursOn } from "../../work/facts";
-import { hueOf } from "../bar";
 import { drop } from "../../shell/pick/drop";
 import { bentSaid, drawBent } from "../bent";
 import type { Drafts } from "../drafts";
 import { stoppedSaid } from "../says";
-import { nameOf, noMixOn, stalled } from "../facts";
-import { offers, ofTown, refOf, wholes, WHOLE } from "../shares";
+import { noMixOn } from "../facts";
+import { offers, ofTown } from "../shares";
+import { jobsSaid } from "./jobs";
 import { personOf, placeList, placesOf } from "./places";
 
 type Mix = View["mixes"][number];
-const JOBS = 3;
 
 /** The rule that runs what the day is on, by its number in their list. */
 export const byRule = (ctx: ScreenContext, day: View["days"][number]): string[] =>
@@ -187,12 +186,11 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
 
 function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; edit(mix: string): void }): Row {
   const node = el("li", "tq-row"), pick = el("button", "tq-pick"), side = el("button", "tq-side");
-  const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note"), jobs = el("small", "tq-jobs"), why = el("small", "tq-stopped"), bar = el("span", "tq-bar"), bent = el("span", "bent");
-  let id = "", drawn = "", waits = false;
+  const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note"), does = jobsSaid(ctx), why = el("small", "tq-stopped"), bent = el("span", "bent");
+  let id = "", waits = false;
   pick.type = side.type = "button";
   tick.setAttribute("aria-hidden", "true");
-  bar.setAttribute("aria-hidden", "true");
-  words.append(name, " ", note, " ", why, " ", jobs, bar, bent);
+  words.append(name, " ", note, " ", why, " ", does.jobs, does.bar, bent);
   pick.append(tick, words);
   node.append(pick, side);
   pick.addEventListener("click", () => { (waits ? on.edit : on.pick)(id); });
@@ -224,18 +222,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       ].join(", ");
       setText(note, notes);
       note.hidden = notes === "";
-      const said = mix.parts.map((p) => ({ name: nameOf(view, mix, refOf(p)), share: p.share }));
-      const still = stalled(ctx, view, day, mix.parts);
-      const what = JSON.stringify([said, still]);
-      if (what === drawn) return;
-      drawn = what;
-      const more = said.length - JOBS, percent = wholes(said).parts;
-      jobs.replaceChildren(...[...said.slice(0, JOBS).map((p, i) => `${p.name} ${percent[i]}%`), ...(more > 0 ? [`+${more}`] : [])].flatMap((text) => [el("span", "", text), " "]));
-      bar.replaceChildren(...said.map((p, i) => {
-        const seg = el("i", `${hueOf(i)}${still[i] ? " faded" : ""}`);
-        seg.style.width = `${(p.share / WHOLE) * 100}%`;
-        return seg;
-      }));
+      does.draw(view, day, mix);
     },
   };
 }
