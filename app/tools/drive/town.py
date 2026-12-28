@@ -9,21 +9,40 @@ from ashfall_app.api.game import asked
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.api.game.requests import LookRequest
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.ids import PersonId
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game import actions as a
 from ashfall_app.game import api, calendar
 from ashfall_app.game.codec import Json, codec
 from ashfall_app.game.save import TAGS, Save, decode, encode
 from ashfall_app.game.screen import View
 from ashfall_app.game.show.seen import card_looks, pages_there, people_drawn
+from ashfall_app.game.views.choices import Party
 
 from .see import offers
 
-ACTIONS = codec(a.GiveAnswer | a.Send | a.SceneShown | a.SetQueue | a.SetRules | a.SaveMix | a.RunMix,
+ACTIONS = codec(a.GiveAnswer | a.Send | a.SceneShown | a.SetQueue | a.SetRules | a.SaveMix | a.RunMix | a.DeleteMix | a.PlacePeople
+                | a.NewTownMix | a.NameTownMix | a.DeleteTownMix,
                 (*TAGS, (a.GiveAnswer, "answer"), (a.Send, "send"), (a.SceneShown, "scene"), (a.SetQueue, "queue"), (a.SetRules, "rules"),
-                 (a.SaveMix, "save_mix"), (a.RunMix, "run_mix")))
+                 (a.SaveMix, "save_mix"), (a.RunMix, "run_mix"),
+                 (a.DeleteMix, "delete_mix"), (a.PlacePeople, "place"), (a.NewTownMix, "new_town_mix"), (a.NameTownMix, "name_town_mix"),
+                 (a.DeleteTownMix, "delete_town_mix")))
 """What the player can send. A policy that sends another adds it here."""
 
 type Line = dict[str, Json]
+
+
+def ids_of(doc: Json) -> list[str]:
+    """The strings of a written action: ids, and the names the driver itself gives."""
+    match doc:
+        case str():
+            return [doc]
+        case list():
+            return [x for one in doc for x in ids_of(one)][:8]
+        case dict():
+            return [x for one in doc.values() for x in ids_of(one)][:8]
+        case _:
+            return []
 
 
 def digest(save: Save) -> str:
@@ -35,6 +54,11 @@ class Town:
         self.catalogue, self._log, self.n = catalogue, log, 0
         self._save: Save | None = None
         self._view: View | None = None
+        self.before: Save | None = None
+        """The save before the last one stored."""
+        self.accepted = 0
+        self.wrong: Callable[[str, list[str], Save], None] = lambda kind, ids, save: None
+        self.viewed: Callable[[View], None] = lambda view: None
 
     @property
     def save(self) -> Save:
@@ -42,11 +66,12 @@ class Town:
         return self._save
 
     def _store(self, save: Save) -> None:
-        self._save, self._view = decode(encode(save)), None
+        self.before, self._save, self._view = self._save, decode(encode(save)), None
 
     def view(self) -> View:
         if self._view is None:
             self._view = api.view(self.save, self.catalogue)
+            self.viewed(self._view)
         return self._view
 
     def _line(self, do: str, t: int, **more: Json) -> None:
@@ -65,16 +90,32 @@ class Town:
         self._store(api.visit(self.save, self.catalogue, t, opened).save)
         self._line("open", t, opened=opened)
 
-    def act(self, t: int, action: a.Action) -> bool:
-        """A refusal stores nothing."""
-        offered = self._offered(action)
-        came = api.advance(self.save, self.catalogue, t).save
-        done = api.act(came, self.catalogue, t, action, came.actions)
-        if not isinstance(done, a.Refusal) and done.save.actions != came.actions:
-            self._store(done.save)
-        refused: Line = {"refused": done.why.value} if isinstance(done, a.Refusal) else {}
-        self._line("act", t, action=ACTIONS.write(action), offered=offered, **refused)
-        return not refused
+    def act(self, t: int, action: a.Action, offer: bool = False) -> bool:
+        """A refusal stores nothing, and nor does a call that raises. `offer`: the page offered just this, so neither is the player's
+        doing."""
+        offered, now = self._offered(action), self.save
+        how: Line = {}
+        try:
+            came = api.advance(now, self.catalogue, t).save
+            done = api.act(came, self.catalogue, t, action, came.actions)
+            if isinstance(done, a.Refusal):
+                how = {"refused": done.why.value}
+            elif done.save.actions != came.actions:
+                self._store(done.save)
+                self.accepted += 1
+        except Exception as e:
+            how = {"raised": type(e).__name__}
+        self._line("act", t, action=ACTIONS.write(action), offered=offered, **how)
+        ids = [type(action).__name__, *ids_of(ACTIONS.write(action))]
+        if "raised" in how:
+            self.wrong("raise", [str(how["raised"]), *ids], now)
+        elif how and offer:
+            self.wrong("refused-offer", [str(how["refused"]), *ids], now)
+        return not how
+
+    def party(self, card: CardId, people: tuple[PersonId, ...]) -> Party | a.Refusal:
+        """The party board of a card: a read, so no line."""
+        return api.party(self.save, self.catalogue, card, people)
 
     def _offered(self, action: a.Action) -> Json:
         view, found = self.view(), list[Json]()

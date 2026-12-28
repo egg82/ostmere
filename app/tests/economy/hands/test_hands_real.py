@@ -9,8 +9,8 @@ import ashfall_app
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
-from ashfall_app.design.ids import PLAYER, EffectId, PersonId
-from ashfall_app.economy.hands.pace import skill_pace
+from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId
+from ashfall_app.economy.hands.pace import of_turn, skill_pace
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.limits.rooms import room_now
@@ -97,3 +97,22 @@ def test_a_face_holds_two(made: Catalogue) -> None:
         stages = {CardId(face): CardState(stage=made.cards[CardId(face)].stages or 0) for face in faces}
         loop.economy = replace(loop.economy, cards=stages)
         assert room_now(loop.now().town, workers) == {ORE: 2 * len(faces)}
+
+
+def test_more_or_less_of_an_hours_work_is_by_the_rates_number(made: Catalogue) -> None:
+    """The whole town, the eight that nobody names by their part of all the hands, and a crew for seven days after its turn."""
+    def hours(*on: str) -> Fraction:
+        always = {EffectId(i): replace(made.effects[EffectId(i)], when=ALWAYS) for i in on}
+        return sum(town(replace(made, effects={**made.effects, **always}), "cut_wood").now().table.hands.values(), Fraction(0))
+
+    usual, hands = hours(), len(in_town(town(made).now().town))
+    assert hours("iii-9/r_feast_slow") == usual * Fraction(9, 10)
+    assert hours("ii-4/r_loft_rest") == usual * (1 + Fraction(1, 20) * min(1, Fraction(8, hands)))
+    assert hours("ii-4/r_loft_rest", "ii-7/r_loft_floor") == usual
+
+    turned = town(made).now().town
+    for stage, days, crews in ((1, 0, ("wood",)), (5, 6, ("wood", "stone", "scribes", "racks")), (5, 7, ())):
+        facts = facts_of(made, {**FACTS, (Fact.OPENED, "v-2"): True, (Fact.STAGE, "crews_off"): stage, (Fact.DAYS, "crews_off"): days})
+        economy = replace(turned.economy, cards={**turned.economy.cards, CardId("crews_off"): CardState(stage=stage)})
+        had = {c for c in ("wood", "stone", "scribes", "racks") if of_turn(replace(turned, economy=economy, facts=facts), CrewId(c))}
+        assert had == set(crews)

@@ -19,11 +19,12 @@ from .nights.jars import R_JAR
 from .nights.sheets import R_LIT_SHEETS, R_ONE_SHEET
 from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
+from .hands.pace import shifts
 from .limits.later import FIRST_GOODS, LATER, POOLS
 from .limits.pools import crops, intakes, of_pools, warmed
 from .limits.runs import of_beds, of_runs
 from .nights.counted import SILVER, STONE
-from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, brought_home, fewer_fed, fires, is_gift, none_comes_back, spoils, starts, AMOUNTS, CAPS
+from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_MEALS, NIGHTS_OF_WOOD, TURNS, NO_STORE, of_other_hands, POST_SAVED, brought_home, fewer_fed, fires, is_gift, none_comes_back, spoils, starts, AMOUNTS, CAPS
 from .plan import HOURS, plan_of, town_stores
 from .settling.counts import COUNTS, HAULERS
 
@@ -35,10 +36,13 @@ SAID = (EffectId("iii-5/r_melt_next"), EffectId("iii-5/r_melt_after"))
 BY_PARTY = tuple(EffectId(f"ii-2/r_haul_{site}") for site in ("road", "elk", "patch"))
 """A card's party does these: whoever is sent is busy for every other card until it is back (cardlife/parties.why_not), and at home
 between its loads is still off the cards these reach (went.kept_home)."""
-ELSEWHERE = (EffectId("ii-2/r_boar_thin"), EffectId("ii-5/r_post_fewer"), EffectId("v-3/r_piece_claim"), EffectId("ii-2/r_cache_reach"))
+ELSEWHERE = (EffectId("ii-2/r_boar_thin"), EffectId("ii-5/r_post_fewer"), EffectId("v-3/r_piece_claim"), EffectId("ii-2/r_cache_reach"),
+             EffectId("ii-1/r_wayfinding_level"))
 """Another row does these. The hunt's own odds take the 15 by the flag boar_many, which never holds where the sounder was scattered.
 Davy leaves the post by the answer that gives him the spear, which sets davy_is=town. What the piece asks of whoever holds the working is
 v-5/r_hold_roll with v-5/r_hold_piece.
+A walker's pace by the Wayfinding level is the
+skill's (skills/tops.speed), and every card the rate names goes by that skill.
 The step farther that the ringed cache buys is the walk_far card, which opens once it is built."""
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
 """What the carts and the roads do."""
@@ -70,8 +74,6 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "runs": 1}},
     "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
-    # Speeds that name a card and are not a pace on the card itself (limits/kinds.paces).
-    "#1057": {On.SPEED: {"card": 17}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
 Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""
@@ -91,6 +93,8 @@ OWED: Mapping[tuple[On, str], int] = _summed()
 def kind(effect: Effect) -> str | None:
     """What it is about a rate that the economy can't do yet. None when it can."""
     if effect.on is On.SPEED:  # One that teaches is read by skills/pupils.py.
+        if Flow.TOWN in effect.reaches:
+            return "town"
         names_card = any(isinstance(t, CardTarget) for t in (*effect.reaches, *effect.within))
         return "card" if names_card and effect.meant is not Meant.LEARNING else None
     if effect.on not in (*AMOUNTS, On.CAP):
@@ -103,7 +107,7 @@ def kind(effect: Effect) -> str | None:
         return "every"
     if effect.after is not None and effect.after.rate is not None:
         return "after"
-    if effect.unit not in (None, NIGHTS_OF_WOOD) and not spoils(effect):
+    if effect.unit not in (None, NIGHTS_OF_WOOD, NIGHTS_OF_MEALS) and not spoils(effect):
         return effect.unit
     if effect.held_in is Holder.CELLAR:
         return None
@@ -126,7 +130,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     billed = {name for line in catalogue.bill for name in line.price}
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
         e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling, *plan.spoiling,
-                       *plan.raiding, *(e for rates in plan.paced.values() for e in rates), *of_pools(catalogue), *of_runs(catalogue), *of_beds(catalogue), *(e for e in catalogue.effects.values() if brought_home(e, catalogue) != e), *intakes(catalogue).values(), *(e for e in catalogue.effects.values() if e.id in billed and counted(e)), *crops(catalogue), *warmed(catalogue), *(e for e in map(catalogue.effects.get, (*BY_WORKS, CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, IN_THE_POT, FIRST_GOODS, R_LIT_SHEETS, R_ONE_SHEET, *TURNS, *SAID, *BY_PARTY, *ELSEWHERE)) if e), *(e for e in catalogue.effects.values() if is_gift(e) or e.instead_of or stage_hours(e) in catalogue.cards), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
+                       *plan.raiding, *(e for rates in plan.paced.values() for e in rates), *of_pools(catalogue), *of_runs(catalogue), *of_beds(catalogue), *of_other_hands(catalogue), *(e for e in catalogue.effects.values() if brought_home(e, catalogue) != e), *intakes(catalogue).values(), *(e for e in catalogue.effects.values() if e.id in billed and counted(e)), *crops(catalogue), *warmed(catalogue), *(e for e in map(catalogue.effects.get, (*BY_WORKS, CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, IN_THE_POT, FIRST_GOODS, R_LIT_SHEETS, R_ONE_SHEET, *TURNS, *SAID, *BY_PARTY, *ELSEWHERE)) if e), *(e for e in catalogue.effects.values() if is_gift(e) or e.instead_of or stage_hours(e) in catalogue.cards), *rates_of(catalogue).read, *(e for e in catalogue.effects.values() if shifts(e)))} | {e.load.worth for e in catalogue.effects.values() if e.load}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 

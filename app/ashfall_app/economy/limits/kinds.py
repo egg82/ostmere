@@ -29,6 +29,20 @@ _LOADED: Same[frozenset[EffectId]] = Same()
 
 NIGHTS_OF_WOOD = StoreId("nights_of_wood")
 """A count of nights, not a store: limits/wood.py takes it out of the dry wood."""
+NIGHTS_OF_MEALS = "nights_of_meals"
+"""A rate's unit once `of_the_post` has read it: nights of what the post eats, out of its own store (nights/post.py)."""
+
+
+def of_other_hands(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """The rates by which hands that aren't the town's put a card up, so many stages a day."""
+    return tuple(e for e in catalogue.effects.values() if e.on is On.SPEED and e.per is Per.DAY and e.unit == "stages")
+
+
+def of_the_post(effect: Effect) -> Effect:
+    """A rate on how many nights the post's meals last, once, as the take of its store that it is."""
+    if not (effect.on is On.TIME and effect.per is Per.ONCE and effect.unit == "nights" and effect.scope == "post"):
+        return effect
+    return replace(effect, on=On.STORE, unit=NIGHTS_OF_MEALS)
 
 
 TURNS: Mapping[EffectId, int | None] = {EffectId("ii-5/r_jump_5"): 2, EffectId("ii-5/r_jump_7"): 3, EffectId("ii-5/r_jump_9"): 1,
@@ -45,19 +59,35 @@ CAPS = {Per.STANDING, Per.ONCE}
 """A cap that is raised `once` stays up for as long as its `when` holds, as a standing one does."""
 
 
+def paced_cards(effect: Effect) -> tuple[CardId, ...]:
+    """The cards that a rate on pace names: those it reaches, else those it is within, when it reaches the skill or the store."""
+    return tuple(t.card for t in effect.reaches if isinstance(t, CardTarget)) or tuple(t.card for t in effect.within if isinstance(t, CardTarget))
+
+
+def an_hour_set(effect: Effect, catalogue: Catalogue) -> Effect:
+    """So many of a store an hour of work, set: a figure of the card that it names, which hands/gives.py works like any other. The
+    store is the one it reaches, else, where it reaches a skill, the first thing the card makes."""
+    if effect.on is not On.SPEED or effect.op is not Do.SET or not (effect.unit or "").endswith("per_hand_hour"):
+        return effect
+    named = (catalogue.cards.get(card) for card in paced_cards(effect))
+    stores = tuple(t for t in effect.reaches if isinstance(t, StoreTarget)) or tuple(
+        StoreTarget(card.standing.makes[0][0]) for card in named if card and card.standing)
+    return replace(effect, on=On.YIELD, per=Per.STANDING, unit=None, reaches=stores) if paced_cards(effect) else effect
+
+
 def paces(effect: Effect) -> bool:
-    """So many times the pace of the work of the cards it reaches, by hand or with a party that is out."""
+    """So many times the pace of the work of the cards it names, by hand or with a party that is out. One that goes by how many
+    there are of something is not this."""
     return (effect.on is On.SPEED and effect.op is Do.TIMES and isinstance(effect.amount, Fraction)
-            and any(isinstance(t, CardTarget) for t in effect.reaches))
+            and not effect.each and bool(paced_cards(effect)))
 
 
 def by_pace(rates: Iterable[Effect]) -> dict[CardId, tuple[Effect, ...]]:
     """Those of them that pace a card's work, by card."""
     out: dict[CardId, tuple[Effect, ...]] = {}
     for rate in filter(paces, rates):
-        for target in rate.reaches:
-            if isinstance(target, CardTarget):
-                out[target.card] = (*out.get(target.card, ()), rate)
+        for card in paced_cards(rate):
+            out[card] = (*out.get(card, ()), rate)
     return out
 
 

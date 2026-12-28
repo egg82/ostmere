@@ -341,11 +341,16 @@ For the game on the `reset` branch (`docs/design/reset-build.md`):
 - **The sums in the sheets.** `python tools/reset_sheets/sheets.py sums` checks the sums behind the lines' blanks alone,
   in seconds.
 - **The playtest driver.** From `app/`, after compiling the catalogue: `python -m tools.drive run OUT --until i-3`
-  plays by the tidy player (`--random SEED` for random answers and jobs, `--policy P.json` for the fields of
+  plays by the tidy player (`--random SEED` for one that also moves people, writes and drops mixes and rules, reorders
+  Next and stays away for any length, each as often as `OFTEN` says; `--policy P.json` for the fields of
   `tools/drive/policy.py`, `--visits`, `--actions` and `--seconds` to stop early). OUT holds `log.jsonl` (a line a
   request: ids, numbers and the save's hash after), `end-<stretch>.save` for each stretch that ended, `last.save`, and
   after an exception `error.txt`<!--external--> and `error.save`<!--external-->. `--from OUT/end-<stretch>.save` begins there with other answers.
   `python -m tools.drive replay OUT` makes every request again and names the first line that differs.
+  What looks wrong is a `wrong` line with the save before it (`wrong-<n>.save`<!--external-->), counted at the end:
+  a call that raises, an offer the game refuses, a told time that isn't when it happens, a store below nothing or over
+  its room, one advance that differs from the same time in steps, and a town where nothing is offered any more. The
+  command exits 1 for a raise or a difference.
 - **The art of buildings, props, people and effects.** `python tools/scene/pieces/build.py` cuts and makes it from the bought packs into
   `$ASHFALL_ASSETS/art/pieces`, with a manifest of states, sizes and digests; a first argument names another
   directory, and `--only` some pieces. A recipe is a TOML file in `tools/scene/pieces/recipes/`: a state is a stack of

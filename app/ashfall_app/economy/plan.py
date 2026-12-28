@@ -17,7 +17,7 @@ from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.kinds import AMOUNTS, CAPS, NIGHTS_OF_WOOD, TURNS, a_night, brought_home, by_lots, by_pace, by_store, by_the_day, fewer_fed, fires, frost_off, her_share_off, in_jars, is_gift, loaded, none_comes_back, reached, shares_in, spoils
+from .limits.kinds import AMOUNTS, CAPS, NIGHTS_OF_MEALS, NIGHTS_OF_WOOD, TURNS, a_night, an_hour_set, brought_home, by_lots, by_pace, by_store, by_the_day, fewer_fed, fires, frost_off, her_share_off, in_jars, is_gift, loaded, none_comes_back, of_the_post, reached, shares_in, spoils
 from .limits.later import FIRST_GOODS, LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
@@ -74,7 +74,7 @@ class Plan:
     @cached_property
     def _brought(self) -> tuple[Effect, ...]:
         waited = {EffectId(name) for names in NOT_THE_TOWNS.values() for name in names}
-        return tuple(e for e in (in_jars(on_heap(a_night(her_share_off(frost_off(brought_home(e, self.catalogue), self.catalogue))), self.catalogue.heaps), self.catalogue.effects) for said in self.catalogue.effects.values() for e in map(by_the_day, reached(said)))
+        return tuple(e for e in (in_jars(on_heap(of_the_post(a_night(her_share_off(frost_off(brought_home(an_hour_set(e, self.catalogue), self.catalogue), self.catalogue)))), self.catalogue.heaps), self.catalogue.effects) for said in self.catalogue.effects.values() for e in map(by_the_day, reached(said)))
                      if not e.instead_of and (e.id not in LATER or e.id in waited and town_stores(e) and set(town_stores(e)) <= self.uncapped))
 
     @cached_property
@@ -87,7 +87,7 @@ class Plan:
     def _firing(self) -> tuple[Effect, ...]:
         """What a card pays and an answer costs is asked for by the story, and isn't here, nor is what the season's bill takes."""
         passed_on = handed(self.catalogue) | {name for line in self.catalogue.bill for name in line.price}
-        return tuple(e for e in self._flows if (e.unit in (None, NIGHTS_OF_WOOD) or fewer_fed(e)) and e.id not in passed_on | TURNS.keys() | {FIRST_GOODS} and e.per not in HOURS and not e.draws and fires(e))
+        return tuple(e for e in self._flows if (e.unit in (None, NIGHTS_OF_WOOD, NIGHTS_OF_MEALS) or fewer_fed(e)) and e.id not in passed_on | TURNS.keys() | {FIRST_GOODS} and e.per not in HOURS and not e.draws and fires(e))
 
     @cached_property
     def at_once(self) -> tuple[Effect, ...]:
