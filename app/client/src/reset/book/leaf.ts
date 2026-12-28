@@ -64,9 +64,9 @@ function under(ctx: ScreenContext, word: "asked" | "talked", cls: string, rows: 
 function givenOn(view: View, page: Pick<BookPage, "person" | "decided">): Fixed[] {
   const theirs = page.person === null ? [] : changeableOn(view, { person: page.person });
   const rows = [
-    ...page.decided.map((q) => record(q.question, q.row_line, q.paragraphs, q.button)),
+    ...page.decided.map((q) => record(q.question, q.row_line, q.paragraphs, [{ button: q.button, stands: true }])),
     ...theirs.filter((c) => !page.decided.some((q) => q.question === c.question))
-      .map((c) => record(c.question, c.row_line, c.in_full, c.answers.find((a) => a.stands)!.button)),
+      .map((c) => record(c.question, c.row_line, c.in_full, c.answers.filter((a) => a.stands))),
   ];
   return rows.map((r): Fixed => {
     const link = standsAt(view, r.question);
@@ -74,8 +74,8 @@ function givenOn(view: View, page: Pick<BookPage, "person" | "decided">): Fixed[
   });
 }
 
-function record(question: string, row_line: string, in_full: string[], button: string): Fixed {
-  return { question, row_line, in_full, answers: [{ button, stands: true }], fixed: true };
+function record(question: string, row_line: string, in_full: string[], answers: Fixed["answers"]): Fixed {
+  return { question, row_line, in_full, answers, fixed: true };
 }
 
 export interface Leaf {

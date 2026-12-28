@@ -2,6 +2,7 @@
 import type { Wire } from "../../api/reset";
 import { el, setText } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
+import { shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { given, taken } from "../head/moves";
 import { lasts } from "../head/rates";
@@ -30,14 +31,11 @@ export function statesOf(view: View, card: Card, can: boolean, next: boolean): R
   return { running, ready: can, busy: taken && !next, unready: flat && !taken };
 }
 
-/** The player's mix has the hands on this line. */
-const mixOn = (card: Card): boolean => card.queue_as === "run" && card.progress !== null;
-
-/** The hue of its line in the running mix, as the mix's own row has it. */
+/** The hue of the line of the player's running mix that has this job, as the mix's own row has it. A stopped mix has none. */
 export function mixHue(view: View, card: Card): string | null {
-  if (!mixOn(card)) return null;
-  const on = view.days.flatMap((d) => view.mixes.find((m) => m.mix === d.running)?.parts ?? []);
-  const i = on.findIndex((p) => p.kind === "card" && p.card === card.card);
+  const on = view.mixes.find((m) => m.mix === view.days[0]?.running);
+  if (!on || on.retired !== null) return null;
+  const i = on.parts.findIndex((p) => (p.kind === "card" ? p.card === card.card : p.kind === "mix" && shareIn(view.mixes, p.mix, card.card) > 0));
   return i < 0 ? null : hueOf(i);
 }
 

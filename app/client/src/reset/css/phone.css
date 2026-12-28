@@ -68,11 +68,15 @@
   .stores-page .store-row { scroll-margin-bottom: calc(var(--bar-h) + 52px); }
   .home-screen:has(> .trail-bar:not([hidden])) .stores-page .store-row { scroll-margin-bottom: calc(var(--bar-h) + 52px + 4rem); }
 }
+.th-next > .th-name { display: block; font-variant-numeric: tabular-nums; }
+.th-next > .th-name::after { content: attr(data-room); display: block; height: 0; overflow: hidden; visibility: hidden; }
+.th-next:disabled > .tq-chev { visibility: hidden; }
 .th-open.stopped > .th-name { color: var(--ink-dim); }
 @media (hover: hover) {
   .th-open:hover { background: var(--rule); }
   .th-open.first:hover { background: var(--ember-hot); }
 }
+.th-next:disabled { cursor: default; background: var(--press); }
 
 /* where the tabs are at the top */
 @media (min-width: 48rem) and (max-width: 1023px) and (orientation: portrait) {

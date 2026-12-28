@@ -65,3 +65,14 @@ export function shownWhole(strip: HTMLElement): boolean {
 export const covered = (): boolean => document.querySelector(".scene-screen, .end-screen, .sm-sheet") !== null
   || Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open)
   || Array.from(document.querySelectorAll(".mt-shade:not([hidden]), [popover]:not([hidden])")).some((n) => !n.closest("[hidden]"));
+
+/** What there is to read on the page: each thing with words of its own, but for one that only a screen reader has. */
+export function readable(): HTMLElement[] {
+  // by the text nodes, once over the page: to read each element's words at every level costs many times as much
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), worded = new Set<HTMLElement>();
+  for (let t = walk.nextNode(); t; t = walk.nextNode()) if (/\S/.test((t as Text).data) && t.parentElement !== document.body) worded.add(t.parentElement!);
+  return Array.from(worded).filter((n) => {
+    const r = rectOf(n);
+    return r.width > 1 && r.height > 1 && n.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) !== false;
+  });
+}
