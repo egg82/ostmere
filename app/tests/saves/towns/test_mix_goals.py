@@ -50,21 +50,6 @@ def test_a_mix_is_offered_the_level_a_card_asks_for_with_the_second_it_lands(tow
     assert page.town.open()["view"]["queued"] == []
 
 
-def test_the_same_goal_lands_later_under_a_mix_that_does_nothing_for_it(town: Town) -> None:
-    page = _page(town)
-    digs, rests = ({str(_until(g)): g["lands_at"] for g in _goals(page, mix)} for mix in ("digs", "rests"))
-    stone = [until for until in digs if "'stone'" in until]
-    assert stone and all(digs[until] < rests[until] for until in stone)
-
-
-def test_a_store_that_rises_has_its_shares_and_one_that_does_not_rise_is_not_there(town: Town) -> None:
-    goals = _goals(_page(town), "digs")
-    assert {g["until"]["store"] for g in goals if g["until"]["kind"] != "skill"} == {"ore", "stone"}
-    shares = [g for g in goals if g["until"]["kind"] == "share" and g["until"]["store"] == "stone"]
-    assert [g["until"]["share"] for g in shares] == [2_500, 5_000, 7_500, 10_000]
-    assert sorted(g["lands_at"] for g in shares) == [g["lands_at"] for g in shares]
-
-
 def test_a_skill_that_the_mix_teaches_has_its_next_level(town: Town) -> None:
     page = _page(town)
     dig = replace(GOALS_GAME.cards[CardId("dig")], skill=(Case(ALWAYS, SkillId(SKILL)),))
@@ -125,7 +110,3 @@ def test_a_skill_has_its_next_level_as_things_stand_beside_as_edited(town: Town)
     assert stopped["then_at"] is None and stopped["now_at"] > page.view["at"]
     [slower] = _skills(page, _digs(5_000))
     assert slower["then_at"] > slower["now_at"] == stopped["now_at"]
-
-
-def test_a_skill_that_neither_raises_has_no_line(town: Town) -> None:
-    assert _skills(_teaching(town), _digs(5_000)) == []

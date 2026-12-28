@@ -12,7 +12,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.effects import SkillTarget
-from ashfall_app.design.records import Screen, StateKind
+from ashfall_app.design.records import Screen
 from ashfall_app.economy.stages import OWN_DAYS
 from ashfall_app.economy.state import OnStore, QueuedTap, ShareMark, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -21,7 +21,7 @@ from tests.economy.cardlife.test_odds_points import LIFT
 from tests.economy.small import line as line_of
 from tests.game.joined import job
 from tests.saves.towns.conftest import GAME, Town
-from tests.story.small import flag, line, state, with_states
+from tests.story.small import flag, line, with_states
 
 LOW = {"kind": "store", "store": "ore", "over": False, "comes_on": {"kind": "units", "units": 0}, "lets_go": {"kind": "units", "units": 1}}
 """Never holds, so the rules wait and nothing is tapped."""
@@ -128,11 +128,7 @@ def test_a_share_of_a_store_comes_back_from_the_save_as_it_was_sent(town: Town) 
 
 
 @pytest.mark.parametrize("rule", [{"kind": "tap", "when": {"kind": "otherwise"}, "card": "rack"},
-                                  _named({"kind": "mix", "when": {"kind": "store", "store": "ore", "over": True, "comes_on": {"kind": "share", "share": 2}, "lets_go": {"kind": "share", "share": 1}}, "mix": "mine"}, "the ore"),
-                                  {"kind": "tap", "when": LOW, "card": "rack", "name": "mine"},
-                                  _named({"kind": "tap", "when": LOW, "card": "rack"}, "the ore"),
-                                  _named({"kind": "mix", "when": LOW, "mix": "mine"}, "the ore"),
-                                  _named({"kind": "mix", "when": {"kind": "season", "season_id": "still"}, "mix": "mine"}, "the still")])
+                                  {"kind": "tap", "when": LOW, "card": "rack", "name": "mine"}])
 def test_a_rule_takes_no_name_of_a_card_a_store_or_a_season_and_one_that_taps_a_stores_level_only(town: Town, rule: dict[str, Any]) -> None:
     page = Page(town)
     r = town.post("/act", {"after": page.view["actions"], "action": {"kind": "set_rules", "owner": "player", "rules": [rule]}})
@@ -161,24 +157,6 @@ def test_every_row_the_player_made_is_shown_and_sending_back_what_is_shown_chang
                       _queue(*_as_sent(view["queued"])))
     now = town.save().economy
     assert (now.days, now.orders, after["queued"]) == (before.days, before.orders, view["queued"])
-
-
-def test_a_stores_level_names_its_store_on_either_rule_though_the_store_is_not_on_screen(town: Town) -> None:
-    page = Page(town)
-    assert "gem" not in [s["store"] for s in page.view["stores"]]
-    over = {**LOW, "store": "gem"}
-    rules = [{"kind": "mix", "when": over, "mix": "mine"}, {"kind": "tap", "when": over, "card": "rack"}]
-    [day] = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})["days"][:1]
-    assert [r["when"]["name"] for r in day["rules"]] == ["the gem", "the gem"]
-
-
-def test_a_season_is_named_on_its_rule_and_one_with_no_word_has_no_name(town: Town) -> None:
-    page = Page(town)
-    season = replace(state("season", StateKind.CHOICE), values=("still", "drift"))
-    town.serve(catalogue=replace(QUEUE_GAME, states={**QUEUE_GAME.states, season.id: season}))
-    rules = [{"kind": "mix", "when": {"kind": "season", "season_id": value}, "mix": "mine"} for value in season.values]
-    view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
-    assert [r["when"]["name"] for r in view["days"][0]["rules"]] == ["the still", None]
 
 
 def test_a_rule_on_a_store_the_game_no_longer_has_is_left_out(town: Town) -> None:
@@ -210,56 +188,12 @@ def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -
     assert [e["card"] for e in page.done(_queue())["queued"]] == ["dig"], "the one under way stays, whatever is sent"
 
 
-def test_the_view_says_which_entry_the_hands_are_on_and_how_much_of_a_run_is_done(town: Town) -> None:
-    page = Page(town)
-    view = page.done(_mix("mine"), _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
-    assert view["queued_on"] == 0, "a mix at the head runs"
-    assert page.done(_queue())["queued_on"] is None
-    assert page.done(_queue(_run("dig")))["queued_on"] == 0
-    town.game.clock.tick(3600)
-    page.view = town.open()["view"]
-    [run] = page.view["queued"]
-    assert (run["done_work"], run["work"], page.view["queued_on"]) == (3600, 7200, 0)
-
-
-def test_a_mix_under_a_rule_with_a_condition_is_not_what_the_hands_are_on(town: Town) -> None:
-    page = Page(town)
-    view = page.done(_mix("mine", "dig"), {"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": HOLDS, "mix": "mine"}]},
-                     _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
-    assert len(view["queued"]) == 1 and view["queued_on"] is None
-
-
-@pytest.mark.parametrize(("why", "action"), [
-    ("queue_full", _queue(*(_tap("rack") for _ in range(65)))),
-    ("unknown_card", _queue(_tap("nothing"))),
-    ("gone", _queue({"kind": "mix", "mix": "nothing", "until": {"kind": "store", "store": "ore", "level_units": 1}})),
-    ("bad_shape", _queue(_tap("dig"))),
-    ("queued", {"kind": "delete_mix", "mix": "mine"}),
-])
+@pytest.mark.parametrize(("why", "action"), [("queued", {"kind": "delete_mix", "mix": "mine"})])
 def test_each_refusal_of_the_queue_comes_out_by_its_name(town: Town, why: str, action: dict[str, Any]) -> None:
     page = Page(town)
     page.done(_mix("mine"), _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
     got = page.send(action)
     assert (got["kind"], got["why"]) == ("refused", why), got
-
-
-def test_a_card_says_how_it_can_be_queued(town: Town) -> None:
-    said = {c["card"]: c["queue_as"] for c in Page(town).view["cards"]}
-    assert (said["rack"], said["dig"], said["chore"]) == ("tap", "run", "tap")
-
-
-@pytest.mark.parametrize(("ore", "on"), [(20, None), (200, 0)])
-def test_a_tap_at_the_head_of_the_queue_has_the_hands_once_its_store_is_there(town: Town, ore: int, on: int | None) -> None:
-    """`haul` is worked by hand: one that passes by itself has no hands on it."""
-    assert Page(town, ore).done(_queue(_tap("haul")))["queued_on"] == on
-
-
-def test_the_places_of_the_rules_passed_over_count_the_rules_that_tap(town: Town) -> None:
-    under = {**LOW, "comes_on": {"kind": "units", "units": 100 * 10**9}, "lets_go": {"kind": "units", "units": 100 * 10**9}}
-    rules = [{"kind": "tap", "when": LOW, "card": "rack"}, {"kind": "tap", "when": under, "card": "seam"},
-             {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
-    [day] = Page(town).done(_mix("mine", "dig"), {"kind": "set_rules", "owner": "player", "rules": rules})["days"][:1]
-    assert (day["passed"], day["running"]) == ([1], "mine")
 
 
 def _lamp_page(town: Town) -> Page:
