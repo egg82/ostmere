@@ -1,6 +1,7 @@
 """Raw meat and smoked strips over their own stores' room are in one cellar (`stores.cap`). While both are, one's rise is the
 other's loss, so what is left is watched as one number."""
 import math
+from bisect import bisect_left
 from collections.abc import Iterable, Mapping
 from fractions import Fraction
 
@@ -64,6 +65,18 @@ def cap_at(town: Town, table: Table, store: StoreId, time: int) -> int:
     other = STRIPS if store == MEAT else MEAT
     over = amount_in(town.economy, other) - _own(town, other) + moved(table.rates.get(other, NONE), town.economy.time, time)
     return max(_asked(town, store), _own(town, store) + max(0, _room(town) - max(0, over)))
+
+
+def full_at(town: Town, table: Table, store: StoreId, rate: Fraction) -> int | None:
+    """The first second at which the store, rising at `rate`, is at its cap, which goes as `cap_at` has it."""
+    there, now = amount_in(town.economy, store), town.economy.time
+    least = most = cap(town, store)
+    if store in BOTH and _room(town):
+        least, most = max(_asked(town, store), _own(town, store)), max(_asked(town, store), _own(town, store) + _room(town))
+    if (end := reaches(rate, now, most - there)) is None:
+        return None
+    start = reaches(rate, now, least - there) or now   # before it no cap is reached, and past it the two meet once
+    return start + bisect_left(range(start, end), True, key=lambda t: there + moved(rate, now, t) >= cap_at(town, table, store, t))
 
 
 def cap_stands(town: Town, table: Table, store: StoreId, until: int) -> bool:

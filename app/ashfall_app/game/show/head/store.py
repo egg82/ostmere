@@ -7,7 +7,7 @@ from ....design.conditions import Atom, Fact
 from ....design.effects import CardTarget, Cause, PersonTarget
 from ....design.ids import PLAYER, EffectId
 from ....design.saying.words import digits
-from ....economy.limits.cellar import cap_stands
+from ....economy.limits.cellar import cap_at, cap_stands, full_at
 from ....economy.limits.floors import floor
 from ....economy.limits.pools import counted_by, pool_left
 from ....economy.loads.laying import price
@@ -22,7 +22,7 @@ from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import reaches
 from ....economy.shares import NONE, Line
 from ....economy.state import Day, TapRule
-from ....economy.stores import NO_CAP, STRIPS, amount_in, cap
+from ....economy.stores import MEAT, NO_CAP, STRIPS, amount_in, cap
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
@@ -163,12 +163,23 @@ def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction,
         if total <= 0:
             return None, empties
         return (_under_cap(d, store, fills), None) if fills is not None else (None, empties)
-    return (None if top is None or top <= there or total <= 0 else _under_cap(d, store, reaches(total, now, top - there)),
+    return (None if top is None or top <= there or total <= 0 else fills_at(d, store, total),
             None if total >= 0 or there == 0 else reaches(total, now, -there))
 
 
+def fills_at(d: Desk, store: StoreId, rate: Fraction) -> int | None:
+    """When the store is at its cap. One that shares a cellar comes down as the other rises, whose rate has to hold till then. One that
+    goes up is not said: the other falls by draws that can stop before."""
+    town = d.at.town
+    if (full := full_at(town, d.at.table, store, rate)) is None or cap_stands(town, d.at.table, store, full):
+        return full
+    if cap_at(town, d.at.table, store, full) > cap(town, store):
+        return None
+    return before(rate_ends(d, d.at, STRIPS if store == MEAT else MEAT), full)
+
+
 def _under_cap(d: Desk, store: StoreId, full: int | None) -> int | None:
-    """`full`, if the cap it was worked out from is still the store's then."""
+    """`full` by loads, if the cap it was worked out from is still the store's then."""
     return full if full is None or cap_stands(d.at.town, d.at.table, store, full) else None
 
 
