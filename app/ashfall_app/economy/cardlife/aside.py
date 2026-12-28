@@ -9,7 +9,7 @@ from ...engine.core.ids import CardId, StoreId
 from ..hands.days import only
 from ..hands.mixes import shares_now
 from ..limits.floors import spare
-from ..state import CardState, Day, Economy, QueuedRun, TapRule
+from ..state import CardState, Day, Economy, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, put
 from .piles import wanting
 
@@ -28,14 +28,15 @@ def _alone(town: Town) -> Mapping[StoreId, tuple[CardId, ...]]:
 
 
 def _started(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
-    """Those tapped, or with a share in a mix that is on, or that comes on again after the one round of a line that has the hands. A
-    rule's line is left out as Next's are: whether it can begin asks for its room, and that asks here. Asked of all the cards at once:
+    """Those tapped, or with a share in a mix that is on, or that comes on again after the one round of a line that has the hands. The
+    lines and loads of rules and of Next are left out: whether one can begin asks for its room, and that asks here. Asked of all the cards at once:
     everybody's shares are worked out for it."""
     economy = town.economy
     tapped = frozenset(card for card in cards if economy.cards.get(card, CardState()).tapped)
     if len(tapped) == len(set(cards)):
         return tapped
-    queue = tuple(entry for entry in economy.orders.queue if not isinstance(entry, QueuedRun))
+    queue = tuple(entry for entry in economy.orders.queue
+                  if not (isinstance(entry, QueuedRun | QueuedTap) and town.plan.catalogue.cards[entry.card].standing))
     days = {who: _without_lines(town, each) for who, each in economy.days.items()}
     if PLAYER in days:
         days[PLAYER] = replace(days[PLAYER], tap=None)
