@@ -1,7 +1,7 @@
-"""The second at which a change of the jobs that is known to come first changes what moves a store (953): a rule's mark reached, a
-round in hand over with Next or a rule behind it, a job with no room left, a load laid, a card paid for. Each is the engine's own
-second, and what it changes is what the engine's own steps give. And the next second at which a need that slows everybody comes or
-goes, or a stage is done that others than the player are on."""
+"""The second at which a known change of the player's own job first changes what moves a store (953, 1083): a round in hand over with
+something else behind it, Next moving on, a rule's mark reached, a load laid, a card paid for. Each is the engine's own second, and
+what it changes is what the engine's own steps give. A job with no room left stops too, and hunger or a fire with nothing to burn
+comes or goes. A time stands for "at this pace": it stays through a change of anybody else's, and through tiredness."""
 from collections.abc import Iterable
 from dataclasses import replace
 
@@ -13,12 +13,10 @@ from ....economy.hands.line_runs import bar_now, barless, left, length, rate_of,
 from ....economy.hands.mixes import latched, runs
 from ....economy.hands.days import begun, one_off
 from ....economy.limits.floors import spare
-from ....economy.limits.levels import to_come
 from ....economy.limits.rooms import has_room, running_now
 from ....economy.loads.laying import can_lay, lay_turns, price
 from ....economy.loads.lying import by_load, count_of, lies
-from ....economy.needs.pool import pool_turns, rested_at
-from ....economy.needs.town import fires_out, handed, on, turns, worked_out
+from ....economy.needs.town import fires_out, handed, turns
 from ....economy.plan import NIGHTFALL
 from ....economy.settling import notch
 from ....economy.settling.instant import Instant
@@ -28,8 +26,8 @@ from ....economy.state import Day, Economy, TapRule
 from ....economy.stores import Town, amount_in, cap, put
 from ....engine.core.ids import CardId, StoreId
 
-Hands = tuple[CardId | None, object, object]
-"""The job in hand, the mix that runs, and what slows the job."""
+Hands = tuple[CardId | None, object]
+"""The job in hand and the mix that runs."""
 
 
 def turning(at: Instant) -> dict[StoreId, int]:
@@ -41,7 +39,7 @@ def turning(at: Instant) -> dict[StoreId, int]:
     turn, lit = _light(at)
     for store in lit:
         out[store] = min(turn, out.get(store, turn))
-    if (when := min((t for t in (*_needs(at), *_done(at)) if t is not None), default=None)) is not None:
+    if (when := min((t for t in _needs(at) if t is not None), default=None)) is not None:
         worked = {str(card) for cards in at.table.each.values() for card in cards}
         for line in at.table.lines:
             if line.source in worked:
@@ -59,14 +57,6 @@ def _moved(at: Instant, cards: Iterable[CardId]) -> set[StoreId]:
     return out
 
 
-def _done(at: Instant) -> Iterable[int | None]:
-    """When a stage that others than the player are on is done: their hands go to the other jobs, or a party comes home."""
-    town, now = at.town, at.town.economy.time
-    theirs = {card for who, cards in at.table.each.items() if who != PLAYER for card in cards}
-    yield from (state.ends for state in town.economy.cards.values() if state.ends is not None and (state.trip or state.whole_day))
-    yield from (reaches(pace, now, left) for card, (pace, left) in paces(town, at.table.hands).items() if card in theirs and left)
-
-
 def _light(at: Instant) -> tuple[int, set[StoreId]]:
     """The next dusk or dawn, and the stores that something starts or stops to draw on or to bring to there: what runs on each side of
     it, as the engine settles the two halves of a day (settling/day.py)."""
@@ -79,14 +69,11 @@ def _light(at: Instant) -> tuple[int, set[StoreId]]:
 
 
 def _needs(at: Instant) -> Iterable[int | None]:
-    """When a need that slows everybody comes or goes, at the rates of now (EN56): worked out, hunger, or a fire with nothing to burn."""
+    """When hunger, or a fire with nothing to burn, comes or goes, at the rates of now (EN56)."""
     town = at.town
     if not handed(town):
         return
-    felt, marks = {need.id for need, _ in on(town)}, dict(turns(town))
-    for (need, brought), gone in zip(worked_out(town), pool_turns(at), strict=True):
-        back = rested_at(at, need, brought)
-        yield back if need.id in felt else gone if back is None else None
+    marks = dict(turns(town))
     for need in town.plan.catalogue.town_needs:
         for entry in need.on:
             if not town.facts.holds(entry.when):
@@ -171,9 +158,8 @@ def _takes_over(town: Town) -> Town:
 
 
 def _who(town: Town) -> Hands:
-    """Who has the hands, and at what pace: what slows a tap is fixed as it begins."""
     day = town.economy.days.get(PLAYER, Day(None))
-    return day.tap, runs(town, PLAYER).mix, day.slowed and day.slowed[1]
+    return day.tap, runs(town, PLAYER).mix
 
 
 def _paid(before: Town, after: Town) -> set[StoreId]:
@@ -239,9 +225,9 @@ def _hands(at: Instant) -> Iterable[tuple[int, set[StoreId]]]:
         return _who(after), _paid(freed, after)
 
     def stirred(*hands: Hands, paid: set[StoreId]) -> set[StoreId]:
-        mixes = [job.id for _, mix, _ in hands if mix for job in town.plan.catalogue.cards.values()
+        mixes = [job.id for _, mix in hands if mix for job in town.plan.catalogue.cards.values()
                  if job.standing and any(line.source == job.id for line in at.table.lines)]
-        return paid | _moved(at, (*(card for card, _, _ in hands if card), *mixes))
+        return paid | _moved(at, (*(card for card, _ in hands if card), *mixes))
 
     was = _who(town)
     now = running(town.economy)
@@ -252,10 +238,6 @@ def _hands(at: Instant) -> Iterable[tuple[int, set[StoreId]]]:
             yield first, stirred(was, then, paid=paid)
         elif times > 1 and period and (then := over(_last(_by(at, end := first + (times - 1) * period)), True)[0]) != was:
             yield end, stirred(was, then, paid=set())
-    slows = {need.slows.state for need in town.plan.catalogue.needs if need.slows}
-    for state, (when, _) in to_come(town, at.table).items():
-        if tap and state in slows:   # what slows a tap is fixed as it begins: the next round has another pace
-            yield acts(when), _moved(at, (tap,))
     stays, paid_now = over(town)
     for store, mark in (*marks(town), *_prices(town)):
         if (when := _second(at, store, mark)) is None:
