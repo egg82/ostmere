@@ -43,6 +43,12 @@
 .day-places .person-place { display: flex; justify-content: space-between; align-items: center; gap: .6rem; box-sizing: border-box; width: 100%; height: 100%; min-height: 2.75rem; padding: .4rem .6rem; font-size: var(--t-body); text-align: left; }
 .person-place.theirs { box-shadow: inset 0 0 0 1px var(--ink-hi); border-radius: 2px; color: var(--ink-hi); }
 .person-now { color: var(--ink-dim); }
+.day-places .person-place:has(> .bent) { flex-wrap: wrap; align-content: center; }
+/* what differs for somebody at a place, under its name, on a person's page and a town mix's (mixes/bent.ts) */
+.bent { flex-basis: 100%; display: block; font-size: var(--t-meta); line-height: 1.4; font-weight: 400; color: var(--ink); overflow-wrap: anywhere; }
+.bent-job { display: block; }
+.mt-bent { padding: 0 .65rem .4rem; }
+.bent[hidden], .mt-bent[hidden] { display: none; }
 .person-stays { margin: .8rem 0 0; color: var(--ink-dim); }
 .person-undo { min-width: 2.75rem; min-height: 2.75rem; margin-top: .6rem; }
 :is(.day-places, .day-town) > .refused:empty, .person-places[hidden], .person-stays[hidden], .person-undo[hidden], .person-pin[hidden] { display: none; }
