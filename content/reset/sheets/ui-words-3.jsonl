@@ -326,3 +326,4 @@
 {"id": "need_why_tired_first", "kind": "state", "text": "You've been on your feet too long without a rest.", "where": "tired in the opening, opened, under Why", "serves": "SC83", "from": "new"}
 {"id": "need_why_cold_first", "kind": "state", "text": "The fire's out. It takes {n} dry wood to light.", "where": "cold in the opening, opened, under Why, while the chip has its own line about the fire (need_out); the same {n}", "serves": "SC83", "from": "new"}
 {"id": "need_ends", "kind": "state", "text": "Gone in about {t} at this rate.", "where": "tired, opened, under Why, while anybody is resting; {t} is a time as beside a store", "serves": "SC83", "from": "new"}
+{"id": "hands_left", "kind": "state", "text": "{t} left", "where": "Tasks' head and the phone's strip, beside the job that has the hands", "serves": "SC37 SC78", "from": "new"}
