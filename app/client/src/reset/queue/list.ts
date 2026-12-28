@@ -9,7 +9,7 @@ import { lasting } from "../shell/clock";
 import { priceOf } from "../work/tile";
 import { byLoad, whenText } from "../work/facts";
 import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
-import { canPlan, queuePlan } from "./plan";
+import { bareNext, canPlan, nextStands, queuePlan } from "./plan";
 
 
 interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, key: string): void }
@@ -82,8 +82,8 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     doing.draw(view);
     plan.draw(view);
     const queued = view.queued;
-    node.hidden = queued.length === 0 && !canPlan(view) && !view.cards.some((c) => c.queue_as !== null);   // from when anything can wait (SC75)
-    const bare = queued.length === 0 && !canPlan(view);   // nothing in it to open
+    node.hidden = !nextStands(view);
+    const bare = bareNext(view);
     unfolded &&= !bare;
     head.hidden = !inline;
     body.hidden = inline && !unfolded;

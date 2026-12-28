@@ -16,6 +16,11 @@ const queueable = (view: View) => view.mixes.filter((m) => m.retired === null &&
 /** Whether a mix could be added to the queue: from the second mix on. */
 export const canPlan = (view: View): boolean => queueable(view).length > 1;
 
+/** Nothing in Next's list and no mix to put at its end: there is nothing to open. */
+export const bareNext = (view: View): boolean => view.queued.length === 0 && !canPlan(view);
+/** From when anything can wait (SC75): Next's line on a wide page, its row among the rules and the phone's button stand by this. */
+export const nextStands = (view: View): boolean => !bareNext(view) || view.cards.some((c) => c.queue_as !== null);
+
 type Landing = Wire["Preview"]["goals"][number];
 const MARKS = { 2500: "mark_quarter", 5000: "mark_half", 7500: "mark_three_quarters", 10000: "full" } as const;
 

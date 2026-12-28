@@ -2,7 +2,7 @@
 // count. The last two open upward.
 import { el, setText } from "../../ui/dom";
 import { waitingIn } from "../queue/entries";
-import { canPlan } from "../queue/plan";
+import { bareNext, nextStands } from "../queue/plan";
 import type { QueueList } from "../queue/list";
 import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import { partOpen } from "../shell/parts";
@@ -75,7 +75,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   function draw(view: View): void {
     shown = view;
     const says = daySays(ctx, drafts, view), part = says !== null && partOpen(view, "mix");
-    const queued = waitingIn(view), there = view.queued.length > 0 || canPlan(view);
+    const queued = waitingIn(view), there = nextStands(view);
     node.hidden = !part && !there;
     owner = says?.owner ?? "";
     const none = view.mixes.length === 0;
@@ -87,13 +87,15 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     const rule = day && day.job !== null ? byRule(ctx, day)[0] : undefined;   // a rule runs a job: it stands where the mix does
     named(ctx, mix, mixName, rule ?? view.mixes.find((m) => m.mix === (day?.running ?? day?.active))?.name ?? "");
     setText(countName, queued > 0 ? `${ctx.word("heading/queue")} ${queued}` : ctx.word("heading/queue"));
+    countName.dataset["room"] = `${ctx.word("heading/queue")} ${"0".repeat(String(queued).length)}`;   // its width holds as the first entry comes and the last goes
+    count.disabled = bareNext(view);
     mixes.draw(view, owner);
     if (mix.hidden) mixes.shut();
     mix.classList.toggle("glow", Boolean(says?.stopped));
     mix.classList.toggle("stopped", Boolean(says?.stopped) && rule === undefined);
     if (next.node.parentNode !== queue.panel) queue.panel.append(next.node);
     queue.panel.setAttribute("aria-label", ctx.word("heading/queue"));
-    if (count.hidden) queue.popup.shut();
+    if (count.disabled) queue.popup.shut();
     else queue.popup.follow();
     drawJob(view, says);
   }
