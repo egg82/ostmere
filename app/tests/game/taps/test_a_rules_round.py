@@ -57,7 +57,8 @@ def test_the_tile_has_the_end_of_the_step_or_the_round_under_way(town: Save, mad
 
 
 def test_a_round_that_its_rules_mark_cuts_off_ends_and_is_full_as_the_hands_leave(town: Save, made: Catalogue) -> None:
-    store = StoreId(made.cards[SNARES].standing.makes[0][0])
+    assert (work := made.cards[SNARES].standing)
+    store = StoreId(work.makes[0][0])
     mark = OnStore(store, False, AmountMark(10 * ONE), ShareMark(10_000))
     begun = on(did(town, made, SetRules(PLAYER, (TapRule(mark, SNARES),))), made, 100)
     room = cap(desk(begun, made, Seam()).at.town, store)

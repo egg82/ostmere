@@ -3,7 +3,7 @@ from ....design.ids import PLAYER, StateId
 from ....design.cards import Card
 from ....design.opening.needs import Need
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
-from ....economy.hands.days import Waits, waits_of
+from ....economy.hands.days import waits_of
 from ....economy.hands.mixes import rule_holds, runs
 from ....economy.limits.levels import to_come
 from ....economy.limits.rule_lines import lines
@@ -13,7 +13,7 @@ from ....economy.needs.town import on as town_needs_on, turns
 from ....economy.settling.free import freed_at
 from ....economy.settling.spans import reaches
 from ....economy.shares import NONE
-from ....economy.state import NeedIs, OnStore, Rule, TapRule
+from ....economy.state import NeedIs, OnStore, Rule, RuleKind, TapRule
 from ....economy.stores import amount_in, cap
 from ....engine.core.ids import StoreId
 from ..desk import Desk
@@ -70,7 +70,7 @@ def _ruled_until(d: Desk, card: Card, by: int) -> int | None:
     return max(last, default=None)
 
 
-def _waited(d: Desk, rule: Rule, when: Waits) -> int | None:
+def _waited(d: Desk, rule: Rule, when: RuleKind) -> int | None:
     town = d.at.town
     if isinstance(when, NeedIs):
         return _state_over(d, when.state)
