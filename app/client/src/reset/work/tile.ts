@@ -10,7 +10,7 @@ import { counted, lasting, span } from "../shell/clock";
 import { reasons } from "../shell/refusal";
 import { keptNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
-import { atHour, type Card, endsOf, fullOf, handsOn, held, lies, runOf, shortBy, whenText, worked } from "./facts";
+import { atHour, type Card, endsOf, fullOf, handsOn, held, lies, runOf, shortBy, stepLeft, whenText, worked } from "./facts";
 import { cantStart, everyDay } from "./every/day";
 import type { Change } from "./looked";
 import { mark } from "./mark";
@@ -151,7 +151,8 @@ export const fullFor = (ctx: ScreenContext, card: Card, made: Made): boolean => 
 
 /** The end of the step that the hands are on, else what the next tap takes, else what is left of it: the time alone (SC23). */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
-  if (card.step_ends_at !== null) return counted(card.step_ends_at - ctx.now());
+  const step = stepLeft(ctx, card);
+  if (step !== null) return step;
   if (card.tap_takes !== null) return lasting(card.tap_takes);
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
   if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;

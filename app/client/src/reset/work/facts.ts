@@ -115,9 +115,14 @@ export function whenText(ctx: ScreenContext, card: Card): string | null {
   return null;
 }
 
-/** As `whenText`, but the time to the end without "About": the head and the strip count it, as the tile does (SC23). */
-export const handsText = (ctx: ScreenContext, card: Card): string =>
-  (card.ready_at !== null && card.back_at === null && !card.nobody_on ? ctx.word("code_left", { d: counted(card.ready_at - ctx.now()) }) : whenText(ctx, card) ?? "");
+/** How long the step that the hands are on has yet, the time alone. Null: they are on no step. */
+export const stepLeft = (ctx: ScreenContext, card: Card): string | null => (card.step_ends_at === null ? null : counted(card.step_ends_at - ctx.now()));
+
+/** As `whenText`, but the time to the end of the step, else of the job, without "About": the head and the strip count it, as the tile does (SC23). */
+export function handsText(ctx: ScreenContext, card: Card): string {
+  const end = card.ready_at !== null && card.back_at === null && !card.nobody_on ? stepLeft(ctx, card) ?? counted(card.ready_at - ctx.now()) : null;
+  return end === null ? whenText(ctx, card) ?? "" : ctx.word("code_left", { d: end });
+}
 
 /** The job that the player's own hands are on. */
 export const inHand = (view: View): Card | undefined => view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
