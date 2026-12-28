@@ -72,8 +72,8 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "map_sheets": 2, "runs": 1}},
     "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
-    # Speeds that name a card and are not a pace on the card itself (limits/kinds.paces).
-    "#1057": {On.SPEED: {"card": 7}},
+    # Speeds that are not a pace on a card (limits/kinds.paces): those that name one, and those of the whole town's work.
+    "#1057": {On.SPEED: {"card": 7, "town": 2}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
 Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""
@@ -93,6 +93,8 @@ OWED: Mapping[tuple[On, str], int] = _summed()
 def kind(effect: Effect) -> str | None:
     """What it is about a rate that the economy can't do yet. None when it can."""
     if effect.on is On.SPEED:  # One that teaches is read by skills/pupils.py.
+        if Flow.TOWN in effect.reaches:
+            return "town"
         names_card = any(isinstance(t, CardTarget) for t in (*effect.reaches, *effect.within))
         return "card" if names_card and effect.meant is not Meant.LEARNING else None
     if effect.on not in (*AMOUNTS, On.CAP):
