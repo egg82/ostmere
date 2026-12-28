@@ -20,8 +20,9 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SHEETS = ROOT / "content/reset/sheets"
-sys.path.insert(0, str(HERE.parent))
-from grounds import lay   # tools/scene, on the path from the line above
+sys.path[:0] = [str(HERE.parent), str(ROOT / "app")]
+from ashfall_app.design.sides import seats_of   # app, on the path from the line above
+from grounds import lay   # tools/scene, likewise
 
 FEET = 5
 """How far to each side of a place its person's feet reach."""
@@ -50,12 +51,6 @@ def recipes(where: Path = HERE / "recipes") -> dict[str, lay.Recipe]:
     return out
 
 
-def places(spot: dict[str, Any]) -> list[tuple[int, int]]:
-    """Where each person a spot holds has their feet. One that holds nobody is a thing's, and has none."""
-    (x, y), (dx, dy) = spot["at"], spot.get("row") or (0, 0)
-    return [(x + dx * i, y + dy * i) for i in range(spot["holds"])]
-
-
 def badly_stood(picture: str, size: lay.Size, recipe: lay.Recipe, spots: list[dict[str, Any]]) -> list[str]:
     """The places of a picture that are outside it, or on water or wall."""
     shut = lay.kinds(size, recipe)
@@ -63,7 +58,7 @@ def badly_stood(picture: str, size: lay.Size, recipe: lay.Recipe, spots: list[di
     for spot in spots:
         if spot["picture"] != picture or not spot.get("at"):
             continue
-        for n, (x, y) in enumerate(places(spot), 1):
+        for n, (x, y) in enumerate(seats_of(spot), 1):
             if not (FEET <= x < size[0] - FEET and 0 < y <= size[1]):
                 out.append(f"{picture}: {spot['id']} place {n} at {x},{y} is outside {size[0]} x {size[1]}")
             elif any(shut.getpixel((at, y - 1)) for at in (x - FEET, x, x + FEET)):
