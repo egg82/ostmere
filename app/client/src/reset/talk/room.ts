@@ -65,3 +65,13 @@ export function shownWhole(strip: HTMLElement): boolean {
 export const covered = (): boolean => document.querySelector(".scene-screen, .end-screen, .sm-sheet") !== null
   || Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open)
   || Array.from(document.querySelectorAll(".mt-shade:not([hidden]), [popover]:not([hidden])")).some((n) => !n.closest("[hidden]"));
+
+/** What there is to read on the page: each thing with words of its own, but for one that only a screen reader has. */
+export function readable(): HTMLElement[] {
+  const letters = (n: Element): number => (n.textContent ?? "").replace(/\s/g, "").length;
+  return Array.from(document.body.querySelectorAll<HTMLElement>("*")).filter((n) => {
+    const r = rectOf(n);
+    return r.width > 1 && r.height > 1 && n.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) !== false
+      && letters(n) > Array.from(n.children).reduce((sum, c) => sum + letters(c), 0);
+  });
+}

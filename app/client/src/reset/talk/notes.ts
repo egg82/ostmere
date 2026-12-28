@@ -4,7 +4,7 @@
 // or when its thing is used: every tap and every done action comes here.
 // It comes in only with no finger down and none just lifted (work/press.ts). A scene and a sheet have the page to themselves. One that
 // has no room waits, its thing unlit, and the next behind it while its thing is in sight (925); after a whole visit of that
-// (waited.ts) it may lie over things to tap.
+// (waited.ts) it may lie over things to tap. By a tab's mark there is room only right by the mark, over nothing to read or press.
 import type { Wire } from "../../api/reset";
 import { bringIntoView, el } from "../../ui/dom";
 import { wide } from "../frame/scroll";
@@ -16,7 +16,7 @@ import { cut, keepKeys, uncut, wordsOf } from "./fit";
 import { leads, linked, way } from "./leads";
 import { Mention } from "./mention";
 import { type Box, edgeOf, may, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
-import { covered, rectOf, seenFor, seenScreen } from "./room";
+import { covered, readable, rectOf, seenFor, seenScreen } from "./room";
 import { type Found, TAPPED, thingOf, type Used } from "./things";
 import { Waited } from "./waited";
 
@@ -121,6 +121,7 @@ export class Notes {
     const shown = this.box.hidden ? null : this.up;
     for (const due of back ? [back] : found.sort((a, b) => rank(a) - rank(b))) {
       if (this.fits(ctx, view, due)) return this.come(ctx, view, due, shown);
+      if (due.at === "tab") this.waited.waits(due.n.line);
       if (due.at !== "here") continue;
       this.held.add(due.n.line);
       this.waited.waits(due.n.line);
@@ -238,12 +239,14 @@ export class Notes {
     if (!points && wide() && this.atFoot(round)) return true;
     const by = at === "above" || at === "below" ? edgeOf(rect, seenFor(thing, round.screen), at) : rect;
     const was = this.stood;
-    if (was && was.due.n.line === due.n.line && was.due.at === at) {
+    // at rest, what is under a note by a tab is looked at afresh
+    if (was && was.due.n.line === due.n.line && was.due.at === at && (at !== "tab" || scrolling)) {
       const spot = { ...was.spot, left: was.spot.left + by.left - was.from.left, top: was.spot.top + by.top - was.from.top };
       const box = { ...spot, ...this.size() };
       if (may(box, by, round) && (scrolling || !round.ready?.some((r) => !over(r, by) && over(box, r)))) { this.put(spot, by, points); return true; }
     }
     const words = wordsOf(this.box), read = words.scrollTop;
+    const among: Round = at === "tab" ? { ...round, read: readable().filter((n) => !this.box.contains(n)).map(rectOf) } : round;
     const size = (width: number): void => {
       this.box.style.width = `${Math.min(width, round.screen.width)}px`;
       cut(this.box, by, round);
@@ -251,7 +254,7 @@ export class Notes {
     let best: { spot: Spot; cost: number; width: number } | null = null;
     for (const width of WIDTHS) {
       size(width);
-      const found = placeBy(by, this.size(), round, EDGE[at], this.waited.through(due.n.line));
+      const found = placeBy(by, this.size(), among, EDGE[at], this.waited.through(due.n.line));
       if (found && (!best || found.cost < best.cost)) best = { ...found, width };
     }
     if (!best) { this.stood = null; return false; }
