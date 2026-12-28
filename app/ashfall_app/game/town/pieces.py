@@ -9,6 +9,7 @@ from ...design.evaluate import first
 from ...design.ids import EffectId
 from ...design.records import Screen
 from ...design.sides import listed, words
+from ..drawn import Light
 
 
 def is_condition(value: object) -> TypeGuard[Condition]:
@@ -36,6 +37,12 @@ def drawn_as(scene: Sequence[Screen], rows: Sequence[Screen]) -> list[Screen]:
     """The records, each that names no piece with the one that its row in the art's table names."""
     own = {row.id: row.fields["piece"] for row in rows if row.fields.get("piece")}
     return [r if r.fields.get("piece") or r.id not in own else replace(r, fields={**r.fields, "piece": own[r.id]}) for r in scene]
+
+
+def lit_as(rows: Sequence[Screen], light: Light) -> list[Screen]:
+    """The rows of the art's table as this light has them: a row may say what it draws of a `morning`, which is else its `day`."""
+    return [replace(r, fields={**r.fields, "day": r.fields["morning"]}) if light is Light.MORNING and "morning" in r.fields else r
+            for r in rows]
 
 
 def shown(facts: Facts, side: str, scene: Sequence[Screen]) -> dict[str, Screen]:

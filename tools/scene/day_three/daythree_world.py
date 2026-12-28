@@ -12,6 +12,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from draw import kit
 from draw import night
+from draw.hoar import FROST, WASH, broken
 from day_one.dayone_world import behind
 from draw.kit import ASH_B, T
 from draw.place import FIRE, H, W
@@ -26,7 +27,6 @@ CAIRNS = [(270, 125, 0.72), (309, 120, 0.64), (265, 112, 0.56), (306, 106, 0.5),
 """The cairns along the track, near to far: scene x, y and the scale their distance gives. All stand out on the low
 ground past the gap's fallen stones, not on them."""
 RUT, BANK = (50, 52, 62), (150, 154, 164)
-FROST, WASH = (226, 232, 240), (176, 190, 208)
 SEED = 17
 
 
@@ -148,10 +148,7 @@ def _lies(walls: Image.Image) -> Image.Image:
         line = [(x0 + (x1 - x0) * i / 8 + rng.uniform(-6, 6), y0 + (y1 - y0) * i / 8 + rng.uniform(-3, 3)) for i in range(9)]
         for gap in (0, 9):
             draw.line([(x + gap, y) for x, y in line], fill=255, width=5)
-    grain = (size[0] // 7 + 1, size[1] // 5 + 1)
-    noise = Image.frombytes("L", grain, bytes(rng.randrange(256) for _ in range(grain[0] * grain[1])))
-    broken = kit.point(kit.resize(noise, size, Image.Resampling.BICUBIC), lambda v: max(0, min(255, (v - 80) * 3)))
-    return ImageChops.multiply(at, broken)
+    return ImageChops.multiply(at, broken(size, (7, 5), rng, 80))
 
 
 def warm_glow(walls_foot: int) -> Image.Image:

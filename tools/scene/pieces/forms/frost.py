@@ -10,6 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from draw import kit
+from draw.hoar import FROST, WASH, broken
 from grounds import lay
 from pieces.ops import CLEAR
 from pieces.palette import INKS, RAMPS
@@ -41,23 +42,20 @@ def _bare() -> tuple[Image.Image, int]:
 
 
 def film(warm: tuple[int, int]) -> Image.Image:
-    """Faint enough that two records may lay the same film. Single pale pixels, thicker in drifts with no edge, and here and there a pale top edge to a lump of ash."""
+    """White patches on the open ground as in the frost of the third day: dots thick in a pale wash, bare ground between
+    them and round `warm`. Faint enough that two records may lay the same film."""
     rng = random.Random(12)
     mask, far = _bare()
-    white = [INKS["frost"], INKS["white"], RAMPS["frost"][2]]
+    patches = broken(SIZE, (16, 9), rng, 160).tobytes()
     out = Image.new("RGBA", SIZE, CLEAR)
     for y in range(far, SIZE[1]):
         for x in range(SIZE[0]):
-            roll, colour, long = rng.random(), rng.choice(white), rng.randrange(2, 4)
+            roll = rng.random()
             near = math.hypot((x - warm[0]) / RING[0], (y - warm[1]) / RING[1])
-            drift = 0.5 + 0.25 * (math.sin(x / 23 + y / 11) + math.sin(x / 9 - y / 17))
-            share = (0.03 + 0.1 * drift) * min((y - far) / 14, 1) * min(max((near - 1) * 4, 0), 1)
-            if roll >= share or mask.getpixel((x, y)):
+            held = patches[y * SIZE[0] + x] / 255 * min((y - far) / 14, 1) * min(max((near - 1) * 4, 0), 1)
+            if held <= 0.25 or mask.getpixel((x, y)):
                 continue
-            edge = roll < share * 0.06 and near > 1.3
-            for step in range(long if edge else 1):
-                if x + step < SIZE[0] and not mask.getpixel((x + step, y)):
-                    out.putpixel((x + step, y), (*colour, 150 if edge else 100))
+            out.putpixel((x, y), (*FROST, 105) if roll < held * 0.45 else (*WASH, min(5, int(held * 7)) * 8))
     return out
 
 
