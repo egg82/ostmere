@@ -1109,6 +1109,15 @@ export interface components {
             kind: "delete_town_mix";
             town_mix: components["schemas"]["Id"];
         };
+        /**
+         * Down
+         * @description Somebody off their feet now.
+         */
+        Down: {
+            person: components["schemas"]["Id"];
+            /** @description Null: nobody can say for how long. */
+            bed_until: components["schemas"]["At"] | null;
+        };
         /** Drain */
         Drain: {
             id: components["schemas"]["Id"];
@@ -3342,6 +3351,11 @@ export interface components {
             picture: components["schemas"]["Picture"] | null;
             /** People */
             people: components["schemas"]["Person"][];
+            /**
+             * Down
+             * @description Those off their feet now, the player with them.
+             */
+            down: components["schemas"]["Down"][];
             /** Places */
             places: components["schemas"]["Place"][];
             /** Map */

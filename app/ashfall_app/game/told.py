@@ -150,6 +150,14 @@ class HurtView:
 
 
 @dataclass(frozen=True)
+class DownView:
+    """Somebody off their feet now. `bed_until` None: a state puts them there, and nobody can say for how long."""
+
+    person: PersonId
+    bed_until: int | None
+
+
+@dataclass(frozen=True)
 class EndedView:
     """News of this visit: a job that ended (SC31), or the raids since the last look."""
 

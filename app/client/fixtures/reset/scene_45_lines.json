@@ -1625,6 +1625,7 @@
     "bent": []
    }
   ],
+  "down": [],
   "places": [
    {
     "place": "town",
@@ -2327,6 +2328,10 @@
    {
     "word": "hurt",
     "text": "Hurt, up in {t}"
+   },
+   {
+    "word": "hurt_open",
+    "text": "Hurt"
    },
    {
     "word": "full_day",
