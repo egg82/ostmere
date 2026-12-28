@@ -58,9 +58,10 @@ function fitting(view: View, when: Rule["when"] | null | undefined): (card: View
 const metBy = (view: View, ...waits: (Rule["when"] | null | undefined)[]): string[] =>
   waits.flatMap((w) => (w?.kind === "need" ? view.rule_needs.find((n) => n.need === w.need)?.met_by.map((c) => c.id) ?? [] : []));
 
-/** Why it can't be done now. That nobody has the need it is for, or that the hands are on other work, is no reason here: the rule waits. */
+/** Why it can't be done now. That nobody has the need it is for, that the hands are on other work or that its store is full is no reason
+ *  here: the rule waits. */
 function cant(ctx: ScreenContext, view: View, card: View["cards"][number]): { note?: string } {
-  const note = card.blocked && !handsBusy(view, card) ? blockedLines(ctx, { ...card.blocked, unfelt: null }).join(" ") : "";
+  const note = card.blocked && !card.no_room && !handsBusy(view, card) ? blockedLines(ctx, { ...card.blocked, unfelt: null }).join(" ") : "";
   return note ? { note } : {};
 }
 

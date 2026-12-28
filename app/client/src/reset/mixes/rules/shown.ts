@@ -4,7 +4,6 @@ import { afterRound, ruleAhead, waitingIn } from "../../queue/entries";
 import { stoppedSaid } from "../says";
 import { heldAt, itemsHeld, itemsStored, small } from "../../shell/amounts";
 import { partOpen } from "../../shell/parts";
-import { blockedLines } from "../../shell/refusal";
 import type { ScreenContext, View } from "../../shell/screen";
 import { hoursOn, shortBy } from "../../work/facts";
 import { emptied, noMixOn, percent } from "../facts";
@@ -68,15 +67,12 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
   return named ? `${named} ${now}` : now;
 }
 
-/** "can't run", and of a rule that taps, the first thing its job is short of, in a tile's words (1025). A line whose block names no
- *  store is short by its price. The block's reason says nothing that is short. */
+/** Of a rule that taps, the first store its job is short of (1029), and "can't run" where there is none. A line whose block names no
+ *  store is short by its price. */
 function cantRun(ctx: ScreenContext, view: View, rule: Draft): string {
-  const passed = ctx.word("rule_passed"), card = rule.kind === "tap" ? view.cards.find((c) => c.card === rule.card) : undefined;
-  if (!card) return passed;
-  const short = card.blocked?.short.length ? card.blocked.short
-    : card.price.flatMap((p) => (p.have_units !== null && shortBy(p) > 0 ? [{ store: p.store, name: p.name, one: p.one, units: shortBy(p) }] : []));
-  const [first] = blockedLines(ctx, { reason: null, unfelt: card.blocked?.unfelt ?? null, unmet: card.blocked?.unmet ?? [], halves: [], waits_for: [], short });
-  return first === undefined ? passed : `${passed}, ${small(first)}`;
+  const card = rule.kind === "tap" ? view.cards.find((c) => c.card === rule.card) : undefined;
+  const lacks = card?.blocked?.short[0] ?? card?.price.find((p) => p.have_units !== null && shortBy(p) > 0);
+  return lacks ? ctx.word("rule_lacks", { item: lacks.name }) : ctx.word("rule_passed");
 }
 
 /** A need or a season that isn't there, a season's name with a small first letter. */
