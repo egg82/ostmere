@@ -8,7 +8,7 @@ from ....design.opening.needs import Need
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ....economy.hands.days import waits_of
 from ....economy.hands.mixes import rule_holds, runs
-from ....economy.limits.cellar import cap_stands
+from ....economy.limits.cellar import cap_at
 from ....economy.limits.levels import to_come
 from ....economy.limits.rooms import has_room, room_turns
 from ....economy.needs.cures import opened
@@ -20,7 +20,7 @@ from ....economy.state import NeedIs, TapRule
 from ....economy.stores import amount_in, cap, put
 from ....engine.core.ids import StoreId
 from ..desk import Desk
-from .store import before, known_end, rate_ends
+from .store import before, fills_at, known_end, rate_ends
 
 
 def need_over(d: Desk, need: Need | TownNeed, entry: NeedOn | None) -> int | None:
@@ -64,14 +64,17 @@ def _no_room(d: Desk, card: Card) -> int | None:
         return None
     tops = {store: cap(town, store) for store, _ in room_turns(town, card)}
     rising = {store: top for store, top in tops.items() if amount_in(town.economy, store) < top}
-    times = [_holds(d, store, top) for store, top in rising.items()]
-    known = [t for t in times if t is not None]
+    times = {store: before(rate_ends(d, d.at, store), fills_at(d, store, d.at.table.rates.get(store, NONE))) for store in rising}
+    known = [t for t in times.values() if t is not None]
     if not known or len(known) != len(times):
         return None
     stores = {**town.economy.stores, **{store: put(top, town.economy.time) for store, top in rising.items()}}
     if has_room(replace(town, economy=replace(town.economy, stores=stores)), card):
         return None
-    return max(known) if all(cap_stands(town, d.at.table, store, max(known)) for store in tops) else None
+    last, now = max(known), town.economy.time
+    # one that was full sooner is full no longer if its cap has risen since
+    kept = all(cap_at(town, d.at.table, store, last) <= cap_at(town, d.at.table, store, times.get(store) or now) for store in tops)
+    return last if kept else None
 
 
 def _ruled_until(d: Desk, card: Card, by: int) -> int | None:

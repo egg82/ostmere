@@ -120,10 +120,11 @@ def on_a_job(made: Catalogue) -> dict[str, Save]:
 
 @pytest.mark.parametrize(("job", "a_day", "told", "there"), [
     ("smoke_meat", 0, False, {"meat": 60, "smoked_strips": 59.5}),     # the job's own draw lifts the cap
-    ("smoke_meat", 240, False, {"meat": 40, "smoked_strips": 75}),     # the other rises
+    ("smoke_meat", 240, True, {"meat": 40, "smoked_strips": 75}),     # the other rises, and the cap comes down to it
     ("smoke_meat", -240, False, {"meat": 40, "smoked_strips": 75}),    # and falls to within its own room
     ("smoke_meat", 0, True, {"meat": 20, "smoked_strips": 83.5}),      # within its own room all the while
     ("walk_snares", 0, True, {"meat": 59.5, "smoked_strips": 60, "pelts": 36}),   # past it, and still
+    ("walk_snares", 240, True, {"meat": 59.5, "smoked_strips": 52, "pelts": 36}),   # and the other way round
 ])
 def test_a_full_store_that_shares_its_cap_is_told_its_true_time_or_none(
         made: Catalogue, on_a_job: dict[str, Save], job: str, a_day: int, told: bool, there: dict[str, float]) -> None:
