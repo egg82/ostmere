@@ -4,6 +4,7 @@ from fractions import Fraction
 
 from ...design.effects import COMES_TO_HOLD, CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, Per, StateTarget, StoreTarget
 from ...design.ids import PLAYER, EffectId
+from ...design.parts.after_load import load_card
 from ...engine.core.ids import CardId, StoreId
 from ..settling.counts import COUNTED
 
@@ -59,7 +60,7 @@ def changes_day(effect: Effect) -> bool:
 def held_daily(effect: Effect) -> bool:
     """A part of the day that is taken before any share. What gives somebody more or fewer hours to have is no claim (`changes_day`)."""
     if effect.on is On.HOURS:
-        return is_less(effect) and (_of_their_day(effect) or _of_the_towns_week(effect))
+        return is_less(effect) and (_of_their_day(effect) or _of_the_towns_week(effect) or load_card(effect) is not None)
     if effect.per is Per.EACH and effect.on is On.SHARE:
         return _takes(effect) and bool(effect.each) and all(isinstance(t, StateTarget) or t in COUNTED for t in effect.each)
     if effect.per is not Per.DAY or not _known(effect):

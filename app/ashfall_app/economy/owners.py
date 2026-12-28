@@ -46,7 +46,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "entries": 1, "snares": 1, "pieces": 1},
            On.NEED: {"hand_hours": 3, "days": 5, "people": 11, "percent": 2},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
-           On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 27, "visit": 9}},
+           On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 26, "visit": 9}},
     "E4": {On.STORE: {"every": 3}},
     "E5": {On.CAP: {"people": 9, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
            On.STORE: {"counted": 13}, On.HOURS: {"to have": 14, "people": 23}},

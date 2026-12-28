@@ -5,13 +5,14 @@ from fractions import Fraction
 
 import pytest
 
-from ashfall_app.design.cards import Card
+from ashfall_app.design.cards import ByCrew, Card
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Case
+from ashfall_app.design.conditions import ALWAYS, Case, Fact
 from ashfall_app.design.effects import CardTarget, CrewTarget, Do, Effect, On, Per, PersonTarget, Target
-from ashfall_app.design.ids import PLAYER, EffectId, PersonId
+from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId
 from ashfall_app.design.parts.after import After
 from ashfall_app.economy.changes import pay
+from ashfall_app.economy.hands.claims import parts_of
 from ashfall_app.economy.hands.hours import cost_in_hours, hours
 from ashfall_app.economy.nights.night import Dawned, passed
 from ashfall_app.economy.plan import NIGHTFALL, plan_of
@@ -80,6 +81,16 @@ def test_a_claim_on_the_town_takes_the_same_of_everybody_but_the_player() -> Non
     loop = set_to(made, dig=10_000)
     assert on(loop) == {"dig": 1}
     assert on(loop, ANN) == on(loop, BO) == {"cut": Fraction(1, 4), "dig": Fraction(1, 4)}
+
+
+@pytest.mark.parametrize(("since", "each"), [(0, {}), (1, {ANN: Fraction(1, 8), BO: Fraction(1, 8)}), (2, {})])
+def test_a_load_takes_its_hours_of_each_of_its_crew_on_the_day_after(since: int, each: Mapping[PersonId, Fraction]) -> None:
+    load = replace(card("load"), doer=ByCrew(CrewTarget(CrewId("hands"))), stages=2)
+    night = replace(rate("night", On.HOURS, "x", 3, Per.EACH, Do.TAKE, unit="hand_hours"), reaches=(CardTarget(CardId("load")),), each=(CardTarget(CardId("load")),))
+    made = small(night, cards=(load,), mouths=2)
+    at = Played(holding(), made, {**OPEN, (Fact.DAYS, "load@1"): since}).now().town
+    parts = parts_of(at, (PLAYER, ANN, BO), {CrewId("hands"): (ANN, BO)}, set(), lambda _crew, _who: False, {}, ())
+    assert {who: sum(p.of_day for p in had) for who, had in parts.items()} == each
 
 
 def test_an_answers_hours_are_worked_off_before_any_share_after_the_standing_claims() -> None:
