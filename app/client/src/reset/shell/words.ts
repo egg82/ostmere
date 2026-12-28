@@ -30,7 +30,7 @@ export const WORDS = [
   "new_rule", "rules_full", "heading/need_why", "need_ends", "heading/need_helps", "heading/need_rule", "heading/rule_run", "rule_reaches", "rule_falls",
   "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "kept_for", "held_for", "queue_out", "queue_place", "queue_times", "rule_up", "rule_down", "row_handle", "when_ready", "times_done",
   "close",
-  "level", "skill_from", "pin", "unpin", "own_mix", "new_town_mix", "heading/own_mixes", "people_find", "does_not", "does_slower", "does_faster", "somebody_idle", "hands_idle",
+  "level", "skill_from", "pin", "unpin", "new_town_mix", "heading/own_mixes", "people_find", "does_not", "does_slower", "does_faster", "somebody_idle", "hands_idle",
   "share_out", "share_ask", "nobody_row", "add_job", "jobs_hour", "mix_more", "share_was", "mix_on_now", "mix_draft", "other_stores",
   "turn_on", "turn_off", "level_music", "level_others", "level_now", "music_plays", "music_seldom", "music_sometimes", "music_often", "sound", "sound_muted", "unsent", "not_here", "reminders_set_hours", "reminders_to", "code_how", "code_once", "code_left", "words_why", "words_make_short", "words_replace", "words_replace_costs", "words_once",
   "heading/order_all", "order_who", "order_who=hand", "order_who=rested", "order_who=best", "order_twice", "order_twice=off", "order_twice=on",
