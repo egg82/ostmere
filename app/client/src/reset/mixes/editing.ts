@@ -54,6 +54,11 @@ export class Editing {
     return id === "" || view.mixes.some((m) => m.mix === id && (m.mix === (day.running ?? day.active) || m.mix === day.active || offers(view, day, m)));
   }
 
+  /** A town mix that isn't made yet has something set and nobody on it: Save stands dimmed (SC72). */
+  get nobody(): boolean {
+    return this.day.owner === NEW_TOWN && this.day.person_ids.length === 0 && kept(this.draft.now).length > 0;
+  }
+
   /** A new mix, not saved. */
   get unsaved(): boolean {
     return this.mix.mix === "";

@@ -2,8 +2,8 @@
 import { el, setText } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 
-export interface FootShown { rules: boolean; more: boolean; add: boolean; adding: boolean; undo: boolean; save: boolean; copy: boolean; saving: boolean; retrying: boolean }
-export interface FootHooks { rules(): void; more(): void; add(): void; undo(): void; save(): void; copy(): void }
+export interface FootShown { rules: boolean; more: boolean; add: boolean; adding: boolean; undo: boolean; save: boolean; nobody: boolean; copy: boolean; saving: boolean; retrying: boolean }
+export interface FootHooks { rules(): void; more(): void; add(): void; undo(): void; save(): void; nobody(): void; copy(): void }
 
 export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement; save: HTMLElement; copy: HTMLElement; more: HTMLElement; draw(shown: FootShown): void } {
   const node = el("footer", "mt-foot");
@@ -14,7 +14,7 @@ export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement;
     return b;
   };
   const rules = button("quiet-button to-rules", on.rules), more = button("quiet-button mt-more-open", on.more), add = button("quiet-button mt-add", on.add);
-  const undo = button("quiet-button mt-undo", on.undo), save = button("main-button", on.save), copy = button("quiet-button mt-copy", on.copy);
+  const undo = button("quiet-button mt-undo", on.undo), save = button("main-button", () => { (save.getAttribute("aria-disabled") === "true" ? on.nobody : on.save)(); }), copy = button("quiet-button mt-copy", on.copy);
   undo.textContent = "\u21b6";
   more.setAttribute("aria-haspopup", "dialog");
   node.append(rules, more, add, undo, save, copy);
@@ -42,6 +42,7 @@ export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement;
       add.setAttribute("aria-expanded", String(s.adding));
       undo.hidden = !s.undo;
       save.hidden = !s.save;
+      save.setAttribute("aria-disabled", String(s.nobody));
       for (const b of [save, copy]) {
         if (s.saving) b.setAttribute("aria-busy", "true");
         else b.removeAttribute("aria-busy");

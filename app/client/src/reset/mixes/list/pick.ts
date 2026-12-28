@@ -1,5 +1,6 @@
 // What a head has of a mix, on Tasks and on a day's page: its split, its name, which is the list of mixes, and Edit beside it.
 import { el, keyed, setText } from "../../../ui/dom";
+import { beside } from "../../shell/pick/beside";
 import type { ScreenContext, View } from "../../shell/screen";
 import { hueOf } from "../bar";
 import type { Drafts } from "../drafts";
@@ -10,14 +11,13 @@ import { refOf, wholes, WHOLE } from "../shares";
 import { mixList, sayRuled, type MixList, type Ruled } from "./list";
 import { personOf, placesOf, type Place } from "./places";
 
-/** Under the head's button, over the cards. */
+/** By the head's button, to the head's width. */
 function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => void {
   return (panel) => {
     const by = button.getBoundingClientRect(), over = head.getBoundingClientRect();
-    panel.style.top = `${by.bottom + 4}px`;
     panel.style.left = `${by.left}px`;
     panel.style.width = `${over.width - 2 * (by.left - over.left)}px`;
-    panel.style.maxHeight = `${Math.min(0.65 * window.innerHeight, window.innerHeight - by.bottom - 8)}px`;
+    beside(panel, button, 4);
   };
 }
 

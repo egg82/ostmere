@@ -155,6 +155,7 @@
 .mt-faces > .face { --side: calc(1.15rem / var(--ts, 1)); --face-text: var(--t-meta); }
 .mt-who > .part-title { padding: 0 .65rem; }
 .mt-users { flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: 0 .65rem .25rem; color: var(--ink-dim); font-size: var(--t-meta); overflow-wrap: anywhere; }
+.mt-who > .refused { margin: 0; padding: 0 .65rem; }
 .mt-idle { flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: 0 .65rem .25rem; color: var(--ink); font-size: var(--t-meta); }
 /* whose day it is is read whole; a long name of a mix takes a second line in what is left */
 .mix-head > .head-pick { flex: 0 1 auto; max-width: 45%; }
