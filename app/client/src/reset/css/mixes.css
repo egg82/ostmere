@@ -1,7 +1,7 @@
 /* The mix page (mixes/). On a phone it has the whole screen, and on a wide page a column under the head. Its top line and what an edit
    does are always in view, and the rows take what is left and scroll between them. With text so large that this can't fit, the page
-   scrolls under its top line. */
-.mix-page { display: flex; flex-direction: column; height: calc(100dvh - var(--head-h, 0px)); box-sizing: border-box; overflow-y: auto; margin-bottom: calc(-1 * var(--bar-h)); padding-bottom: env(safe-area-inset-bottom); background: var(--bg); font-size: var(--t-meta); line-height: 1.3; }
+   scrolls: first the top line gives way and goes with it, then the list of jobs to add is made shorter. */
+.mix-page { display: flex; flex-direction: column; height: calc(100dvh - var(--head-h, 0px)); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; margin-bottom: calc(-1 * var(--bar-h)); padding-bottom: env(safe-area-inset-bottom); background: var(--bg); font-size: var(--t-meta); line-height: 1.3; }
 @media (max-width: 47.99rem) {
   .page-head:has(~ * .mix-page) { display: none; }
   .mix-page { height: calc(100dvh - env(safe-area-inset-top)); }
@@ -16,7 +16,7 @@
 .mix-page :is(button, select, input):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .mix-page button:disabled { color: var(--ink-dim); background: none; box-shadow: none; cursor: default; }
 
-.mix-head { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 2px; padding: 0 .25rem; background: var(--bg); }
+.mix-head { position: sticky; top: min(0px, 100dvh - 40rem); z-index: 3; display: flex; flex-wrap: wrap; gap: 2px; padding: 0 .25rem; background: var(--bg); }
 .mix-head > .head-sign { width: 2.75rem; padding: 0; font-size: var(--t-display); line-height: 1; }
 .mix-head > .main-button { padding: 0 .8rem; font-size: var(--t-body); }
 .head-pick { flex: 1 1 4rem; min-height: 2.75rem; padding: 0 .65rem 0 .5rem; border: 0; border-radius: 2px; font: inherit; font-size: var(--t-body); color: var(--ink-hi); background: var(--raise); }
@@ -38,7 +38,7 @@
 .day-over { color: var(--ink-hi); }
 .day-over::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; background: var(--alarm); }
 
-.mix-page > .mix-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 9rem; overflow-y: auto; overscroll-behavior: contain; padding: 0; font-variant-numeric: tabular-nums; }
+.mix-page > .mix-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 9rem; overflow-y: auto; padding: 0; font-variant-numeric: tabular-nums; }
 .mix-body > * { flex: none; }
 .cannot-run .mt:not(.gone) { color: var(--ink-dim); }
 .mt-mix { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-width: 5.5rem; max-width: 100%; min-height: 2.75rem; padding: 0 .65rem; font-size: var(--t-body); text-align: left; overflow-wrap: anywhere; }
@@ -102,7 +102,7 @@
 @media (max-width: 47.99rem) { .mt-foot > .main-button:has(+ .mt-copy:not([hidden])), .mt-foot > .mt-copy { flex: 1 1 40%; } }
 .mt-foot > [aria-expanded="true"] { background: var(--press); box-shadow: inset 0 0 0 1px var(--ink-dim); }
 /* jobs to add: over the foot, and the rows scroll behind it */
-.mt-offer { max-height: 45dvh; overflow-y: auto; padding: 0 0.5rem 0.5rem; border-top: 1px solid var(--rule); }
+.mt-offer { max-height: min(45dvh, max(4.5rem, 100dvh - 22rem)); overflow-y: auto; padding: 0 0.5rem 0.5rem; border-top: 1px solid var(--rule); }
 .mt-offer > .group-title { padding: 0.5rem 0 0.3rem; }
 .group-note { margin-left: 0.5em; font: 400 var(--t-meta)/1.2 "Alegreya Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--ink); }
 .mt-offer > .mix-tiles { padding: 0; font-size: var(--t-body); }
