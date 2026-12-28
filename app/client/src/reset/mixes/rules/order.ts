@@ -6,12 +6,9 @@ import type { WordId } from "../../shell/words";
 import type { List } from "./changes";
 import { chooser } from "./choose";
 import { arrow, button } from "./row";
-import type { Entry, Shown } from "./shown";
+import { ORDER, type Entry, type Shown } from "./shown";
 
 export type PartyRule = NonNullable<View["party_order"]>;
-
-/** The id that the row is open by, among the rules' own. */
-const ORDER = -2;
 
 const PARTS = [
   { part: "who", word: "order_who", values: ["hand", "rested", "best"] },
