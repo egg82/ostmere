@@ -17,7 +17,7 @@ from ..placing import split, town_mixes
 from ..placing.on_crew import Crews
 from .line_runs import held_line
 from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
-from .pace import cannot, fit, skill_pace
+from .pace import abilities, cannot, fit, skill_pace
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..stages import finished, under_way
 from ..stores import Town, acts
@@ -101,7 +101,8 @@ class Folk(Crews):
 
     def cant_of(self, who: PersonId) -> frozenset[CardId]:
         """The cards of a skill that they can't do."""
-        return frozenset(card.id for card in self.open if cannot(self.town, who, card))
+        of = abilities(self.town, who)
+        return frozenset(card.id for card in self.open if cannot(self.town, who, card)) if of and of.cant else frozenset()
 
     def work_of(self, crew: CrewId, also: tuple[CardId, ...] = (), but: Set[CardId] = frozenset()) -> tuple[Shares, ...]:
         """A job away from the town has all of them, one at a time. Else their mix, else equal parts of their cards or `works`, and `also`.
