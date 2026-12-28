@@ -20,8 +20,9 @@ from .spans import reaches
 
 
 def ruled_round(economy: Economy) -> CardId | None:
-    """The line of a rule's round that is begun and not over, while the rule has the hands on it."""
-    line = next((CardId(name.removeprefix(RULED)) for name in economy.tallies if name.startswith(RULED)), None)
+    """The line of a rule's round that is begun and not over, while the rule has the hands on it. The rest of one that was left counts only
+    once they have put something in again."""
+    line = next((CardId(name.removeprefix(RULED)) for name, put in economy.tallies.items() if name.startswith(RULED) and put), None)
     if line is None:
         return None
     done, whole = _of_round(economy, line)

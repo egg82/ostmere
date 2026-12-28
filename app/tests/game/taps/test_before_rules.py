@@ -24,7 +24,7 @@ from tests.game.taps.test_next_takes_all import HOLDS
 from tests.game.taps.test_tap_a_build import SNARES, WOOD, did, hands, on
 
 STONES = StoreId("stones")
-RULES = pytest.mark.parametrize("rule", (FLOOR, SNARES), ids=("step", "round"))
+RULES = pytest.mark.parametrize(("rule", "left"), ((FLOOR, ()), (SNARES, ()), (FLOOR, (SNARES,))), ids=("step", "round", "step_and_a_round_left_before"))
 TAPS = pytest.mark.parametrize("card", (TRACK, WOOD), ids=("build", "line"))
 
 
@@ -59,8 +59,10 @@ def on_now(save: Save) -> CardId | None:
 
 @RULES
 @TAPS
-def test_a_tap_waits_for_the_end_of_the_rules_round_and_then_the_rule_goes_on(town: Save, made: Catalogue, rule: CardId, card: CardId) -> None:
-    save = tap(ruled(town, made, rule), made, card)
+def test_a_tap_waits_for_the_end_of_the_rules_round_and_then_the_rule_goes_on(town: Save, made: Catalogue, rule: CardId, left: tuple[CardId, ...], card: CardId) -> None:
+    """Not after the rest of a round that another rule began and left, too."""
+    began = ruled(ruled(town, made, *left), made, rule) if left else town
+    save = tap(ruled(began, made, rule, *left), made, card)
     assert placed(save) == [card] and on_now(save) == rule and counts(save) == [(card, 1)]
     assert turns(save, made, 3) == [rule, card, rule]
 
