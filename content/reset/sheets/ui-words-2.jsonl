@@ -238,6 +238,7 @@
 {"id": "rule_else", "kind": "state", "text": "Otherwise", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_on", "kind": "state", "text": "on now", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_passed", "kind": "state", "text": "can't run", "where": "rules, opened from the mix bar", "serves": "SC43 SC75", "from": "new"}
+{"id": "rule_lacks", "kind": "state", "text": "short of {item}", "where": "a rule at rest whose job is short of a store: {item} is that store's name", "serves": "SC75", "from": "new"}
 {"id": "rule_behind", "kind": "state", "text": "rule {n} first", "where": "rules, opened from the mix bar: it holds, but the earlier rule {n} is the one that runs", "serves": "SC75", "from": "new"}
 {"id": "rule_after", "kind": "state", "text": "after {job}", "where": "rules, opened from the mix bar: it is the one that runs once {job}, which the player has tapped, is done. A person's page: their mix, while {job}, which ends, leaves it no hours", "serves": "SC75", "from": "new"}
 {"id": "rule_after_n", "kind": "state", "text": "after rule {n}", "where": "Next and Otherwise, while a rule has the hands: {n} is its number", "serves": "SC75 SC81", "from": "new"}
