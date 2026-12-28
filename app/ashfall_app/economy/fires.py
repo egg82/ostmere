@@ -20,7 +20,7 @@ from .changes import admitted, held, shift, unlaid
 from .food import STRIPS, is_food, stewed
 from .limits.kinds import off_loads, starts
 from .nights.bound import hauled, lifted as stones_up, lit
-from .nights.post import sent_fuel
+from .nights.post import in_post_meals, sent_fuel
 from .plan import town_stores
 from .settling.signs import signed
 from .shares import WHOLE
@@ -122,7 +122,7 @@ def taken_along(town: Town, card: Card, trip: Trip) -> Economy:
 
 
 def _by(town: Town, effect: Effect, times: Fraction = WHOLE, again: bool = False) -> Town:
-    effect = in_dry_wood(town, effect)
+    effect = in_post_meals(town, in_dry_wood(town, effect))
     for store in town_stores(effect):
         there = held(town, store)
         if starts(effect) and store in town.economy.stores:

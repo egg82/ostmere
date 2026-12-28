@@ -14,6 +14,7 @@ from ..needs.felt import pace, slowing
 from ..needs.town import at_pace, slower
 from ..placing import turns
 from ..settling.by_facts import people_in
+from ..settling.once import once
 from ..state import Day, Economy
 from ..shares import NONE, WHOLE
 from ..stores import Town, acts, stands
@@ -44,6 +45,7 @@ def _part(effect: Effect) -> Fraction:
     return -by if effect.op is Do.TAKE else by
 
 
+@once
 def of_all(town: Town) -> Fraction:
     """What the rates on the whole town's hands add to an hour of anybody's. A counted part of the town is nobody by name, so its
     rate is shared out over all of them."""
@@ -60,6 +62,7 @@ def of_all(town: Town) -> Fraction:
     return more
 
 
+@once
 def of_own(town: Town, crew: CrewId) -> Fraction:
     """What the rates on a crew add to an hour on its own jobs. One after a visit holds for all of them while its `when` does. One after a
     card that the crews take a stage each holds from the end of the crew's own stage: its `when` allows for the days from the first turn
