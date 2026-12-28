@@ -62,18 +62,16 @@ ANY_STORE = StoreTarget(StoreId("loads"))
 
 
 def by_pay(effects: Iterable[Effect], cards: Iterable[Card]) -> Mapping[EffectId, tuple[Effect, ...]]:
-    """What changes a pay each time its card finishes, by the pay: what multiplies it, of what comes with the card, of the pay's own
-    store, and of what is on the card itself, which is of all that it pays; and what is added to a walk made alone, which
-    keeps that walk as its only `each`."""
+    """What multiplies a pay each time its card finishes, by the pay: what comes with the card, of the pay's own store, and what is
+    on the card itself, which is of all that it pays. One of a walk made alone keeps that walk as its only `each`."""
     times = [e for e in effects if e.on is On.YIELD and e.op is Do.TIMES and e.unit is None]
-    added = [e for e in effects if e.on is On.YIELD and e.op is Do.ADD and e.scope == WALK_ALONE and e.per is Per.EACH]
     out: dict[EffectId, tuple[Effect, ...]] = {}
     for card in cards:
         at = CardTarget(card.id)
         for pay, _ in card.pays:
-            on = tuple(e for e in times if e.per is Per.EACH and at in e.each and {*pay.reaches, ANY_STORE} & set(e.reaches)
-                       or e.per is Per.STANDING and at in e.reaches)
-            if on := (*(replace(e, each=(at,)) for e in added if at in e.each), *on):
+            if on := tuple(replace(e, each=(at,)) if e.scope == WALK_ALONE else e for e in times
+                           if e.per is Per.EACH and at in e.each and {*pay.reaches, ANY_STORE} & set(e.reaches)
+                           or e.per is Per.STANDING and at in e.reaches):
                 out[pay.id] = on
     return out
 

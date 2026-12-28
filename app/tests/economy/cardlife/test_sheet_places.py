@@ -99,12 +99,12 @@ def test_davy_with_the_spear_lives_in_town_and_not_at_the_post(made: Catalogue) 
     assert owing(without) == owing(made)
 
 
-def test_a_walk_made_alone_takes_two_walkers_food_less_and_the_dog_adds_a_find(made: Catalogue) -> None:
+def test_a_walk_made_alone_takes_one_walkers_food_less_and_the_dog_adds_a_tenth(made: Catalogue) -> None:
     """Both go by who went, so a party's walk must not move."""
     fed = replace(made, cards={**made.cards, CardId("walk_1"): replace(made.cards[CardId("walk_1")], needs={})})
     rates = (EffectId("ii-7/r_way_alone"), EffectId("ii-1/r_walk_eats"), EffectId("ii-7/r_way_alone_save"), EffectId("ii-7/r_dog_nose"))
     rates += tuple(pay.id for pay, _ in fed.cards[CardId("walk_1")].pays)
-    for way, named, strips, charwood in (("alone", (PLAYER,), 0, 49), (None, (PLAYER, JOHN), 12, 48)):
+    for way, named, strips, charwood in (("alone", (PLAYER,), 6, 52.8), (None, (PLAYER, JOHN), 12, 48)):
         only = replace(fed, effects={r: fed.effects[r] for r in rates}, people={p: (Case(ALWAYS, True),) for p in made.people}, questions={})
         facts = told(way) | {(Fact.SEEN, "I1"): True, (Fact.STATE, StateId("dog_is")): "here"}
         town = Played(send(holding(smoked_strips=99), CardId("walk_1"), named), only, facts).now().town
