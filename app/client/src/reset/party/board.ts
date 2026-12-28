@@ -86,7 +86,9 @@ class Board implements Part {
     const empty = card.unfilled ? ctx.word(card.unfilled) : card.if_empty ? ctx.word("if_nobody", { people: whoGoes(ctx, card.if_empty) })
       : card.goes_at !== null ? ctx.word("goes_in", { t: span(card.goes_at - ctx.now()) })   // it goes by itself, and only the days are sure
       : ctx.word("waits_sent");
+    // the rule's line stands until somebody is tapped: the pick is then the player's, and the rule binds only itself (EN44)
     setText(this.empty, empty);
+    this.empty.hidden = this.theirs && card.unfilled !== null;
     for (const t of this.people) this.row(t, card);
     this.foot.draw(card, pick, pick.ids.map((id) => this.people.find((t) => t.id === id)?.name ?? null));
   }
