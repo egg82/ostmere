@@ -14,7 +14,7 @@ from ...design.parts.worked_out import left_at
 from ...economy.cardlife import one_round
 from ...economy.cardlife.comes_round import goes_at
 from ...economy.cardlife.theirs import Named as Doers, only_one, theirs, waits_for_player
-from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
+from ...economy.cardlife.parties import comes_off, party_now, restarts, together, why_not
 from ...economy.cardlife.places import places_of
 from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.changes import past_room
@@ -269,7 +269,7 @@ def _usual(d: Desk, card: Card, party: ByParty | None, state: CardState) -> tupl
         return ()
     sent = state.last_trip.people if state.last_trip else ()
     can = (tuple(p for p in some if p in could_go(party) and p in d.met and why_not(d.at.town, card, p) is None) for some in (sent, party.if_empty))
-    return next((some for some in can if some), ())
+    return next((together(d.at.town, card, some) for some in can if some), ())
 
 
 def _settings(d: Desk, card: Card, values: Mapping[StateId, tuple[Value, ...]]) -> tuple[SettingView, ...]:

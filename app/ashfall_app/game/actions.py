@@ -210,6 +210,8 @@ class Why(Enum):
     LEFT_OUT = "left_out"
     HURT = "hurt"
     """In bed, or up and still kept from this card."""
+    DOG_ALONE = "dog_alone"
+    """The player goes alone or not at all while the dog is here."""
     PARTY_SIZE = "party_size"
     NOT_OFFERED = "not_offered"
     BAD_SHAPE = "bad_shape"

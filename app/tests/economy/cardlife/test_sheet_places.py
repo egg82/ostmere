@@ -1,4 +1,5 @@
 """The sheets' rates on how many a card takes (ii-7), on the real walks, and the one that another row does already (ii-5)."""
+from collections.abc import Mapping
 from dataclasses import replace
 
 from ashfall_app.design.cards import ByParty, SetTo
@@ -17,13 +18,14 @@ WALKS = tuple(CardId(f"walk_{n}") for n in ("1", "4", "steam"))
 JOHN, MARTIN = PersonId("john"), PersonId("martin")
 
 
-def walking(made: Catalogue, way: str | None, card: str = "walk_1", named: tuple[PersonId, ...] | None = None) -> Played:
+def walking(made: Catalogue, way: str | None, card: str = "walk_1", named: tuple[PersonId, ...] | None = None,
+            rates: tuple[EffectId, ...] = RATES, more: Mapping[Name, Value] | None = None) -> Played:
     """The walks with everybody at home, under the way the town has picked, and with `named` sent on one."""
     cards = {c: replace(made.cards[c], when=ALWAYS, needs={}, inputs=()) for c in WALKS}
-    only = replace(made, cards=cards, effects={r: made.effects[r] for r in RATES},
+    only = replace(made, cards=cards, effects={r: made.effects[r] for r in rates},
                    people={p: (Case(ALWAYS, True),) for p in made.people}, questions={})
     town = holding(meals=900)
-    return Played(send(town, CardId(card), named) if named is not None else town, only, told(way))
+    return Played(send(town, CardId(card), named) if named is not None else town, only, told(way) | (more or {}))
 
 
 def told(way: str | None) -> dict[Name, Value]:
@@ -50,6 +52,13 @@ def test_alone_a_party_named_before_the_pick_goes_as_the_player(made: Catalogue)
     loop = walking(made, "alone", named=(PLAYER, JOHN, MARTIN))
     trip = state_of(went(loop, 1).economy, CardId("walk_1")).trip
     assert trip and trip.people == (PLAYER,)
+
+
+def test_with_the_dog_the_player_and_somebody_else_named_wait_and_two_others_go(made: Catalogue) -> None:
+    crew = EffectId("ii-7/r_dog_crew")
+    for named, stopped in (((PLAYER, JOHN), {PLAYER, JOHN}), ((JOHN, MARTIN), set[PersonId]())):
+        got = party(walking(made, None, named=named, rates=(crew,), more={(Fact.STATE, StateId("dog_is")): "here"}), "walk_1")
+        assert ({c.person for c in got.missing if c.why is Why.ALONE}, got.goes) == (stopped, not stopped)
 
 
 def test_the_party_way_takes_two_more_on_every_walk(made: Catalogue) -> None:
