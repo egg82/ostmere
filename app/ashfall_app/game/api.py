@@ -134,7 +134,7 @@ def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits
     save = had_used(replace(save, page=remembered(save.story, save.page, catalogue)), catalogue)
     seen = visits.visit(save, catalogue, now, asks, Seam())
     page = told(seen.save.page, seen.began, _said(seen, catalogue), seen.notes, story.kept_lines(catalogue), story.raid_lines(catalogue))
-    page = timed(page, seen.save.story.unread, catalogue, now)
+    page = timed(ran_out.put_away(page) if seen.began else page, seen.save.story.unread, catalogue, now)
     save = jobs_shown(here(replace(seen.save, page=page), catalogue, Seam()), catalogue, Seam())
     return replace(seen, save=picked_gone.told(ran_out.told(save, catalogue, Seam()), catalogue, Seam()))
 

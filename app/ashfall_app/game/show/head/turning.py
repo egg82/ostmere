@@ -12,12 +12,13 @@ from ....economy.hands.line_runs import bar_now, barless, begin_turns, left, len
 from ....economy.hands.mixes import latched, runs
 from ....economy.hands.days import begun, one_off
 from ....economy.hands.until import done_turns
-from ....economy.limits.rooms import has_room
+from ....economy.limits.rooms import has_room, running_now
 from ....economy.limits import rule_lines
 from ....economy.loads.laying import can_lay, lay_turns, price
 from ....economy.loads.lying import by_load, count_of, lies
 from ....economy.needs.pool import pool_turns, rested_at
 from ....economy.needs.town import fires_out, handed, on, turns, worked_out
+from ....economy.plan import NIGHTFALL
 from ....economy.settling import notch
 from ....economy.settling.free import start_turns
 from ....economy.settling.instant import Instant
@@ -40,12 +41,26 @@ def turning(at: Instant) -> dict[StoreId, int]:
                 continue
             for store, _ in (*work.takes, *work.makes):
                 out[store] = min(when, out.get(store, when))
+    turn, lit = _light(at)
+    for store in lit:
+        out[store] = min(turn, out.get(store, turn))
     if (when := min((t for t in _needs(at) if t is not None), default=None)) is not None:
         worked = {str(card) for cards in at.table.each.values() for card in cards}
         for line in at.table.lines:
             if line.source in worked:
                 out[line.store] = min(when, out.get(line.store, when))
     return out
+
+
+def _light(at: Instant) -> tuple[int, set[StoreId]]:
+    """The next dusk or dawn, and the stores that something starts or stops to draw on or to bring to there: what runs on each side of
+    it, as the engine settles the two halves of a day (settling/day.py)."""
+    town = at.town
+    now, dusk = town.economy.time, town.economy.dusk
+    dark = now >= dusk
+    other = replace(town, economy=replace(town.economy, dusk=now + 1 if dark else now))
+    changed = set(running_now(town, at.workers)) ^ set(running_now(other, at.workers))
+    return dusk + NIGHTFALL if dark else dusk, {store for use in changed for store, _ in (*use.takes, *use.makes)}
 
 
 def _needs(at: Instant) -> Iterable[int | None]:

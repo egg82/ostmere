@@ -245,9 +245,9 @@
 {"id": "goal.301.7", "in": "goal", "seq": 301, "who": "telling", "when": "done:dig_cellar", "text": "See what's at the bottom of the steps.", "from": "new"}
 {"id": "goal.301.8", "in": "goal", "seq": 301, "who": "telling", "when": "seen:DI2", "text": "Find out where the steps go. Parts dug: {n} of 4.", "from": "new", "fills": {"n": "stage:dig_cellar"}}
 {"id": "goal.301.9", "in": "goal", "seq": 301, "who": "telling", "when": "seen:DI1", "text": "Dig a food store by the ruin wall. Parts dug: {n} of 4.", "from": "new", "fills": {"n": "stage:dig_cellar"}}
-{"id": "goal.301.10", "in": "goal", "seq": 301, "who": "telling", "when": "seen:B11", "text": "Come back before long, and see about a bigger food store. The larder is too small for nine.", "from": "new"}
+{"id": "goal.301.10", "in": "goal", "seq": 301, "who": "telling", "when": "seen:B11", "text": "Find room for a bigger food store. The larder is too small for nine.", "from": "new"}
 {"id": "goal.301.11", "in": "goal", "seq": 301, "who": "telling", "when": "seen:Z3", "text": "Burn the dead man when it gets light.", "from": "new"}
-{"id": "goal.301.12", "in": "goal", "seq": 301, "who": "telling", "when": "seen:SL20", "text": "Feed ten people through the Drift. There's a bear near the dead birch.", "from": "new"}
+{"id": "goal.301.12", "in": "goal", "seq": 301, "who": "telling", "when": "seen:SL20 & seen:Z2 & spear_with!=post & !done:hunt_bear", "text": "Feed ten people through the Drift. There's a bear near the dead birch.", "from": "new"}
 {"id": "goal.301.13", "in": "goal", "seq": 301, "who": "telling", "when": "always", "text": "Settle the family in, and keep ten people fed.", "from": "new"}
 {"id": "nag.301", "in": "nag", "seq": 301, "who": "richard", "when": "visited:DI1>=7 & !done:dig_cellar", "text": "Who's digging by the ruin wall tomorrow, and would a second spade help them? Don't you want to know what's at the bottom?", "from": "path", "silent": true}
 {"id": "return.i4.3", "in": "return", "seq": 3, "who": "thomasina", "when": "open:o_family", "text": "We've been sleeping in the hut while we waited to hear. Is that where you'd like us?", "from": "new"}

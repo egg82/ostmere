@@ -1,5 +1,5 @@
 """A time is said of a store, or of a goal for it, only if the store is there before its rate is known to end, as at the end of a lying load
-(953). So does a need that is about to come, of the stores that hands work. What a rule's loads take is in the figure of the store they take
+(953), and at the dusk or dawn that starts or stops what it burns by night. So does a need that is about to come, of the stores that hands work. What a rule's loads take is in the figure of the store they take
 from."""
 from dataclasses import replace
 
@@ -8,8 +8,9 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.needs.town import LEFT
-from ashfall_app.economy.state import AmountMark, Day, OnStore, StoreShare, TapRule
-from ashfall_app.engine.core.ids import StoreId
+from ashfall_app.economy.plan import NIGHTFALL
+from ashfall_app.economy.state import AmountMark, CardState, Day, OnStore, StoreShare, TapRule
+from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.api import goals, view
 from ashfall_app.game.save import Save
@@ -87,3 +88,12 @@ def test_what_a_rule_s_loads_take_of_a_full_store_is_not_wasted(cutting: Save, m
     assert store.now is not None and gathered is not None and not store.now.rate
     assert not [waste for day in shown.days for waste in day.full if waste[1] == "damp_wood"], "the loads take more than is gathered"
     assert -gathered.rate < store.carted < 0, "the figure is what is gathered less what the loads take"
+
+
+def test_a_store_that_burns_by_night_has_its_time_end_at_the_light_s_turn_and_no_other(cutting: Save, made: Catalogue) -> None:
+    turn = cutting.economy.time + 100
+    fired = {**cutting.economy.cards, CardId("watch_fire"): CardState(stage=2)}
+    for dusk in (turn, turn - NIGHTFALL):   # by day, and in the dark
+        shown = view(replace(cutting, economy=replace(cutting.economy, dusk=dusk, cards=fired)), made)
+        assert row(shown, "dry_wood").rate_until == turn
+        assert row(shown, "meat").rate_until != turn
