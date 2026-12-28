@@ -66,8 +66,8 @@
 {"id": "reading_room", "kind": "upside", "text": "a dry place to keep books and read", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "kin_beds", "kind": "upside", "text": "each bed feeds two people", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "pit_well", "kind": "upside", "text": "clean water with no daily work", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
-{"id": "floor_stones", "kind": "upside", "text": "people can read all day in a frost", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
-{"id": "reading_lamps", "kind": "upside", "text": "people can read after dark", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
+{"id": "floor_stones", "kind": "upside", "text": "faster Scribing", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
+{"id": "reading_lamps", "kind": "upside", "text": "faster Scribing", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "small_bed", "kind": "upside", "text": "a bowl of greens a day for each child", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "relight_post", "kind": "upside", "text": "long poles from the post again", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "snare_runs", "kind": "upside", "text": "small hides every day", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
