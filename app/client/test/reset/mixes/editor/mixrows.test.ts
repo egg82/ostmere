@@ -1,5 +1,5 @@
 // The mix editor's rows as they are used (issue 949, ruling 588): one row a job, a held press, idle time's own row, sharing evenly, what could
-// be added, the wide page's borders, and the plan's place.
+// be added, and the wide page's borders.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../../src/api/reset";
 import { heldWait } from "../../../../src/reset/mixes/shares";
@@ -132,9 +132,6 @@ assert.deepEqual(shares(p), ["50%", "45%"]);
   assert.deepEqual([openAt(p), shares(p)], [0, ["60%", "35%"]]);
   undo(p);
 }
-
-// the plan has a place in it, in the opening alone as on the work page
-assert.equal(one(p, ".mix-body > .plan").hidden, shown.view.opened === null);
 
 // a finished job keeps its name and share, greyed, and sharing evenly leaves it out
 {

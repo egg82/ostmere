@@ -1,5 +1,5 @@
-// Where somebody else has the mix too, straight, by a rule or inside one of theirs, Save is two buttons: one for this day alone, which
-// saves a copy, and one for all of them (773, SC39).
+// Where somebody else has the mix too, straight, by a rule or inside one of theirs, Save changes it for all of them, and "Copy and use"
+// beside it saves a copy for the person whose day is open (SC39).
 import assert from "node:assert/strict";
 import type { Wire } from "../../../../src/api/reset";
 import { changed, choose, page, wait, type Page } from "../../page";
@@ -16,7 +16,7 @@ const opened = async (change: Change): Promise<Page> => {
   return p;
 };
 const edit = (p: Page): void => { type(p, 0, "5"); open(p, 0); };
-const all = (p: Page): { hidden: boolean; textContent: string } & ReturnType<typeof save> => one(p, ".mt-foot > .mt-save-all");
+const copy = (p: Page): { hidden: boolean; textContent: string } & ReturnType<typeof save> => one(p, ".mt-foot > .mt-copy");
 const sent = async (p: Page, button: ReturnType<typeof save>): Promise<Wire["ActRequest"]["action"][]> => {
   press(button);
   await wait(20);
@@ -25,7 +25,7 @@ const sent = async (p: Page, button: ReturnType<typeof save>): Promise<Wire["Act
 
 const alone = await opened(() => undefined);
 edit(alone);
-assert.deepEqual([save(alone).textContent, save(alone).hidden, all(alone).hidden], ["Save", false, true]);
+assert.deepEqual([save(alone).textContent, save(alone).hidden, copy(alone).hidden], ["Save", false, true]);
 
 const cases: [string, Change][] = [
   ["straight", (v) => { v.days[1].active = "m1"; }],
@@ -34,26 +34,19 @@ const cases: [string, Change][] = [
 ];
 for (const [how, change] of cases) {
   const p = await opened(change);
-  assert.equal(all(p).hidden, true, `nothing changed: ${how}`);
+  assert.equal(copy(p).hidden, true, `nothing changed: ${how}`);
   edit(p);
-  assert.deepEqual([save(p).textContent, all(p).textContent, all(p).hidden], ["Only for you", "For all of you", false], how);
+  assert.deepEqual([save(p).textContent, copy(p).textContent, copy(p).hidden], ["Save", "Copy and use", false], how);
 }
 
-const mine = await opened(cases[0]![1]);
-edit(mine);
-const [own] = await sent(mine, save(mine));
-assert.ok(own?.kind === "save_own", "only for you");
-assert.deepEqual([own.owner, own.shared, own.mix !== "m1"], ["player", "m1", true]);
-
-const both = await opened(cases[0]![1]);
-edit(both);
-const [every] = await sent(both, all(both));
-assert.ok(every?.kind === "save_mix" && every.mix === "m1", "for all of them");
-
-// on another person's day, whose mix the player has too
-const theirs = await opened((v) => { v.days[1].active = v.days[1].running = "m1"; });
-choose(theirs, ".head-pick", "p01");
-edit(theirs);
-assert.equal(save(theirs).textContent, "Only for Bertrand Attercliffe");
-const [for_them] = await sent(theirs, save(theirs));
-assert.ok(for_them?.kind === "save_own" && for_them.owner === "p01", "only for them");
+// on the player's day and on another's, whose mix the player has too
+for (const [whose, change] of [["player", cases[0]![1]], ["p01", (v) => { v.days[1].active = v.days[1].running = "m1"; }]] as [string, Change][]) {
+  for (const by of [save, copy]) {
+    const p = await opened(change);
+    if (whose !== "player") choose(p, ".head-pick", whose);
+    edit(p);
+    const [first] = await sent(p, by(p));
+    if (by === save) assert.ok(first?.kind === "save_mix" && first.mix === "m1", `for all of them: ${whose}`);
+    else assert.ok(first?.kind === "save_own" && first.owner === whose && first.shared === "m1" && first.mix !== "m1", `a copy for ${whose}`);
+  }
+}

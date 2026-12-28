@@ -1,9 +1,9 @@
-// The same as insend.test.ts by the sheet of More and by "only for you": a copy, a new name, and a mix that another has too.
+// The same as insend.test.ts by the sheet of More and by "Copy and use": a copy, a new name, and a mix that another has too.
 import assert from "node:assert/strict";
 import { FakeEvent } from "../../../fake-dom";
 import type { Wire } from "../../../../src/api/reset";
 import { changed, page, wait } from "../../page";
-import { fromMore, nudge, one, press, save } from "../editor/helpers";
+import { fromMore, nudge, one, press } from "../editor/helpers";
 import { stays } from "./insend";
 import { on } from "./lostsave";
 
@@ -24,7 +24,7 @@ for (const before of [true, false]) {
   });
 }
 
-// only for this day, of a mix that another has too
+// a copy for this day, of a mix that another has too
 {
   const p = await page(["mixes/small", "mixes/small_after"], (server) => {
     const open = server.open.bind(server);
@@ -37,6 +37,6 @@ for (const before of [true, false]) {
   press(p.root.querySelector(".th-edit")!);
   await wait(10);
   nudge(p, 0, "less");
-  await stays(p, () => { press(save(p)); });
+  await stays(p, () => { press(one(p, ".mt-foot > .mt-copy")); });
   assert.deepEqual(p.server.asked.map((a) => a.action.kind), ["save_own"]);
 }

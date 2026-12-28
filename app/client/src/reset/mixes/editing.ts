@@ -121,14 +121,14 @@ export class Editing {
     return { people, mixes, ruled: view.days.some(ruled) };
   }
 
-  /** Somebody else has the mix too, so saving says whom it is for (773). */
+  /** Somebody else has the mix too, so a copy of it can be saved for this day alone (SC39). */
   get shared(): boolean {
     return !this.unsaved && this.users.people.length > 0;
   }
 
-  /** What saving sends. It puts no mix to work, but for the first of a day, and for a copy of a shared mix, which is for this day alone:
-   * `forAll` changes the shared one instead. */
-  saving(forAll = false): Action[] {
+  /** What saving sends: the mix changes for everybody who has it (SC39). It puts no mix to work, but for the first of a day, and for
+   * the `copy` of a shared mix, which is for this day alone. */
+  saving(copy = false): Action[] {
     const { mix, draft } = this;
     if (this.unsaved) {
       // asked for, it is theirs to save as the editor filled it in
@@ -136,7 +136,7 @@ export class Editing {
     }
     if (this.stopped || !edited(draft)) return [];
     const parts = kept(draft.now);
-    if (this.shared && !forAll) return [{ kind: "save_own", owner: this.day.owner, shared: mix.mix, mix: freeId(this.view), name: null, parts }];
+    if (this.shared && copy) return [{ kind: "save_own", owner: this.day.owner, shared: mix.mix, mix: freeId(this.view), name: null, parts }];
     return [{ kind: "save_mix", mix: mix.mix, name: null, parts }, ...this.work(mix.mix)];
   }
 

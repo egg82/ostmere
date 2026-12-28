@@ -2,10 +2,10 @@
 import { el, setText } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 
-export interface FootShown { rules: boolean; more: boolean; add: boolean; adding: boolean; undo: boolean; save: boolean; saving: boolean; says: string; all: boolean }
-export interface FootHooks { rules(): void; more(): void; add(): void; undo(): void; save(): void; saveAll(): void }
+export interface FootShown { rules: boolean; more: boolean; add: boolean; adding: boolean; undo: boolean; save: boolean; copy: boolean; saving: boolean; retrying: boolean }
+export interface FootHooks { rules(): void; more(): void; add(): void; undo(): void; save(): void; copy(): void }
 
-export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement; save: HTMLElement; more: HTMLElement; draw(shown: FootShown): void } {
+export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement; save: HTMLElement; copy: HTMLElement; more: HTMLElement; draw(shown: FootShown): void } {
   const node = el("footer", "mt-foot");
   const button = (className: string, press: () => void): HTMLButtonElement => {
     const b = el("button", className);
@@ -14,21 +14,27 @@ export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement;
     return b;
   };
   const rules = button("quiet-button to-rules", on.rules), more = button("quiet-button mt-more-open", on.more), add = button("quiet-button mt-add", on.add);
-  const undo = button("quiet-button mt-undo", on.undo), save = button("main-button", on.save), all = button("quiet-button mt-save-all", on.saveAll);
+  const undo = button("quiet-button mt-undo", on.undo), save = button("main-button", on.save), copy = button("quiet-button mt-copy", on.copy);
   undo.textContent = "\u21b6";
   more.setAttribute("aria-haspopup", "dialog");
-  node.append(rules, more, add, undo, save, all);
+  node.append(rules, more, add, undo, save, copy);
   return {
     node,
     save,
+    copy,
     more,
     draw: (s) => {
       setText(rules, ctx.word("rules"));
       setText(more, ctx.word("mix_more"));
       setText(add, ctx.word("add_job"));
-      setText(save, s.says);
-      setText(all, ctx.word("save_all"));
-      all.hidden = !s.all;
+      setText(save, ctx.word("save"));
+      setText(copy, ctx.word("copy_use"));
+      // asked again, it says so, and that is what is read
+      for (const name of ["aria-label", "title"]) {
+        if (s.retrying) copy.removeAttribute(name);
+        else copy.setAttribute(name, ctx.word("copy_use_tip"));
+      }
+      copy.hidden = !s.copy;
       undo.setAttribute("aria-label", ctx.word("undo"));
       rules.hidden = !s.rules;
       more.hidden = !s.more;
@@ -36,8 +42,10 @@ export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement;
       add.setAttribute("aria-expanded", String(s.adding));
       undo.hidden = !s.undo;
       save.hidden = !s.save;
-      if (s.saving) save.setAttribute("aria-busy", "true");
-      else save.removeAttribute("aria-busy");
+      for (const b of [save, copy]) {
+        if (s.saving) b.setAttribute("aria-busy", "true");
+        else b.removeAttribute("aria-busy");
+      }
     },
   };
 }

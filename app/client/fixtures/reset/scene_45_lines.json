@@ -2348,16 +2348,12 @@
     "text": "Save as new"
    },
    {
-    "word": "save_mine",
-    "text": "Only for you"
+    "word": "copy_use",
+    "text": "Copy and use"
    },
    {
-    "word": "save_theirs",
-    "text": "Only for {who}"
-   },
-   {
-    "word": "save_all",
-    "text": "For all of you"
+    "word": "copy_use_tip",
+    "text": "Make a copy and use it"
    },
    {
     "word": "add",
@@ -3026,34 +3022,6 @@
    {
     "word": "times_done",
     "text": "done {n}×"
-   },
-   {
-    "word": "queue_plan",
-    "text": "Next mix"
-   },
-   {
-    "word": "stint_run",
-    "text": "Run until…"
-   },
-   {
-    "word": "stint_which",
-    "text": "{mix} until…"
-   },
-   {
-    "word": "stint_or_until",
-    "text": "or until"
-   },
-   {
-    "word": "mark_quarter",
-    "text": "¼"
-   },
-   {
-    "word": "mark_half",
-    "text": "½"
-   },
-   {
-    "word": "mark_three_quarters",
-    "text": "¾"
    },
    {
     "word": "close",

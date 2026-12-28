@@ -18,7 +18,7 @@ export function rulesTab(ctx: TabContext): Tab {
   let shown: View | null = null;
   const show = (id: string): void => { owner = id; if (shown) draw(shown); };
   const who = personPick(ctx, show);
-  const list = ruleList(ctx, ctx.toDay), faces = dayFaces(ctx), now = nowPart(ctx, ctx.drafts);
+  const list = ruleList(ctx, ctx.toDay, ctx.drafts), faces = dayFaces(ctx), now = nowPart(ctx, ctx.drafts);
   const redraw = (): void => { if (shown) draw(shown); };
   const foot = dayFoot(ctx, redraw), about = dayWho(ctx, redraw);
   node.append(title, who.node, faces.node, about.node, now.node, list.node, foot.node, list.make);
