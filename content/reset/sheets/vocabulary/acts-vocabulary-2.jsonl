@@ -46,7 +46,7 @@
 {"field": "scope", "value": "boiling water", "what": "only boiling water"}
 {"field": "scope", "value": "both cold roads", "what": "only both cold roads"}
 {"field": "scope", "value": "bowls", "what": "only bowls"}
-{"field": "scope", "value": "breakfast", "what": "only breakfast"}
+{"field": "scope", "value": "cook_pot", "what": "the play i-1 id"}
 {"field": "scope", "value": "broken stone", "what": "only broken stone"}
 {"field": "scope", "value": "brush sections, each Drift", "what": "only brush sections, each Drift"}
 {"field": "scope", "value": "building", "what": "the skill in ui-words"}
@@ -93,6 +93,7 @@
 {"field": "scope", "value": "deep_walk, each place", "what": "only deep walk, each place"}
 {"field": "scope", "value": "deer at the next melt", "what": "only deer at the next melt"}
 {"field": "scope", "value": "dig_cellar", "what": "the play i-4 id"}
+{"field": "scope", "value": "dig_roots", "what": "the play i-1 id"}
 {"field": "scope", "value": "dig_store", "what": "the play ii-6 id"}
 {"field": "scope", "value": "dig_way=quarry", "what": "a condition: it holds for this only while the condition does"}
 {"field": "scope", "value": "digging", "what": "only digging"}
@@ -606,6 +607,7 @@
 {"field": "for", "value": "housing", "what": "each lamp housing made or carried"}
 {"field": "for", "value": "hunt", "what": "each time the hunt pays"}
 {"field": "for", "value": "iron made", "what": "each iron made"}
+{"field": "for", "value": "root dug", "what": "each root that dig_roots brings in"}
 {"field": "for", "value": "jar", "what": "each jar of old oil"}
 {"field": "for", "value": "job_over_there", "what": "each job across the flats, once"}
 {"field": "for", "value": "keeper_lost", "what": "each stone keeper sent into a warm street, keepers_lost of them"}
