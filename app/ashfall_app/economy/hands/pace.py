@@ -1,6 +1,7 @@
 """How much of an hour's work somebody does in an hour: the player's own pace, and what is on a person's day. A tap
 keeps the pace it began at to its end, and a mix goes by the needs that are felt now (main's design/core/core.txt: "A tap on HANDS runs
 at the speed it had at its start")."""
+from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
 
@@ -13,6 +14,7 @@ from ..cardlife.hurts import in_bed
 from ..needs.felt import pace, slowing
 from ..needs.town import at_pace, slower
 from ..placing import turns
+from ..placing.on_crew import Crews
 from ..settling.by_facts import people_in
 from ..settling.once import once
 from ..state import Day, Economy
@@ -31,8 +33,8 @@ BEDS = {Measured("game:loft_sleepers"): EffectId("ii-4/r_loft_beds")}
 
 
 def shifts(effect: Effect) -> bool:
-    """So much more or less of an hour's work: of everybody's, of so many of the town's hands, or of crews on their own jobs, by turns after a
-    card or all at once after a visit."""
+    """So much more or less of an hour's work: of everybody's, of so many of the town's hands, or of crews' people, by turns after a card or
+    all at once after a visit."""
     if effect.on is not On.SPEED or effect.op not in (Do.ADD, Do.TAKE) or effect.unit not in ("percent", "fraction"):
         return False
     of_crews = any(isinstance(t, CardTarget | SceneTarget) for t in effect.reaches) and any(isinstance(t, CrewTarget) for t in effect.within)
@@ -62,32 +64,45 @@ def of_all(town: Town) -> Fraction:
     return more
 
 
+def _for_crew(town: Town, effect: Effect, crew: CrewId) -> bool:
+    """One after a card that the crews take a stage each holds from the end of the crew's own stage: its `when` allows for the days from
+    the first turn to the last, so a crew's days count on from its own as the last one's do. Any other holds while its `when` does."""
+    made = town.plan.catalogue
+    card = next((made.cards[t.card] for t in effect.reaches if isinstance(t, CardTarget)), None)
+    if card is None:
+        return acts(town, effect)
+    assert isinstance(card.doer, ByCrew) and isinstance(by := card.doer.crew, StateTarget)
+    if card.id not in town.economy.cards or crew not in (gone := turns.had(town, card)):
+        return False
+    ended = gone[crew]
+    since = town.facts.value((Fact.DAYS, card.id)) if ended is None else (town.economy.time - ended) // turns.DAY
+    if isinstance(since, int) and since < 0:
+        return False
+    then = town if not isinstance(since, int) else replace(town, facts=town.facts.supposing({(Fact.DAYS, card.id): since + len(made.states[by.state].values)}))
+    return stands(then, effect)
+
+
+def _people(crews: Crews, crew: CrewId) -> tuple[PersonId, ...]:
+    """Those of a crew, out on a job or not, but for any who have left it."""
+    record = crews.records.get(crew)
+    return () if record is None else tuple(who for who in crews.members(record, crews.here) if not crews.left(crew, who))
+
+
 @once
-def of_own(town: Town, crew: CrewId) -> Fraction:
-    """What the rates on a crew add to an hour on its own jobs. One after a visit holds for all of them while its `when` does. One after a
-    card that the crews take a stage each holds from the end of the crew's own stage: its `when` allows for the days from the first turn
-    to the last, so a crew's days count on from its own as the last one's do."""
-    made, more = town.plan.catalogue, NONE
-    for effect in made.speeds:
-        if not shifts(effect) or CrewTarget(crew) not in effect.within:
+def of_theirs(town: Town) -> Mapping[PersonId, Fraction]:
+    """What the rates on a crew's people add to an hour of each one's, whatever they work on. Somebody in two of a rate's crews gets
+    it once."""
+    crews, out = Crews(town), dict[PersonId, Fraction]()
+    for effect in town.plan.catalogue.speeds:
+        if not shifts(effect):
             continue
-        if any(isinstance(t, SceneTarget) for t in effect.reaches):
-            if acts(town, effect):
-                more += _part(effect)
-            continue
-        card = next((made.cards[t.card] for t in effect.reaches if isinstance(t, CardTarget)), None)
-        if card is None or not isinstance(card.doer, ByCrew) or not isinstance(by := card.doer.crew, StateTarget):
-            continue
-        if card.id not in town.economy.cards or crew not in (gone := turns.had(town, card)):
-            continue
-        ended = gone[crew]
-        since = town.facts.value((Fact.DAYS, card.id)) if ended is None else (town.economy.time - ended) // turns.DAY
-        if isinstance(since, int) and since < 0:
-            continue
-        then = town if not isinstance(since, int) else replace(town, facts=town.facts.supposing({(Fact.DAYS, card.id): since + len(made.states[by.state].values)}))
-        if stands(then, effect):
-            more += _part(effect)
-    return more
+        people = set[PersonId]()
+        for target in effect.within:
+            if isinstance(target, CrewTarget) and _for_crew(town, effect, target.crew):
+                people.update(_people(crews, target.crew))
+        for who in people:
+            out[who] = out.get(who, NONE) + _part(effect)
+    return out
 
 
 def abilities(town: Town, who: PersonId) -> Bent | None:
@@ -135,7 +150,7 @@ def fit(town: Town, who: PersonId) -> Fraction:
     if who in in_bed(town) or who in turns.resting(town):
         return NONE
     pace_now = player_pace(town) if who == PLAYER else at_pace(slower(town))
-    return pace_now * _to_have(town, who) * (WHOLE + of_all(town))
+    return pace_now * _to_have(town, who) * (WHOLE + of_all(town)) * (WHOLE + of_theirs(town).get(who, NONE))
 
 
 def _to_have(town: Town, who: PersonId) -> Fraction:
