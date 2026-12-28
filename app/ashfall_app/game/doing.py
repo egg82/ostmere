@@ -10,7 +10,7 @@ from ..economy import orders
 from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cardlife.parties import comes_off
-from ..economy.cardlife.standing import can_rule, one_place
+from ..economy.cardlife.standing import can_rule
 from ..economy.cardlife.theirs import only_one
 from ..economy.cards import is_open, state_of
 from ..economy.crews_mixes import lends
@@ -22,12 +22,12 @@ from ..economy.limits.held import draining
 from ..economy.loads.lying import by_load
 from ..economy.settling.notch import steps_of
 from ..economy.stages import between, counts_taps, finished, takes_hands, taps
-from ..economy.state import PartyRule, QueuedMix
+from ..economy.state import QueuedMix
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..story import steps
 from . import answers, sharing
-from .actions import (Action, ChangeSetting, DeleteMix, DropMix, GiveAnswer, OrderList, PayBill, PlacePeople, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
+from .actions import (Action, ChangeSetting, DeleteMix, DropMix, GiveAnswer, OrderList, PayBill, PlacePeople, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder, SetPartyRule,
                       SetQueue, SetRules, SizeCarts, SplitStore, FeedStore, StartShare, SaveOwn, NameTownMix, DeleteTownMix,
                       NewTownMix, Why)
 from .answers import Given
@@ -36,7 +36,7 @@ from .going import kept
 from .joint import facts_of, settled
 from .known import Seam
 from .save import Save
-from .sharing.asked import added, has, here, mix_asked, queue_asked, rules_asked
+from .sharing.asked import has, here, mix_asked, queue_asked, rules_asked
 from .sharing.town_mixes import can_not_move, town_mix_asked
 from .show.desk import desk
 from .show.head.drains import drains
@@ -78,7 +78,7 @@ def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Gi
     return Given(kept(replace(save, economy=step.economy), catalogue, step, seam), ())
 
 
-type _Order = Send | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | NameTownMix | DeleteTownMix | SplitStore | FeedStore | SetOrder | PayBill | SizeCarts
+type _Order = Send | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | NameTownMix | DeleteTownMix | SplitStore | FeedStore | SetOrder | SetPartyRule | PayBill | SizeCarts
 
 
 def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
@@ -116,34 +116,16 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
         case FeedStore():
             return _fed(save, catalogue, town, action, seam)
         case SetOrder():
-            return _ordered(catalogue, town, action)
+            return _ordered(town, action)
+        case SetPartyRule(rule):
+            return orders.PartyRuled(rule) if can_rule(town.facts) else Refusal(Why.GONE)
         case PayBill(line):
             return _paid(town, line)
         case SizeCarts(small):
             return orders.CartsSized(small) if offered(catalogue, town.facts) else Refusal(Why.GONE)
 
 
-def _ruled(catalogue: Catalogue, town: Town, sent: tuple[PartyRule, ...]) -> Change | Refusal:
-    """The page sends the rules on screen, so one of a card that isn't open now stays as it is."""
-    if not can_rule(town.facts):
-        return Refusal(Why.GONE)
-    for_cards = [rule.card for rule in sent]
-    if len(set(for_cards)) < len(sent):
-        return Refusal(Why.BAD_SHAPE)
-    saved = town.economy.orders.parties
-    for rule in added(sent, saved):
-        card = catalogue.cards.get(rule.card) if rule.card else None
-        if rule.card and (card is None or not is_open(town, card)):
-            return Refusal(Why.GONE)
-        if card and not one_place(town, card):
-            return Refusal(Why.NOT_OFFERED)
-    unseen = (rule for rule in saved if rule.card and rule.card not in for_cards and not is_open(town, catalogue.cards[rule.card]))
-    return orders.PartiesRuled((*sent, *unseen))
-
-
-def _ordered(catalogue: Catalogue, town: Town, action: SetOrder) -> Change | Refusal:
-    if action.which is OrderList.PARTIES:
-        return _ruled(catalogue, town, tuple(rule for rule in action.order if isinstance(rule, PartyRule)))
+def _ordered(town: Town, action: SetOrder) -> Change | Refusal:
     if action.which is not OrderList.BILL:
         return Refusal(Why.NOT_BUILT)
     lines = {str(line.id): line for line in on_list(town)}

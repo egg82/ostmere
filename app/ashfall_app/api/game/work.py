@@ -164,10 +164,6 @@ class Card(Wire):
     links: list[Link]
     work: HandSeconds
     """In each stage, or in a round of a card with no stages. 0: it takes none."""
-    one_place: bool
-    """It has one place, so it can have a rule of its own once `party_order` has any."""
-    every_job: bool
-    """The rule for every job with one place fills it as things stand. Not while it waits for the player to send somebody."""
     unfilled: Unfilled | None
     """Why the rule that is to fill it sends nobody, as the page's own words name it."""
     needs_home: bool

@@ -16,7 +16,6 @@ from ...economy.cardlife.comes_round import goes_at
 from ...economy.cardlife.theirs import Named as Doers, only_one, theirs, waits_for_player
 from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.places import places_of
-from ...economy.cardlife.standing import by_every_job, one_place
 from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.changes import past_room
 from ...economy.hands.heads import needs_home
@@ -173,7 +172,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=bar_shown(town, d.at.table.each, card), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
-        one_place=one_place(town, card), every_job=by_every_job(town, card), unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
+        unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
         no_room=card.standing is not None and not has_room(town, card), laid_for=laid_for(town, card),
         mixable=mixable(state, card) and not card.on_tasks, needs_home=needs_home(town, card),
         times=times_done(d.save.economy, card, d.facts, (d.catalogue.cards[old] for old in places_taken(d.at.town).get(card.id, ()))), progress=progress(d, card, state, turn),

@@ -136,20 +136,26 @@ class DeleteTownMix:
     mix: CrewId
 
 
-type Ordered = tuple[StateId, ...] | tuple[PlaceId, ...] | tuple[BillId, ...] | tuple[PartyRule, ...]
+type Ordered = tuple[StateId, ...] | tuple[PlaceId, ...] | tuple[BillId, ...]
 
 
 class OrderList(Enum):
     CHAIN = "chain"
     CARTS = "carts"
     BILL = "bill"
-    PARTIES = "parties"
 
 
 @dataclass(frozen=True)
 class SetOrder:
     which: OrderList
     order: Ordered
+
+
+@dataclass(frozen=True)
+class SetPartyRule:
+    """The rule for every job with one place (EN44)."""
+
+    rule: PartyRule
 
 
 @dataclass(frozen=True)
@@ -188,6 +194,7 @@ class SceneShown:
 
 
 type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder
+               | SetPartyRule
                | SplitStore | FeedStore | PayBill | SizeCarts | SceneShown | StartShare
                | SaveOwn | NameTownMix | DeleteTownMix | NewTownMix)
 

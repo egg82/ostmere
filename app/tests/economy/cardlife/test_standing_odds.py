@@ -66,7 +66,7 @@ def real(made: Catalogue, *waits_for: str) -> Catalogue:
 def town_of(made: Catalogue) -> Played:
     mix = Mix(MixId("own"), "own", (CardShare(SPAR, 10_000),))
     economy = replace(holding(dry_wood=0), mixes=(mix,), days={PLAYER: Day(mix.id)}, tallies={HOME + PLAYER: 0})
-    return Played(replace(economy, orders=replace(economy.orders, parties=(PartyRule(Pick.BEST, None, me=Me.ANY),))), made, {(Fact.OPENED, "i-2"): True})
+    return Played(replace(economy, orders=replace(economy.orders, party=PartyRule(Pick.BEST, me=Me.ANY))), made, {(Fact.OPENED, "i-2"): True})
 
 
 def test_on_the_real_card_whoever_it_cant_harm_goes(made: Catalogue) -> None:

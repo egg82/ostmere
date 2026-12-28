@@ -33,6 +33,8 @@ def action(sent: r.Action, catalogue: Catalogue) -> a.Action:
             return _placing(sent)
         case r.SetOrder():
             return a.SetOrder(sent.which, _order(sent))
+        case r.SetPartyRule():
+            return a.SetPartyRule(PartyRule(sent.who, sent.twice, sent.me))
         case r.SplitStore():
             return a.SplitStore(StoreId(sent.store), tuple((ConsumerId(s.consumer), s.share) for s in sent.shares))
         case r.FeedStore():
@@ -134,8 +136,6 @@ def _order(sent: r.SetOrder) -> a.Ordered:
             return tuple(PlaceId(i) for i in sent.ids)
         case a.OrderList.BILL:
             return tuple(BillId(i) for i in sent.ids)
-        case a.OrderList.PARTIES:
-            return tuple(PartyRule(p.who, None if p.card is None else CardId(p.card), p.twice, p.me) for p in sent.picks)
 
 
 def _option(sent: r.ChangeSetting, catalogue: Catalogue) -> Value:

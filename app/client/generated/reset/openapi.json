@@ -800,6 +800,7 @@
             "scene_shown": "#/components/schemas/SceneShown",
             "send": "#/components/schemas/Send",
             "set_order": "#/components/schemas/SetOrder",
+            "set_party_rule": "#/components/schemas/SetPartyRule",
             "set_queue": "#/components/schemas/SetQueue",
             "set_rules": "#/components/schemas/SetRules",
             "size_carts": "#/components/schemas/SizeCarts",
@@ -841,6 +842,9 @@
           },
           {
             "$ref": "#/components/schemas/SetOrder"
+          },
+          {
+            "$ref": "#/components/schemas/SetPartyRule"
           },
           {
             "$ref": "#/components/schemas/SplitStore"
@@ -1786,16 +1790,6 @@
             "$ref": "#/components/schemas/HandSeconds",
             "description": "In each stage, or in a round of a card with no stages. 0: it takes none."
           },
-          "one_place": {
-            "description": "It has one place, so it can have a rule of its own once `party_order` has any.",
-            "title": "One Place",
-            "type": "boolean"
-          },
-          "every_job": {
-            "description": "The rule for every job with one place fills it as things stand. Not while it waits for the player to send somebody.",
-            "title": "Every Job",
-            "type": "boolean"
-          },
           "unfilled": {
             "anyOf": [
               {
@@ -2152,8 +2146,6 @@
           "count",
           "links",
           "work",
-          "one_place",
-          "every_job",
           "unfilled",
           "needs_home",
           "all_day",
@@ -5307,8 +5299,7 @@
         "enum": [
           "chain",
           "carts",
-          "bill",
-          "parties"
+          "bill"
         ],
         "title": "OrderList",
         "type": "string"
@@ -5530,59 +5521,14 @@
           },
           "me": {
             "$ref": "#/components/schemas/Me"
-          },
-          "only_card": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Thing"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Null: every job with one place."
           }
         },
         "required": [
           "who",
           "twice",
-          "me",
-          "only_card"
+          "me"
         ],
         "title": "PartyChoice",
-        "type": "object"
-      },
-      "PartyPick": {
-        "additionalProperties": false,
-        "properties": {
-          "who": {
-            "$ref": "#/components/schemas/Pick"
-          },
-          "twice": {
-            "title": "Twice",
-            "type": "boolean"
-          },
-          "me": {
-            "$ref": "#/components/schemas/Me"
-          },
-          "card": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Id"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "who",
-          "twice",
-          "me",
-          "card"
-        ],
-        "title": "PartyPick",
         "type": "object"
       },
       "PartyReply": {
@@ -7353,7 +7299,7 @@
       },
       "SetOrder": {
         "additionalProperties": false,
-        "description": "The whole list in its new order. `picks` is for `parties` and `ids` for the others; the other one is empty.",
+        "description": "The whole list in its new order.",
         "properties": {
           "kind": {
             "const": "set_order",
@@ -7370,23 +7316,43 @@
             "maxItems": 200,
             "title": "Ids",
             "type": "array"
-          },
-          "picks": {
-            "items": {
-              "$ref": "#/components/schemas/PartyPick"
-            },
-            "maxItems": 200,
-            "title": "Picks",
-            "type": "array"
           }
         },
         "required": [
           "kind",
           "which",
-          "ids",
-          "picks"
+          "ids"
         ],
         "title": "SetOrder",
+        "type": "object"
+      },
+      "SetPartyRule": {
+        "additionalProperties": false,
+        "description": "The rule for every job with one place.",
+        "properties": {
+          "kind": {
+            "const": "set_party_rule",
+            "title": "Kind",
+            "type": "string"
+          },
+          "who": {
+            "$ref": "#/components/schemas/Pick"
+          },
+          "twice": {
+            "title": "Twice",
+            "type": "boolean"
+          },
+          "me": {
+            "$ref": "#/components/schemas/Me"
+          }
+        },
+        "required": [
+          "kind",
+          "who",
+          "twice",
+          "me"
+        ],
+        "title": "SetPartyRule",
         "type": "object"
       },
       "SetQueue": {
@@ -8941,11 +8907,14 @@
             "type": "array"
           },
           "party_order": {
-            "items": {
-              "$ref": "#/components/schemas/PartyChoice"
-            },
-            "title": "Party Order",
-            "type": "array"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PartyChoice"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "bill": {
             "anyOf": [

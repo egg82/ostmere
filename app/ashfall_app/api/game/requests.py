@@ -151,20 +151,21 @@ class DeleteTownMix(Wire):
     town_mix: Id
 
 
-class PartyPick(Wire):
-    who: Pick
-    twice: bool
-    me: Me
-    card: Id | None
-
-
 class SetOrder(Wire):
-    """The whole list in its new order. `picks` is for `parties` and `ids` for the others; the other one is empty."""
+    """The whole list in its new order."""
 
     kind: Literal["set_order"]
     which: OrderList
     ids: Annotated[list[Id], Field(max_length=MOST_ROWS)]
-    picks: Annotated[list[PartyPick], Field(max_length=MOST_ROWS)]
+
+
+class SetPartyRule(Wire):
+    """The rule for every job with one place."""
+
+    kind: Literal["set_party_rule"]
+    who: Pick
+    twice: bool
+    me: Me
 
 
 class SharePart(Wire):
@@ -204,7 +205,7 @@ class SceneShown(Wire):
 
 
 type Action = Annotated[
-    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder | SplitStore | FeedStore | PayBill
+    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder | SetPartyRule | SplitStore | FeedStore | PayBill
     | SizeCarts | SceneShown | StartShare | SaveOwn | NameTownMix | DeleteTownMix | NewTownMix,
     Field(discriminator="kind"),
 ]
