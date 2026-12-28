@@ -237,7 +237,7 @@
 {"id": "rule_falls", "kind": "state", "text": "Under", "where": "rules, opened from the mix bar: the choice between the two ways a rule can wait on a store, for rule_under", "serves": "SC75", "from": "new"}
 {"id": "rule_else", "kind": "state", "text": "Otherwise", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_on", "kind": "state", "text": "on now", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
-{"id": "rule_on_at", "kind": "state", "text": "on now, {n} → {until}", "where": "a rule on a store, while it is on: {n} is what the store holds and {until} the mark where the rule lets go, both in the kind that its first mark is kept in", "serves": "SC75", "from": "new"}
+{"id": "rule_on_at", "kind": "state", "text": "on now, {n} →\u00a0{until}", "where": "a rule on a store, while it is on; the space after the arrow doesn't break, so a second line begins with the arrow: {n} is what the store holds and {until} the mark where the rule lets go, both in the kind that its first mark is kept in", "serves": "SC75", "from": "new"}
 {"id": "rule_passed", "kind": "state", "text": "can't run", "where": "rules, opened from the mix bar", "serves": "SC43 SC75", "from": "new"}
 {"id": "rule_lacks", "kind": "state", "text": "short of {item}", "where": "a rule at rest whose job is short of a store: {item} is that store's name", "serves": "SC75", "from": "new"}
 {"id": "rule_behind", "kind": "state", "text": "rule {n} first", "where": "rules, opened from the mix bar: it holds, but the earlier rule {n} is the one that runs", "serves": "SC75", "from": "new"}
