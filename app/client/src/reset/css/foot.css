@@ -87,7 +87,7 @@
 /* open, it is a row like the others: stuck to the foot it would lie over them */
 .sm-soundrow.open { position: static; }
 .sm-levels { flex: 1 1 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-bottom: 1rem; }
-.sm-soundrow.off .sm-levels { opacity: .45; }
+.sm-soundrow.off .sm-levels { opacity: .6; }
 .sm-level { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr) 2.8rem; align-items: center; gap: .6rem; min-height: 2.75rem; }
 .sm-much { text-align: right; font-variant-numeric: tabular-nums; }
 .sm-level input { appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
