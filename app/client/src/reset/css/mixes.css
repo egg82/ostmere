@@ -101,7 +101,7 @@
 .mt-foot > .mt-undo + .main-button { min-width: 4rem; }
 .mt-foot { container-type: inline-size; }
 /* with the largest text on a phone, Rules, More and Add job still stand in one row */
-@container (max-width: 12rem) { .mt-foot > button { padding-inline: 0.5rem; } }
+@container (max-width: 12rem) { .mt-foot > button { padding-inline: 0.5rem; } .mt-foot > .mt-undo + .main-button { flex: 1 1 40%; } }
 /* on a phone the two Saves have a line to themselves, side by side */
 @media (max-width: 47.99rem) { .mt-foot > .main-button:has(+ .mt-copy:not([hidden])), .mt-foot > .mt-copy { flex: 1 1 40%; } }
 .mt-foot > [aria-expanded="true"] { background: var(--press); box-shadow: inset 0 0 0 1px var(--ink-dim); }
