@@ -639,6 +639,11 @@ export interface components {
             in_next: number;
             queue_as: components["schemas"]["Queueing"] | null;
             /**
+             * Cuts In
+             * @description A tap of it now takes the hands from the job that has them: the page says nothing of Next for it.
+             */
+            cuts_in: boolean;
+            /**
              * Glows
              * @description The page marks it as the next to tap: at most one card is, and none that was ever done.
              */

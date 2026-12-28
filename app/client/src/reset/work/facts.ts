@@ -121,7 +121,7 @@ export const stepLeft = (ctx: ScreenContext, card: Card): string | null => (card
 /** As `whenText`, but the time to the end of the step, else of the job, without "About": the head and the strip count it, as the tile does (SC23). */
 export function handsText(ctx: ScreenContext, card: Card): string {
   const end = card.ready_at !== null && card.back_at === null && !card.nobody_on ? stepLeft(ctx, card) ?? counted(card.ready_at - ctx.now()) : null;
-  return end === null ? whenText(ctx, card) ?? "" : ctx.word("code_left", { d: end });
+  return end === null ? whenText(ctx, card) ?? "" : ctx.word("hands_left", { t: end });
 }
 
 /** The job that the player's own hands are on. */

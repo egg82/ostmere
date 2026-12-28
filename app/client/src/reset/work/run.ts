@@ -54,8 +54,9 @@ export function startOf(view: View, card: Card): Action | null {
   return runOnce(view, card) ?? (card.one_tap === "start" ? { kind: "send", card: card.card, person_ids: [] } : null);
 }
 
-/** A job has the hands, by whoever's doing, and this one needs them: they don't go to it now, whatever its tap sends (SC23). */
-export const forLater = (view: View, card: Card): boolean => (card.queue_as === "run" || card.queue_as === "tap") && hasHands(view) !== undefined;
+/** A job has the hands, by whoever's doing, and this one needs them: they don't go to it now, whatever its tap sends,
+ *  unless it cuts in (SC23). */
+export const forLater = (view: View, card: Card): boolean => (card.queue_as === "run" || card.queue_as === "tap") && !card.cuts_in && hasHands(view) !== undefined;
 
 /** What a tap of its row sends, and whether the hands go to it now. Null: the tap opens it. */
 export function oneMore(view: View, card: Card): { starts: boolean; action: Action } | null {

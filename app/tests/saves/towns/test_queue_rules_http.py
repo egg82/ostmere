@@ -198,7 +198,7 @@ def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -
             {"kind": "mix", "mix": "mine", "until": {"kind": "skill", "skill": SKILL, "level": 3}}]
     view = page.done(_mix("mine"), _queue(*sent))
     ore = {"store": "ore", "name": "the ore"}
-    mine: dict[str, object] = {"mix": "mine", "name": "Mine", "cant_start": False, "job": None, "lacks": [], "held": None}
+    mine: dict[str, Any] = {"mix": "mine", "name": "Mine", "cant_start": False, "job": None, "lacks": [], "held": None}
     [short] = view["queued"][1].pop("lacks")
     assert (short["store"], short["need_units"]) == ("ore", 360000000) and short["have_units"] < short["need_units"]
     assert view["queued"] == [
