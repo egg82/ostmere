@@ -82,12 +82,15 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     doing.draw(view);
     plan.draw(view);
     const queued = view.queued;
-    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null));
+    node.hidden = queued.length === 0 && !canPlan(view) && !view.cards.some((c) => c.queue_as !== null);   // from when anything can wait (SC75)
+    const bare = queued.length === 0 && !canPlan(view);   // nothing in it to open
+    if (bare) unfolded = false;
     head.hidden = !inline;
     body.hidden = inline && !unfolded;
     foot.hidden = inRules || !canPlan(view);
     head.setAttribute("aria-expanded", String(unfolded));
     chev.classList.toggle("up", unfolded);
+    chev.hidden = bare;
     setText(title, ctx.word("heading/queue"));
     // the closed line names the first that waits, and counts the others that do
     const count = waitingIn(view), at = queued.findIndex((row, i) => !(row.kind === "mix" && view.queued_on === i) && waiting(row, view.queued_on === i) > 0);
