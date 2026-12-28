@@ -8,7 +8,7 @@ import { Doing } from "../work/doing";
 import { tileTime } from "../shell/clock";
 import { priceOf } from "../work/tile";
 import { byLoad, whenText } from "../work/facts";
-import { afterRule, fixedRows, goalWords, ruleAhead, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
+import { afterRound, afterRule, fixedRows, goalWords, ruleAhead, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
 import { bareNext, nextStands } from "./plan";
 
 
@@ -135,12 +135,12 @@ function unfelt(ctx: ScreenContext, view: View, row: Row, on: boolean): string[]
   return said ? [said] : [];
 }
 
-/** While a rule has the hands, the first entry that waits behind it names the rule (1023): a load needs no hands and waits behind none.
- *  Else the one before the rules says whose job it waits for (914). */
+/** The one before the rules goes after the round in hand, so it says whose that is (914). While a rule has the hands, the first of the
+ *  others names the rule, which they all wait behind (1023). A load needs no hands and waits behind none. */
 function after(ctx: ScreenContext, view: View, row: Row, at: number): string[] {
-  const rule = ruleAhead(view.days[0]);
-  if (rule === null) return "after_job" in row && row.after_job ? [ctx.word("rule_after", { job: row.after_job.name })] : [];
-  const first = view.queued.findIndex((r, i) => i !== view.queued_on && !loads(view, r) && waiting(r, false) > 0);
+  const job = afterRound(row), rule = ruleAhead(view.days[0]);
+  if (job !== null || rule === null) return job === null ? [] : [ctx.word("rule_after", { job })];
+  const first = view.queued.findIndex((r, i) => i !== view.queued_on && afterRound(r) === null && !loads(view, r) && waiting(r, false) > 0);
   return view.queued_can && at === first ? [afterRule(ctx, rule)] : [];
 }
 

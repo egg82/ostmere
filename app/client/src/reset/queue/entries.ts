@@ -49,6 +49,9 @@ export const ruleAhead = (day: Wire["Day"] | undefined): number | null =>
 
 export const afterRule = (ctx: ScreenContext, at: number): string => ctx.word("rule_after_n", { n: String(at + 1) });
 
+/** Whose round the one before the rules goes after, by name (914). */
+export const afterRound = (row: Row): string | null => ("after_job" in row ? row.after_job?.name ?? null : null);
+
 /** It has the one place before the rules (914). */
 const first = (row: Row): boolean => "before_rules" in row && row.before_rules;
 

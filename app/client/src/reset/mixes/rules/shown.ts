@@ -1,6 +1,6 @@
 // What each row of the list is shown (SC75): the rows in order, and what each says and why it is or isn't on.
 import type { Wire } from "../../../api/reset";
-import { ruleAhead, waitingIn } from "../../queue/entries";
+import { afterRound, ruleAhead, waitingIn } from "../../queue/entries";
 import { stoppedSaid } from "../says";
 import { heldAt, itemsHeld, itemsStored, small } from "../../shell/amounts";
 import { partOpen } from "../../shell/parts";
@@ -38,8 +38,11 @@ function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
 
 const after = (ctx: ScreenContext, { view, day }: Shown): string => afterJob(ctx, view, day);
 
-/** What Next's row says: that it is the one that runs once the tapped job is done, or nothing. */
-export const nextSays = (ctx: ScreenContext, seen: Shown): string => (turn(seen) === "next" ? after(ctx, seen) : "");
+/** What Next's row says: whose round the entry before the rules goes after, else that Next is what runs once the hands are free, or nothing. */
+export function nextSays(ctx: ScreenContext, seen: Shown): string {
+  const job = seen.view.queued.map(afterRound).find((name) => name !== null);
+  return job !== undefined ? ctx.word("rule_after", { job: job! }) : turn(seen) === "next" ? after(ctx, seen) : "";
+}
 
 /** Why it is or isn't on. Of a rule that waits on two things, the first of them that doesn't hold is named. */
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
@@ -72,7 +75,7 @@ function cantRun(ctx: ScreenContext, view: View, rule: Draft): string {
   const short = card.blocked?.short.length ? card.blocked.short
     : card.price.flatMap((p) => (p.have_units !== null && shortBy(p) > 0 ? [{ store: p.store, name: p.name, one: p.one, units: shortBy(p) }] : []));
   const [first] = blockedLines(ctx, { reason: null, unfelt: card.blocked?.unfelt ?? null, unmet: card.blocked?.unmet ?? [], halves: [], waits_for: [], short });
-  return first === undefined ? passed : `${passed}, ${first}`;
+  return first === undefined ? passed : `${passed}, ${small(first)}`;
 }
 
 /** A need or a season that isn't there, a season's name with a small first letter. */

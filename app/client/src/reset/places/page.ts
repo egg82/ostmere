@@ -3,7 +3,7 @@
 import { el, keyed, only, place as put, setText } from "../../ui/dom";
 import { Stores } from "../head/stores";
 import { placeOf } from "../head/storeorder";
-import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
+import { changeableOn, decidedRows, isDecided, type Decided } from "../questions/changeable";
 import { wide } from "../frame/scroll";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { storesListed } from "../shell/parts";
@@ -51,6 +51,7 @@ class PlacePage implements Screen {
   private readonly others = section("others_jobs");
   private readonly cards = section("work_here");
   private readonly decided = section("decided_here");
+  private readonly undecided = el("div");
   private readonly storeList: Stores;
   private readonly othersList = el("ul", "card-list");
   private readonly cardList = el("ul", "card-list");
@@ -75,6 +76,7 @@ class PlacePage implements Screen {
     this.stores.body.append(this.storeList.node);
     this.others.body.append(this.othersList);
     this.cards.body.append(this.cardList);
+    this.decided.box.prepend(this.undecided);   // over the heading, which is of what is decided (SC85)
     this.node.append(this.title, this.became, this.others.box, this.picture.node, this.way.box, this.past.box, this.stores.box, this.counts,
       ...(this.skills ? [this.people.box, this.skills.node, this.decided.box] : [this.decided.box, this.people.box]), this.cards.box);
     window.setTimeout(this.tick, TICK_MS);
@@ -120,8 +122,11 @@ class PlacePage implements Screen {
     this.count(view);
     const open = changeableOn(view, { place: id });
     this.answered = decidedRows(ctx, open, this.answered);
-    only(this.decided.body, Array.from(this.answered.values(), (r) => r.node));
+    const rows = (are: boolean): HTMLElement[] => open.filter((c) => isDecided(c) === are).map((c) => this.answered.get(c.question)!.node);
+    only(this.undecided, rows(false));
+    only(this.decided.body, rows(true));
     this.part(this.decided, open.length > 0);
+    this.decided.head.hidden = !open.some(isDecided);
     const listed = this.node.closest(".places-tab") !== null;   // css/frame.css hides them on the others
     ctx.fresh.openAll([[id, at?.new ?? false], ...(listed ? this.storeList.inSight(held) : []).map((s) => [s.store, s.new] as const)]);
   }
