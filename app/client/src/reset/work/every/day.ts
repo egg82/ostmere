@@ -2,7 +2,7 @@
 import { OUT, THIRD } from "../../mixes/keys";
 import { PERCENT, shareIn } from "../../mixes/shares";
 import type { View } from "../../shell/screen";
-import { atHour, type Card, handsOn, lies, shortBy } from "../facts";
+import { atHour, type Card, handsOn, lies, shortBy, underWay } from "../facts";
 
 /** With more than this in the block, those with no share fold into one row. */
 export const MOST_OPEN = 8;
@@ -28,6 +28,10 @@ export function waits(view: View, card: Card): boolean {
     || !handsOn(view, card) && !lies(card) && (card.price.some((p) => shortBy(p) > 0) || (card.blocked?.short.length ?? 0) > 0);
   return short || (card.blocked?.waits_for.includes("unfelt") ?? false) || card.no_room && !handsOn(view, card) || card.unmet_need !== null || card.cannot_go.length > 0;
 }
+
+/** Something other than the hands keeps it from being started: its tile is dimmed, and a tap of it opens it (992). */
+export const cantStart = (view: View, card: Card): boolean =>
+  everyDay(card) ? waits(view, card) : !underWay(view, card) && card.price.some((p) => shortBy(p) > 0);
 
 /** Those that fold as the page is opened. */
 export function folding(view: View, cards: readonly Card[]): Set<string> {

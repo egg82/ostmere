@@ -3,6 +3,7 @@ import type { Wire } from "../../api/reset";
 import { entryOf, setQueue, withCard } from "../queue/entries";
 import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
+import { cantStart } from "./every/day";
 import { byLoad, handsOn, hasHands, inHand, onlyShares, shortBy, underWay } from "./facts";
 
 type Card = Wire["Card"];
@@ -63,6 +64,7 @@ export function oneMore(view: View, card: Card): { starts: boolean; action: Acti
     const action = tappedNext(view, card);
     return action && { starts: false, action };
   }
+  if (cantStart(view, card)) return null;
   const start = startOf(view, card);
   if (start) return { starts: !forLater(view, card), action: start };
   const next = onlyShares(card) || asksFirst(card) && !card.nobody_on || !tapInNext(view, card) ? null : tappedNext(view, card);

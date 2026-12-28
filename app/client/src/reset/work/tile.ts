@@ -11,7 +11,7 @@ import { reasons } from "../shell/refusal";
 import { keptNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
 import { atHour, type Card, endsOf, fullOf, handsOn, held, lies, runOf, shortBy, whenText, worked } from "./facts";
-import { everyDay, waits } from "./every/day";
+import { cantStart, everyDay } from "./every/day";
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
@@ -23,10 +23,10 @@ const MOST_ASKED = 4;
  *  first. `next`: a tap puts it in Next. */
 export function statesOf(view: View, card: Card, can: boolean, next: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
   if (everyDay(card)) {
-    const unready = waits(view, card), taken = !unready && held(view, card);
+    const unready = cantStart(view, card), taken = !unready && held(view, card);
     return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready && !taken && !lies(card), busy: taken && !next, unready };
   }
-  const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, taken = flat && held(view, card);
+  const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, taken = flat && !cantStart(view, card) && held(view, card);
   return { running, ready: can, busy: taken && !next, unready: flat && !taken };
 }
 

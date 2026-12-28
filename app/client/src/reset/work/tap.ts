@@ -53,7 +53,7 @@ export function tapPart(ctx: ScreenContext): Part {
     const listed = next;
     wish((view) => {
       const now = view.cards.find((c) => c.card === pressed);
-      return now ? (listed ? tapInNext(view, now) : null) ?? oneMore(view, now)?.action ?? null : null;
+      return now ? (listed ? tapInNext(view, now) : null) ?? oneMore(view, now)?.action ?? runOnce(view, now) : null;
     });
   });
   return {
