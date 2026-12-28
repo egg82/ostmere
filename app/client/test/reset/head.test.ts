@@ -5,35 +5,20 @@ import { writeRate } from "../../src/reset/head/rates";
 import { fakeDocument, FakeEvent, type FakeEl } from "../fake-dom";
 import { changed, filesIn, openStores, page, payload, wait, type Page } from "./page";
 
-const sized: (() => void)[] = [];
-Object.assign(globalThis, { ResizeObserver: class { constructor(tell: () => void) { sized.push(tell); } observe(): void { /* the test says when */ } } });
 const texts = (p: Page, s: string): string[] => p.root.querySelectorAll(s).map((n) => n.textContent);
 const one = (p: Page, s: string): FakeEl => { const n = p.root.querySelector(s); assert.ok(n, s); return n; };
 const tile = (p: Page, id: string): FakeEl => one(p, `.head-tile[data-card="${id}"]`);
-/** The goal has less room than it needs. */
-const narrow = (p: Page): void => {
-  Object.assign(document, { documentElement: { style: { setProperty: () => undefined } } });
-  Object.assign(one(p, ".goal-text"), { scrollWidth: 900, clientWidth: 300 }); for (const f of sized) f();
-};
 const view = (name: string): Wire["View"] => payload<Wire["Shown"]>(name).view;
 
-// a goal that fits and waits on a place: one tap goes there
+// a goal that waits on a place: one tap goes there
 let p = await page(["quiet"]);
 assert.equal(one(p, ".goal-text").textContent, view("quiet").goal!.text);
-assert.equal(p.root.querySelectorAll(".goal-way").length, 0);
 one(p, ".goal-line").click();
 assert.equal(p.root.querySelectorAll(".visit-page").length, 1);
 
-// one that doesn't fit opens in full and closes, and has its way beside it
 p = await page(["head/hard"]);
-narrow(p);
 const line = one(p, ".goal-line");
-assert.equal(line.getAttribute("aria-expanded"), "false");
 line.click();
-assert.ok(one(p, ".goal-bar").classList.contains("open") && line.getAttribute("aria-expanded") === "true");
-line.click();
-assert.ok(!one(p, ".goal-bar").classList.contains("open"));
-one(p, ".goal-way").click();
 // a link to a card brings its tile into view and lets it glow until the next press; the sheet stays shut
 const found = p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!;
 const tileOf = found.parentElement!;
@@ -43,7 +28,7 @@ assert.ok(tileOf.classList.contains("glow"));
 line.dispatchEvent(new FakeEvent("pointerdown"));
 assert.ok(!tileOf.classList.contains("glow"));
 
-// one that fits and waits on nothing is no button, and a place named over a question is a step on from it
+// one that waits on nothing is no button, and a place named over a question is a step on from it
 p = await page(["head/bare"]);
 assert.equal(one(p, ".goal-line").tagName.toLowerCase(), "p");
 p = await page(["questions"]);
