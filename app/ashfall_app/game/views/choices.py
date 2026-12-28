@@ -185,6 +185,8 @@ class CardView:
     lacks: Refusal | None = None
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
     queue_as: Queueing | None = None
+    cuts_in: bool = False
+    """A tap of it now takes the hands from the card that has them."""
     in_next: int = 0
     may_queue: bool = False
     opens_at: int | None = None

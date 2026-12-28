@@ -20,7 +20,7 @@
 .card-list { display: block; margin: 0; padding: 0 .5rem; list-style: none; container-type: inline-size; }
 .card-list:empty { display: none; }
 .work-card { --edge: color-mix(in srgb, var(--ink-dim) 42%, transparent); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 48px 48px; align-items: stretch; margin-bottom: 4px; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
-.work-card > .card-tap { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 .6rem; box-sizing: border-box; min-width: 0; min-height: 49px; padding: .3rem .7rem; overflow: hidden; border: 0; border-radius: 2px; color: inherit; font: inherit; text-align: left; }
+.work-card > .card-tap { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 1rem; box-sizing: border-box; min-width: 0; min-height: 49px; padding: .3rem .7rem; overflow: hidden; border: 0; border-radius: 2px; color: inherit; font: inherit; text-align: left; }
 .card-tap > .card-head { grid-column: 1; display: block; position: relative; z-index: 1; min-width: 0; padding: 0; }
 .card-title { overflow-wrap: anywhere; }
 .work-card > .new-dot { left: .2rem; top: .2rem; }
@@ -53,16 +53,15 @@
 .work-card:is(.unready, .busy) > .card-tap { --edge: color-mix(in srgb, var(--ink-dim) 22%, transparent); --own: inset 0 0 0 1px var(--edge); background: var(--raise); }
 .work-card > .card-queue { background: var(--press); box-shadow: var(--drop), inset 0 0 0 1px var(--edge); cursor: pointer; }
 .work-card > .card-tap:active, .work-card.pressed > .card-tap { --own: inset 0 0 0 1px var(--edge); transform: translateY(2px); }
-/* being done: the ground is dark on both sides of the fill's soft end, so the words over it never lose their contrast */
-:is(.work-card.hands > .card-tap, .in-hand) { background: var(--track); }
+/* the job in hand: its bar's colour faint over the whole ground from the first second, never darker than another tile (SC23) */
+:is(.work-card.hands > .card-tap, .in-hand) { background: color-mix(in srgb, var(--hue, var(--ember)) 8%, var(--press)); }
 .work-card.running :is(.card-need, .card-give, .card-full) { color: var(--ink-hi); }
 .work-card.running .card-foot::before { content: ""; display: inline-block; width: .55em; height: .6em; margin-right: .45em; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .work-card.running .card-foot:has(> .foot-time[hidden])::before { display: none; }
-/* before its time and out of the flow, so that nothing moves as it comes and goes; the mark of a running job stands clear of it (SC23) */
-.foot-time { position: relative; }
-.foot-next { position: absolute; right: 100%; margin-right: .15em; }
-.foot-next::before { content: "+"; }
-.work-card.running .card-foot.to-next::before { transform: translateX(-.75em); }
+/* a cross of the running mark's size and gap before the time, taking no width, so that nothing moves as it comes and goes; the mark of
+   a running job stands clear of it (SC23) */
+.foot-next { display: inline-block; width: .55em; height: .6em; margin: 0 .45em 0 -1em; background: currentcolor; clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+.work-card.running .card-foot.to-next::before { transform: translateX(-1em); }
 .work-card > .card-tap [hidden] { display: none; }
 .work-card > .card-queue { grid-area: 1 / 2; position: static; display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: center; box-sizing: border-box; width: 44px; min-width: 44px; min-height: 44px; margin: 0 0 0 4px; padding: 0; font-size: var(--t-meta); line-height: 1.1; }
 .work-card > .card-queue::before { content: "+"; font-size: 1.35rem; line-height: 1; }
@@ -72,13 +71,14 @@
 @media (hover: hover) {
   .work-card > .card-tap:hover { --edge: var(--ink-dim); }
   .work-card > .card-queue:hover { box-shadow: var(--drop), inset 0 0 0 1px var(--ink-dim); }
-  .work-card.hands > .card-tap:hover { background: var(--raise); }
 }
 /* large text: too few letters to a line for the time beside them */
 @container (max-width: 17em) {
   .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
   .work-card > .card-tap > .card-foot, .work-card.build > .card-tap > .card-foot { grid-area: 3 / 1; justify-content: flex-start; }
   .card-tap > .card-who { grid-area: 3 / 1; justify-self: end; }
+  .work-card .foot-next { margin-left: 0; }   /* at the row's start there is no room left of it */
+  .work-card.running .card-foot.to-next::before { transform: none; }
 }
 /* dimmed as a card that waits, with its reason, which is what it is there for */
 .work-card.goal :is(.card-track, .card-foot) { display: none; }   /* it has no time to show */
@@ -102,6 +102,7 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 :is(.card-tap, .in-hand) .card-fill { display: block; position: relative; height: 100%; width: calc(var(--done) * 100%); transform: none; background: none; animation: card-fill var(--left) linear both paused; }
 :is(.work-card.hands, .in-hand) .card-fill { background: linear-gradient(90deg, color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent) calc(100% - 2.5rem), transparent); }
 :is(.card-tap, .in-hand) .card-fill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--hue, var(--ember)); }
+.work-card.aside .card-fill::after { background: var(--ink-dim); }   /* another job has the hands: the running mark says which move */
 @keyframes card-fill { from { width: calc(var(--from) * 100%); } to { width: 100%; } }
 :is(.card-tap, .in-hand) .card-fill.turns { animation-iteration-count: infinite; }   /* an everyday job's, once for each fill */
 :where([data-motion="off"]) :is(.card-tap, .in-hand) .card-fill { animation: none; }

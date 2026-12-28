@@ -1999,6 +1999,11 @@
               }
             ]
           },
+          "cuts_in": {
+            "description": "A tap of it now takes the hands from the job that has them: the page says nothing of Next for it.",
+            "title": "Cuts In",
+            "type": "boolean"
+          },
           "glows": {
             "description": "The page marks it as the next to tap: at most one card is, and none that was ever done.",
             "title": "Glows",
@@ -2167,6 +2172,7 @@
           "theirs",
           "in_next",
           "queue_as",
+          "cuts_in",
           "glows",
           "in_sight",
           "may_queue",

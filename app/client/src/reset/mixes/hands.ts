@@ -1,6 +1,7 @@
 // A phone's hands, by the thumb (SC78): a strip over the tabs with what is being done and its bar, the mix, and Next with its
 // count. The last two open upward.
 import { el, setText } from "../../ui/dom";
+import { waitingIn } from "../queue/entries";
 import { canPlan } from "../queue/plan";
 import type { QueueList } from "../queue/list";
 import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
@@ -74,7 +75,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   function draw(view: View): void {
     shown = view;
     const says = daySays(ctx, drafts, view), part = says !== null && partOpen(view, "mix");
-    const queued = view.queued.length, there = queued > 0 || canPlan(view);
+    const queued = waitingIn(view), there = view.queued.length > 0 || canPlan(view);
     node.hidden = !part && !there;
     owner = says?.owner ?? "";
     const none = view.mixes.length === 0;

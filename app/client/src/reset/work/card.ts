@@ -98,7 +98,9 @@ export class CardRow {
     const waiting = view.others_jobs.includes(card.card);   // another's job, the player's to start or send (SC72)
     // otherwise another's job takes no press; a setting on it is still the player's (SC30)
     const fixed = goal || card.theirs !== null && !waiting && card.settings.length === 0;
-    const changes = this.looked.marked(card.card), can = !fixed && canTap(view, card), hue = mixHue(view, card);
+    // while a job has the hands the bar's colour is that job's alone: no line of the mix has one (1000)
+    const hands = goal ? undefined : hasHands(view)?.card;
+    const changes = this.looked.marked(card.card), can = !fixed && canTap(view, card), hue = hands === undefined ? mixHue(view, card) : null;
     setText(this.name, card.name);
     setText(this.sheetName, card.name);
     this.more.setAttribute("aria-label", `${ctx.word("more")}: ${card.name}`);
@@ -133,7 +135,7 @@ export class CardRow {
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
-    const next = !fixed && oneMore(view, card)?.starts === false;
+    const next = !fixed && hands !== card.card && oneMore(view, card)?.starts === false;
     drawFoot(ctx, this, footOf(ctx, view, card), next);
     this.more.hidden = fixed && changeableOn(view, { card: card.card }).length === 0;
     this.top.disabled = fixed && !goal;
@@ -147,7 +149,8 @@ export class CardRow {
     this.go.draw(card, view);
     this.bar.draw(card, view);
     this.who.draw(card, view);
-    this.node.classList.toggle("hands", !goal && hasHands(view)?.card === card.card);
+    this.node.classList.toggle("hands", hands === card.card);
+    this.node.classList.toggle("aside", hands !== undefined && hands !== card.card);
     this.node.classList.toggle("build", !this.who.node.hidden);
     this.why.hidden = !card.in_sight;
     fill(this.why, [card.in_sight, card.paragraphs, ledTo(view, card.links), this.here], () => (card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));

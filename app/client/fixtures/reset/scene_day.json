@@ -218,6 +218,7 @@
     "theirs": null,
     "in_next": 0,
     "queue_as": null,
+    "cuts_in": false,
     "glows": false,
     "in_sight": false,
     "may_queue": false,
@@ -315,6 +316,7 @@
     "theirs": null,
     "in_next": 0,
     "queue_as": null,
+    "cuts_in": false,
     "glows": false,
     "in_sight": false,
     "may_queue": false,
@@ -412,6 +414,7 @@
     "theirs": null,
     "in_next": 0,
     "queue_as": null,
+    "cuts_in": false,
     "glows": false,
     "in_sight": false,
     "may_queue": false,
@@ -1672,6 +1675,10 @@
    {
     "word": "hands_busy",
     "text": "Your hands are busy until this bar is full: {card}"
+   },
+   {
+    "word": "hands_left",
+    "text": "{t} left"
    },
    {
     "word": "no_answer",

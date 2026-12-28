@@ -18,7 +18,7 @@ const can = (): [boolean, boolean][] => rows().map((r) => [r.querySelector("butt
 const sent = (): unknown[] => p.server.asked.splice(0).map((a) => (a.action.kind === "set_queue" ? a.action.queue.map((e) => (e.kind === "mix" ? "mix" : `${e.card}*${e.times}`)).join(" ") : a.action.kind));
 list().querySelector(".tq-line")!.click();
 
-assert.deepEqual(names(), ["x0 ×3", "x1 ×2", "x2", "x3"]);
+assert.deepEqual(names(), ["x0 ×2", "x1 ×2", "x2", "x3"]);
 assert.deepEqual(can(), [[true, false], [true, true], [false, false], [true, true]]);
 
 /** A server that takes each list and shows it back. */

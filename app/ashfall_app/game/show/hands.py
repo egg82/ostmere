@@ -124,8 +124,9 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
         got = jobs_of(d.at.town, d.at.workers, d.at.table, whose, rows)
         # a crew's mix that has the job is what has them
         job = None if key != whose and got.whole in rows else got.whole
-    by = now.by if now.by is not None else next((n for n, rule in kept.items()
-        if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
+    # a rule's round or step is its rule's to the end, whether or not the rule still holds
+    ruled = ruled_card(d.at.town.economy) if who == PLAYER else None
+    by = now.by if now.by is not None else next((n for n, rule in kept.items() if isinstance(rule, TapRule) and rule.card == job == ruled), None)
     if whose != PLAYER and job is not None:
         by = None   # no rule of theirs is what has them
     on = said(replace(got, whole=job if whose is not None else crews.whole), whose not in (None, PLAYER) and now.mix in known)
