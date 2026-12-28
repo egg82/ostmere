@@ -120,7 +120,7 @@ export class MixPage extends MixSends implements Screen {
     this.from = null;
     this.resumed = false;
     this.recalled = "";
-    this.now?.picked.delete(owner);
+    this.now?.picked.delete(owner); this.who.arrive();
     if (this.now) { this.now.townPeople = []; this.now.owner = owner; this.restart(); }
     this.adding = byItself(mix);   // after the restart, which still has the mix of before
   }

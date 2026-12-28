@@ -46,6 +46,8 @@ export interface TownPart {
   takeBack(owner: string): void;
   /** Save was pressed with nobody switched on: the tiles come into sight and say so. */
   nobody(): void;
+  /** The page is come to anew: who was switched off before is no longer said of them. */
+  arrive(): void;
   /** The moves to take back are dropped. */
   forget(): void;
 }
@@ -54,11 +56,11 @@ function personTile(id: string, press: (id: string) => void) {
   const li = el("li", "could-go"), tap = el("button", "candidate"), words = el("span", "person-words"), name = el("span", "person-name");
   tap.type = "button";
   tap.dataset["who"] = id;
-  const bent = el("span", "bent");
-  words.append(name, bent);
+  const bent = el("span", "bent"), went = el("span", "person-does");
+  words.append(name, went, bent);
   tap.addEventListener("click", () => { press(id); });
   li.append(tap);
-  return { node: li, tap, words, name, bent };
+  return { node: li, tap, words, name, bent, went };
 }
 
 /** Somebody who isn't moved yet, on the mix that is being made for them: what of its jobs differs (SC41). */
@@ -84,7 +86,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
   const node = el("section", "mt-who"), title = el("h2", "part-title"), list = el("ul", "could-go-list");
   const none = el("p", "refused");
   none.setAttribute("role", "status");
-  const back = new Map<string, Move[]>();
+  const back = new Map<string, Move[]>(), off = new Set<string>();
   let now: { view: View; day: Day } | null = null;
   let tiles = new Map<string, ReturnType<typeof personTile>>();
   const one = newcomer(ctx);
@@ -124,6 +126,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
     let done = false;
     await send({ kind: "place_people", person_ids: [id], goes_to: on ? first : owner }, () => {
       done = true;
+      if (on) off.add(`${owner} ${id}`);
       if (undo) back.set(owner, [...back.get(owner) ?? [], undo]);
     });
     return done;
@@ -151,6 +154,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
         const on = made ? day.person_ids.includes(p.person) : p.in_group?.owner === day.owner;
         t.tap.setAttribute("aria-pressed", String(on));
         t.tap.setAttribute("aria-disabled", String(on && day.owner === first));
+        setText(t.went, !on && off.has(`${day.owner} ${p.person}`) ? view.days.find((d) => d.owner === p.in_group?.owner)?.name ?? p.in_group?.name ?? "" : "");
       }
       busy();
     },
@@ -163,6 +167,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
       setText(none, ctx.word("town_nobody"));
       node.scrollIntoView({ block: "start" });
     },
+    arrive: () => { off.clear(); },
     forget: () => { back.clear(); },
   };
 }
