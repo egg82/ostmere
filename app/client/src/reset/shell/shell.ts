@@ -204,7 +204,7 @@ export class Shell {
     if (!this.root.contains(document.activeElement)) {
       if (!moved) hand?.(this.root);   // what had the keyboard was drawn away: what stands in its place has it (SC69)
       else if (!this.hands.get(key)?.(screen.node) && moved === "from the keyboard") toTitle(screen.node);
-      if (moved === "from the keyboard") requestAnimationFrame(() => requestAnimationFrame(() => document.activeElement?.scrollIntoView({ block: "nearest" })));   // not under the foot (SC69), whose height is told a frame on
+      if (moved === "from the keyboard" && typeof requestAnimationFrame !== "undefined") requestAnimationFrame(() => requestAnimationFrame(() => document.activeElement?.scrollIntoView({ block: "nearest" })));   // not under the foot (SC69), whose height is told a frame on
     }
     if (!this.visits.any && row.id !== "question") this.letGo();
     this.arrive();
