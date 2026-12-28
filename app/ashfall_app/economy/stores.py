@@ -211,7 +211,7 @@ def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
     rates = tuple(e for e in town.plan.on_card.get(card.id, ()) if acts_now(town, e))
     made, given = an_hour(work, rates)
     first_made = made[work.makes[0][0]] if work.makes else NONE
-    pace *= WHOLE if by_itself else faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
+    pace *= WHOLE if by_itself else faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects, town.plan.paced)
     takes, makes = {s: n * pace * first_made for s, n in draws_on(card)}, {s: n * pace for s, n in given.items() if n}
     moves = {**takes, **makes}
     for effect in town.plan.with_use.get(card.id, ()):

@@ -13,6 +13,7 @@ from .parts.worked_out import counted
 from .ids import BeatId, EffectId, PersonId, StateId, StretchId, SumId
 from .opening.needs import Need
 from .opening.opens import Opens
+from .parts.after_load import staged
 from .parts.carried import Carry, Keeps
 from .parts.counted import Heap, StageSince
 from .parts.levels import Level, Measures
@@ -183,11 +184,8 @@ class Catalogue:
         for since in self.counted_from.values():
             for card in since.cards.values():
                 out[card] = out.get(card, frozenset()) | {since.stage}
-        for effect in self.effects.values():
-            if effect.after and (card := effect.after.card) and CardTarget(card) in effect.each:
-                stages = self.cards[card].stages
-                assert stages is not None, f"{effect.id} waits by the stages of a card that has no last one"
-                out[card] = out.get(card, frozenset()) | frozenset(range(1, stages + 1))
+        for card, stages in staged(self.effects.values(), self.cards):
+            out[card] = out.get(card, frozenset()) | stages
         return out
 
     @cached_property

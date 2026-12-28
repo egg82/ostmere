@@ -5,9 +5,12 @@ from collections.abc import Callable, Container, Mapping, Set
 from dataclasses import replace
 from fractions import Fraction
 
+from ...design.cards import ByCrew
 from ...design.conditions import Fact
 from ...design.effects import CardTarget, CrewTarget, Do, Effect, On, PersonTarget, StateTarget, Target
 from ...design.ids import PLAYER, CrewId, EffectId, PersonId
+from ...design.parts.after_load import filled, load_card
+from ...design.scenes.landing import stage_name
 from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
@@ -42,7 +45,8 @@ def parts_of(town: Town, here: tuple[PersonId, ...], crews: Crews, open_: Set[Ca
         card = next((t.card for t in effect.within if isinstance(t, CardTarget) and t.card in open_
                      and goes_on(town.plan.catalogue.cards[t.card])), None)
         for person in who:
-            _take(out, person, Part(effect.id, n / A_DAY / len(who), card))
+            share = n * filled(effect, town.plan.catalogue.cards, len(who)) / len(who)
+            _take(out, person, Part(effect.id, share / A_DAY, card))
     on = going(town.economy)
     for at, claim in enumerate(town.economy.claims):
         if claim.done_at is None and not waits_for_oil(town.economy, claim) and (not answers_hours(claim) or on and of_entry(claim, on)):
@@ -64,7 +68,8 @@ def _daily(town: Town) -> list[tuple[Effect, Fraction]]:
     for effect in town.plan.daily:
         if not acts(town, effect):
             continue
-        n = hours_a_day(effect) * number_for(town, effect)
+        load = load_card(effect)
+        n = hours_a_day(effect) * (came_home(town, load) if load else number_for(town, effect))
         if effect.on is not On.NEED:
             out.append((effect, n))
             continue
@@ -72,6 +77,12 @@ def _daily(town: Town) -> list[tuple[Effect, Fraction]]:
         first, base, more = needs.get(key, (effect, NONE, NONE))
         needs[key] = (first, n, more) if effect.op is Do.SET else (first, base, more + n)
     return [(e, n) for e, n in (*out, *((e, base + more) for e, base, more in needs.values())) if n > 0]
+
+
+def came_home(town: Town, card: CardId) -> bool:
+    """A load of it landed on the day before this one. Two that did make one day."""
+    stages = town.plan.catalogue.cards[card].stages or 0
+    return any(town.facts.value((Fact.DAYS, stage_name(card, stage))) == 1 for stage in range(1, stages + 1))
 
 
 def _people(town: Town, target: Target, here: tuple[PersonId, ...], crews: Crews) -> tuple[PersonId, ...]:
@@ -82,6 +93,8 @@ def _people(town: Town, target: Target, here: tuple[PersonId, ...], crews: Crews
             return crews.get(crew, ())
         case StateTarget(state):
             return tuple(p for p in here if p == town.facts.value((Fact.STATE, state)))
+        case CardTarget(card) if isinstance(doer := town.plan.catalogue.cards[card].doer, ByCrew) and isinstance(doer.crew, CrewTarget):
+            return crews.get(doer.crew.crew, ())
         case _:
             return tuple(p for p in here if p != PLAYER)
 
