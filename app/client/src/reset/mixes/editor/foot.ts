@@ -5,7 +5,7 @@ import type { ScreenContext } from "../../shell/screen";
 export interface FootShown { rules: boolean; more: boolean; add: boolean; adding: boolean; undo: boolean; save: boolean; nobody: boolean; copy: boolean; saving: boolean; retrying: boolean }
 export interface FootHooks { rules(): void; more(): void; add(): void; undo(): void; save(): void; nobody(): void; copy(): void }
 
-export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement; save: HTMLElement; copy: HTMLElement; more: HTMLElement; draw(shown: FootShown): void } {
+export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement; save: HTMLElement; copy: HTMLElement; more: HTMLElement; add: HTMLElement; draw(shown: FootShown): void } {
   const node = el("footer", "mt-foot");
   const button = (className: string, press: () => void): HTMLButtonElement => {
     const b = el("button", className);
@@ -23,6 +23,7 @@ export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement;
     save,
     copy,
     more,
+    add,
     draw: (s) => {
       setText(rules, ctx.word("rules"));
       setText(more, ctx.word("mix_more"));
