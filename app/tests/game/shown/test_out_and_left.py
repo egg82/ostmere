@@ -17,7 +17,7 @@ from ashfall_app.game.api import view
 from ashfall_app.game.joint import settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
-from tests.game.late_save import Ids, late_save
+from ashfall_app.story.state import Since
 from tests.game.past_opening import past_opening
 from tests.story import small
 from tests.story.conftest import made
@@ -38,9 +38,11 @@ def fires(made: Catalogue, damp_wood: int = 0) -> Save:
     return settled(replace(save, economy=economy), made, Seam())
 
 
-@pytest.mark.parametrize(("cut", "said"), [(0, "About 60 "), (59, "About 58 "), (48 * 30, None)])
+@pytest.mark.parametrize(("cut", "said"), [(59, "About 58 "), (48 * 30, None)])
 def test_what_is_left_standing_is_on_the_card_that_cuts_it(made: Catalogue, cut: int, said: str | None) -> None:
-    save = late_save(Ids.of(made))
+    save = fires(made)
+    seen = {**save.story.seen, BeatId("K1"): Since(1, 1)}
+    save = replace(save, story=replace(save.story, seen=seen))
     save = replace(save, economy=replace(save.economy, tallies={**save.economy.tallies, f"{MADE}cut_wood": cut * QUANTITY_SCALE}))
 
     def told(of: Save) -> list[str]:

@@ -281,5 +281,5 @@ unsure.view.stores.find((s) => s.store === limit.id)!.now = null;
 p = await opened(SMALL, (server) => { asSaved(server); server.open = () => Promise.resolve(unsure); });
 nudge(p, 0, "less");
 await wait(200);
-assert.ok([...rowTexts(p), ...all(p, ".mt.plain").map((r) => r.textContent)].some((t) => t.includes(`${limit.name}, Not counted yet`)));
+assert.ok([...rowTexts(p), ...all(p, ".mt.plain").map((r) => r.textContent)].some((t) => t.includes(`${limit.name}, not counted yet`)));
 assert.equal(one(p, ".mt-short").textContent, limit.name);

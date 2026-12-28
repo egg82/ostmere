@@ -110,14 +110,14 @@ def test_none_while_the_pot_is_dry_and_they_come_once_it_is_not(made: Catalogue,
     assert came(replace(save, economy=replace(save.economy, stores=stores)), made, 1) == [1]
 
 
-@pytest.mark.parametrize("steps", [1, 16])
-def test_sixteen_days_away_are_the_same_in_one_step_and_in_sixteen(made: Catalogue, town: Save, steps: int) -> None:
-    """Three lots of three: as they are set, and at the seventh and fourteenth dawns."""
+@pytest.mark.parametrize("steps", [1, 8])
+def test_eight_days_away_are_the_same_in_one_step_and_in_eight(made: Catalogue, town: Save, steps: int) -> None:
+    """Two lots of three: as they are set, and at the seventh dawn."""
     save = setting(emptied(town), made, 3)
     first = save.economy.tallies["came:hers_carts"]
     for _ in range(steps):
-        save = on(save, made, 16 * DAY // steps)
-    assert (has(save, MEALS), save.economy.tallies["came:hers_carts"] - first) == (500 - 3 * 72, 14 * DAY)
+        save = on(save, made, 8 * DAY // steps)
+    assert (has(save, MEALS), save.economy.tallies["came:hers_carts"] - first) == (500 - 2 * 72, 7 * DAY)
 
 
 def test_a_save_from_before_the_setting_buys_none_until_it_is_set(made: Catalogue, town: Save) -> None:

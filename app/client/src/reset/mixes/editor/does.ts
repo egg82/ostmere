@@ -1,7 +1,7 @@
 // What a job of the mix does, as the lines of its row: its stores, then the skill it raises, each as it was and as it will be.
 import type { Wire } from "../../../api/reset";
 import { rateOf, writeRate } from "../../head/rates";
-import { itemsHeld, itemsRate, underWritten } from "../../shell/amounts";
+import { itemsHeld, itemsRate, small, underWritten } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
 import { el } from "../../../ui/dom";
@@ -103,7 +103,7 @@ function notYet(ctx: ScreenContext, sides: Sides, store: Store, card: string | n
 
 /** One store: its name and when it is full or out, or that it is full with what goes to waste; and its rate. `short`: a closed row says no waste. */
 export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: string | null, short: boolean): Line {
-  if (!store.now) return { left: [`${store.name}, ${ctx.word("not_counted")}`], right: [] };
+  if (!store.now) return { left: [`${store.name}, ${small(ctx.word("not_counted"))}`], right: [] };
   if (sides.pending) return notYet(ctx, sides, store, card, short);
   const after = sides.after ?? sides.was;
   const waste = card === null ? null : wasteIn(sides, after, card);

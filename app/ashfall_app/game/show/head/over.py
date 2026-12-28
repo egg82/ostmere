@@ -8,6 +8,7 @@ from ....design.opening.needs import Need
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ....economy.hands.days import waits_of
 from ....economy.hands.mixes import rule_holds, runs
+from ....economy.limits.cellar import cap_stands
 from ....economy.limits.levels import to_come
 from ....economy.limits.rooms import has_room, room_turns
 from ....economy.needs.cures import opened
@@ -68,7 +69,9 @@ def _no_room(d: Desk, card: Card) -> int | None:
     if not known or len(known) != len(times):
         return None
     stores = {**town.economy.stores, **{store: put(top, town.economy.time) for store, top in rising.items()}}
-    return None if has_room(replace(town, economy=replace(town.economy, stores=stores)), card) else max(known)
+    if has_room(replace(town, economy=replace(town.economy, stores=stores)), card):
+        return None
+    return max(known) if all(cap_stands(town, d.at.table, store, max(known)) for store in tops) else None
 
 
 def _ruled_until(d: Desk, card: Card, by: int) -> int | None:

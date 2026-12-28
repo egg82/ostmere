@@ -153,6 +153,11 @@ def can_change(work: Working, question: Question) -> bool:
     return bool(question.changes) and question.id not in work.story.asked and work.settled(question) and work.facts.holds(question.until)
 
 
+def changeable(work: Working, question: Question) -> bool:
+    """It can be changed, and to something that can be picked now: until then it has no row (SC85)."""
+    return can_change(work, question) and any(c.can for c in choices(work, question))
+
+
 def given(work: Working, question: Question) -> Answer | None:
     """The answer that stands, of a question that has been given one and isn't asked again now."""
     was = work.story.answered.get(question.id)
@@ -167,7 +172,7 @@ def given(work: Working, question: Question) -> Answer | None:
 def shown(work: Working) -> tuple[Shown, ...]:
     """Every question on screen and every answer that can be changed, as the catalogue has them."""
     return tuple(Shown(q, work.story.asked.get(q.id), choices(work, q)) for q in work.catalogue.questions.values()
-                 if q.id in work.story.asked and not held_back(work.story, q.id) or can_change(work, q))
+                 if q.id in work.story.asked and not held_back(work.story, q.id) or changeable(work, q))
 
 
 def choices(work: Working, question: Question) -> tuple[Choice, ...]:
@@ -182,6 +187,9 @@ def choices(work: Working, question: Question) -> tuple[Choice, ...]:
     else:
         answers = question.answers
     standing = _standing(work, question, answers)
+    if changing and standing is None and answers:   # no change goes back to a first answer that stands, and it is on screen all the same
+        standing = _standing(work, question, question.answers)
+        answers = (*answers, standing) if standing else answers
     found = dict[AnswerId, Choice]()
     for each in answers:
         stands, holds = each is standing, work.facts.holds(each.when)
@@ -208,10 +216,11 @@ def _standing(work: Working, question: Question, answers: tuple[Answer, ...]) ->
 
 def _is_so(work: Working, question: Question, each: Answer) -> bool:
     """Every plain value it sets is so now. An amount added isn't compared, and with nothing to compare it is so if it was given. Asked
-    again, the question's own state is still the first answer, so it says nothing of now."""
+    again, the question's own state is still the first answer, and of one that was left it says only that, so neither says anything of now."""
+    last = work.story.answered.get(question.id)
+    silent = question.id in work.story.asked or last is not None and last.answer is None
     told: dict[Name, object] = {left_at(StateId(name)): to.value for name, to in each.sets.items()
-                                if isinstance(to, SetTo) and not (name == question.id and question.id in work.story.asked)}
+                                if isinstance(to, SetTo) and not (name == question.id and silent)}
     if not told:
-        last = work.story.answered.get(question.id)
         return last is not None and last.answer == each.id
     return all(work.facts.value(name) == value for name, value in told.items())

@@ -40,7 +40,7 @@ def decided(d: Desk, person: PersonId) -> Iterator[Decided]:
     """What this person asked and was given an answer to. While a scene is unread none says it can be changed, as in `asked`."""
     for q in d.catalogue.questions.values():
         if person in q.who and (answer := questions.given(d.work, q)):
-            yield Decided(q.id, _row(d, q), _whole(d, q), _button(d, answer.card[0]), not d.held and questions.can_change(d.work, q))
+            yield Decided(q.id, _row(d, q), _whole(d, q), _button(d, answer.card[0]), not d.held and questions.changeable(d.work, q))
 
 
 def _row(d: Desk, q: Question) -> str:

@@ -33,12 +33,12 @@
 .town-tile .person-name { max-width: 100%; font-size: var(--t-meta); overflow-wrap: anywhere; }
 .town-tile .person-mix { flex: none; align-self: stretch; margin: 0; padding: 0 .4rem; }
 .town-tile > .person-more { justify-content: center; color: var(--ink-hi); }
-/* a person's day: under the name, their face, what they are doing and the answers about them; at the foot, the places they can be */
+/* a person's day: under the name, their face and what they are doing; under their rules, the answers about them; then their pin */
 .day-who { padding: 0 1rem; }
 .person-head { display: flex; align-items: center; gap: .6rem; }
 .day-who .person-said { display: flex; flex-direction: column; align-items: flex-start; }
 .day-who .person-idle { font-size: var(--t-body); }   /* stands where what they are doing does */
-.day-who .person-answers { --decided-pad: 0; }
+.rules-page > .person-answers { padding: 0 1rem; --decided-pad: 0; }
 .day-who > .mt-crew { margin-top: .6rem; }
 /* what differs for somebody at a place, under its name, in a list of mixes and on a town mix's page (mixes/bent.ts) */
 .bent { flex-basis: 100%; display: block; font-size: var(--t-meta); line-height: 1.4; font-weight: 400; color: var(--ink); overflow-wrap: anywhere; }

@@ -1,4 +1,4 @@
-// An answer that was given, on the thing or person it is about (SC20, SC85): a closed row with the question in one line and
+// An answer that was given, on the thing or person it is about (SC20, SC85): a closed row with the question and
 // the answer that stands, which a tap opens to the whole of both. It never says what ends the chance. One that can still be
 // changed looks like the question's card with its light out, with who asked and "Change", which opens the question's own page,
 // where nothing is paid without the confirm.
@@ -115,7 +115,7 @@ function decided(ctx: ScreenContext, first: Row): Decided {
       only(rest, fixedAnswers(d));
       change.remove();
     } else {
-      setText(change, ctx.word("change_answer"));
+      setText(change, ctx.word(d.answers.some((a) => a.stands) ? "change_answer" : "answer"));
       only(rest, [listOf(changes(ctx, d))]);
       if (change.parentNode !== node) node.append(change);
     }

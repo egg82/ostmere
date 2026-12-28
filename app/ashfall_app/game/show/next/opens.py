@@ -13,6 +13,7 @@ from ....economy.hands.line_runs import full_at, needs_of, price_of, rest_of
 from ....economy.hands.mixes import rule_holds, runs
 from ....economy.hands.times import round_now
 from ....economy.hands.people import anothers
+from ....economy.limits.cellar import cap_at
 from ....economy.limits.floors import floor, spare
 from ....economy.limits.rule_lines import lines
 from ....economy.loads.laying import stands
@@ -99,4 +100,5 @@ def _there(d: Desk, store: StoreId, takes: int) -> int | None:
     on = [(rule, when) for i, rule in enumerate(day.rules) if rule_holds(town, day, i) for when in waits_of(rule)]
     if any(isinstance(w, OnStore) and w.store == store and not w.over and freed_at(town, store, lines(town, rule, w)[1]) < need for rule, w in on):
         return None
-    return reaches(d.at.table.rates.get(store, Fraction(0)), d.save.economy.time, takes - spare(town, store))
+    when = reaches(d.at.table.rates.get(store, Fraction(0)), d.save.economy.time, takes - spare(town, store))
+    return None if when is not None and need > cap_at(town, d.at.table, store, when) else when

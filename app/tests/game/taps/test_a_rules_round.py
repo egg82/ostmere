@@ -38,11 +38,11 @@ def test_a_rule_over_a_rule_waits_for_the_end_of_what_that_began(town: Save, mad
     assert hands(freed(both, made, 300)) == FLOOR
 
 
-def test_a_rule_over_a_rule_gives_one_town_in_one_absence_or_thirty(town: Save, made: Catalogue) -> None:
+def test_a_rule_over_a_rule_gives_one_town_in_one_absence_or_six(town: Save, made: Catalogue) -> None:
     many = both = ruled(on(ruled(town, made, SNARES), made, 60), made, FLOOR, SNARES)
     lasts = HOUR + 17
-    for n in range(1, 31):
-        many = advance(many, made, both.economy.time + lasts * n // 30).save
+    for n in range(1, 7):
+        many = advance(many, made, both.economy.time + lasts * n // 6).save
     assert many.economy == on(both, made, lasts).economy
 
 

@@ -2,7 +2,7 @@
 import type { Wire } from "../../../api/reset";
 import { waitingIn } from "../../queue/entries";
 import { stoppedSaid } from "../says";
-import { heldAt, itemsHeld, itemsStored } from "../../shell/amounts";
+import { heldAt, itemsHeld, itemsStored, small } from "../../shell/amounts";
 import { partOpen } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { hoursOn } from "../../work/facts";
@@ -64,7 +64,7 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
 /** A need or a season that isn't there, a season's name with a small first letter. */
 function notThere(ctx: ScreenContext, view: View, when: Rule["when"]): string {
   const name = nameOf(ctx, view, when);
-  return ctx.word("rule_not", { what: when.kind === "season" ? name.charAt(0).toLowerCase() + name.slice(1) : name });
+  return ctx.word("rule_not", { what: when.kind === "season" ? small(name) : name });
 }
 
 function nameOf(ctx: ScreenContext, view: View, when: Rule["when"]): string {
