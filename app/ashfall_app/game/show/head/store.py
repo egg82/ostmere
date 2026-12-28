@@ -128,15 +128,15 @@ def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
 
 
 def known_end(d: Desk, at: Instant, lines: Iterable[Line]) -> int | None:
-    """The second at which the first of `lines` is known to end: a load that lies runs out and no rule lays the next, the heap that a
-    card carries out of is gone, or a rate has moved all it ever will. None: nothing says one ends."""
-    town, now, ruled = at.town, at.town.economy.time, _ruled(d)
+    """The second at which the first of `lines` is known to end: a load that lies runs out (a rule's next one is a change, 955), the heap
+    that a card carries out of is gone, or a rate has moved all it ever will. None: nothing says one ends."""
+    town, now = at.town, at.town.economy.time
     ends = list[int]()
     for line in lines:
         if not line.want:
             continue
         card, end = d.catalogue.cards.get(CardId(line.source)), None
-        if card and by_load(card) and card.id not in ruled:
+        if card and by_load(card):
             end = reaches(at.table.rates.get(count_of(card), NONE), now, -lies(town.economy.stores, card))
         elif card and card.standing and (heap := card.standing.out_of):
             end = reaches(at.table.rates.get(heap, NONE), now, -amount_in(town.economy, heap))
