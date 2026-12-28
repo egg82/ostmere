@@ -22,7 +22,7 @@ from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import reaches
 from ....economy.shares import NONE, Line
 from ....economy.state import Day, TapRule
-from ....economy.stores import MEAT, NO_CAP, STRIPS, amount_in, cap
+from ....economy.stores import MEAT, NO_CAP, STRIPS, amount_in, cap, tonight
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
@@ -123,8 +123,16 @@ def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
     """The second at which what moves the store now is known to end, or to change with the jobs or a need. None: nothing says it does."""
     if (found := d.turning.get(id(at))) is None:
         found = d.turning[id(at)] = at, turning(at)
-    ends = (known_end(d, at, (line for line in at.table.lines if line.store == store)), found[1].get(store))
+    ends = (known_end(d, at, (line for line in at.table.lines if line.store == store)), found[1].get(store), _light_turns(at, store))
     return min((end for end in ends if end is not None), default=None)
+
+
+def _light_turns(at: Instant, store: StoreId) -> int | None:
+    """The next dusk or dawn, if something that burns by night wants of the store: its draw starts or stops there."""
+    economy = at.town.economy
+    if not any(tonight(at.town, store).values()):
+        return None
+    return economy.dusk if economy.time < economy.dusk else economy.dusk + NIGHTFALL
 
 
 def known_end(d: Desk, at: Instant, lines: Iterable[Line]) -> int | None:
