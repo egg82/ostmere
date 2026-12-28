@@ -95,7 +95,7 @@ export function mixPick(ctx: ScreenContext, drafts: Drafts, box: HTMLElement, op
 export function mixEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix: string) => void): { node: HTMLElement; shut(): void; draw(view: View, owner: string, mix: string): void } {
   const node = el("div", "th th-head"), split = mixSplit();
   const picked = mixPick(ctx, drafts, node, open);
-  node.append(picked.list.node, picked.edit, split.node, picked.list.said);
+  node.append(split.node, picked.list.node, picked.edit, picked.list.said);   // in Tasks' order
   return {
     node,
     shut: () => { picked.list.shut(); },
