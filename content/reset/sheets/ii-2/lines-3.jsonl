@@ -65,8 +65,6 @@
 {"id": "card_hunt_boar.6.2", "in": "card:hunt_boar", "seq": 6, "who": "telling", "when": "always", "text": "Martin hasn't got the spear, so he doesn't change the odds.", "from": "new"}
 {"id": "card_hunt_boar.7", "in": "card:hunt_boar", "seq": 7, "who": "telling", "when": "edith_at=racks", "text": "Edith doesn't change the odds. If she goes, Walter has the racks to himself that day.", "from": "new"}
 {"id": "card_hunt_boar.7.2", "in": "card:hunt_boar", "seq": 7, "who": "telling", "when": "always", "text": "Edith doesn't change the odds.", "from": "new"}
-{"id": "card_hunt_boar.8", "in": "card:hunt_boar", "seq": 8, "who": "telling", "when": "spear_with!=martin", "text": "John has the spear. If he goes, there's nobody at the gate that night.", "from": "new"}
-{"id": "card_hunt_boar.8.2", "in": "card:hunt_boar", "seq": 8, "who": "telling", "when": "spear_with=martin", "text": "If Martin goes, there's nobody at the gate that night.", "from": "new", "silent": true}
 {"id": "card_hunt_boar.9", "in": "card:hunt_boar", "seq": 9, "who": "telling", "when": "site & !post_up", "text": "Anybody you take off the hauling makes the post's loads a day later.", "from": "new", "silent": true}
 {"id": "card_hunt_boar.10", "in": "card:hunt_boar", "seq": 10, "who": "telling", "when": "always", "text": "It's a long way out, and there's nobody to send for if one of you is hurt.", "from": "new"}
 {"id": "card_practice_combat.1", "in": "card:practice_combat", "seq": 1, "who": "telling", "when": "always", "text": "Practise fighting", "from": "new"}
