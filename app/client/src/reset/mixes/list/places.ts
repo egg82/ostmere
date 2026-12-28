@@ -1,6 +1,7 @@
 // The town mixes and crews that somebody else can go to, as rows ahead of the mixes in the list on their day (SC72): the one they are
-// on is ticked, a press moves them at once, and Edit opens the mix that it runs.
+// on is ticked, a press moves them at once, and Edit opens the mix that it runs. Under each, what of its jobs differs for them.
 import { el, keyed, setText } from "../../../ui/dom";
+import { bentSaid, drawBent, savedParts } from "../bent";
 import { partOpen } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
 
@@ -28,22 +29,23 @@ export function placesOf(view: View, who: Person | undefined, day: Day | undefin
   ];
 }
 
-interface PlaceRow { node: HTMLElement; draw(place: Place): void }
+interface PlaceRow { node: HTMLElement; draw(place: Place, lines: readonly string[]): void }
 
 function placeRow(ctx: ScreenContext, on: { pick(to: string): void; edit(to: string, mix: string): void }): PlaceRow {
   const node = el("li", "tq-row"), pick = el("button", "tq-pick"), side = el("button", "tq-side");
-  const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name");
+  const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), bent = el("span", "bent");
   let now: Place | null = null;
   pick.type = side.type = "button";
   tick.setAttribute("aria-hidden", "true");
-  words.append(name);
+  words.append(name, " ", bent);
   pick.append(tick, words);
   node.append(pick, side);
   pick.addEventListener("click", () => { on.pick(now!.id); });
   side.addEventListener("click", () => { on.edit(now!.id, now!.mix!); });
   return {
     node,
-    draw: (place) => {
+    draw: (place, lines) => {
+      drawBent(bent, lines);
       now = place;
       node.dataset["place"] = place.id;
       pick.setAttribute("aria-pressed", String(place.on));
@@ -57,12 +59,12 @@ function placeRow(ctx: ScreenContext, on: { pick(to: string): void; edit(to: str
 }
 
 /** Keeps their rows in `list`: put in after the rest, they stand over it. */
-export function placeList(ctx: ScreenContext, list: HTMLElement, on: { move(who: string, to: string): void; edit(to: string, mix: string): void }): (who: string, places: Place[]) => void {
+export function placeList(ctx: ScreenContext, list: HTMLElement, on: { move(who: string, to: string): void; edit(to: string, mix: string): void }): (view: View, who: Person | undefined, places: Place[]) => void {
   let rows = new Map<string, PlaceRow>(), person = "";
   const hooks = { pick: (to: string): void => { on.move(person, to); }, edit: on.edit };
-  return (who, places) => {
-    person = who;
+  return (view, who, places) => {
+    person = who?.person ?? "";
     rows = keyed(list, places, (p) => p.id, rows, () => placeRow(ctx, hooks));
-    for (const p of places) rows.get(p.id)!.draw(p);
+    for (const p of places) rows.get(p.id)!.draw(p, bentSaid(ctx, view, who!, p.id, savedParts(view, p.mix)));
   };
 }
