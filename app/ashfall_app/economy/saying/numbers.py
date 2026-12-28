@@ -19,6 +19,7 @@ from ..cards import base, goes_now, state_of
 from ..changes import price as price_of
 from ..hands.gives import an_hour
 from ..plan import plan_of
+from ..settling.by_facts import people_in
 from ..stages import OWN_DAYS, own_days, price
 from ..stores import acts_now, amount_in, cap, cut, mouths
 from .asked import HOUR, TownAsked, amount, of, there
@@ -167,5 +168,5 @@ KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
 }
 HEADS: Mapping[str, Callable[[TownNumbers], Answer]] = {
     "eating": lambda town: Fraction(mouths(town.at.town)),
-    "town": lambda town: Fraction(sum(who == PLAYER or bool(first(cases, town.facts.holds)) for who, cases in town.catalogue.people.items())),
+    "town": lambda town: Fraction(len({PLAYER, *people_in(town.catalogue, town.at.town.facts, town.at.town.economy.hurts)} & town.catalogue.people.keys())),
 }

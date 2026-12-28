@@ -13,6 +13,7 @@ from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
 from ..cards import base, leaves_out, set_now, state_of
+from ..settling.by_facts import people_in
 from ..stages import goes_again, only_read, price
 from ..state import Economy, Trip
 from ..stores import Town, acts, number_of
@@ -116,7 +117,7 @@ def together(town: Town, card: Card, people: tuple[PersonId, ...]) -> tuple[Pers
 
 def away(town: Town, person: PersonId) -> bool:
     """Not in town."""
-    return person != PLAYER and not first(town.plan.catalogue.people.get(person, ()), town.facts.holds)
+    return person != PLAYER and person not in people_in(town.plan.catalogue, town.facts, town.economy.hurts)
 
 
 def party_now(town: Town, card: Card) -> Party:

@@ -71,7 +71,7 @@ def mixed(dawned: Dawned) -> Economy:
 
 def mended(dawned: Dawned) -> Economy:
     """Whoever a hurt has kept off some work for long enough. Item E5 brings the beds, and S5 the sick."""
-    return healed(dawned.town.economy)
+    return healed(dawned.town)
 
 
 def banked(dawned: Dawned) -> Economy:

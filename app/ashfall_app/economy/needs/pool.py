@@ -5,7 +5,7 @@ from fractions import Fraction
 
 from ...design.ids import PersonId
 from ...design.parts.town_needs import Meets, TownNeed, WorkedOut
-from ..cardlife.hurts import in_bed
+from ..cardlife.hurts import in_bed, unhealed
 from ..hands.people import Folk
 from ..measures import At
 from ..settling.spans import moved, reaches
@@ -44,7 +44,7 @@ def pool_at(at: At, tallies: Mapping[str, int], to: int) -> dict[str, int]:
 
 def _counted(town: Town) -> tuple[PersonId, ...]:
     folk = Folk(town)
-    off = {*folk.away, *in_bed(town), *(hurt.person for hurt in town.economy.hurts)}
+    off = {*folk.away, *in_bed(town), *unhealed(town.economy)}
     return tuple(who for who in folk.here if who not in off)
 
 
