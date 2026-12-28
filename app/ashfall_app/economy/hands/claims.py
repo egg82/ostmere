@@ -93,7 +93,7 @@ def _people(town: Town, target: Target, here: tuple[PersonId, ...], crews: Crews
             return crews.get(crew, ())
         case StateTarget(state):
             return tuple(p for p in here if p == town.facts.value((Fact.STATE, state)))
-        case CardTarget(card) if isinstance(doer := town.plan.catalogue.cards[card].doer, ByCrew):
+        case CardTarget(card) if isinstance(doer := town.plan.catalogue.cards[card].doer, ByCrew) and isinstance(doer.crew, CrewTarget):
             return crews.get(doer.crew.crew, ())
         case _:
             return tuple(p for p in here if p != PLAYER)
