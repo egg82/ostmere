@@ -41,15 +41,15 @@ class Watch:
         self._write({"do": "wrong", "after": self.town.n, "kind": kind, "ids": [*ids], "save": name})
 
     def stores(self, view: View) -> None:
-        """A store below nothing, or over a room that no job on the page says it fills past (CardView.makes_whole)."""
-        past = {s for x in view.cards for s in x.makes_whole}
+        """A store below nothing, or past its room and still rising by the hour. What came whole stays past it (847), and rates stop
+        at it; a load that comes again and stops at it is held by tests/economy/kept/test_past_room.py."""
         found = set[tuple[str, str]]()
         for store in view.stores:
             held = level(view, store)
             if held is None:
                 continue
             kind = "below-nothing" if held < 0 else "over-cap" if (
-                store.cap is not None and held * QUANTITY_SCALE > store.cap and store.store not in past) else None
+                store.cap is not None and held * QUANTITY_SCALE > store.cap and store.now is not None and store.now.rate > 0) else None
             if kind:
                 found.add((kind, str(store.store)))
         for kind, store in sorted(found - self._out_of_room):   # counted as it gets there, not at every look
@@ -91,8 +91,12 @@ class Watch:
             return
         at, what, whose = rng.choice(found)
         near = self._to(save, at - 1)
-        if (at, what, whose) not in told(api.view(near, self.town.catalogue)):
-            self.note("told-time", [what, whose, "moved-before"], save)
+        then = api.view(near, self.town.catalogue)
+        if (at, what, whose) not in (times := told(then)):
+            new = next((t for t, w, i in times if (w, i) == (what, whose)), None)
+            small = new is not None and abs(new - at) <= self.policy.skill_slack * (at - now)
+            if not (small and grew(api.view(save, self.town.catalogue), then)):
+                self.note("told-time", [what, whose, "moved-before"], save)
         elif not happened(api.view(self._to(near, at), self.town.catalogue), at, what, whose):
             self.note("told-time", [what, whose, "not-then"], save)
 
@@ -117,6 +121,12 @@ def told(view: View) -> list[Told]:
         out += [(at, what, str(s.store)) for what, at in (("full", s.fills_at), ("empty", s.empties_at))
                 if at is not None and (s.rate_until is None or at <= s.rate_until)]
     return out
+
+
+def grew(before: View, after: View) -> bool:
+    """Whether a skill is at a higher level."""
+    had = {s.skill: s.level for s in before.skills}
+    return any(s.level > had.get(s.skill, s.level) for s in after.skills)
 
 
 def happened(view: View, at: int, what: str, whose: str) -> bool:

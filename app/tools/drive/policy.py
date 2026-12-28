@@ -46,6 +46,9 @@ class Policy:
     """Visits in a row that show nothing new."""
     dry_after: int = 10
     """Visits in a row with nothing offered and nothing new, at which the town is noted as one that nothing changes."""
+    skill_slack: float = 0.025
+    """A told time that moves by no more than this share of the time told, while a skill grew, is not noted (#1068: a level
+    moved one by 2.1 in a hundred)."""
     often: dict[str, float] = field(default_factory=lambda: dict(OFTEN))
     """A file gives the numbers it changes; the rest are `OFTEN`'s."""
 
