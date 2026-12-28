@@ -18,6 +18,8 @@ export class Editing {
   named: string | null = null;
   /** What the player has called the town mix that isn't made yet. */
   townName: string | null = null;
+  /** Who is switched on for it. Null: whoever it was opened for. */
+  townPeople: readonly string[] | null = null;
   /** The mix picked for somebody and not saved yet. */
   readonly picked = new Map<string, string>();
 
@@ -145,7 +147,7 @@ export class Editing {
   trying(saved: boolean): Action[] | null {
     const { mix, draft, day } = this;
     if (this.stopped || this.unsaved && (saved || kept(draft.now).length === 0)) return null;
-    if (madeFor(day.owner) !== null) return this.savingAsNew(null);
+    if (madeFor(day.owner) !== null) return day.person_ids.length > 0 ? this.savingAsNew(null) : null;
     const id = this.unsaved ? freeId(this.view) : mix.mix;
     const save: Action[] = saved ? [] : [{ kind: "save_mix", mix: id, name: this.unsaved ? this.named : null, parts: kept(draft.now) }];
     return [...save, ...(day.running === id ? [] : [{ kind: "run_mix", owner: day.owner, mix: id } as const])];
@@ -178,7 +180,8 @@ export class Editing {
   /** `name`: what the player typed. Null: the game names it. */
   savingAsNew(name: string | null): Action[] {
     const mix = freeId(this.view), who = madeFor(this.day.owner);
-    if (who !== null) return [{ kind: "new_town_mix", person_id: who, mix, name: this.townName, parts: kept(this.draft.now) }];
+    const first = this.day.person_ids[0];
+    if (who !== null) return first === undefined ? [] : [{ kind: "new_town_mix", person_id: first, mix, name: this.townName, parts: kept(this.draft.now) }];
     return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) },
       ...this.work(mix)];
   }

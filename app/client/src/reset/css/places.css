@@ -28,6 +28,7 @@
 .to-person { flex: 1 1 50%; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; box-sizing: border-box; min-width: 0; min-height: 3.25rem; padding: .35rem 1rem; line-height: 1.3; }
 /* one row of tiles under each head, of as many as fit; the last may be how many more there are */
 .town-tiles { list-style: none; margin: 0; padding: .2rem .6rem .5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(4.5rem, 50% - .125rem), 1fr)); gap: .25rem; }   /* never fewer than two across: a face beside how many more */
+.new-town { display: block; margin: .25rem 1rem .5rem; }
 .town-tile > button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .2rem; box-sizing: border-box; width: 100%; height: 100%; min-height: 4.25rem; padding: .35rem .2rem; border: 0; border-radius: 2px; cursor: pointer; font: inherit; line-height: 1.25; text-align: center; color: inherit; background: transparent; }
 .town-tile .person-name { max-width: 100%; font-size: var(--t-meta); overflow-wrap: anywhere; }
 .town-tile .person-mix { flex: none; align-self: stretch; margin: 0; padding: 0 .4rem; }
@@ -111,6 +112,7 @@
 /* in the cards' column every line starts where the column does, which leaves a place's tiles the room for two across, as on Tasks */
 @media (min-width: 1024px) {
   .panel .place-page :is(.screen-title, .place-became, .place-counts, .place-part > div > p, .people-head, .town-tiles, .crew-name, .card-list, .nobody) { padding-inline: 0; }
+  .panel .place-page .new-town { margin-inline: 0; }
   .panel .place-page .to-person { padding-inline: 0 1.2rem; }   /* its arrow's room */
   .panel .place-page .to-person::after { right: .2rem; }
   .panel .place-part.decided_here { --decided-pad: 0; }
