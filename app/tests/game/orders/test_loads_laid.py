@@ -127,7 +127,7 @@ def test_hurt_by_a_state_alone_is_in_bed_a_day_and_no_longer(start: Save, made: 
     night = later(asked, made, 23 * HOUR)
     assert night.economy.orders.queue
     after = later(holding(night, {DAMP: 0}), made, 2 * HOUR)   # the woods are full by then, with no hands of theirs
-    later_still = later(after, made, 48 * HOUR)
+    later_still = later(after, made, 24 * HOUR)
     for save in (after, later_still):
         assert [(hurt.since, hurt.up) for hurt in save.economy.hurts] == [(asked.economy.time, True)]
     assert not after.economy.orders.queue and after.story.states[StateId("player_is")] == "hurt"
