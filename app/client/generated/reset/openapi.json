@@ -1963,6 +1963,11 @@
               }
             ]
           },
+          "cuts_in": {
+            "description": "A tap of it now takes the hands from the job that has them: the page says nothing of Next for it.",
+            "title": "Cuts In",
+            "type": "boolean"
+          },
           "glows": {
             "description": "The page marks it as the next to tap: at most one card is, and none that was ever done.",
             "title": "Glows",
@@ -2131,6 +2136,7 @@
           "theirs",
           "in_next",
           "queue_as",
+          "cuts_in",
           "glows",
           "in_sight",
           "may_queue",
@@ -3375,6 +3381,17 @@
             ],
             "description": "Opened, under \"Why\". Null: nothing to say of what brought it on."
           },
+          "ends_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Under \"Why\" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said."
+          },
           "helps": {
             "description": "The cards of \"What helps\", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.",
             "items": {
@@ -3410,6 +3427,7 @@
           "tone",
           "need_out",
           "brought",
+          "ends_at",
           "helps",
           "waiting",
           "new_rule"
@@ -4677,13 +4695,52 @@
               }
             ],
             "title": "Until"
+          },
+          "cant_start": {
+            "description": "Nothing in it can run now: it keeps its place, and what is under it goes on.",
+            "title": "Cant Start",
+            "type": "boolean"
+          },
+          "job": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Of one that waits, its first job, whose reason the row gives. Null: it runs, or has none to give."
+          },
+          "lacks": {
+            "description": "As on a tap's row, of that job.",
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Lacks",
+            "type": "array"
+          },
+          "held": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "As on a tap's row, of that job."
           }
         },
         "required": [
           "kind",
           "mix",
           "name",
-          "until"
+          "until",
+          "cant_start",
+          "job",
+          "lacks",
+          "held"
         ],
         "title": "MixRow",
         "type": "object"

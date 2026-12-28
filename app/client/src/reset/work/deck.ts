@@ -7,7 +7,7 @@ import { GoneLines } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";
 import { CardRow } from "./card";
 import { everyDay, folding } from "./every/day";
-import { begun, going, type Card } from "./facts";
+import { begun, going, hasHands, type Card } from "./facts";
 import type { Looked } from "./looked";
 import { Slots } from "./slots";
 
@@ -111,6 +111,7 @@ export class Deck {
     const early = (c: Card): number => Number(!opening && this.groupOf(c, view) === "projects" && begun(view, c));
     const wanted = new Map([...cards].sort((a, b) => early(b) - early(a)).map((c) => [c.card, this.groupOf(c, view)]));
     if (!slots.open) this.folded = folding(view, cards.filter((c) => wanted.get(c.card) !== "changed"));
+    this.folded.delete(hasHands(view)?.card ?? "");   // the job that has the hands stands outside the fold (ruling 993)
     // a line stands where its row stood
     const placed = new Set(Array.from(lines.keys()).filter((id) => slots.has(id)));
     for (const id of placed) wanted.set(id, slots.at(id)!);

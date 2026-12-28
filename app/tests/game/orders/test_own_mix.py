@@ -5,12 +5,12 @@ from dataclasses import replace
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER, CrewId, PersonId
 from ashfall_app.economy.hands.days import Otherwise
-from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, QueuedMix, StoreAt
-from ashfall_app.engine.core.ids import CardId, MixId
+from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, QueuedMix, SkillAt
+from ashfall_app.engine.core.ids import CardId, MixId, SkillId
 from ashfall_app.game.actions import Refusal, SaveMix, SaveOwn, SetRules, StartShare, Why
 from ashfall_app.game.api import act, view
 from ashfall_app.game.save import Save, decode, encode
-from tests.game.test_start_share import BEFORE, COPY, JOB, MAIN, THEIR, WOOD, also_theirs, did, mix, offered, parts
+from tests.game.test_start_share import BEFORE, COPY, JOB, MAIN, THEIR, also_theirs, did, mix, offered, parts
 from tests.story.conftest import made
 
 __all__ = ["made", "offered"]
@@ -73,7 +73,7 @@ def test_a_copy_is_refused_whole(offered: Save, made: Catalogue) -> None:
 
 def queued(save: Save, *mixes: MixId) -> Save:
     """These mixes are what is Next."""
-    orders = replace(save.economy.orders, queue=tuple(QueuedMix(m, StoreAt(WOOD, 10**9)) for m in mixes))
+    orders = replace(save.economy.orders, queue=tuple(QueuedMix(m, SkillAt(SkillId("woodcutting"), 40)) for m in mixes))
     return replace(save, economy=replace(save.economy, orders=orders))
 
 

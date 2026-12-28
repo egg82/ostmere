@@ -31,7 +31,7 @@ const opened = (id: string): string | null => row(p, id).querySelector(".card-mo
 await tap(p, "x0");
 assert.deepEqual(sent(), ["x0*2"]);
 assert.equal(opened("x0"), "false");
-assert.equal(way("x0").getAttribute("title"), "Next ×2");
+assert.equal(way("x0").getAttribute("title"), "Next ×1");
 
 // two presses before the first is answered are two more, on the tile and on the button
 row(p, "x0").querySelector(".card-tap")!.click();

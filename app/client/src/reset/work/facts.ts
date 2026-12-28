@@ -115,12 +115,24 @@ export function whenText(ctx: ScreenContext, card: Card): string | null {
   return null;
 }
 
+/** How long the step that the hands are on has yet, the time alone. Null: they are on no step. */
+export const stepLeft = (ctx: ScreenContext, card: Card): string | null => (card.step_ends_at === null ? null : counted(card.step_ends_at - ctx.now()));
+
+/** As `whenText`, but the time to the end of the step, else of the job, without "About": the head and the strip count it, as the tile does (SC23). */
+export function handsText(ctx: ScreenContext, card: Card): string {
+  const end = card.ready_at !== null && card.back_at === null && !card.nobody_on ? stepLeft(ctx, card) ?? counted(card.ready_at - ctx.now()) : null;
+  return end === null ? whenText(ctx, card) ?? "" : ctx.word("hands_left", { t: end });
+}
+
 /** The job that the player's own hands are on. */
 export const inHand = (view: View): Card | undefined => view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
 
 /** The job that has the player's whole day, the one they are out on among them (SC78, SC86): the mix comes after it. */
 export const dayJob = (view: View): Card | undefined =>
   view.cards.find((c) => c.card === view.away_on) ?? view.cards.find((c) => c.card === view.days[0]?.job && c.all_day);
+
+/** The one job that has the player's hands, whoever put them on it. None while a mix has them, a mix of one job too. */
+export const hasHands = (view: View): Card | undefined => dayJob(view) ?? inHand(view);
 
 /** The job that a day's mix comes after: the one in hand, or the one the player is out on. */
 export const holding = (view: View, day: View["days"][number]): string | null => (day === view.days[0] ? view.away_on : null) ?? day.job;

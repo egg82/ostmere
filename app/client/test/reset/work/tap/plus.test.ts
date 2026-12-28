@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { at, row, up } from "../tiles";
 
-const p = await up(at([{ queue_as: "run" }, { queue_as: "run", in_next: 20 }]));
+const many = { kind: "run" as const, card: "x1", name: "card 1", times: 20, before_rules: false, after_job: null, held: null, kept_stores: [], lacks: [], left_s: null, work: 5, done_work: 0 };
+const p = await up(at([{ queue_as: "run" }, { queue_as: "run", in_next: 20 }], { queued: [many] }));
 const way = (id: string) => row(p, id).querySelector(".card-queue")!;
 const said = (id: string): unknown[] => [way(id).textContent, way(id).getAttribute("title"), way(id).getAttribute("aria-label")];
 assert.deepEqual(said("x0"), ["", "Add to Next", "Add to Next: card 0"]);

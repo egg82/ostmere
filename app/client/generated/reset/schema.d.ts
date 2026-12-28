@@ -639,6 +639,11 @@ export interface components {
             in_next: number;
             queue_as: components["schemas"]["Queueing"] | null;
             /**
+             * Cuts In
+             * @description A tap of it now takes the hands from the job that has them: the page says nothing of Next for it.
+             */
+            cuts_in: boolean;
+            /**
              * Glows
              * @description The page marks it as the next to tap: at most one card is, and none that was ever done.
              */
@@ -1182,6 +1187,8 @@ export interface components {
             need_out: components["schemas"]["Words"] | null;
             /** @description Opened, under "Why". Null: nothing to say of what brought it on. */
             brought: components["schemas"]["FeltOut"] | null;
+            /** @description Under "Why" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said. */
+            ends_at: components["schemas"]["At"] | null;
             /**
              * Helps
              * @description The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.
@@ -1657,6 +1664,20 @@ export interface components {
             name: components["schemas"]["Words"];
             /** Until */
             until: components["schemas"]["StoreReached"] | components["schemas"]["ShareReached"] | components["schemas"]["SkillReached"];
+            /**
+             * Cant Start
+             * @description Nothing in it can run now: it keeps its place, and what is under it goes on.
+             */
+            cant_start: boolean;
+            /** @description Of one that waits, its first job, whose reason the row gives. Null: it runs, or has none to give. */
+            job: components["schemas"]["Id"] | null;
+            /**
+             * Lacks
+             * @description As on a tap's row, of that job.
+             */
+            lacks: components["schemas"]["Price"][];
+            /** @description As on a tap's row, of that job. */
+            held: components["schemas"]["Words"] | null;
         };
         /**
          * MixRule

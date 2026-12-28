@@ -1,13 +1,15 @@
 // A phone's hands, by the thumb (SC78): a strip over the tabs with what is being done and its bar, the mix, and Next with its
 // count. The last two open upward.
 import { el, setText } from "../../ui/dom";
+import { waitingIn } from "../queue/entries";
 import { canPlan } from "../queue/plan";
 import type { QueueList } from "../queue/list";
 import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
+import { timeBar } from "../work/bar";
 import { everyDay } from "../work/every/day";
-import { dayJob, endsOf, firstFull, runOf, shareDone, whenText, type Card } from "../work/facts";
+import { dayJob, endsOf, firstFull, handsText, hasHands, inHand, shareDone, type Card } from "../work/facts";
 import { hueOf } from "./bar";
 import { drop } from "../shell/pick/drop";
 import type { Drafts } from "./drafts";
@@ -25,7 +27,7 @@ function fillEnds({ fill }: Card, now: number): number | null {
 export function doing(view: View, now: number): { card: Card; ends: number | null; done: number; hue: string } | null {
   const long = dayJob(view);
   if (long) return { card: long, ends: endsOf(long), done: shareDone(long, now), hue: "" };
-  const tapped = view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
+  const tapped = inHand(view);
   const running = view.mixes.find((m) => m.mix === view.days[0]?.running);
   const parts = running && !running.retired ? running.parts : [];
   const at = (card: Card): number => parts.findIndex((p) => "card" in p && p.card === card.card);
@@ -54,7 +56,7 @@ export function named(ctx: ScreenContext, button: HTMLButtonElement, name: HTMLE
 /** `openNext`: what "Next" opens, at that job. */
 export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void, next: QueueList): { node: HTMLElement; draw(view: View): void; openNext(card: string): void } {
   const node = el("div", "th th-foot");
-  const now = el("div", "th-now"), job = el("span", "th-job"), full = el("span", "th-full"), time = el("span", "th-time"), track = el("span", "th-bar"), done = el("i");
+  const now = el("div", "th-now"), job = el("span", "th-job"), full = el("span", "th-full"), time = el("span", "th-time"), track = el("span", "th-bar"), done = el("i"), ground = timeBar(ctx);
   const first = el("button", "th-open to-day first"), mix = el("button", "th-open th-mix"), count = el("button", "th-open th-next");
   const mixName = el("span", "th-name"), countName = el("span", "th-name");
   let owner = "", shown: View | null = null;
@@ -63,7 +65,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   count.append(countName, el("span", "tq-chev"));
   track.setAttribute("aria-hidden", "true");
   track.append(done);
-  now.append(job, time, full, track);
+  now.append(ground.node, job, time, full, track);
   const mixes = mixList(ctx, drafts, mix, { edit: open, place: upward(node), className: "tq-up" });
   const queue = drop(count, "tq-up tq-queue", upward(node));
   next.leaving = () => { if (queue.popup.open) { queue.popup.shut(); count.focus(); } };
@@ -73,7 +75,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   function draw(view: View): void {
     shown = view;
     const says = daySays(ctx, drafts, view), part = says !== null && partOpen(view, "mix");
-    const queued = view.queued.length, there = queued > 0 || canPlan(view);
+    const queued = waitingIn(view), there = view.queued.length > 0 || canPlan(view);
     node.hidden = !part && !there;
     owner = says?.owner ?? "";
     const none = view.mixes.length === 0;
@@ -100,11 +102,13 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     const on = doing(view, ctx.now());
     // a job under way is what the strip says; the stop text stands at the top already
     const stands = says?.stands === true;
-    setText(job, stands ? says.idle : (!on && says?.stopped) || says?.over || on?.card.name || says?.idle || ctx.word("your_day"));
+    const one = hasHands(view);
+    setText(job, stands ? says.idle : (!on && says?.stopped) || (!one && says?.over) || on?.card.name || says?.idle || ctx.word("your_day"));
     job.classList.toggle("idle-said", stands);
-    now.className = `th-now ${on?.hue ?? ""}`;
-    const long = dayJob(view);
-    setText(time, long ? whenText(ctx, long) ?? "" : "");
+    now.className = `th-now ${on?.hue ?? ""}${one ? " in-hand" : ""}`;
+    ground.node.hidden = !one;
+    if (one) ground.draw(one, view);
+    setText(time, one ? handsText(ctx, one) : "");
     time.hidden = time.textContent === "";
     const waste = firstFull(view);
     setText(full, waste ? ctx.word("store_full", { item: waste.name }) : "");

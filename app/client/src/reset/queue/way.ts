@@ -7,6 +7,7 @@ import { wishes } from "../shell/turn/wishes";
 import { Doing } from "../work/doing";
 import { byLoad, handsOn, onlyShares } from "../work/facts";
 import { inNext } from "../work/run";
+import { waitingIn } from "./entries";
 
 /** The server says what Next takes. It takes what can start, what waits for stores or the hands, and what the hands are on. */
 const offered = (card: Wire["Card"], view: View): boolean =>
@@ -39,8 +40,9 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
       doing.draw(view);
       button.hidden = !offered(card, view);
       if (button.hidden) return;
-      const words = card.in_next > 0 ? ctx.word("queue_place", { n: String(card.in_next) }) : ctx.word("when_ready");
-      setText(button, card.in_next > 0 ? String(card.in_next) : "");
+      const waits = waitingIn(view, card.card);
+      const words = waits > 0 ? ctx.word("queue_place", { n: String(waits) }) : ctx.word("when_ready");
+      setText(button, waits > 0 ? String(waits) : "");
       button.setAttribute("title", words);
       button.setAttribute("aria-label", `${words}: ${card.name}`);
     },

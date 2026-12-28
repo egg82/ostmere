@@ -8,7 +8,7 @@ import { Doing } from "../work/doing";
 import { lasting } from "../shell/clock";
 import { priceOf } from "../work/tile";
 import { byLoad, whenText } from "../work/facts";
-import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, type Row } from "./entries";
+import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
 
@@ -82,15 +82,18 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     doing.draw(view);
     plan.draw(view);
     const queued = view.queued;
-    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null));
+    node.hidden = queued.length === 0 && !canPlan(view) && !view.cards.some((c) => c.queue_as !== null);   // from when anything can wait (SC75)
+    const bare = queued.length === 0 && !canPlan(view);   // nothing in it to open
+    unfolded &&= !bare;
     head.hidden = !inline;
     body.hidden = inline && !unfolded;
     foot.hidden = inRules || !canPlan(view);
     head.setAttribute("aria-expanded", String(unfolded));
     chev.classList.toggle("up", unfolded);
+    chev.hidden = bare;
     setText(title, ctx.word("heading/queue"));
-    setText(first, inRules ? note : unfolded || !queued[0] ? "" : [rowName(ctx, queued[0]), ...(waits(view, queued[0]) ? [ctx.word("full")] : []), ...unfelt(ctx, view, queued[0], view.queued_on === 0), ...after(ctx, queued[0])].join(" "));
-    setText(rest, inRules ? String(queued.length) : unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
+    const words = inRules ? [note, String(waitingIn(view) || "")] : closedLine(ctx, view, unfolded);
+    [first, rest].forEach((part, i) => { setText(part, words[i]!); });
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
     const fixed = fixedRows(queued, view.queued_on), read = queued.map((row, at) => onlyRead(row, view.queued_on === at));
@@ -115,12 +118,22 @@ function reach(row: HTMLElement | undefined): void {
   bringIntoView(document, row);
 }
 
+/** The closed line: the first entry that waits, and how much else does. */
+function closedLine(ctx: ScreenContext, view: View, open: boolean): [string, string] {
+  const queued = view.queued, at = queued.findIndex((row, i) => !(row.kind === "mix" && view.queued_on === i) && waiting(row, view.queued_on === i) > 0);
+  const next = queued[at], on = view.queued_on === at;
+  if (open || !next) return ["", ""];
+  const others = waitingIn(view) - waiting(next, on);
+  return [[rowName(ctx, next, on), ...(waits(view, next) ? [ctx.word("full")] : []), ...unfelt(ctx, view, next, on), ...after(ctx, next)].join(" "), others ? `+${others}` : ""];
+}
+
 /** Its job makes only what is full, so it is passed over until there is room. A tap entry that takes hands is never passed over for that. */
 const waits = (view: View, row: Row): boolean => row.kind !== "mix" && view.cards.some((c) => c.card === row.card && c.no_room && (row.kind === "run" || byLoad(c)));
 
 /** Its job meets a need that nobody has: the reason its tile gives. Not of the one under way. */
 function unfelt(ctx: ScreenContext, view: View, row: Row, on: boolean): string[] {
-  const block = row.kind === "mix" || on ? null : view.cards.find((c) => c.card === row.card)?.blocked;
+  const job = row.kind === "mix" ? row.job : row.card;
+  const block = on ? null : view.cards.find((c) => c.card === job)?.blocked;
   const said = block?.unfelt ? reasonOf(ctx, block) : null;
   return said ? [said] : [];
 }
@@ -139,7 +152,7 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));
-  if (row.kind !== "mix" && row.held !== null) said.push(el("span", "tq-stopped", row.held));
+  if (row.held !== null) said.push(el("span", "tq-stopped", row.held));
   said.push(...unfelt(ctx, view, row, on).map((words) => el("span", "tq-stopped", words)));
   const gone = row.kind === "run" && (on || row.done_work > 0) ? howFar(ctx, row) : null;
   if (gone) said.push(el("span", "tq-done", gone));
@@ -178,7 +191,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
     draw: (row, place, view, key) => {
       at = place;
       grip.draw(fixed ? null : key);
-      const on = view.queued_on === place, said = rowName(ctx, row);
+      const on = view.queued_on === place, said = rowName(ctx, row, on);
       node.classList.toggle("on", on);
       setText(name, row.kind === "mix" ? row.name : said);
       full.hidden = !waits(view, row);
@@ -187,7 +200,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
       if (what !== drawn) small.replaceChildren(...bits.flatMap((b) => [b, " "]));
       drawn = what;
       small.hidden = bits.length === 0;
-      node.classList.toggle("stopped", bits.some((b) => b.className === "tq-stopped"));
+      node.classList.toggle("stopped", row.kind === "mix" && row.cant_start || bits.some((b) => b.className === "tq-stopped"));
       const why = shortOf(ctx, view, row);
       short = keyed(lacks, why, (p) => p.store, short, (p) => lack(p.store));
       for (const p of why) short.get(p.store)!.node.replaceChildren(p.says());
@@ -202,8 +215,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
 
 /** What the row lacks, as its card prints it, or else each store that is kept for an entry above it (SC23). */
 function shortOf(ctx: ScreenContext, view: View, row: Row): { store: string; says(): Node }[] {
-  if (row.kind === "mix") return [];
-  const kept = row.kept_stores.map((k) => ({ store: k.kept_store.id, says: () => el("span", "tq-kept", ctx.word("kept_for", { store: k.kept_store.name, card: k.kept_for.name })) }));
+  const kept = row.kind === "mix" ? [] : row.kept_stores.map((k) => ({ store: k.kept_store.id, says: () => el("span", "tq-kept", ctx.word("kept_for", { store: k.kept_store.name, card: k.kept_for.name })) }));
   return [...row.lacks.map((p) => ({ store: p.store, says: () => priceOf(ctx, view, p) })), ...kept];
 }
 

@@ -116,6 +116,7 @@
     "theirs": null,
     "in_next": 0,
     "queue_as": null,
+    "cuts_in": false,
     "glows": true,
     "in_sight": false,
     "may_queue": false,
@@ -227,6 +228,7 @@
     "theirs": null,
     "in_next": 0,
     "queue_as": null,
+    "cuts_in": false,
     "glows": false,
     "in_sight": false,
     "may_queue": false,
@@ -345,6 +347,7 @@
     "theirs": null,
     "in_next": 0,
     "queue_as": null,
+    "cuts_in": false,
     "glows": false,
     "in_sight": false,
     "may_queue": false,
@@ -442,6 +445,7 @@
     "theirs": null,
     "in_next": 0,
     "queue_as": null,
+    "cuts_in": false,
     "glows": false,
     "in_sight": false,
     "may_queue": false,
@@ -904,6 +908,7 @@
     "tone": "cold",
     "need_out": null,
     "brought": null,
+    "ends_at": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -915,6 +920,7 @@
     "tone": "hungry",
     "need_out": null,
     "brought": null,
+    "ends_at": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -926,6 +932,7 @@
     "tone": "tired",
     "need_out": null,
     "brought": null,
+    "ends_at": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -1758,6 +1765,10 @@
     "text": "Your hands are busy until this bar is full: {card}"
    },
    {
+    "word": "hands_left",
+    "text": "{t} left"
+   },
+   {
     "word": "no_answer",
     "text": "The game didn't answer. What you did may not have been saved."
    },
@@ -2356,6 +2367,10 @@
    {
     "word": "heading/need_why",
     "text": "Why"
+   },
+   {
+    "word": "need_ends",
+    "text": "Gone in about {t} at this rate."
    },
    {
     "word": "heading/need_helps",

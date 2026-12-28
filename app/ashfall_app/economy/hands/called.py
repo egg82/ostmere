@@ -23,20 +23,22 @@ from .by_share import lent
 from .cut_in import begin, tap_it
 from ..needs import food_first
 from .days import credited, one_off, only
-from .heads import away, tappable
+from .heads import away, mix_jobs, tappable
 from .line_runs import bar_now, barless, begin_turns, can_begin, left, let_go, rest_of, running, tapped, untapped
-from .mixes import Runs, before_next, controlling, queued_mix, retired, rule_holds, runs, shares_now, shares_of
+from .mixes import Runs, before_next, controlling, retired, rule_holds, runs
 from .pace import paced
 from .until import done_turns, is_there, queued_share
 
 
 PICKED_GONE = "picked_gone:"
 """Before the card's id in the tallies: it left Next without having started, which the strip still has to say."""
+MIX_GONE = "mix_gone:"
+"""As PICKED_GONE, before the id of a mix that left because none of its jobs can ever be done again (991)."""
 
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (paced, stepped, _left, _handed_back, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _laid_next, _next):
+    for step in (paced, stepped, _left, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _laid_next, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -84,6 +86,7 @@ def _left(town: Town) -> Economy:
         counted_off = _stage_off(town, counted_off, n)
     queue = tuple(entry for entry in counted_off if not _gone(town, entry))
     unstarted = {PICKED_GONE + e.card: 1 for e in counted_off if isinstance(e, QueuedTap) and _gone(town, e) and _unstarted(town, e)}
+    unstarted |= {MIX_GONE + e.mix: 1 for e in counted_off if isinstance(e, QueuedMix) and _gone(town, e)}
     while (head := controlling(_queued(town, queue))) and isinstance(head, QueuedMix) and is_there(town, head.until):
         n = queue.index(head)
         queue = (*queue[:n], *queue[n + 1:])
@@ -124,28 +127,23 @@ def _bar_full(town: Town) -> Economy:
     return replace(economy, orders=replace(economy.orders, queue=credited(economy.orders.queue, economy.days[PLAYER], now.card)))
 
 
-def _handed_back(town: Town) -> Economy:
-    """The queue's mix leaves once a card that has a share in it, and that what would run without the queue hasn't, has run out of what it takes."""
-    economy, now = town.economy, runs(town, PLAYER)
-    head = queued_mix(town)
-    if head is None or now.mix != head.mix:
-        return economy
-    own = shares_now(_queued(town, ()), PLAYER)
-    dry = {pause.runner for pause in economy.pauses}
-    if not any(share > 0 and card in dry and card not in own for card, share in shares_of(town, head.mix).items()):
-        return economy
-    n = economy.orders.queue.index(head)
-    return replace(economy, orders=replace(economy.orders, queue=(*economy.orders.queue[:n], *economy.orders.queue[n + 1:])))
-
-
 def _queued(town: Town, queue: tuple[Queued, ...]) -> Town:
     return replace(town, economy=replace(town.economy, orders=replace(town.economy.orders, queue=queue)))
 
 
 def _gone(town: Town, entry: Queued) -> bool:
+    """A mix is gone once none of its jobs can ever be done again (991)."""
+    if isinstance(entry, QueuedMix):
+        jobs = mix_jobs(town, entry.mix)
+        return bool(jobs) and all(over(town, job.id) for job in jobs)
     if isinstance(entry, QueuedTap):
-        return finished(state_of(town.economy, entry.card), town.plan.catalogue.cards[entry.card]) or _never_again(town, entry.card)
-    return isinstance(entry, QueuedRun) and _never_again(town, entry.card)
+        return over(town, entry.card)
+    return _never_again(town, entry.card)
+
+
+def over(town: Town, card: CardId) -> bool:
+    """Finished, or never to be done again."""
+    return finished(state_of(town.economy, card), town.plan.catalogue.cards[card]) or _never_again(town, card)
 
 
 def _never_again(town: Town, card: CardId) -> bool:

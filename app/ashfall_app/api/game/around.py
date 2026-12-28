@@ -201,6 +201,8 @@ class Felt(Wire):
     """What has run out behind it."""
     brought: FeltOut | None
     """Opened, under "Why". Null: nothing to say of what brought it on."""
+    ends_at: At | None
+    """Under "Why" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said."""
     helps: list[Id]
     """The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`."""
     waiting: list[int]

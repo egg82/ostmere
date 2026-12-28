@@ -4,9 +4,11 @@ from dataclasses import dataclass, replace
 
 from ...design.cards import ByParty, Card
 from ...design.ids import OPENING, PLAYER, PersonId, StateId
-from ...economy.cardlife import parties
+from ...economy.cardlife import one_round, parties
 from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of, waits
+from ...economy.hands.called import over
 from ...economy.hands.cut_in import busy_with, cuts_in, line_held
+from ...economy.hands.heads import mix_jobs
 from ...economy.hands.line_runs import can_begin, price_of
 from ...economy.cardlife.on_it import on_it
 from ...economy.limits.rooms import has_room
@@ -15,10 +17,11 @@ from ...economy.loads.laying import free, short, taken
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import idle_need, unfelt
 from ...economy.stages import counts_taps, held_word, runs_by_tap, takes_hands
-from ...economy.state import Trip
+from ...economy.state import QueuedMix, Trip
 from ...economy.stores import Town, amount_in
 from ...engine.core.ids import CardId, LineKey, StoreId
 from ..actions import Refusal, Why
+from ..work import QueueRow
 
 WHY = {parties.Why.BUSY: Why.BUSY, parties.Why.LEFT_OUT: Why.LEFT_OUT, parties.Why.GONE: Why.GONE, parties.Why.HURT: Why.HURT}
 
@@ -180,3 +183,25 @@ def _cant_start(town: Town, card: Card, takes: Mapping[StoreId, int]) -> Refusal
         return held
     others = tuple(why for why in waits(town, card) if why not in (Wait.PARTY, Wait.PILE))
     return Refusal(Why.GREYED, waits=others) if others else None
+
+
+def mix_row(town: Town, entry: QueuedMix) -> QueueRow:
+    """One that waits says what its first job says (991): a line, what its dry stores lack of what they must hold again."""
+    if not town.cant_start(town, entry):
+        return QueueRow(entry)
+    card = next((card for card in mix_jobs(town, entry.mix) if not over(town, card.id)), None)
+    if card is None:
+        return QueueRow(entry, waits=True)
+    if card.standing:
+        why = line_waits(town, card)
+        lacks = tuple((store, amount_in(town.economy, store), amount_in(town.economy, store) + less) for store, less in (why.short if why else ()))
+    else:
+        lacks = lacking_of(town, card)
+    return QueueRow(entry, lacks=lacks, held=held_off(town, card), waits=True, job=card.id)
+
+
+def lacking_of(town: Town, card: Card) -> tuple[tuple[StoreId, int, int], ...]:
+    """Each store that has less than one round takes: what there is towards it, and what it takes."""
+    state = state_of(town.economy, card.id)
+    return tuple((store, have, need) for store, need in one_round.takes(town, card).items()
+                 if (have := one_round.towards(town, state, store)) is None or have < need)

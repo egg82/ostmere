@@ -21,6 +21,7 @@ from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.changes import past_room
 from ...economy.hands.heads import needs_home
 from ...economy.hands.by_share import lent
+from ...economy.hands.cut_in import takes_now
 from ...economy.hands.days import in_next
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
@@ -44,7 +45,7 @@ from .party import if_empty
 from .picked import lacks, not_built
 from .seen import could_start
 from ..sharing import asks_share, later_stage, short_of, tapped_short
-from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, Named, queues_as
+from ..work import CardChange, CardGroup, CardTap, Matters, Queueing, SettingView, StageView, Named, queues_as
 from .desk import Desk
 from .tasks.everyday import everyday, unused
 from .tasks.done import by_days, progress, turn_of
@@ -69,6 +70,7 @@ def cards(d: Desk) -> tuple[CardView, ...]:
                          rest_takes=lasts[card.id].rest if card.id in lasts else None, steps=steps_of(d.at.town, card), step_ends_at=step_ends_at(d, card, ready),
                          queue_as=None if card.id in barred else queues_as(card, d.facts), in_next=in_next(d.save.economy.orders.queue, card.id)))
                  for card in d.cards)
+    made = tuple(replace(view, cuts_in=view.queue_as in (Queueing.TAP, Queueing.RUN) and takes_now(d.at.town, card)) for card, view in zip(d.cards, made))
     block = everyday(d)
     new = unused(d, block)
     return _in_order(tuple(_theirs(d, card, others[card.card]) if card.card in others
@@ -105,7 +107,7 @@ def _asking(d: Desk, card: CardView) -> CardView:
 def _theirs(d: Desk, card: CardView, who: tuple[Doers, ...]) -> CardView:
     """It takes none of the player's time. While it waits for them it stands in a group, for Town, and names who would go (SC72).
     Else it says who does it, a crew by its own word where it has a row and else those of it who are met, and asks for nothing."""
-    theirs = replace(card, may_queue=False, opens_at=None, queue_as=None, glows=False)
+    theirs = replace(card, may_queue=False, opens_at=None, queue_as=None, cuts_in=False, glows=False)
     job = d.catalogue.cards[card.card]
     if waits_for_player(d.at.town, job):
         going = card.usual or tuple(p for _, people in who for p in people if p in d.met and (not isinstance(job.doer, ByParty) or why_not(d.at.town, job, p) is None))

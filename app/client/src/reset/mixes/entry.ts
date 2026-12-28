@@ -2,12 +2,13 @@
 import { el, keyed, setText } from "../../ui/dom";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
-import { dayJob, firstFull, inHand, shareDone, whenText, type Card } from "../work/facts";
+import { firstFull, hasHands } from "../work/facts";
 import { hueOf } from "./bar";
 import type { Drafts } from "./drafts";
 import { nameOf } from "./facts";
 import { named } from "./hands";
-import { mixList, ruled, sayRuled } from "./list/list";
+import { headJob } from "./job";
+import { afterJob, mixList, ruled, sayRuled } from "./list/list";
 import { daySays, type DaySays } from "./says";
 import { refOf, wholes, WHOLE } from "./shares";
 
@@ -29,32 +30,13 @@ function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => v
 
 interface Part { key: string; name: string; share: number | null; faded: boolean }
 
-/** A job that has the player's whole day stands with its time and its bar (SC78). */
-function lasts(ctx: ScreenContext, card: Card): Node[] {
-  const bar = el("span", "hands-bar"), done = el("i");
-  bar.setAttribute("aria-hidden", "true");
-  done.style.width = `${shareDone(card, ctx.now()) * 100}%`;
-  bar.append(done);
-  return [el("span", "hands-time", whenText(ctx, card) ?? ""), bar];
-}
-
-export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void): { node: HTMLElement; draw(view: View): void } {
-  const node = el("div", "th th-head");
-  const split = el("span", "th-split"), parts = el("ul", "th-parts"), state = el("p", "th-says");
-  const first = el("button", "quiet-button to-day first"), mix = el("button", "quiet-button th-mix"), edit = el("button", "quiet-button to-day th-edit");
-  const mixName = el("span", "th-name"), offer = el("span", "offer-both"), draft = el("span", "hands-draft");
-  let owner = "", on = "";
+/** The mix's split as one bar, and under it its parts by name. */
+function mixSplit(): { node: HTMLElement; draw(shown: Part[]): void } {
+  const node = el("div", "th-mixed"), split = el("span", "th-split"), parts = el("ul", "th-parts");
   let legend = new Map<string, { node: HTMLElement }>();
-  for (const b of [first, mix, edit]) b.type = "button";
   split.setAttribute("aria-hidden", "true");
-  first.append(offer, " ", draft);
-  mix.append(mixName, el("span", "tq-chev"));
-  first.addEventListener("click", () => { open(owner, ""); });
-  edit.addEventListener("click", () => { open(owner, on); });
-  const mixes = mixList(ctx, drafts, mix, { edit: open, place: hang(node, mix), className: "tq-drop" });
-  node.append(split, parts, first, mixes.node, edit, state, mixes.said);
-
-  function drawParts(shown: Part[]): void {
+  node.append(split, parts);
+  function draw(shown: Part[]): void {
     const said = wholes(shown.map((p) => ({ share: p.share ?? 0 }))).parts;
     legend = keyed(parts, shown, (p) => p.key, legend, () => {
       const li = el("li");
@@ -74,10 +56,30 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       return [seg];
     }));
   }
+  return { node, draw };
+}
 
-  function drawState(says: DaySays, job: string, full: string, long: Node[]): void {
-    const said = [["hands-job", job], ["hands-then", says.then], ["hands-draft", says.mix ? says.draft : ""], [says.stands ? "hands-idle idle-said" : "hands-idle", says.idle], ["day-over", says.over], ["hands-status", says.stopped], ["hands-wasted", full]] as const;
-    state.replaceChildren(...said.filter(([, text]) => text !== "").flatMap(([name, text]) => [el("span", name, text), " ", ...(name === "hands-job" ? long : [])]));
+export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void): { node: HTMLElement; draw(view: View): void } {
+  const node = el("div", "th th-head");
+  const what = el("div", "th-what"), mixed = mixSplit(), one = headJob(ctx);
+  const state = el("p", "th-says");
+  const first = el("button", "quiet-button to-day first"), mix = el("button", "quiet-button th-mix"), edit = el("button", "quiet-button to-day th-edit");
+  const mixSays = el("span", "th-mixsays"), mixName = el("span", "th-name"), after = el("small", "th-after"), offer = el("span", "offer-both"), draft = el("span", "hands-draft");
+  let owner = "", on = "";
+  for (const b of [first, mix, edit]) b.type = "button";
+  first.append(offer, " ", draft);
+  mixSays.append(mixName, after);
+  mix.append(mixSays, el("span", "tq-chev"));
+  first.addEventListener("click", () => { open(owner, ""); });
+  edit.addEventListener("click", () => { open(owner, on); });
+  const mixes = mixList(ctx, drafts, mix, { edit: open, place: hang(node, mix), className: "tq-drop" });
+  what.append(mixed.node, one.node);
+  node.append(what, first, mixes.node, edit, state, mixes.said);
+
+  /** Under one job nothing is idle, and the button says that the mix comes after. */
+  function drawState(says: DaySays, alone: boolean, full: string): void {
+    const said = [["hands-then", alone ? "" : says.then], ["hands-draft", says.mix ? says.draft : ""], [says.stands ? "hands-idle idle-said" : "hands-idle", alone ? "" : says.idle], ["day-over", says.over], ["hands-status", says.stopped], ["hands-wasted", full]] as const;
+    state.replaceChildren(...said.filter(([, text]) => text !== "").flatMap(([name, text]) => [el("span", name, text), " "]));
     state.hidden = state.children.length === 0;
   }
 
@@ -94,22 +96,26 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       mix.hidden = edit.hidden = says.mix === null;
       setText(offer, ctx.word("new_mix"));
       setText(draft, says.draft);
-      const long = dayJob(view), by = long ? null : ruled(ctx, view, day);
+      const alone = hasHands(view) !== undefined, by = alone ? null : ruled(ctx, view, day);
+      what.classList.toggle("one", alone);
+      setText(after, alone && runs ? afterJob(ctx, view, day) : "");
+      after.hidden = after.textContent === "";
       if (by) {
         sayRuled(mixName, by);
         mix.setAttribute("aria-label", `${ctx.word("heading/which_mix")}: ${by.name}${by.rule}`);
       } else named(ctx, mix, mixName, runs?.name ?? "");
+      if (!after.hidden) mix.setAttribute("aria-label", `${ctx.word("heading/which_mix")}: ${runs!.name}, ${after.textContent}`);
       setText(edit, ctx.word("edit"));
       edit.setAttribute("aria-label", `${ctx.word("edit")}: ${runs?.name ?? ""}`);
       node.classList.toggle("waits", says.waits);
       node.classList.toggle("greyed", says.stopped !== "");
       edit.classList.toggle("glow", says.stopped !== "");
-      drawParts(says.mix === null
+      mixed.draw(says.mix === null
         ? says.parts.map((name, i) => ({ key: `${i} ${name}`, name, share: null, faded: false }))
         : (runs?.parts ?? []).map((p, i) => ({ key: JSON.stringify(refOf(p)), name: nameOf(view, runs!, refOf(p)), share: p.share, faded: says.mix!.parts[i]?.faded ?? false })));
       const full = firstFull(view);
-      const job = long ?? (by ? undefined : inHand(view));
-      drawState(says, job?.name ?? "", full ? ctx.word("hands_wasted", { item: full.name }) : "", long ? lasts(ctx, long) : []);
+      drawState(says, alone, full ? ctx.word("hands_wasted", { item: full.name }) : "");
+      one.draw(view);
       mixes.draw(view, owner);
       if (mix.hidden || node.hidden) mixes.shut();
     },

@@ -79,6 +79,8 @@ export class Notes {
     document.addEventListener("close", again, true);
     document.addEventListener("click", again);
     window.addEventListener("resize", again);
+    // its words can take their size after it is placed, with no event of the page: a face that loads, a new text size
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(again).observe(this.box);
   }
 
   /** Once a frame the box goes as far as its thing; what has come in sight is looked for at rest. */

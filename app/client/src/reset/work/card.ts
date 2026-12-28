@@ -9,13 +9,14 @@ import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
 import { timeBar } from "./bar";
 import { facesOf } from "./who";
-import { type Card, going, handsOn, unworked } from "./facts";
+import { type Card, going, hasHands, unworked } from "./facts";
 import { everyDay } from "./every/day";
 import { canTap, tileTap } from "./go";
+import { oneMore } from "./run";
 import type { Looked } from "./looked";
 import { openOver } from "./onesheet";
 import { PARTS, type Part } from "./parts";
-import { countOf, footOf, givesOf, madeBy, mixHue, needsOf, ring, statesOf } from "./tile";
+import { countOf, drawFoot, footOf, givesOf, madeBy, mixHue, needsOf, ring, statesOf } from "./tile";
 
 export class CardRow {
   readonly node = el("li", "work-card");
@@ -31,7 +32,9 @@ export class CardRow {
   private readonly upside = el("span", "card-upside");
   private readonly needs = el("span", "card-needs");
   private readonly gives = el("span", "card-gives");
-  private readonly foot = el("span", "card-foot");
+  readonly foot = el("span", "card-foot");
+  readonly time = el("span", "foot-time");
+  readonly toNext = el("span", "heard-only");
   private readonly dot = el("span", "new-dot");
   /** How its last job ended, in place of what it brings and asks for (SC31). */
   private readonly result = el("span", "card-result");
@@ -70,7 +73,8 @@ export class CardRow {
     head.append(this.name, " ", this.count);
     const facts = el("span", "card-facts");
     facts.append(this.result, this.upside, this.needs, this.gives);
-    this.top.append(head, facts, this.bar.node, this.foot, this.who.node);
+    this.foot.append(this.time);
+    this.top.append(head, facts, this.bar.node, this.toNext, this.foot, this.who.node);
     this.go = tileTap(ctx, this.node, this.top, { open: () => { this.show(); }, started: (card) => { looked.opened(card); this.redraw(); } });
     const close = el("button", "quiet-button", ctx.word("close"));
     close.type = "button";
@@ -94,7 +98,9 @@ export class CardRow {
     const waiting = view.others_jobs.includes(card.card);   // another's job, the player's to start or send (SC72)
     // otherwise another's job takes no press; a setting on it is still the player's (SC30)
     const fixed = goal || card.theirs !== null && !waiting && card.settings.length === 0;
-    const changes = this.looked.marked(card.card), can = !fixed && canTap(view, card), hue = mixHue(view, card);
+    // while a job has the hands the bar's colour is that job's alone: no line of the mix has one (1000)
+    const hands = goal ? undefined : hasHands(view)?.card;
+    const changes = this.looked.marked(card.card), can = !fixed && canTap(view, card), hue = hands === undefined ? mixHue(view, card) : null;
     setText(this.name, card.name);
     setText(this.sheetName, card.name);
     this.more.setAttribute("aria-label", `${ctx.word("more")}: ${card.name}`);
@@ -129,11 +135,12 @@ export class CardRow {
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
-    setText(this.foot, footOf(ctx, view, card));
+    const next = !fixed && hands !== card.card && oneMore(view, card)?.starts === false;
+    drawFoot(ctx, this, footOf(ctx, view, card), next);
     this.more.hidden = fixed && changeableOn(view, { card: card.card }).length === 0;
     this.top.disabled = fixed && !goal;
     this.node.classList.toggle("goal", goal);
-    const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can);
+    const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can, next);
     for (const [name, is] of Object.entries(states)) this.node.classList.toggle(name, is);
     this.node.classList.toggle("needs-home", card.needs_home);
     this.node.classList.toggle("by-mix", hue !== null);
@@ -142,7 +149,8 @@ export class CardRow {
     this.go.draw(card, view);
     this.bar.draw(card, view);
     this.who.draw(card, view);
-    this.node.classList.toggle("hands", !goal && handsOn(view, card));
+    this.node.classList.toggle("hands", hands === card.card);
+    this.node.classList.toggle("aside", hands !== undefined && hands !== card.card);
     this.node.classList.toggle("build", !this.who.node.hidden);
     this.why.hidden = !card.in_sight;
     fill(this.why, [card.in_sight, card.paragraphs, ledTo(view, card.links), this.here], () => (card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));

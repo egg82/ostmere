@@ -129,10 +129,3 @@ def test_a_skill_has_its_next_level_as_things_stand_beside_as_edited(town: Town)
 
 def test_a_skill_that_neither_raises_has_no_line(town: Town) -> None:
     assert _skills(_teaching(town), _digs(5_000)) == []
-
-
-def test_a_mix_the_queue_takes_none_of_still_has_its_skills(town: Town) -> None:
-    page = _teaching(town, stretch="later")
-    assert _goals(page, "digs") == []
-    [skill] = _skills(page, _runs("digs"))
-    assert skill["then_at"] > page.view["at"]

@@ -218,7 +218,7 @@ def largest_mix() -> r.Shown:
              d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet", name="The long wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1"),
              d.TapRule(kind="tap", when=d.OnStore(kind="store", store="s01", over=False, comes_on=d.ShareMark(kind="share", share=2500), lets_go=d.ShareMark(kind="share", share=7500), name=STORES[1].name), card="c01", name=card(1).name)]
     queued = [q.TapRow(kind="tap", card="c01", name=card(1).name, times=2, before_rules=False, after_job=None, answered=False, lacks=[price(1, 6, 24)], all_day=False, left_s=None, kept_stores=[], held=None), q.RunRow(kind="run", card="c02", name=card(2).name, done_work=3600, left_s=18000, kept_stores=[], held=None, work=7200, times=3, before_rules=False, after_job=None, lacks=[]),
-              q.MixRow(kind="mix", mix="m2", name="Sundays", until=q.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=40 * Q))]
+              q.MixRow(kind="mix", mix="m2", name="Sundays", until=q.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=40 * Q), cant_start=False, job=None, lacks=[], held=None)]
     waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]

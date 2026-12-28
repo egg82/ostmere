@@ -1,7 +1,8 @@
 // What stands on a card's row: its stages, what it asks for, what it gives, and the time. Nothing here is a control.
 import type { Wire } from "../../api/reset";
-import { el } from "../../ui/dom";
+import { el, setText } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
+import { fill } from "../places/townsrow";
 import { given, taken } from "../head/moves";
 import { lasts } from "../head/rates";
 import { itemsRate, underWritten } from "../shell/amounts";
@@ -9,23 +10,24 @@ import { counted, lasting, span } from "../shell/clock";
 import { reasons } from "../shell/refusal";
 import { keptNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
-import { atHour, type Card, endsOf, fullOf, handsOn, held, lies, runOf, shortBy, whenText, worked } from "./facts";
-import { everyDay, waits } from "./every/day";
+import { atHour, type Card, endsOf, fullOf, handsOn, held, lies, runOf, shortBy, stepLeft, whenText, worked } from "./facts";
+import { cantStart, everyDay } from "./every/day";
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
 /** How many of the things it asks for a tile has room for (ruling 587). */
 const MOST_ASKED = 4;
 
-/** The row's classes. Filled ("running") and raised ("ready") don't depend on each other; a row that is neither is flat, and "busy"
- *  where only the hands keep it. `can`: a tap starts it, takes it up again, or opens what it asks first. */
-export function statesOf(view: View, card: Card, can: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
+/** The row's classes. Filled ("running") and raised ("ready") don't depend on each other; "unready" is dimmed, as is "busy", where
+ *  only the hands keep it and a tap can't put it in Next either. `can`: a tap starts it, takes it up again, or opens what it asks
+ *  first. `next`: a tap puts it in Next. */
+export function statesOf(view: View, card: Card, can: boolean, next: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
   if (everyDay(card)) {
-    const unready = waits(view, card), busy = !unready && held(view, card);
-    return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready && !busy && !lies(card), busy, unready };
+    const unready = cantStart(view, card), taken = !unready && held(view, card);
+    return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready && !taken && !lies(card), busy: taken && !next, unready };
   }
-  const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, busy = flat && held(view, card);
-  return { running, ready: can, busy, unready: flat && !busy };
+  const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, taken = flat && !cantStart(view, card) && held(view, card);
+  return { running, ready: can, busy: taken && !next, unready: flat && !taken };
 }
 
 /** The player's mix has the hands on this line. */
@@ -149,13 +151,27 @@ export const fullFor = (ctx: ScreenContext, card: Card, made: Made): boolean => 
 
 /** The end of the step that the hands are on, else what the next tap takes, else what is left of it: the time alone (SC23). */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
-  if (card.step_ends_at !== null) return counted(card.step_ends_at - ctx.now());
+  const step = stepLeft(ctx, card);
+  if (step !== null) return step;
   if (card.tap_takes !== null) return lasting(card.tap_takes);
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
   if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;
   const ends = endsOf(card);
   if (ends !== null) return counted(ends - ctx.now());
   return card.work > 0 ? lasting(card.work) : "";
+}
+
+/** The row's time, in `time` within `foot`, and before it a plus where a tap of the row would put the job in Next (SC23): `toNext`
+ *  says so to a screen reader. */
+export function drawFoot(ctx: ScreenContext, row: Record<"foot" | "time" | "toNext", HTMLElement>, says: string, next: boolean): void {
+  fill(row.time, [says, next], () => {
+    const sign = el("span", "foot-next");
+    sign.setAttribute("aria-hidden", "true");
+    return [...(next ? [sign] : []), ...(says ? [says] : [])];
+  });
+  setText(row.toNext, next ? `${ctx.word("when_ready")} ` : "");
+  row.foot.classList.toggle("to-next", next);
+  row.time.hidden = !says && !next;
 }
 
 // The one steady ring, on the card that the engine says is the next to tap. A question that waits has the page's one outline, so it hides this.

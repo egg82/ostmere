@@ -116,6 +116,7 @@
     "theirs": null,
     "in_next": 0,
     "queue_as": null,
+    "cuts_in": false,
     "glows": false,
     "in_sight": false,
     "may_queue": false,
@@ -1230,6 +1231,10 @@
     "text": "Your hands are busy until this bar is full: {card}"
    },
    {
+    "word": "hands_left",
+    "text": "{t} left"
+   },
+   {
     "word": "no_answer",
     "text": "The game didn't answer. What you did may not have been saved."
    },
@@ -1828,6 +1833,10 @@
    {
     "word": "heading/need_why",
     "text": "Why"
+   },
+   {
+    "word": "need_ends",
+    "text": "Gone in about {t} at this rate."
    },
    {
     "word": "heading/need_helps",

@@ -20,7 +20,7 @@
 .card-list { display: block; margin: 0; padding: 0 .5rem; list-style: none; container-type: inline-size; }
 .card-list:empty { display: none; }
 .work-card { --edge: color-mix(in srgb, var(--ink-dim) 42%, transparent); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 48px 48px; align-items: stretch; margin-bottom: 4px; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
-.work-card > .card-tap { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 .6rem; box-sizing: border-box; min-width: 0; min-height: 49px; padding: .3rem .7rem; overflow: hidden; border: 0; border-radius: 2px; color: inherit; font: inherit; text-align: left; }
+.work-card > .card-tap { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 1rem; box-sizing: border-box; min-width: 0; min-height: 49px; padding: .3rem .7rem; overflow: hidden; border: 0; border-radius: 2px; color: inherit; font: inherit; text-align: left; }
 .card-tap > .card-head { grid-column: 1; display: block; position: relative; z-index: 1; min-width: 0; padding: 0; }
 .card-title { overflow-wrap: anywhere; }
 .work-card > .new-dot { left: .2rem; top: .2rem; }
@@ -38,7 +38,8 @@
 .work-card.build > .card-tap > .card-foot { grid-row: 1; }
 .card-tap > .card-who { grid-area: 2 / 2; position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center; gap: 2px; min-width: 5.5rem; min-height: calc(1.15rem / var(--ts, 1)); font-size: var(--t-meta); color: var(--ink-hi); }
 .card-who > .face { --side: calc(1.15rem / var(--ts, 1)); --face-text: var(--t-meta); }
-.card-tap > .card-track { position: absolute; inset: 0; height: auto; margin: 0; background: none; }
+:is(.card-tap, .in-hand) > .card-track { position: absolute; inset: 0; height: auto; margin: 0; background: none; }
+.in-hand > .card-track { z-index: -1; }   /* over its ground and under its words */
 /* a cell of its own, 44 px wide: a hairline before it, and the dots as dark as the row's words whether or not it can start */
 .card-more { grid-area: 1 / 3; position: relative; margin-left: 4px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; color: inherit; background: transparent; }
 .card-more::before { content: "\22EF"; }
@@ -52,11 +53,15 @@
 .work-card:is(.unready, .busy) > .card-tap { --edge: color-mix(in srgb, var(--ink-dim) 22%, transparent); --own: inset 0 0 0 1px var(--edge); background: var(--raise); }
 .work-card > .card-queue { background: var(--press); box-shadow: var(--drop), inset 0 0 0 1px var(--edge); cursor: pointer; }
 .work-card > .card-tap:active, .work-card.pressed > .card-tap { --own: inset 0 0 0 1px var(--edge); transform: translateY(2px); }
-/* being done: the ground is dark on both sides of the fill's soft end, so the words over it never lose their contrast */
-.work-card.hands:not(.every-day) > .card-tap { background: var(--track); }
+/* the job in hand: its bar's colour faint over the whole ground from the first second, never darker than another tile (SC23) */
+:is(.work-card.hands > .card-tap, .in-hand) { background: color-mix(in srgb, var(--hue, var(--ember)) 8%, var(--press)); }
 .work-card.running :is(.card-need, .card-give, .card-full) { color: var(--ink-hi); }
 .work-card.running .card-foot::before { content: ""; display: inline-block; width: .55em; height: .6em; margin-right: .45em; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.work-card.running .card-foot:empty::before { display: none; }
+.work-card.running .card-foot:has(> .foot-time[hidden])::before { display: none; }
+/* a cross of the running mark's size and gap before the time, taking no width, so that nothing moves as it comes and goes; the mark of
+   a running job stands clear of it (SC23) */
+.foot-next { display: inline-block; width: .55em; height: .6em; margin: 0 .45em 0 -1em; background: currentcolor; clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+.work-card.running .card-foot.to-next::before { transform: translateX(-1em); }
 .work-card > .card-tap [hidden] { display: none; }
 .work-card > .card-queue { grid-area: 1 / 2; position: static; display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: center; box-sizing: border-box; width: 44px; min-width: 44px; min-height: 44px; margin: 0 0 0 4px; padding: 0; font-size: var(--t-meta); line-height: 1.1; }
 .work-card > .card-queue::before { content: "+"; font-size: 1.35rem; line-height: 1; }
@@ -66,13 +71,14 @@
 @media (hover: hover) {
   .work-card > .card-tap:hover { --edge: var(--ink-dim); }
   .work-card > .card-queue:hover { box-shadow: var(--drop), inset 0 0 0 1px var(--ink-dim); }
-  .work-card.hands:not(.every-day) > .card-tap:hover { background: var(--raise); }
 }
 /* large text: too few letters to a line for the time beside them */
 @container (max-width: 17em) {
   .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
   .work-card > .card-tap > .card-foot, .work-card.build > .card-tap > .card-foot { grid-area: 3 / 1; justify-content: flex-start; }
   .card-tap > .card-who { grid-area: 3 / 1; justify-self: end; }
+  .work-card .foot-next { margin-left: 0; }   /* at the row's start there is no room left of it */
+  .work-card.running .card-foot.to-next::before { transform: none; }
 }
 /* dimmed as a card that waits, with its reason, which is what it is there for */
 .work-card.goal :is(.card-track, .card-foot) { display: none; }   /* it has no time to show */
@@ -92,16 +98,18 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .work-card.needs-home { opacity: .55; }
 .away-home { margin: 0; padding: .75rem 1rem .4rem; }   /* as a group's title stands */
 
-/* the fill: a tint that fades over its last stretch, with a sharp bar under it for the exact place */
-.card-tap .card-fill { display: block; position: relative; height: 100%; width: calc(var(--done) * 100%); transform: none; background: linear-gradient(90deg, color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent) calc(100% - 2.5rem), transparent); animation: card-fill var(--left) linear both paused; }
-.card-tap .card-fill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--hue, var(--ember)); }
+/* the bar, and on the one tile that the player's hands are on (SC23), and on that job at the head and in the strip, the fill over it: a tint that fades over its last stretch */
+:is(.card-tap, .in-hand) .card-fill { display: block; position: relative; height: 100%; width: calc(var(--done) * 100%); transform: none; background: none; animation: card-fill var(--left) linear both paused; }
+:is(.work-card.hands, .in-hand) .card-fill { background: linear-gradient(90deg, color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent) calc(100% - 2.5rem), transparent); }
+:is(.card-tap, .in-hand) .card-fill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--hue, var(--ember)); }
+.work-card.aside .card-fill::after { background: var(--ink-dim); }   /* another job has the hands: the running mark says which move */
 @keyframes card-fill { from { width: calc(var(--from) * 100%); } to { width: 100%; } }
-.card-tap .card-fill.turns { animation-iteration-count: infinite; }   /* an everyday job's, once for each fill */
-:where([data-motion="off"]) .card-tap .card-fill { animation: none; }
-.card-tap .card-fill.still { background: none; animation: none; }   /* nobody is on it: the bar alone */
+:is(.card-tap, .in-hand) .card-fill.turns { animation-iteration-count: infinite; }   /* an everyday job's, once for each fill */
+:where([data-motion="off"]) :is(.card-tap, .in-hand) .card-fill { animation: none; }
+:is(.card-tap, .in-hand) .card-fill.still { background: none; animation: none; }   /* nobody is on it: the bar alone */
 .card-track > .card-notches { position: absolute; left: 0; right: 0; bottom: 0; height: min(6px, 100%); background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--steps) - clamp(1px, 100% / var(--steps) / 6, 2px)), var(--ink-dim) 0 calc(100% / var(--steps))); }
-.card-tap .card-fill.whole { width: 100%; animation: none; background: color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent); }   /* a line with no bar, being done */
-.card-tap .card-fill.whole::after { content: none; }
+:is(.card-tap, .in-hand) .card-fill.whole { width: 100%; animation: none; }   /* a line with no bar, being done */
+:is(.work-card.hands, .in-hand) .card-fill.whole { background: color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent); }
 /* The top of the opening's work page: three rows of the story, never more, a face beside them. What doesn't fit is cut at the end
    of the third with a mark. A block of its own would stop the clamp. */
 .strip { height: calc(3 * 1.4 * var(--t-story)); overflow: hidden; margin: .9rem 1rem .5rem; }

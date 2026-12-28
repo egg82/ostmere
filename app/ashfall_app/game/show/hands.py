@@ -35,7 +35,7 @@ from ..work import DayKind, DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
 from .placing.groups import town_mixes
 from .head.store import lost_share
-from .picked import held_off, lacks, line_waits
+from .picked import held_off, lacking_of, lacks, line_waits, mix_row
 from .tasks.loaded import load_left
 
 HOUR = 3600
@@ -124,8 +124,9 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
         got = jobs_of(d.at.town, d.at.workers, d.at.table, whose, rows)
         # a crew's mix that has the job is what has them
         job = None if key != whose and got.whole in rows else got.whole
-    by = now.by if now.by is not None else next((n for n, rule in kept.items()
-        if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
+    # a rule's round or step is its rule's to the end, whether or not the rule still holds
+    ruled = ruled_card(d.at.town.economy) if who == PLAYER else None
+    by = now.by if now.by is not None else next((n for n, rule in kept.items() if isinstance(rule, TapRule) and rule.card == job == ruled), None)
     if whose != PLAYER and job is not None:
         by = None   # no rule of theirs is what has them
     on = said(replace(got, whole=job if whose is not None else crews.whole), whose not in (None, PLAYER) and now.mix in known)
@@ -190,7 +191,7 @@ def queue(d: Desk) -> QueueView:
 def _row(d: Desk, entry: Queued) -> QueueRow:
     """What it lacks is what its card prints, and nothing for one that has the hands (672)."""
     if isinstance(entry, QueuedMix):
-        return QueueRow(entry)
+        return mix_row(d.at.town, entry)
     town, card = d.at.town, d.catalogue.cards[entry.card]
     bar, ahead = (length(town, entry) // RATE_SCALE, run_takes(town, entry)) if isinstance(entry, QueuedRun) else (0, None)
     if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id) and not entry.before_rules:
@@ -199,9 +200,7 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
         ahead = load_left(d, card, entry)
         if entry.began is not None or ahead is not None:
             return QueueRow(entry, left_s=ahead)
-    state = state_of(town.economy, card.id)
-    lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
-                  if (have := one_round.towards(town, state, store)) is None or have < need)
+    lacks = lacking_of(town, card)
     after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules else None
     flag = held_off(town, card)
     kept = () if lacks or flag or has_hands(town.economy, card.id) else kept_from(town, entry)
