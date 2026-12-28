@@ -17,7 +17,7 @@ from ..placing import split, town_mixes
 from ..placing.on_crew import Crews
 from .line_runs import held_line
 from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
-from .pace import abilities, cannot, fit, of_turn, skill_pace
+from .pace import abilities, cannot, fit, skill_pace
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..stages import finished, under_way
 from ..stores import Town, acts
@@ -185,22 +185,14 @@ class Folk(Crews):
         return parts_of(self.town, there, self.on, {card.id for card in self.open}, self.left, moved, others)
 
     def quick(self, who: PersonId, card: Card | None = None) -> Fraction:
-        """What the rates on their crew's speed make an hour of theirs worth, and on a `card` what is theirs on that one."""
-        crew, by = self.crew_of.get(who), self.on_card(who, card) if card else WHOLE
+        """What the rates on their crew's speed make an hour of theirs worth, and on a `card` what their skill makes it."""
+        crew, by = self.crew_of.get(who), skill_pace(self.town, who, card) if card else WHOLE
         if crew is None:
             return by
         for effect in self.town.plan.catalogue.speeds:
             if effect.op is Do.TIMES and CrewTarget(crew) in effect.reaches and isinstance(effect.amount, Fraction) and acts(self.town, effect):
                 by *= effect.amount
         return by
-
-    def on_card(self, who: PersonId, card: Card) -> Fraction:
-        """What an hour of theirs on the card is worth beside their others: by its skill, and by their crew's turn where it is the
-        crew's own job."""
-        crew, by = self.crew_of.get(who), skill_pace(self.town, who, card)
-        if crew is None or card.id not in self.of_crews.get(crew, ()) and not (crew in self.records and card.id in self.records[crew].works):
-            return by
-        return by * (WHOLE + of_turn(self.town, crew))
 
     def in_order(self, who: PersonId) -> bool:
         """What they do first is a mix that somebody has set, not equal parts."""
@@ -229,7 +221,7 @@ def hands_now(town: Town) -> tuple[Worker, ...]:
         able = fit(town, who) * folk.quick(who)
         for part, plans, on in folk.times_of(who, off_work(town, who)):
             if able and (plans or on):
-                paces = {card: by for plan in plans for card in plan if (by := folk.on_card(who, cards[card])) != WHOLE}
+                paces = {card: by for plan in plans for card in plan if (by := skill_pace(town, who, cards[card])) != WHOLE}
                 out.setdefault((tuple(tuple(plan.items()) for plan in plans), on, tuple(paces.items())), []).append((who, able * part))
     return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims, dict(paces)) for (plans, claims, paces), people in out.items())
 

@@ -24,8 +24,9 @@ from .hands.days import credited
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
 from .nights.sheets import to_set
+from .placing import turns
 from .limits.runs import spent_on
-from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, own_days, players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, taps
+from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, own_days, passes_in, players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .needs.cures import idle_need
@@ -176,11 +177,7 @@ def start(town: Town, card: Card) -> Economy:
     for store, n in took.items():
         if (left := n - state.pile.get(store, 0)) > 0:
             stores[store] = put(amount_in(economy, store) - left, economy.time)
-    return spent_on(town, card.id, took, replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started}))
-
-
-def passes_in(card: Card, facts: Facts) -> int:
-    return int((card.work(facts.holds) or 0) * HOUR)
+    return turns.begun(town, card, spent_on(town, card.id, took, replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started})))
 
 
 def left_out(town: Town, card: Card, people: tuple[PersonId, ...]) -> bool:

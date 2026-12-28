@@ -1,4 +1,5 @@
 """The hands on the real sheets: one check of each thing that tests/economy/test_hands.py says of a small town."""
+from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
@@ -8,14 +9,16 @@ import pytest
 import ashfall_app
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Case, Fact, Name, Value
+from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId
-from ashfall_app.economy.hands.pace import of_turn, skill_pace
+from ashfall_app.economy.hands.pace import of_theirs, skill_pace
 from ashfall_app.economy.loop import Loop
-from ashfall_app.economy.placing.on_crew import in_town
+from ashfall_app.economy.plan import plan_of
+from ashfall_app.economy.placing.on_crew import Crews, in_town
 from ashfall_app.economy.limits.rooms import room_now
 from ashfall_app.economy.shares import Worker
-from ashfall_app.economy.state import CardShare, CardState, Day, Mix
+from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix
 from ashfall_app.engine.core.ids import CardId, MixId
 from tests.economy.small import Played, begun, there, went
 from tests.economy.towns import HUNG, facts_of, holding
@@ -100,7 +103,7 @@ def test_a_face_holds_two(made: Catalogue) -> None:
 
 
 def test_more_or_less_of_an_hours_work_is_by_the_rates_number(made: Catalogue) -> None:
-    """The whole town, the eight that nobody names by their part of all the hands, and a crew for seven days after its turn."""
+    """The whole town, the eight that nobody names by their part of all the hands, and a crew's people for seven days after its turn."""
     def hours(*on: str) -> Fraction:
         always = {EffectId(i): replace(made.effects[EffectId(i)], when=ALWAYS) for i in on}
         return sum(town(replace(made, effects={**made.effects, **always}), "cut_wood").now().table.hands.values(), Fraction(0))
@@ -110,9 +113,34 @@ def test_more_or_less_of_an_hours_work_is_by_the_rates_number(made: Catalogue) -
     assert hours("ii-4/r_loft_rest") == usual * (1 + Fraction(1, 20) * min(1, Fraction(8, hands)))
     assert hours("ii-4/r_loft_rest", "ii-7/r_loft_floor") == usual
 
-    turned = town(made).now().town
-    for stage, days, crews in ((1, 0, ("wood",)), (5, 6, ("wood", "stone", "scribes", "racks")), (5, 7, ())):
-        facts = facts_of(made, {**FACTS, (Fact.OPENED, "v-2"): True, (Fact.STAGE, "crews_off"): stage, (Fact.DAYS, "crews_off"): days})
+    home = ("wood", "stone", "forge", "scribes", "racks")
+    named = {m.who.person for r in made.crews if r.crew in home for m in r.members if isinstance(m.who, PersonTarget)}
+    here = {who: (Case(ALWAYS, True),) for who in named}
+    turned = town(replace(made, people={**made.people, **here})).now().town
+    before = [str(s.id) for s in made.stretches]
+    opened = {**FACTS, **{(Fact.OPENED, s): True for s in before[:before.index("v-2") + 1]}}
+    turned = replace(turned, facts=facts_of(turned.plan.catalogue, opened))
+
+    def theirs(economy: Economy, given: Mapping[Name, Value]) -> dict[PersonId, Fraction]:
+        return dict(of_theirs(replace(turned, economy=economy, facts=facts_of(turned.plan.catalogue, {**opened, **given}))))
+
+    def of(*crews: str) -> dict[PersonId, Fraction]:
+        return {who: Fraction(1, 10) for crew, people in Crews(turned).on.items() if crew in crews for who in people}
+
+    assert len(of(*home)) > 4 and set(of(*home)) != set(in_town(turned))
+    for stage, days, crews in ((1, 0, ("wood",)), (5, 6, home), (5, 7, ())):
         economy = replace(turned.economy, cards={**turned.economy.cards, CardId("crews_off"): CardState(stage=stage)})
-        had = {c for c in ("wood", "stone", "scribes", "racks") if of_turn(replace(turned, economy=economy, facts=facts), CrewId(c))}
-        assert had == set(crews)
+        assert theirs(economy, {(Fact.STAGE, "crews_off"): stage, (Fact.DAYS, "crews_off"): days}) == of(*crews)
+    # Where each crew's end is kept, its seven days are its own.
+    kept = {"turn:crews_off:wood": 0, "turn:crews_off:stone": 86_400}
+    economy = replace(turned.economy, time=7 * 86_400, tallies=kept, cards={**turned.economy.cards, CardId("crews_off"): CardState(stage=2)})
+    assert theirs(economy, {(Fact.STAGE, "crews_off"): 2, (Fact.DAYS, "crews_off"): 7}) == of("stone")
+    # A person's own, and a crew's that the crew is named by.
+    less = {who: -Fraction(1, 4) for who in Crews(turned).on[CrewId("scribes")]}
+    for name, by in (("ii-5/r_lettice_weak", {PersonId("lettice"): -Fraction(1, 10)}), ("v-1/r_grace_readers", less)):
+        held = replace(turned.plan.catalogue.effects[EffectId(name)], when=ALWAYS)
+        small = replace(turned.plan.catalogue, effects={held.id: held})
+        assert dict(of_theirs(replace(turned, plan=plan_of(small), economy=replace(turned.economy)))) == by
+    # After a visit, all of them at once, for seven days, and somebody in two of the crews once.
+    for days, crews in ((0, home), (6, home), (7, ())):
+        assert theirs(turned.economy, {(Fact.SEEN, "idle_day"): True, (Fact.DAYS, "idle_day"): days}) == of(*crews)

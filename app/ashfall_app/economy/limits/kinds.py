@@ -3,10 +3,11 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import replace
 from fractions import Fraction
 
+from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Atom, Fact, Join, Op
 from ...design.compile.checks_names import atoms
-from ...design.effects import CardTarget, Do, Effect, Measured, On, Per, PlaceTarget, StateTarget, StoreTarget
+from ...design.effects import CardTarget, CrewTarget, Do, Effect, Measured, On, Per, PlaceTarget, SkillTarget, StateTarget, StoreTarget
 from ...design.facts import KeptFacts
 from ...design.ids import WALK_ALONE, EffectId, PlaceId
 from ...design.until_change.same import Same
@@ -57,6 +58,17 @@ AMOUNTS = {On.STORE, On.NEED, On.YIELD}
 """The kinds that put something in a store or take it out."""
 CAPS = {Per.STANDING, Per.ONCE}
 """A cap that is raised `once` stays up for as long as its `when` holds, as a standing one does."""
+
+
+def of_the_skill(effect: Effect, cards: Iterable[Card]) -> Effect:
+    """A rate on pace that names a skill and no card, as the pace of every job that goes by that skill, but a lesson (EN116), which
+    takes as long at any pace. A scope other than a crew says it is of something else, and `meant` that it is a speed of another kind."""
+    skills = {t.skill for t in effect.reaches if isinstance(t, SkillTarget)}
+    crews = bool(effect.within) and all(isinstance(t, CrewTarget) for t in effect.within)
+    if not skills or paced_cards(effect) or effect.meant or effect.scope is not None and not crews:
+        return effect
+    jobs = tuple(CardTarget(c.id) for c in cards if not c.lesson and any(case.value in skills for case in c.skill))
+    return replace(effect, reaches=jobs, within=())
 
 
 def paced_cards(effect: Effect) -> tuple[CardId, ...]:

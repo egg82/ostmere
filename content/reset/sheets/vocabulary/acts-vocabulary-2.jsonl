@@ -3,7 +3,6 @@
 {"field": "scope", "value": "B26", "what": "the beats ii-7 id"}
 {"field": "scope", "value": "III-9's causeway", "what": "only III-9's causeway"}
 {"field": "scope", "value": "Isabella's people", "what": "only Isabella's people"}
-{"field": "scope", "value": "Lewis's work, wrong or redone", "what": "only Lewis's work, wrong or redone"}
 {"field": "scope", "value": "Mary's greens", "what": "only Mary's greens"}
 {"field": "scope", "value": "Sorrel's page", "what": "only Sorrel's page"}
 {"field": "scope", "value": "Thomasina or Richard", "what": "only Thomasina or Richard"}
@@ -167,7 +166,6 @@
 {"field": "scope", "value": "frost", "what": "the scene i-1 id"}
 {"field": "scope", "value": "frost_took", "what": "the states i-5 id"}
 {"field": "scope", "value": "frost_way", "what": "the states i-5 id"}
-{"field": "scope", "value": "frosty night", "what": "only frosty night"}
 {"field": "scope", "value": "frozen brine", "what": "only frozen brine"}
 {"field": "scope", "value": "fuel cart", "what": "only fuel cart"}
 {"field": "scope", "value": "fuel cart drivers and road time", "what": "only fuel cart drivers and road time"}
@@ -223,6 +221,7 @@
 {"field": "scope", "value": "ivo", "what": "the people i-3 id"}
 {"field": "scope", "value": "ivo_teller", "what": "only ivo teller"}
 {"field": "scope", "value": "john", "what": "the people i-3 id"}
+{"field": "scope", "value": "kate", "what": "the people iii-6 id"}
 {"field": "scope", "value": "john's bed", "what": "only john's bed"}
 {"field": "scope", "value": "kate's other reading waits", "what": "only kate's other reading waits"}
 {"field": "scope", "value": "kept at home jobs until healed", "what": "only kept at home jobs until healed"}
@@ -310,7 +309,6 @@
 {"field": "scope", "value": "o_wayfind", "what": "the offers ii-7 id"}
 {"field": "scope", "value": "o_wood", "what": "the offers ii-4 id"}
 {"field": "scope", "value": "oil on the cold road", "what": "only oil on the cold road"}
-{"field": "scope", "value": "old paper", "what": "only old paper"}
 {"field": "scope", "value": "old_paper", "what": "the item in ui-words"}
 {"field": "scope", "value": "oliver if he lives there, else the guard", "what": "only oliver if he lives there, else the guard"}
 {"field": "scope", "value": "one cart's load", "what": "only one cart's load"}
@@ -383,7 +381,6 @@
 {"field": "scope", "value": "scavenging", "what": "the skill in ui-words"}
 {"field": "scope", "value": "school town's wrappers", "what": "only school town's wrappers"}
 {"field": "scope", "value": "scribes", "what": "Kate's crew"}
-{"field": "scope", "value": "scribes in a frost", "what": "only scribes in a frost"}
 {"field": "scope", "value": "scribes' reading", "what": "only scribes' reading"}
 {"field": "scope", "value": "scribing", "what": "the skill in ui-words"}
 {"field": "scope", "value": "second top", "what": "only second top"}
@@ -412,7 +409,6 @@
 {"field": "scope", "value": "sore gums", "what": "only sore gums"}
 {"field": "scope", "value": "sore gums, without greens", "what": "only sore gums, without greens"}
 {"field": "scope", "value": "sorrel_lessons", "what": "only sorrel lessons"}
-{"field": "scope", "value": "sorting", "what": "only sorting"}
 {"field": "scope", "value": "spear_pack", "what": "the play ii-5 id"}
 {"field": "scope", "value": "spear_went", "what": "the states ii-5 id"}
 {"field": "scope", "value": "spear_went=won", "what": "a condition: it holds for this only while the condition does"}
@@ -566,7 +562,6 @@
 {"field": "for", "value": "cask", "what": "each cask the card fills"}
 {"field": "for", "value": "cask of salt", "what": "each cask of salt made"}
 {"field": "for", "value": "change", "what": "each time the player changes the answer"}
-{"field": "for", "value": "change of reading", "what": "each time the player changes what is read"}
 {"field": "for", "value": "change over", "what": "each time she changes from one to the other"}
 {"field": "for", "value": "chest_stone", "what": "each chest stone"}
 {"field": "for", "value": "city_end_lamps", "what": "the lamps at the causeway's city end, taken together as one need"}
