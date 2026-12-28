@@ -70,6 +70,8 @@ class FigureView:
     pose: str
     x: int
     y: int
+    face: str | None = None
+    """The piece whose face a tap on them shows, by `town.figures.face_of`. None: no drawing."""
 
 
 @dataclass(frozen=True)

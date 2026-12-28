@@ -117,6 +117,15 @@ def sprite(person: PersonId, record: Screen) -> str:
     return str(record.fields.get("piece") or person)
 
 
+def looks_of(screens: Sequence[Screen]) -> tuple[dict[str, list[Screen]], frozenset[str]]:
+    """What `face_of` reads: each one's records, and every piece with a pose row."""
+    records: dict[str, list[Screen]] = {}
+    for s in screens:
+        if s.kind == "people":
+            records.setdefault(s.id, []).append(s)
+    return records, frozenset(s.id for s in screens if s.kind == "poses")
+
+
 def face_of(person: PersonId, records: Sequence[Screen], drawn: Collection[str], facts: Facts) -> str | None:
     """The piece whose face they have now: that of their first record that holds, as a picture has them. Where that one draws
     nobody and there is no figure by their own name, any that the records give. `drawn` is every piece with a pose row."""

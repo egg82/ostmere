@@ -34,6 +34,7 @@ class Figure(Wire):
     pose: Id
     x: int
     y: int
+    face: Id | None
 
 
 class Focus(Wire):
