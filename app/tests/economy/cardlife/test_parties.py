@@ -155,6 +155,18 @@ def test_the_rates_on_a_walks_time_add_to_it() -> None:
         assert done and done.at == hours * HOUR, effects
 
 
+def test_a_party_out_as_its_pace_changes_keeps_what_it_has_done_and_goes_on_at_the_new_one() -> None:
+    slow = Atom(Fact.STATE, "slow")
+    half = Effect(EffectId("half"), On.SPEED, "walk", Do.TIMES, Fraction(1, 2), Per.STANDING, None, (CardTarget(WALK),), when=slow)
+    made = small(half, cards=(walk(),), mouths=1)
+    usual = sent(made, A)
+    assert usual.run(6 * HOUR) is None
+    slowed = town(usual.economy, made, {**OPEN, (Fact.STATE, "slow"): True})
+    assert slowed.run(12 * HOUR) is None and state_of(slowed.economy, WALK).ends == 42 * HOUR
+    done = town(slowed.economy, made).run(3 * DAY)
+    assert done and done.at == 27 * HOUR
+
+
 @pytest.mark.parametrize("meant", [Meant.BETWEEN, Meant.FLATS_AGAIN, Meant.LATE])
 def test_a_rate_that_says_which_time_it_means_leaves_the_trips_own_hours(meant: Meant) -> None:
     rate = replace(longer("six", Do.ADD, 6, "hours", CardTarget(WALK), (CardTarget(WALK),)), meant=meant)

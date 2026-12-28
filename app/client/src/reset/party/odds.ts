@@ -36,17 +36,18 @@ export function oddsRows(ctx: ScreenContext, all: readonly Chance[], now: readon
   });
 }
 
-/** The odds with one more person along, by the same letters. What only happens with them is written out. */
+/** The odds with one more person along, by the same letters, without those that can't happen then. What only happens with them is written out. */
 export function oddsWith(ctx: ScreenContext, all: readonly Chance[], now: readonly Chance[] | null, then: readonly Chance[]): HTMLElement[] {
   const heard = el("span", "heard-only", then.map((c) => `${c.name} ${told(ctx, c.percent)}`).join(", "));
   const figures = el("span", "with-them");
   figures.setAttribute("aria-hidden", "true");
-  figures.append(...all.map((o, i) => {
+  figures.append(...all.flatMap((o, i) => {
     const percent = then.find((c) => c.outcome === o.outcome)?.percent ?? 0;
+    if (percent === 0) return [];
     const same = now?.find((c) => c.outcome === o.outcome)?.percent === percent;
     const one = el("span", same ? "figure same" : "figure");
     one.append(letter(i), ctx.word("odds", { p: String(percent) }));
-    return one;
+    return [one];
   }));
   const more = then.filter((c) => !all.some((o) => o.outcome === c.outcome)).map((c) => {
     const row = el("span", "only-then", `${c.name} ${told(ctx, c.percent)}`);

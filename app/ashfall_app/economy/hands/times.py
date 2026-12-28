@@ -137,7 +137,7 @@ def _by_tap(town: Town) -> Callable[[Card], Fraction]:
         if PLAYER in folk.away:
             return NONE
         hands = able * (WHOLE - sum((part.of_day for part in claims if part.card != card.id), NONE)) * skill_pace(free, PLAYER, card)
-        return hands * faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
+        return hands * faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects, town.plan.paced)
 
     return pace
 

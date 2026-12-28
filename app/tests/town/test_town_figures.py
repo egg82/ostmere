@@ -22,8 +22,8 @@ def test_the_first_record_that_holds_gives_spot_pose_and_sprite() -> None:
                  person("ann", side("fire"), piece="ann_young"), person("ann", side("wall"))], SPOTS)
     young, older = look(made), look(made, seen__x=True)
     assert young is not None and older is not None
-    assert young.figures == (FigureView(ANN, "ann_young", "is stands", 100, 100),)
-    assert older.figures == (FigureView(ANN, "ann_older", "is sits", 200, 200),)
+    assert young.figures == (FigureView(ANN, "ann_young", "is stands", 100, 100, "ann_young"),)
+    assert older.figures == (FigureView(ANN, "ann_older", "is sits", 200, 200, "ann_older"),)
 
 
 def test_the_latest_stretch_is_looked_at_first() -> None:
@@ -128,7 +128,7 @@ def test_before_reads_that_side_from_the_next_record_down_that_holds() -> None:
                  person("ann", side("fire"), side("wall"), when="seen:x", at="i-2"),
                  person("ann", side("fire"), side("bed"))], SPOTS)
     night = look(made, light=Light.NIGHT)
-    assert night is not None and night.figures == (FigureView(ANN, "ann", "is sits", 200, 200),), "its own pose"
+    assert night is not None and night.figures == (FigureView(ANN, "ann", "is sits", 200, 200, "ann"),), "its own pose"
     assert where(made, light=Light.NIGHT, seen__x=True) == {"ann": (300, 300)}
 
 
@@ -136,7 +136,7 @@ def test_before_may_take_the_pose_and_the_other_side() -> None:
     made = town([person("ann", borrows({"spot": "night", "pose": "night"}), at="i-2"),
                  person("ann", side("fire"), side("wall", "sleeps"))], SPOTS)
     seen = look(made)
-    assert seen is not None and seen.figures == (FigureView(ANN, "ann", "is sleeps", 300, 300),)
+    assert seen is not None and seen.figures == (FigureView(ANN, "ann", "is sleeps", 300, 300, "ann"),)
 
 
 def test_the_rest_of_the_same_file_comes_before_the_stretches_before() -> None:

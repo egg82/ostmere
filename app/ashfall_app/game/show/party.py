@@ -1,5 +1,6 @@
 """One party on one card before anybody is sent (SC27): what the economy would do with it if it were sent now. Whoever
 the player hasn't met is counted and not named (SC52, ruling 426). Those who go along are named after those who fill the places (556)."""
+import math
 from collections.abc import Mapping, Set
 from dataclasses import replace
 
@@ -9,6 +10,7 @@ from ...design.ids import PLAYER, PersonId
 from ...economy.cardlife import parties
 from ...economy.cardlife.odds import odds_now
 from ...economy.cards import asks, set_now, state_of
+from ...economy.skills.tops import paced
 from ...economy.state import Trip
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
@@ -95,7 +97,7 @@ def _out(town: Town, card: Card, trip: Trip) -> int | None:
         if one is None:
             return None
         seconds += one
-    return seconds
+    return math.ceil(seconds / paced(card, town.facts, town.plan.paced))
 
 
 def _names(d: Desk, got: Picked, card: Card, others: tuple[tuple[PersonId, Refusal | Odds | None], ...], unknown: set[PersonId]) -> Mapping[tuple[Named, str], str]:

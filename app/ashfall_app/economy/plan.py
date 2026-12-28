@@ -17,7 +17,7 @@ from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.kinds import NIGHTS_OF_WOOD, TURNS, a_night, brought_home, by_lots, by_store, by_the_day, fewer_fed, fires, frost_off, her_share_off, in_jars, is_gift, loaded, none_comes_back, reached, shares_in, spoils
+from .limits.kinds import AMOUNTS, CAPS, NIGHTS_OF_WOOD, TURNS, a_night, brought_home, by_lots, by_pace, by_store, by_the_day, fewer_fed, fires, frost_off, her_share_off, in_jars, is_gift, loaded, none_comes_back, reached, shares_in, spoils
 from .limits.later import FIRST_GOODS, LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
@@ -30,10 +30,6 @@ FOOD = frozenset(StoreId(s) for s in ("meals", "roots", "meat", "smoked_strips")
 """What people live on."""
 NIGHTFALL = 12 * 3_600
 """Seconds from a dawn to the dusk after it, and from that to the next dawn (format.md, "Rates")."""
-AMOUNTS = {On.STORE, On.NEED, On.YIELD}
-"""The kinds that put something in a store or take it out."""
-CAPS = {Per.STANDING, Per.ONCE}
-"""A cap that is raised `once` stays up for as long as its `when` holds, as a standing one does."""
 @dataclass(frozen=True)
 class Plan:
     catalogue: Catalogue
@@ -164,6 +160,10 @@ class Plan:
         """What changes how long a job takes its people, by a fixed amount."""
         return tuple(e for e in self._brought if e.on is On.TIME and isinstance(e.amount, Fraction)
                      and (Flow.CROSSING in e.reaches or any(isinstance(t, CardTarget) for t in e.reaches)))
+
+    @cached_property
+    def paced(self) -> Mapping[CardId, tuple[Effect, ...]]:
+        return by_pace(self._brought)
 
     @cached_property
     def with_use(self) -> Mapping[CardId, tuple[Effect, ...]]:

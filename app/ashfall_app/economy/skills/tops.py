@@ -4,13 +4,14 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import cache, lru_cache
 from itertools import accumulate
+from math import prod
 
 from ...design.cards import Card
 from ...design.conditions import Facts
 from ...design.effects import Effect, On, SkillTarget, Top
 from ...design.evaluate import first
 from ...design.ids import EffectId
-from ...engine.core.ids import SkillId
+from ...engine.core.ids import CardId, SkillId
 from ..state import Learned
 
 HOUR = 3_600
@@ -93,7 +94,14 @@ def speed(learned: Learned, effects: Mapping[EffectId, Effect]) -> Fraction:
     return FASTER ** sum(_quickens(_ById(effects), learned.lifts)[:reach(learned, effects).level - learned.old])
 
 
-def faster(card: Card, facts: Facts, skills: Mapping[SkillId, Learned], effects: Mapping[EffectId, Effect]) -> Fraction:
-    """What the level of the card's skill makes an hour on it worth (EN60). A lesson takes as long at any level."""
+def paced(card: Card, facts: Facts, rates: Mapping[CardId, tuple[Effect, ...]]) -> Fraction:
+    """Times the card's pace, by the rates on it that hold (plan.paced), hands and a party that is out alike."""
+    held = [rate for rate in rates.get(card.id, ()) if facts.holds(rate.when)]
+    return prod((r.amount for r in held if isinstance(r.amount, Fraction) and not any(r.id in o.takes_over for o in held)), start=Fraction(1))
+
+
+def faster(card: Card, facts: Facts, skills: Mapping[SkillId, Learned], effects: Mapping[EffectId, Effect],
+           rates: Mapping[CardId, tuple[Effect, ...]]) -> Fraction:
+    """What an hour on it is worth, by the level of its skill (EN60) and the card's own pace. A lesson takes as long at any level."""
     skill = None if card.lesson else first(card.skill, facts.holds)
-    return speed(skills.get(skill, NEW), effects) if skill else Fraction(1)
+    return paced(card, facts, rates) * (speed(skills.get(skill, NEW), effects) if skill else 1)

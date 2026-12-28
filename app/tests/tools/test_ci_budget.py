@@ -11,7 +11,7 @@ import yaml
 CI = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "ci.yml"
 BUDGET_MIN = 10
 PULL_REQUEST = {"changes", "docs", "playthrough-smoke", "tests", "shards-cover", "mutant-plants", "engine-bench",
-                "pyright", "client", "app-image", "ci-ok"}
+                "return-times", "pyright", "client", "app-image", "ci-ok"}
 MAIN_ONLY = {"release", "scene-art-drift"}
 RESET_ONLY = {"reset-image"}
 ON_MAIN = "github.ref == 'refs/heads/main'"

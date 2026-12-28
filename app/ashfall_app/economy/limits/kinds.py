@@ -39,6 +39,28 @@ COMB = EffectId("ii-5/r_hair_pelt")
 """The rate that combs each pelt (pelts.py)."""
 
 
+AMOUNTS = {On.STORE, On.NEED, On.YIELD}
+"""The kinds that put something in a store or take it out."""
+CAPS = {Per.STANDING, Per.ONCE}
+"""A cap that is raised `once` stays up for as long as its `when` holds, as a standing one does."""
+
+
+def paces(effect: Effect) -> bool:
+    """So many times the pace of the work of the cards it reaches, by hand or with a party that is out."""
+    return (effect.on is On.SPEED and effect.op is Do.TIMES and isinstance(effect.amount, Fraction)
+            and any(isinstance(t, CardTarget) for t in effect.reaches))
+
+
+def by_pace(rates: Iterable[Effect]) -> dict[CardId, tuple[Effect, ...]]:
+    """Those of them that pace a card's work, by card."""
+    out: dict[CardId, tuple[Effect, ...]] = {}
+    for rate in filter(paces, rates):
+        for target in rate.reaches:
+            if isinstance(target, CardTarget):
+                out[target.card] = (*out.get(target.card, ()), rate)
+    return out
+
+
 def fires(effect: Effect) -> bool:
     """It is `once`, or `each` time a card finishes, or for each thing a standing card uses or makes. Any other waits for something
     that no card does, such as a raid or a state's count going up."""

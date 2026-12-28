@@ -115,7 +115,7 @@ def barless(economy: Economy, card: CardId, tap: CardId | None = None) -> Econom
 
 
 def _pace(town: Town, card: Card) -> Fraction:
-    return faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
+    return faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects, town.plan.paced)
 
 
 def rate_of(town: Town, each: Each, card: CardId) -> Fraction:
