@@ -7,7 +7,10 @@ from PIL import Image
 
 from day_one import dayone
 from day_two import daytwo
+from draw import kit
 from draw import parts
+from draw.kit import T
+from draw.place import canvas, put
 from draw.tints import WOOD
 from frame.output import Layer, bake
 
@@ -56,7 +59,15 @@ def smoke_rack() -> Image.Image:
 
 
 def shelter() -> Image.Image:
-    return baked("n1_shelter", daytwo.n1_shelter())
+    """The windbreak as i-0 has it: a hide hung on the pole frame."""
+    return baked("n1_shelter", daytwo.n1_shelter(daytwo.hide_frame()))
+
+
+def stump() -> Image.Image:
+    """A sawn stump by the fire, i-0's seat."""
+    img = canvas()
+    put(img, kit.curated("camp_stump_a"), parts.FIRE[0] + 1.85 * T, parts.FIRE[1] + 0.25 * T)
+    return img
 
 
 def woodstack() -> Image.Image:

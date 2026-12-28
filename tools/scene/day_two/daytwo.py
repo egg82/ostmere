@@ -53,10 +53,10 @@ def pole_frame() -> Image.Image:
     return kit.up(img)
 
 
-def n1_shelter() -> Image.Image:
+def n1_shelter(frame: Image.Image | None = None) -> Image.Image:
     """A roof of poles on a frame for a windbreak, low and small, her bedroll laid under it, its ends showing."""
     img = canvas()
-    frame, roll = pole_frame(), bedroll()
+    frame, roll = frame or pole_frame(), bedroll()
     put(img, roll, SHELTER[0] + (frame.width - roll.width) / 2, SHELTER[1] + frame.height - roll.height + 2)
     put(img, frame, SHELTER[0], SHELTER[1])
     return img
