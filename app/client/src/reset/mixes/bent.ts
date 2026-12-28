@@ -17,7 +17,7 @@ export const savedParts = (view: View, mix: string | null | undefined): readonly
 const MOST = 4;
 
 /** The jobs' names as a line says them: the first four, then how many more. */
-const named = (jobs: readonly string[]): string => jobs.slice(0, MOST).join(", ") + (jobs.length > MOST ? ` +${jobs.length - MOST}` : "");
+const named = (jobs: readonly string[]): string => [...jobs.slice(0, MOST), ...(jobs.length > MOST ? [`+${jobs.length - MOST}`] : [])].join(", ");
 
 /** A line for each way that jobs differ, of those that `parts` work on `owner`'s day: can't, slower, faster. What isn't set of a day works
  * that place's own. */
