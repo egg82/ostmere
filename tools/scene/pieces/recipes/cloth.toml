@@ -30,6 +30,7 @@ over_coil = ["cords.thick | at 8 14", "blanket | at 0 0"]
 [seed_cloth]
 cloth = "1 | sub 4 4 52 40 | halve | size 26 16 | ramp linen | rim linen"
 seeded = ["cloth", "rect 1 1 seed | grid 10 4 2 3 | at 3 3"]
+cloth_night = "cloth | mul 0.45 0.45 0.5"
 
 [bedrolls]
 bedroll = "1"
