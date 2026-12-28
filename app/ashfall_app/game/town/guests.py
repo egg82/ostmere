@@ -1,6 +1,6 @@
 """Whoever of a scene's `who` has no spot of their own in its picture (ruling 565). They are drawn in that scene's picture and
 nowhere else."""
-from collections.abc import Collection, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 
 from ...design.catalogue import Catalogue
@@ -32,7 +32,7 @@ def anchor(who: Sequence[PersonId], placed: Collection[PersonId]) -> PersonId | 
 
 
 def guests(catalogue: Catalogue, facts: Facts, who: Sequence[PersonId], spot: str,
-           next_to: PersonId | None) -> dict[PersonId, Stand]:
+           next_to: PersonId | None, own: Mapping[PersonId, Facts] = {}) -> dict[PersonId, Stand]:
     """Those of `who` who can be drawn, in its order: at `spot`, or next to `next_to`."""
     records = [s for s in catalogue.screens if s.kind == "people"]
     poses = [s for s in catalogue.screens if s.kind == "poses"]
@@ -40,7 +40,7 @@ def guests(catalogue: Catalogue, facts: Facts, who: Sequence[PersonId], spot: st
     for person in who:
         if dead(catalogue, facts, person):
             continue
-        got = posed(person, [r for r in records if r.id == person], facts, poses)
+        got = posed(person, [r for r in records if r.id == person], own.get(person, facts), poses)
         if got is not None:
             piece, pose = got
             out[person] = Stand(spot, piece, pose, None if next_to is None else PersonTarget(next_to))
