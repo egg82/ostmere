@@ -278,7 +278,7 @@
 {"id": "card_o_guard.1", "in": "card:o_guard", "seq": 1, "who": "telling", "when": "always", "text": "The gate needs somebody awake behind it all night, and there's one spear. Who has it?", "from": "new"}
 {"id": "card_guard_told", "in": "card:o_guard", "seq": 2, "who": "telling", "when": "always", "text": "Whoever it is eats with everyone else and sleeps through the day.", "from": "new"}
 {"id": "btn_guard_martin", "in": "card:o_guard.martin", "seq": 1, "who": "telling", "when": "always", "text": "Give it to Martin", "from": "new"}
-{"id": "card_guard_martin", "in": "card:o_guard.martin", "seq": 2, "who": "telling", "when": "always", "text": "He's steady at night. He leaves the hearth, and the work there goes about {p}% slower.", "from": "new", "fills": {"p": {"from": "r_guard_hearth", "example": "10"}}}
+{"id": "card_guard_martin", "in": "card:o_guard.martin", "seq": 2, "who": "telling", "when": "always", "text": "He's steady at night. The hearth is a pair of hands short for as long as he does it.", "from": "new"}
 {"id": "btn_guard_john", "in": "card:o_guard.john", "seq": 1, "who": "telling", "when": "always", "text": "Give it to John", "from": "new"}
 {"id": "card_guard_john", "in": "card:o_guard.john", "seq": 2, "who": "telling", "when": "always", "text": "He's never stood a watch. The pack gets away with about {n} more strips of smoked meat each time it comes. Martin stays on the wood.", "from": "new", "fills": {"n": {"from": "r_raid_john less r_raid", "example": "8"}}}
 {"id": "card_guard_to_martin", "in": "card:o_guard.to_martin", "seq": 1, "who": "telling", "when": "spear_with=john", "text": "He starts tonight. John goes back to day work in the morning, and the hearth loses Martin.", "from": "new"}
