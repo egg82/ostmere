@@ -5308,15 +5308,15 @@
    },
    {
     "word": "does_not",
-    "text": "can't {job}"
+    "text": "Can't do: {jobs}"
    },
    {
     "word": "does_slower",
-    "text": "{job} {n}% slower"
+    "text": "{n}% slower: {jobs}"
    },
    {
     "word": "does_faster",
-    "text": "{job} {n}% faster"
+    "text": "{n}% faster: {jobs}"
    },
    {
     "word": "somebody_idle",
