@@ -23,12 +23,12 @@ def _given(workers: tuple[Worker, ...], stay: Hands, shut: Set[CardId]) -> Hands
     """All hands by their plans' shares, but for the `shut` cards, which keep those in `stay`."""
     out: list[tuple[Mapping[CardId, Fraction], ...]] = []
     for worker, kept in zip(workers, stay, strict=True):
-        left, plans = worker.whole, list[Mapping[CardId, Fraction]]()
+        left, plans, pace = worker.whole, list[Mapping[CardId, Fraction]](), worker.paces
         for plan, had in zip(worker.plans, kept, strict=True):
             hands = {c: had.get(c, NONE) for c in plan if c in shut}
-            left = left * total(plan.values()) - total(hands.values())
+            left = left * total(plan.values()) - total(n / pace.get(c, WHOLE) for c, n in hands.items())
             if open_ := total(n for c, n in plan.items() if c not in shut):
-                hands |= {c: left * n / open_ for c, n in plan.items() if c not in shut}
+                hands |= {c: left * n / open_ * pace.get(c, WHOLE) for c, n in plan.items() if c not in shut}
                 left = NONE
             plans.append(hands)
         out.append(tuple(plans))
@@ -38,7 +38,7 @@ def _given(workers: tuple[Worker, ...], stay: Hands, shut: Set[CardId]) -> Hands
 def _placed(workers: tuple[Worker, ...], stay: Hands, shut: Set[CardId], places: Places) -> Hands:
     """The same, and what a card has no place for goes on as well. Each turn fills up another card, and it stays full."""
     hands = _given(workers, stay, shut)
-    while full := {c: places[c] / n for c, n in _by_card(hands).items() if c in places and n > places[c]}:
+    while full := {c: places[c] / n for c, n in _by_card(_time(workers, hands)).items() if c in places and n > places[c]}:
         shut = shut | full.keys()
         hands = _given(workers, _scaled(hands, full), shut)
     return hands
@@ -46,6 +46,11 @@ def _placed(workers: tuple[Worker, ...], stay: Hands, shut: Set[CardId], places:
 
 def _scaled(hands: Hands, by: Mapping[CardId, Fraction]) -> Hands:
     return tuple(tuple({c: n * by.get(c, WHOLE) for c, n in plan.items()} for plan in plans) for plans in hands)
+
+
+def _time(workers: tuple[Worker, ...], hands: Hands) -> Hands:
+    """The time those hands take, which is what a place holds."""
+    return tuple(tuple({c: n / w.paces.get(c, WHOLE) for c, n in plan.items()} for plan in plans) for w, plans in zip(workers, hands, strict=True))
 
 
 def _by_card(hands: Hands) -> dict[CardId, Fraction]:

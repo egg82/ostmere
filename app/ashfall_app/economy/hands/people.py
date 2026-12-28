@@ -17,10 +17,14 @@ from ..placing import split, town_mixes
 from ..placing.on_crew import Crews
 from .line_runs import held_line
 from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
-from .pace import fit
+from .pace import fit, skill_pace
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..stages import finished, under_way
 from ..stores import Town, acts
+
+type Alike = tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...], tuple[tuple[CardId, Fraction], ...]]
+"""Plans, claims and paces."""
+
 
 class Folk(Crews):
     """What each can do at one instant, and which crew has their day."""
@@ -168,9 +172,9 @@ class Folk(Crews):
         others = tuple(sorted(there, key=lambda who: (who == PLAYER, self.town_mix_of.get(who) != town_mixes.FIRST)))
         return parts_of(self.town, there, self.on, {card.id for card in self.open}, self.left, moved, others)
 
-    def quick(self, who: PersonId) -> Fraction:
-        """What the rates on their crew's speed make an hour of theirs worth."""
-        crew, by = self.crew_of.get(who), WHOLE
+    def quick(self, who: PersonId, card: Card | None = None) -> Fraction:
+        """What the rates on their crew's speed make an hour of theirs worth, and on a `card` what its skill adds."""
+        crew, by = self.crew_of.get(who), skill_pace(self.town, who, card) if card else WHOLE
         if crew is None:
             return by
         for effect in self.town.plan.catalogue.speeds:
@@ -199,14 +203,15 @@ def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], froze
 
 def hands_now(town: Town) -> tuple[Worker, ...]:
     """Everybody who works, those who spend their time alike together. Whoever rests for a part of it is there twice."""
-    folk = Folk(town)
-    out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...]], list[tuple[PersonId, Fraction]]] = {}
+    folk, cards = Folk(town), town.plan.catalogue.cards
+    out: dict[Alike, list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
         able = fit(town, who) * folk.quick(who)
         for part, plans, on in folk.times_of(who, off_work(town, who)):
             if able and (plans or on):
-                out.setdefault((tuple(tuple(plan.items()) for plan in plans), on), []).append((who, able * part))
-    return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims), people in out.items())
+                paces = {card: by for plan in plans for card in plan if (by := skill_pace(town, who, cards[card])) != WHOLE}
+                out.setdefault((tuple(tuple(plan.items()) for plan in plans), on, tuple(paces.items())), []).append((who, able * part))
+    return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims, dict(paces)) for (plans, claims, paces), people in out.items())
 
 
 def crews_by(town: Town) -> Mapping[PersonId, CrewId]:
