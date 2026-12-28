@@ -82,7 +82,9 @@ def _stands(hurt: Hurt, said: tuple[PersonId, ...], now: int) -> Hurt | None:
         if hurt.person not in said:
             return replace(hurt, cause=hurt.work, bed_until=min(hurt.bed_until, now), up=True) if hurt.work else None
         return replace(hurt, up=True) if hurt.bed_until <= now and not hurt.up else hurt
-    return None if _over(hurt, now) and not hurt.clears and hurt.person not in said else hurt
+    if _over(hurt, now) and not hurt.clears and hurt.person not in said:
+        return None
+    return replace(hurt, cause=hurt.work) if hurt.up and hurt.work and hurt.person not in said else hurt
 
 
 def up_again(town: Town) -> Economy:
