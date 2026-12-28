@@ -8,8 +8,8 @@ from typing import Any, Literal
 OFTEN: dict[str, float] = {
     # a visit's chance of each, for the random player (`jobs` "random")
     "move": 0.2, "town_mix": 0.1, "write_mix": 0.2, "edit_mix": 0.1, "delete_mix": 0.05, "take_off_mix": 0.05,
-    "write_rule": 0.2, "change_rule": 0.1, "drop_rule": 0.1, "reorder_next": 0.15, "take_off_next": 0.15,
-    "tend": 0.5,
+    "write_rule": 0.1, "change_rule": 0.1, "drop_rule": 0.2, "reorder_next": 0.15, "take_off_next": 0.15,
+    "tend": 0.8,
     # how long the player stays away: minutes, one and a half to two and a half days, else 1 to 14 hours
     "short_away": 0.15, "long_away": 0.1,
     # the chance that a time away is checked for told times, and for one advance against the same time in steps
