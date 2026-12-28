@@ -42,6 +42,7 @@ const after = (ctx: ScreenContext, { view, day }: Shown): string => afterJob(ctx
 /** What Next's row says: whose round the entry before the rules goes after, else that Next is what runs once the hands are free, or nothing. */
 export function nextSays(ctx: ScreenContext, seen: Shown): string {
   const job = seen.view.queued.map(afterRound).find((name) => name !== null);
+  if (dayHurt(ctx, seen.view, seen.day)) return "";
   return job !== undefined ? ctx.word("rule_after", { job: job! }) : turn(seen) === "next" ? after(ctx, seen) : "";
 }
 
@@ -56,11 +57,12 @@ function heldSaid(ctx: ScreenContext, seen: Shown, n: number): string {
   if (first !== n) return behind(first);
   const tapped = day.owner === view.days[0]!.owner ? view.queued.flatMap((r, i) => (i !== view.queued_on && afterRound(r) !== null && "name" in r ? [r.name] : [])) : [];
   const job = tapped[0] ?? jobInHand(view, day);
-  return job === undefined ? "" : ctx.word("rule_after", { job });
+  return job === undefined || dayHurt(ctx, view, day) ? "" : ctx.word("rule_after", { job });
 }
 
 /** Of the rule that is on where claims or other lines fill the day (SC75): after the claim that ends, and else it can't run. */
-function claimedSaid(ctx: ScreenContext, day: Wire["Day"]): string {
+function claimedSaid(ctx: ScreenContext, view: View, day: Wire["Day"]): string {
+  if (dayHurt(ctx, view, day)) return "";
   const job = day.claims.find((c) => c.ends)?.name;
   return job ? ctx.word("rule_after", { job }) : ctx.word("rule_passed");
 }
@@ -69,7 +71,7 @@ function claimedSaid(ctx: ScreenContext, day: Wire["Day"]): string {
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
   if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
-  if (day.rule_on === n) return !noMixOn(day) ? onSaid(ctx, seen, rule) : day.mix_has === 0 && day.crew_has === null ? claimedSaid(ctx, day) : "";
+  if (day.rule_on === n) return !noMixOn(day) ? onSaid(ctx, seen, rule) : day.mix_has === 0 && day.crew_has === null ? claimedSaid(ctx, view, day) : "";
   if (day.background_on.includes(n)) return onSaid(ctx, seen, rule);   // its background job runs by it, and another may have the hands
   if (day.passed.includes(n)) return cantRun(ctx, view, rule);
   // behind a rule that has the hands, otherwise waits whether or not Next goes before it

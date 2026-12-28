@@ -62,7 +62,7 @@ export function stateOf(ctx: ScreenContext, now: Editing): string {
   if (day.running === mix.mix) return down ? "" : [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");
   if (other === mix) return down ? "" : ctx.word("rule_on");
   const rule = ruleAhead(day);
-  if (rule !== null && day.active === mix.mix) return afterRule(ctx, rule);
+  if (rule !== null && day.active === mix.mix) return down ? "" : afterRule(ctx, rule);
   return other && !down ? ctx.word("mix_on_now", { mix: other.name }) : "";
 }
 

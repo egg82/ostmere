@@ -27,8 +27,9 @@ export const jobInHand = (view: View, day: View["days"][number]): string | undef
   view.cards.find((c) => c.card === holding(view, day))?.name ?? (day === view.days[0] ? hoursOn(view)?.name : undefined);
 
 /** What a mix says while a job has the hands, which is never that it is on (SC78): the rule's number where a rule has them (1023), else
- *  the job's name. */
+ *  the job's name. Nothing in a hurt day. */
 export const afterJob = (ctx: ScreenContext, view: View, day: View["days"][number]): string => {
+  if (dayHurt(ctx, view, day)) return "";
   const rule = ruleAhead(day);
   if (rule !== null) return afterRule(ctx, rule);
   return ctx.word("rule_after", { job: jobInHand(view, day) ?? "\u2014" });
@@ -227,8 +228,8 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       side.classList.toggle("glow", mix.retired !== null);
       const rule = ruleAhead(day), behind = chosen && !runs && day !== undefined && rule !== null;   // a rule runs another mix
       const notes = [
-        ...(stopped ? [] : held ? [afterJob(ctx, view, day), ...(runs && rule === null ? byRule(ctx, day) : [])] : runs && !off && !down ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
-        ...(behind ? (stopped || held ? [] : [afterRule(ctx, rule)]) : chosen && !runs && day?.running ? [ctx.word("rule_else")] : []),
+        ...(stopped || down ? [] : held ? [afterJob(ctx, view, day), ...(runs && rule === null ? byRule(ctx, day) : [])] : runs && !off ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
+        ...(behind ? (stopped || held || down ? [] : [afterRule(ctx, rule)]) : chosen && !runs && day?.running ? [ctx.word("rule_else")] : []),
         ...(drafts.has(id) ? [ctx.word("draft")] : []),
         ...view.days.filter((d) => d.owner !== owner && d.active === id).map((d) => d.name),
       ].join(", ");
