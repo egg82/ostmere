@@ -72,7 +72,6 @@
 @media (hover: hover) {
   .work-card > .card-tap:hover { --edge: var(--ink-dim); }
   .work-card > .card-queue:hover { box-shadow: var(--drop), inset 0 0 0 1px var(--ink-dim); }
-  .work-card.hands > .card-tap:hover { background: var(--raise); }
 }
 /* large text: too few letters to a line for the time beside them */
 @container (max-width: 17em) {
