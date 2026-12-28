@@ -41,9 +41,9 @@ export abstract class MixSends {
     this.notice.hidden = this.notice.textContent === "";
   }
 
-  protected async save(forAll = false): Promise<void> {
+  protected async save(copy = false): Promise<void> {
     if (!this.now) return;
-    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.saving(forAll), { owner } = this;
+    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.saving(copy), { owner } = this;
     await this.send(doing, from, () => {
       if (unsaved) this.back(doing);
       else if (doing[0]?.kind === "save_own") this.now?.picked.set(owner, doing[0].mix);

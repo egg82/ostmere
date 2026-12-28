@@ -92,7 +92,7 @@ export class MixPage extends MixSends implements Screen {
     this.foot = mixFoot(ctx, {
       rules: () => { ctx.goTo({ page: "rules", id: this.owner }); }, more: () => { this.ask("more"); },
       add: () => { this.adding = !this.adding; this.short = null; this.redraw(); },
-      undo: () => { if (this.now?.draft.steps.length) this.edit(undone); else this.who.takeBack(this.owner); }, save: () => { if (this.retry) this.retry(); else void this.save(); }, saveAll: () => { void this.save(true); },
+      undo: () => { if (this.now?.draft.steps.length) this.edit(undone); else this.who.takeBack(this.owner); }, save: () => { if (this.retry) this.retry(); else void this.save(); }, copy: () => { if (this.retry) this.retry(); else void this.save(true); },
     });
     this.sheet = askSheet(ctx, {
       rename: (name) => { void this.rename(name); }, saveNew: (name) => { void this.saveAs(name).then(() => { if (!this.asking) this.foot.more.focus(); }); }, drop: () => { this.ask("delete"); },
@@ -282,16 +282,17 @@ export class MixPage extends MixSends implements Screen {
     this.tiles.draw(view, shows);
     this.who.draw(view, madeFor(day.owner) === null ? now.town : null, { day, parts: draft.now });
     const unanswered = this.retry !== null;
-    const save = unanswered || now.saving().length > 0 && !elsewhere, two = save && now.shared;
-    const mine = day.owner === view.days[0]?.owner ? ctx.word("save_mine") : ctx.word("save_theirs", { who: day.name });
+    const save = unanswered || now.saving().length > 0 && !elsewhere;
+    // a copy that got no answer is asked again by the button that sent it
+    const copying = unanswered && this.unanswered?.kind === "save_own", copy = save && (copying || !unanswered && now.shared);
     this.foot.draw({
       rules: rulesOpen(view) && madeFor(day.owner) === null, more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
-      undo: draft.steps.length > 0 || this.who.moved(day.owner), save, saving: this.saving, says: two ? mine : ctx.word("save"), all: two && !unanswered,
+      undo: draft.steps.length > 0 || this.who.moved(day.owner), save: save && !copying, copy, saving: this.saving, retrying: unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
     if (this.node.isConnected) ctx.visited.day = { owner: this.owner, mix: mix.mix, from: this.from, made: this.made };
     this.sheet.draw(this.asking && now.asked(this.asking, this.forecast.after), unanswered, this.asking ? this.said.textContent : "");
-    if (unanswered && !this.asking) noAnswer(ctx, this.said, this.foot.save);
+    if (unanswered && !this.asking) noAnswer(ctx, this.said, copying ? this.foot.copy : this.foot.save);
     this.said.hidden = this.asking !== null || this.said.textContent === "";
   }
 }
