@@ -126,6 +126,7 @@
 {"field": "for", "phrase": "road's carrier", "kind": "event", "ids": ["game:placed"]}
 {"field": "for", "phrase": "road_lamp", "kind": "measured", "ids": ["game:road_lamps"]}
 {"field": "for", "phrase": "root", "kind": "store", "ids": ["roots"]}
+{"field": "for", "phrase": "root dug", "kind": "store", "ids": ["roots"]}
 {"field": "for", "phrase": "row", "kind": "card", "ids": ["i-2/fill_rack", "i-3/refill_rack"]}
 {"field": "for", "phrase": "run", "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "for", "phrase": "run west", "kind": "card", "ids": ["iii-8/trade_run"]}
@@ -673,7 +674,8 @@
 {"field": "scope", "phrase": "boiling water", "kind": "when", "ids": ["water_clean"]}
 {"field": "scope", "phrase": "both cold roads", "kind": "when", "ids": ["anybody_up"]}
 {"field": "scope", "phrase": "bowls", "kind": "store", "ids": ["meals"]}
-{"field": "scope", "phrase": "breakfast", "kind": "card", "ids": ["i-1/cook_pot"]}
+{"field": "scope", "phrase": "cook_pot", "kind": "card", "ids": ["i-1/cook_pot"]}
+{"field": "scope", "phrase": "dig_roots", "kind": "card", "ids": ["i-1/dig_roots"]}
 {"field": "scope", "phrase": "broken stone", "kind": "none", "ids": []}
 {"field": "scope", "phrase": "brush sections, each Drift", "kind": "state", "ids": ["laid_bundles"]}
 {"field": "scope", "phrase": "building", "kind": "skill", "ids": ["building"]}
