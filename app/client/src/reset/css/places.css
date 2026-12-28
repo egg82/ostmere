@@ -46,7 +46,7 @@
 .day-places .person-place:has(> .bent) { flex-wrap: wrap; align-content: center; }
 /* what differs for somebody at a place, under its name, on a person's page and a town mix's (mixes/bent.ts) */
 .bent { flex-basis: 100%; display: block; font-size: var(--t-meta); line-height: 1.4; font-weight: 400; color: var(--ink); overflow-wrap: anywhere; }
-.bent-job { display: block; }
+.bent-line { display: block; }
 .mt-bent { padding: 0 .65rem .4rem; }
 .bent[hidden], .mt-bent[hidden] { display: none; }
 .person-stays { margin: .8rem 0 0; color: var(--ink-dim); }
