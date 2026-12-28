@@ -97,8 +97,7 @@
 .decided-top[aria-expanded="true"]::after { margin-top: .2rem; transform: rotate(225deg); }
 @media (hover: hover) { .decided-top:hover { background: var(--press); } }
 .decided-top:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }   /* its words reach its edges */
-.decided-question { grid-column: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink-hi); }
-.decided-top[aria-expanded="true"] > .decided-question { white-space: normal; }
+.decided-question { grid-column: 1; min-width: 0; overflow-wrap: break-word; color: var(--ink-hi); }
 .decided-top[aria-expanded="true"] > .decided-question > span { display: block; }
 .decided-answer { grid-column: 1; font-weight: 500; }
 .decided-answer[hidden], .decided-open[hidden] { display: none; }

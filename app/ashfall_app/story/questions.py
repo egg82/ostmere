@@ -153,6 +153,11 @@ def can_change(work: Working, question: Question) -> bool:
     return bool(question.changes) and question.id not in work.story.asked and work.settled(question) and work.facts.holds(question.until)
 
 
+def changeable(work: Working, question: Question) -> bool:
+    """It can be changed, and to something that can be picked now: until then it has no row (SC85)."""
+    return can_change(work, question) and any(c.can for c in choices(work, question))
+
+
 def given(work: Working, question: Question) -> Answer | None:
     """The answer that stands, of a question that has been given one and isn't asked again now."""
     was = work.story.answered.get(question.id)
@@ -167,7 +172,7 @@ def given(work: Working, question: Question) -> Answer | None:
 def shown(work: Working) -> tuple[Shown, ...]:
     """Every question on screen and every answer that can be changed, as the catalogue has them."""
     return tuple(Shown(q, work.story.asked.get(q.id), choices(work, q)) for q in work.catalogue.questions.values()
-                 if q.id in work.story.asked and not held_back(work.story, q.id) or can_change(work, q))
+                 if q.id in work.story.asked and not held_back(work.story, q.id) or changeable(work, q))
 
 
 def choices(work: Working, question: Question) -> tuple[Choice, ...]:
