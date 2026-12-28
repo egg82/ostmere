@@ -19,6 +19,7 @@ from .on_crew import Crews
 
 DAY = 2 * NIGHTFALL
 _SHORT: Same[Mapping[CardId, Effect]] = Same()
+_RESTING: Same[frozenset[PersonId]] = Same(alike=lambda was, now: was[0] is now[0] and was[1] is now[1])
 
 
 def short(catalogue: Catalogue) -> Mapping[CardId, Effect]:
@@ -63,7 +64,11 @@ def begun(town: Town, card: Card, started: Economy) -> Economy:
 
 
 def resting(town: Town) -> frozenset[PersonId]:
-    """Whoever has their crew's day off now."""
+    """Whoever has their crew's day off now. Kept for the town: it is asked of each person in it, and the crews take working out."""
+    return _RESTING.of((town, town.facts.stands), lambda: _resting(town))
+
+
+def _resting(town: Town) -> frozenset[PersonId]:
     out = set[PersonId]()
     for name in short(town.plan.catalogue):
         state = town.economy.cards.get(name)
