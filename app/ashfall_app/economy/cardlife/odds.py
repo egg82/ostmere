@@ -38,7 +38,7 @@ class Odds:
 
 def built(effect: Effect) -> bool:
     """A rate on odds that acts. The rest wait in economy/owners.py."""
-    return WORST in effect.reaches or effect.each == (MARKED,) or _betters(effect) or _theirs(effect)
+    return WORST in effect.reaches or effect.each == (MARKED,) or _betters(effect) or _theirs(effect) or _named(effect)
 
 
 def _betters(effect: Effect) -> bool:
@@ -53,6 +53,12 @@ def _theirs(effect: Effect) -> bool:
     named = all(isinstance(t, PersonTarget) and t.person != PLAYER for t in effect.reaches)
     cards = bool(effect.within) and all(isinstance(t, CardTarget) for t in effect.within)
     return effect.op is Do.ADD and effect.unit == "percent_points" and not effect.each and named and cards
+
+
+def _named(effect: Effect) -> bool:
+    """Points off the good outcome of every card while whoever a choice of who names is in the party (ii-2/r_mark)."""
+    states = bool(effect.within) and effect.reaches == effect.within and all(isinstance(t, StateTarget) for t in effect.within)
+    return effect.op is Do.TAKE and effect.unit == "percent_points" and not effect.each and states
 
 
 def _in_it(town: Town, card: Card, party: tuple[PersonId, ...], effect: Effect) -> bool:
@@ -144,6 +150,8 @@ def _points(town: Town, card: Card, party: tuple[PersonId, ...], rates: list[Eff
                 out += effect.amount * marked
             elif CardTarget(card.id) in effect.reaches or _theirs(effect) and _in_it(town, card, party, effect):
                 out += effect.amount
+            elif _named(effect) and any(town.facts.value((Fact.STATE, t.state)) in party for t in effect.reaches if isinstance(t, StateTarget)):
+                out -= effect.amount
     return out / 100
 
 
