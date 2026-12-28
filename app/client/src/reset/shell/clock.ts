@@ -27,7 +27,14 @@ export function ticking(seconds: number): string {
   return [long ? short(whole / 24, "day") : short(whole, "hour"), ...(rest > 0 ? [short(rest, long ? "hour" : "minute")] : [])].join(" ");
 }
 
-/** How long a job lasts before it is begun: one unit where that is true, as "40 minutes" or "2 hours", else its two largest, as `ticking` writes them (869). */
+/** A length as a tile says it, and the head and the strip (SC23): short, as "45s", "5m", "6m 15s", "1h 15m" or "2d 3h", and never
+ * "5m 0s", since nothing counts it down. What counts down is `counted`; words are for the opened card and a sentence: `lasting`. */
+export function tileTime(seconds: number): string {
+  const s = Math.ceil(seconds);
+  return s >= 60 && s < 3600 && s % 60 === 0 ? said(s / 60, "minute", "narrow") : ticking(s);
+}
+
+/** How long a job lasts, as the opened card and a sentence say it: one unit where that is true, as "40 minutes" or "2 hours", else its two largest, as `ticking` writes them (869). */
 export function lasting(seconds: number): string {
   const s = Math.ceil(seconds);
   if (seconds < 60) return span(seconds);
