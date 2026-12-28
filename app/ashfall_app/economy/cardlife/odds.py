@@ -9,7 +9,7 @@ from ...design.cards import ByCrew, Card
 from ...design.conditions import Atom, Fact, Facts, Name, Op, Value
 from ...design.effects import CardTarget, Do, Effect, Event, Measured, On, PersonTarget, StateTarget
 from ...design.evaluate import first, reads
-from ...design.ids import PLAYER, OutcomeId, PersonId, StateId
+from ...design.ids import PLAYER, WALK_ALONE, alone, OutcomeId, PersonId, StateId
 from ...engine.core.ids import CardId, SkillId
 from ..skills.tops import NEW, reach
 from ..stores import Town, acts
@@ -56,8 +56,8 @@ def _theirs(effect: Effect) -> bool:
 
 def _alone(effect: Effect) -> bool:
     """Points onto the good outcome of the cards it is within while the player is the only one of the party (ii-7/r_dog_guard)."""
-    alone = effect.scope == "walk_alone" and effect.reaches == (PersonTarget(PLAYER),)
-    return effect.op is Do.ADD and effect.unit == "percent_points" and not effect.each and alone
+    on_player = effect.scope == WALK_ALONE and effect.reaches == (PersonTarget(PLAYER),)
+    return effect.op is Do.ADD and effect.unit == "percent_points" and not effect.each and on_player
 
 
 def _named(effect: Effect) -> bool:
@@ -154,7 +154,7 @@ def _points(town: Town, card: Card, party: tuple[PersonId, ...], rates: list[Eff
             if effect.each == (MARKED,):
                 out += effect.amount * marked
             elif (CardTarget(card.id) in effect.reaches or _theirs(effect) and _in_it(town, card, party, effect)
-                  or _alone(effect) and party == (PLAYER,) and CardTarget(card.id) in effect.within):
+                  or _alone(effect) and alone(party) and CardTarget(card.id) in effect.within):
                 out += effect.amount
             elif _named(effect) and any(town.facts.value((Fact.STATE, t.state)) in party for t in effect.reaches if isinstance(t, StateTarget)):
                 out -= effect.amount

@@ -5,12 +5,13 @@ from it in whole units, then what multiplies or divides it, and last the shares,
 `takes` is for each item made, so a rate on what an hour makes moves what it takes as well. One that is `per: used` is of each thing as
 it is used or made: the card takes what it did, and gives more or less for it."""
 from collections.abc import Iterable, Mapping
+from dataclasses import replace
 from fractions import Fraction
 
 from ...design.cards import Card, Standing
 from ...design.catalogue import Catalogue
 from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget
-from ...design.ids import EffectId, PlaceId
+from ...design.ids import WALK_ALONE, EffectId, PlaceId
 from ...engine.core.ids import CardId, StoreId
 
 type Figures = Mapping[StoreId, Fraction]
@@ -61,15 +62,18 @@ ANY_STORE = StoreTarget(StoreId("loads"))
 
 
 def by_pay(effects: Iterable[Effect], cards: Iterable[Card]) -> Mapping[EffectId, tuple[Effect, ...]]:
-    """What multiplies a pay each time its card finishes, by the pay: what comes with the card, of the pay's own store, and what is
-    on the card itself, which is of all that it pays."""
+    """What changes a pay each time its card finishes, by the pay: what multiplies it, of what comes with the card, of the pay's own
+    store, and of what is on the card itself, which is of all that it pays; and what is added to a walk made alone, which
+    keeps that walk as its only `each`."""
     times = [e for e in effects if e.on is On.YIELD and e.op is Do.TIMES and e.unit is None]
+    added = [e for e in effects if e.on is On.YIELD and e.op is Do.ADD and e.scope == WALK_ALONE and e.per is Per.EACH]
     out: dict[EffectId, tuple[Effect, ...]] = {}
     for card in cards:
         at = CardTarget(card.id)
         for pay, _ in card.pays:
-            if on := tuple(e for e in times if e.per is Per.EACH and at in e.each and {*pay.reaches, ANY_STORE} & set(e.reaches)
-                           or e.per is Per.STANDING and at in e.reaches):
+            on = tuple(e for e in times if e.per is Per.EACH and at in e.each and {*pay.reaches, ANY_STORE} & set(e.reaches)
+                       or e.per is Per.STANDING and at in e.reaches)
+            if on := (*(replace(e, each=(at,)) for e in added if at in e.each), *on):
                 out[pay.id] = on
     return out
 
