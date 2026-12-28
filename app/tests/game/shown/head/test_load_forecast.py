@@ -1,11 +1,13 @@
 """A time is said of a store, or of a goal for it, only if the store is there before its rate is known to end, as at the end of a lying load
-(953). What a rule's loads take is in the figure of the store they take from."""
+(953). So does a need that is about to come, of the stores that hands work. What a rule's loads take is in the figure of the store they take
+from."""
 from dataclasses import replace
 
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER
+from ashfall_app.economy.needs.town import LEFT
 from ashfall_app.economy.state import AmountMark, Day, OnStore, StoreShare, TapRule
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -59,6 +61,15 @@ def test_a_time_that_a_load_ends_short_of_is_not_said_and_one_before_it_is(cutti
     near = idle(loaded(holding(cutting, "dry_wood", room - 0.25), made))
     store = dry(near, made)
     assert store.fills_at is not None and lands(near, made)[10_000] == store.fills_at
+
+
+def test_a_need_about_to_come_ends_the_time_of_a_store_that_hands_work_and_no_other(cutting: Save, made: Catalogue) -> None:
+    def tired(save: Save) -> Save:
+        return replace(save, economy=replace(save.economy, tallies={**save.economy.tallies, f"{LEFT}tired": 5}))
+
+    gathered, burned = loaded(cutting, made), dry(cutting, made).empties_at
+    assert row(view(gathered, made), "damp_wood").fills_at is not None and row(view(tired(gathered), made), "damp_wood").fills_at is None
+    assert burned is not None and dry(tired(cutting), made).empties_at == burned, "only the fire moves it"
 
 
 def test_with_a_rule_the_load_s_wood_is_net_of_what_the_next_takes(cutting: Save, made: Catalogue) -> None:
