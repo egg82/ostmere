@@ -88,6 +88,12 @@ def _now(town: TownNumbers, ref: Ref) -> Answer:
     return _figure(an_hour(_standing(town, ref), tuple(e for e in at.plan.on_card.get(card.id, ()) if acts_now(at, e)))[1], ref)
 
 
+def _makes(town: TownNumbers, ref: Ref) -> Answer:
+    """An hour, at the card's own pace."""
+    hourly = there(dict(_standing(town, ref).makes).get(StoreId(ref.parts[1])), ref)
+    return hourly * paced(town.card(ref), town.facts, town.at.town.plan.paced)
+
+
 def _out(town: TownNumbers, ref: Ref) -> Answer:
     card = town.card(ref)
     return with_rates(town.at.town, card, base(card, town.facts)) / paced(card, town.facts, town.at.town.plan.paced) / HOUR
@@ -159,7 +165,7 @@ KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
     "there": lambda town, ref: Fraction(base(town.card(ref), town.facts), HOUR),
     "slots": lambda town, ref: Fraction(there(first(_party(town.card(ref), ref).slots, town.facts.holds), ref)),
     "least": lambda town, ref: Fraction(_party(town.card(ref), ref).least),
-    "makes": lambda town, ref: _figure(dict(_standing(town, ref).makes), ref),
+    "makes": _makes,
     "uses": lambda town, ref: _figure(dict(_standing(town, ref).takes), ref),
     "by_itself": lambda town, ref: there(_standing(town, ref).by_itself, ref),
     "store": lambda town, ref: Fraction(amount_in(town.at.town.economy, StoreId(ref.parts[0])), QUANTITY_SCALE),
