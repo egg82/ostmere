@@ -14,7 +14,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "work_empty", "start", "stop", "hours", "many/hours",
              "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "hands_busy", "hands_left", "no_answer", "try_again", "goes_on_here", "asked_by_many",
              "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody", "and_others", "and_others_one", "only_others", "only_others_one",
-             "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "hurt_open", "full_day", "meals", "many/meals",
+             "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "hurt_open", "hurt_short", "full_day", "meals", "many/meals",
              "save", "save_new", "copy_use", "copy_use_tip", "add", "undo", "share_evenly", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
              "makes_none", "your_day", "day_of", "day_of_crew", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
              "store_empty", "drain_fed", "drain_low", "drain_out", "drain_eating", "full", "laid_by", "retired", "retired_heir", "ran_out", "ran_out_all", "away_home", "picked_next", "picked_hours", "picked_row", "picked_gone", "stopped_edit", "stopped_add", "stopped_save", "heading/stores", "heading/people", "more", "less",

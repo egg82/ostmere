@@ -108,7 +108,7 @@ export class TownsTile {
       const pic = face(ctx.art, this.id, p.face, p.name, idle);
       pic.classList.toggle("hurt-mark", hurt);
       const nodes: Node[] = [pic, el("span", "person-name", p.name)];
-      if (hurt) nodes.push(el("span", "person-hurt", ctx.word("hurt_open")));
+      if (hurt) nodes.push(el("span", "person-hurt", ctx.word("hurt_short")));
       if (idle) nodes.push(el("span", "person-idle", ctx.word("idle")));
       if (split.length > 0) {
         const at = el("span", mix?.retired ? "person-mix stopped" : "person-mix");
