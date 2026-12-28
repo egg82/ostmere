@@ -28,6 +28,7 @@ from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ...screen import StoreView
 from ..desk import Desk
+from .turning import turning
 
 
 def _added_up(named: tuple[tuple[str | None, int], ...], whole: int) -> tuple[tuple[str | None, int], ...]:
@@ -119,8 +120,11 @@ def lost_share(d: Desk, store: StoreId) -> Fraction:
 
 
 def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
-    """The second at which what moves the store now is known to end. None: nothing says it ends."""
-    return known_end(d, at, (line for line in at.table.lines if line.store == store))
+    """The second at which what moves the store now is known to end, or to change with the jobs. None: nothing says it does."""
+    if (found := d.turning.get(id(at))) is None:
+        found = d.turning[id(at)] = at, turning(at)
+    ends = (known_end(d, at, (line for line in at.table.lines if line.store == store)), found[1].get(store))
+    return min((end for end in ends if end is not None), default=None)
 
 
 def known_end(d: Desk, at: Instant, lines: Iterable[Line]) -> int | None:
