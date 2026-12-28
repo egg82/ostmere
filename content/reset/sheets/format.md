@@ -28,7 +28,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `beside`, `page`, `leads`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture`, `reached`, `became` |
 | `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `seats`, `art` |
-| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
+| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `rows`, `door`, `box`, `during`, `instead` |
 | `maps.jsonl` | one sheet of the drawn map | `id`, `title`, `when`, `drawn`, `shows`, `marks`, `names`, `ground`, `lamps`, `rim`, `rim_from`, `why` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit`, `by` |
@@ -430,7 +430,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `views` on a picture is how much of it is shown: a list of `{"when", "size"}`, the first that holds, the last `always`. Each is its top left corner, in pixels, and it only ever grows. What stands past the view isn't drawn.
 - `ash` on a picture is the condition under which there can be ash in its air and on its ground. A picture without it has none. `ash` on the state `season` says how much is in the air in each season, as so many times what falls in the opening.
 - `ash_over` on a picture that is partly indoors is the part with open air: a list of left, top, right and bottom. Without it, all of the picture has.
-- `at` on a spot is the foot of whoever stands there, and its first place where it has a `row`. `box` is the ground it covers: left, top, right and bottom. A thing stands on the middle of the `box`'s bottom edge, or on `at` where there is no `box`. A drawing with a foot of its own stands on that: one of several in a `box`, or a small thing in a long one.
+- `at` on a spot is the foot of whoever stands there, and its first place where it has a `row`. `rows` breaks a long `row`: after `of` places the next one starts under the first, `step` further on. `box` is the ground it covers: left, top, right and bottom. A thing stands on the middle of the `box`'s bottom edge, or on `at` where there is no `box`. A drawing with a foot of its own stands on that: one of several in a `box`, or a small thing in a long one.
 - `spot`, in a person's `day` and `night` and on a scene record, is where they stand. It may be a list of `{"when", "spot"}`, first match first.
   `during` on a spot is a note for whoever draws the picture, and no condition: a spot can always be used, and a person's or a scene record's own `when` says who or what is there.
   `before` on a `day` or a `night` is for what stays as it was: `{"spot": "night", "pose": "day"}`, either or both, says which side to read it from in the next of that person's records down whose `when` holds.
@@ -508,7 +508,7 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
   - `choice`: its answer sets the later state `to`, by `values`, which gives for each of its values the one that `to` gets.
   - `state`: it stays as it is set. `count`: it is set to `amount`.
   - `store`: what it holds goes into the store `to`. `share`: its share of every mix goes to the card `to`.
-  - `card`: its finished stages stay. With `to`, a rule on it goes on under that card, and a load that is under way is that card's. `build`: it ends, what it took of the stores in `back` is given back, and `leaves` is set if there was any. With `"stands": true` that is only for one that isn't finished: a finished one stays and gives nothing back.
+  - `card`: its finished stages stay. `build`: it ends, what it took of the stores in `back` is given back, and `leaves` is set if there was any. With `"stands": true` that is only for one that isn't finished: a finished one stays and gives nothing back.
   - `outlives`: the card, rate or scene record goes on until `until`, which may name a later sheet's records. `to` is the card that follows it, if one does.
     A scene record isn't drawn while its `until` holds, and is drawn again if it stops holding. `!always` is for one that stands for good.
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.

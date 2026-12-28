@@ -10,7 +10,7 @@ from ..design.catalogue import Catalogue
 from ..design.compile.heaps import on_heap
 from ..design.conditions import ALWAYS, Fact
 from ..design.effects import CardTarget, Effect, On, Per, StateTarget
-from ..design.ids import EffectId
+from ..design.ids import WALK_ALONE, EffectId, alone
 from ..design.records import Move
 from ..design.scenes.moves import Held, comes_to
 from ..design.until_change.same import Same
@@ -137,11 +137,21 @@ def _firing(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     by = Fraction(1)
     for other in town.plan.on_pay.get(effect.id, ()):
         holds = ATE + effect.id in town.economy.tallies if other.id == COOKED else acts(_as_paid(town, other), other)
+        holds = holds and (other.scope != WALK_ALONE or _walked_alone(town, other))
         by *= other.amount if holds and isinstance(other.amount, Fraction) else 1
     found = _left_of_load(town, effect, tuple((store, n * by) for store, n in amounts(town, effect)))
     if pool := drawn_from(town.plan.catalogue, effect.id):  # EN112: what the card says, or what it may still take.
         return tuple((store, min(n, Fraction(open_to(pool, effect, town.economy.tallies), QUANTITY_SCALE))) for store, n in found)
     return found
+
+
+def _walked_alone(town: Town, rate: Effect) -> bool:
+    """The walk it is on (`by_pay` leaves it that one) is out with the player alone, or was the last time."""
+    walk = rate.each[0]
+    assert isinstance(walk, CardTarget)
+    state = town.economy.cards.get(walk.card)
+    trip = state and (state.trip or state.last_trip)
+    return bool(trip) and alone((*trip.people, *trip.along))
 
 
 def _left_of_load(town: Town, pay: Effect, found: tuple[tuple[StoreId, Fraction], ...]) -> tuple[tuple[StoreId, Fraction], ...]:
