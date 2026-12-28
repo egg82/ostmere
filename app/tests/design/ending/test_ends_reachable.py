@@ -8,7 +8,7 @@ from ashfall_app.design.compile.leads import line_leads
 from ashfall_app.design.parse import parse
 
 STRETCHES = tuple(f"i-{n}" for n in range(1, 8))
-NO_GOAL_LEADS_TO = {"walk_edge", "field_track", "fill_rack", "spear", "stand_wolves", "wall_gap", "wall_stream",
+NO_GOAL_LEADS_TO = {"fill_rack", "spear", "stand_wolves", "wall_gap", "wall_stream",
                     "wall_ridge", "dig_cellar", "hall"}
 """Known gaps, for design to close (issue 1054). The set may only shrink."""
 

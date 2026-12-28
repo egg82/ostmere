@@ -101,9 +101,9 @@
 {"id": "journal.5", "in": "journal", "seq": 5, "who": "journal", "when": "seen:K4", "text": "The old track goes to a field. Somebody used to keep those rows very straight. All I brought back was a ploughshare.", "from": "old:j_track_end_first", "silent": true, "mark": "mud"}
 {"id": "journal.6", "in": "journal", "seq": 6, "who": "journal", "when": "seen:B5", "text": "The ground is warm, and it isn't the fire that's doing it. We all sat on it. I keep thinking about the stream.", "from": "old:j_b5_first", "silent": true}
 {"id": "journal.7", "in": "journal", "seq": 7, "who": "journal", "when": "o_bank=left", "text": "Lucy banked one side of the hearth and Martin banked the other, and it went out in the middle. They'd both asked me whose way to do it.", "from": "new", "silent": true}
-{"id": "goal.1", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:K1", "text": "Walk round the edge of the camp.", "from": "new"}
+{"id": "goal.1", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:K1", "text": "Walk round the edge of the camp.", "from": "new", "leads": {"card": "walk_edge"}}
 {"id": "goal.1.2", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_stay", "text": "Tell Martin where he can sleep.", "from": "new"}
-{"id": "goal.1.3", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:K2", "text": "Follow the old track out of the gap.", "from": "new"}
+{"id": "goal.1.3", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:K2", "text": "Follow the old track out of the gap.", "from": "new", "leads": {"card": "field_track"}}
 {"id": "goal.1.4", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_bank", "text": "Choose how to bank the hearth for the night.", "from": "new"}
 {"id": "goal.1.5", "in": "goal", "seq": 1, "who": "telling", "when": "!done:clay_hearth", "text": "Build the clay hearth. Layers done: {n} of 3.", "from": "new", "fills": {"n": "stage:clay_hearth"}}
 {"id": "goal.1.6", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B5", "text": "See the hearth through its first night.", "from": "new"}
