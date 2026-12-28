@@ -9,8 +9,8 @@ export type Store = Wire["Store"];
 /** How long what a store holds lasts, and the shape drawn before it. */
 export interface Lasts { text: string; shape: "full" | "empty" | "falling" | "rising" }
 
-/** What the page writes for a store's rate: how its amount moves, and what carts take of it a load at a time. */
-export const rateOf = (s: Store): number => s.now!.rate + s.carted;
+/** What the page writes for a store's rate: how its amount moves, and what carts take of it a load at a time. One that nobody has counted has none. */
+export const rateOf = (s: Store): number => (s.now?.rate ?? 0) + s.carted;
 
 /** Any rate of a store, with its sign (shell/amounts.ts rounds it). Each is rounded by itself, so a list need not add up. */
 export function writeRate(rate: number): string {

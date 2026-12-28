@@ -1,5 +1,7 @@
 // A town mix's own part of the page (SC72): everybody the player can move, as tiles to switch on and off, and the moves to take back.
 import { el, keyed, setText } from "../../../ui/dom";
+import { bentSaid, drawBent, savedParts } from "../bent";
+import type { Part } from "../shares";
 import { face } from "../../scene/face";
 import type { Action } from "../../shell/actions";
 import type { ScreenContext, View } from "../../shell/screen";
@@ -39,8 +41,8 @@ export function withNew(view: View, owner: string, name: string): View {
 
 export interface TownPart {
   readonly node: HTMLElement;
-  /** Null: the day open is no town mix. */
-  draw(view: View, day: Day | null): void;
+  /** `day` is null where the day open is no town mix. `open`: the day in the editor and what its mix has there, saved or not. */
+  draw(view: View, day: Day | null, open?: { day: Day; parts: readonly Part[] }): void;
   /** There is a move to take back on this one. */
   moved(owner: string): boolean;
   takeBack(owner: string): void;
@@ -52,10 +54,29 @@ function personTile(id: string, press: (id: string) => void) {
   const li = el("li", "could-go"), tap = el("button", "candidate"), words = el("span", "person-words"), name = el("span", "person-name");
   tap.type = "button";
   tap.dataset["who"] = id;
-  words.append(name);
+  const bent = el("span", "bent");
+  words.append(name, bent);
   tap.addEventListener("click", () => { press(id); });
   li.append(tap);
-  return { node: li, tap, words, name };
+  return { node: li, tap, words, name, bent };
+}
+
+/** Somebody who isn't moved yet, on the mix that is being made for them: what of its jobs differs (SC41). */
+function newcomer(ctx: ScreenContext) {
+  const node = el("div", "mt-bent"), name = el("span", "person-name"), bent = el("span", "bent");
+  node.append(name, bent);
+  /** False: there is nothing to say. */
+  function draw(view: View, open: { day: Day; parts: readonly Part[] } | undefined): boolean {
+    const made = open ? madeFor(open.day.owner) : null;
+    const who = open && view.people.find((p) => p.person === (made ?? open.day.person ?? open.day.owner));
+    const moves = who && who.can_go.length > 0 && (made !== null || open.day.kind !== "town_mix" && who.in_group?.kind !== "own_mix");
+    const lines = moves ? bentSaid(ctx, view, who, made === null ? open.day.owner : firstTown(view)!.owner, open.parts) : [];
+    if (moves) setText(name, who.name);
+    drawBent(bent, lines);
+    node.hidden = lines.length === 0;
+    return !node.hidden;
+  }
+  return { node, draw };
 }
 
 /** `send` calls `done` once the move is made, and ends when nothing more will come of it. */
@@ -64,7 +85,8 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
   const back = new Map<string, Move[]>();
   let now: { view: View; day: Day } | null = null;
   let tiles = new Map<string, ReturnType<typeof personTile>>();
-  node.append(title, list);
+  const one = newcomer(ctx);
+  node.append(title, list, one.node);
 
   const waiting: { id: string; owner: string }[] = [];
 
@@ -105,9 +127,12 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
 
   return {
     node,
-    draw: (view, day) => {
-      node.hidden = day === null;
+    draw: (view, day, open) => {
+      const alone = one.draw(view, day ? undefined : open);
+      node.hidden = day === null && !alone;
+      title.hidden = list.hidden = day === null;
       if (!day) return;
+      const parts = open?.parts ?? savedParts(view, day.running ?? day.active);
       now = { view, day };
       setText(title, ctx.word("heading/who_is_on"));
       const people = view.people.filter((p) => p.can_go.length > 0);
@@ -116,6 +141,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
         const t = tiles.get(p.person)!;
         if (!t.tap.firstChild) t.tap.append(el("span", "person-box"), face(ctx.art, p.person, p.face, p.name), t.words);
         setText(t.name, p.name);
+        drawBent(t.bent, bentSaid(ctx, view, p, day.owner, parts));
         const on = p.in_group?.owner === day.owner;
         t.tap.setAttribute("aria-pressed", String(on));
         t.tap.setAttribute("aria-disabled", String(on && day.owner === firstTown(view)!.owner));

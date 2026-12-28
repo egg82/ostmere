@@ -5,7 +5,7 @@ from ...design.effects import CardTarget
 from ...design.ids import EffectId, PersonId
 from ...economy.hands.days import waits_of
 from ...economy.saying.mix_names import names_of
-from ...economy.state import CardShare, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
+from ...economy.state import CardShare, NeedIs, OnStore, QueuedMix, QueuedRun, QueuedTap, SeasonIs, SkillAt, TapRule
 from ...engine.core.ids import CardId, StoreId
 from ..drawn import GroupKind, PersonView
 from ..screen import EATING, BillView, ClaimView, RaidView, SkillView, StoreView
@@ -40,7 +40,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     shared = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare) and p.card in d.catalogue.cards}
     of_cards = {c.card for c in cards} | {e.card for e in ended if e.card is not None} | shared | set(greyed) | {CardId(k) for s in stores for k in _rows_of(s)} | {
         c for s in stores for c in s.made_by} | {r.card for day in days for r in day.rules if isinstance(r, TapRule)} | {
-        e.card for e in d.save.economy.orders.queue if not isinstance(e, QueuedMix) and e.card in d.catalogue.cards}
+        e.card for e in d.save.economy.orders.queue if isinstance(e, QueuedTap | QueuedRun) and e.card in d.catalogue.cards}
     of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | _rows(cards) | {
         s for q in questions for a in q.answers for s, _, _ in a.cost} | {s for r in refusals for s, _ in r.short} | {
         s for day in days for _, s, _ in day.full} | {s for day in days for _, why in day.line_waits for s, _ in why.short} | {

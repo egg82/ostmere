@@ -5,6 +5,7 @@ import { stoppedSaid } from "../says";
 import { heldAt, itemsHeld, itemsStored } from "../../shell/amounts";
 import { partOpen } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
+import { hoursOn } from "../../work/facts";
 import { emptied, noMixOn, percent } from "../facts";
 import { afterJob } from "../list/list";
 import { capOf, ruleMarks, untouched } from "./level";
@@ -26,7 +27,7 @@ const onRun = ({ queued, queued_on }: View): boolean => queued_on !== null && qu
 function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
   // Next, and a run of it, are the player's alone
   const own = day.owner === view.days[0]?.owner;
-  if (day.job === null || day.rule_on !== null || (own && onRun(view))) return null;
+  if (day.job === null && !(own && hoursOn(view)) || day.rule_on !== null || (own && onRun(view))) return null;
   const rule = day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
   if (!own) return rule ?? "otherwise";
   return rule ?? (view.queued_can && waitingIn(view) > 0 ? "next" : "otherwise");

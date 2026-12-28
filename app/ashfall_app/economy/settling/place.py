@@ -8,7 +8,8 @@ from ..hands.cut_in import add_first, begin, tap_it
 from ..hands.days import placed
 from ..hands.heads import away, tappable
 from ..hands.line_runs import tapped
-from ..state import Day, Economy, QueuedMix, QueuedRun
+from ..hands.claims import going
+from ..state import Day, Economy, QueuedRun, QueuedTap
 from ..stages import started_once, takes_hands, under_way
 from ..stores import Town
 from .finishing import kept_on, next_ruled, ruled_card, ruled_round
@@ -17,12 +18,12 @@ from .finishing import kept_on, next_ruled, ruled_card, ruled_round
 def goes_first(town: Town, called: Callable[[Town], Economy]) -> Economy:
     """The entry that has the place starts once the hands are free. One that can't start yet keeps it, and the rule goes on."""
     economy, queue = town.economy, town.economy.orders.queue
-    if (n := placed(queue)) is None or isinstance(entry := queue[n], QueuedMix):
+    if (n := placed(queue)) is None or not isinstance(entry := queue[n], QueuedTap | QueuedRun):
         return economy
     others, card = (*queue[:n], *queue[n + 1:]), town.plan.catalogue.cards[entry.card]
     if entry.rule_first and ruled_card(economy) is not None:
         return replace(economy, orders=replace(economy.orders, queue=(*queue[:n], replace(entry, rule_first=False), *queue[n + 1:])))
-    if _starting(town) or economy.days.get(PLAYER, Day(None)).tap is not None or all_day(town) or town.cant_start(town, entry) or away(town, card):
+    if _starting(town) or going(economy) or economy.days.get(PLAYER, Day(None)).tap is not None or all_day(town) or town.cant_start(town, entry) or away(town, card):
         return economy
     if (line := ruled_round(economy)) is not None and (kept := kept_on(town, line)) != economy:
         return kept

@@ -11,11 +11,12 @@ from ...design.ids import PLAYER, CrewId, EffectId, PersonId
 from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
+from ..cardlife.stage_steps import notch, steps
 from ..nights.lamps import waits_for_oil
 from ..settling.counts import counted_for
 from ..shares import NONE, WHOLE, Part, Worker
 from ..stages import goes_on
-from ..state import Claim, Economy
+from ..state import Claim, Economy, QueuedHours
 from ..stores import Town, acts, number_of
 from .hours import A_DAY, hours, hours_a_day
 
@@ -42,8 +43,9 @@ def parts_of(town: Town, here: tuple[PersonId, ...], crews: Crews, open_: Set[Ca
                      and goes_on(town.plan.catalogue.cards[t.card])), None)
         for person in who:
             _take(out, person, Part(effect.id, n / A_DAY / len(who), card))
+    on = going(town.economy)
     for at, claim in enumerate(town.economy.claims):
-        if claim.done_at is None and not waits_for_oil(town.economy, claim):
+        if claim.done_at is None and not waits_for_oil(town.economy, claim) and (not answers_hours(claim) or on and of_entry(claim, on)):
             for person in _owing(claim, here, crews):
                 _take(out, person, Part(claim.source, WHOLE, None, at), waits=True)
     return out
@@ -141,6 +143,43 @@ def on_owed(workers: tuple[Worker, ...]) -> Mapping[int, Fraction]:
 def left_of(claim: Claim) -> int:
     """Thousandths of a hand-second, which is what spans.moved makes of hands."""
     return claim.whole * RATE_SCALE - claim.work.start_value
+
+
+def answers_hours(claim: Claim) -> bool:
+    """Hours that an answer costs. They are worked only as an entry of Next has a step under way (SC81)."""
+    return claim.who == PLAYER and bool(claim.words)
+
+
+def of_entry(claim: Claim, entry: QueuedHours) -> bool:
+    return (claim.source, claim.work.start) == (entry.source, entry.since)
+
+
+def claim_of(economy: Economy, entry: QueuedHours) -> Claim | None:
+    """The claim that the entry works, while some of it is owed."""
+    return next((c for c in economy.claims if c.done_at is None and of_entry(c, entry)), None)
+
+
+def going(economy: Economy) -> QueuedHours | None:
+    """The entry of an answer's hours whose step is under way."""
+    return next((e for e in economy.orders.queue if isinstance(e, QueuedHours) and e.to is not None), None)
+
+
+def unlisted_hours(economy: Economy) -> tuple[QueuedHours, ...]:
+    """An entry for each claim of an answer's hours that Next doesn't have."""
+    there = [e for e in economy.orders.queue if isinstance(e, QueuedHours)]
+    return tuple(QueuedHours(c.source, c.work.start) for c in economy.claims
+                 if answers_hours(c) and c.done_at is None and not any(of_entry(c, e) for e in there))
+
+
+def step_to(claim: Claim) -> int:
+    """Where the step ends that is begun now. The hours have the steps of a stage of that many (SC23)."""
+    return notch(claim.whole * RATE_SCALE, steps(Fraction(claim.whole, HOUR)), claim.work.start_value)
+
+
+def left_now(economy: Economy, claim: Claim) -> int:
+    """What the hands on it do before something changes: all that is left, or the rest of its step."""
+    on = going(economy)
+    return min(left_of(claim), on.to - claim.work.start_value) if on and on.to is not None and of_entry(claim, on) else left_of(claim)
 
 
 def worked(claim: Claim, hands: int, awaiting: Container[EffectId], to: int) -> Claim | None:

@@ -55,7 +55,8 @@ def bar_of(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId)
         return None
     on = [(worker, n) for worker in workers for p, n in worker.people if p == who]
     able = sum((n for _, n in on), NONE) or able
-    lines = dict.fromkeys((c for worker, _ in on for plan in worker.plans for c in plan), NONE) | {c: n / able for c, n in table.each.get(who, {}).items()}
+    pace = {c: by for worker, _ in on for c, by in worker.paces.items()}
+    lines = dict.fromkeys((c for worker, _ in on for plan in worker.plans for c in plan), NONE) | {c: n / pace.get(c, WHOLE) / able for c, n in table.each.get(who, {}).items()}
     claims = list[Claimed]()
     for part in (replace(part, of_day=part.of_day * n / able) for worker, n in on for part in worker.claims):
         gets = part.of_day if part.card is None else min(part.of_day, lines.get(part.card, NONE))

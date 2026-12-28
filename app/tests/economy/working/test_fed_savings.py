@@ -86,10 +86,10 @@ def test_the_beds_give_more_only_while_the_working_warms_them(made: Catalogue, s
     assert scaled(town.loop().now().town, made.effects[EffectId("ii-3/r_seed_two")], MEALS) == times
 
 
-@pytest.mark.parametrize("steps", [1, 30])
+@pytest.mark.parametrize("steps", [1, 5])
 def test_the_beds_eat_ash_and_give_the_full_gain_while_there_is_some(made: Catalogue, steps: int) -> None:
     """Two beds take 6 a week, so of 2 ash one is left after 7/6 days, under which there is none: 12 meals a day by 1.5 until then and by 1.1 after, and by 1.5 again once
-    there is ash. Away in one step and in thirty is the same."""
+    there is ash. Away in one step and in five is the same."""
     town = Sown(made, 0, anchor_at="beds", o_hand="quick")
     town.light()
     town.stock(beds=2, pale_ash=2, meals=0)

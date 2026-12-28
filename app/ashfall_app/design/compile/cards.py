@@ -3,7 +3,7 @@ from collections.abc import Callable, Iterable, Mapping
 from fractions import Fraction
 
 from ...engine.core.ids import CardId, OfferId, SkillId, StoreId
-from ..cards import (Again, BillLine, ByCrew, ByParty, Card, Crew, Due, EachSeason, Mark, Member, Outcome, SaysLeft, Setting, Standing)
+from ..cards import (Again, Bent, BillLine, ByCrew, ByParty, Card, Crew, Due, EachSeason, Mark, Member, Outcome, SaysLeft, Setting, Standing)
 from ..conditions import ALWAYS, Case, Cases, Condition, Not, Value
 from ..effects import CardTarget, CrewTarget, Do, Effect, On, Per, PersonTarget, StateTarget, StoreTarget, Target, Who
 from ..ids import PLAYER, BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
@@ -251,3 +251,31 @@ class Cards:
                         read_sets(unpaid.get("sets", {})), tuple(self.act(i) for i in off),
                         tuple(EffectId(self.named(i)) for i in on),
                         tuple(StateId(s) for s in holds), again, tuple(CardId(self.named(i)) for i in r.get("after", ())))
+
+
+def abilities_of(src: Source, roster: Mapping[PersonId, object], cards: Iterable[Card],
+                 effects: Iterable[Effect]) -> dict[PersonId, Cases[Bent]]:
+    """Each person's rows, those with a `when` first: one that holds stands in place of the one without."""
+    skills = {case.value for card in cards for case in card.skill}
+    pacing = tuple(e for e in effects if e.on in (On.SPEED, On.YIELD))
+    found: dict[PersonId, list[Case[Bent]]] = {}
+
+    def row(_: str, r: Json) -> None:
+        who = PersonId(r["person"])
+        if who not in roster:
+            raise ValueError("no such person")
+        cant, slow, good = (tuple(SkillId(s) for s in r[key]) for key in ("cant", "slow", "good"))
+        each = [*set(cant), *set(slow), *set(good)]
+        if unknown := sorted(set(each) - skills):
+            raise ValueError(f"no card has the skill {', '.join(unknown)}")
+        if twice := sorted({s for s in each if each.count(s) > 1}):
+            raise ValueError(f"{', '.join(twice)} is in two of `cant`, `slow` and `good`")
+        rows = found.setdefault(who, [])
+        when = src.when(r.get("when"))
+        if when == ALWAYS and any(case.when == ALWAYS for case in rows):
+            raise ValueError("a second row needs a `when`")
+        named = tuple(e.id for e in pacing if PersonTarget(who) in (*e.reaches, *e.within))
+        rows.insert(sum(case.when != ALWAYS for case in rows) if when != ALWAYS else len(rows), Case(when, Bent(cant, slow, good, named)))
+
+    list(src.each("abilities", row))
+    return {who: tuple(rows) for who, rows in found.items()}

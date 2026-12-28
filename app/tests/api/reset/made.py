@@ -69,7 +69,7 @@ def mix(parts: int, retired: d.Retired | None = None) -> d.Mix:
 
 def people(count: int) -> list[p.Person]:
     kept = {1: "In bed until Thursday, with a paint tin's dent in one foot.", 2: "Out at the quay until tomorrow."}
-    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", stands_idle=False, short_jobs=[], in_group=None, can_go=[], crews_to_go=[], stays=None, in_crew=Thing(id=f"g{i % 4}", name=f"Painters, table {i % 4 + 1}"),
+    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", stands_idle=False, short_jobs=[], in_group=None, can_go=[], crews_to_go=[], stays=None, bent=[], in_crew=Thing(id=f"g{i % 4}", name=f"Painters, table {i % 4 + 1}"),
                      at_place=QUAY if i == 2 else TOWN, doing=None if i % 3 == 0 else f"{t.name}: mixing red paint by the back shed", job_name=None if i % 3 == 0 else "mixing red paint by the back shed", kept=kept.get(i), card=None)
             for i, t in enumerate(PEOPLE[:count])]
 

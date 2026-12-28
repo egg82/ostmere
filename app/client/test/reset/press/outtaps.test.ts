@@ -50,7 +50,7 @@ async function slow(change: (v: View) => View = still) {
     p, answer,
     all: async (): Promise<void> => { for (let i = 0; i < 6; i++) await answer(); },
     queues: () => asked.map((a) => (a.action.kind === "set_queue" ? a.action.queue : a.action)),
-    asked, left: (): Entry[] => now.queued.map(entryOf), view: (): View => now,
+    asked, left: (): Entry[] => now.queued.flatMap((r) => entryOf(r) ?? []), view: (): View => now,
   };
 }
 

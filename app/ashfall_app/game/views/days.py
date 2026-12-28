@@ -9,6 +9,17 @@ from ..actions import Refusal
 
 
 @dataclass(frozen=True)
+class Progress:
+    """What is done of a bar's work at `since` and how fast it goes on, in thousandths of a second of one person's work."""
+
+    since: int
+    done_ms: int
+    gain_ms: int
+    """A second. 0: it stands."""
+    whole_ms: int
+
+
+@dataclass(frozen=True)
 class ClaimView:
     source: EffectId | CardId
     share_bp: int

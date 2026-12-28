@@ -18,7 +18,7 @@ const p = await page(["thirty_cards"], (s) => {
   s.act = async (request) => { sent.push(request.action); return { kind: "view", view } as Wire["Shown"]; };
 });
 
-assert.equal(row(p, "x0").querySelector(".card-foot")!.textContent, "40 minutes");
+assert.equal(row(p, "x0").querySelector(".card-foot")!.textContent, "40m");
 await tap(p, "x0");
 await tap(p, "x1");
 assert.deepEqual(sent, ["x0", "x1"].map((card) => ({ kind: "send", card, person_ids: [] })));

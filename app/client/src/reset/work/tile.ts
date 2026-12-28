@@ -2,11 +2,12 @@
 import type { Wire } from "../../api/reset";
 import { el, setText } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
+import { shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { given, taken } from "../head/moves";
 import { lasts } from "../head/rates";
 import { itemsRate, underWritten } from "../shell/amounts";
-import { counted, lasting, span } from "../shell/clock";
+import { counted, tileTime } from "../shell/clock";
 import { reasons } from "../shell/refusal";
 import { keptNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
@@ -30,14 +31,11 @@ export function statesOf(view: View, card: Card, can: boolean, next: boolean): R
   return { running, ready: can, busy: taken && !next, unready: flat && !taken };
 }
 
-/** The player's mix has the hands on this line. */
-const mixOn = (card: Card): boolean => card.queue_as === "run" && card.progress !== null;
-
-/** The hue of its line in the running mix, as the mix's own row has it. */
+/** The hue of the line of the player's running mix that has this job, as the mix's own row has it. A stopped mix has none. */
 export function mixHue(view: View, card: Card): string | null {
-  if (!mixOn(card)) return null;
-  const on = view.days.flatMap((d) => view.mixes.find((m) => m.mix === d.running)?.parts ?? []);
-  const i = on.findIndex((p) => p.kind === "card" && p.card === card.card);
+  const on = view.mixes.find((m) => m.mix === view.days[0]?.running);
+  if (!on || on.retired !== null) return null;
+  const i = on.parts.findIndex((p) => (p.kind === "card" ? p.card === card.card : p.kind === "mix" && shareIn(view.mixes, p.mix, card.card) > 0));
   return i < 0 ? null : hueOf(i);
 }
 
@@ -77,7 +75,7 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
   // the need that was met has gone: its mark stands with what else is asked for, and by itself the card's own says it
   if (changes.has("need_met") && shown.length > 0) shown.push(changed(ctx, "need_met"));
   // under what it waits for, and never one of those that are counted off past four
-  if (card.goes_at !== null) shown.push(el("span", "card-need", ctx.word("goes_in", { t: span(card.goes_at - ctx.now()) })));
+  if (card.goes_at !== null) shown.push(el("span", "card-need", ctx.word("goes_in", { t: counted(card.goes_at - ctx.now()) })));
   return [...rows, ...shown];
 }
 
@@ -153,12 +151,12 @@ export const fullFor = (ctx: ScreenContext, card: Card, made: Made): boolean => 
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
   const step = stepLeft(ctx, card);
   if (step !== null) return step;
-  if (card.tap_takes !== null) return lasting(card.tap_takes);
+  if (card.tap_takes !== null) return tileTime(card.tap_takes);
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
   if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;
   const ends = endsOf(card);
   if (ends !== null) return counted(ends - ctx.now());
-  return card.work > 0 ? lasting(card.work) : "";
+  return card.work > 0 ? tileTime(card.work) : "";
 }
 
 /** The row's time, in `time` within `foot`, and before it a plus where a tap of the row would put the job in Next (SC23): `toNext`

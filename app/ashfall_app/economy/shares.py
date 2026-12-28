@@ -82,6 +82,8 @@ class Worker:
     a plan leaves of the whole is idle."""
     claims: tuple[Part, ...] = ()
     """What goes before all of `plans`, which come to no more than these leave."""
+    paces: Mapping[CardId, Fraction] = field(default_factory=dict[CardId, Fraction])
+    """What an hour of theirs on a card is worth, where that isn't one hand-hour. Plans and places are of their time, hands of its worth."""
 
     @cached_property
     def whole(self) -> Fraction:

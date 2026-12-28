@@ -28,6 +28,8 @@ class Answer(Wire):
     """How things stand now, for a question that can be changed or is asked again."""
     picks_job: bool
     """It picks a job, which goes to the top of Next (SC81)."""
+    hours_next: bool
+    """It costs hours of the player's own, which go to the top of Next. Hours that others owe don't (SC81)."""
 
 
 class Question(Wire):

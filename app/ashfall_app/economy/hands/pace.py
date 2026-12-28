@@ -4,17 +4,46 @@ at the speed it had at its start")."""
 from dataclasses import replace
 from fractions import Fraction
 
+from ...design.cards import Bent, Card
 from ...design.conditions import Fact
-from ...design.effects import Do, Effect, PersonTarget, StateTarget
+from ...design.effects import CardTarget, Do, Effect, PersonTarget, SkillTarget, StateTarget, StoreTarget
+from ...design.evaluate import first
 from ...design.ids import PLAYER, PersonId
 from ..cardlife.hurts import in_bed
 from ..needs.felt import pace, slowing
 from ..needs.town import at_pace, slower
 from ..state import Day, Economy
-from ..shares import NONE
+from ..shares import NONE, WHOLE
 from ..stores import Town, acts
 from .hours import A_DAY
 from .mixes import runs
+
+
+SLOWER, FASTER = Fraction(3, 4), Fraction(5, 4)
+"""Of the usual pace, on a card of a skill that somebody is `slow` or `good` at (format.md, `abilities.jsonl`)."""
+
+
+def abilities(town: Town, who: PersonId) -> Bent | None:
+    """Their row that holds now."""
+    return first(town.plan.catalogue.abilities.get(who, ()), town.facts.holds)
+
+
+def cannot(town: Town, who: PersonId, card: Card) -> bool:
+    of = abilities(town, who)
+    return of is not None and first(card.skill, town.facts.holds) in of.cant
+
+
+def skill_pace(town: Town, who: PersonId, card: Card) -> Fraction:
+    """What an hour of theirs on the card is worth beside the usual, by its skill. A rate that names them on the job stands in its place."""
+    of = abilities(town, who)
+    skill = first(card.skill, town.facts.holds) if of else None
+    if of is None or skill is None or skill not in of.slow and skill not in of.good:
+        return WHOLE
+    job = {CardTarget(card.id), SkillTarget(skill), *(StoreTarget(store) for store, _ in (card.standing.makes if card.standing else ()))}
+    named = (town.plan.catalogue.effects[rate] for rate in of.named)
+    if any(job.intersection((*rate.reaches, *rate.within)) and acts(town, rate) for rate in named):
+        return WHOLE
+    return SLOWER if skill in of.slow else FASTER
 
 
 def player_pace(town: Town) -> Fraction:

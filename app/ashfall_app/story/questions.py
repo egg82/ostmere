@@ -122,7 +122,8 @@ def answer(work: Working, question: Question, choice: AnswerId) -> Settled:
         now = Answered(choice, reply, work.now if was is None else was.at, True, was is not None and was.asked_again)
     work.put(picked.answer.sets, _answered(work.story, question.id, now), ((Fact.OPEN, question.id),))
     lines = _reply(work, f"{question.id}={choice}") if on_screen is not None else _reply(work, f"{question.id}>{choice}", once=True)
-    return Settled(lines, (*picked.cost, *_given(work, picked.answer.gives)))
+    charged = () if picked.answer.claimed_by else picked.cost   # a rate takes it
+    return Settled(lines, (*charged, *_given(work, picked.answer.gives)))
 
 
 def _answered(story: Story, question: OfferId, now: Answered) -> Story:

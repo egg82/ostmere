@@ -1,5 +1,5 @@
 """Mixes, rules, claims and the bill, from the view to the wire."""
-from ...economy.state import QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, StoreAt, StoreShare, TapRule, Until, Waits
+from ...economy.state import QueuedHours, QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, StoreAt, StoreShare, TapRule, Until, Waits
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, ClaimView, DayBar
@@ -67,7 +67,7 @@ def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:
     return days.MixRule(kind="mix", when=_when(n, r.when), and_when=also, mix=r.mix)
 
 
-def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
+def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow | rows.HoursRow:
     lacks = priced(n, ((s, need, have) for s, have, need in r.lacks), r.laid)
     held = n.words[r.held.line] if r.held and r.held.line else None
     after = n.thing(Named.CARD, r.after) if r.after else None
@@ -77,6 +77,9 @@ def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
             return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, answered=r.entry.answered, lacks=lacks, kept_stores=kept, held=held, all_day=r.all_day, left_s=r.left_s)
         case QueuedRun(card, done):
             return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, left_s=r.left_s, times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, lacks=lacks, kept_stores=kept, held=held)
+        case QueuedHours(source):
+            assert (bar := n.progress(r.bar)) is not None
+            return rows.HoursRow(kind="hours", source=source, name=r.name, done_work=r.done, work=r.work, progress=bar, steps=r.steps, step_ends_at=r.ends)
         case QueuedMix(mix, until):
             return rows.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until), cant_start=r.waits, job=r.job, lacks=lacks, held=held)
 

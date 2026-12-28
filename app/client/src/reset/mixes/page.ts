@@ -283,7 +283,7 @@ export class MixPage extends MixSends implements Screen {
     const adding = this.adding ??= now.unsaved && kept(draft.now).length === 0 && (now.town === null || now.picked.get(this.owner) === "");
     const shows = this.short === null ? adding ? offers : null : makersOf(view, this.short, day).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
     this.tiles.draw(view, shows);
-    this.plan.draw(view, day.owner === view.days[0]?.owner); this.who.draw(view, madeFor(day.owner) === null ? now.town : null);
+    this.plan.draw(view, day.owner === view.days[0]?.owner); this.who.draw(view, madeFor(day.owner) === null ? now.town : null, { day, parts: draft.now });
     const unanswered = this.retry !== null;
     const save = unanswered || now.saving().length > 0 && !elsewhere, two = save && now.shared;
     const mine = day.owner === view.days[0]?.owner ? ctx.word("save_mine") : ctx.word("save_theirs", { who: day.name });

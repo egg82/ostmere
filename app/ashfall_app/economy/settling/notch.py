@@ -1,6 +1,5 @@
 """The step of a build that the player's hands are on: a tap, an entry of Next or a rule gives them to it as far as the next notch of its
 bar (SC23). Everybody's hands bring that nearer, and the hands are free there."""
-import math
 from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
@@ -9,7 +8,7 @@ from ...design.cards import Card
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
-from ..cardlife.stage_steps import steps
+from ..cardlife.stage_steps import notch, steps
 from ..cards import state_of, work_of
 from ..hands.days import begun, credited, one_off
 from ..stages import started_once, takes_hands, under_way
@@ -18,8 +17,6 @@ from ..stores import Town
 from .spans import reaches
 
 HOUR = 3600
-LEAST = Fraction(1, 10)
-"""Under so much of a step left to a notch, the hands go on to the one after."""
 
 
 def steps_of(town: Town, card: Card) -> int | None:
@@ -36,10 +33,7 @@ def next_notch(town: Town, card: Card) -> int | None:
     if (count := steps_of(town, card)) is None:
         return None
     whole, state = work_of(town, card), state_of(town.economy, card.id)
-    step = Fraction(whole, count)
-    done = state.work.start_value if state.work else state.given
-    n = math.floor(done / step) + 1
-    return min(whole, math.ceil(step * (n + (step * n - done < step * LEAST))))
+    return notch(whole, count, state.work.start_value if state.work else state.given)
 
 
 def ends(economy: Economy, card: CardId) -> int | None:

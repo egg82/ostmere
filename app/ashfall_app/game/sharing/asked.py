@@ -83,7 +83,7 @@ def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
 
 def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refusal:
     queue = action.queue
-    if len(queue) - sum(not isinstance(entry, QueuedMix) and (entry.before_rules or isinstance(entry, QueuedTap) and entry.answered) for entry in town.economy.orders.queue) > MOST_QUEUED:
+    if len(queue) - sum(isinstance(entry, QueuedTap | QueuedRun) and (entry.before_rules or isinstance(entry, QueuedTap) and entry.answered) for entry in town.economy.orders.queue) > MOST_QUEUED:
         return Refusal(Why.QUEUE_FULL)
     for entry in added(map(_uncounted, queue), map(_uncounted, town.economy.orders.queue)):
         if isinstance(entry, QueuedTap | QueuedRun):
@@ -91,7 +91,7 @@ def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | 
                 return Refusal(why)
             if (queues_as(catalogue.cards[entry.card], town.facts) is Queueing.RUN) is not isinstance(entry, QueuedRun) or _shut(town, entry.card, PLAYER):
                 return Refusal(Why.BAD_SHAPE)
-        elif not has(town, entry.mix):
+        elif not isinstance(entry, QueuedMix) or not has(town, entry.mix):
             return Refusal(Why.GONE)
         elif not until_fits(town, entry.until):
             return Refusal(Why.BAD_SHAPE)

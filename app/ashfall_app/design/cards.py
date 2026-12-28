@@ -205,6 +205,17 @@ class Card:
 
 
 @dataclass(frozen=True)
+class Bent:
+    """What a person can't do, does slower and does faster, by a card's skill (format.md, `abilities.jsonl`)."""
+
+    cant: tuple[SkillId, ...]
+    slow: tuple[SkillId, ...]
+    good: tuple[SkillId, ...]
+    named: tuple[EffectId, ...] = ()
+    """The rates that name the person on a job. Where one acts on a card, the pace isn't added to it."""
+
+
+@dataclass(frozen=True)
 class Crew:
     """One record. A crew is the first that holds, the latest stretch's first."""
 

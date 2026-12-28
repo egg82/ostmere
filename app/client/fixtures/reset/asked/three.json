@@ -73,7 +73,8 @@
       "work_one": null,
       "blocked": null,
       "stands": false,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      },
      {
       "answer": "a2",
@@ -113,7 +114,8 @@
        "unfelt": null
       },
       "stands": false,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      },
      {
       "answer": "a3",
@@ -137,7 +139,8 @@
        "unfelt": null
       },
       "stands": false,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -185,7 +188,8 @@
       "work_one": null,
       "blocked": null,
       "stands": false,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      },
      {
       "answer": "a5",
@@ -210,7 +214,8 @@
       "work_one": null,
       "blocked": null,
       "stands": false,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      },
      {
       "answer": "a6",
@@ -235,7 +240,8 @@
       "work_one": null,
       "blocked": null,
       "stands": false,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -289,7 +295,8 @@
       "work_one": null,
       "blocked": null,
       "stands": true,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      },
      {
       "answer": "a8",
@@ -306,7 +313,8 @@
       "work_one": null,
       "blocked": null,
       "stands": false,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -352,7 +360,8 @@
       "work_one": null,
       "blocked": null,
       "stands": true,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      },
      {
       "answer": "a10",
@@ -378,7 +387,8 @@
       "work_one": null,
       "blocked": null,
       "stands": false,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      }
     ],
     "told": "She'll notice.",
@@ -414,7 +424,8 @@
       "work_one": null,
       "blocked": null,
       "stands": true,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      },
      {
       "answer": "a10",
@@ -440,7 +451,8 @@
       "work_one": null,
       "blocked": null,
       "stands": false,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      }
     ],
     "told": "She'll notice.",
@@ -1312,7 +1324,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p01",
@@ -1335,7 +1348,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p02",
@@ -1358,7 +1372,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p03",
@@ -1381,7 +1396,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    }
   ],
   "places": [
@@ -2264,6 +2280,10 @@
     "text": "It goes to the top of Next, and starts as soon as you have what it takes."
    },
    {
+    "word": "picked_hours",
+    "text": "It goes to the top of Next."
+   },
+   {
     "word": "picked_row",
     "text": "You said you'd do this, so it stays here until it starts."
    },
@@ -2846,6 +2866,18 @@
    {
     "word": "people_find",
     "text": "Search"
+   },
+   {
+    "word": "does_not",
+    "text": "Can't do: {jobs}"
+   },
+   {
+    "word": "does_slower",
+    "text": "{n}% slower: {jobs}"
+   },
+   {
+    "word": "does_faster",
+    "text": "{n}% faster: {jobs}"
    },
    {
     "word": "somebody_idle",

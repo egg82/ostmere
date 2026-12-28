@@ -5,6 +5,8 @@ import { counted, lasting, span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 
 export type Card = Wire["Card"];
+/** What the player's hands can be on: a card, or the hours that an answer costs, which are a row of Next and no tile (SC81). */
+export type Job = Pick<Card, "card" | "name" | "group" | "queue_as" | "hour" | "fill" | "no_room" | "progress" | "steps" | "ready_at" | "step_ends_at" | "back_at" | "nobody_on" | "all_day">;
 type Full = Wire["Waste"];
 const HOUR = 3600;
 
@@ -82,33 +84,33 @@ export function workersOf(view: View, card: string): Wire["Thing"][] {
 }
 
 /** The player's hands on this card, once: where they have got to. Null: they aren't on it. */
-export function runOf(view: View, card: Card): { work: number; done_work: number } | null {
+export function runOf(view: View, card: Pick<Card, "card">): { work: number; done_work: number } | null {
   const row = view.queued_on === null ? undefined : view.queued[view.queued_on];
   return row?.kind === "run" && row.card === card.card ? row : null;
 }
 
 /** The player's own hands are on it, whether a tap, a rule or Next put them there. */
-export const handsOn = (view: View, card: Card): boolean => view.days[0]?.job === card.card || runOf(view, card) !== null;
+export const handsOn = (view: View, card: Pick<Card, "card">): boolean => view.days[0]?.job === card.card || runOf(view, card) !== null;
 
 /** How much of its bar is done at `now`, of one. */
-export const shareDone = (card: Card, now: number): number =>
+export const shareDone = (card: Pick<Card, "progress">, now: number): number =>
   card.progress ? Math.min(1, (card.progress.done_ms + card.progress.gain_ms * Math.max(0, now - card.progress.since)) / card.progress.whole_ms) : 0;
 
 /** When its bar is full at the pace of now. Null: it has none, or it stands. */
-export const barEnds = ({ progress: bar }: Card): number | null => (bar && bar.gain_ms > 0 ? bar.since + Math.ceil((bar.whole_ms - bar.done_ms) / bar.gain_ms) : null);
+export const barEnds = ({ progress: bar }: Pick<Card, "progress">): number | null => (bar && bar.gain_ms > 0 ? bar.since + Math.ceil((bar.whole_ms - bar.done_ms) / bar.gain_ms) : null);
 
 /** When what is under way on it ends, on the story's clock. */
 /** A job that is laid a load at a time (SC24), and whether one lies there now. Nobody's hands are on it, and Next takes none. */
-export const byLoad = (card: Card): boolean => card.queue_as === "load";
+export const byLoad = (card: Pick<Card, "queue_as">): boolean => card.queue_as === "load";
 export const lies = (card: Card): boolean => byLoad(card) && card.fill !== null;
 
-export const endsOf = (card: Card): number | null => card.ready_at ?? barEnds(card);
+export const endsOf = (card: Pick<Card, "ready_at" | "progress">): number | null => card.ready_at ?? barEnds(card);
 
 /** Under a minute the seconds stand alone: they are counted, not guessed. */
 export const leftText = (ctx: ScreenContext, seconds: number): string => (seconds < 60 ? span(seconds) : ctx.word("ready_in", { t: counted(seconds) }));
 
 /** When it ends or its people are back: the later news first, since a job that is out ends when they are back. */
-export function whenText(ctx: ScreenContext, card: Card): string | null {
+export function whenText(ctx: ScreenContext, card: Job): string | null {
   if (card.nobody_on) return ctx.word("nobody_on");
   if (card.back_at !== null) return ctx.word("out_until", { t: counted(card.back_at - ctx.now()) });
   if (card.ready_at !== null) return leftText(ctx, card.ready_at - ctx.now());
@@ -116,10 +118,10 @@ export function whenText(ctx: ScreenContext, card: Card): string | null {
 }
 
 /** How long the step that the hands are on has yet, the time alone. Null: they are on no step. */
-export const stepLeft = (ctx: ScreenContext, card: Card): string | null => (card.step_ends_at === null ? null : counted(card.step_ends_at - ctx.now()));
+export const stepLeft = (ctx: ScreenContext, card: Job): string | null => (card.step_ends_at === null ? null : counted(card.step_ends_at - ctx.now()));
 
 /** As `whenText`, but the time to the end of the step, else of the job, without "About": the head and the strip count it, as the tile does (SC23). */
-export function handsText(ctx: ScreenContext, card: Card): string {
+export function handsText(ctx: ScreenContext, card: Job): string {
   const end = card.ready_at !== null && card.back_at === null && !card.nobody_on ? stepLeft(ctx, card) ?? counted(card.ready_at - ctx.now()) : null;
   return end === null ? whenText(ctx, card) ?? "" : ctx.word("hands_left", { t: end });
 }
@@ -131,17 +133,25 @@ export const inHand = (view: View): Card | undefined => view.cards.find((c) => c
 export const dayJob = (view: View): Card | undefined =>
   view.cards.find((c) => c.card === view.away_on) ?? view.cards.find((c) => c.card === view.days[0]?.job && c.all_day);
 
+/** An answer's hours while a step of them has the hands. Their time is the step's. */
+export function hoursOn(view: View): Job | undefined {
+  const row = view.queued_on === null ? undefined : view.queued[view.queued_on];
+  if (row?.kind !== "hours") return undefined;
+  const { name, progress, steps, step_ends_at } = row;
+  return { card: "", name, group: "under_way", queue_as: null, hour: null, fill: null, no_room: false, progress, steps, ready_at: step_ends_at, step_ends_at, back_at: null, nobody_on: false, all_day: false };
+}
+
 /** The one job that has the player's hands, whoever put them on it. None while a mix has them, a mix of one job too. */
-export const hasHands = (view: View): Card | undefined => dayJob(view) ?? inHand(view);
+export const hasHands = (view: View): Job | undefined => dayJob(view) ?? inHand(view) ?? hoursOn(view);
 
 /** The job that a day's mix comes after: the one in hand, or the one the player is out on. */
-export const holding = (view: View, day: View["days"][number]): string | null => (day === view.days[0] ? view.away_on : null) ?? day.job;
+export const holding = (view: View, day: View["days"][number]): string | null => (day === view.days[0] ? view.away_on ?? hoursOn(view)?.card ?? null : null) ?? day.job;
 
 /** Work is being done on it now. A job in the running mix may wait. */
 export const worked = (view: View, card: Card): boolean => card.ready_at !== null || card.back_at !== null || card.out.length > 0 || handsOn(view, card);
 
 /** A line with no bar is being done: every store that it takes holds something, and the player's own hands are on it, or a mix's that runs while there is room. */
-export const atHour = (view: View, card: Card): boolean => card.hour !== null
+export const atHour = (view: View, card: Pick<Card, "card" | "hour" | "no_room">): boolean => card.hour !== null
   && card.hour.price.every((p) => (p.have_units ?? 0) > 0) && (handsOn(view, card) || (!card.no_room && workersOf(view, card.card).length > 0));
 
 /** It is begun and not done, whether or not anybody is on it now. */

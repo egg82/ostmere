@@ -5,7 +5,7 @@ from fractions import Fraction
 
 import pytest
 
-from ashfall_app.design.cards import ByCrew, ByParty, Card, Crew, Member
+from ashfall_app.design.cards import Bent, ByCrew, ByParty, Card, Crew, Member
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
 from ashfall_app.design.effects import CrewTarget, Do, Effect, On as Acts, Per, PersonTarget
@@ -13,7 +13,7 @@ from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId, StretchId
 from ashfall_app.economy.hands.bar import bar_of
 from ashfall_app.economy.hands.mixes import runs
 from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Economy, Mix, MixRule, MixShare, OnStore, Otherwise, Trip
-from ashfall_app.engine.core.ids import CardId, MixId, StoreId
+from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
 from tests.economy.small import OPEN, Played, card, line, small, there, through, went
@@ -222,3 +222,17 @@ def test_the_share_of_a_finished_job_goes_to_the_others() -> None:
     loop = town(small(cards=(DIG, CUT, job("hut"), POT)), mix("own", dig=3000, cut=1000, hut=4000), days={PLAYER: "own"}, roots=50)
     loop.economy = replace(loop.economy, cards={CardId("hut"): CardState(stage=1)})
     assert on(loop) == {PLAYER: {"dig": Fraction(3, 5), "cut": Fraction(1, 5)}}
+
+
+def test_a_skill_quickens_slows_or_bars_a_person_and_away_is_the_same_as_staying() -> None:
+    """format.md, `abilities.jsonl`."""
+    cards = tuple(replace(c, skill=(Case(ALWAYS, SkillId(c.id)),)) for c in (DIG, CUT, POT))
+    bent = Bent(cant=(SkillId("pot"),), slow=(SkillId("cut"),), good=(SkillId("dig"),))
+    made = replace(small(cards=cards, mouths=1), abilities={ANN: (Case(ALWAYS, bent),)})
+    whole, seen = (town(made, mix("own", dig=4000, cut=4000, pot=2000), days={"m0": "own"}, roots=50) for _ in range(2))
+    assert on(whole) == {"m0": {"dig": Fraction(5, 8), "cut": Fraction(3, 8)}}
+    end = 40 * HOUR + 17
+    for stop in (*range(977, end, 977), end):
+        through(seen, stop)
+    through(whole, end)
+    assert seen.economy == whole.economy

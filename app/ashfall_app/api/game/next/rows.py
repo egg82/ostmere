@@ -1,9 +1,9 @@
-"""The entries of Next on the wire: a tap, a run of a line, or a mix and what ends it."""
+"""The entries of Next on the wire: a tap, a run of a line, a mix and what ends it, or the hours that an answer costs."""
 from typing import Annotated, Literal
 
 from pydantic import Field
 
-from ..base import At, HandSeconds, Id, Price, Share, Thing, Units, Wire, Words
+from ..base import At, HandSeconds, Id, Price, Progress, Share, Thing, Units, Wire, Words
 
 
 class StoreReached(Wire):
@@ -105,4 +105,20 @@ class MixGoal(Wire):
     lands_at: At
 
 
-type QueueRow = Annotated[TapRow | RunRow | MixRow, Field(discriminator="kind")]
+class HoursRow(Wire):
+    """The hours that an answer costs (SC81): it can't be moved or taken out, and it is never sent back."""
+
+    kind: Literal["hours"]
+    source: Id
+    name: Words
+    """The answer's button."""
+    done_work: HandSeconds
+    work: HandSeconds
+    progress: Progress
+    """The bar of all of it."""
+    steps: int
+    step_ends_at: At | None
+    """When the step under way ends. Null: it waits."""
+
+
+type QueueRow = Annotated[TapRow | RunRow | MixRow | HoursRow, Field(discriminator="kind")]
