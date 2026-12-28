@@ -8,9 +8,10 @@ from PIL import Image, ImageDraw, ImageStat
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
 from pieces import build, figures, things   # tools/scene, on the path from the line above
-from pieces.forms import drawn, effects
+from pieces.forms import drawn, effects, frost
 from pieces.palette import RAMPS
 from pieces.recipe import States, states
+from tests.scene.pieces.blank import stones
 
 DRAWN = {name: draw for name, draw in effects.ALL.items() if name != "burning_stick"}
 
@@ -56,7 +57,8 @@ def flashes(made: States, name: str) -> int:
 
 
 @pytest.mark.parametrize("name", sorted(DRAWN))
-def test_a_drawn_effect_loops_without_a_jump_or_a_flash(name: str):
+def test_a_drawn_effect_loops_without_a_jump_or_a_flash(name: str, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(frost.lay, "stones", stones)
     made = DRAWN[name]([])
     assert made and all(img.getchannel("A").getbbox() for img in made.values()), "a state is empty"
     assert loop_faults(made) == []
