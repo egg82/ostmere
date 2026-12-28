@@ -663,6 +663,8 @@
 {"stretch": "iii-6", "from": "r_lamp_glass", "source": "rate:iii-6/r_lamp_glass", "as": "fraction"}
 {"stretch": "iii-6", "from": "r_lamp_glass_pick", "source": "rate:iii-6/r_lamp_glass_pick", "as": "fraction"}
 {"stretch": "iii-6", "from": "r_lens, less one, as a percent", "source": "(rate:iii-6/r_lens - 1) * 100"}
+{"stretch": "iii-6", "from": "r_floor_whole, as a percent faster", "source": "(rate:iii-6/r_floor_whole - 1) * 100"}
+{"stretch": "iii-6", "from": "r_reading_whole, as a percent faster", "source": "(rate:iii-6/r_reading_whole - 1) * 100"}
 {"stretch": "iii-6", "from": "r_moves and r_feed_*", "source": "game:working_moves"}
 {"stretch": "iii-6", "from": "r_moves and r_feed_*, times r_thin_source", "source": "game:working_moves"}
 {"stretch": "iii-6", "from": "r_nets_fish", "source": "rate:iii-6/r_nets_fish"}
