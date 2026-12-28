@@ -94,6 +94,21 @@ def multiplies(by: Effect, effect: Effect, store: StoreId) -> bool:
     return shares_in(by, effect)
 
 
+SICK = frozenset(map(EffectId, ("ii-4/r_sick_two", "ii-4/r_sick_one")))
+"""How many are sick at a time and do no work: that many days, held out of the town's."""
+OPEN_MEALS = EffectId("ii-4/r_open_meals")
+
+
+def by_the_day(effect: Effect) -> Effect:
+    """The sick as the claim on the town's hours that they are, and the meals lost in the open as what multiplies every need of meals."""
+    if effect.id in SICK:
+        return replace(effect, on=On.NEED, per=Per.DAY)
+    if effect.id != OPEN_MEALS:
+        return effect
+    assert isinstance(effect.amount, Fraction)
+    return replace(effect, op=Do.TIMES, unit=None, amount=1 + effect.amount / 100)
+
+
 def her_share_off(effect: Effect) -> Effect:
     """The sheets give the part of what is burned at the post that is Marian's. What the town has of it is the rest."""
     if effect.id != HER_SHARE:
