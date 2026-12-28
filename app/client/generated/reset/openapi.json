@@ -1086,6 +1086,42 @@
         "title": "BeginRequest",
         "type": "object"
       },
+      "Bent": {
+        "additionalProperties": false,
+        "description": "A job that somebody can't do, or does slower or faster than usual (SC41).",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Faster than usual by this much, slower where it is under 0. Null: they can't do it.",
+            "title": "Percent"
+          },
+          "unset": {
+            "description": "The places of the person's `can_go` where it is worked by the part of the day that nothing is set for.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Unset",
+            "type": "array"
+          }
+        },
+        "required": [
+          "card",
+          "percent",
+          "unset"
+        ],
+        "title": "Bent",
+        "type": "object"
+      },
       "Beside": {
         "additionalProperties": false,
         "properties": {
@@ -5771,6 +5807,14 @@
               }
             ],
             "description": "Why they can't be moved. Null: they can, or nothing says why."
+          },
+          "bent": {
+            "description": "For somebody who can be moved, of the jobs on screen.",
+            "items": {
+              "$ref": "#/components/schemas/Bent"
+            },
+            "title": "Bent",
+            "type": "array"
           }
         },
         "required": [
@@ -5788,7 +5832,8 @@
           "in_group",
           "can_go",
           "crews_to_go",
-          "stays"
+          "stays",
+          "bent"
         ],
         "title": "Person",
         "type": "object"

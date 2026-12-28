@@ -77,6 +77,16 @@ class Group(Wire):
     """Null: on a mix of their own, or in a crew that has no name."""
 
 
+class Bent(Wire):
+    """A job that somebody can't do, or does slower or faster than usual (SC41)."""
+
+    card: Id
+    percent: int | None
+    """Faster than usual by this much, slower where it is under 0. Null: they can't do it."""
+    unset: list[Id]
+    """The places of the person's `can_go` where it is worked by the part of the day that nothing is set for."""
+
+
 class Person(Wire):
     """Somebody the player has met."""
 
@@ -107,6 +117,8 @@ class Person(Wire):
     """The crews of `can_go`, each with its name. One that the sheets have no word for isn't here."""
     stays: Words | None
     """Why they can't be moved. Null: they can, or nothing says why."""
+    bent: list[Bent]
+    """For somebody who can be moved, of the jobs on screen."""
 
 
 class Place(Wire):

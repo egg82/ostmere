@@ -6,7 +6,7 @@ from functools import cached_property
 from itertools import groupby
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
-from .cards import BillLine, ByCrew, Card, Crew
+from .cards import Bent, BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value, atoms_of
 from .effects import CardTarget, Do, Effect, On, Per, StateTarget, StoreTarget
 from .parts.worked_out import counted
@@ -87,6 +87,7 @@ class Catalogue:
     awaited: frozenset[CardId] = frozenset()
     """The jobs whose `begun:` something reads, so that the story looks as one of them starts."""
     town_needs: tuple[TownNeed, ...] = ()
+    abilities: Mapping[PersonId, Cases[Bent]] = field(default_factory=dict[PersonId, Cases[Bent]])
 
     @cached_property
     def flags_that_hold(self) -> tuple[StateDef, ...]:

@@ -4,7 +4,7 @@ import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import type { Art } from "../shell/art";
 import { Ash } from "./ash";
-import { cover, least } from "./cover";
+import { cover, heldIn, least, type Placed } from "./cover";
 import type { Coming } from "./lightings";
 import { ordered } from "./layers";
 import { Lights } from "./lights";
@@ -44,6 +44,8 @@ export class Pictured {
   private readonly burning = el("div", "picture-drawn picture-burning");
   private readonly loops = new Loops();
   private readonly lights = new Lights();
+  /** Where each who has no drawing stands by the sheets: the marker may be held in from there. */
+  private readonly feet = new WeakMap<HTMLElement, Spot>();
   private picture: Picture | null = null;
   private spot: Spot | null = null;
   private onTap: () => void = () => undefined;
@@ -86,8 +88,9 @@ export class Pictured {
     ]).map((s) => {
       const { who } = s;
       return { ...s, frames: s.srcs.map((src) => {
-        const img = image(who?.toned ? "stood toned" : s.layer === "ground_light" ? "stood glow" : s.layer === "laid" ? "stood laid" : "stood", src, who ? () => initial(who, s) : undefined);
+        const img = image(who?.toned ? "stood toned" : s.layer === "ground_light" ? "stood glow" : s.layer === "laid" ? "stood laid" : "stood", src, who ? () => this.marker(who, s) : undefined);
         put(img, s);
+        if (who) img.addEventListener("error", () => { this.fit(); });   // after image()'s own: the marker is in by then
         return img;
       }) };
     });
@@ -98,6 +101,21 @@ export class Pictured {
     this.lights.show(lights);
     this.loops.show(stood.flatMap(({ loop, frames }) => loop && frames.length > 1 ? [{ loop, frames }] : []));
     this.fit();
+  }
+
+  private marker(who: Figure, at: Spot): HTMLElement {
+    const node = initial(who, at);
+    this.feet.set(node, at);
+    return node;
+  }
+
+  /** Every marker stands whole in what shows of the picture, however near an edge its place is. */
+  private hold(at: Placed): void {
+    const nodes = (Array.from(this.drawn.querySelectorAll(".unseen")) as HTMLElement[]).filter((n) => n.offsetWidth > 0);
+    if (!nodes.length || !(this.node.clientWidth > 0)) return;
+    const shows = { l: -at.left / at.scale, t: -at.top / at.scale, r: (this.node.clientWidth - at.left) / at.scale, b: (this.node.clientHeight - at.top) / at.scale };
+    const feet = nodes.map((n) => this.feet.get(n)!);
+    heldIn(feet, { w: nodes[0]!.offsetWidth, h: nodes[0]!.offsetHeight }, shows).forEach((spot, i) => { put(nodes[i]!, spot); });
   }
 
   private light(light: Picture["light"]): void {
@@ -124,6 +142,7 @@ export class Pictured {
     const middle = spot ?? picture.focus ?? { x: picture.width / 2, y: picture.height / 2 };
     const at = cover([this.node.clientWidth, this.node.clientHeight], [picture.width, picture.height], [middle.x, middle.y]);
     this.drawn.style.transform = this.ash.node.style.transform = this.burning.style.transform = this.lit.style.transform = `translate(${at.left}px, ${at.top}px) scale(${at.scale})`;
+    this.hold(at);
     if (!spot) return;
     const half = this.mark.offsetWidth / 2;   // the ring stays whole when its thing is at the edge
     const within = (value: number, room: number): number => Math.max(half, Math.min(room - half, value));

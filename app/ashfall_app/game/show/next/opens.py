@@ -25,6 +25,7 @@ from ....economy.stores import Town
 from ....engine.core.ids import CardId, StoreId
 from ...work import Queueing, queues_as
 from ..desk import Desk
+from ..head.over import hands_leave, soonest
 from ..picked import held_off, lacks
 
 
@@ -76,7 +77,7 @@ def step_ends_at(d: Desk, card: Card, ready: Mapping[CardId, int]) -> int | None
     if runs(d.at.town, PLAYER).card != card.id:
         return None
     now = round_now(d.at.town, d.at.table.each, card)
-    return now[1] if now else _done_at(d, card.id, ready)
+    return soonest(now[1], hands_leave(d, card)) if now else _done_at(d, card.id, ready)
 
 
 def _done_at(d: Desk, card: CardId | None, ready: Mapping[CardId, int]) -> int | None:
@@ -85,7 +86,7 @@ def _done_at(d: Desk, card: CardId | None, ready: Mapping[CardId, int]) -> int |
         return None
     town = d.at.town
     end = full_at(town, d.at.table.each) or ends_at(town, paces(town, d.at.table.hands))
-    return ready.get(card) if end is None else end
+    return soonest(ready.get(card) if end is None else end, hands_leave(d, town.plan.catalogue.cards[card]))
 
 
 def _there(d: Desk, store: StoreId, takes: int) -> int | None:

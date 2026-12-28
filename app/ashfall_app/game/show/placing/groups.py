@@ -1,12 +1,17 @@
-"""Who stands with whom on Town, and where the player can put them (SC41, SC72)."""
+"""Who stands with whom on Town, where the player can put them and what of the work there suits them (SC41, SC72)."""
 from collections.abc import Mapping
+from functools import cached_property
 
 from ....design.ids import PLAYER, CrewId, PersonId
+from ....economy.hands.mixes import runs
+from ....economy.hands.pace import cannot, skill_pace
 from ....economy.hands.people import Folk
 from ....economy.placing.stays import stays
 from ....economy.placing.town_mixes import FIRST, all_of, on_own
+from ....economy.shares import WHOLE
 from ....economy.stores import Town
-from ...drawn import Group, GroupKind
+from ....engine.core.ids import CardId
+from ...drawn import BentView, Group, GroupKind
 from ..desk import Desk
 
 
@@ -34,7 +39,7 @@ class Places:
     """Where each can be put by PlacePeople, and why whoever can't be moved stays."""
 
     def __init__(self, d: Desk, folk: Folk) -> None:
-        self._own, self._folk, self._held = d.words.own, folk, stays(d.at.town)
+        self._d, self._own, self._folk, self._held = d, d.words.own, folk, stays(d.at.town)
         self._mixes = tuple(town_mixes(d))
 
     def of(self, who: PersonId) -> tuple[CrewId, ...]:
@@ -42,6 +47,28 @@ class Places:
         if who == PLAYER or who in self._held or who not in self._folk.here:
             return ()
         return (*self._mixes, *(crew for crew, people in self._folk.named.items() if who in people))
+
+    def bent(self, who: PersonId) -> tuple[BentView, ...]:
+        """Of the jobs on screen. Nothing for somebody who can't be moved."""
+        to, town, out = self.of(who), self._d.at.town, list[BentView]()
+        for card in self._d.cards if to else ():
+            barred = cannot(town, who, card)
+            by = WHOLE if barred else skill_pace(town, who, card)
+            if barred or by != WHOLE:
+                unset = tuple(owner for owner in to if card.id in self._unset.get(owner, ()))
+                out.append(BentView(card.id, None if barred else round((by - WHOLE) * 100), unset))
+        return tuple(out)
+
+    @cached_property
+    def _unset(self) -> Mapping[CrewId, frozenset[CardId]]:
+        """What the part of a day that nothing is set for works: on a town mix the open work, and in a crew with no mix its own jobs."""
+        folk, town = self._folk, self._d.at.town
+        open_, anybody = {card.id for card in folk.open}, frozenset(folk.for_all)
+        out = dict.fromkeys(self._mixes, anybody)
+        for crew, record in folk.records.items():
+            if runs(town, crew).mix is None:
+                out[crew] = folk.of_crews.get(crew, frozenset()) & open_ | anybody.intersection(record.works)
+        return out
 
     def why(self, who: PersonId) -> str | None:
         crew = self._held.get(who)

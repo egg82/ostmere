@@ -14,7 +14,7 @@ from ..sum_index import Bad, Index
 from ..sum_language import parse as parse_sum
 from ..targets import Targets
 from . import checks, story
-from .cards import Cards
+from .cards import Cards, abilities_of
 from .carried import carries
 from .census import census
 from .checks_names import atoms, conditions
@@ -167,6 +167,7 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
         town_needs=town_needs_of(src))
     ids = {"state": made.states, "store": made.stores, "card": made.cards, "rate": {r["id"] for _, r in rows["rates"]},
            "scene": {r["id"] for at, r in rows["scene"] if at in src.over}}
-    made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects), maps=maps_of(src))
+    made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects), maps=maps_of(src),
+                   abilities=abilities_of(src, made.people, made.cards.values(), effects.values()))
     made = replace(made, awaited=frozenset(CardId(a.name) for when, _ in conditions(made) for a in atoms(when) if a.fact is Fact.BEGUN))
     return made, tuple(src.problems)

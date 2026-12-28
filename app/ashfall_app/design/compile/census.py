@@ -57,7 +57,7 @@ CARRIED = {
             "lamps.when lamps.line rim_from rim_dunes rim[].id rim[].when rim[].to rim[].at rim[].at[].when rim[].at[].at "
             "rim[].line rim[].line[].when rim[].line[].line",
     "effect-fields": "word rates walkers_less walkers_at_most.* stages leaves",
-    "abilities": "",
+    "abilities": "person cant slow good when",
 }
 DROPPED = {
     "stretch": {"title": NOTE, "hands_per_visit": "the sheet tools' walk", "hands_source": FROM, "visits": "the sheet tools' walk",
@@ -74,7 +74,6 @@ DROPPED = {
     "lines": {"from": FROM},
     "rates": {"what": "`acts` says it", "source": FROM, "alone": "not built: odds that count only for the player with nobody along"},
     "crews": {"source": FROM},
-    "abilities": dict.fromkeys(("person", "cant", "slow", "good", "when"), "not built: the town's mixes, which pace each person by skill"),
     "people": {"day.at": NOTE, "night.at": NOTE, "job": NOTE, "sprite": "`piece` names it"},
     "scene": {"at": "`spot` says it", "art": "`piece` names it"}, "screen": {"why": NOTE, "sound": "`piece` names it"},
     "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE},
