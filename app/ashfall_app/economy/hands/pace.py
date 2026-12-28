@@ -12,6 +12,7 @@ from ...design.ids import PLAYER, CrewId, EffectId, PersonId
 from ..cardlife.hurts import in_bed
 from ..needs.felt import pace, slowing
 from ..needs.town import at_pace, slower
+from ..placing import turns
 from ..settling.by_facts import people_in
 from ..state import Day, Economy
 from ..shares import NONE, WHOLE
@@ -59,23 +60,23 @@ def of_all(town: Town) -> Fraction:
 
 
 def of_turn(town: Town, crew: CrewId) -> Fraction:
-    """What a crew's turn at a card that the crews take a stage each adds to an hour on its own jobs. The rate's `when` allows for the
-    days from the first turn to the last: a crew has it for as long after its own as the last one does."""
+    """What a crew's turn at a card that the crews take a stage each adds to an hour on its own jobs, from the end of its own stage. The
+    rate's `when` allows for the days from the first turn to the last, so a crew's days count on from its own as the last one's do."""
     made, more = town.plan.catalogue, NONE
     for effect in made.speeds:
         if not shifts(effect) or CrewTarget(crew) not in effect.within:
             continue
         card = next((made.cards[t.card] for t in effect.reaches if isinstance(t, CardTarget)), None)
-        if card is None or not isinstance(card.doer, ByCrew) or not isinstance(turns := card.doer.crew, StateTarget):
+        if card is None or not isinstance(card.doer, ByCrew) or not isinstance(by := card.doer.crew, StateTarget):
             continue
-        state, values = town.economy.cards.get(card.id), made.states[turns.state].values
-        if state is None:
+        if card.id not in town.economy.cards or crew not in (gone := turns.had(town, card)):
             continue
-        last = values.index(str(state.settings.get(turns.state, made.states[turns.state].start)))
-        had = [CrewTarget(crew) == effect.within[(last + n) % len(values)] for n in range(1, state.stage + 1)]
-        since = town.facts.value((Fact.DAYS, card.id))
-        then = town if not isinstance(since, int) else replace(town, facts=town.facts.supposing({(Fact.DAYS, card.id): since + len(values)}))
-        if any(had) and stands(then, effect):
+        ended = gone[crew]
+        since = town.facts.value((Fact.DAYS, card.id)) if ended is None else (town.economy.time - ended) // turns.DAY
+        if isinstance(since, int) and since < 0:
+            continue
+        then = town if not isinstance(since, int) else replace(town, facts=town.facts.supposing({(Fact.DAYS, card.id): since + len(made.states[by.state].values)}))
+        if stands(then, effect):
             more += _part(effect)
     return more
 
@@ -122,7 +123,7 @@ def paced(town: Town) -> Economy:
 
 def fit(town: Town, who: PersonId) -> Fraction:
     """The hand-hours an hour somebody is good for. Item S5 lowers it for the sick."""
-    if who in in_bed(town):
+    if who in in_bed(town) or who in turns.resting(town):
         return NONE
     pace_now = player_pace(town) if who == PLAYER else at_pace(slower(town))
     return pace_now * _to_have(town, who) * (WHOLE + of_all(town))
