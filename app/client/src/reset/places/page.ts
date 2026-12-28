@@ -51,7 +51,7 @@ class PlacePage implements Screen {
   private readonly others = section("others_jobs");
   private readonly cards = section("work_here");
   private readonly decided = section("decided_here");
-  private readonly undecided = el("div");
+  private readonly undecided = el("div", "undecided");
   private readonly storeList: Stores;
   private readonly othersList = el("ul", "card-list");
   private readonly cardList = el("ul", "card-list");

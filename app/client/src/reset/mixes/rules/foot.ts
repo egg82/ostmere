@@ -53,6 +53,7 @@ function townFoot(ctx: TabContext, redraw: () => void) {
   function left(): void {
     owner = null;
     who.forget();
+    who.arrive();
     doing.forget();
   }
   return {

@@ -36,7 +36,7 @@ export function rulesTab(ctx: TabContext): Tab {
     about.draw(view, person, day);
     now.draw(view, day, person);
     foot.draw(view, day, person);
-    const listed = listedDays(view).map((d) => ({ id: d.owner, text: d.name }));
+    const listed = [...new Set([...listedDays(view), ...(day ? [day] : [])])].map((d) => ({ id: d.owner, text: d.name }));
     who.draw(day ? listed : [...listed, { id: owner, text: person!.name }], day?.owner ?? owner);
     if (day) list.draw(view, day);
   }
