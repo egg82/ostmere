@@ -4,23 +4,80 @@ at the speed it had at its start")."""
 from dataclasses import replace
 from fractions import Fraction
 
-from ...design.cards import Bent, Card
+from ...design.cards import Bent, ByCrew, Card
 from ...design.conditions import Fact
-from ...design.effects import CardTarget, Do, Effect, PersonTarget, SkillTarget, StateTarget, StoreTarget
+from ...design.effects import CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, SkillTarget, StateTarget, StoreTarget
 from ...design.evaluate import first
-from ...design.ids import PLAYER, PersonId
+from ...design.ids import PLAYER, CrewId, EffectId, PersonId
 from ..cardlife.hurts import in_bed
 from ..needs.felt import pace, slowing
 from ..needs.town import at_pace, slower
+from ..settling.by_facts import people_in
 from ..state import Day, Economy
 from ..shares import NONE, WHOLE
-from ..stores import Town, acts
+from ..stores import Town, acts, stands
 from .hours import A_DAY
 from .mixes import runs
 
 
 SLOWER, FASTER = Fraction(3, 4), Fraction(5, 4)
 """Of the usual pace, on a card of a skill that somebody is `slow` or `good` at (format.md, `abilities.jsonl`)."""
+
+
+BEDS = {Measured("game:loft_sleepers"): EffectId("ii-4/r_loft_beds")}
+"""The people that a rate counts and nobody names, by the rate that says how many there are."""
+
+
+def shifts(effect: Effect) -> bool:
+    """So much more or less of an hour's work: of everybody's, of so many of the town's hands, or of crews by turns on their own jobs."""
+    if effect.on is not On.SPEED or effect.op not in (Do.ADD, Do.TAKE) or effect.unit not in ("percent", "fraction"):
+        return False
+    by_turns = any(isinstance(t, CardTarget) for t in effect.reaches) and any(isinstance(t, CrewTarget) for t in effect.within)
+    return Flow.TOWN in effect.reaches or any(t in BEDS for t in effect.within) or by_turns
+
+
+def _part(effect: Effect) -> Fraction:
+    assert isinstance(effect.amount, Fraction)
+    by = effect.amount / 100 if effect.unit == "percent" else effect.amount
+    return -by if effect.op is Do.TAKE else by
+
+
+def of_all(town: Town) -> Fraction:
+    """What the rates on the whole town's hands add to an hour of anybody's. A counted part of the town is nobody by name, so its
+    rate is shared out over all of them."""
+    made, more = town.plan.catalogue, NONE
+    for effect in made.speeds:
+        counted = next((BEDS[t] for t in effect.within if t in BEDS), None)
+        if shifts(effect) and (counted or Flow.TOWN in effect.reaches) and acts(town, effect):
+            share = WHOLE
+            if counted:
+                number, hands = made.effects[counted].amount, len(people_in(made, town.facts, town.economy.hurts))
+                assert isinstance(number, Fraction)
+                share = min(WHOLE, number / hands)
+            more += _part(effect) * share
+    return more
+
+
+def of_turn(town: Town, crew: CrewId) -> Fraction:
+    """What a crew's turn at a card that the crews take a stage each adds to an hour on its own jobs. The rate's `when` allows for the
+    days from the first turn to the last: a crew has it for as long after its own as the last one does."""
+    made, more = town.plan.catalogue, NONE
+    for effect in made.speeds:
+        if not shifts(effect) or CrewTarget(crew) not in effect.within:
+            continue
+        card = next((made.cards[t.card] for t in effect.reaches if isinstance(t, CardTarget)), None)
+        if card is None or not isinstance(card.doer, ByCrew) or not isinstance(turns := card.doer.crew, StateTarget):
+            continue
+        state, values = town.economy.cards.get(card.id), made.states[turns.state].values
+        if state is None:
+            continue
+        last = values.index(str(state.settings.get(turns.state, made.states[turns.state].start)))
+        had = [CrewTarget(crew) == effect.within[(last + n) % len(values)] for n in range(1, state.stage + 1)]
+        since = town.facts.value((Fact.DAYS, card.id))
+        then = town if not isinstance(since, int) else replace(town, facts=town.facts.supposing({(Fact.DAYS, card.id): since + len(values)}))
+        if any(had) and stands(then, effect):
+            more += _part(effect)
+    return more
 
 
 def abilities(town: Town, who: PersonId) -> Bent | None:
@@ -65,7 +122,10 @@ def paced(town: Town) -> Economy:
 
 def fit(town: Town, who: PersonId) -> Fraction:
     """The hand-hours an hour somebody is good for. Item S5 lowers it for the sick."""
-    return NONE if who in in_bed(town) else (player_pace(town) if who == PLAYER else at_pace(slower(town))) * _to_have(town, who)
+    if who in in_bed(town):
+        return NONE
+    pace_now = player_pace(town) if who == PLAYER else at_pace(slower(town))
+    return pace_now * _to_have(town, who) * (WHOLE + of_all(town))
 
 
 def _to_have(town: Town, who: PersonId) -> Fraction:
