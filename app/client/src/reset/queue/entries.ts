@@ -43,6 +43,15 @@ export const waitingIn = (view: View, card?: string): number => view.queued.redu
   return sum + (row.kind === "mix" && view.queued_on === at ? 0 : waiting(row, view.queued_on === at));
 }, 0);
 
+/** The place of the rule that has the hands, which what waits says it comes after (1023). None where it is otherwise's, which Next goes before. */
+export const ruleAhead = (day: Wire["Day"] | undefined): number | null =>
+  (day === undefined || day.rule_on === null || day.rules[day.rule_on]?.when.kind === "otherwise" ? null : day.rule_on);
+
+export const afterRule = (ctx: ScreenContext, at: number): string => ctx.word("rule_after_n", { n: String(at + 1) });
+
+/** Whose round the one before the rules goes after, by name (914). */
+export const afterRound = (row: Row): string | null => ("after_job" in row ? row.after_job?.name ?? null : null);
+
 /** It has the one place before the rules (914). */
 const first = (row: Row): boolean => "before_rules" in row && row.before_rules;
 

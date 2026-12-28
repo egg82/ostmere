@@ -74,14 +74,14 @@ def test_a_card_says_which_of_its_loads_goes_in_whole(made: Catalogue, late: Sav
 
 
 def test_a_store_past_its_room_with_no_load_on_its_maker_runs_out_when_it_is_said_to(made: Catalogue, town: Save) -> None:
-    """The fire draws one an hour and the wall dries nothing unasked: 150 are gone in 150 hours."""
-    save = holding(town, dry_wood=150)
+    """The fire draws one an hour and the wall dries nothing unasked: 80 are gone in 80 hours."""
+    save = holding(town, dry_wood=80)
     [found] = [s for s in wire_view(view(save, made)).stores if s.store == "dry_wood" and s.at_place is None]
-    assert found.now is not None and found.now.rate < 0 and found.empties_at == save.economy.time + 150 * 3600
+    assert found.now is not None and found.now.rate < 0 and found.empties_at == save.economy.time + 80 * 3600
     assert found.now.limit == ROOM * QUANTITY_SCALE, "what the page counts on comes down to the room and is read again there"
-    later = visit(save, made, save.economy.time + 149 * 3600, False).save
+    later = visit(save, made, save.economy.time + 79 * 3600, False).save
     assert amount_in(later.economy, StoreId("dry_wood")) > 0
-    assert amount_in(visit(later, made, save.economy.time + 150 * 3600, False).save.economy, StoreId("dry_wood")) == 0
+    assert amount_in(visit(later, made, save.economy.time + 80 * 3600, False).save.economy, StoreId("dry_wood")) == 0
 
 
 @pytest.fixture(scope="module")
@@ -120,10 +120,11 @@ def on_a_job(made: Catalogue) -> dict[str, Save]:
 
 @pytest.mark.parametrize(("job", "a_day", "told", "there"), [
     ("smoke_meat", 0, False, {"meat": 60, "smoked_strips": 59.5}),     # the job's own draw lifts the cap
-    ("smoke_meat", 240, False, {"meat": 40, "smoked_strips": 75}),     # the other rises
+    ("smoke_meat", 240, True, {"meat": 40, "smoked_strips": 75}),     # the other rises, and the cap comes down to it
     ("smoke_meat", -240, False, {"meat": 40, "smoked_strips": 75}),    # and falls to within its own room
     ("smoke_meat", 0, True, {"meat": 20, "smoked_strips": 83.5}),      # within its own room all the while
     ("walk_snares", 0, True, {"meat": 59.5, "smoked_strips": 60, "pelts": 36}),   # past it, and still
+    ("walk_snares", 240, True, {"meat": 59.5, "smoked_strips": 52, "pelts": 36}),   # and the other way round
 ])
 def test_a_full_store_that_shares_its_cap_is_told_its_true_time_or_none(
         made: Catalogue, on_a_job: dict[str, Save], job: str, a_day: int, told: bool, there: dict[str, float]) -> None:

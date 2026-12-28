@@ -183,7 +183,7 @@ export function listedDays(view: Pick<View, "days">): View["days"] {
 
 /** The town mix that this person is on. */
 export function townMixOf(view: Pick<View, "days" | "people">, day: View["days"][number]): View["days"][number] | undefined {
-  const group = view.people.find((p) => p.person === day.owner)?.in_group;
+  const group = view.people.find((p) => p.person === (day.person ?? day.owner))?.in_group;
   return group?.kind === "town_mix" ? view.days.find((d) => d.owner === group.owner) : undefined;
 }
 

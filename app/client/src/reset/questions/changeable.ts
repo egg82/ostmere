@@ -30,10 +30,14 @@ export function changing(view: View, c: Wire["Changeable"]): Changing {
   return { ...c, asker: who && !own ? { person: who.id, face: view.people.find((p) => p.person === who.id)?.face ?? null, name: who.name } : null };
 }
 
-/** The ones whose row stands on this thing or person. */
+/** Whether one of its answers stands: a question that was left has none. */
+export const isDecided = (c: Pick<Changing, "answers">): boolean => c.answers.some((a) => a.stands);
+
+/** The ones whose row stands on this thing or person, those with nothing decided first (1027). */
 export function changeableOn(view: View, on: { store: string } | { card: string } | { person: string } | { place: string }): Changing[] {
   const [to, id] = Object.entries(on)[0]!;
-  return view.changeable.filter((c) => c.beside.to === to && c.beside.id === id).map((c) => changing(view, c));
+  return view.changeable.filter((c) => c.beside.to === to && c.beside.id === id).map((c) => changing(view, c))
+    .sort((a, b) => Number(isDecided(a)) - Number(isDecided(b)));
 }
 
 /** The rows on a card (SC85), under its settings. */

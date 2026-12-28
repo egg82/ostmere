@@ -13,7 +13,7 @@ from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import Refusal, SaveMix, Send, SetQueue, SetRules, Why
-from ashfall_app.game.api import act, advance, new_save
+from ashfall_app.game.api import act, advance, new_save, view
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
@@ -166,3 +166,15 @@ def test_a_load_under_way_at_the_hand_over_ends_when_its_round_was_to(made: Cata
     assert on_wall(now, made) == 0 and refused(now, made, LAY).why is Why.GONE
     after = later(now, made, 46)
     assert amount_in(after.economy, DRY) / QUANTITY_SCALE == pytest.approx(3, abs=.01) and on_wall(did(after, made, LAY), made) == 3
+
+
+def test_the_view_says_which_rules_run_the_load(start: Save, made: Catalogue) -> None:
+    both = SetRules(PLAYER, (*rule(2, 6).rules, *rule(50, 60).rules))
+
+    def on(save: Save, action: SetRules | SetQueue | Send) -> tuple[int, ...]:
+        return view(did(save, made, action), made).days[0].background_on
+
+    assert on(start, both) == (0, 1)
+    assert on(start, LAY) == () and on(holding(start, {DAMP: 2}), both) == ()
+    assert on(holding(start, {DRY: 72}), rule(72, 72)) == ()
+    assert on(did(start, made, SetQueue((QueuedTap(WALL, times=2),))), both) == ()

@@ -8,7 +8,7 @@ import { Doing } from "../work/doing";
 import { tileTime } from "../shell/clock";
 import { priceOf } from "../work/tile";
 import { byLoad, whenText } from "../work/facts";
-import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
+import { afterRound, afterRule, fixedRows, goalWords, ruleAhead, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
 import { bareNext, nextStands } from "./plan";
 
 
@@ -121,7 +121,7 @@ function closedLine(ctx: ScreenContext, view: View, open: boolean): [string, str
   const next = queued[at], on = view.queued_on === at;
   if (open || !next) return ["", ""];
   const others = waitingIn(view) - waiting(next, on);
-  return [[rowName(ctx, next, on), ...(waits(view, next) ? [ctx.word("full")] : []), ...unfelt(ctx, view, next, on), ...after(ctx, next)].join(" "), others ? `+${others}` : ""];
+  return [[rowName(ctx, next, on), ...(waits(view, next) ? [ctx.word("full")] : []), ...unfelt(ctx, view, next, on), ...after(ctx, view, next, at)].join(" "), others ? `+${others}` : ""];
 }
 
 /** Its job makes only what is full, so it is passed over until there is room. A tap entry that takes hands is never passed over for that. */
@@ -135,16 +135,24 @@ function unfelt(ctx: ScreenContext, view: View, row: Row, on: boolean): string[]
   return said ? [said] : [];
 }
 
-/** The one before the rules says whose job it waits for (914). */
-const after = (ctx: ScreenContext, row: Row): string[] => ("after_job" in row && row.after_job ? [ctx.word("rule_after", { job: row.after_job.name })] : []);
+/** The one before the rules goes after the round in hand, so it says whose that is (914). While a rule has the hands, the first of the
+ *  others names the rule, which they all wait behind (1023). A load needs no hands and waits behind none. */
+function after(ctx: ScreenContext, view: View, row: Row, at: number): string[] {
+  const job = afterRound(row), rule = ruleAhead(view.days[0]);
+  if (job !== null || rule === null) return job === null ? [] : [ctx.word("rule_after", { job })];
+  const first = view.queued.findIndex((r, i) => i !== view.queued_on && afterRound(r) === null && !loads(view, r) && waiting(r, false) > 0);
+  return view.queued_can && at === first ? [afterRule(ctx, rule)] : [];
+}
+
+const loads = (view: View, row: Row): boolean => "card" in row && view.cards.some((c) => c.card === row.card && byLoad(c));
 
 /** What the row says under its name: that it is under way, then what ends it or how far it is. One that has the whole day, or whose
  * load lies there, says its time left in place of that, as its card does. An answer's hours say how many are left (SC81). */
-function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLElement[] {
+function facts(ctx: ScreenContext, row: Row, on: boolean, view: View, at: number): HTMLElement[] {
   const card = row.kind === "tap" ? view.cards.find((c) => c.card === row.card) : undefined;
   const load = row.kind === "tap" && row.left_s !== null ? tileTime(row.left_s) : null;
   const said = on || load ? [el("span", "tq-on", load ?? ((stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way")))] : [];
-  said.push(...after(ctx, row).map((words) => el("span", "tq-after", words)));
+  said.push(...after(ctx, view, row, at).map((words) => el("span", "tq-after", words)));
   if ((row.kind === "hours" || row.kind === "tap" && row.answered) && !on) said.push(el("span", "tq-picked", ctx.word("picked_row")));
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
   if (row.kind === "hours") said.push(el("span", "tq-done", ctx.word("hands_left", { t: tileTime(row.work - row.done_work) })));
@@ -194,7 +202,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
       setText(name, row.kind === "mix" ? row.name : said);
       full.hidden = !waits(view, row);
       setText(full, full.hidden ? "" : ctx.word("full"));
-      const bits = facts(ctx, row, on, view), what = bits.map((b) => b.textContent).join("\n");
+      const bits = facts(ctx, row, on, view, place), what = bits.map((b) => b.textContent).join("\n");
       if (what !== drawn) small.replaceChildren(...bits.flatMap((b) => [b, " "]));
       drawn = what;
       small.hidden = bits.length === 0;

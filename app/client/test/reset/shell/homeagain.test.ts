@@ -1,4 +1,5 @@
-// The home screen is made again after a question's own page, and the frame outlives it: what the old one put into the frame goes (SC72, SC77).
+// The home screen is there again as it was after a question's own page. A tab in the rail makes it again, and the frame outlives it: what the
+// old one put into the frame goes (SC72, SC77, SC85).
 import assert from "node:assert/strict";
 import { page, wait } from "../page";
 
@@ -16,6 +17,15 @@ for (const time of ["once", "twice"]) {
   await wait(20);
   assert.ok(p.root.querySelector(".home-screen") === null, "the question has the page");
   p.root.querySelector(".question-screen .foot-bar .quiet-button")!.click();
+  await wait(20);
+  const now = p.root.querySelector(".home-screen");
+  assert.ok(now === home, "as it was");
+  assert.deepEqual(kept(), { strips: 1, tabs: 1, feet: 1 }, time);
+}
+for (const time of ["once", "twice"]) {
+  p.root.querySelector(".question-row")!.click();
+  await wait(20);
+  p.root.querySelector(".rail .tabs .tab")!.click();
   await wait(20);
   const now = p.root.querySelector(".home-screen");
   assert.ok(now !== null && now !== home, "made again");

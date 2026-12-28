@@ -1,12 +1,13 @@
 // What each row of the list is shown (SC75): the rows in order, and what each says and why it is or isn't on.
 import type { Wire } from "../../../api/reset";
-import { waitingIn } from "../../queue/entries";
+import { afterRound, ruleAhead, waitingIn } from "../../queue/entries";
 import { stoppedSaid } from "../says";
 import { heldAt, itemsHeld, itemsStored, small } from "../../shell/amounts";
 import { partOpen } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
-import { hoursOn } from "../../work/facts";
+import { hoursOn, shortBy } from "../../work/facts";
 import { emptied, noMixOn, percent } from "../facts";
+import { townMixOf } from "../shares";
 import { afterJob } from "../list/list";
 import { capOf, ruleMarks, untouched } from "./level";
 import type { RuleShown, Thing } from "./row";
@@ -25,28 +26,33 @@ export interface Entry { rule: Draft; id: number; n: number; number: string }
 /** A rule takes over from a run at once, so nothing comes "after" one. */
 const onRun = ({ queued, queued_on }: View): boolean => queued_on !== null && queued[queued_on]?.kind === "run";
 
-/** While a job has the day's hands, what runs once it is done: a rule's place, Next, or otherwise. */
+/** While a job or a rule has the day's hands, what runs once it is done: a rule's place, Next, or otherwise. */
 function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
   // Next, and a run of it, are the player's alone
-  const own = day.owner === view.days[0]?.owner;
-  if (day.job === null && !(own && hoursOn(view)) || day.rule_on !== null || (own && onRun(view))) return null;
-  const rule = day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
-  if (!own) return rule ?? "otherwise";
-  return rule ?? (view.queued_can && waitingIn(view) > 0 ? "next" : "otherwise");
+  const own = day.owner === view.days[0]?.owner, ruled = ruleAhead(day) !== null;
+  if (!ruled && (day.rule_on !== null || day.job === null && !(own && hoursOn(view)) || (own && onRun(view)))) return null;
+  const rule = ruled ? undefined : day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
+  if (rule !== undefined) return rule;
+  return own && view.queued_can && waitingIn(view) > 0 ? "next" : "otherwise";
 }
 
 const after = (ctx: ScreenContext, { view, day }: Shown): string => afterJob(ctx, view, day);
 
-/** What Next's row says: that it is the one that runs once the tapped job is done, or nothing. */
-export const nextSays = (ctx: ScreenContext, seen: Shown): string => (turn(seen) === "next" ? after(ctx, seen) : "");
+/** What Next's row says: whose round the entry before the rules goes after, else that Next is what runs once the hands are free, or nothing. */
+export function nextSays(ctx: ScreenContext, seen: Shown): string {
+  const job = seen.view.queued.map(afterRound).find((name) => name !== null);
+  return job !== undefined ? ctx.word("rule_after", { job: job! }) : turn(seen) === "next" ? after(ctx, seen) : "";
+}
 
 /** Why it is or isn't on. Of a rule that waits on two things, the first of them that doesn't hold is named. */
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
   if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
   if (day.rule_on === n) return noMixOn(day) ? "" : ctx.word("rule_on");
-  if (day.passed.includes(n)) return ctx.word("rule_passed");
-  if (then === n || (then === "otherwise" && rule.when?.kind === "otherwise")) return after(ctx, seen);
+  if (day.background_on.includes(n)) return ctx.word("rule_on");   // its background job runs by it, and another may have the hands
+  if (day.passed.includes(n)) return cantRun(ctx, view, rule);
+  // behind a rule that has the hands, otherwise waits whether or not Next goes before it
+  if (then === n || (rule.when?.kind === "otherwise" && (then === "otherwise" || ruleAhead(day) !== null))) return after(ctx, seen);
   if (day.holding.includes(n)) {
     const ahead = typeof then === "number" ? then : day.rule_on;
     return ahead !== null && ahead < n ? ctx.word("rule_behind", { n: String(ahead + 1) }) : "";
@@ -59,6 +65,14 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
   const cap = capOf(view, when.store), store = view.stores.find((s) => s.store === when.store);
   const now = ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${Math.floor((held * 100) / cap)}%` : itemsStored(store, held) });
   return named ? `${named} ${now}` : now;
+}
+
+/** Of a rule that taps, the first store its job is short of (1029), and "can't run" where there is none. A line whose block names no
+ *  store is short by its price. */
+function cantRun(ctx: ScreenContext, view: View, rule: Draft): string {
+  const card = rule.kind === "tap" ? view.cards.find((c) => c.card === rule.card) : undefined;
+  const lacks = card?.blocked?.short[0] ?? card?.price.find((p) => p.have_units !== null && shortBy(p) > 0);
+  return lacks ? ctx.word("rule_lacks", { item: lacks.name }) : ctx.word("rule_passed");
 }
 
 /** A need or a season that isn't there, a season's name with a small first letter. */
@@ -96,7 +110,9 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
   const { view, day } = seen, { when, and_when } = rule;
   const follows = (slot: Slot, w: Rule["when"] | null | undefined): boolean => !!and_when && onStore(w) && !set(slot) && untouched(w, capOf(view, w.store));
   // what is for otherwise runs only while no job of the player's, and no mix of their queue's, has the day
-  const rest = rule.kind !== null && day.rule_on === null && day.job === null && !noMixOn(day) && day.running === day.active;
+  // with nothing set in it, a town mix that somebody is on still runs: whatever is open
+  const townsOwn = day.kind === "town_mix" || townMixOf(view, day) !== undefined;
+  const rest = (rule.kind !== null || townsOwn) && day.rule_on === null && day.job === null && !noMixOn(day) && day.running === day.active;
   const stopped = rule.kind === "mix" ? stoppedSaid(ctx, view.mixes.find((m) => m.mix === rule.mix)) : "";
   const on = id === FALLBACK ? rest && !stopped : n >= 0 && day.rule_on === n && !noMixOn(day);   // the server runs no rule of a stopped mix
   return {
@@ -105,7 +121,7 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
     also: and_when ? thingOf(ctx, view, and_when) : null,
     follows: { when: follows("when", when), and_when: follows("and_when", and_when) },
     runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : rule.kind === "mix" ? view.mixes.find((m) => m.mix === rule.mix)?.name ?? "" : "",
-    why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id !== FALLBACK ? reason(ctx, seen, rule, n) : stopped ? "" : rest ? ctx.word("rule_on") : turn(seen) === "otherwise" ? after(ctx, seen) : "",
+    why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id !== FALLBACK ? reason(ctx, seen, rule, n) : stopped ? "" : rest ? ctx.word("rule_on") : turn(seen) === "otherwise" || ruleAhead(day) !== null ? after(ctx, seen) : "",
     stopped: stopped || (day.kind === "town_mix" && rule.kind === null && id === FALLBACK ? ctx.word("town_open") : ""),
     on,
     passed: day.passed.includes(n) || day.jobs_over.includes(n),

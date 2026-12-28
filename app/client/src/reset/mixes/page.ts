@@ -92,7 +92,7 @@ export class MixPage extends MixSends implements Screen {
     this.foot = mixFoot(ctx, {
       rules: () => { ctx.goTo({ page: "rules", id: this.owner }); }, more: () => { this.ask("more"); },
       add: () => { this.adding = !this.adding; this.short = null; this.redraw(); },
-      undo: () => { if (this.now?.draft.steps.length) this.edit(undone); else this.who.takeBack(this.owner); }, save: () => { if (this.retry) this.retry(); else void this.save(); }, copy: () => { if (this.retry) this.retry(); else void this.save(true); },
+      undo: () => { if (this.now?.draft.steps.length) this.edit(undone); else this.who.takeBack(this.owner); }, save: () => { if (this.retry) this.retry(); else void this.save(); }, nobody: () => { this.adding = false; this.short = null; this.redraw(); this.who.nobody(); }, copy: () => { if (this.retry) this.retry(); else void this.save(true); },
     });
     this.sheet = askSheet(ctx, {
       rename: (name) => { void this.rename(name); }, saveNew: (name) => { void this.saveAs(name).then(() => { if (!this.asking) this.foot.more.focus(); }); }, drop: () => { this.ask("delete"); },
@@ -120,7 +120,7 @@ export class MixPage extends MixSends implements Screen {
     this.from = null;
     this.resumed = false;
     this.recalled = "";
-    this.now?.picked.delete(owner);
+    this.now?.picked.delete(owner); this.who.arrive();
     if (this.now) { this.now.townPeople = []; this.now.owner = owner; this.restart(); }
     this.adding = byItself(mix);   // after the restart, which still has the mix of before
   }
@@ -260,7 +260,7 @@ export class MixPage extends MixSends implements Screen {
     const open = this.drafts.tuned(mix.mix);
     const elsewhere = !now.unsaved && this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = day.owner === view.days[0]?.owner ? ctx.word("your_day") : dayName(ctx, day);
-    this.head.draw({ view, people: listedDays(view).map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mix: mix.mix, name: headName(ctx, now, this.forecast.after), state: day.job === null ? stateOf(ctx, now) : (day.running ?? day.active) === mix.mix || now.onTown ? afterJob(ctx, view, day) : "", users: now.users.people });
+    this.head.draw({ view, people: [...new Set([...listedDays(view), day])].map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mix: mix.mix, name: headName(ctx, now, this.forecast.after), state: day.job === null ? stateOf(ctx, now) : (day.running ?? day.active) === mix.mix || now.onTown ? afterJob(ctx, view, day) : "", users: now.users.people });
     // an edit's own forecast, or else that of the mix as saved where it isn't the one running
     const pending = edited(draft) || now.unsaved ? this.forecast.pending : day.running !== mix.mix && this.saved.pending;
     const s = shown(ctx, now, saved, after, pending, open);
@@ -289,7 +289,7 @@ export class MixPage extends MixSends implements Screen {
     const copying = unanswered && this.unanswered?.kind === "save_own", copy = save && (copying || !unanswered && now.shared);
     this.foot.draw({
       rules: rulesOpen(view) && day.owner !== NEW_TOWN, more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
-      undo: draft.steps.length > 0 || this.who.moved(day.owner), save: save && !copying, copy, saving: this.saving, retrying: unanswered,
+      undo: draft.steps.length > 0 || this.who.moved(day.owner), save: save && !copying || now.nobody, nobody: now.nobody, copy, saving: this.saving, retrying: unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
     if (this.node.isConnected) ctx.visited.day = { owner: this.owner, mix: mix.mix, from: this.from, made: this.made };

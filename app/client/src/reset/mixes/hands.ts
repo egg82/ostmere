@@ -11,6 +11,7 @@ import { timeBar } from "../work/bar";
 import { everyDay } from "../work/every/day";
 import { dayJob, endsOf, firstFull, handsText, hasHands, hoursOn, inHand, shareDone, type Job } from "../work/facts";
 import { hueOf } from "./bar";
+import { beside } from "../shell/pick/beside";
 import { drop } from "../shell/pick/drop";
 import type { Drafts } from "./drafts";
 import { byRule, mixList } from "./list/list";
@@ -72,7 +73,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   track.setAttribute("aria-hidden", "true");
   track.append(done);
   now.append(ground.node, job, time, full, track);
-  const mixes = mixList(ctx, drafts, mix, { edit: open, place: upward(node), className: "tq-up" });
+  const mixes = mixList(ctx, drafts, mix, { edit: open, place: (panel) => { beside(panel, node, 0); }, className: "tq-up" });
   const queue = drop(count, "tq-up tq-queue", upward(node));
   next.leaving = () => { if (queue.popup.open) { queue.popup.shut(); count.focus(); } };
   node.append(now, first, mixes.node, queue.node, mixes.said);

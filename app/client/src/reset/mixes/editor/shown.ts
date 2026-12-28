@@ -8,6 +8,7 @@ import { edited, type Draft } from "../drafts";
 import type { Editing } from "../editing";
 import { idleIn, idlePercent, nameOf, noMixOn, rowWaits, stalled } from "../facts";
 import { byRule } from "../list/list";
+import { afterRule, ruleAhead } from "../../queue/entries";
 import type { Row } from "./rows";
 import { counted, HALF, kept, keyOf, refOf, shareOf, townMixOf, wholes, WHOLE, type Ref } from "../shares";
 
@@ -58,6 +59,8 @@ export function stateOf(ctx: ScreenContext, now: Editing): string {
   if (noMixOn(day) || other?.retired) return "";   // a stopped mix is never on (SC43)
   if (day.running === mix.mix) return [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");
   if (other === mix) return ctx.word("rule_on");
+  const rule = ruleAhead(day);
+  if (rule !== null && day.active === mix.mix) return afterRule(ctx, rule);
   return other ? ctx.word("mix_on_now", { mix: other.name }) : "";
 }
 

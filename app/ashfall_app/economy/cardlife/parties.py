@@ -84,10 +84,10 @@ def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
     whole = next((c for c, s in town.economy.cards.items() if s.whole_day), None) if person == PLAYER else None
     if job := busy_with(town.economy, town.plan.catalogue, person) or whole:
         return Cant(person, Why.BUSY, job)
-    if person in leaves_out(town, card) or barred(town, card, person):
-        return Cant(person, Why.LEFT_OUT)
     if away(town, person):
         return Cant(person, Why.GONE)
+    if person in leaves_out(town, card) or barred(town, card, person):
+        return Cant(person, Why.LEFT_OUT)
     return Cant(person, Why.HURT) if person in in_bed(town) or card.id in off_work(town, person) else None
 
 

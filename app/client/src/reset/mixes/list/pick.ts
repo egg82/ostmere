@@ -1,5 +1,6 @@
 // What a head has of a mix, on Tasks and on a day's page: its split, its name, which is the list of mixes, and Edit beside it.
 import { el, keyed, setText } from "../../../ui/dom";
+import { beside } from "../../shell/pick/beside";
 import type { ScreenContext, View } from "../../shell/screen";
 import { hueOf } from "../bar";
 import type { Drafts } from "../drafts";
@@ -10,14 +11,13 @@ import { refOf, wholes, WHOLE } from "../shares";
 import { mixList, sayRuled, type MixList, type Ruled } from "./list";
 import { personOf, placesOf, type Place } from "./places";
 
-/** Under the head's button, over the cards. */
+/** By the head's button, to the head's width. */
 function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => void {
   return (panel) => {
     const by = button.getBoundingClientRect(), over = head.getBoundingClientRect();
-    panel.style.top = `${by.bottom + 4}px`;
     panel.style.left = `${by.left}px`;
     panel.style.width = `${over.width - 2 * (by.left - over.left)}px`;
-    panel.style.maxHeight = `${Math.min(0.65 * window.innerHeight, window.innerHeight - by.bottom - 8)}px`;
+    beside(panel, button, 4);
   };
 }
 
@@ -96,6 +96,8 @@ export function mixPick(ctx: ScreenContext, drafts: Drafts, box: HTMLElement, op
 export function mixEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix: string) => void): { node: HTMLElement; shut(): void; draw(view: View, owner: string, mix: string): void } {
   const node = el("div", "th th-head"), split = mixSplit();
   const picked = mixPick(ctx, drafts, node, open);
+  const bar = split.node.firstElementChild as HTMLElement, anything = el("small", "th-after");
+  split.node.append(anything);
   node.append(split.node, picked.list.node, picked.edit, picked.list.said);   // in Tasks' order
   return {
     node,
@@ -110,6 +112,11 @@ export function mixEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       node.classList.toggle("greyed", stopped);
       picked.edit.classList.toggle("glow", stopped);
       split.draw(partsOf(view, does, (i) => still[i]!));
+      // a town mix with nothing set has no split: it says what it does, as its row in the list does
+      const open = !does?.parts.length && view.days.find((d) => d.owner === (place?.id ?? owner))?.kind === "town_mix";
+      bar.hidden = !does?.parts.length;   // a crew with none has no words for it either
+      anything.hidden = !open;
+      setText(anything, ctx.word("town_open"));
       // a town mix has Edit with nothing set in it too: setting something is what it is for
       picked.edit.hidden = !mix && (place?.edit ?? null) === null && day?.kind !== "town_mix";
       picked.draw(view, { owner, mix, by: null, after: "", place });

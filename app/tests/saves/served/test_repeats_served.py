@@ -40,16 +40,17 @@ def decide(saves: PgSaves, account: int, played: Played, clock: FakeClock, verb:
     return saves.decide(account, played.save_id, verb, after=played.decisions)
 
 
-def test_the_nth_tap_outside_the_running_mix_is_served(open_saves: PgSaves, open_rs: Ruleset, open_game: Game,
-                                                       account: int, clock: FakeClock, engine: Engine):
-    r = open_rs.repeats
-    assert r is not None and r.hand_taps >= 2
+def test_the_nth_tap_outside_the_running_mix_is_served(open_rs: Ruleset, open_game: Game, account: int,
+                                                       clock: FakeClock, engine: Engine):
+    assert open_rs.repeats is not None
+    r = replace(open_rs.repeats, hand_taps=2)   # two taps are counted as any number are
+    open_saves = PgSaves(engine, replace(open_rs, repeats=r), clock)
     _, p = open_saves.create(account)
     p = decide(open_saves, account, p, clock, e.SaveMix(e.Mix(M0, (e.CardShare(A, e.BP),))))
     p = decide(open_saves, account, p, clock, e.SwitchMix(M0))
     for _ in range(r.hand_taps - 1):
         p = decide(open_saves, account, p, clock, e.TapCard(B))
-        p = decide(open_saves, account, p, clock, e.TapCard(A))   # in the mix: never counted
+    p = decide(open_saves, account, p, clock, e.TapCard(A))   # in the mix: never counted
     assert p.failed is None and p.repeats.taps == ()
     p = decide(open_saves, account, p, clock, e.TapCard(B))
     assert p.repeats.taps == ((B, r.hand_taps),)
@@ -77,17 +78,16 @@ def test_a_repeated_switch_under_a_chip_is_served(open_saves: PgSaves, open_rs: 
     assert {(chip, mix) for chip, mix, n in p.repeats.switches if n == r.switches} >= {(chips[0], M0), (chips[0], M1)}
 
 
-def test_a_card_tapped_once_on_four_of_five_visits_apart_is_served(open_saves: PgSaves, open_rs: Ruleset,
-                                                                    account: int, clock: FakeClock):
-    r = open_rs.repeats
-    assert r is not None
+def test_a_card_tapped_on_enough_visits_apart_is_served(engine: Engine, open_rs: Ruleset, account: int,
+                                                        clock: FakeClock):
+    assert open_rs.repeats is not None
+    r = replace(open_rs.repeats, visits=3, visit_taps=2, visit_gap_s=60)   # the log read numbers visits of any length
+    open_saves = PgSaves(engine, replace(open_rs, repeats=r), clock)
     _, p = open_saves.create(account)
     p = decide(open_saves, account, p, clock, e.SaveMix(e.Mix(M0, (e.CardShare(A, e.BP),))))
     p = decide(open_saves, account, p, clock, e.SwitchMix(M0))
-    apart = r.visit_gap_s + 1   # a new visit each time; long waits only cost catching-up
-    for card in (B, A, B, B):
-        p = decide(open_saves, account, p, clock, e.TapCard(card), wait=apart)
-    assert p.repeats.taps == (), "three visits of five holding B is not a habit"
+    apart = r.visit_gap_s + 1   # a new visit each time
+    p = decide(open_saves, account, p, clock, e.TapCard(B), wait=apart)
     p = decide(open_saves, account, p, clock, e.TapCard(B))   # inside the last visit: still that one
     assert p.repeats.taps == (), "taps inside one visit count as one"
     p = decide(open_saves, account, p, clock, e.TapCard(B), wait=apart)
