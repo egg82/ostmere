@@ -167,7 +167,6 @@
 {"field": "scope", "value": "frost", "what": "the scene i-1 id"}
 {"field": "scope", "value": "frost_took", "what": "the states i-5 id"}
 {"field": "scope", "value": "frost_way", "what": "the states i-5 id"}
-{"field": "scope", "value": "frosty night", "what": "only frosty night"}
 {"field": "scope", "value": "frozen brine", "what": "only frozen brine"}
 {"field": "scope", "value": "fuel cart", "what": "only fuel cart"}
 {"field": "scope", "value": "fuel cart drivers and road time", "what": "only fuel cart drivers and road time"}
@@ -383,7 +382,6 @@
 {"field": "scope", "value": "scavenging", "what": "the skill in ui-words"}
 {"field": "scope", "value": "school town's wrappers", "what": "only school town's wrappers"}
 {"field": "scope", "value": "scribes", "what": "Kate's crew"}
-{"field": "scope", "value": "scribes in a frost", "what": "only scribes in a frost"}
 {"field": "scope", "value": "scribes' reading", "what": "only scribes' reading"}
 {"field": "scope", "value": "scribing", "what": "the skill in ui-words"}
 {"field": "scope", "value": "second top", "what": "only second top"}
@@ -412,7 +410,6 @@
 {"field": "scope", "value": "sore gums", "what": "only sore gums"}
 {"field": "scope", "value": "sore gums, without greens", "what": "only sore gums, without greens"}
 {"field": "scope", "value": "sorrel_lessons", "what": "only sorrel lessons"}
-{"field": "scope", "value": "sorting", "what": "only sorting"}
 {"field": "scope", "value": "spear_pack", "what": "the play ii-5 id"}
 {"field": "scope", "value": "spear_went", "what": "the states ii-5 id"}
 {"field": "scope", "value": "spear_went=won", "what": "a condition: it holds for this only while the condition does"}
@@ -566,7 +563,6 @@
 {"field": "for", "value": "cask", "what": "each cask the card fills"}
 {"field": "for", "value": "cask of salt", "what": "each cask of salt made"}
 {"field": "for", "value": "change", "what": "each time the player changes the answer"}
-{"field": "for", "value": "change of reading", "what": "each time the player changes what is read"}
 {"field": "for", "value": "change over", "what": "each time she changes from one to the other"}
 {"field": "for", "value": "chest_stone", "what": "each chest stone"}
 {"field": "for", "value": "city_end_lamps", "what": "the lamps at the causeway's city end, taken together as one need"}

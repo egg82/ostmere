@@ -1,5 +1,7 @@
 """EN37, EN38, EN39, EN40, EN65 and EN105 on the real sheets."""
+import math
 from dataclasses import replace
+from fractions import Fraction
 
 from ashfall_app.design.cards import Again, ByParty, Card, EachSeason
 from ashfall_app.design.catalogue import Catalogue
@@ -8,6 +10,7 @@ from ashfall_app.design.effects import Do, On
 from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.cardlife.odds import can_hurt
 from ashfall_app.economy.cards import Wait, send, state_of, waits
+from ashfall_app.economy.limits.kinds import of_the_skill, paces
 from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.economy.steps import Dawn, LightCame, Watched, apply, dawn
@@ -172,3 +175,17 @@ def test_each_burn_is_one_tap_and_two_days(made: Catalogue) -> None:
         loop = begun(send(holding(**stock), burn.id, ()), ready)
         first, second = loop.run(9 * DAY), loop.run(9 * DAY)
         assert first and second and (first.at, second.at, second.last) == (DAY, 2 * DAY, True)
+
+
+def test_the_paces_that_name_a_skill_alone_reach_its_jobs_and_multiply(made: Catalogue) -> None:
+    only, (sort,) = alone(made, "sort_paper")
+    paces = (EffectId(f"iii-6/{name}") for name in ("r_lens", "r_floor_whole", "r_reading_whole"))
+    loop = begun(holding(), replace(only, effects={i: replace(made.effects[i], when=ALWAYS) for i in paces}), hands={sort.id: 1})
+    work = sort.work(bool)
+    assert work and loop.run(DAY) and loop.economy.time == math.ceil(work * HOUR * Fraction(4, 5) ** 3)
+
+
+def test_a_pace_that_names_a_skill_alone_is_its_jobs_unless_a_field_says_otherwise(made: Catalogue) -> None:
+    cards = made.cards.values()
+    turned = {e.id for e in made.effects.values() if paces(of_the_skill(e, cards)) and not paces(e)}
+    assert turned == {"iii-6/r_lens", "iii-6/r_floor_whole", "iii-6/r_reading_whole", "iv-2/r_press_two"}
