@@ -104,10 +104,10 @@ def test_a_walk_made_alone_takes_one_walkers_food_less_and_the_dog_adds_a_tenth(
     fed = replace(made, cards={**made.cards, CardId("walk_1"): replace(made.cards[CardId("walk_1")], needs={})})
     rates = (EffectId("ii-7/r_way_alone"), EffectId("ii-1/r_walk_eats"), EffectId("ii-7/r_way_alone_save"), EffectId("ii-7/r_dog_nose"))
     rates += tuple(pay.id for pay, _ in fed.cards[CardId("walk_1")].pays)
-    for way, named, strips, charwood in (("alone", (PLAYER,), 6, 52.8), (None, (PLAYER, JOHN), 12, 48)):
+    for way, named, strips, tenths in (("alone", (PLAYER,), 6, 528), (None, (PLAYER, JOHN), 12, 480)):
         only = replace(fed, effects={r: fed.effects[r] for r in rates}, people={p: (Case(ALWAYS, True),) for p in made.people}, questions={})
         facts = told(way) | {(Fact.SEEN, "I1"): True, (Fact.STATE, StateId("dog_is")): "here"}
         town = Played(send(holding(smoked_strips=99), CardId("walk_1"), named), only, facts).now().town
         card = only.cards[CardId("walk_1")]
         asked, makes = one_round.takes(town, card), one_round.makes(town, card)
-        assert (sum(asked.values()), makes[StoreId("charwood")]) == (units(strips), units(charwood))
+        assert (sum(asked.values()), makes[StoreId("charwood")]) == (units(strips), units(tenths) // 10)
