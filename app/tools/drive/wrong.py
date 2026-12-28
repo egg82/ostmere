@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ashfall_app.economy.cards import paces
 from ashfall_app.engine.core.ids import CardId
+from ashfall_app.engine.core.segments import value_at
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game import api
 from ashfall_app.game.known import Seam
@@ -89,7 +90,8 @@ class Watch:
         return api.advance(save, self.town.catalogue, at).save
 
     def _told(self, save: Save, until: int, rng: random.Random) -> None:
-        """A time told stands for "at this pace" (1083): before it comes, it may move only at a second when a rate that feeds it does."""
+        """A time told stands for "at this pace" (1083): before it comes, it may move only at a second when a rate that feeds it does, or,
+        a store's, when a round's payment leaves it or comes to it (1088)."""
         now = save.economy.time
         found = [t for t in told(api.view(save, self.town.catalogue)) if now + 1 < t[0] <= until]
         if not found:
@@ -102,7 +104,7 @@ class Watch:
                     self.note("told-time", [what, whose, "not-then"], near)
                 return
             before, after = self._moves(save, at, what, whose)
-            if self._feeds(before, what, whose) == self._feeds(after, what, whose):
+            if self._feeds(before, what, whose) == self._feeds(after, what, whose) and not self._paid(before, after, at, what, whose):
                 self.note("told-time", [what, whose, "moved-before"], before)
                 return
             new = next((t for t, w, i in told(api.view(after, self.town.catalogue)) if (w, i) == (what, whose)), None)
@@ -120,6 +122,16 @@ class Watch:
             else:
                 high = middle.economy.time
         return low, self._to(low, high)
+
+    def _paid(self, before: Save, after: Save, at: int, what: str, whose: str) -> bool:
+        """Whether a store's level jumps where its time moved: at this second, or, the time withdrawn ahead of it, where `rate_until` ends."""
+        if what not in ("full", "empty"):
+            return False
+        until = next((s.rate_until for s in api.view(after, self.town.catalogue).stores if str(s.store) == whose), None)
+        end = until if until is not None and until < at else after.economy.time
+        was, is_ = (next((s.now for s in api.view(self._to(before, t), self.town.catalogue).stores if str(s.store) == whose), None)
+                    for t in (end - 1, end))
+        return was is not None and is_ is not None and abs(value_at(is_, end) - value_at(was, end)) > 1   # 1: whole units round
 
     def _feeds(self, save: Save, what: str, whose: str) -> object:
         """The rates that a time goes by: of a store, each line's and what loads take; of a card, the pace of its work."""
