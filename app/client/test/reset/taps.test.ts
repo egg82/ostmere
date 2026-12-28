@@ -49,7 +49,7 @@ for (const d of hard.days.slice(1)) {
   t = await from("another's day", 2);
   t.tap('.tab[data-tab="town"]');
   t.tap(d.kind === "person" ? `.town-tile .person-main[data-person="${d.person ?? d.owner}"]` : `.to-person[data-owner="${d.owner}"]`);
-  shown(t.p, ".rules-page .rule-mix");
+  shown(t.p, ".rules-page .th-head .th-edit");
   t.done();
 }
 
