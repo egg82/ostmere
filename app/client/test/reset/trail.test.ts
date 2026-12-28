@@ -117,3 +117,18 @@ const bar = one(p, ".trail-bar > button");
 bar.focus();
 await button(p);
 assert.ok(fakeDocument.activeElement!.classList.contains("screen-title"), "the keyboard is nowhere");
+
+// by keyboard, a question answered and gone: the keyboard goes to the row that stands in its place (SC69)
+one(p, '.tab[data-tab="work"]').click();
+const rest: Shown = { ...view, view: { ...view.view, at: view.view.at + 1, questions: view.view.questions.slice(0, -1) } };
+p.server.act = () => { p.server.open = () => Promise.resolve(rest); return Promise.resolve({ kind: "view", view: rest.view } as Shown); };
+const asked = one(p, ".newest .question-row");
+asked.focus();
+asked.click();
+await wait(10);
+one(p, ".question-screen .pick").click();
+one(p, ".question-screen .main-button").focus();
+one(p, ".question-screen .main-button").click();
+await wait(20);
+assert.equal(all(p, ".question-screen").length, 0);
+assert.ok(all(p, ".question-row").includes(fakeDocument.activeElement!), "the keyboard is nowhere after an answer");

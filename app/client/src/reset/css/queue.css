@@ -33,6 +33,11 @@ span.tq-side { box-sizing: border-box; border-color: transparent; }
   .tq-row > button.tq-pick { flex-basis: 100%; }
   .tq-row > button.tq-pick ~ .tq-side { flex: 1 0 100%; border-left: 0; padding-left: 2.6rem; text-align: left; }
 }
+/* Next's rows, at the width where the Rules page's Next does the same: Remove stands under the words, which start after the handle */
+@container (max-width: 13em) {
+  .tq-row > div.tq-pick ~ .tq-side { flex: 1 0 100%; border-left: 0; padding-left: 3rem; text-align: left; }
+  .tq-row > div.tq-pick ~ span.tq-side { display: none; }
+}
 .tq-lacks { box-sizing: border-box; flex: 1 0 100%; display: flex; flex-wrap: wrap; padding: 0 1rem 0 3rem; }
 .tq-lacks[hidden] { display: none; }
 .tq-lack { min-height: 44px; padding: 0; margin-right: .7em; border: 0; background: none; font: inherit; font-size: var(--t-meta); cursor: pointer; }
