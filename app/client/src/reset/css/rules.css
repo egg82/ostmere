@@ -98,7 +98,7 @@
 /* the largest text on a phone: what stands beside Next's name and otherwise's stands under it, so that no word breaks. One width
    for both, the list's: Next's row is narrower than a rule's by the grip's place. */
 .rules-page .rule-list { container: rules / inline-size; }
-@container rules (max-width: 13em) {
+@container rules (max-width: 15em) {
   .rule-next .tq-first { grid-row: 2; grid-column: 1 / -1; }
   .rule-next .tq-n { grid-column: 3; }
   .rule-next .tq-chev { grid-column: 4; }
