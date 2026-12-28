@@ -332,7 +332,7 @@
 {"stretch": "ii-7", "from": "planks to lay the floor again", "source": "input:reline.planks"}
 {"stretch": "ii-7", "from": "r_craft_oliver, as a percent more", "source": "(rate:ii-7/r_craft_oliver - 1) * 100"}
 {"stretch": "ii-7", "from": "r_dog_guard", "source": "rate:ii-7/r_dog_guard"}
-{"stretch": "ii-7", "from": "r_dog_nose", "source": "rate:ii-7/r_dog_nose"}
+{"stretch": "ii-7", "from": "r_dog_nose, as a percent more", "source": "(rate:ii-7/r_dog_nose - 1) * 100"}
 {"stretch": "ii-7", "from": "r_edward_beds, in a hundred", "source": "rate:ii-7/r_edward_beds * 100"}
 {"stretch": "ii-7", "from": "r_edward_beds, its cord", "source": "240"}
 {"stretch": "ii-7", "from": "r_evening_late", "source": "abs(rate:ii-7/r_evening_late)"}
@@ -355,6 +355,7 @@
 {"stretch": "ii-7", "from": "r_way_party_more", "source": "rate:ii-7/r_way_party_more"}
 {"stretch": "ii-7", "from": "r_wayfind_anne", "source": "rate:ii-7/r_wayfind_anne"}
 {"stretch": "ii-7", "from": "r_wayfind_gate", "source": "rate:ii-7/r_wayfind_gate"}
+{"stretch": "ii-7", "from": "r_wayfind_john", "source": "rate:ii-7/r_wayfind_john"}
 {"stretch": "ii-7", "from": "road-iron in the dog's ribs", "source": "pays:dog_kill_1.road_iron"}
 {"stretch": "ii-7", "from": "smoked strips to fell 12 poles", "source": "input:lift.smoked_strips@stage=1@wood_from=floor"}
 {"stretch": "ii-7", "from": "smoked strips to fell 24 poles", "source": "input:lift.smoked_strips@stage=1@wood_from=felled@!poles_enough"}

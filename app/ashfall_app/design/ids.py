@@ -1,4 +1,5 @@
 """Ids the reset adds. Stores, skills, cards, questions, answers, mixes and lines use the engine's (engine/core/ids.py)."""
+from collections.abc import Iterable
 from typing import NewType
 
 StretchId = NewType("StretchId", str)
@@ -25,6 +26,13 @@ ConsumerId = NewType("ConsumerId", str)
 economy knows, such as the camp fire."""
 
 PLAYER = PersonId("player")
+WALK_ALONE = "walk_alone"
+"""The scope of a rate that counts only on a walk the player makes alone."""
+
+
+def alone(people: Iterable[PersonId]) -> bool:
+    """The player and nobody else, of those who went or would go."""
+    return set(people) == {PLAYER}
 KNOWN_OF = "person:"
 """With a person's id after it: where the lines play that say what is known of them (SC52)."""
 

@@ -7,7 +7,7 @@ from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import CardTarget, Effect, On
 from ..design.facts import KeptFacts
-from ..design.ids import PersonId, StateId
+from ..design.ids import WALK_ALONE, PersonId, StateId, alone
 from ..design.parts.worked_out import counted
 from ..design.until_change.same import Same
 from ..engine.core.ids import CardId
@@ -55,8 +55,10 @@ def as_it_went(town: Town, card: CardId, trip: Trip | None, settings: Mapping[St
 
 
 def acts_on(leaving: Town, effect: Effect, trip: Trip | None) -> bool:
-    """`leaving` has the facts as the party left. A rate with a person acts only on a trip that person is on."""
-    return acts(leaving, effect) and (effect.person is None or trip is not None and effect.person in (*trip.people, *trip.along))
+    """`leaving` has the facts as the party left. A rate with a person acts only on a trip that person is on, and one on a walk
+    alone only where the player and nobody else went."""
+    there = (*trip.people, *trip.along) if trip else ()
+    return acts(leaving, effect) and (effect.person is None or effect.person in there) and (effect.scope != WALK_ALONE or alone(there))
 
 
 def walkers(effect: Effect, card: CardId, trip: Trip | None, before: Mapping[StateId, Value]) -> Fraction:
