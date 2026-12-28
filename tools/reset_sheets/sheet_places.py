@@ -1,7 +1,7 @@
 """Check where everybody and everything stands: the spots, what somebody goes with, and a page's name and picture."""
 from __future__ import annotations
 
-from collections.abc import Collection, Iterator
+from collections.abc import Iterator
 from itertools import pairwise
 from pathlib import Path
 
@@ -61,20 +61,19 @@ def _pages(sheet: Sheet, places: set[str], pictures: set[str]) -> Iterator[str]:
     yield from (f"beats {b['id']}: no picture called {b.get('backdrop')}" for b in sheet["beats"] if b.get("backdrop") not in pictures)
 
 
+def _all_in(name: str | list[str], known: set[str], many: bool) -> bool:
+    """A list only where `many`: the first of its cards on screen."""
+    return bool(name) and many and set(name) <= known if isinstance(name, list) else name in known
+
+
 def _leads(sheet: Sheet, places: set[str], names: Names) -> Iterator[str]:
     """What a goal, a waiting line or a note leads to is there."""
     known = {"place": places, "card": names.by["stage"], "offer": names.by["open"], "tab": {"map"}}
     for r in (*sheet["lines"], *sheet["screen"]):
         to: Record | None = r.get("leads")
-        if to is not None and (len(to) != 1 or any(k not in known or not _named(k, v, known[k]) for k, v in to.items())):
+        if to is not None and (len(to) != 1 or any(k not in known or not _all_in(v, known[k], k == "card") for k, v in to.items())):
             yield f"{r['id']}: it can't lead to {to}"
     yield from (f"{r['id']}: no page called {r['page']}" for r in sheet["screen"] if "page" in r and r["page"].removeprefix("road:") not in places)
-
-
-def _named(kind: str, said: str | list[str], there: Collection[str]) -> bool:
-    """One name, or for cards a list of them: each is there."""
-    names = said if isinstance(said, list) else [said]
-    return bool(names) and (kind == "card" or not isinstance(said, list)) and all(n in there for n in names)
 
 
 def _stands(sheet: Sheet, spots: set[str], drawn: set[str], names: Names) -> Iterator[str]:

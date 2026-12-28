@@ -53,7 +53,8 @@ def test_words_stand_only_on_a_page_that_is_there(page: str) -> None:
     assert places.problems(sheets, ROOT) == [f"{sheets[0].id}: {row['id']}: no page called {page}"]
 
 
-@pytest.mark.parametrize(("to", "wrong"), [({"card": "clay_hearth"}, []), ({"card": ["clay_hearth"]}, []), (None, []), ({"card": "barn"}, ["it can't lead to {'card': 'barn'}"]), ({"card": ["clay_hearth", "barn"]}, ["it can't lead to {'card': ['clay_hearth', 'barn']}"]), ({"person": "lucy"}, ["it can't lead to {'person': 'lucy'}"])])
+@pytest.mark.parametrize(("to", "wrong"), [({"card": "clay_hearth"}, []), (None, []), ({"card": "barn"}, ["it can't lead to {'card': 'barn'}"]), ({"person": "lucy"}, ["it can't lead to {'person': 'lucy'}"]),
+                                             ({"card": ["clay_hearth", "walk_edge"]}, []), ({"card": ["clay_hearth", "barn"]}, ["it can't lead to {'card': ['clay_hearth', 'barn']}"])])
 def test_a_line_leads_only_to_something_there(to: Record | None, wrong: list[str]) -> None:
     sheets = [*SHEETS[:AT], copy.deepcopy(SHEETS[AT]), *SHEETS[AT + 1:]]
     line = next(x for x in sheets[AT]["lines"] if x["in"] == "goal")
