@@ -114,6 +114,7 @@ Code and docs cite a decision by its title, quoted after a mention of `decisions
 - [Saves never die with a device](decisions/saves.md): the server writes the save on every decision; the page never holds the only copy.
 - [A database failover is replayed once, or answered 503](decisions/saves.md): how a request survives a Postgres failover between the two sites, and what was rejected.
 - [Saves and the page shell, as built](decisions/saves.md): rebase at load, manifests stored once, bounded catch-up, several games; the front page, boot guard and self-update.
+- [The new game's towns are played forward while their players are away](decisions/saves.md): the row itself, time alone, and a request always lands.
 
 ## Accounts and sign-in
 
