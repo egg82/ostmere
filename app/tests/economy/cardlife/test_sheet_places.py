@@ -25,7 +25,7 @@ def walking(made: Catalogue, way: str | None, card: str = "walk_1", named: tuple
     only = replace(made, cards=cards, effects={r: made.effects[r] for r in rates},
                    people={p: (Case(ALWAYS, True),) for p in made.people}, questions={})
     town = holding(meals=900)
-    return Played(send(town, CardId(card), named) if named is not None else town, only, told(way) | (more or {}))
+    return Played(send(town, CardId(card), named) if named is not None else town, only, told(way) | dict(more or {}))
 
 
 def told(way: str | None) -> dict[Name, Value]:
