@@ -2694,16 +2694,12 @@
     "text": "Unpin"
    },
    {
-    "word": "own_mix",
-    "text": "A mix of their own"
-   },
-   {
     "word": "new_town_mix",
-    "text": "A new town mix"
+    "text": "New town mix"
    },
    {
     "word": "heading/own_mixes",
-    "text": "On their own mix"
+    "text": "Not on the town's mix"
    },
    {
     "word": "people_find",
