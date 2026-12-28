@@ -135,7 +135,7 @@ export class CardRow {
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
-    const next = !fixed && oneMore(view, card)?.starts === false;
+    const next = !fixed && hands !== card.card && oneMore(view, card)?.starts === false;
     drawFoot(ctx, this, footOf(ctx, view, card), next);
     this.more.hidden = fixed && changeableOn(view, { card: card.card }).length === 0;
     this.top.disabled = fixed && !goal;
