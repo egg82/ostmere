@@ -12,7 +12,7 @@ every push to `main` or `reset` (the branch the new game is built on) and a manu
 run: a pull request that changes only `docs/`, `android/`, top-level Markdown or `LICENSE` runs `docs` (the citation
 tests and the household-names guard), and anything else runs the code set: `tests` (ten shards, on a `postgres:18.6`
 container, production's version), `shards-cover`, `mutant-plants`, `playthrough-smoke` (the opening's representative
-routes), `engine-bench`, strict `pyright` and `client` (two halves), while `app-image` builds `app/Containerfile` beside them,
+routes), `engine-bench`, `return-times` (a readout), strict `pyright` and `client` (two halves), while `app-image` builds `app/Containerfile` beside them,
 with two more build contexts, `reset` (`content/reset`) and `pieces` (`tools/scene/pieces`), so a sheet that doesn't
 compile fails that job.
 `app/tests/tools/test_workflow_paths.py` fails when a workflow calls a module, path or action that is not tracked.
@@ -234,7 +234,7 @@ suite still runs in seconds.
   and fails only if it is over both times, since a busy neighbour spoils one attempt, not two. Each attempt prints both
   sides' fastest samples in CPU seconds, but nothing gates them, so slow drift is the blind spot: each pull request is compared
   with its parent, and slowdowns under 12% add up. When touching the step path, read the printed absolute numbers. If a live step gets slow, look first at `rebuild`'s per-store `net`/`line`/`aimed_stack` and at `events()`.
-- **How long a return takes is a readout** that is run by hand (`app/tools/return_times.py`; the job above has no time for it): the new game's open
+- **How long a return takes is a readout** in the summary of its own `return-times` job (`app/tools/return_times.py`): the new game's open
   after 1 and 7 days away, on a town kept of each of i-1, i-2 and i-3 (`app/tests/game/returns/`), the merge-base beside
   this build, in wall seconds and as a ratio. No time fails it; a run that measured nothing does. One run of the same
   code against itself scatters about 0.9 to 1.2. `--away 1,7,60` adds sixty days, minutes a town, and

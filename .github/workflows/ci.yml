@@ -198,22 +198,27 @@ jobs:
     env:
       ASHFALL_TEST_PG: postgresql://postgres@127.0.0.1/postgres
     steps:
-      - uses: actions/checkout@v4
+      - &history
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Start Postgres
+      - &postgres
+        name: Start Postgres
         run: >
           docker run -d --name postgres -p 5432:5432
           -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_INITDB_ARGS="--locale=C --encoding=UTF8"
           "$PG_IMAGE" -c fsync=off -c synchronous_commit=off -c full_page_writes=off
-      - uses: actions/setup-python@v5
+      - &python
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
           cache-dependency-path: app/requirements*.txt
-      - name: Install dependencies
+      - &deps
+        name: Install dependencies
         run: pip install -r app/requirements.txt -r app/requirements-dev.txt
-      - name: Find the base
+      - &base
+        name: Find the base
         id: base
         env:
           BASE_REF: ${{ github.base_ref }}
@@ -225,13 +230,38 @@ jobs:
           echo "base $BASE"
           echo "sha=$BASE" >> "$GITHUB_OUTPUT"
           git worktree add -q /tmp/before "$BASE"
-      - name: Wait for Postgres
+      - &ready
+        name: Wait for Postgres
         working-directory: app
         run: for _ in $(seq 60); do python -c "import psycopg; psycopg.connect('$ASHFALL_TEST_PG').close()" 2>/dev/null && break; sleep 1; done
       - working-directory: app
         run: |
           DATABASE_URL="$ASHFALL_TEST_PG" python -m ashfall_app.db migrate
           DATABASE_URL="$ASHFALL_TEST_PG" python -m tools.bench_ab /tmp/before/app 4 3
+
+  # How long a return takes, this tree beside the base (app/tools/return_times.py). A readout in the job's summary: no
+  # time fails it, a run that measured nothing does. It is set up by engine-bench's own steps.
+  return-times:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ASHFALL_TEST_PG: postgresql://postgres@127.0.0.1/postgres
+    steps:
+      - *history
+      - *postgres
+      - *python
+      - *deps
+      - *base
+      - *ready
+      - name: How long a return takes
+        working-directory: app
+        run: |
+          DATABASE_URL="$ASHFALL_TEST_PG" python -m ashfall_app.db migrate
+          (cd /tmp/before/app && python -m tools.compile_sheets) || echo "the base's catalogue did not compile"
+          python -m tools.compile_sheets
+          DATABASE_URL="$ASHFALL_TEST_PG" python -m tools.return_times /tmp/before/app
 
   # Strict on every package, with no held count (app/pyrightconfig.json). It also covers tools/scene, whose imports
   # (Pillow) are in requirements-dev.txt for its sake.
@@ -369,6 +399,7 @@ jobs:
       - mutant-plants
       - playthrough-smoke
       - engine-bench
+      - return-times
       - pyright
       - client
       - app-image
@@ -381,8 +412,8 @@ jobs:
           echo "$NEEDS" | jq -r 'to_entries[] | "\(.key) \(.value.result)"'
           echo "code=$CODE"
           echo "$NEEDS" | jq -e --arg code "$CODE" '
-            ["tests", "shards-cover", "mutant-plants", "playthrough-smoke", "engine-bench", "pyright",
-             "client", "app-image"] as $code_set
+            ["tests", "shards-cover", "mutant-plants", "playthrough-smoke", "engine-bench", "return-times",
+             "pyright", "client", "app-image"] as $code_set
             | (["changes"] + (if $code == "true" then $code_set else ["docs"] end)) as $wanted
             | ($code == "true" or $code == "false")
               and all(to_entries[]; if (.key | IN($wanted[])) then .value.result == "success"

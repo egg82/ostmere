@@ -31,7 +31,7 @@ APP = Path(__file__).resolve().parents[1]
 TOWNS = APP / "tests/game/returns"
 STRETCHES = ("i-1", "i-2", "i-3")
 AWAY_DAYS = (1, 7)
-"""Sixty days take minutes a town, and the job has two."""
+"""Sixty days take minutes a town, and the job has five."""
 DAY = 86_400
 
 
