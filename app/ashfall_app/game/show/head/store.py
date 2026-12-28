@@ -18,7 +18,7 @@ from ....economy.nights.raids import coming
 from ....economy.nights.weekly import on_order
 from ....economy.plan import NIGHTFALL
 from ....economy.settling.free import held
-from ....economy.settling.lumps import by_loads
+from ....economy.settling.lumps import Laid, by_loads
 from ....economy.settling.spans import reaches
 from ....economy.shares import NONE, Line
 from ....economy.state import Day, TapRule
@@ -28,7 +28,7 @@ from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ...screen import StoreView
 from ..desk import Desk
-from .turning import turning
+from .turning import laid_of, turning
 
 
 def _added_up(named: tuple[tuple[str | None, int], ...], whole: int) -> tuple[tuple[str | None, int], ...]:
@@ -122,7 +122,7 @@ def lost_share(d: Desk, store: StoreId) -> Fraction:
 def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
     """The second at which what moves the store now is known to end, or to change with the jobs. None: nothing says it does."""
     if (found := d.turning.get(id(at))) is None:
-        found = d.turning[id(at)] = at, turning(at)
+        found = d.turning[id(at)] = at, turning(d, at)
     ends = (known_end(d, at, (line for line in at.table.lines if line.store == store)), found[1].get(store))
     return min((end for end in ends if end is not None), default=None)
 
@@ -153,17 +153,17 @@ def before(ends: int | None, when: int | None) -> int | None:
 
 
 def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction, total: Fraction,
-           load: int) -> tuple[int | None, int | None]:
+           load: int, laid: list[Laid]) -> tuple[int | None, int | None]:
     """When it is full and when it is at nothing. `total` has the day's share of the loads in it, and is the way the store goes. One that
-    is taken of in loads goes by them (707): a cart leaves as each dawn ends."""
+    is taken of in loads goes by them (707): a cart leaves as each dawn ends, and `laid` are a rule's."""
     now = d.save.economy.time
     over = top is not None and there > top
-    if load or over:
+    if load or over or laid:
         past = rate if over else Fraction(0)
         if top is not None and there >= top:   # it is made again as soon as there is room
             rate = sum((line.want for line in d.at.table.lines   # a build takes only what a full store has no room for
                         if line.store == store and (line.source, store) not in d.at.table.piles), Fraction(0))
-        fills, empties = by_loads(rate, now, there, top, floor(d.at.town, store), load, d.save.economy.dusk + NIGHTFALL, past)
+        fills, empties = by_loads(rate, now, there, top, floor(d.at.town, store), load, d.save.economy.dusk + NIGHTFALL, past, laid)
         if total <= 0:
             return None, empties
         return (_under_cap(d, store, fills), None) if fills is not None else (None, empties)
@@ -214,8 +214,7 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     there = seg.start_value
     whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
     named = _added_up(named, summed)
-    laid = sum((by for _, by in carts[len(taken):]), Fraction(0))   # not a cart: it goes by no dawn
-    fills, empties = _times(d, store, there, top, rate + laid, total, sum(n for _, n in taken))
+    fills, empties = _times(d, store, there, top, rate, total, sum(n for _, n in taken), laid_of(d.at, store))
     ends = rate_ends(d, d.at, store)
     # a time goes the way of the figure beside it, and none stands beside 0 (956)
     fills, empties = before(ends, fills if summed > 0 else None), before(ends, empties if summed < 0 else None)

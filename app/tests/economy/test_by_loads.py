@@ -3,7 +3,7 @@ from fractions import Fraction
 
 import pytest
 
-from ashfall_app.economy.settling.lumps import by_loads
+from ashfall_app.economy.settling.lumps import Laid, by_loads
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 
 H, DAY = 3600, 86_400
@@ -26,6 +26,11 @@ def found(rate: int, there: int, load: int, top: int | None = None, least: int =
 ])
 def test_when(rate: int, there: int, load: int, top: int | None, expect: tuple[int | None, int | None]) -> None:
     assert found(rate, there, load, top) == expect
+
+
+def test_a_rules_loads_are_taken_whole_when_they_are_there() -> None:
+    q = QUANTITY_SCALE   # 8 of the 10 are there at first: laid at 600 s, then hourly, and full at 14 just before the third
+    assert by_loads(Fraction(12), 0, 8 * q, 14 * q, 0, 0, DAY, laid=(Laid(0, H, 10 * q, 10 * q),)) == (2 * H + 600, None)
 
 
 def test_what_the_carts_leave_there_is_never_taken() -> None:

@@ -8,17 +8,20 @@ from ....design.ids import PLAYER
 from ....economy.cards import paces
 from ....economy.hands.called import begins
 from ....economy.hands.line_runs import bar_now, barless, begin_turns, left, length, rate_of, running, untapped
-from ....economy.hands.mixes import latched, runs
+from ....economy.hands.mixes import latched, rule_holds, runs
 from ....economy.hands.days import begun, one_off
 from ....economy.hands.until import done_turns
 from ....economy.limits.rooms import has_room
 from ....economy.limits import rule_lines
-from ....economy.loads.laying import can_lay, lay_turns, price
-from ....economy.loads.lying import by_load, lies
+from ....economy.limits.floors import spare
+from ....economy.loads.laying import can_lay, lay_turns, price, seconds, stands
+from ....economy.loads.lying import by_load, count_of, lies
+from ....economy.loop import Loop
 from ....economy.settling import notch
 from ....economy.settling.free import start_turns
 from ....economy.settling.instant import Instant
-from ....economy.settling.spans import reaches
+from ....economy.settling.lumps import Laid
+from ....economy.settling.spans import moved, reaches
 from ....economy.shares import NONE
 from ....economy.state import Day, Economy, TapRule
 from ....economy.stores import Town, amount_in, cap, put
@@ -29,9 +32,12 @@ Hands = tuple[CardId | None, object]
 """The job in hand and the mix that runs."""
 
 
-def turning(at: Instant) -> dict[StoreId, int]:
+def turning(d: Desk, at: Instant) -> dict[StoreId, int]:
     """Of each store that such a change moves, the first second of one."""
     out = dict[StoreId, int]()
+    for when, stores in _ran_out(d, at):
+        for store in stores:
+            out[store] = min(when, out.get(store, when))
     for when, cards in (*_hands(at), *_stopped(at), *_laid(at)):
         for card in cards:
             if (work := at.town.plan.catalogue.cards[card].standing) is None:
@@ -159,3 +165,37 @@ def _laid(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
     for store, mark in lay_turns(town):
         if (when := _second(at, store, mark)) is not None:
             yield when, tuple(card.id for card in cards if store in price(card) and can_lay(_there(town, store, mark), card))
+
+
+def ruled_loads(at: Instant) -> Iterable[tuple[CardId, int, int]]:
+    """Of each job laid by the load that a rule asks for now: when its next load is due, and how long a whole one takes."""
+    town, now = at.town, at.town.economy.time
+    day = town.economy.days.get(PLAYER, Day(None))
+    asked = [rule.card for n, rule in enumerate(day.rules) if isinstance(rule, TapRule) and rule_holds(town, day, n)]
+    for name in dict.fromkeys(asked):
+        card = town.plan.catalogue.cards[name]
+        if not by_load(card) or not stands(town, card) or not has_room(town, card) or (lasts := seconds(town, card)) is None:
+            continue
+        left_on = lies(town.economy.stores, card)
+        if (due := reaches(at.table.rates.get(count_of(card), NONE), now, -left_on) if left_on else now) is not None:
+            yield name, due, lasts
+
+
+def laid_of(at: Instant, store: StoreId) -> list[Laid]:
+    """The loads that rules lay out of the store, as the engine will lay them (laying.price, laying.seconds, laying.short)."""
+    town = at.town
+    claimed = amount_in(town.economy, store) - spare(town, store)
+    return [Laid(due, lasts, n, n + claimed) for name, due, lasts in ruled_loads(at)
+            if (n := price(town.plan.catalogue.cards[name]).get(store))]
+
+
+def _ran_out(d: Desk, at: Instant) -> Iterable[tuple[int, list[StoreId]]]:
+    """A rule's load ends and the stores can't give the next one by then: what it burned or fed stops, and the engine's own instant
+    with nothing lying there has the stores that go another way after."""
+    town, now = at.town, at.town.economy.time
+    for name, due, _ in ruled_loads(at):
+        card = town.plan.catalogue.cards[name]
+        if due == now or all(spare(town, s) + moved(at.table.rates.get(s, NONE), now, due) >= n for s, n in price(card).items()):
+            continue
+        then = Loop(_there(town, count_of(card), 0).economy, d.catalogue, d.facts).now().table.rates
+        yield due, [s for s in {*then, *at.table.rates} if then.get(s, NONE) != at.table.rates.get(s, NONE) and s != count_of(card)]
