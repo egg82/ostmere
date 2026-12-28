@@ -15,6 +15,8 @@ from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, Why
 from ashfall_app.game.api import advance, party
+from ashfall_app.game.show.desk import desk
+from ashfall_app.game.show.kept import down
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, encode
@@ -85,6 +87,8 @@ def test_one_who_is_hurt_is_on_the_board_with_how_long_picked_or_not() -> None:
     for got in (beside, picked):
         (hurt,) = party_shown(WALK, got).party.hurts
         assert (hurt.person, hurt.name, hurt.bed_until, hurt.work_until) == (B, "the m1", now + 2 * days, now + 5 * days)
+    (said,) = down(desk(save, game, Seam()))   # and what the page says of them wherever it says what they are doing
+    assert (said.person, said.bed_until) == (B, now + 2 * days)
 
 
 def test_the_time_out_is_the_time_they_are_gone() -> None:

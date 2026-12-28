@@ -1,7 +1,7 @@
 """The town, a scene, a place and the map as drawn pieces, the people in them, and what is heard. Positions are pixels of the
 picture, from its top left."""
 from ...game.drawn import GroupKind, LampState, Layer, Light, Plays
-from .base import Id, Thing, Wire, Words
+from .base import At, Id, Thing, Wire, Words
 
 
 class Loop(Wire):
@@ -85,6 +85,14 @@ class Bent(Wire):
     """Faster than usual by this much, slower where it is under 0. Null: they can't do it."""
     unset: list[Id]
     """The places of the person's `can_go` where it is worked by the part of the day that nothing is set for."""
+
+
+class Down(Wire):
+    """Somebody off their feet now."""
+
+    person: Id
+    bed_until: At | None
+    """Null: nobody can say for how long."""
 
 
 class Person(Wire):

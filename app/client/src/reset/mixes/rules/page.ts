@@ -7,6 +7,7 @@ import { listedDays } from "../shares";
 import { dayFaces, personPick } from "../head";
 import { dayFoot } from "./foot";
 import { partOpen } from "../../shell/parts";
+import { counter } from "../../work/count";
 import { nowPart } from "./now";
 import { ruleList } from "./rules";
 import { dayWho } from "./who";
@@ -21,6 +22,7 @@ export function rulesTab(ctx: TabContext): Tab {
   const list = ruleList(ctx, ctx.toDay, ctx.drafts), faces = dayFaces(ctx), now = nowPart(ctx, ctx.drafts);
   const redraw = (): void => { if (shown) draw(shown); };
   const foot = dayFoot(ctx, redraw), about = dayWho(ctx, redraw);
+  const count = counter(ctx, () => { if (node.isConnected) redraw(); });
   node.append(title, who.node, faces.node, about.node, now.node, list.node, list.make, about.answers, foot.node);
 
   function draw(view: View): void {
@@ -35,6 +37,7 @@ export function rulesTab(ctx: TabContext): Tab {
     faces.draw(view, day && day.person === null && day.kind !== "person" ? day : undefined);
     about.draw(view, person, day);
     now.draw(view, day, person);
+    count(view);
     foot.draw(view, day, person);
     const listed = [...new Set([...listedDays(view), ...(day ? [day] : [])])].map((d) => ({ id: d.owner, text: d.name }));
     who.draw(day ? listed : [...listed, { id: owner, text: person!.name }], day?.owner ?? owner);

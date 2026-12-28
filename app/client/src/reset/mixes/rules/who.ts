@@ -4,6 +4,7 @@
 import { el, only, setText } from "../../../ui/dom";
 import { idleDay, idleSaid } from "../../places/idle";
 import { TOWN } from "../../places/town";
+import { hurtNow } from "../../party/hurt";
 import { fill, shortJobs, type Day, type Person } from "../../places/townsrow";
 import { changeableOn, decidedRows, type Decided } from "../../questions/changeable";
 import { face } from "../../scene/face";
@@ -13,10 +14,12 @@ import { Still } from "../../work/press";
 /** The line, the idle one having the dot on their face too, then the rest of what the town knows of them. */
 function saidOf(ctx: ScreenContext, view: View, p: Person, doing: string): HTMLElement {
   const said = el("span", "person-said");
-  const idle = p.stands_idle ? idleSaid(ctx, view, idleDay(view, p)) : "";
+  const hurt = hurtNow(ctx, view, p.person);
+  const idle = p.stands_idle && hurt === null ? idleSaid(ctx, view, idleDay(view, p)) : "";
   const at = p.at_place?.id !== TOWN ? p.at_place?.name ?? null : null;
+  if (hurt !== null) said.append(el("span", "hurt-until", hurt));
   if (idle) said.append(el("span", "person-idle", idle));
-  else if (doing) said.append(el("span", "person-doing", doing));
+  else if (doing && hurt === null) said.append(el("span", "person-doing", doing));
   if (at !== null) said.append(" ", el("span", "person-at", at));
   if (p.kept !== null) said.append(" ", el("span", "person-kept", p.kept));
   said.append(...shortJobs(ctx, view, p));
@@ -42,7 +45,8 @@ export function dayWho(ctx: ScreenContext, redraw: () => void) {
       const carded = p.card !== null && view.cards.some((c) => c.card === p.card);
       const doing = carded ? "" : still.say(new Map([[p.person, p.job_name ?? ""]])).get(p.person)!;
       const said = saidOf(ctx, view, p, doing);
-      fill(head, [p.person, p.face, p.name, p.stands_idle, said.innerHTML], () => [face(ctx.art, p.person, p.face, p.name, p.stands_idle), said]);
+      const dot = p.stands_idle && hurtNow(ctx, view, p.person) === null;
+      fill(head, [p.person, p.face, p.name, dot, said.innerHTML], () => [face(ctx.art, p.person, p.face, p.name, dot), said]);
       const by = view.days.find((d) => d.owner === day?.crew_has);
       has = by?.owner ?? "";
       crew.hidden = !by;

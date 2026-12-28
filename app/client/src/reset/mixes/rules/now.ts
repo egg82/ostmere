@@ -1,5 +1,6 @@
 // "Now" at the top of anybody's day (SC84): the cards that they are on, as Tasks has them, and words where there is none.
 import { el, place, setText } from "../../../ui/dom";
+import { hurtNow } from "../../party/hurt";
 import { idleSaid, type Person } from "../../places/idle";
 import type { ScreenContext, View } from "../../shell/screen";
 import { type CardRow, rowsOf } from "../../work/card";
@@ -14,7 +15,7 @@ type Day = View["days"][number];
 const MOST_CARDS = 3;
 
 /** The words where there is no card, and whether they are the idle ones, which have the dot. */
-interface Said { readonly text: string; readonly idle: boolean }
+interface Said { readonly text: string; readonly idle: boolean; readonly hurt?: boolean }
 
 /** The cards that `day` is on, and what to say of it where there is none. */
 function onNow(ctx: ScreenContext, drafts: Drafts, view: View, day: Day | undefined, p: Person | undefined): { ids: string[]; said: Said } {
@@ -26,7 +27,8 @@ function onNow(ctx: ScreenContext, drafts: Drafts, view: View, day: Day | undefi
     const on = doing(view, ctx.now()), says = daySays(ctx, drafts, view)!;
     const hours = on?.card.card === "" ? on.card.name : "";   // they have no card to show
     const said = day.stands_idle ? idle(day) : { text: hours || says.stopped || says.over || says.idle || ctx.word("your_day"), idle: false };
-    return { ids: on ? [on.card.card] : [], said };
+    const hurt = hurtNow(ctx, view, "player");   // they have no line under a name, so it stands here
+    return { ids: on && (hurt === null || view.away_on !== null) ? [on.card.card] : [], said: hurt === null ? said : { text: hurt, idle: false, hurt: true } };
   }
   const count = new Map<string, number>();
   for (const id of day.person_ids) {
@@ -52,10 +54,10 @@ export function nowPart(ctx: ScreenContext, drafts: Drafts): { node: HTMLElement
     place(list, cards.map((c) => rows.get(c.card)!.node));
     for (const c of cards) rows.get(c.card)!.draw(c, view);
     count(view);
-    const said = cards.length === 0 ? now.said : undefined;
+    const said = cards.length === 0 || now.said.hurt ? now.said : undefined;
     list.hidden = cards.length === 0;
     words.hidden = !said?.text;
-    words.className = said?.idle ? "idle-said" : "";
+    words.className = said?.hurt ? "hurt-until" : said?.idle ? "idle-said" : "";
     setText(words, said?.text ?? "");
     node.hidden = cards.length === 0 && words.hidden;
     setText(title, ctx.word("heading/day_now"));

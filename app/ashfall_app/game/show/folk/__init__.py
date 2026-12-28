@@ -54,6 +54,8 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
             job = claiming.get(who) or d.words.own.get("state:at_work" if busy else "state:idle", "")
         doing = template.replace("{person}", called(d, who, d.facts)).replace("{job}", job) if job else ""
         crew = crews.get(who)
+        if who in in_bed(d.at.town) and not out_on:
+            kept = None   # `down` says that they are hurt, and for how long
         row = crew if f"crew:{crew}" in d.words.own and crew not in sole else None
         out.append(PersonView(who, face_of(who, d.words.looks.get(who, ()), d.words.drawn, d.facts), row, place, doing or None, kept,
                               at or (out_on if out_on in shown else None), stands_idle(d.at.town, d.at.workers, d.at.table, who), short.get(who, ()),
