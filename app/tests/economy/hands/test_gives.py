@@ -184,7 +184,7 @@ def test_the_real_walks_bring_what_their_rates_say(made: Catalogue) -> None:
     walks = [pay.id for c in made.cards.values() if c.id.startswith("walk_") and c.standing is None for pay, _ in c.pays
              if StoreTarget(StoreId("charwood")) in pay.reaches]
     melt = {pay.id: ["iii-5/r_melt_small"] for pay, _ in made.cards[CardId("hunt_melt")].pays}
-    assert len(walks) == 7 and len(melt) == 2 and on_pay == {pay: ["ii-1/r_walk_stew", "ii-7/r_way_party"] for pay in walks} | melt
+    assert len(walks) == 7 and len(melt) == 2 and on_pay == {pay: ["ii-7/r_dog_nose", "ii-1/r_walk_stew", "ii-7/r_way_party"] for pay in walks} | melt
 
 
 @pytest.mark.parametrize(("days", "brought"), [(None, 18), (0, 0), (1, 18)], ids=["before", "that day", "past the next dawn"])

@@ -44,7 +44,7 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "entries": 1, "snares": 1, "pieces": 1},
-           On.NEED: {"hand_hours": 3, "days": 5, "people": 11, "percent": 2},
+           On.NEED: {"hand_hours": 3, "days": 5, "people": 10, "percent": 2},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 27, "visit": 9}},
     "E4": {On.STORE: {"every": 3}},
@@ -59,8 +59,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
                     "teams": 1},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
-           On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3},
-           On.YIELD: {"fires each load": 1}},
+           On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3}},
     # What the beds bear (EN115).
     "S2": {On.YIELD: {"times": 1, "fraction": 3}},
     "S3": {On.CAP: {"lamps": 1, "elsewhere": 5, "lamp_can": 1}, On.ODDS: {"fraction": 2},
