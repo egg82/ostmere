@@ -269,6 +269,7 @@
 {"id": "spoken_for", "kind": "heading", "text": "Spoken for", "where": "Town and the mix editor, over the crews whose people can't be moved", "serves": "SC41 SC72", "from": "new"}
 {"id": "new_town_mix", "kind": "button", "text": "New town mix", "where": "Town, after the last town mix", "serves": "SC41 SC72", "from": "new"}
 {"id": "who_is_on", "kind": "heading", "text": "Who's on it", "where": "a town mix's page, over the tiles of everybody the player can move", "serves": "SC41 SC72", "from": "new"}
+{"id": "town_nobody", "kind": "state", "text": "Nobody is on it yet.", "where": "the editor of a new town mix, after a press on Save while nobody is picked", "serves": "SC72", "from": "new"}
 {"id": "does_slower", "kind": "state", "text": "{n}% slower: {jobs}", "where": "the page of a person, under a mix with jobs they do slower; {jobs} is their names, four at most", "serves": "SC41 SC72", "from": "new"}
 {"id": "does_faster", "kind": "state", "text": "{n}% faster: {jobs}", "where": "the page of a person, under a mix with jobs they do faster; {jobs} is their names, four at most", "serves": "SC41 SC72", "from": "new"}
 {"id": "does_not", "kind": "state", "text": "Can't do: {jobs}", "where": "the page of a person, under a mix with jobs they can't do; {jobs} is their names, four at most", "serves": "SC41 SC72", "from": "new"}
