@@ -11,6 +11,7 @@ from ..design.until_change.same import Same
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .limits.floors import spare
+from .limits.kinds import fewer_fed
 from .plan import town_stores
 from .settling.signs import signed
 from .state import CardState, Economy, Trip
@@ -81,11 +82,14 @@ def is_food(card: Card, effect: Effect) -> bool:
 def fed(town: Town, card: Card, trip: Trip, price: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
     """The price with the food in it, in engine units by store. A rate that sets a need stands in for the price in that store, and
     the others add to it or make it less."""
-    out, added = dict(price), dict[StoreId, int]()
+    out, added, fewer = dict(price), dict[StoreId, int](), 0
     if any(is_food(card, effect) for effect in town.plan.with_card.get(card.id, ())):
         leaving = replace(town, facts=as_it_went(town, card.id, trip, trip.settings))
         for effect in town.plan.with_card[card.id]:
             if is_food(card, effect) and acts_on(leaving, effect, trip):
+                if fewer_fed(effect):
+                    fewer += _walkers_food(town, card, effect)
+                    continue
                 for store in town_stores(effect):
                     each = signed(effect) * scaled(leaving, effect, store) * walkers(effect, card.id, trip, {})
                     more = -int(each * QUANTITY_SCALE)
@@ -93,4 +97,20 @@ def fed(town: Town, card: Card, trip: Trip, price: Mapping[StoreId, int]) -> Map
                         out[store] = more
                     else:
                         added[store] = added.get(store, 0) + more
-    return stewed(town, card.id, {store: max(0, out.get(store, 0) + added.get(store, 0)) for store in {**out, **added}})
+    return _less(stewed(town, card.id, {store: max(0, out.get(store, 0) + added.get(store, 0)) for store in {**out, **added}}), fewer)
+
+
+def _walkers_food(town: Town, card: Card, fewer: Effect) -> int:
+    """What so many walkers eat on this walk, by the rate that feeds each one past the first two, in engine units."""
+    assert isinstance(fewer.amount, Fraction)
+    return int(sum(-signed(e) for e in town.plan.with_card[card.id] if e.walkers and is_food(card, e)) * fewer.amount * QUANTITY_SCALE)
+
+
+def _less(price: Mapping[StoreId, int], fewer: int) -> Mapping[StoreId, int]:
+    """The price with that much less food: off the strips, then off the meals that the pot takes them as."""
+    out = dict(price)
+    for store in (STRIPS, MEALS):
+        if cut := min(fewer, out.get(store, 0)):
+            out[store] -= cut
+            fewer -= cut
+    return out

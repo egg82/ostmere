@@ -8,7 +8,7 @@ from ...design.conditions import Atom, Fact, Join, Op
 from ...design.compile.checks_names import atoms
 from ...design.effects import CardTarget, Do, Effect, Measured, On, Per, PlaceTarget, StateTarget, StoreTarget
 from ...design.facts import KeptFacts
-from ...design.ids import EffectId, PlaceId
+from ...design.ids import WALK_ALONE, EffectId, PlaceId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId, StoreId
 from ..hands.hours import HAND_HOURS
@@ -173,6 +173,11 @@ def spoils(effect: Effect) -> bool:
     what some beds bear, is something else."""
     by_season = effect.per is Per.SEASON and bool(town_stores(effect)) and all(isinstance(w, PlaceTarget) for w in effect.within)
     return effect.unit == "fraction" and effect.on in (On.STORE, On.NEED) and (effect.per in (Per.DAY, Per.NIGHT) or by_season)
+
+
+def fewer_fed(effect: Effect) -> bool:
+    """A walk made alone takes the food of so many walkers fewer (ii-7/r_way_alone_save)."""
+    return effect.on is On.NEED and effect.op is Do.TAKE and effect.unit == "people" and effect.scope == WALK_ALONE
 
 
 def is_gift(e: Effect) -> bool:

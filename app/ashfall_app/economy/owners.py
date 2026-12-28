@@ -22,7 +22,7 @@ from .limits.later import FIRST_GOODS, LATER, POOLS
 from .limits.pools import crops, intakes, of_pools, warmed
 from .limits.runs import of_beds, of_runs
 from .nights.counted import SILVER, STONE
-from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, brought_home, fires, is_gift, none_comes_back, spoils, starts
+from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, brought_home, fewer_fed, fires, is_gift, none_comes_back, spoils, starts
 from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
 from .settling.counts import COUNTS, HAULERS
 
@@ -144,7 +144,7 @@ def lacking(effect: Effect, passed_on: Set[EffectId]) -> str | None:
     plan.raiding, and nothing else is."""
     if effect.on is On.ODDS:
         return None if built(effect) else effect.unit or "fraction"
-    if seats(effect):
+    if seats(effect) or fewer_fed(effect):
         return None
     if effect.on in (On.RAIDS, On.WORTH):
         return effect.unit or effect.per.value
