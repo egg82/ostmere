@@ -44,7 +44,7 @@ def test_a_rule_fills_the_store_until_the_build_in_next_has_all_it_takes() -> No
     """Six dry wood is what the rule's mark asks, and the lean-to takes ten."""
     save = done(bare(6, 64), SetRules(PLAYER, (TapRule(LOW, LAY),)), SetQueue((QueuedTap(LEAN_TO),)))
     assert save.economy.days[PLAYER].on == (0,) and save.economy.cards[LAY].ends is not None, "the rule lays wood"
-    built = later(save, 3600)
+    built = later(save, 600)
     assert built.economy.cards[LEAN_TO].stage == 1 and not built.economy.orders.queue
 
 
