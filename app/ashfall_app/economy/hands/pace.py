@@ -7,7 +7,7 @@ from fractions import Fraction
 
 from ...design.cards import Bent, ByCrew, Card
 from ...design.conditions import Fact
-from ...design.effects import CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, SceneTarget, SkillTarget, StateTarget, StoreTarget
+from ...design.effects import CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, SkillTarget, StateTarget, StoreTarget
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, EffectId, PersonId
 from ..cardlife.hurts import in_bed
@@ -33,12 +33,11 @@ BEDS = {Measured("game:loft_sleepers"): EffectId("ii-4/r_loft_beds")}
 
 
 def shifts(effect: Effect) -> bool:
-    """So much more or less of an hour's work: of everybody's, of so many of the town's hands, or of crews' people, by turns after a card or
-    all at once after a visit."""
+    """So much more or less of an hour's work: of everybody's, of so many of the town's hands, of a person's, or of a crew's people's."""
     if effect.on is not On.SPEED or effect.op not in (Do.ADD, Do.TAKE) or effect.unit not in ("percent", "fraction"):
         return False
-    of_crews = any(isinstance(t, CardTarget | SceneTarget) for t in effect.reaches) and any(isinstance(t, CrewTarget) for t in effect.within)
-    return Flow.TOWN in effect.reaches or any(t in BEDS for t in effect.within) or of_crews
+    named = any(isinstance(t, PersonTarget | CrewTarget) for t in (*effect.reaches, *effect.within))
+    return Flow.TOWN in effect.reaches or any(t in BEDS for t in effect.within) or named
 
 
 def _part(effect: Effect) -> Fraction:
@@ -90,16 +89,18 @@ def _people(crews: Crews, crew: CrewId) -> tuple[PersonId, ...]:
 
 @once
 def of_theirs(town: Town) -> Mapping[PersonId, Fraction]:
-    """What the rates on a crew's people add to an hour of each one's, whatever they work on. Somebody in two of a rate's crews gets
-    it once."""
+    """What the rates on a person, or on a crew's people, add to an hour of each one's, whatever they work on. Somebody in two of a
+    rate's crews gets it once."""
     crews, out = Crews(town), dict[PersonId, Fraction]()
     for effect in town.plan.catalogue.speeds:
         if not shifts(effect):
             continue
         people = set[PersonId]()
-        for target in effect.within:
+        for target in (*effect.reaches, *effect.within):
             if isinstance(target, CrewTarget) and _for_crew(town, effect, target.crew):
                 people.update(_people(crews, target.crew))
+            elif isinstance(target, PersonTarget) and acts(town, effect):
+                people.add(target.person)
         for who in people:
             out[who] = out.get(who, NONE) + _part(effect)
     return out

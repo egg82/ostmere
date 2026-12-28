@@ -14,6 +14,7 @@ from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId
 from ashfall_app.economy.hands.pace import of_theirs, skill_pace
 from ashfall_app.economy.loop import Loop
+from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.placing.on_crew import Crews, in_town
 from ashfall_app.economy.limits.rooms import room_now
 from ashfall_app.economy.shares import Worker
@@ -134,6 +135,12 @@ def test_more_or_less_of_an_hours_work_is_by_the_rates_number(made: Catalogue) -
     kept = {"turn:crews_off:wood": 0, "turn:crews_off:stone": 86_400}
     economy = replace(turned.economy, time=7 * 86_400, tallies=kept, cards={**turned.economy.cards, CardId("crews_off"): CardState(stage=2)})
     assert theirs(economy, {(Fact.STAGE, "crews_off"): 2, (Fact.DAYS, "crews_off"): 7}) == of("stone")
+    # A person's own, and a crew's that the crew is named by.
+    less = {who: -Fraction(1, 4) for who in Crews(turned).on["scribes"]}
+    for name, by in (("ii-5/r_lettice_weak", {PersonId("lettice"): -Fraction(1, 10)}), ("v-1/r_grace_readers", less)):
+        held = replace(turned.plan.catalogue.effects[EffectId(name)], when=ALWAYS)
+        small = replace(turned.plan.catalogue, effects={held.id: held})
+        assert dict(of_theirs(replace(turned, plan=plan_of(small), economy=replace(turned.economy)))) == by
     # After a visit, all of them at once, for seven days, and somebody in two of the crews once.
     for days, crews in ((0, home), (6, home), (7, ())):
         assert theirs(turned.economy, {(Fact.SEEN, "idle_day"): True, (Fact.DAYS, "idle_day"): days}) == of(*crews)
