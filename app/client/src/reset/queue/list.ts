@@ -7,7 +7,7 @@ import { reasonOf } from "../shell/refusal";
 import { Doing } from "../work/doing";
 import { lasting } from "../shell/clock";
 import { priceOf } from "../work/tile";
-import { byLoad, whenText } from "../work/facts";
+import { byLoad, whenText, workText } from "../work/facts";
 import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
@@ -142,14 +142,15 @@ function unfelt(ctx: ScreenContext, view: View, row: Row, on: boolean): string[]
 const after = (ctx: ScreenContext, row: Row): string[] => ("after_job" in row && row.after_job ? [ctx.word("rule_after", { job: row.after_job.name })] : []);
 
 /** What the row says under its name: that it is under way, then what ends it or how far it is. One that has the whole day, or whose
- * load lies there, says its time left in place of that, as its card does. */
+ * load lies there, says its time left in place of that, as its card does. An answer's hours say how many are left (SC81). */
 function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLElement[] {
   const card = row.kind === "tap" ? view.cards.find((c) => c.card === row.card) : undefined;
   const load = row.kind === "tap" && row.left_s !== null ? lasting(row.left_s) : null;
   const said = on || load ? [el("span", "tq-on", load ?? ((stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way")))] : [];
   said.push(...after(ctx, row).map((words) => el("span", "tq-after", words)));
-  if (row.kind === "tap" && row.answered && !on) said.push(el("span", "tq-picked", ctx.word("picked_row")));
+  if ((row.kind === "hours" || row.kind === "tap" && row.answered) && !on) said.push(el("span", "tq-picked", ctx.word("picked_row")));
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
+  if (row.kind === "hours") said.push(el("span", "tq-done", ctx.word("hands_left", { t: workText(ctx, row.work - row.done_work) })));
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));
   if ("held" in row && row.held !== null) said.push(el("span", "tq-stopped", row.held));
