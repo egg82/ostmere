@@ -18,7 +18,7 @@ from ..state import Economy, Trip
 from ..stores import Town, acts, number_of
 from .hurts import in_bed, off_work
 from .on_it import on_it as on_it
-from .places import barred, places_of
+from .places import barred, one_or_the_player, places_of
 from .standing import Unfilled, fills, rule_for
 
 HOUR = 3600
@@ -43,6 +43,8 @@ class Why(Enum):
     """Not in town."""
     HURT = "hurt"
     """In bed, or up and still kept from this card."""
+    ALONE = "dog_alone"
+    """The player goes alone or not at all, and this would put somebody beside them."""
 
 
 @dataclass(frozen=True)
@@ -88,7 +90,28 @@ def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
         return Cant(person, Why.GONE)
     if person in leaves_out(town, card) or barred(town, card, person):
         return Cant(person, Why.LEFT_OUT)
+    if person == PLAYER and isinstance(card.doer, ByParty) and card.doer.least > 1 and PLAYER not in card.doer.alone and one_or_the_player(town, card):
+        return Cant(person, Why.ALONE)
     return Cant(person, Why.HURT) if person in in_bed(town) or card.id in off_work(town, person) else None
+
+
+def _beside(person: PersonId, others: Iterable[PersonId]) -> bool:
+    """Whether the player and somebody else would be together."""
+    return any((p == PLAYER) != (person == PLAYER) for p in others)
+
+
+def _apart(people: Iterable[PersonId], along: Iterable[PersonId]) -> tuple[PersonId, ...]:
+    """Those of them who can go together, taken in their order: the player, or the others."""
+    out: list[PersonId] = []
+    for p in people:
+        if not _beside(p, (*along, *out)):
+            out.append(p)
+    return tuple(out)
+
+
+def together(town: Town, card: Card, people: tuple[PersonId, ...]) -> tuple[PersonId, ...]:
+    """As many of them as one party of the card's can hold."""
+    return _apart(people, ()) if one_or_the_player(town, card) else people
 
 
 def away(town: Town, person: PersonId) -> bool:
@@ -110,16 +133,20 @@ def party_now(town: Town, card: Card) -> Party:
     picked = tuple(p for p in named or () if not lost(town, p) and not barred(town, card, p))
     asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
     kept_from = [c for p in asked if (c := why_not(town, card, p))]
-    missing = [cant[p] for p in picked if p in cant] + [c for c in kept_from if c.person == PLAYER]
     alone = doer.least == 0 and state.tapped and state.next_party is not None
     by_itself = state.next_party == () and not alone and not town.facts.holds(doer.waits)
     rule = rule_for(town, card) if not picked and not alone and state.next_party is not None else None
     ruled = fills(town, card, rule, tuple(p for p in could if p not in cant), len(_ever(town, card, could)) > 1) if rule else None
     unfilled = ruled if isinstance(ruled, Unfilled) else None
     by_rule = () if ruled is None or isinstance(ruled, Unfilled) else (ruled,)
-    people = picked or by_rule or (tuple(p for p in doer.if_empty if p not in cant)[:places] if by_itself and not rule else ())
+    apart = one_or_the_player(town, card)
+    free = tuple(p for p in doer.if_empty if p not in cant)
+    people = picked or by_rule or ((_apart(free, asked) if apart else free)[:places] if by_itself and not rule else ())
     least = 1 if len(people) == 1 and people[0] in doer.alone else min(doer.least, places)
     along = tuple(p for p in asked if p not in people and all(c.person != p for c in kept_from))
+    if apart:
+        cant |= {p: Cant(p, Why.ALONE) for p in could if p not in cant and _beside(p, (*people, *along))}
+    missing = [cant[p] for p in people if p in cant] + [c for c in kept_from if c.person == PLAYER]
     return Party(people, along, least, places, tuple(cant.values()), not (picked or alone or by_itself or rule), tuple(missing), unfilled)
 
 

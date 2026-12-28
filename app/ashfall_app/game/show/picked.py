@@ -23,7 +23,8 @@ from ...engine.core.ids import CardId, LineKey, StoreId
 from ..actions import Refusal, Why
 from ..work import QueueRow
 
-WHY = {parties.Why.BUSY: Why.BUSY, parties.Why.LEFT_OUT: Why.LEFT_OUT, parties.Why.GONE: Why.GONE, parties.Why.HURT: Why.HURT}
+WHY = {parties.Why.BUSY: Why.BUSY, parties.Why.LEFT_OUT: Why.LEFT_OUT, parties.Why.GONE: Why.GONE, parties.Why.HURT: Why.HURT,
+       parties.Why.ALONE: Why.DOG_ALONE}
 
 
 @dataclass(frozen=True)
