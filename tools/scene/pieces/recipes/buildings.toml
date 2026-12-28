@@ -123,22 +123,15 @@ _three = ["_two", "_camp_hut | at 122 7"]
 _cut_narrow = "oval 16 20 ink | at 213 10"
 _cut_wide = "oval 34 20 ink | at 199 10"
 narrow_1 = ["_one", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-narrow_1_fire = ["narrow_1", "opened_fire.flames | trim | size 22 20 | at 181 30"]
 narrow_3 = ["_two", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-narrow_3_fire = ["narrow_3", "opened_fire.flames | trim | size 22 20 | at 181 30"]
 narrow_5 = ["_three", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-narrow_5_fire = ["narrow_5", "opened_fire.flames | trim | size 22 20 | at 181 30"]
 narrow_8 = ["_cut_narrow", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-narrow_8_fire = ["narrow_8", "opened_fire.flames | trim | size 22 20 | at 181 30"]
 wide_1 = ["_one", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-wide_1_fire = ["wide_1", "opened_fire.flames | trim | size 22 20 | at 181 30"]
 wide_3 = ["_two", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-wide_3_fire = ["wide_3", "opened_fire.flames | trim | size 22 20 | at 181 30"]
 wide_5 = ["_three", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-wide_5_fire = ["wide_5", "opened_fire.flames | trim | size 22 20 | at 181 30"]
 wide_8 = ["_cut_wide", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-wide_8_fire = ["wide_8", "opened_fire.flames | trim | size 22 20 | at 181 30"]
-camp_flames = ["opened_fire.flames | trim | size 22 20 | at 181 30", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+camp_fire = "opened_fire.flames | trim | size 22 20"
+camp_flames = "opened_fire.flames | trim | size 22 20"
 
 [reeds_and_frame]
 _stack = "1 | swap any dead"
