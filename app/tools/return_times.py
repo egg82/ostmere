@@ -56,8 +56,9 @@ def moved(before: int, after: int, away_s: int) -> None:
 def measure(towns: Path, away_days: tuple[int, ...]) -> dict[str, float]:
     """This process's tree: wall seconds of each town's return after each time away, by "stretch/days"."""
     from fastapi.testclient import TestClient
-    from sqlalchemy import select, update
+    from sqlalchemy import update
 
+    from ashfall_app.accounts.cookies import SESSION
     from ashfall_app.db.tables import towns as rows
     from ashfall_app.game.save import decode
     from ashfall_app.main import create_app
@@ -70,8 +71,7 @@ def measure(towns: Path, away_days: tuple[int, ...]) -> dict[str, float]:
         r = client.post("/api/town", json={"second_of_day": 0})
         r.raise_for_status()
         engine = app.state.db.engine
-        with engine.connect() as conn:
-            account = conn.execute(select(rows.c.account_id).where(rows.c.started_at == clock())).scalar_one()   # not the other side's
+        account = app.state.services.accounts.who(client.cookies[SESSION]).account_id   # by its session: the other side may start in the same second
         for stretch, path in files.items():
             state = path.read_text()
             save = decode(state)
