@@ -5,7 +5,8 @@
 .sm-sheet :is([hidden]), .foot [hidden] { display: none !important; }
 .sm-row { border-bottom: 1px solid var(--rule); }
 .sm-head { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 3.25rem; padding: 0 1.1rem; border: 0; background: none; color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
-.sm-head > span:first-child { flex: 1 1 auto; min-width: 0; }
+.sm-head > span:first-child { flex: 1 1 auto; overflow-wrap: break-word; }
+.sm-state { overflow-wrap: break-word; }
 .sm-head:disabled { color: var(--ink-dim); cursor: default; }
 .sm-head:focus-visible, .sm-cell:focus-visible, .sm-unit:focus-visible, .sm-x:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .sm-state { color: var(--ink); }
