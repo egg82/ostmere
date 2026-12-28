@@ -67,7 +67,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S3": {On.CAP: {"lamps": 1, "elsewhere": 5, "lamp_can": 1}, On.ODDS: {"fraction": 2},
            On.NEED: {"measures": 3, "lamp_nights": 2, "housings": 1, "elsewhere": 12},
            On.STORE: {"elsewhere": 2}, On.HOURS: {"visit": 1}},
-    "S4": {On.CAP: {"nights": 3, "half_nights": 4, "steps": 1, "runs": 2, "cache": 1},
+    "S4": {On.CAP: {"nights": 3, "half_nights": 5, "steps": 1, "runs": 2, "cache": 1},
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "map_sheets": 2, "runs": 1}},
     "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
