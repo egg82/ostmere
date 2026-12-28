@@ -3,6 +3,7 @@
 from ...design.cards import ByParty, Card
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, MixId, StoreId
+from ..cardlife.hurts import in_bed
 from ..cardlife.parties import busy_with, needs_player
 from ..cards import WAITS, Wait, is_open, state_of, waits
 from ..food import is_food
@@ -26,7 +27,7 @@ def cant_start(town: Town, entry: Queued) -> bool:
     """Something else than the hands holds it back now, what stands above it too (SC23). A mix starts unless it has stopped (SC43) or each of its jobs
     waits (991), and a job under way is no longer held back, but by a later stretch's card that has closed."""
     if isinstance(entry, QueuedHours):
-        return entry.to is None and PLAYER not in in_town(town)
+        return entry.to is None and gone(town)
     if isinstance(entry, QueuedMix):
         jobs = mix_jobs(town, entry.mix)
         return bool(retired_in(town, entry.mix)) or bool(jobs) and all(_job_waits(town, card) for card in jobs)
@@ -83,13 +84,18 @@ def tappable(town: Town, card: Card) -> bool:
     return waits(town, card) == (Wait.TAP,) or lent(town, card) and (card.stretch == OPENING or is_open(town, card))
 
 
+def gone(town: Town) -> bool:
+    """The player is out, or in bed, which is the same to every job of theirs (1056). Loads want no hands."""
+    return PLAYER not in in_town(town) or PLAYER in in_bed(town)
+
+
 def away(town: Town, card: Card) -> bool:
-    """Nothing of a later stretch is begun or paid for by an entry or a rule while the player is out: a tap isn't taken then either."""
-    return card.stretch != OPENING and not card.passes and PLAYER not in in_town(town)
+    """Nothing of a later stretch is begun or paid for by an entry or a rule while the player is gone: a tap isn't taken then either."""
+    return card.stretch != OPENING and not card.passes and gone(town)
 
 
 def needs_home(town: Town, card: Card) -> bool:
-    """The player's hands, their tap or their place in a party, while they are out: the job they are out on isn't one (SC86)."""
+    """The player's hands, their tap or their place in a party, while they are gone: the job they are out on isn't one (SC86)."""
     if not away(town, card) or busy_with(town.economy, town.plan.catalogue, PLAYER) == card.id:
         return False
     if isinstance(card.doer, ByParty):
