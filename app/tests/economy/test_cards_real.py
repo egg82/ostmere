@@ -1,5 +1,7 @@
 """EN37, EN38, EN39, EN40, EN65 and EN105 on the real sheets."""
+import math
 from dataclasses import replace
+from fractions import Fraction
 
 from ashfall_app.design.cards import Again, ByParty, Card, EachSeason
 from ashfall_app.design.catalogue import Catalogue
@@ -172,3 +174,10 @@ def test_each_burn_is_one_tap_and_two_days(made: Catalogue) -> None:
         loop = begun(send(holding(**stock), burn.id, ()), ready)
         first, second = loop.run(9 * DAY), loop.run(9 * DAY)
         assert first and second and (first.at, second.at, second.last) == (DAY, 2 * DAY, True)
+
+
+def test_the_paces_that_name_a_skill_alone_reach_its_jobs_and_multiply(made: Catalogue) -> None:
+    only, (sort,) = alone(made, "sort_paper")
+    paces = (EffectId(f"iii-6/{name}") for name in ("r_lens", "r_floor_whole", "r_reading_whole"))
+    loop = begun(holding(), replace(only, effects={i: replace(made.effects[i], when=ALWAYS) for i in paces}), hands={sort.id: 1})
+    assert loop.run(DAY) and loop.economy.time == math.ceil(sort.work(bool) * HOUR * Fraction(4, 5) ** 3)
