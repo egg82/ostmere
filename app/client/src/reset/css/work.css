@@ -103,7 +103,7 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 :is(.card-tap, .in-hand) .card-fill { display: block; position: relative; height: 100%; width: calc(var(--done) * 100%); transform: none; background: none; animation: card-fill var(--left) linear both paused; }
 :is(.work-card.hands, .in-hand) .card-fill { background: linear-gradient(90deg, color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent) calc(100% - 2.5rem), transparent); }
 :is(.card-tap, .in-hand) .card-fill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--hue, var(--ember)); }
-.work-card.aside .card-fill::after { background: var(--ink-dim); }   /* another job has the hands: the running mark says which move */
+.work-card.aside .card-fill::after { background: var(--ink-dim); }   /* neither in the hands nor the mix's: the running mark says which move */
 @keyframes card-fill { from { width: calc(var(--from) * 100%); } to { width: 100%; } }
 :is(.card-tap, .in-hand) .card-fill.turns { animation-iteration-count: infinite; }   /* an everyday job's, once for each fill */
 :where([data-motion="off"]) :is(.card-tap, .in-hand) .card-fill { animation: none; }

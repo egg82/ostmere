@@ -150,7 +150,7 @@ export class CardRow {
     this.bar.draw(card, view);
     this.who.draw(card, view);
     this.node.classList.toggle("hands", hands === card.card);
-    this.node.classList.toggle("aside", hands !== undefined && hands !== card.card);
+    this.node.classList.toggle("aside", hands !== card.card && hue === null);   // orange is the hands' alone (1006)
     this.node.classList.toggle("build", !this.who.node.hidden);
     this.why.hidden = !card.in_sight;
     fill(this.why, [card.in_sight, card.paragraphs, ledTo(view, card.links), this.here], () => (card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));
