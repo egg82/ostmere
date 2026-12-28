@@ -45,7 +45,7 @@ export class Shell {
   /** The one in the page: `up`'s, or a place opened over it. */
   private mounted: Screen | null = null;
   private readonly visits: Visits;
-  /** Screens with a place open over them, so that what was open and where they were is there again. */
+  /** Screens with a place or a question open over them, so that what was open and where they were is there again. */
   private readonly under = new Map<string, Screen>();
   /** The view on screen: older than the held one while a screen is holding. */
   private shown: View | null = null;
@@ -81,7 +81,7 @@ export class Shell {
       fits: (view, ends) => this.frame.strip.fits(view, ends),
       stood: (end) => this.frame.strip.hasStood(end),
       comes: (past) => (held.view ? column(held.view, this.frame.saidWith(held.view, past), this.ctx) : null),
-      toTab: (tab) => { this.visits.clear(); asking.closeAll(); this.ctx.visited.tab = tab; this.ctx.done(); },
+      toTab: (tab) => { this.under.get("home")?.left?.(); this.under.delete("home"); this.visits.clear(); asking.closeAll(); this.ctx.visited.tab = tab; this.ctx.done(); },
       done: () => { if (this.held.latest) this.changed(this.held.latest); },
       turned: () => { if (this.shown) this.ctx.notes.show(this.ctx, this.shown); },
       goTo: (to) => {
@@ -204,7 +204,7 @@ export class Shell {
     if (moved && !this.root.contains(document.activeElement)) {
       if (!this.hands.get(key)?.(screen.node) && moved === "from the keyboard") toTitle(screen.node);
     }
-    if (!this.visits.any) this.letGo();
+    if (!this.visits.any && row.id !== "question") this.letGo();
     this.arrive();
     this.ctx.notes.show(this.ctx, view);
   }
@@ -225,7 +225,7 @@ export class Shell {
     if (last) {
       const at = this.mounted === last.screen ? scrolled() : this.scrolls.get(last.screen) ?? 0;
       this.places.set(last.key, at);
-      if (this.visits.any || this.waitsUnder(last, key)) this.under.set(last.key, last.screen);
+      if (this.visits.any || row.id === "question" || this.waitsUnder(last, key)) this.under.set(last.key, last.screen);
       else last.screen.left?.();
     }
     let screen = this.under.get(key);
