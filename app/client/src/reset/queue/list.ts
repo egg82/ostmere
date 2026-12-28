@@ -8,7 +8,7 @@ import { Doing } from "../work/doing";
 import { lasting } from "../shell/clock";
 import { priceOf } from "../work/tile";
 import { byLoad, whenText } from "../work/facts";
-import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, type Row } from "./entries";
+import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
 
@@ -89,8 +89,11 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     head.setAttribute("aria-expanded", String(unfolded));
     chev.classList.toggle("up", unfolded);
     setText(title, ctx.word("heading/queue"));
-    setText(first, inRules ? note : unfolded || !queued[0] ? "" : [rowName(ctx, queued[0]), ...(waits(view, queued[0]) ? [ctx.word("full")] : []), ...unfelt(ctx, view, queued[0], view.queued_on === 0), ...after(ctx, queued[0])].join(" "));
-    setText(rest, inRules ? String(queued.length) : unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
+    // the closed line names the first that waits, and counts the others that do
+    const count = waitingIn(view), at = queued.findIndex((row, i) => !(row.kind === "mix" && view.queued_on === i) && waiting(row, view.queued_on === i) > 0);
+    const next = queued[at], others = next ? count - waiting(next, view.queued_on === at) : 0;
+    setText(first, inRules ? note : unfolded || !next ? "" : [rowName(ctx, next, view.queued_on === at), ...(waits(view, next) ? [ctx.word("full")] : []), ...unfelt(ctx, view, next, view.queued_on === at), ...after(ctx, next)].join(" "));
+    setText(rest, inRules ? (count ? String(count) : "") : unfolded || !others ? "" : `+${others}`);
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
     const fixed = fixedRows(queued, view.queued_on), read = queued.map((row, at) => onlyRead(row, view.queued_on === at));
@@ -179,7 +182,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
     draw: (row, place, view, key) => {
       at = place;
       grip.draw(fixed ? null : key);
-      const on = view.queued_on === place, said = rowName(ctx, row);
+      const on = view.queued_on === place, said = rowName(ctx, row, on);
       node.classList.toggle("on", on);
       setText(name, row.kind === "mix" ? row.name : said);
       full.hidden = !waits(view, row);
