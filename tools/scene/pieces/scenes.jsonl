@@ -109,7 +109,7 @@
 {"record": "i-3/mushroom_cloth", "day": "cloth", "night": "cloth", "fit": "best", "wants": null}
 {"record": "i-3/five_bowls", "day": "five", "night": "five", "fit": "near", "wants": "the bowls stacked at night"}
 {"record": "i-4/hut", "piece": "stake_hut", "foot": [452, 167], "day": "hut", "night": "hut", "fit": "near", "wants": "gaps between the stakes, and the pelts inside"}
-{"record": "i-4/crow_row", "foot": [32, 330], "day": "open", "night": null, "fit": "near", "wants": "ten crows along a palisade"}
+{"record": "i-4/crow_row", "foot": [250, 176], "over": true, "day": [{"when": "seen:Z3", "state": "nine"}, {"when": "always", "state": "ten"}], "night": null, "fit": "best", "wants": null}
 {"record": "i-4/full_bowl", "day": null, "night": "full", "fit": "best", "wants": null}
 {"record": "i-4/torn_birch", "piece": null, "day": null, "night": null, "fit": "none", "wants": "four long scores high in the bark of the dead birch, with no mushrooms left on it"}
 {"record": "i-4/gate_spear", "piece": "leaning_spear", "foot": null, "day": "leaning", "night": "leaning", "fit": "best", "wants": null}

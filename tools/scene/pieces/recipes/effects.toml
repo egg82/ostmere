@@ -19,6 +19,10 @@ _bird = "1 | sub 3 16 13 12 | ramp char | mul 0.8 0.8 0.88 | clear 7 1 6 4 | cle
 shut = "_bird | dots blackiron2 8,2 9,2 8,3 | dots blackiron1 9,3 10,3"
 open = "_bird | dots blackiron2 8,1 9,1 10,2 8,2 | dots blackiron1 8,4 9,4 | dots red1 8,3"
 row = ["shut | each 0,0 10,0 33,0", "open | each 21,0 45,0 56,0"]
+# Nothing, 34 under a bird's feet: the row stands on the foot of its wall and is drawn with it, up on its top.
+_up = "rect 1 1 ink | clear 0 0 1 1 | at 0 45"
+ten = ["shut | each 0,0 9,0 27,0 53,0 71,0", "open | each 18,0 35,0 44,0 62,0 80,0", "_up"]
+nine = ["shut | each 0,0 9,0 27,0 53,0 71,0", "open | each 18,0 35,0 44,0 80,0", "_up"]
 
 [burning_stick]
 _stick = "1 | sub 0 5 11 11 | swap any wood"
