@@ -7,8 +7,10 @@ import random
 import tomllib
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+from draw import kit
+from grounds import lay
 from pieces.ops import CLEAR
 from pieces.palette import INKS, RAMPS
 
@@ -56,4 +58,33 @@ def film(warm: tuple[int, int]) -> Image.Image:
             for step in range(long if edge else 1):
                 if x + step < SIZE[0] and not mask.getpixel((x + step, y)):
                     out.putpixel((x + step, y), (*colour, 150 if edge else 100))
+    return out
+
+
+def rime(warm: tuple[int, int]) -> Image.Image:
+    """White on the town's stones, in patches: a bright top edge, flecks on their faces and along their feet, and nothing
+    in the ring round `warm`."""
+    rng = random.Random(13)
+    water, _ = _bare()
+    town = tomllib.loads(TOWN.read_text())["town"]
+    size = (SIZE[0] * 2, SIZE[1] * 2)
+    solid = kit.resize(lay.stones(size, town), SIZE)
+    top = ImageChops.subtract(solid, ImageChops.offset(solid, 0, 1))
+    foot = ImageChops.subtract(solid.filter(ImageFilter.MaxFilter(7)), solid)
+    grain = (SIZE[0] // 6 + 1, SIZE[1] // 4 + 1)
+    noise = Image.frombytes("L", grain, bytes(rng.randrange(256) for _ in range(grain[0] * grain[1])))
+    patches = kit.resize(noise, SIZE, Image.Resampling.BICUBIC).tobytes()
+    masks = [(top.tobytes(), 0.9, 225, 80), (solid.tobytes(), 0.45, 170, 130), (foot.tobytes(), 0.4, 135, 125)]
+    white = [INKS["frost"], INKS["white"], RAMPS["frost"][2]]
+    out = Image.new("RGBA", SIZE, CLEAR)
+    for y in range(SIZE[1]):
+        for x in range(SIZE[0]):
+            roll, colour = rng.random(), rng.choice(white)
+            at = y * SIZE[0] + x
+            found = next(((share, alpha, over) for mask, share, alpha, over in masks if mask[at]), None)
+            if found is None or water.getpixel((x, y)) or math.hypot((x - warm[0]) / RING[0], (y - warm[1]) / RING[1]) < 1:
+                continue
+            share, alpha, over = found
+            if patches[at] > over and roll < share:
+                out.putpixel((x, y), (*colour, alpha))
     return out

@@ -194,6 +194,36 @@ def lost(img: Image.Image, foot: int) -> None:
     img.alpha_composite(veil)
 
 
+def _stood(recipe: Recipe) -> list[tuple[Image.Image, int, int]]:
+    """Each loose thing as it is pasted: its art, turned if it is, and where its left top corner comes; far first."""
+    stood = sorted((y, x, name, how == "turned") for how in ("things", "turned") for name, at in recipe.get(how, {}).items()
+                   for x, y in at)
+    out: list[tuple[Image.Image, int, int]] = []
+    for y, x, name, turned in stood:
+        art = thing(name)
+        left, top = x - art.width // 2, y - art.height
+        out.append((art.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if turned else art, left, top))
+    return out
+
+
+def stones(size: Size, recipe: Recipe) -> Image.Image:
+    """Where a ground with the ruin on it has stone, as a mask: the walls, what has fallen, the rocks along the rim and
+    the loose things."""
+    rng, ruin = random.Random(SEED), parts.ruin()
+    edge = rim.edge(ruin)
+    valley.lowland(rng, edge)   # this and the trees are rolled first, as in `far`, so the rocks land where they are drawn
+    valley.trees(rng)
+    rocks = rim.coping(rng, edge)
+    rocks.alpha_composite(rim.strewn(rng, edge, ruin))
+    rocks.alpha_composite(ruin)
+    out = Image.new("RGBA", size)
+    along = recipe.get("along", 0)
+    out.alpha_composite(_wide(rocks, along + size[0]).crop((along, max(0, int(LIP) - recipe["far"]), along + size[0], rocks.height)))
+    for art, left, top in _stood(recipe):
+        out.alpha_composite(art.crop((max(0, -left), max(0, -top), art.width, art.height)), (max(0, left), max(0, top)))
+    return kit.point(out.getchannel("A"), lambda v: 255 if v > 128 else 0)
+
+
 def lay(size: Size, recipe: Recipe, worn: bool = False) -> Image.Image:
     """`worn`: with the shapes that the recipe marks `worn`, which are otherwise a piece of their own (worn.py)."""
     img = fill(size, recipe["floor"], SEED)
@@ -204,12 +234,7 @@ def lay(size: Size, recipe: Recipe, worn: bool = False) -> Image.Image:
         lost(img, recipe["haze"])
     if "far" in recipe:
         far(img, recipe["far"], recipe.get("ruin", False), recipe.get("along", 0))
-    stood = sorted((y, x, name, how == "turned") for how in ("things", "turned") for name, at in recipe.get(how, {}).items()
-                   for x, y in at)
-    for y, x, name, turned in stood:
-        art = thing(name)
-        left, top = x - art.width // 2, y - art.height
-        art = art.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if turned else art
+    for art, left, top in _stood(recipe):
         img.alpha_composite(art.crop((max(0, -left), max(0, -top), art.width, art.height)), (max(0, left), max(0, top)))
     return img
 
