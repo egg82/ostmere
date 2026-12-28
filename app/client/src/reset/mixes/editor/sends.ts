@@ -55,7 +55,7 @@ export abstract class MixSends {
     const town = this.now?.town;
     if (town && madeFor(town.owner) !== null) {
       this.now!.townName = name || null;
-      this.now!.view = withNew(this.now!.view, town.owner, name || this.ctx.word("new_town_mix"));
+      this.now!.view = withNew(this.now!.view, town.owner, name || this.ctx.word("new_town_mix"), this.now!.townPeople);
       this.redraw();
       return;
     }
@@ -67,6 +67,15 @@ export abstract class MixSends {
     const { mix, unsaved } = this.now;
     if (unsaved) { this.now.named = name; this.redraw(); return; }
     await this.send([{ kind: "save_mix", mix: mix.mix, name, parts: mix.parts }], null, () => {});
+  }
+
+  /** Of the town mix that isn't made yet. */
+  protected pickPeople(people: string[]): void {
+    const now = this.now!;
+    now.townPeople = people;
+    now.view = withNew(now.view, this.owner, now.townName ?? this.ctx.word("new_town_mix"), people);
+    this.foresee();
+    this.redraw();
   }
 
   /** `name`: what the player typed for the copy, or "". */
