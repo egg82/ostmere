@@ -6,7 +6,7 @@ from fractions import Fraction
 from ...design.catalogue import Catalogue
 from ...design.conditions import Atom, Fact, Join, Op
 from ...design.compile.checks_names import atoms
-from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StateTarget, StoreTarget
+from ...design.effects import CardTarget, Do, Effect, Measured, On, Per, PlaceTarget, StateTarget, StoreTarget
 from ...design.facts import KeptFacts
 from ...design.ids import EffectId, PlaceId
 from ...design.until_change.same import Same
@@ -14,6 +14,9 @@ from ...engine.core.ids import CardId, StoreId
 from ..hands.hours import HAND_HOURS
 from ..nights.jars import in_jars as in_jars
 from .later import town_stores
+
+IN_HOURS: Mapping[str, int] = {"hand_hours": 1, "people_days": 24}
+"""What a line of the bill takes in hours, each by its hand-hours: a person's day is 24. `crew_days` go with the counts of iv-6, which nothing works out yet."""
 
 CART_DAYS = StoreId("cart_days")
 NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), CART_DAYS}
@@ -143,6 +146,11 @@ def reached(effect: Effect) -> tuple[Effect, ...]:
     return tuple(replace(effect, id=EffectId(f"{effect.id}@{gets}"), when=Join(True, (effect.when, Atom(Fact.STATE, state, Op.IS, gets))),
                          **({"op": Do.TIMES, "unit": None, "amount": 1 - effect.amount * part} if share else {"amount": effect.amount * part}))
                  for gets, part in (("whole", 1), ("lesser", Fraction(1, 2))))
+
+
+def counted(effect: Effect) -> bool:
+    """False: it goes by a count, or by a part of what each section holds, that nothing works out yet."""
+    return effect.unit in (None, *IN_HOURS) and not any(isinstance(t, Measured) for t in effect.each)
 
 
 def spoils(effect: Effect) -> bool:

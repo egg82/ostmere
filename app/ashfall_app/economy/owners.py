@@ -1,5 +1,5 @@
 """Who brings each rate on a store, a need, a yield, a cap or the hours of a day that nothing in the economy does yet. Every other such rate has its
-place in plan.py, or is a cost or a pay that changes.py takes."""
+place in plan.py, is a line of the season's bill, or is a cost or a pay that changes.py takes."""
 from collections import Counter
 from collections.abc import Mapping, Set
 
@@ -22,7 +22,7 @@ from .limits.later import FIRST_GOODS, LATER, POOLS
 from .limits.pools import crops, intakes, of_pools, warmed
 from .limits.runs import of_beds, of_runs
 from .nights.counted import SILVER, STONE
-from .limits.kinds import COMB, HER_SHARE, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, brought_home, fires, is_gift, none_comes_back, spoils, starts
+from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, brought_home, fires, is_gift, none_comes_back, spoils, starts
 from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
 from .settling.counts import COUNTS, HAULERS
 
@@ -44,7 +44,7 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "entries": 1, "snares": 1, "pieces": 1},
-           On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 11, "percent": 3},
+           On.NEED: {"hand_hours": 3, "days": 5, "people": 11, "percent": 3},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 35, "visit": 9}},
     "E4": {On.STORE: {"every": 3}},
@@ -52,9 +52,9 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.STORE: {"counted": 13}, On.HOURS: {"to have": 16, "people": 28}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent_points": 1, "steps": 1, "percent": 2}},
-    "E10": {On.CAP: {"season": 11, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 10},
-            On.STORE: {"loads": 2, "fires season": 6}, On.YIELD: {"fraction": 1},
-            On.HOURS: {"season": 55}},
+    "E10": {On.CAP: {"season": 11, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 4},
+            On.STORE: {"loads": 2, "fires season": 3}, On.YIELD: {"fraction": 1},
+            On.HOURS: {"season": 54}},
     "S1": {On.CAP: {"carts": 4, "loads": 3, "fraction_of_load": 1, "percent": 2, "fraction": 2, "sacks": 1, "legs_guarded": 1,
                     "teams": 1}, On.ODDS: {"bad_nights": 2},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
@@ -118,9 +118,10 @@ def kind(effect: Effect) -> str | None:
 def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     """How many there are of each, but for those that plan.py names one by one."""
     passed_on, plan = handed(catalogue), plan_of(catalogue)
+    billed = {name for line in catalogue.bill for name in line.price}
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
         e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling, *plan.spoiling,
-                       *plan.raiding, *of_pools(catalogue), *of_runs(catalogue), *of_beds(catalogue), *(e for e in catalogue.effects.values() if brought_home(e, catalogue) != e), *intakes(catalogue).values(), *crops(catalogue), *warmed(catalogue), *(e for e in map(catalogue.effects.get, (*BY_WORKS, CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, IN_THE_POT, FIRST_GOODS, *TURNS, *SAID, *BY_PARTY, *ELSEWHERE)) if e), *(e for e in catalogue.effects.values() if is_gift(e) or e.instead_of or stage_hours(e) in catalogue.cards), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
+                       *plan.raiding, *of_pools(catalogue), *of_runs(catalogue), *of_beds(catalogue), *(e for e in catalogue.effects.values() if brought_home(e, catalogue) != e), *intakes(catalogue).values(), *(e for e in catalogue.effects.values() if e.id in billed and counted(e)), *crops(catalogue), *warmed(catalogue), *(e for e in map(catalogue.effects.get, (*BY_WORKS, CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, IN_THE_POT, FIRST_GOODS, *TURNS, *SAID, *BY_PARTY, *ELSEWHERE)) if e), *(e for e in catalogue.effects.values() if is_gift(e) or e.instead_of or stage_hours(e) in catalogue.cards), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 

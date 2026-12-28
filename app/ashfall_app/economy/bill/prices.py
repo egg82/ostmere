@@ -5,7 +5,7 @@ from fractions import Fraction
 
 from ...design.cards import BillLine, Due
 from ...design.conditions import Atom, Condition, Fact, Name, Op, Value
-from ...design.effects import Effect, Measured, On, StoreTarget
+from ...design.effects import Effect, On, StoreTarget
 from ...design.evaluate import first
 from ...design.facts import KeptFacts
 from ...design.ids import BillId, EffectId, StateId
@@ -15,6 +15,7 @@ from ...engine.core.ids import CardId, OfferId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..cards import state_of
 from ..hands.hours import HAND_HOURS, cost_in_hours
+from ..limits.kinds import IN_HOURS, counted
 from ..shares import NONE
 from ..stages import finished
 from ..stores import Town, acts, amounts
@@ -23,8 +24,6 @@ from .lines import unpaid
 
 ENDED: Condition = Atom(Fact.STATE, "o_go_on", Op.TRUE)
 """Nothing falls due from here on (format.md, "Crews and the season's bill")."""
-IN_HOURS: Mapping[str, int] = {"hand_hours": 1, "people_days": 24}
-"""A person's day is 24 hand-hours (the same). `crew_days` go with the counts of iv-6, which nothing works out yet."""
 
 
 @dataclass(frozen=True)
@@ -112,11 +111,6 @@ def price(town: Town, line: BillLine) -> Price:
         # A line that sets something lays one thing again, and its rate's `each` counts every such thing there is.
         _add(stores, amounts(town, replace(effect, each=()) if line.sets else effect))
     return Price(stores, tuple(hours))
-
-
-def counted(effect: Effect) -> bool:
-    """False: it goes by a count, or by a part of what each section holds, that nothing works out yet."""
-    return effect.unit in (None, *IN_HOURS) and not any(isinstance(t, Measured) for t in effect.each)
 
 
 def _answer(town: Town, line: BillLine, question: Question) -> Price:
