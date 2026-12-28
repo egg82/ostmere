@@ -3,6 +3,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 from .. import RELEASED as RELEASED
+from ..design.ids import PLAYER
 from ..economy.shares import shared_over
 from ..engine.core.units import QUANTITY_SCALE
 from .codec import Json
@@ -60,6 +61,8 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
             unset["queue"] = _counted(queue, economy)
             orders = {name: value for name, value in orders.items() if name != "queue"}
         doc = {**doc, "economy": {**economy, "orders": unset | orders}}
+    if isinstance(economy := doc.get("economy"), dict):
+        doc = {**doc, "economy": _hours_listed(economy)}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(mixes := economy.get("mixes"), list):
         doc = {**doc, "economy": {**economy, "mixes": [_hands_only(mix) for mix in mixes]}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(cards := economy.get("cards"), dict):
@@ -99,6 +102,23 @@ def _who_set(who: str, day: Json, mixes: Json) -> Json:
     start: list[Json] = [{"is": "card", "card": card, "share_bp": 10_000}]
     held = next((m for m in mixes if isinstance(m, dict) and m.get("id") == day.get("active")), None) if isinstance(mixes, list) else None
     return {**day, "given": who == crew and held is not None and str(held["id"]).startswith(f"{card}.") and held.get("parts") == start}
+
+
+def _hours_listed(economy: dict[str, Json]) -> dict[str, Json]:
+    """Hours that an answer cost and that are still owed have their entry at the top of Next (SC81). A save from before they had one
+    gets it here: the claim of the player's with an answer's words, not yet worked off."""
+    claims, orders = economy.get("claims"), economy.get("orders")
+    if not isinstance(claims, list) or not isinstance(orders, dict):
+        return economy
+    queue = orders.get("queue")
+    there = list[Json](queue) if isinstance(queue, list) else []
+    had = {(e.get("source"), e.get("since")) for e in there if isinstance(e, dict) and e.get("is") == "queued_hours"}
+    owed = list[Json]()
+    for claim in claims:
+        if isinstance(claim, dict) and claim.get("who") == PLAYER and claim.get("words") and claim.get("done_at") is None \
+                and isinstance(work := claim.get("work"), dict) and (claim.get("source"), work.get("start")) not in had:
+            owed.append({"is": "queued_hours", "source": claim.get("source"), "since": work.get("start"), "to": None})
+    return {**economy, "orders": {**orders, "queue": [*owed, *there]}} if owed else economy
 
 
 def _counted(queue: list[Json], economy: dict[str, Json]) -> list[Json]:
