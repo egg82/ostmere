@@ -80,7 +80,7 @@
   .rail .tab[data-tab="town"] { grid-row: 3; }
   .rail .tab[data-tab="map"] { grid-row: 5; }
   .rail .tab[data-tab="book"] { grid-row: 6; }
-  .rail > .skill-list { padding: 0 min(1.25rem, 20px); }   /* large text takes the width, not the margin */
+  .rail > .skill-list { padding: 0 calc(1.25rem / var(--ts, 1)); }   /* large text takes the width, not the margin */
   .rail .skill-row { padding: 0 0 .9rem; border: 0; }
   .rail .skill-cards { display: none; }
 
