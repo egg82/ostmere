@@ -24,20 +24,17 @@ function wayBack(view: View, who: View["people"][number]): Move | null {
 /** The first town mix, which the others' people go back to. */
 export const firstTown = (view: Pick<View, "days">): Day | undefined => view.days.find((d) => d.kind === "town_mix");
 
-const NEW = "new_town_mix:";
-/** Whose day a town mix is that isn't made yet, with whoever it is opened for. No day of the view has such an id. */
-export const newTown = (person = ""): string => `${NEW}${person}`;
-/** Who the town mix at `owner` is opened for. Null: it is made, or `owner` is no town mix. */
-export const madeFor = (owner: string): string[] | null => (owner.startsWith(NEW) ? owner.slice(NEW.length).split(",").filter(Boolean) : null);
+/** Whose day a town mix is that isn't made yet. No day of the view has such an id. */
+export const NEW_TOWN = "new_town_mix:";
 
-/** The view with the town mix that isn't made yet as one more day, where that is what is open: as the first one with nothing set. `picked`:
- *  who has been switched on for it, or null while that is whoever it was opened for. */
-export function withNew(view: View, owner: string, name: string, picked: readonly string[] | null): View {
-  const who = madeFor(owner), like = firstTown(view);
-  if (who === null || !like) return view;
-  const made: Day = { ...like, owner, name, person_ids: [...picked ?? who], active: null, own_mix: null, running: null, job: null, job_parts: [], line_waits: [], claims: [], idle: null,
+/** The view with the town mix that isn't made yet as one more day, where that is what is open: as the first one with nothing set but
+ *  `people`, who are switched on for it. */
+export function withNew(view: View, owner: string, name: string, people: readonly string[]): View {
+  const like = firstTown(view);
+  if (owner !== NEW_TOWN || !like) return view;
+  const made: Day = { ...like, owner, name, person_ids: [...people], active: null, own_mix: null, running: null, job: null, job_parts: [], line_waits: [], claims: [], idle: null,
     stands_idle: false, crew_has: null, mix_has: null, job_has: null, rules: [], jobs_over: [], passed: [], rule_on: null, holding: [], and_waits: [], full: [] };
-  return { ...view, days: [...view.days.filter((d) => madeFor(d.owner) === null), made] };
+  return { ...view, days: [...view.days.filter((d) => d.owner !== NEW_TOWN), made] };
 }
 
 export interface TownPart {
@@ -102,7 +99,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
   /** A press made while another is on its way waits its turn: so many are moved as fast as they are pressed (SC72). */
   async function press(id: string): Promise<void> {
     const { owner, person_ids: on } = now!.day;
-    if (madeFor(owner) !== null) { pick!(on.includes(id) ? on.filter((p) => p !== id) : [...on, id]); return; }
+    if (owner === NEW_TOWN) { pick!(on.includes(id) ? on.filter((p) => p !== id) : [...on, id]); return; }
     const first = waiting.push({ id, owner: now!.day.owner }) === 1;
     busy();
     if (!first) return;
@@ -144,7 +141,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
         const t = tiles.get(p.person)!;
         if (!t.tap.firstChild) t.tap.append(el("span", "person-box"), face(ctx.art, p.person, p.face, p.name), t.words);
         setText(t.name, p.name);
-        const made = madeFor(day.owner) !== null, first = firstTown(view)!.owner;
+        const made = day.owner === NEW_TOWN, first = firstTown(view)!.owner;
         drawBent(t.bent, bentSaid(ctx, view, p, made ? first : day.owner, parts));
         const on = made ? day.person_ids.includes(p.person) : p.in_group?.owner === day.owner;
         t.tap.setAttribute("aria-pressed", String(on));

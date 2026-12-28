@@ -4,7 +4,7 @@ import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
 import { Drafts, edited, fresh, type Draft } from "./drafts";
 import type { Asking } from "./editor/ask";
-import { firstTown, madeFor } from "./editor/town";
+import { firstTown, NEW_TOWN } from "./editor/town";
 import { nameOf } from "./facts";
 import { alike, asideOf, evenly, holds, joined, kept, keyOf, linesOf, ofTown, offers, past, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 
@@ -18,8 +18,8 @@ export class Editing {
   named: string | null = null;
   /** What the player has called the town mix that isn't made yet. */
   townName: string | null = null;
-  /** Who is switched on for it. Null: whoever it was opened for. */
-  townPeople: readonly string[] | null = null;
+  /** Who is switched on for it. */
+  townPeople: readonly string[] = [];
   /** The mix picked for somebody and not saved yet. */
   readonly picked = new Map<string, string>();
 
@@ -147,7 +147,7 @@ export class Editing {
   trying(saved: boolean): Action[] | null {
     const { mix, draft, day } = this;
     if (this.stopped || this.unsaved && (saved || kept(draft.now).length === 0)) return null;
-    if (madeFor(day.owner) !== null) return day.person_ids.length > 0 ? this.savingAsNew(null) : null;
+    if (day.owner === NEW_TOWN) return day.person_ids.length > 0 ? this.savingAsNew(null) : null;
     const id = this.unsaved ? freeId(this.view) : mix.mix;
     const save: Action[] = saved ? [] : [{ kind: "save_mix", mix: id, name: this.unsaved ? this.named : null, parts: kept(draft.now) }];
     return [...save, ...(day.running === id ? [] : [{ kind: "run_mix", owner: day.owner, mix: id } as const])];
@@ -165,7 +165,7 @@ export class Editing {
     const { people, mixes, ruled } = this.users;
     const town = this.town, first = firstTown(this.view);
     // a town mix that isn't made has nothing to delete, and no mix but its own to be saved as
-    const made = madeFor(this.day.owner) === null;
+    const made = this.day.owner !== NEW_TOWN;
     if (asking === "delete" && town) return { kind: "delete", mix: town.name, ruled: false, users: [], to: town.person_ids.length > 0 ? first!.name : undefined };
     if (asking === "delete") return { kind: "delete", mix: this.mix.name, ruled, users: [...people, ...mixes] };
     const parts = this.draft.now;
@@ -179,9 +179,8 @@ export class Editing {
 
   /** `name`: what the player typed. Null: the game names it. */
   savingAsNew(name: string | null): Action[] {
-    const mix = freeId(this.view), who = madeFor(this.day.owner);
-    const first = this.day.person_ids[0];
-    if (who !== null) return first === undefined ? [] : [{ kind: "new_town_mix", person_id: first, mix, name: this.townName, parts: kept(this.draft.now) }];
+    const mix = freeId(this.view), first = this.day.person_ids[0];
+    if (this.day.owner === NEW_TOWN) return first === undefined ? [] : [{ kind: "new_town_mix", person_id: first, mix, name: this.townName, parts: kept(this.draft.now) }];
     return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) },
       ...this.work(mix)];
   }

@@ -1,5 +1,5 @@
 // The editor's requests: saving, naming and deleting a mix, one request after another, and where the page goes once they are in.
-import { firstTown, madeFor, withNew } from "./town";
+import { firstTown, NEW_TOWN, withNew } from "./town";
 import { el } from "../../../ui/dom";
 import type { Action } from "../../shell/actions";
 import { whyNot } from "../../shell/refusal";
@@ -47,7 +47,7 @@ export abstract class MixSends {
   protected async save(copy = false): Promise<void> {
     if (!this.now) return;
     const { unsaved, day } = this.now, from = this.now.mix.mix, doing: Step[] = this.now.saving(copy), { owner } = this;
-    if (madeFor(owner) !== null && doing.length > 0) doing.push(...this.others(day.person_ids));
+    if (owner === NEW_TOWN && doing.length > 0) doing.push(...this.others(day.person_ids));
     await this.send(doing, from, () => {
       if (unsaved) this.back(doing);
       else if (typeof doing[0] !== "function" && doing[0]?.kind === "save_own") this.now?.picked.set(owner, doing[0].mix);
@@ -67,7 +67,7 @@ export abstract class MixSends {
   /** A name is kept at once, with the mix as saved: what isn't saved stays a draft. */
   protected async rename(name: string): Promise<void> {
     const town = this.now?.town;
-    if (town && madeFor(town.owner) !== null) {
+    if (town && town.owner === NEW_TOWN) {
       this.now!.townName = name || null;
       this.now!.view = withNew(this.now!.view, town.owner, name || this.ctx.word("new_town_mix"), this.now!.townPeople);
       this.redraw();
@@ -109,7 +109,7 @@ export abstract class MixSends {
     const { made, from } = this, mix = savedAs(saved);
     this.from = null;
     // what was changed while it was on its way is left to save: the editor stays on it, unless it was asked for elsewhere
-    const stays = !made && this.drafts.has(mix) && madeFor(this.owner) === null, on = stays ? mix : from;
+    const stays = !made && this.drafts.has(mix) && this.owner !== NEW_TOWN, on = stays ? mix : from;
     if (on !== null) this.now?.picked.set(this.owner, on);
     if (made) { this.close(); made(mix); }
     else if (on === null) this.close();

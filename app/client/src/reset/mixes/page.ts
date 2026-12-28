@@ -20,7 +20,7 @@ import { shareRows } from "./editor/rows";
 import { inView, MixSends } from "./editor/sends";
 import { counted, dragged, evenly, kept, keyOf, listedDays, movedPart, nudged, past, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
 import { dayIdle, headName, idleSaid, shown, stateOf, townIdle } from "./editor/shown";
-import { madeFor, townPart, withNew } from "./editor/town";
+import { NEW_TOWN, townPart, withNew } from "./editor/town";
 import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
 
@@ -121,13 +121,13 @@ export class MixPage extends MixSends implements Screen {
     this.resumed = false;
     this.recalled = "";
     this.now?.picked.delete(owner);
-    if (this.now) { this.now.townPeople = null; this.now.owner = owner; this.restart(); }
+    if (this.now) { this.now.townPeople = []; this.now.owner = owner; this.restart(); }
     this.adding = byItself(mix);   // after the restart, which still has the mix of before
   }
 
   /** As a link out of it left the page: a new mix keeps what is in it. */
   resume({ owner, mix, from, made }: DayLeft): void {
-    const people = this.now?.townPeople ?? null;
+    const people = this.now?.townPeople ?? [];
     this.show(owner, mix, made ?? undefined);
     if (this.now) this.now.townPeople = people;
     this.from = from ?? null;
@@ -288,7 +288,7 @@ export class MixPage extends MixSends implements Screen {
     // a copy that got no answer is asked again by the button that sent it
     const copying = unanswered && this.unanswered?.kind === "save_own", copy = save && (copying || !unanswered && now.shared);
     this.foot.draw({
-      rules: rulesOpen(view) && madeFor(day.owner) === null, more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
+      rules: rulesOpen(view) && day.owner !== NEW_TOWN, more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
       undo: draft.steps.length > 0 || this.who.moved(day.owner), save: save && !copying, copy, saving: this.saving, retrying: unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);

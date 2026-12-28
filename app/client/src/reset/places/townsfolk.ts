@@ -2,7 +2,7 @@
 // a head and one row of tiles each, and anybody at all by searching their name. A tap on a tile or on a head
 // opens that day's page (SC84).
 import { el, only, rekey, place, setText } from "../../ui/dom";
-import { newTown } from "../mixes/editor/town";
+import { NEW_TOWN } from "../mixes/editor/town";
 import { shared } from "../mixes/facts";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
@@ -115,7 +115,7 @@ export class Townsfolk {
   constructor(private readonly ctx: ScreenContext, private readonly town: string, storage?: () => Storage) {
     this.pins = new Pins(storage);
     this.newMix.type = "button";
-    this.newMix.addEventListener("click", () => { ctx.goTo({ page: "day", id: newTown(), mix: "" }); });
+    this.newMix.addEventListener("click", () => { ctx.goTo({ page: "day", id: NEW_TOWN, mix: "" }); });
     this.search.type = "search";
     this.search.addEventListener("input", () => this.say());
     const head = el("div", "people-head");
