@@ -81,7 +81,7 @@
 {"record": "i-2/bed_pelt", "piece": "pegged_pelts", "day": "pelt", "night": "pelt", "fit": "near", "wants": "the stones weighting it"}
 {"record": "i-2/pegged_pelt", "piece": "pegged_pelts", "day": "pelt", "night": "pelt", "fit": "best", "wants": null}
 {"record": "i-2/ridge_row", "piece": "ridge_shapes", "foot": [292, 110], "day": "row", "night": null, "fit": "near", "wants": "all but one of the shapes going while it is watched"}
-{"record": "i-2/ridge_wolf", "piece": "wolf_low", "day": "sitting", "night": null, "fit": "best", "wants": null}
+{"record": "i-2/ridge_wolf", "piece": "wolf_low", "foot": [292, 112], "day": "far", "night": null, "fit": "best", "wants": null}
 {"record": "i-2/smoking_rack", "piece": "smoking_rack", "day": "plain", "night": "plain", "unlit": {"plain": "plain"}, "fit": "near", "wants": "three rows that fill one at a time, with smoke under them, lit from under at night"}
 {"record": "i-2/bare_rack", "piece": "smoking_rack", "day": "plain", "night": "plain", "fit": "near", "wants": "one pole down, and prints behind it"}
 {"record": "i-2/spear_up", "day": "head", "night": "head", "fit": "near", "wants": "a whole spear leaning, with the broad head as well as the thin one"}
