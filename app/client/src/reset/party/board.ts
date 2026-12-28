@@ -125,7 +125,10 @@ class Board implements Part {
   /** By keyboard the browser scrolls to whoever has focus, but doesn't know that the foot is over the list. */
   private clear(at: HTMLElement): void {
     const under = at.getBoundingClientRect().bottom - this.foot.node.getBoundingClientRect().top;
-    if (under > 0 && at.matches(":focus-visible")) scrollPageBy(under + 8);
+    if (under <= 0 || !at.matches(":focus-visible")) return;
+    const sheet = at.closest(".card-sheet");   // a sheet scrolls itself
+    if (sheet) sheet.scrollTop += under + 8;
+    else scrollPageBy(under + 8);
   }
 
   private tapped(id: string): void {
