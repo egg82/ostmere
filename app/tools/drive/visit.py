@@ -3,7 +3,7 @@ the time away."""
 from ashfall_app.game import actions as a
 
 from .policy import Policy
-from .see import Pick, picks, press
+from .see import Pick, picks, press, startable
 from .tend import fill_next, set_mix, set_rules, send_parties
 from .town import Town
 
@@ -54,6 +54,9 @@ class Visit:
             if view.away_on is not None:
                 return
             found = [x for x in picks(view) if x.card not in dead]
+            if not found:   # nothing leads anywhere: anything offered, another each time
+                found = [self.policy.pick("random", left_over, self.now)] if (left_over := [
+                    x for x in view.cards if startable(x) and x.card not in dead]) else []
             free = [x for x in found if x.queue_as is None]
             if free:
                 card = self._choose(free)
@@ -71,9 +74,12 @@ class Visit:
             if card is None and view.days[0].job is None and not waiting:
                 return
             left = self._round()
-            if left is None:
+            if left is not None:
+                self.pause(min(left + 1, max(1, end - self.now)))
+            elif card is None or self.town.view().days[0].job is not None:
                 return
-            self.pause(min(left + 1, max(1, end - self.now)))
+            else:
+                dead.add(card.card)   # done as it was tapped: the hands are free for the next
 
     def _clear_next(self) -> None:
         fill_next(self, clear_only=True)
