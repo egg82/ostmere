@@ -59,6 +59,7 @@
   .th-open:active { background: var(--rule); }
   .th-now > .th-job, .th-open > .th-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; overflow-wrap: anywhere; }
   .th-word { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+  .th-now > .th-job.hurt-until { display: block; }   /* its time is said whole, on as many lines as it takes */
   .th-foot > .refused:empty { display: none; }
   .th-foot > .refused { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0; padding: .5rem 1rem; background: var(--raise); }
   .th-foot [hidden] { display: none; }
