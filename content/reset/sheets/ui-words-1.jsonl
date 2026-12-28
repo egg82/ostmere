@@ -177,7 +177,6 @@
 {"id": "queue_skill", "kind": "state", "text": "{skill} {n}", "where": "the work page's list of what the player's hands do next, what ends a mix", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.goal.level"}
 {"id": "when_ready", "kind": "button", "text": "Add to Next", "where": "a job that can start, or waits only for stores or the hands: puts one more of it in the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.when_ready"}
 {"id": "queued", "kind": "state", "text": "in Next", "where": "a card that is in that list, in place of When ready", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.queued"}
-{"id": "queue_plan", "kind": "button", "text": "Next mix", "where": "work page, after a plus: adds a mix to the list under Next. Only once the player has two mixes", "serves": "SC22", "from": "new"}
 {"id": "stint_run", "kind": "state", "text": "Run until…", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.stint.run"}
 {"id": "stint_which", "kind": "state", "text": "{mix} until…", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.stint.which"}
 {"id": "stint_or_until", "kind": "state", "text": "or until", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.stint.or_until"}
