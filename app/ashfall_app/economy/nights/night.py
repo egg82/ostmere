@@ -7,7 +7,7 @@ from fractions import Fraction
 
 from ...design.cards import Due
 from ...design.conditions import Fact, Facts
-from ...design.effects import Per
+from ...design.effects import CardTarget, Per
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..bill.first_day import held as held_back
@@ -27,8 +27,9 @@ from .road import on_road, rested
 from .weekly import every_week
 from ..settling.day import brought
 from ..shares import NONE
-from ..state import Economy
+from ..state import CardState, Economy
 from ..limits.floors import spare
+from ..limits.kinds import of_other_hands
 from ..stores import MEALS, Town, acts, amount_in, amounts
 
 STONES = StoreId("stones")
@@ -121,6 +122,7 @@ def passed(dawned: Dawned) -> Billed:
     night = replace(economy, tallies=counted, dusk=economy.time + NIGHTFALL)
     town = _brought(_owed(_spoiled(replace(dawned.town, economy=night, facts=_recounted(dawned.town, counted)))))
     town = replace(town, economy=burned(town))
+    town = replace(town, economy=_put_up(town))
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
@@ -129,6 +131,23 @@ def passed(dawned: Dawned) -> Billed:
     economy = every_week(replace(town, economy=economy))  # after the raids: none takes what these bring
     economy = worn(replace(town, economy=economy)) if dawned.turn else economy
     return Billed(rested(economy) if dawned.turn or dawned.bill and not held_back(town.economy) else economy, paid.sets)
+
+
+def _put_up(town: Town) -> Economy:
+    """A day of what others put up of a card, at no price to the town. Their stage is the one the town had under way, so what was
+    paid for that stays spent."""
+    economy = town.economy
+    for effect in of_other_hands(town.plan.catalogue):
+        if not acts(town, effect):
+            continue
+        assert isinstance(effect.amount, Fraction)
+        for card in (t.card for t in effect.within if isinstance(t, CardTarget)):
+            state = economy.cards.get(card, CardState())
+            stages = town.plan.catalogue.cards[card].stages or 0
+            if state.stage < stages:
+                put = replace(state, stage=min(stages, state.stage + int(effect.amount)), work=None, ends=None, paid={}, held=False)
+                economy = replace(economy, cards={**economy.cards, card: put})
+    return economy
 
 
 def _recounted(town: Town, tallies: Mapping[str, int]) -> Facts:

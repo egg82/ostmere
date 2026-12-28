@@ -33,6 +33,11 @@ NIGHTS_OF_MEALS = "nights_of_meals"
 """A rate's unit once `of_the_post` has read it: nights of what the post eats, out of its own store (nights/post.py)."""
 
 
+def of_other_hands(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """The rates by which hands that aren't the town's put a card up, so many stages a day."""
+    return tuple(e for e in catalogue.effects.values() if e.on is On.SPEED and e.per is Per.DAY and e.unit == "stages")
+
+
 def of_the_post(effect: Effect) -> Effect:
     """A rate on how many nights the post's meals last, once, as the take of its store that it is."""
     if not (effect.on is On.TIME and effect.per is Per.ONCE and effect.unit == "nights" and effect.scope == "post"):
