@@ -10,7 +10,7 @@ import { all, one, press } from "../editor/helpers";
 const hers = (v: View, over: Partial<Wire["Day"]> = {}, rowed = true): View => {
   const mix = v.days[0]!.running ?? v.mixes[0]!.mix;
   const day = { ...v.days[0]!, owner: "ann", name: "Ann", kind: "person" as const, active: mix, running: mix, job: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, crew_has: "crew", mix_has: 0,
-    job_parts: [{ card: v.cards[1]!.card, share: 6200 }], claims: [{ source: "rounds", name: "Rounds", share: 1800, fails: false }], ...over };
+    job_parts: [{ card: v.cards[1]!.card, share: 6200 }], claims: [{ source: "rounds", name: "Rounds", share: 1800, fails: false, ends: false }], ...over };
   const crew = { ...v.days[0]!, owner: "crew", name: "Stone crew", kind: "crew" as const, active: null, running: null, rules: [] };
   return { ...v, days: [v.days[0]!, day, ...(rowed ? [crew] : [])] };
 };
@@ -52,7 +52,7 @@ assert.ok(!saidOn(p));
 
 // a job that leaves the mix nothing goes first: "after {job}", with the claim still a line and nothing idle
 const job = p.held.view!.cards[1]!.card;
-p = await open({ job, job_parts: [], claims: [{ source: "rounds", name: null, share: 1800, fails: false }] });
+p = await open({ job, job_parts: [], claims: [{ source: "rounds", name: null, share: 1800, fails: false, ends: false }] });
 assert.equal(one(p, ".mt-on").textContent, `after ${name}`);
 assert.equal(one(p, ".mt-crew").textContent, "with Stone crew");
 assert.equal(all(p, ".mix-rows .idle").length, 0);

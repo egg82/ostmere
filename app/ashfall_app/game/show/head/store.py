@@ -120,7 +120,7 @@ def lost_share(d: Desk, store: StoreId) -> Fraction:
 
 
 def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
-    """The second at which what moves the store now is known to end, or to change with the jobs. None: nothing says it does."""
+    """The second at which what moves the store now is known to end, or to change with the jobs or a need. None: nothing says it does."""
     if (found := d.turning.get(id(at))) is None:
         found = d.turning[id(at)] = at, turning(at)
     ends = (known_end(d, at, (line for line in at.table.lines if line.store == store)), found[1].get(store))
@@ -128,15 +128,15 @@ def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
 
 
 def known_end(d: Desk, at: Instant, lines: Iterable[Line]) -> int | None:
-    """The second at which the first of `lines` is known to end: a load that lies runs out and no rule lays the next, the heap that a
-    card carries out of is gone, or a rate has moved all it ever will. None: nothing says one ends."""
-    town, now, ruled = at.town, at.town.economy.time, _ruled(d)
+    """The second at which the first of `lines` is known to end: a load that lies runs out (a rule's next one is a change, 955), the heap
+    that a card carries out of is gone, or a rate has moved all it ever will. None: nothing says one ends."""
+    town, now = at.town, at.town.economy.time
     ends = list[int]()
     for line in lines:
         if not line.want:
             continue
         card, end = d.catalogue.cards.get(CardId(line.source)), None
-        if card and by_load(card) and card.id not in ruled:
+        if card and by_load(card):
             end = reaches(at.table.rates.get(count_of(card), NONE), now, -lies(town.economy.stores, card))
         elif card and card.standing and (heap := card.standing.out_of):
             end = reaches(at.table.rates.get(heap, NONE), now, -amount_in(town.economy, heap))
@@ -155,14 +155,14 @@ def before(ends: int | None, when: int | None) -> int | None:
 def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction, total: Fraction,
            load: int) -> tuple[int | None, int | None]:
     """When it is full and when it is at nothing. `total` has the day's share of the loads in it, and is the way the store goes. One that
-    is taken of in loads goes by them (707): a cart leaves as each dawn ends."""
+    is taken of in loads goes by them (707): a cart leaves as each dawn ends. A taker that can't work takes nothing."""
     now = d.save.economy.time
     over = top is not None and there > top
     if load or over:
         past = rate if over else Fraction(0)
         if top is not None and there >= top:   # it is made again as soon as there is room
-            rate = sum((line.want for line in d.at.table.lines   # a build takes only what a full store has no room for
-                        if line.store == store and (line.source, store) not in d.at.table.piles), Fraction(0))
+            rate = sum((line.want if line.want > 0 else line.gets for line in d.at.table.lines
+                        if line.store == store and (line.source, store) not in d.at.table.piles), Fraction(0))   # a build takes only the rest
         fills, empties = by_loads(rate, now, there, top, floor(d.at.town, store), load, d.save.economy.dusk + NIGHTFALL, past)
         if total <= 0:
             return None, empties

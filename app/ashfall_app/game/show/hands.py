@@ -140,7 +140,7 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    full_waste(d, person or PersonId(who)) if person or not crew else _crews_waste(d, CrewId(who)),
                    job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person,
-                   on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix, on.job,
+                   on.parts, tuple(ClaimView(c.source, n, c.short > 0, c.owed is not None) for c, n in on.claims), got.crew, on.mix, on.job,
                    _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}, crew and not person),
                    jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])),
                    idle=_idle(d, who, whose), people=_people(d, CrewId(who)) if whose is None else (),
@@ -260,7 +260,7 @@ def bar(d: Desk) -> DayBar:
     of, out, asked, told = bar_of(d.at.town, d.at.workers, d.at.table, PLAYER), list[ClaimView](), NONE, 0
     for claim in of.claims if of else ():
         asked += claim.gets + claim.short
-        out.append(ClaimView(claim.source, round(asked * ALL) - told, claim.short > 0))
+        out.append(ClaimView(claim.source, round(asked * ALL) - told, claim.short > 0, claim.owed is not None))
         told = round(asked * ALL)
     return DayBar(tuple(out), None, round(of.idle * ALL) if of else 0, unfilled(d.at.town, of) if of else ())
 
