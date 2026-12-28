@@ -42,6 +42,9 @@
 .rule-second > .rule-lab { flex: 0 0 auto; }
 .rule-second > .rule-choose { flex: 1 1 8rem; }
 .rule-second[hidden] { display: none; }
+/* the standing order's three parts, whose names differ in length: each chooser under its name, so that they line up */
+.rule-order .rule-second > .rule-choose { flex-basis: 100%; }
+.rule-order .rule-line > b.rule-waits { grid-column: 2 / -2; }
 .rule-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .rule-bar > :is(.choice, .quiet-button, .main-button) { min-height: 44px; font-size: var(--t-body); }
 .rule-held { margin-left: auto; font-size: var(--t-meta); color: var(--ink); }
