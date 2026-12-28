@@ -80,6 +80,18 @@ function newcomer(ctx: ScreenContext) {
   return { node, draw };
 }
 
+/** One person's tile: whether they are on it, what of its jobs differs for them, and where somebody switched off went. */
+function drawTile(ctx: ScreenContext, t: ReturnType<typeof personTile>, p: View["people"][number], view: View, day: Day, parts: readonly Part[], off: ReadonlySet<string>): void {
+  if (!t.tap.firstChild) t.tap.append(el("span", "person-box"), face(ctx.art, p.person, p.face, p.name), t.words);
+  setText(t.name, p.name);
+  const made = day.owner === NEW_TOWN, first = firstTown(view)!.owner;
+  drawBent(t.bent, bentSaid(ctx, view, p, made ? first : day.owner, parts));
+  const on = made ? day.person_ids.includes(p.person) : p.in_group?.owner === day.owner;
+  t.tap.setAttribute("aria-pressed", String(on));
+  t.tap.setAttribute("aria-disabled", String(on && day.owner === first));
+  setText(t.went, !on && off.has(`${day.owner} ${p.person}`) ? view.days.find((d) => d.owner === p.in_group?.owner)?.name ?? p.in_group?.name ?? "" : "");
+}
+
 /** `send` calls `done` once the move is made, and ends when nothing more will come of it. `pick`: who is switched on for a town mix
  *  that isn't made yet, where a press moves nobody. */
 export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void) => Promise<void>, pick?: (people: string[]) => void): TownPart {
@@ -145,17 +157,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
       setText(title, ctx.word("heading/who_is_on"));
       const people = view.people.filter((p) => p.can_go.length > 0);
       tiles = keyed(list, people, (p) => p.person, tiles, (p) => personTile(p.person, (id) => { void press(id); }));
-      for (const p of people) {
-        const t = tiles.get(p.person)!;
-        if (!t.tap.firstChild) t.tap.append(el("span", "person-box"), face(ctx.art, p.person, p.face, p.name), t.words);
-        setText(t.name, p.name);
-        const made = day.owner === NEW_TOWN, first = firstTown(view)!.owner;
-        drawBent(t.bent, bentSaid(ctx, view, p, made ? first : day.owner, parts));
-        const on = made ? day.person_ids.includes(p.person) : p.in_group?.owner === day.owner;
-        t.tap.setAttribute("aria-pressed", String(on));
-        t.tap.setAttribute("aria-disabled", String(on && day.owner === first));
-        setText(t.went, !on && off.has(`${day.owner} ${p.person}`) ? view.days.find((d) => d.owner === p.in_group?.owner)?.name ?? p.in_group?.name ?? "" : "");
-      }
+      for (const p of people) drawTile(ctx, tiles.get(p.person)!, p, view, day, parts, off);
       busy();
     },
     moved: (owner) => (back.get(owner)?.length ?? 0) > 0,
