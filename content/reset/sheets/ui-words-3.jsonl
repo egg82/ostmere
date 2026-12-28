@@ -265,10 +265,9 @@
 {"id": "town_mix", "kind": "state", "text": "The town", "where": "Town and the mix editor: the name of the first town mix, until the player gives it another", "serves": "SC41 SC72", "from": "new"}
 {"id": "town_mix_n", "kind": "state", "text": "Town mix {n}", "where": "the name a new town mix starts with", "serves": "SC41 SC72", "from": "new"}
 {"id": "town_open", "kind": "state", "text": "Whatever is open, in equal parts", "where": "under a town mix's name while nothing is set in it, and in the editor for the part of the day that isn't set", "serves": "SC41 SC72", "from": "new"}
-{"id": "own_mixes", "kind": "heading", "text": "On their own mix", "where": "Town, over the people who have a mix of their own; not a button", "serves": "SC41 SC72", "from": "new"}
+{"id": "own_mixes", "kind": "heading", "text": "Not on the town's mix", "where": "Town, over the people who have a mix of their own; not a button", "serves": "SC41 SC72", "from": "new"}
 {"id": "spoken_for", "kind": "heading", "text": "Spoken for", "where": "Town and the mix editor, over the crews whose people can't be moved", "serves": "SC41 SC72", "from": "new"}
-{"id": "own_mix", "kind": "button", "text": "A mix of their own", "where": "the sheet of a person, among the places they can be", "serves": "SC41 SC72", "from": "new"}
-{"id": "new_town_mix", "kind": "button", "text": "A new town mix", "where": "the sheet of a person, among the places they can be", "serves": "SC41 SC72", "from": "new"}
+{"id": "new_town_mix", "kind": "button", "text": "New town mix", "where": "Town, after the last town mix", "serves": "SC41 SC72", "from": "new"}
 {"id": "who_is_on", "kind": "heading", "text": "Who's on it", "where": "a town mix's page, over the tiles of everybody the player can move", "serves": "SC41 SC72", "from": "new"}
 {"id": "does_slower", "kind": "state", "text": "{n}% slower: {jobs}", "where": "the page of a person, under a mix with jobs they do slower; {jobs} is their names, four at most", "serves": "SC41 SC72", "from": "new"}
 {"id": "does_faster", "kind": "state", "text": "{n}% faster: {jobs}", "where": "the page of a person, under a mix with jobs they do faster; {jobs} is their names, four at most", "serves": "SC41 SC72", "from": "new"}
