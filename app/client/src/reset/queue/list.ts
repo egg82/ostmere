@@ -5,9 +5,9 @@ import type { ScreenContext, View } from "../shell/screen";
 import { wishes } from "../shell/turn/wishes";
 import { reasonOf } from "../shell/refusal";
 import { Doing } from "../work/doing";
-import { lasting } from "../shell/clock";
+import { tileTime } from "../shell/clock";
 import { priceOf } from "../work/tile";
-import { byLoad, whenText, workText } from "../work/facts";
+import { byLoad, whenText } from "../work/facts";
 import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
 import { bareNext, canPlan, nextStands, queuePlan } from "./plan";
 
@@ -145,12 +145,12 @@ const after = (ctx: ScreenContext, row: Row): string[] => ("after_job" in row &&
  * load lies there, says its time left in place of that, as its card does. An answer's hours say how many are left (SC81). */
 function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLElement[] {
   const card = row.kind === "tap" ? view.cards.find((c) => c.card === row.card) : undefined;
-  const load = row.kind === "tap" && row.left_s !== null ? lasting(row.left_s) : null;
+  const load = row.kind === "tap" && row.left_s !== null ? tileTime(row.left_s) : null;
   const said = on || load ? [el("span", "tq-on", load ?? ((stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way")))] : [];
   said.push(...after(ctx, row).map((words) => el("span", "tq-after", words)));
   if ((row.kind === "hours" || row.kind === "tap" && row.answered) && !on) said.push(el("span", "tq-picked", ctx.word("picked_row")));
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
-  if (row.kind === "hours") said.push(el("span", "tq-done", ctx.word("hands_left", { t: workText(ctx, row.work - row.done_work) })));
+  if (row.kind === "hours") said.push(el("span", "tq-done", ctx.word("hands_left", { t: tileTime(row.work - row.done_work) })));
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));
   if ("held" in row && row.held !== null) said.push(el("span", "tq-stopped", row.held));
@@ -164,7 +164,7 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
 /** A round of minutes says what is left of all its rounds as a time (SC23, SC81); one of many hours, its hours of work. */
 function howFar(ctx: ScreenContext, row: Extract<Row, { kind: "run" }>): string | null {
   if (row.work > HOUR) return `${ctx.word("amount", { n: hours(row.done_work, Math.floor), cap: hours(row.work, Math.ceil) })} ${ctx.word("many/hours")}`;
-  return row.left_s === null ? null : lasting(row.left_s);
+  return row.left_s === null ? null : tileTime(row.left_s);
 }
 
 /** `read`: nothing of it can be taken out, and where "Remove" stands the room is left empty. `fixed`: it has no handle. */
