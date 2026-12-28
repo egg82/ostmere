@@ -9,6 +9,7 @@ from typing import TypeGuard
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.evaluate import first as chosen
+from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.sides import words
 from ashfall_app.design.cards import Again, Sets, SetTo
 from ashfall_app.design.conditions import Atom, Condition, Fact, Facts, Join
@@ -155,7 +156,7 @@ def _was(save: Save, catalogue: Catalogue) -> Save:
     return replace(save, story=replace(story, states=states, seen=seen))
 
 
-def _met(save: Save, catalogue: Catalogue, told: list[Said], was: Save, facts: Facts) -> set[str]:
+def _met(save: Save, catalogue: Catalogue, told: list[Said], was: Save, facts: KeptFacts) -> set[str]:
     """Rulings 521 and 549: the people of each scene that has been read, whoever has said a line, whoever asks a question that has been
     opened, and whom the town's picture draws or has been on screen drawing. What an unread scene set is put back first, so that nobody it brings is drawn."""
     story, waiting = save.story, (*save.story.unshown, *save.story.landed)

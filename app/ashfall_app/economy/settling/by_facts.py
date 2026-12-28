@@ -1,5 +1,5 @@
 """What the facts alone answer of the whole roster and of every question, kept until one of them changes."""
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from fractions import Fraction
 
 from ...design.catalogue import Catalogue
@@ -21,11 +21,25 @@ _HURT, _BUT_HURT = Same[tuple[PersonId, ...]](4), Same[frozenset[PersonId]](4)
 def people_in(catalogue: Catalogue, facts: KeptFacts, hurts: tuple[Hurt, ...]) -> tuple[PersonId, ...]:
     """The roster's, in its order, who are in town: by their records, and whoever only being hurt keeps out of it once they are up."""
     here = _PEOPLE.of(facts.stands, lambda: tuple(person for person, cases in catalogue.people.items() if first(cases, facts.holds)))
-    but_hurt = _BUT_HURT.of(facts.stands, lambda: frozenset(
-        person for person in said_hurt(catalogue, facts)
-        if first(catalogue.people[person], facts.supposing({(Fact.STATE, _is(person)): "town"}).holds)))
-    up = but_hurt and but_hurt & {hurt.person for hurt in hurts if hurt.up}
+    kept = but_hurt(catalogue, facts)
+    up = kept and kept & {hurt.person for hurt in hurts if hurt.up}
     return tuple(person for person in catalogue.people if person in up or person in here) if up else here
+
+
+def but_hurt(catalogue: Catalogue, facts: KeptFacts) -> frozenset[PersonId]:
+    """Whom only being hurt keeps out of town."""
+    return _BUT_HURT.of(facts.stands, lambda: frozenset(
+        person for person in said_hurt(catalogue, facts) if first(catalogue.people[person], _well(facts, person).holds)))
+
+
+def read_by(catalogue: Catalogue, facts: KeptFacts, up: Collection[PersonId]) -> Mapping[PersonId, KeptFacts]:
+    """Each of those, who are all drawn in town, with the facts their records are read by: as they are while they are in bed,
+    and once they are up as though their state said that they are in town."""
+    return {person: _well(facts, person) if person in up else facts for person in but_hurt(catalogue, facts)}
+
+
+def _well(facts: KeptFacts, person: PersonId) -> KeptFacts:
+    return facts.supposing({(Fact.STATE, _is(person)): "town"})
 
 
 def said_hurt(catalogue: Catalogue, facts: KeptFacts) -> tuple[PersonId, ...]:

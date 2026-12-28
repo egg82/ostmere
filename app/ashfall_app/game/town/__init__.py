@@ -4,11 +4,13 @@ import re
 from collections.abc import Collection
 from ...design.catalogue import Catalogue
 from ...design.conditions import ALWAYS, Case, Facts
+from ...design.facts import KeptFacts
 from ...design.evaluate import first
 from ...design.ids import PLAYER, PersonId, PlaceId
 from ...design.records import Screen, Stretch
 from ...design.sides import TOWN, cases, point, words
 from ...economy.plan import NIGHTFALL
+from ...economy.settling.by_facts import read_by
 from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
@@ -87,7 +89,7 @@ def _shows(catalogue: Catalogue, facts: Facts, record: Screen, page: Screen | No
     return _said(named.fields.get("name"), facts) or ""
 
 
-def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now = Now(), told: Facts | None = None,
+def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: Now = Now(), told: Facts | None = None,
           staged: Staged | None = None) -> Picture | None:
     """One picture by its own name, such as a scene's backdrop. Things are on their night side in the dark and at dusk too, and people
     only by night (ruling 547a). `told` is what its words go by, `facts` with none. None: the sheets give it no size in pixels, or
@@ -99,14 +101,15 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     side = "day" if light in (Light.COLD, Light.MORNING, Light.DAY) else "night"
     theirs = "night" if light is Light.NIGHT else "day"
     spots = _of(catalogue, "spots")
-    here = whereabouts(catalogue)
+    hurt = read_by(catalogue, facts, now.up)
+    here = whereabouts(catalogue) | {person: (Case(ALWAYS, True),) for person in hurt}
     spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
     work = {person: spot for person, spot in spot_by.items() if spot is not None}
     heard = staged.heard if staged else ()
     table = at_table(catalogue, facts, staged, spots)
     sitting = {f.person for f in table}
     gone = set(now.away).difference(now.scene) if name in TOWN else set[PersonId]()
-    everyone = {p: got for p, got in standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work).items()
+    everyone = {p: got for p, got in standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work, hurt).items()
                 if p not in heard and p not in sitting and p not in gone}
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
@@ -131,9 +134,9 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
         missing = [p for p in staged.who if p not in placed_now and p not in heard]
         spot = staged.seats or _said(record.fields.get("seats"), facts)
         if spot is not None:
-            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None))
+            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None, hurt))
         elif (next_to := anchor(staged.who, placed_now)) is not None:
-            beside = guests(catalogue, facts, missing, "", next_to)
+            beside = guests(catalogue, facts, missing, "", next_to, hurt)
     seats, placed = there.figures, place(there, beside)
     files = files_of(_of(catalogue, "files"))
 
@@ -147,7 +150,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
                    pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), *ash_in(record, facts, size, catalogue.states.values()))
 
 
-def picture(catalogue: Catalogue, facts: Facts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:
+def picture(catalogue: Catalogue, facts: KeptFacts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:
     """The picture of a place's page. None: there is no such page, or it hasn't opened. `light` is the playing scene's, or
     else `town_light`'s; `now` is `now_of` the save."""
     record = next((p for p in _of(catalogue, "pages") if p.id == page), None)

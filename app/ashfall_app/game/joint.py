@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from ..design.catalogue import Catalogue
-from ..design.conditions import Facts, Value
+from ..design.conditions import Value
 from ..design.facts import KeptFacts
 from ..design.ids import BeatId, StateId
 from ..design.until_change.same import Same
@@ -37,7 +37,7 @@ def taken_in(save: Save, catalogue: Catalogue, told: Told, seam: Seam) -> tuple[
     return told, settled(replace(save, economy=step.economy, story=told.story), catalogue, seam)
 
 
-def facts_of(save: Save, catalogue: Catalogue, seam: Seam) -> Facts:
+def facts_of(save: Save, catalogue: Catalogue, seam: Seam) -> KeptFacts:
     return working(save, catalogue, seam).facts
 
 
