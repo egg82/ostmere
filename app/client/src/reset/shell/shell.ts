@@ -178,7 +178,7 @@ export class Shell {
   }
 
   private show(sent: View): void {
-    const was = this.shown;
+    const was = this.shown, hand = keyboard(this.root);
     this.cover.off();
     const from = this.drawnFrom(sent), { view } = from;
     this.shown = view;
@@ -201,8 +201,9 @@ export class Shell {
     settle();
     noteScreen(screen.where?.() ?? up.key);
     if (moved && !(row.goalOnly && wide())) scrollPage(this.scrolls.get(screen) ?? 0);
-    if (moved && !this.root.contains(document.activeElement)) {
-      if (!this.hands.get(key)?.(screen.node) && moved === "from the keyboard") toTitle(screen.node);
+    if (!this.root.contains(document.activeElement)) {
+      if (!moved) hand?.(this.root);   // what had the keyboard was drawn away: what stands in its place has it (SC69)
+      else if (!this.hands.get(key)?.(screen.node) && moved === "from the keyboard") toTitle(screen.node);
     }
     if (!this.visits.any && row.id !== "question") this.letGo();
     this.arrive();
