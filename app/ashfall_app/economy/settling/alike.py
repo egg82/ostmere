@@ -36,8 +36,8 @@ from .notch import ends as notch_end
 
 KEEPS = 12
 """How many a loop holds at once, more than the stops of any round there is."""
-BY_AMOUNT = (*cellar.BOTH, MEALS, StoreId("heap"), StoreId("near_roots"), POST_FUEL)
-"""Stores whose very amount is read: caps that move with each other, a day's food, the post's nights, and the heaps, which are counted in whole things."""
+BY_AMOUNT = (MEALS, StoreId("heap"), StoreId("near_roots"), POST_FUEL)
+"""Stores whose very amount is read, beside those that a cellar couples (`cellar.coupled`): a day's food, the post's nights, and the heaps, which are counted in whole things."""
 
 
 @dataclass(eq=False)
@@ -75,6 +75,10 @@ class Known:
                 out.setdefault(store, set()).add(line)
         return {store: tuple(sorted(lines)) for store, lines in out.items()}
 
+    @cached_property
+    def by_amount(self) -> frozenset[StoreId]:
+        return frozenset(BY_AMOUNT).union(*(cellar.coupled(at.town) for _, at in self.ways))
+
     def settles(self, economy: Economy, stands: object) -> Instant | None:
         """What `economy` comes to rest as, if it stands as this one did."""
         if stands is not self.stands or not self.like(economy):
@@ -95,6 +99,7 @@ def _lines(at: Instant) -> Iterator[tuple[StoreId, int]]:
     town = at.town
     yield from turns(Seen(town, at.table, at.full, at.workers, at.day, at.unread))
     yield from marks(town)
+    yield from cellar.own_turns(town)
     yield from ((pause.store, pause.resume_at) for pause in town.economy.pauses)
     yield from ((b.reserve, math.ceil(b.floor * QUANTITY_SCALE) + 1) for b in open_backings(town))
     yield from ((store, left + floor(town, store)) for (_, store), left in (*at.wants.items(), *at.lacks.items()))
@@ -135,7 +140,7 @@ def _same_sides(known: Known, was: Economy, now: Economy) -> bool:
         return False
     for store, there in was.stores.items():
         a, b = there.start_value, now.stores[store].start_value
-        if a != b and (store in BY_AMOUNT or bisect_right(lines := known.lines.get(store, ()), a) != bisect_right(lines, b)):
+        if a != b and (store in known.by_amount or bisect_right(lines := known.lines.get(store, ()), a) != bisect_right(lines, b)):
             return False
     return True
 

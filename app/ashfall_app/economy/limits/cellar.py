@@ -20,6 +20,16 @@ def left(town: Town) -> int | None:
     return _room(town) - sum(over) if _room(town) and min(over) > 0 else None
 
 
+def coupled(town: Town) -> frozenset[StoreId]:
+    """Those over their own room in a cellar: the other's cap goes by how much more."""
+    return frozenset(store for store in BOTH if _room(town) and amount_in(town.economy, store) > _own(town, store))
+
+
+def own_turns(town: Town) -> Iterable[tuple[StoreId, int]]:
+    """What each crosses as it comes to fill its own room, and goes past it, as measures.Turn."""
+    return ((store, _own(town, store) + past) for store in BOTH if _room(town) for past in (0, 1))
+
+
 def packed(town: Town, store: StoreId) -> bool:
     """Full, and still so until an hour's draw on the two has left it: they would else fill and stop each other each second."""
     return store in BOTH and store in town.economy.parted and left(town) is not None
