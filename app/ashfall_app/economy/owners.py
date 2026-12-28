@@ -23,7 +23,7 @@ from .limits.later import FIRST_GOODS, LATER, POOLS
 from .limits.pools import crops, intakes, of_pools, warmed
 from .limits.runs import of_beds, of_runs
 from .nights.counted import SILVER, STONE
-from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, brought_home, fewer_fed, fires, is_gift, none_comes_back, spoils, starts, AMOUNTS, CAPS
+from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_MEALS, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, brought_home, fewer_fed, fires, is_gift, none_comes_back, spoils, starts, AMOUNTS, CAPS
 from .plan import HOURS, plan_of, town_stores
 from .settling.counts import COUNTS, HAULERS
 
@@ -74,7 +74,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
     # Speeds that are not a pace on a card (limits/kinds.paces): those that name one, and those of the whole town's work.
-    "#1057": {On.SPEED: {"card": 7, "town": 2}},
+    "#1057": {On.SPEED: {"card": 6, "town": 2}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
 Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""
@@ -108,7 +108,7 @@ def kind(effect: Effect) -> str | None:
         return "every"
     if effect.after is not None and effect.after.rate is not None:
         return "after"
-    if effect.unit not in (None, NIGHTS_OF_WOOD) and not spoils(effect):
+    if effect.unit not in (None, NIGHTS_OF_WOOD, NIGHTS_OF_MEALS) and not spoils(effect):
         return effect.unit
     if effect.held_in is Holder.CELLAR:
         return None

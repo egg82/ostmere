@@ -10,6 +10,7 @@ from ...design.parts.cart_load import CartLoad
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..changes import admitted, goes_in, held, shift
+from ..limits.kinds import NIGHTS_OF_MEALS
 from ..limits.floors import spare
 from ..plan import NIGHTFALL, POST_FUEL, town_stores
 from ..shares import NONE
@@ -19,6 +20,8 @@ from ..stores import Town, acts, amount_in, amounts, cap, put
 POST, CHARCOAL = PlaceId("post"), StoreId("charcoal")
 EATEN_THERE = "post, eaten there"
 """The `scope` of what the cold clamp makes, which the fire has before anything of the store and which is never kept."""
+POST_EATS = (EffectId("ii-4/r_post_eats"), EffectId("ii-4/r_post_eats_walkers"))
+"""What the post's own people eat of its store a day, shown and never taken: the carts keep it as it is (EN161)."""
 FIRST_NIGHT, NIGHTS, A_NIGHT, WENT_OUT, CART = "post:first", "post:nights", "post:night", "post:out", "post:cart"
 """Tallies: the night between the hold and the news has burned; the nights since the news; what the last one took, in engine units; one of
 them was short; and the dusk of the last day that a cart left on."""
@@ -130,6 +133,16 @@ def _first(town: Town) -> Economy:
     need = _night(town)
     economy = _with(town.economy, POST_FUEL, max(0, amount_in(town.economy, POST_FUEL) - need))
     return replace(economy, tallies={**economy.tallies, FIRST_NIGHT: 1, A_NIGHT: need})
+
+
+def in_post_meals(town: Town, effect: Effect) -> Effect:
+    """A take of nights of the post's meals as the take of meals it is now, by what is eaten there a day."""
+    if effect.unit != NIGHTS_OF_MEALS:
+        return effect
+    assert isinstance(effect.amount, Fraction)
+    eaten = [rate for rate in map(town.plan.catalogue.effects.__getitem__, POST_EATS) if acts(town, rate)]
+    night = sum((rate.amount for rate in eaten if isinstance(rate.amount, Fraction)), NONE)
+    return replace(effect, unit=None, amount=effect.amount * night)
 
 
 def on_the_fire(rate: Effect) -> bool:

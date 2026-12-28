@@ -29,6 +29,15 @@ _LOADED: Same[frozenset[EffectId]] = Same()
 
 NIGHTS_OF_WOOD = StoreId("nights_of_wood")
 """A count of nights, not a store: limits/wood.py takes it out of the dry wood."""
+NIGHTS_OF_MEALS = "nights_of_meals"
+"""A rate's unit once `of_the_post` has read it: nights of what the post eats, out of its own store (nights/post.py)."""
+
+
+def of_the_post(effect: Effect) -> Effect:
+    """A rate on how many nights the post's meals last, once, as the take of its store that it is."""
+    if not (effect.on is On.TIME and effect.per is Per.ONCE and effect.unit == "nights" and effect.scope == "post"):
+        return effect
+    return replace(effect, on=On.STORE, unit=NIGHTS_OF_MEALS)
 
 
 TURNS: Mapping[EffectId, int | None] = {EffectId("ii-5/r_jump_5"): 2, EffectId("ii-5/r_jump_7"): 3, EffectId("ii-5/r_jump_9"): 1,
