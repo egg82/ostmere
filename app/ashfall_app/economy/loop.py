@@ -3,7 +3,6 @@ the time since the save began, never from the time since the last look, so stopp
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
-from functools import partial
 
 from ..design.cards import Card, Sets
 from ..design.catalogue import Catalogue
@@ -31,7 +30,7 @@ from .hands.mixes import order_now
 from .hands.people import hands_now
 from .plan import plan_of
 from .settling.alike import Known, Settled, rested
-from .settling.day import a_day
+from .settling.day import Days
 from .settling.instant import Instant as Instant, noted
 from .settling.moving import after as after, crossings, finishes_at
 from .settling.tables import settled_by
@@ -189,7 +188,7 @@ class Loop:
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
         filled = frozenset(s for u in running for s, _ in u.makes)
         of = running, workers, held, room_now(town, workers)
-        day = partial(a_day, town, of, settled_by)
+        day = Days(town, of, settled_by)
         at = Instant(town, settled_by(of), caps, wants, fed_lacks(town), full, filled, workers, on_owed(workers), day, self.unread)
         self._passes(at)
         return at
