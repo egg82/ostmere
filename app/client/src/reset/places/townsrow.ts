@@ -8,6 +8,7 @@ import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { shortBy } from "../work/facts";
 import { priceOf } from "../work/tile";
+import { hurtNow } from "../party/hurt";
 
 export type Person = View["people"][number];
 export type Day = View["days"][number];
@@ -102,9 +103,11 @@ export class TownsTile {
     const own = onOwn ? day : undefined;
     const { ctx } = this, mix = own && own.job === null && !noMixOn(own) ? mixOf(view, own) : undefined;
     const split = mix?.parts.map((x) => x.share) ?? [], still = own && mix ? stalled(ctx, view, own, mix.parts) : [];
-    fill(this.main, [p.name, p.face, p.stands_idle, split, still, mix?.retired?.id], () => {
-      const nodes: Node[] = [face(ctx.art, this.id, p.face, p.name, p.stands_idle), el("span", "person-name", p.name)];
-      if (p.stands_idle) nodes.push(el("span", "person-idle", ctx.word("idle")));
+    const hurt = hurtNow(ctx, view, p.person), idle = p.stands_idle && hurt === null;
+    fill(this.main, [p.name, p.face, idle, hurt, split, still, mix?.retired?.id], () => {
+      const nodes: Node[] = [face(ctx.art, this.id, p.face, p.name, idle), el("span", "person-name", p.name)];
+      if (hurt !== null) nodes.push(el("span", "hurt-until", hurt));
+      if (idle) nodes.push(el("span", "person-idle", ctx.word("idle")));
       if (split.length > 0) {
         const at = el("span", mix?.retired ? "person-mix stopped" : "person-mix");
         at.append(splitBar(split, still));
