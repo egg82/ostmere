@@ -24,7 +24,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `open`, `works`, `source` |
 | `abilities.jsonl` | one person's bent for some kinds of work, for the whole game and beside the stretches' folders | `person`, `cant`, `slow`, `good`, `when` |
 | `needs.jsonl` | one thing that everybody in town needs, for the whole game and beside the stretches' folders | `id`, `on`, `met_by`, `source` |
-| `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
+| `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art`, `small_view` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `beside`, `page`, `leads`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture`, `reached`, `became` |
 | `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `seats`, `art` |
@@ -456,6 +456,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `shown_as` on a rate is the name of its row where a store's rate is opened up: exactly one of `{"card"}` (its label), `{"person"}` (their name) and `{"word"}`, an id of the kind `cause` in `ui-words.jsonl`. Rates of one store with the same `shown_as` are one row, with their sum.
   It is on every rate `on` a `store`, or a `need` or `yield` of one, that is `per` `hour`, `day`, `night` or `week`, and on one with `"draws": "new"`, which takes what comes into its store as it comes, until it has had its amount, and leaves alone what was there. It is on no other. A rate that is `per: used` has no row: it changes the row of what uses or makes the thing. An item that `comes_by` a `claim` is no store, a need counted in `measures` is met by a working and not from a store, and a `times` or `divide` has no row but changes the ones it acts on.
   A `cause` has to be true of every rate that uses it.
+- `small_view` on a scene record at the spot `whole` lets it into the town's small view too, and is written only once somebody has looked at it there. Without it, such a record is drawn in the full view alone.
 - `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds, with the stretch before the name where two have it: `i-1/camp_fire`.
 - `instead_of` on a rate that is a `need` lists the stores it spares: what is there of its own store, up to its amount, is taken first, one for one, and only the rest comes out of those. Where two hold for one need, the one that would cover all of it goes before the one with a set number.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
