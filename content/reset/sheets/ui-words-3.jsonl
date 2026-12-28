@@ -271,9 +271,9 @@
 {"id": "own_mix", "kind": "button", "text": "A mix of their own", "where": "the sheet of a person, among the places they can be", "serves": "SC41 SC72", "from": "new"}
 {"id": "new_town_mix", "kind": "button", "text": "A new town mix", "where": "the sheet of a person, among the places they can be", "serves": "SC41 SC72", "from": "new"}
 {"id": "who_is_on", "kind": "heading", "text": "Who's on it", "where": "a town mix's page, over the tiles of everybody the player can move", "serves": "SC41 SC72", "from": "new"}
-{"id": "does_slower", "kind": "state", "text": "{job} {n}% slower", "where": "the sheet of a person, under a mix with a job they do slower", "serves": "SC41 SC72", "from": "new"}
-{"id": "does_faster", "kind": "state", "text": "{job} {n}% faster", "where": "the sheet of a person, under a mix with a job they do faster", "serves": "SC41 SC72", "from": "new"}
-{"id": "does_not", "kind": "state", "text": "can't {job}", "where": "the sheet of a person, under a mix with a job they can't do", "serves": "SC41 SC72", "from": "new"}
+{"id": "does_slower", "kind": "state", "text": "{n}% slower: {jobs}", "where": "the page of a person, under a mix with jobs they do slower; {jobs} is their names, four at most", "serves": "SC41 SC72", "from": "new"}
+{"id": "does_faster", "kind": "state", "text": "{n}% faster: {jobs}", "where": "the page of a person, under a mix with jobs they do faster; {jobs} is their names, four at most", "serves": "SC41 SC72", "from": "new"}
+{"id": "does_not", "kind": "state", "text": "Can't do: {jobs}", "where": "the page of a person, under a mix with jobs they can't do; {jobs} is their names, four at most", "serves": "SC41 SC72", "from": "new"}
 {"id": "who_more", "kind": "state", "text": "+{n}", "where": "the last tile of a group with more people than its row holds", "serves": "SC41 SC72", "from": "new"}
 {"id": "retired_heir", "kind": "state", "text": "{card} is over, so this mix has stopped. {new} takes its place.", "where": "a mix that has stopped, in the mix bar and the editor, where another job takes the old one's place", "serves": "SC43", "from": "new"}
 {"id": "stopped_edit", "kind": "state", "text": "{card} is over, so your mix has stopped. Open Edit.", "where": "the strip, the first time a mix of the player's stops: the first step", "serves": "SC43", "from": "new"}
