@@ -38,7 +38,7 @@ class Odds:
 
 def built(effect: Effect) -> bool:
     """A rate on odds that acts. The rest wait in economy/owners.py."""
-    return WORST in effect.reaches or effect.each == (MARKED,) or _betters(effect) or _theirs(effect) or _named(effect)
+    return WORST in effect.reaches or effect.each == (MARKED,) or _betters(effect) or _theirs(effect) or _alone(effect) or _named(effect)
 
 
 def _betters(effect: Effect) -> bool:
@@ -48,11 +48,16 @@ def _betters(effect: Effect) -> bool:
 
 
 def _theirs(effect: Effect) -> bool:
-    """Points onto the good outcome of the cards it is within, where a townsperson it names is in them (ii-3/r_davy_odds). Not the
-    player's: whether that wants the player alone, no field says yet (ii-7/r_dog_guard)."""
+    """Points onto the good outcome of the cards it is within, where a townsperson it names is in them (ii-3/r_davy_odds)."""
     named = all(isinstance(t, PersonTarget) and t.person != PLAYER for t in effect.reaches)
     cards = bool(effect.within) and all(isinstance(t, CardTarget) for t in effect.within)
     return effect.op is Do.ADD and effect.unit == "percent_points" and not effect.each and named and cards
+
+
+def _alone(effect: Effect) -> bool:
+    """Points onto the good outcome of the cards it is within while the player is the only one of the party (ii-7/r_dog_guard)."""
+    alone = effect.scope == "walk_alone" and effect.reaches == (PersonTarget(PLAYER),)
+    return effect.op is Do.ADD and effect.unit == "percent_points" and not effect.each and alone
 
 
 def _named(effect: Effect) -> bool:
@@ -148,7 +153,8 @@ def _points(town: Town, card: Card, party: tuple[PersonId, ...], rates: list[Eff
         if WORST not in effect.reaches and isinstance(effect.amount, Fraction):
             if effect.each == (MARKED,):
                 out += effect.amount * marked
-            elif CardTarget(card.id) in effect.reaches or _theirs(effect) and _in_it(town, card, party, effect):
+            elif (CardTarget(card.id) in effect.reaches or _theirs(effect) and _in_it(town, card, party, effect)
+                  or _alone(effect) and party == (PLAYER,) and CardTarget(card.id) in effect.within):
                 out += effect.amount
             elif _named(effect) and any(town.facts.value((Fact.STATE, t.state)) in party for t in effect.reaches if isinstance(t, StateTarget)):
                 out -= effect.amount
