@@ -278,7 +278,7 @@
 {"id": "stopped_edit", "kind": "state", "text": "{card} is over, so your mix has stopped. Open Edit.", "where": "the strip, the first time a mix of the player's stops: the first step", "serves": "SC43", "from": "new"}
 {"id": "stopped_add", "kind": "state", "text": "Add {new}, and take {card} out.", "where": "the editor, the first time a mix stops: the second step", "serves": "SC43", "from": "new"}
 {"id": "stopped_save", "kind": "state", "text": "Save, and the mix runs again.", "where": "the editor, the first time a mix stops: the last step", "serves": "SC43", "from": "new"}
-{"id": "ran_out", "kind": "state", "text": "Nothing left for: {card}. The rest of your mix has its time.", "where": "the strip, once, when a job in the player's mix has used up what it lived on", "serves": "SC43", "from": "new"}
+{"id": "ran_out", "kind": "state", "text": "Nothing left for: {card}. The rest of your mix has its time.", "where": "the strip, once, when a job in the player's mix has used up what it lived on; at the next visit it is gone", "serves": "SC43", "from": "new"}
 {"id": "hands_busy", "kind": "state", "text": "Your hands are busy until this bar is full: {card}", "where": "an everyday job's card, opened by a tap while the player's own hands are on another job and Next can't take the tap", "serves": "SC23", "from": "new"}
 {"id": "picked_next", "kind": "state", "text": "It goes to the top of Next, and starts as soon as you have what it takes.", "where": "an answer that picks a job", "serves": "SC81", "from": "new"}
 {"id": "picked_hours", "kind": "state", "text": "It goes to the top of Next.", "where": "an answer that costs hours of the player's work and picks no job", "serves": "SC81", "from": "new"}
@@ -288,7 +288,7 @@
 {"id": "laid_by", "kind": "state", "text": "Goes into: {card}", "where": "an everyday job's tile whose store is full, while what it brings is laid by for a job that has started", "serves": "SC24", "from": "new"}
 {"id": "rule_need_over", "kind": "state", "text": "You don't have to watch for this any more.", "where": "a greyed rule whose need has ended, under what it runs", "serves": "SC75", "from": "new"}
 {"id": "rule_job_over", "kind": "state", "text": "This job is over.", "where": "a greyed rule whose job has ended, under what it runs", "serves": "SC75", "from": "new"}
-{"id": "ran_out_all", "kind": "state", "text": "Nothing left for: {card}. Your mix has nothing to do now.", "where": "the strip, once, as ran_out, when nothing else in the mix can take the time", "serves": "SC43", "from": "new"}
+{"id": "ran_out_all", "kind": "state", "text": "Nothing left for: {card}. Your mix has nothing to do now.", "where": "the strip, once, as ran_out, when nothing else in the mix can take the time; at the next visit it is gone", "serves": "SC43", "from": "new"}
 {"id": "rule_store_over", "kind": "state", "text": "This store is gone.", "where": "a greyed rule that waited on a store that has ended, under what it runs", "serves": "SC75", "from": "new"}
 {"id": "need_why", "kind": "heading", "text": "Why", "where": "an opened need, over what brought it on", "serves": "SC83", "from": "new"}
 {"id": "need_helps", "kind": "heading", "text": "What helps", "where": "an opened need, over the jobs that end it", "serves": "SC83", "from": "new"}
