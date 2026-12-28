@@ -23,7 +23,6 @@ from ....economy.shares import NONE
 from ....economy.state import Day, Economy, TapRule
 from ....economy.stores import Town, amount_in, cap, put
 from ....engine.core.ids import CardId, StoreId
-from ..desk import Desk
 
 Hands = tuple[CardId | None, object]
 """The job in hand and the mix that runs."""
