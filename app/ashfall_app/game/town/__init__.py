@@ -7,7 +7,7 @@ from ...design.conditions import ALWAYS, Case, Facts
 from ...design.evaluate import first
 from ...design.ids import PLAYER, PersonId, PlaceId
 from ...design.records import Screen, Stretch
-from ...design.sides import cases, point, words
+from ...design.sides import TOWN, cases, point, words
 from ...economy.plan import NIGHTFALL
 from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
@@ -105,8 +105,9 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     heard = staged.heard if staged else ()
     table = at_table(catalogue, facts, staged, spots)
     sitting = {f.person for f in table}
+    gone = set(now.away).difference(now.scene) if name in TOWN else set[PersonId]()
     everyone = {p: got for p, got in standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work).items()
-                if p not in heard and p not in sitting}
+                if p not in heard and p not in sitting and p not in gone}
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
