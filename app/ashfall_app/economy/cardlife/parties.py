@@ -15,7 +15,7 @@ from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ..cards import base, leaves_out, set_now, state_of
-from ..skills.tops import slowed
+from ..skills.tops import paced
 from ..stages import goes_again, only_read, price
 from ..state import Economy, Trip
 from ..stores import Town, acts, number_of
@@ -225,7 +225,7 @@ def repaced(town: Town) -> Economy:
     for name, state in town.economy.cards.items():
         if state.trip is None or state.ends is None or state.held or state.work is None:
             continue
-        pace = int(slowed(town.plan.catalogue.cards[name], town.facts, town.plan.catalogue.effects) * RATE_SCALE)
+        pace = int(paced(town.plan.catalogue.cards[name], town.facts, town.plan.paced) * RATE_SCALE)
         was = state.work.rate or RATE_SCALE
         if pace != was:
             ends = town.economy.time + math.ceil(Fraction((state.ends - town.economy.time) * was, pace))

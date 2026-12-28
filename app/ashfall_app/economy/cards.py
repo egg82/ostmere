@@ -232,7 +232,7 @@ def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple
     for card, state in town.economy.cards.items():
         if state.work is not None and state.ends is None and not state.held and is_open(town, town.plan.catalogue.cards[card]):
             whole = work_of(town, town.plan.catalogue.cards[card])
-            quicker = faster(town.plan.catalogue.cards[card], town.facts, town.economy.skills, town.plan.catalogue.effects)
+            quicker = faster(town.plan.catalogue.cards[card], town.facts, town.economy.skills, town.plan.catalogue.effects, town.plan.paced)
             out[card] = (Fraction(1) if by_level(town.plan.catalogue.cards[card]) else hands.get(card, Fraction(0))) * quicker, max(0, whole - state.work.start_value)
     return out
 

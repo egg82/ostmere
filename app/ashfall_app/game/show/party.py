@@ -10,7 +10,7 @@ from ...design.ids import PLAYER, PersonId
 from ...economy.cardlife import parties
 from ...economy.cardlife.odds import odds_now
 from ...economy.cards import asks, set_now, state_of
-from ...economy.skills.tops import slowed
+from ...economy.skills.tops import paced
 from ...economy.state import Trip
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
@@ -97,7 +97,7 @@ def _out(town: Town, card: Card, trip: Trip) -> int | None:
         if one is None:
             return None
         seconds += one
-    return math.ceil(seconds / slowed(card, town.facts, town.plan.catalogue.effects))
+    return math.ceil(seconds / paced(card, town.facts, town.plan.paced))
 
 
 def _names(d: Desk, got: Picked, card: Card, others: tuple[tuple[PersonId, Refusal | Odds | None], ...], unknown: set[PersonId]) -> Mapping[tuple[Named, str], str]:

@@ -19,7 +19,7 @@ from ..cards import base, goes_now, state_of
 from ..changes import price as price_of
 from ..hands.gives import an_hour
 from ..plan import plan_of
-from ..skills.tops import slowed
+from ..skills.tops import paced
 from ..stages import OWN_DAYS, own_days, price
 from ..stores import acts_now, amount_in, cap, cut, mouths
 from .asked import HOUR, TownAsked, amount, of, there
@@ -89,7 +89,7 @@ def _now(town: TownNumbers, ref: Ref) -> Answer:
 
 def _out(town: TownNumbers, ref: Ref) -> Answer:
     card = town.card(ref)
-    return with_rates(town.at.town, card, base(card, town.facts)) / slowed(card, town.facts, town.at.town.plan.catalogue.effects) / HOUR
+    return with_rates(town.at.town, card, base(card, town.facts)) / paced(card, town.facts, town.at.town.plan.paced) / HOUR
 
 
 def _flats(town: TownNumbers, ref: Ref) -> Answer:

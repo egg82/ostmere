@@ -83,7 +83,7 @@ def round_by_hour(town: Town, card: Card) -> tuple[Mapping[StoreId, int], Mappin
     if not (round_hh := first(card.work_hh, town.facts.holds)):
         return None
     hands = hour_on(town, card.id)
-    by = hands * faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects) / round_hh
+    by = hands * faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects, town.plan.paced) / round_hh
     made = {store: int(n * by) for store, n in makes(town, card).items()}
     for store, n in by_hand(e for e in town.plan.catalogue.by_hand.get(card.id, ()) if acts(town, e)):
         made[store] = made.get(store, 0) + int(n * hands * QUANTITY_SCALE)
