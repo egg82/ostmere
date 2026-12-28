@@ -29,8 +29,8 @@ def test_every_stretch_can_end(graph: Graph) -> None:
 def test_a_goal_line_leads_to_every_step(graph: Graph) -> None:
     """A step is a card without which a stretch can't end, or such a question that is never left."""
     rows = raw()
-    led = {(at, lead.to.value, lead.id) for at, r in rows["lines"]
-           if at in STRETCHES and r["in"] == "goal" and (lead := line_leads(r, parse(r["when"])))}
+    led = {(at, lead.to.value, name) for at, r in rows["lines"]
+           if at in STRETCHES and r["in"] == "goal" and (lead := line_leads(r, parse(r["when"]))) for name in lead.ids}
     stays = {r["id"] for _, r in rows["offers"] if not r["left"]}
     steps, unled = 0, set[str]()
     for name, node in graph.nodes.items():

@@ -18,9 +18,10 @@ class OnScreen:
     there: Collection[tuple[LinkTo, str]]
 
     def led(self, lead: Lead | None) -> Beside | None:
-        if lead is None or (TO[lead.to], lead.id) not in self.there:
+        if lead is None:
             return None
-        return Beside(TO[lead.to], lead.id)
+        to = TO[lead.to]
+        return next((Beside(to, i) for i in lead.ids if (to, i) in self.there), None)
 
 
 NOWHERE = OnScreen(())

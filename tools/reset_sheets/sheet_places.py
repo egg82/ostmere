@@ -1,7 +1,7 @@
 """Check where everybody and everything stands: the spots, what somebody goes with, and a page's name and picture."""
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Collection, Iterator
 from itertools import pairwise
 from pathlib import Path
 
@@ -66,9 +66,15 @@ def _leads(sheet: Sheet, places: set[str], names: Names) -> Iterator[str]:
     known = {"place": places, "card": names.by["stage"], "offer": names.by["open"], "tab": {"map"}}
     for r in (*sheet["lines"], *sheet["screen"]):
         to: Record | None = r.get("leads")
-        if to is not None and (len(to) != 1 or any(k not in known or v not in known[k] for k, v in to.items())):
+        if to is not None and (len(to) != 1 or any(k not in known or not _named(k, v, known[k]) for k, v in to.items())):
             yield f"{r['id']}: it can't lead to {to}"
     yield from (f"{r['id']}: no page called {r['page']}" for r in sheet["screen"] if "page" in r and r["page"].removeprefix("road:") not in places)
+
+
+def _named(kind: str, said: str | list[str], there: Collection[str]) -> bool:
+    """One name, or for cards a list of them: each is there."""
+    names = said if isinstance(said, list) else [said]
+    return bool(names) and (kind == "card" or not isinstance(said, list)) and all(n in there for n in names)
 
 
 def _stands(sheet: Sheet, spots: set[str], drawn: set[str], names: Names) -> Iterator[str]:

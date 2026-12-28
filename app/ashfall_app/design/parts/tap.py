@@ -23,4 +23,5 @@ class LeadTo(Enum):
 @dataclass(frozen=True)
 class Lead:
     to: LeadTo
-    id: str
+    ids: tuple[str, ...]
+    """One, or several cards: it leads to the first of them that is on screen."""
