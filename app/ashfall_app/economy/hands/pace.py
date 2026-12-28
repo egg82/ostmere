@@ -10,7 +10,9 @@ from ...design.conditions import Fact
 from ...design.effects import CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, SkillTarget, StateTarget, StoreTarget
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, EffectId, PersonId
+from ...engine.core.ids import SkillId
 from ..cardlife.hurts import in_bed
+from ..limits.kinds import paced_cards
 from ..needs.felt import pace, slowing
 from ..needs.town import at_pace, slower
 from ..placing import turns
@@ -116,17 +118,33 @@ def cannot(town: Town, who: PersonId, card: Card) -> bool:
     return of is not None and first(card.skill, town.facts.holds) in of.cant
 
 
+@once
+def of_a_skill(town: Town) -> Mapping[tuple[PersonId, SkillId], Fraction]:
+    """So many times the pace of an hour of one person, on the jobs of a skill: the rates on a skill that have that person for their scope."""
+    out = dict[tuple[PersonId, SkillId], Fraction]()
+    for effect in town.plan.catalogue.speeds:
+        if effect.op is Do.TIMES and isinstance(effect.amount, Fraction) and not effect.each and not effect.meant and not paced_cards(effect) and acts(town, effect):
+            for who in (t.person for t in effect.within if isinstance(t, PersonTarget)):
+                for skill in (t.skill for t in effect.reaches if isinstance(t, SkillTarget)):
+                    out[who, skill] = out.get((who, skill), WHOLE) * effect.amount
+    return out
+
+
 def skill_pace(town: Town, who: PersonId, card: Card) -> Fraction:
-    """What an hour of theirs on the card is worth beside the usual, by its skill. A rate that names them on the job stands in its place."""
-    of = abilities(town, who)
-    skill = first(card.skill, town.facts.holds) if of else None
-    if of is None or skill is None or skill not in of.slow and skill not in of.good:
+    """What an hour of theirs on the card is worth beside the usual, by its skill: by the rates on that skill of theirs, but on a
+    lesson, and by their ability at it. A rate that names them on the job stands in place of the ability."""
+    of, theirs = abilities(town, who), of_a_skill(town)
+    skill = first(card.skill, town.facts.holds) if of or theirs else None
+    if skill is None:
         return WHOLE
+    rated = WHOLE if card.lesson else theirs.get((who, skill), WHOLE)
+    if of is None or skill not in of.slow and skill not in of.good:
+        return rated
     job = {CardTarget(card.id), SkillTarget(skill), *(StoreTarget(store) for store, _ in (card.standing.makes if card.standing else ()))}
     named = (town.plan.catalogue.effects[rate] for rate in of.named)
     if any(job.intersection((*rate.reaches, *rate.within)) and acts(town, rate) for rate in named):
-        return WHOLE
-    return SLOWER if skill in of.slow else FASTER
+        return rated
+    return rated * (SLOWER if skill in of.slow else FASTER)
 
 
 def player_pace(town: Town) -> Fraction:
