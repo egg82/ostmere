@@ -56,7 +56,7 @@ def by_loads(rate: Fraction, now: int, there: int, top: int | None, least: int, 
             to, n = min(ready, default=(taking, None))
             held, full, out = _span(rate, past, at, to, held, top)
             at, fills = to, fills if fills is not None else full
-            if out is not None:
+            if out is not None or loads and fills is not None and rate >= 0 and not load:   # once full, nothing but a cart runs it out
                 return fills, out
             if n is None:
                 break
