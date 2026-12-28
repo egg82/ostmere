@@ -8,7 +8,7 @@ from ...design.conditions import ALWAYS, Case, Cases, Facts
 from ...design.evaluate import first
 from ...design.ids import PersonId, StateId
 from ...design.records import Company, Screen
-from ...design.sides import TOWN, listed, parts, point, told, words
+from ...design.sides import TOWN, listed, parts, point, seats_of, told, words
 from ..drawn import FigureView, Layer
 
 
@@ -60,11 +60,6 @@ def moved(spot: str, instead: Mapping[str, Cases[str]], facts: Facts) -> str:
     """Where somebody who would be at `spot` goes (`instead` on a spot), the new spot's own read too. The sheets' chains end."""
     to = first(instead.get(spot, ()), facts.holds)
     return spot if to is None else moved(to, instead, facts)
-
-
-def _seats(spot: Screen) -> tuple[tuple[int, int], ...]:
-    (x, y), (dx, dy) = point(spot.fields["at"]), point(spot.fields.get("row"))
-    return tuple((x + n * dx, y + n * dy) for n in range(int(str(spot.fields["holds"]))))
 
 
 def states_of(rows: Sequence[Screen]) -> States:
@@ -213,7 +208,7 @@ def across(there: Mapping[PersonId, Stand], first_row: Screen, second_row: Scree
     that the last is across from the first. They take every other place where both rows have room for that. The row nearer to us
     has its back to us."""
     half, order = (len(there) + 1) // 2, [*there]
-    rows = _seats(first_row), _seats(second_row)
+    rows = seats_of(first_row.fields), seats_of(second_row.fields)
     apart = 2 if all(2 * half - 1 <= len(row) for row in rows) else 1
     poses = ("sitting", "sitting_back") if rows[0][0][1] < rows[1][0][1] else ("sitting_back", "sitting")
     return tuple(FigureView(person, there[person].piece, pose, *row[n * apart])
@@ -225,7 +220,7 @@ def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Colle
     """Whoever is in the scene is seated first, then those not at work there, then those at work, each in the order given. A
     seat is taken once, so a row counted from another's other end gets what that one has left. `after` take what is left, in
     their order. `table` have their places before anybody."""
-    places = {spot.id: _seats(spot) for spot in spots if spot.fields["picture"] == picture}
+    places = {spot.id: seats_of(spot.fields) for spot in spots if spot.fields["picture"] == picture}
     taken = {(f.x, f.y) for f in table}
     figures = [*table]
     unseated: list[tuple[PersonId, str]] = []

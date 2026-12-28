@@ -19,6 +19,10 @@ def _is_tuple(value: object) -> TypeGuard[tuple[object, ...]]:
     return isinstance(value, tuple)
 
 
+def _is_list(value: object) -> TypeGuard[list[object]]:
+    return isinstance(value, list)
+
+
 def _is_case(value: object) -> TypeGuard[Case[str]]:
     return isinstance(value, Case)
 
@@ -50,8 +54,17 @@ def cases(value: object) -> Cases[object]:
 
 def point(value: object) -> tuple[int, int]:
     """A pair of pixels; none is no movement."""
-    across, down = (int(str(n)) for n in listed(value) or (0, 0))
+    across, down = (int(str(n)) for n in (value if _is_list(value) else listed(value)) or (0, 0))
     return across, down
+
+
+def seats_of(spot: Mapping[str, object]) -> tuple[tuple[int, int], ...]:
+    """Where each person a spot `holds` has their feet, from `at` along its `row`. With `rows`, after `of` places the next row
+    starts `step` under the first."""
+    rows, holds = parts(spot.get("rows")), int(str(spot["holds"]))
+    of = int(str(rows.get("of", holds)))
+    (x, y), (dx, dy), (sx, sy) = point(spot.get("at")), point(spot.get("row")), point(rows.get("step"))
+    return tuple((x + n % of * dx + n // of * sx, y + n % of * dy + n // of * sy) for n in range(holds))
 
 
 def told(record: Screen, side: str, field: str) -> tuple[str | None, Cases[str | None]]:
