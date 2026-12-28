@@ -5286,6 +5286,10 @@
     "text": "New town mix"
    },
    {
+    "word": "town_nobody",
+    "text": "Nobody is on it yet."
+   },
+   {
     "word": "heading/own_mixes",
     "text": "Not on the town's mix"
    },

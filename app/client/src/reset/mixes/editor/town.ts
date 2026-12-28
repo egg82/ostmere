@@ -44,6 +44,8 @@ export interface TownPart {
   /** There is a move to take back on this one. */
   moved(owner: string): boolean;
   takeBack(owner: string): void;
+  /** Save was pressed with nobody switched on: the tiles come into sight and say so. */
+  nobody(): void;
   /** The moves to take back are dropped. */
   forget(): void;
 }
@@ -80,11 +82,13 @@ function newcomer(ctx: ScreenContext) {
  *  that isn't made yet, where a press moves nobody. */
 export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void) => Promise<void>, pick?: (people: string[]) => void): TownPart {
   const node = el("section", "mt-who"), title = el("h2", "part-title"), list = el("ul", "could-go-list");
+  const none = el("p", "refused");
+  none.setAttribute("role", "status");
   const back = new Map<string, Move[]>();
   let now: { view: View; day: Day } | null = null;
   let tiles = new Map<string, ReturnType<typeof personTile>>();
   const one = newcomer(ctx);
-  node.append(title, list, one.node);
+  node.append(title, none, list, one.node);
 
   const waiting: { id: string; owner: string }[] = [];
 
@@ -131,6 +135,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
       const alone = one.draw(view, day ? undefined : open);
       node.hidden = day === null && !alone;
       title.hidden = list.hidden = day === null;
+      if (day?.owner !== NEW_TOWN || day.person_ids.length > 0 || !open?.parts.length) setText(none, "");
       if (!day) return;
       const parts = open?.parts ?? savedParts(view, day.running ?? day.active);
       now = { view, day };
@@ -153,6 +158,10 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
     takeBack: (owner) => {
       const move = back.get(owner)?.at(-1);
       if (move) void send(move, () => { back.get(owner)!.pop(); });
+    },
+    nobody: () => {
+      setText(none, ctx.word("town_nobody"));
+      node.scrollIntoView({ block: "start" });
     },
     forget: () => { back.clear(); },
   };
