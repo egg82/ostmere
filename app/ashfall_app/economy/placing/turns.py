@@ -70,6 +70,6 @@ def resting(town: Town) -> frozenset[PersonId]:
         if state is None or not under_way(state):
             continue
         for crew, ends in had(town, town.plan.catalogue.cards[name]).items():
-            if ends == state.ends:
+            if ends is not None and ends == state.ends:
                 out |= set(Crews(town).on.get(crew, ()))
     return frozenset(out)
