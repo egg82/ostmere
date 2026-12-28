@@ -120,6 +120,17 @@ class Group:
 
 
 @dataclass(frozen=True)
+class BentView:
+    """A job that somebody can't do, or does slower or faster than usual (SC41)."""
+
+    card: CardId
+    percent: int | None
+    """Faster than usual by this much, slower where it is under 0. None: they can't do it."""
+    unset: tuple[CrewId, ...]
+    """Where they can be put and it is worked by the part of the day that nothing is set for."""
+
+
+@dataclass(frozen=True)
 class PersonView:
     """Somebody the player has met (SC60, SC72)."""
 
@@ -146,6 +157,8 @@ class PersonView:
     """Why the player can't move them, in their crew's words (SC41). None: they can be moved, or the sheets don't say."""
     job_name: str | None = None
     """What `doing` says they are doing, without their name: their sheet has that over it (SC72)."""
+    bent: tuple[BentView, ...] = ()
+    """For somebody who can be moved."""
 
 
 @dataclass(frozen=True)

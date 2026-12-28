@@ -9,7 +9,7 @@ from ..cardlife.hurts import in_bed
 from ..hands.people import Folk
 from ..measures import At
 from ..settling.spans import moved, reaches
-from ..shares import NONE, Table
+from ..shares import NONE, WHOLE, Table
 from ..stores import Town
 from .town import LEFT, RESTED, has_left, worked_out
 
@@ -49,15 +49,18 @@ def _counted(town: Town) -> tuple[PersonId, ...]:
 
 
 def _rate(at: At, need: TownNeed, on: WorkedOut) -> Fraction:
-    """The part of it that comes back in an hour, below 0 for what is worked. An hour that gives some back is none of work."""
+    """The part of it that comes back in an hour, below 0 for what is worked. An hour that gives some back is none of work. It is of time:
+    somebody slow or good at a card tires no less or more by an hour of it."""
     town, table, there, by = at.town, at.table, _counted(at.town), NONE
     for worker in at.workers:   # hours that are owed on no card
         by -= sum((part.of_day for part in worker.claims if part.card is None), NONE) * sum((n for who, n in worker.people if who in there), NONE)
+    paces = {(who, card): pace for worker in at.workers for who, _ in worker.people for card, pace in worker.paces.items()}
     for who in there:
         for card, hands in table.each.get(who, {}).items():
             work = town.plan.catalogue.cards[card].standing
             meets = work.meets if work and work.meets and work.meets.need == need.id else None
-            by += hands * _gives(town, table, meets) if meets else -hands
+            hours = hands / paces.get((who, card), WHOLE)
+            by += hours * _gives(town, table, meets) if meets else -hours
     return by / (on.hours * len(there)) if there else NONE
 
 

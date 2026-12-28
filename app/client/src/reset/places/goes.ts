@@ -1,6 +1,7 @@
 // The places somebody can be, moved to at a press (SC72): the town mixes, the crews and a mix of their own, with what takes the last
 // move back, why somebody can't be moved, and their pin.
 import { el, only, setText } from "../../ui/dom";
+import { bentSaid, drawBent, savedParts } from "../mixes/bent";
 import { newTown } from "../mixes/editor/town";
 import type { Action } from "../shell/actions";
 import { partOpen } from "../shell/parts";
@@ -83,7 +84,8 @@ export class Places {
     ];
     if (day) places.push({ id: "own_mix", name: this.ctx.word("own_mix"), press: own ? null : () => { if (day.person !== null) void this.send(move(day.owner), back); else this.ownMix(day, back); } });
     const now = this.ctx.word("now"), keep = held(this.list);
-    fill(this.list, [p.person, now, this.doing.busy, places.map((to) => [to.id, to.name, to.press === null]), back], () => places.map((to) => {
+    const bent = places.map((to) => this.bentAt(view, p, day, own, to.id));
+    fill(this.list, [p.person, now, this.doing.busy, places.map((to) => [to.id, to.name, to.press === null]), bent, back], () => places.map((to, i) => {
       const li = el("li"), tile = el(to.press ? "button" : "div", to.press ? "quiet-button person-place" : "person-place theirs", to.name);
       tile.dataset["place"] = to.id;
       if (to.press) {
@@ -98,10 +100,19 @@ export class Places {
         tile.setAttribute("aria-current", "true");
         tile.append(" ", el("span", "person-now", now));
       }
+      if (bent[i]!.length > 0) tile.append(drawBent(el("span", "bent"), bent[i]!));
       li.append(tile);
       return li;
     }));
     keep?.(this.list);
+  }
+
+  /** What differs for them of the jobs at the place `to`. A new town mix has no jobs yet, and nor has a mix of theirs that isn't made. */
+  private bentAt(view: View, p: Person, day: Day | undefined, own: boolean, to: string): string[] {
+    if (to === "new_town_mix") return [];
+    const at = to === "own_mix" ? day! : view.days.find((d) => d.owner === to);
+    const mix = to !== "own_mix" || own ? at?.running ?? at?.active : at?.active ?? at?.own_mix;
+    return to === "own_mix" && mix == null ? [] : bentSaid(this.ctx, view, p, at?.owner ?? to, savedParts(view, mix));
   }
 
   /** The mix of theirs, or with none yet the editor on a new one: left without saving, nobody has moved. */

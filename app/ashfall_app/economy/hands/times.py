@@ -21,7 +21,7 @@ from ..stages import runs_by_tap, takes_hands
 from ..state import Day, Economy, QueuedRun
 from ..stores import Town
 from .line_runs import Each, bar_now, by_sheet, left, length, put_in, rate_of, rest_of, running, whole
-from .pace import fit
+from .pace import fit, skill_pace
 from .people import Folk
 
 WORKED = "worked:"
@@ -133,7 +133,7 @@ def _by_tap(town: Town) -> Callable[[Card], Fraction]:
     def pace(card: Card) -> Fraction:
         if PLAYER in folk.away:
             return NONE
-        hands = able * (WHOLE - sum((part.of_day for part in claims if part.card != card.id), NONE))
+        hands = able * (WHOLE - sum((part.of_day for part in claims if part.card != card.id), NONE)) * skill_pace(free, PLAYER, card)
         return hands * faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
 
     return pace

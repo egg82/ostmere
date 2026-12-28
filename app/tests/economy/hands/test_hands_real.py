@@ -10,6 +10,7 @@ from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId
+from ashfall_app.economy.hands.pace import skill_pace
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.limits.rooms import room_now
@@ -40,7 +41,7 @@ def test_nothing_reads_the_readers_number_of_hands() -> None:
 def test_everybody_in_town_gives_their_whole_day_and_the_player_what_they_set(made: Catalogue) -> None:
     at = town(made, "cut_wood", "cook_pot").now()
     others = [who for who in in_town(at.town) if who != PLAYER]
-    assert others and all(sum(at.table.each[who].values()) == 1 for who in others)
+    assert others and all(sum(n / skill_pace(at.town, who, made.cards[c]) for c, n in at.table.each[who].items()) == 1 for who in others)
     assert at.table.each[PLAYER] == {"cut_wood": Fraction(1, 2), "cook_pot": Fraction(1, 2)}
 
 
