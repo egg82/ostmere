@@ -58,7 +58,7 @@ def test_then_where_the_player_is_drawn_and_otherwise_nowhere() -> None:
 
 
 def test_the_save_says_who_is_named_what_runs_and_what_was_built() -> None:
-    made = small(cards=(replace(card("hut"), stages=1), replace(card("shed"), stages=1), card("dig"), card("gone")),
+    made = small(cards=(replace(card("hut"), stages=1), replace(card("shed"), stages=1), card("dig"), replace(card("gone"), crosses=True)),
                  questions=(replace(question("first"), who=names("ann")), replace(question("later"), who=names("bob"))))
     story: Story = replace(begin(made), asked={OfferId("first"): Asked(Since(1, 1)), OfferId("later"): Asked(Since(2, 2))},
                            since={"hut": Since(5, 5), "shed": Since(3, 3)})
