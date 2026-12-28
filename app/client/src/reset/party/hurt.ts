@@ -13,7 +13,8 @@ export function hurtNow(ctx: ScreenContext, view: View, person: string): string 
 
 /** Nobody whose day it is is up, so nothing in it is "on now". */
 export function dayHurt(ctx: ScreenContext, view: View, day: View["days"][number]): boolean {
-  const whose = day.owner === view.days[0]?.owner ? ["player"] : day.person_ids;
+  const one = day.person ?? (day.kind === "person" ? day.owner : null);
+  const whose = day.owner === view.days[0]?.owner ? ["player"] : one !== null ? [one] : day.person_ids;
   return whose.length > 0 && whose.every((p) => hurtNow(ctx, view, p) !== null);
 }
 
