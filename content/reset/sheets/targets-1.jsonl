@@ -342,6 +342,7 @@
 {"field": "of", "phrase": "gallery", "kind": "consumer", "ids": ["game:gallery"]}
 {"field": "of", "phrase": "gate_by", "kind": "state", "ids": ["gate_by"]}
 {"field": "of", "phrase": "gate_lamps", "kind": "consumer", "ids": ["game:gate_lamps"]}
+{"field": "of", "phrase": "gate_now", "kind": "state", "ids": ["gate_now"]}
 {"field": "of", "phrase": "giles", "kind": "person", "ids": ["giles"]}
 {"field": "of", "phrase": "glass_lamp", "kind": "state", "ids": ["glass_lamp"]}
 {"field": "of", "phrase": "great_cart", "kind": "state", "ids": ["great_cart"]}
