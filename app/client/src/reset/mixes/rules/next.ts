@@ -16,7 +16,7 @@ export function nextRow(ctx: ScreenContext): (seen: Shown, all: Entry[], rows: H
       return rows;
     }
     const other = all.findIndex((e) => e.rule.when?.kind === "otherwise");
-    const at = other < 0 ? rows.length : other;
+    const at = other < 0 ? rows.length : rows.length - all.length + other;   // counted from the end: otherwise is last
     return [...rows.slice(0, at), next, ...rows.slice(at)];
   };
 }

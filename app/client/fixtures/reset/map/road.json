@@ -4272,18 +4272,6 @@
     "text": "Jobs with one place"
    },
    {
-    "word": "order_own",
-    "text": "A rule for this job"
-   },
-   {
-    "word": "order_none",
-    "text": "Use the rule for every job"
-   },
-   {
-    "word": "order_none_waits",
-    "text": "No rule: you pick"
-   },
-   {
     "word": "order_who",
     "text": "Who goes"
    },

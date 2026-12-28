@@ -1,9 +1,9 @@
-// Parties' order and a card's settings while the page hasn't been told an answer (a finger is down, work/press.ts): the second tap
+// A card's settings while the page hasn't been told an answer (a finger is down, work/press.ts): the second tap
 // is made on that answer, so it isn't refused as stale and dropped. The server here refuses a count that isn't its own.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import type { FakeEl } from "../../fake-dom";
-import { openSheetOf, page, payload, pickerAt, wait, type Page } from "../page";
+import { openSheetOf, page, payload, wait, type Page } from "../page";
 
 type View = Wire["View"];
 type Body = Parameters<Page["server"]["act"]>[0];
@@ -25,23 +25,6 @@ async function start(first: View, id: string, apply: (view: View, action: Body["
   p.held.tellWhen = () => undefined;
   return { p, view: (): View => now };
 }
-
-const board = payload<Wire["Shown"]>("sending/board").view;
-const ordered: View = { ...board, party_order: [{ who: "hand", twice: false, me: "never", only_card: null }],
-  cards: board.cards.map((c) => (c.card === "c21" ? { ...c, one_place: true, every_job: true } : c)) };
-const o = await start(ordered, "c21", (view, action) => {
-  assert.ok(action.kind === "set_order");
-  return { ...view, party_order: action.picks.map(({ card, ...rest }) => ({ ...rest, only_card: card === null ? null : { id: card, name: card } as View["party_order"][number]["only_card"] })) };
-});
-const pick = async (part: string, value: string): Promise<void> => {
-  const { button, options } = pickerAt(o.p, `.order-${part}`);
-  button.click();
-  options.find((x) => x.getAttribute("data-value") === value)!.click();
-  await wait(10);
-};
-await pick("who", "rested");
-await pick("twice", "on");
-assert.deepEqual(o.view().party_order.map((r) => [r.who, r.twice]), [["rested", true]], "both are in");
 
 const settings = payload<Wire["Shown"]>("sending/settings").view;
 const s = await start(settings, "c27", (view, action) => {

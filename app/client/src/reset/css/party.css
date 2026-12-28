@@ -2,12 +2,6 @@
 .party-board { display: contents; }   /* so its foot stands at the foot of the screen for as long as any of the open card is on it */
 .party-board > * { margin-top: .35rem; }
 .party-board > .part-title { margin: 1.1rem 0 0; font-size: var(--t-story); color: var(--ink-hi); }
-.party-order { margin-top: 1.1rem; }
-.party-order > .part-title { margin: 0 0 .35rem; font-size: var(--t-story); color: var(--ink-hi); }
-.order-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: .6rem; margin-top: .4rem; }
-.order-row .pick-button { min-height: 2.75rem; padding: 0 .6rem; border: 0; border-radius: 2px; font: inherit; color: var(--ink-hi); background: var(--press); }
-.party-order > .order-own { margin-top: .6rem; }
-.party-order > .refused:empty { display: none; }
 .party-size { font-variant-numeric: tabular-nums; color: var(--ink-hi); }
 .could-go-list, .outcomes, .hurts, .setting-places { list-style: none; margin: 0; padding: 0; }
 .party-board > .could-go-list { margin: .6rem -1rem 0; border-top: 1px solid var(--rule); }

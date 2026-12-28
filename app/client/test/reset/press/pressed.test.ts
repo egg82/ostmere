@@ -21,6 +21,7 @@ base.roads = [{ road: "r1", name: "Road", raids: null, loses: [], guards: [], st
   settings: [{ setting: "t2", name: "Boats", at_place: null, option: "big", options: [{ option: "big", name: "Barges", effect: null }, { option: "small", name: "Skiffs", effect: null }], counts_from: null }] }];
 base.queued = [{ kind: "run", times: 1, before_rules: false, after_job: null, card: b.card, name: b.name, done_work: 0, left_s: null, work: 100, held: null, kept_stores: [], lacks: [] }];
 base.days[0]!.rules = [{ kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" }];
+base.party_order = { who: "hand", twice: false, me: "never" };
 
 const after = (change: Change, from: View = base): View => {
   const v = structuredClone(from);
@@ -121,7 +122,12 @@ const kinds: Record<Action["kind"], Case[]> = {
   name_town_mix: [refused({ kind: "name_town_mix", town_mix: null, name: null })],
   delete_town_mix: [refused({ kind: "delete_town_mix", town_mix: "town_2" })],
   new_town_mix: [refused({ kind: "new_town_mix", person_id: "p01", mix: "new-1", parts: [], name: null })],
-  set_order: [refused({ kind: "set_order", which: "chain", ids: [], picks: [] })],
+  set_order: [refused({ kind: "set_order", which: "chain", ids: [] })],
+  set_party_rule: [{
+    action: { kind: "set_party_rule", who: "best", twice: false, me: "never" },
+    same: [other],
+    differs: [(v) => { v.party_order = { who: "hand", twice: false, me: "any" }; }, (v) => { v.party_order = null; }],
+  }],
   split_store: [refused({ kind: "split_store", store: "s01", shares: [] })],
   feed_store: [{
     action: { kind: "feed_store", store: base.stores[0]!.store, order: [] },
