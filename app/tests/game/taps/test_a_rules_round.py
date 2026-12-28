@@ -1,13 +1,20 @@
 """A round or a step that a rule began runs to its end, and then the highest rule that holds has the hands (SC75)."""
+from dataclasses import replace
+
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import TapRule
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.economy.hands.mixes import runs
+from ashfall_app.economy.state import AmountMark, OnStore, ShareMark, TapRule
+from ashfall_app.economy.stores import cap, put
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.game.actions import SetRules
 from ashfall_app.game.api import advance, view
+from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
+from ashfall_app.game.show.desk import desk
 from tests.economy.small import HOUR
 from tests.game.taps.test_a_step import whole as whole
 from tests.game.taps.test_a_step import builds as builds
@@ -47,3 +54,18 @@ def test_the_tile_has_the_end_of_the_step_or_the_round_under_way(town: Save, mad
     assert tile.step_ends_at and tile.step_ends_at == step.economy.time + (seen(town, made, TRACK).tap_takes or 0) and other.step_ends_at is None
     assert tile.ready_at and tile.ready_at > tile.step_ends_at and round_.step_ends_at == round_.ready_at is not None
     assert hands(on(step, made, tile.step_ends_at - step.economy.time - 1)) == TRACK
+
+
+def test_a_round_that_its_rules_mark_cuts_off_ends_and_is_full_as_the_hands_leave(town: Save, made: Catalogue) -> None:
+    store = StoreId(made.cards[SNARES].standing.makes[0][0])
+    mark = OnStore(store, False, AmountMark(10 * ONE), ShareMark(10_000))
+    begun = on(did(town, made, SetRules(PLAYER, (TapRule(mark, SNARES),))), made, 100)
+    room = cap(desk(begun, made, Seam()).at.town, store)
+    stores = {**begun.economy.stores, store: put(room - ONE // 5, begun.economy.time)}
+    near = on(replace(begun, economy=replace(begun.economy, stores=stores)), made, 1)
+    tile = seen(near, made, SNARES)
+    assert tile.step_ends_at and tile.progress
+    left = tile.step_ends_at - near.economy.time
+    assert tile.ready_at == tile.step_ends_at and left < HOUR // 2
+    assert 0 <= tile.progress.whole_ms - tile.progress.done_ms - tile.progress.gain_ms * left < tile.progress.gain_ms
+    assert [runs(desk(on(near, made, after), made, Seam()).at.town, PLAYER).card for after in (left - 1, left)] == [SNARES, None]
