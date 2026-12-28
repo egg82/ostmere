@@ -11,7 +11,7 @@ from ..design.ids import StateId
 from ..engine.core.ids import CardId, StoreId
 from .again import left, returned, taken_over
 from .cardlife.away import let_go
-from .cardlife.hurts import hurt_now
+from .cardlife.hurts import hurt_now, rising
 from .cardlife.parties import lasts_now, leaves_now
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
 from .cardlife.rounds import GO_ON, Over as Over, unnoticed
@@ -293,4 +293,4 @@ class Loop:
 def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     ends = full_at(at.town, at.table.each)
-    return [*crossings(at), *coming(at.town.economy, at.town.plan.catalogue), *(() if ends is None else (ends,))]
+    return [*crossings(at), *coming(at.town.economy, at.town.plan.catalogue), *rising(at.town.economy), *(() if ends is None else (ends,))]

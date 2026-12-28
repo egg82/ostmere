@@ -5,7 +5,6 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.conditions import Atom, Fact, Name, Value
-from ...design.evaluate import first
 from ...design.facts import KeptFacts
 from ...design.ids import PLAYER, EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
@@ -13,6 +12,7 @@ from ...design.saying.words import words
 from ...design.scenes.landing import stage_name
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..cardlife.hurts import unhealed
 from ..hands.bar import bar_of
 from ..hands.hours import A_DAY
 from ..hands.people import Folk
@@ -22,6 +22,7 @@ from ..limits.pools import left_standing, pools, stands
 from ..limits.wood import fire_burn_night
 from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, days_of_oil, nights_of_oil, road_night
 from ..nights.jars import lamp_nights_left
+from ..settling.by_facts import people_in
 from ..settling.counts import LAMPS_BEFORE
 from ..stages import finished
 from ..state import CardState
@@ -85,8 +86,8 @@ def _sections(town: TownAsked, supposed: Mapping[Name, Value]) -> Fraction:
 def _people_ridge(town: TownAsked) -> Fraction:
     """Those in town at this moment (737). `in_town` always has the player, so where they are is asked of the roster too."""
     now = town.at.town
-    away, mine = Folk(now).away, town.catalogue.people.get(PLAYER, ())
-    return Fraction(sum(who not in away and (who != PLAYER or bool(first(mine, town.facts.holds))) for who in in_town(now)))
+    away, mine = Folk(now).away, PLAYER in people_in(town.catalogue, now.facts, now.economy.hurts)
+    return Fraction(sum(who not in away and (who != PLAYER or mine) for who in in_town(now)))
 
 
 def _day_left(town: TownAsked, second: bool) -> Fraction:
@@ -115,7 +116,7 @@ def _off_work(person: str) -> Callable[[TownAsked], Answer]:
     """Dawns until a hurt no longer keeps them off any work. Its days end at a dawn."""
     def days(town: TownAsked) -> Answer:
         economy = town.at.town.economy
-        ends = next((h.work_until for h in economy.hurts if h.person == person), None)
+        ends = next((h.work_until for h in economy.hurts if h.person == person and person in unhealed(economy)), None)
         if ends is None:
             raise NoNumber(f"{person} has no hurt")
         return Fraction(max(0, math.ceil(Fraction(ends - economy.time, DAY * HOUR))))

@@ -115,8 +115,22 @@ def test_loads_in_next_are_laid_while_the_player_is_gone(start: Save, made: Cata
     assert damp(waited) == damp(later(start, made, 2 * HOUR)) - 9 and on_wall(waited, made) == 0
     assert [entry.card for entry in waited.economy.orders.queue if isinstance(entry, QueuedTap | QueuedRun)] == ["cut_wood"]
     if in_bed:
-        up = later(replace(waited, economy=up_again(waited.economy)), made, 1)
+        town = Seam.town(waited.economy, made, facts_of(waited, made, Seam()))
+        up = later(replace(waited, economy=up_again(town)), made, 1)
         assert up.economy.days[PLAYER].tap == CardId("cut_wood")
+
+
+def test_hurt_by_a_state_alone_is_in_bed_a_day_and_no_longer(start: Save, made: Catalogue) -> None:
+    """With nobody looking in, and once: no other day is laid while the state still says hurt (1064)."""
+    said = replace(start, story=replace(start.story, states={**start.story.states, StateId("player_is"): "hurt"}))
+    asked = did(said, made, SetQueue((QueuedRun(CardId("cut_wood")),)))
+    night = later(asked, made, 23 * HOUR)
+    assert night.economy.orders.queue
+    after = later(holding(night, {DAMP: 0}), made, 2 * HOUR)   # the woods are full by then, with no hands of theirs
+    later_still = later(after, made, 24 * HOUR)
+    for save in (after, later_still):
+        assert [(hurt.since, hurt.up) for hurt in save.economy.hurts] == [(asked.economy.time, True)]
+    assert not after.economy.orders.queue and after.story.states[StateId("player_is")] == "hurt"
 
 
 def test_a_rule_lays_load_after_load_until_it_lets_go(start: Save, made: Catalogue) -> None:

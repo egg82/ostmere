@@ -262,7 +262,7 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
 def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:
     """What the economy has to tell the story before anything else moves: what a healed hurt ends, and a setting whose value isn't
     offered now, which falls to the first that is. The card says so until the player changes it (EN39)."""
-    economy, healed = mended(town.economy)
+    economy, healed = mended(town)
     sets = list(healed)
     for card in town.plan.settable:
         state = state_of(economy, card.id)

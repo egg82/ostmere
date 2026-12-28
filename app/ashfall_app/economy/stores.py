@@ -123,7 +123,7 @@ def mouths(town: Town) -> int:
         return 0
     fed = {who for card, state in town.economy.cards.items() if state.trip and card in town.plan.feeding for who in (*state.trip.people, *state.trip.along)}
     fed |= _fed_on_the_haul(town)
-    here = people_in(town.plan.catalogue, town.facts)
+    here = people_in(town.plan.catalogue, town.facts, town.economy.hurts)
     return sum(person not in fed for person in here) + (PLAYER in town.plan.catalogue.people and PLAYER not in here and PLAYER not in fed)
 
 
