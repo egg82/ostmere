@@ -23,9 +23,8 @@ from .by_share import lent
 from .claims import claim_of, going, step_to
 from .cut_in import begin, tap_it
 from ..needs import food_first
-from ..placing.on_crew import in_town
 from .days import credited, one_off, only
-from .heads import away, mix_jobs, tappable
+from .heads import away, gone, mix_jobs, tappable
 from .line_runs import bar_now, barless, begin_turns, can_begin, left, let_go, rest_of, running, tapped, untapped
 from .mixes import Runs, before_next, controlling, retired, rule_holds, runs
 from .pace import paced
@@ -189,10 +188,10 @@ def _next(town: Town) -> Economy:
 
 
 def _next_step(town: Town, head: QueuedHours) -> Economy:
-    """The next step of an answer's hours begins once the player is in, with their hands free."""
+    """The next step of an answer's hours begins once the player is back or up, with their hands free."""
     now = _without_own(town, before_next(town, town.economy.days.get(PLAYER, Day(None))))
     claim = claim_of(town.economy, head)
-    if now.mix is not None or now.card is not None or claim is None or PLAYER not in in_town(town):
+    if now.mix is not None or now.card is not None or claim is None or gone(town):
         return town.economy
     queue = tuple(replace(head, to=step_to(claim)) if e == head else e for e in town.economy.orders.queue)
     return _queued(town, queue).economy

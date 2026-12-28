@@ -4,7 +4,7 @@ import { el, setText } from "../../ui/dom";
 import { MoreCue } from "../../ui/morecue";
 import { itemsNeeded } from "../shell/amounts";
 import { lasting, span } from "../shell/clock";
-import { reasons } from "../shell/refusal";
+import { reasonOf, reasons } from "../shell/refusal";
 import type { ScreenContext } from "../shell/screen";
 import { amount, type Card } from "../work/facts";
 import type { Doing } from "../work/doing";
@@ -92,7 +92,9 @@ export class Foot {
     if (n > card.most) return `${ctx.word("party_full")}: ${ctx.word("amount", { n: String(n), cap: String(card.most) })}`;
     // between two goes of a card that goes by itself, the days are all that stops it (EN89)
     if (card.goes_at !== null && party?.blocked?.waits_for.join() === "days" && party.cannot_go.length === 0 && n >= card.least) return ctx.word("goes_in", { t: span(card.goes_at - ctx.now()) });
-    const said = party ? reasons(ctx, { ...party, cannot_go: keptNow(ctx, party) }) : [];
+    // the rows above say it by name of each one, so what is written for all of them stands here once
+    const why = party?.blocked ? reasonOf(ctx, party.blocked) : null;
+    const said = party ? reasons(ctx, { ...party, cannot_go: keptNow(ctx, party).filter((k) => k.because === null || k.because !== why) }) : [];
     if (said.length === 0 && n < card.least) return ctx.word("need_more_people", { n: String(card.least - n) });
     if (said.length > 0) return said.join(" ");
     // only where nothing else stands (SC27), which isn't known while the party is asked about

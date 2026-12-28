@@ -84,6 +84,9 @@ def test_a_page_that_has_not_opened_has_no_picture() -> None:
 def test_a_spot_holds_as_many_as_it_says_in_the_sheets_order() -> None:
     made = town([person(n, side("bed")) for n in ("cat", "ann", "bob")], SPOTS)
     assert where(made) == {"cat": (200, 200), "ann": (230, 200)}
+    second = spot("bed", 3, (200, 200)) | {"rows": {"of": 2, "step": [0, 28]}}
+    made = town([person(n, side("bed")) for n in ("cat", "ann", "bob")], [second])
+    assert where(made) == {"cat": (200, 200), "ann": (230, 200), "bob": (200, 228)}
 
 
 def test_whoever_is_in_the_scene_is_placed_first() -> None:

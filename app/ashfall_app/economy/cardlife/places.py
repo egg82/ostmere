@@ -1,13 +1,14 @@
 """How many a card takes, where a rate changes it (ii-7/r_way_alone, ii-7/r_way_party_more). The party, the picker and the
 odds all go by this number."""
 from ...design.cards import ByParty, Card
-from ...design.effects import CardTarget, Do, Effect, Measured, On, Per, StateTarget
+from ...design.effects import CardTarget, Do, Effect, Measured, On, Per, PersonTarget, StateTarget
 from ...design.evaluate import first
 from ...design.ids import PLAYER, PersonId
 from ...design.until_change.same import Same
 from ..stores import Town, acts
 
 _SEATS: Same[tuple[Effect, ...]] = Same()
+_ALONE: Same[tuple[Effect, ...]] = Same()
 
 
 def seats(effect: Effect) -> bool:
@@ -35,6 +36,14 @@ def barred(town: Town, card: Card, person: PersonId) -> bool:
     """A rate leaves no place beside the player, and this is somebody else."""
     none = any(e.op is Do.SET and e.amount == 0 for e in _acting(town, card))
     return person != PLAYER and none
+
+
+def one_or_the_player(town: Town, card: Card) -> bool:
+    """A rate leaves the player no place beside anybody (ii-7/r_dog_crew): on a card with more than one place they go alone or not at all."""
+    rates = _ALONE.of(town.plan.catalogue, lambda: tuple(e for e in town.plan.catalogue.effects.values()
+                                                         if e.on is On.CAP and e.unit == "places" and e.reaches == (PersonTarget(PLAYER),)))
+    at = CardTarget(card.id)
+    return any(e.op is Do.SET and e.amount == 0 and at in e.within and acts(town, e) for e in rates) and places_of(town, card) > 1
 
 
 def _acting(town: Town, card: Card) -> list[Effect]:

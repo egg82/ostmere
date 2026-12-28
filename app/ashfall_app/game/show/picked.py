@@ -5,10 +5,11 @@ from dataclasses import dataclass, replace
 from ...design.cards import ByParty, Card
 from ...design.ids import OPENING, PLAYER, PersonId, StateId
 from ...economy.cardlife import one_round, parties
+from ...economy.cardlife.hurts import in_bed
 from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of, waits
 from ...economy.hands.called import over
 from ...economy.hands.cut_in import busy_with, cuts_in, line_held
-from ...economy.hands.heads import mix_jobs
+from ...economy.hands.heads import away, mix_jobs
 from ...economy.hands.line_runs import can_begin, price_of
 from ...economy.cardlife.on_it import on_it
 from ...economy.limits.rooms import has_room
@@ -23,7 +24,8 @@ from ...engine.core.ids import CardId, LineKey, StoreId
 from ..actions import Refusal, Why
 from ..work import QueueRow
 
-WHY = {parties.Why.BUSY: Why.BUSY, parties.Why.LEFT_OUT: Why.LEFT_OUT, parties.Why.GONE: Why.GONE, parties.Why.HURT: Why.HURT}
+WHY = {parties.Why.BUSY: Why.BUSY, parties.Why.LEFT_OUT: Why.LEFT_OUT, parties.Why.GONE: Why.GONE, parties.Why.HURT: Why.HURT,
+       parties.Why.ALONE: Why.DOG_ALONE}
 
 
 @dataclass(frozen=True)
@@ -101,6 +103,8 @@ def lacks(town: Town, card: Card) -> Refusal | None:
         return None
     if later and (trip := out_on(town, PLAYER)):
         return Refusal(Why.BUSY, people=((PLAYER, trip),))
+    if later and away(town, card) and PLAYER in in_bed(town):
+        return Refusal(Why.HURT, line=LineKey("state:hurt_open"))
     if card.standing:
         return _line_lacks(town, card)
     if not others:
