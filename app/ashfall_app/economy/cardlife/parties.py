@@ -1,5 +1,5 @@
 """Who goes out on a card, who can't and why, and how long they are gone (EN41, EN42, EN43, EN46, EN106)."""
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from enum import Enum
 from fractions import Fraction
@@ -107,14 +107,14 @@ def party_now(town: Town, card: Card) -> Party:
     named = state.next_party
     if named == () and goes_again(state, card) and state.last_trip:
         named = tuple(p for p in state.last_trip.people if p != PLAYER)
-    picked = tuple(p for p in named or () if not _lost(town, p) and not barred(town, card, p))
+    picked = tuple(p for p in named or () if not lost(town, p) and not barred(town, card, p))
     asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
     kept_from = [c for p in asked if (c := why_not(town, card, p))]
     missing = [cant[p] for p in picked if p in cant] + [c for c in kept_from if c.person == PLAYER]
     alone = doer.least == 0 and state.tapped and state.next_party is not None
     by_itself = state.next_party == () and not alone and not town.facts.holds(doer.waits)
     rule = rule_for(town, card) if not picked and not alone and state.next_party is not None else None
-    ruled = fills(town, card, rule, tuple(p for p in could if p not in cant)) if rule else None
+    ruled = fills(town, card, rule, tuple(p for p in could if p not in cant), len(_ever(town, card, could)) > 1) if rule else None
     unfilled = ruled if isinstance(ruled, Unfilled) else None
     by_rule = () if ruled is None or isinstance(ruled, Unfilled) else (ruled,)
     people = picked or by_rule or (tuple(p for p in doer.if_empty if p not in cant)[:places] if by_itself and not rule else ())
@@ -145,7 +145,7 @@ def restarts(town: Town, card: Card) -> bool:
     return not party_now(replace(town, economy=replace(town.economy, cards=cards)), card).unsent
 
 
-def _lost(town: Town, person: PersonId) -> bool:
+def lost(town: Town, person: PersonId) -> bool:
     """Not somebody who comes back to wait for."""
     mover, at, there, fixed = TO_THE_CAMP
     if person == mover and town.facts.value((Fact.STATE, at)) == there and any(town.facts.value((Fact.STATE, f)) for f in fixed):
@@ -161,8 +161,13 @@ def needs_player(town: Town, card: Card) -> bool:
     if any(isinstance(m.who, PersonTarget) and m.who.person == PLAYER and town.facts.holds(m.when) for m in doer.along):
         return True
     could = {*doer.come, *doer.if_empty}
-    others = [p for p in could - {PLAYER} if not _lost(town, p) and not barred(town, card, p) and p not in leaves_out(town, card)]
+    others = [p for p in _ever(town, card, could) if p != PLAYER]
     return PLAYER in could and len(others) < doer.least
+
+
+def _ever(town: Town, card: Card, could: Iterable[PersonId]) -> set[PersonId]:
+    """Those of them the card could ever take, busy or not."""
+    return {p for p in could if not lost(town, p) and not barred(town, card, p) and p not in leaves_out(town, card)}
 
 
 def leaves_now(town: Town, card: Card) -> Trip | None:

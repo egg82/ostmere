@@ -59,7 +59,7 @@ def _asked(d: Desk, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Re
     on_top = {s: more for s, n in takes.items() if (more := n - asks(got.town, card, None).get(s, 0)) > 0}
     cant = {c.person: Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in now.cant}
     unknown = {c.person for c in now.missing if c.person not in d.met}
-    others = tuple((p, cant.get(p) or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p in d.met and p not in now.people and not parties.away(d.at.town, p))
+    others = tuple((p, cant.get(p) or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p in d.met and p not in now.people and not parties.lost(d.at.town, p))
     named = tuple(p for p in now.people if p in d.met)
     leaving = parties.on_it(d.catalogue, replace(state_of(got.town.economy, card.id), trip=got.trip))
     there = tuple(p for p in leaving if p not in now.people and p != PLAYER and p in d.met)
