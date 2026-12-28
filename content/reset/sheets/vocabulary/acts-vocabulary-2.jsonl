@@ -222,6 +222,7 @@
 {"field": "scope", "value": "ivo", "what": "the people i-3 id"}
 {"field": "scope", "value": "ivo_teller", "what": "only ivo teller"}
 {"field": "scope", "value": "john", "what": "the people i-3 id"}
+{"field": "scope", "value": "kate", "what": "the people iii-6 id"}
 {"field": "scope", "value": "john's bed", "what": "only john's bed"}
 {"field": "scope", "value": "kate's other reading waits", "what": "only kate's other reading waits"}
 {"field": "scope", "value": "kept at home jobs until healed", "what": "only kept at home jobs until healed"}
@@ -309,7 +310,6 @@
 {"field": "scope", "value": "o_wayfind", "what": "the offers ii-7 id"}
 {"field": "scope", "value": "o_wood", "what": "the offers ii-4 id"}
 {"field": "scope", "value": "oil on the cold road", "what": "only oil on the cold road"}
-{"field": "scope", "value": "old paper", "what": "only old paper"}
 {"field": "scope", "value": "old_paper", "what": "the item in ui-words"}
 {"field": "scope", "value": "oliver if he lives there, else the guard", "what": "only oliver if he lives there, else the guard"}
 {"field": "scope", "value": "one cart's load", "what": "only one cart's load"}
