@@ -61,15 +61,32 @@ function personTile(id: string, press: (id: string) => void) {
   return { node: li, tap, words, name, bent };
 }
 
+/** Somebody who isn't moved yet, on the mix that is being made for them: what of its jobs differs (SC41). */
+function newcomer(ctx: ScreenContext) {
+  const node = el("div", "mt-bent"), name = el("span", "person-name"), bent = el("span", "bent");
+  node.append(name, bent);
+  /** False: there is nothing to say. */
+  function draw(view: View, open: { day: Day; parts: readonly Part[] } | undefined): boolean {
+    const made = open ? madeFor(open.day.owner) : null;
+    const who = open && view.people.find((p) => p.person === (made ?? open.day.person ?? open.day.owner));
+    const moves = who && who.can_go.length > 0 && (made !== null || open.day.kind !== "town_mix" && who.in_group?.kind !== "own_mix");
+    const lines = moves ? bentSaid(ctx, view, who, made === null ? open.day.owner : firstTown(view)!.owner, open.parts) : [];
+    if (moves) setText(name, who.name);
+    drawBent(bent, lines);
+    node.hidden = lines.length === 0;
+    return !node.hidden;
+  }
+  return { node, draw };
+}
+
 /** `send` calls `done` once the move is made, and ends when nothing more will come of it. */
 export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void) => Promise<void>): TownPart {
   const node = el("section", "mt-who"), title = el("h2", "part-title"), list = el("ul", "could-go-list");
   const back = new Map<string, Move[]>();
   let now: { view: View; day: Day } | null = null;
   let tiles = new Map<string, ReturnType<typeof personTile>>();
-  const one = el("div", "mt-bent"), oneName = el("span", "person-name"), oneBent = el("span", "bent");
-  one.append(oneName, oneBent);
-  node.append(title, list, one);
+  const one = newcomer(ctx);
+  node.append(title, list, one.node);
 
   const waiting: { id: string; owner: string }[] = [];
 
@@ -108,22 +125,10 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
     return done;
   }
 
-  /** Somebody who isn't moved yet, on the mix that is being made for them: what of its jobs differs (SC41). */
-  function drawOne(view: View, open: { day: Day; parts: readonly Part[] } | undefined): boolean {
-    const made = open ? madeFor(open.day.owner) : null;
-    const who = open && view.people.find((p) => p.person === (made ?? open.day.person ?? open.day.owner));
-    const moves = who && who.can_go.length > 0 && (made !== null || open.day.kind !== "town_mix" && who.in_group?.kind !== "own_mix");
-    const lines = moves ? bentSaid(ctx, view, who, made === null ? open.day.owner : firstTown(view)!.owner, open.parts) : [];
-    if (moves) setText(oneName, who.name);
-    drawBent(oneBent, lines);
-    one.hidden = lines.length === 0;
-    return !one.hidden;
-  }
-
   return {
     node,
     draw: (view, day, open) => {
-      const alone = drawOne(view, day ? undefined : open);
+      const alone = one.draw(view, day ? undefined : open);
       node.hidden = day === null && !alone;
       title.hidden = list.hidden = day === null;
       if (!day) return;
