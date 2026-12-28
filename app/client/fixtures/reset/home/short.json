@@ -98,7 +98,8 @@
       "work_one": null,
       "blocked": null,
       "stands": true,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      },
      {
       "answer": "a8",
@@ -115,7 +116,8 @@
       "work_one": null,
       "blocked": null,
       "stands": false,
-      "picks_job": false
+      "picks_job": false,
+      "hours_next": false
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -1946,6 +1948,10 @@
    {
     "word": "picked_next",
     "text": "It goes to the top of Next, and starts as soon as you have what it takes."
+   },
+   {
+    "word": "picked_hours",
+    "text": "It goes to the top of Next."
    },
    {
     "word": "picked_row",

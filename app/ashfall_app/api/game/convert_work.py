@@ -48,7 +48,7 @@ def _answer(n: Names, a: AnswerView) -> questions.Answer:
     return questions.Answer(
         answer=a.answer, button=a.lines[0], sections=[questions.Section(heading=h, text=t) for h, t in a.sections],
         cost=priced(n, a.cost), cost_work=a.hours,
-        work_name=n(Named.STORE, WORK) if a.hours else None, work_one=n.maybe(Named.ONE_OF, WORK) if a.hours else None, blocked=block(n, a.refusal), stands=a.stands, picks_job=a.picks,
+        work_name=n(Named.STORE, WORK) if a.hours else None, work_one=n.maybe(Named.ONE_OF, WORK) if a.hours else None, blocked=block(n, a.refusal), stands=a.stands, picks_job=a.picks, hours_next=a.hours_next,
     )
 
 

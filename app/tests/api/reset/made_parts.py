@@ -96,7 +96,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
 
 def answer(i: int, button: str, text: str, **over: object) -> qs.Answer:
     base = {"answer": f"a{i}", "button": button, "sections": [qs.Section(heading=None, text=text)], "cost": [], "cost_work": 0, "work_name": None, "work_one": None,
-            "blocked": None, "stands": False, "picks_job": False}
+            "blocked": None, "stands": False, "picks_job": False, "hours_next": False}
     return qs.Answer.model_validate({**base, **over})
 
 

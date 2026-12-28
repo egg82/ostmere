@@ -38,6 +38,8 @@ class AnswerView:
     """How things stand now, for a question that can be changed or is asked again."""
     picks: bool = False
     """It picks a job, which goes to the top of Next (SC81)."""
+    hours_next: bool = False
+    """It leaves hours that the player owes, which go to the top of Next (SC81)."""
 
 
 @dataclass(frozen=True)

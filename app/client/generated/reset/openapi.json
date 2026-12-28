@@ -1017,6 +1017,11 @@
             "description": "It picks a job, which goes to the top of Next (SC81).",
             "title": "Picks Job",
             "type": "boolean"
+          },
+          "hours_next": {
+            "description": "It costs hours of the player's own, which go to the top of Next. Hours that others owe don't (SC81).",
+            "title": "Hours Next",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1029,7 +1034,8 @@
           "work_one",
           "blocked",
           "stands",
-          "picks_job"
+          "picks_job",
+          "hours_next"
         ],
         "title": "Answer",
         "type": "object"

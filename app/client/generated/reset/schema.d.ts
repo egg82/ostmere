@@ -282,6 +282,11 @@ export interface components {
              * @description It picks a job, which goes to the top of Next (SC81).
              */
             picks_job: boolean;
+            /**
+             * Hours Next
+             * @description It costs hours of the player's own, which go to the top of Next. Hours that others owe don't (SC81).
+             */
+            hours_next: boolean;
         };
         /**
          * AnswerQuestion
