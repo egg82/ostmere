@@ -22,6 +22,7 @@ from ..hands.times import THEIRS, WORKED
 from ..limits import cellar
 from ..limits.floors import floor
 from ..limits.levels import practice
+from ..limits.pools import MADE
 from ..limits.rooms import room_turns
 from ..needs.town import LEFT
 from ..live import LiveFacts
@@ -195,11 +196,11 @@ def _same_learned(plan: Plan, a: Learned, b: Learned, marks: list[int]) -> bool:
 
 
 def _same_tallies(was: Economy, now: Economy) -> bool:
-    """What hands have put in, or others have made since, is read by nobody but the screen. When a store became full is read a week on, which is a time to stop at."""
+    """What hands have put in, what others have made since, or what a card has cut of a count, is read by nobody but the screen. When a store became full is read a week on, which is a time to stop at."""
     a, b = was.tallies, now.tallies
     if a.keys() != b.keys():
         return False
-    return all(n == b[name] or name.startswith((WORKED, THEIRS)) or name.startswith(LEFT) and bool(n) == bool(b[name]) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
+    return all(n == b[name] or name.startswith((WORKED, THEIRS, MADE)) or name.startswith(LEFT) and bool(n) == bool(b[name]) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
 
 
 @dataclass(eq=False)
