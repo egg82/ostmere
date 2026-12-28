@@ -103,13 +103,14 @@ export class TownsTile {
     const own = onOwn ? day : undefined;
     const { ctx } = this, mix = own && own.job === null && !noMixOn(own) ? mixOf(view, own) : undefined;
     const split = mix?.parts.map((x) => x.share) ?? [], still = own && mix ? stalled(ctx, view, own, mix.parts) : [];
-    const hurt = hurtNow(ctx, view, p.person) !== null, idle = p.stands_idle && !hurt;
-    fill(this.main, [p.name, p.face, idle, hurt, split, still, mix?.retired?.id], () => {
+    const hurt = hurtNow(ctx, view, p.person) !== null, idle = p.stands_idle && !hurt, off = p.day_off && !hurt;
+    fill(this.main, [p.name, p.face, idle, off, hurt, split, still, mix?.retired?.id], () => {
       const pic = face(ctx.art, this.id, p.face, p.name, idle);
       pic.classList.toggle("hurt-mark", hurt);
       const nodes: Node[] = [pic, el("span", "person-name", p.name)];
       if (hurt) nodes.push(el("span", "person-hurt", ctx.word("hurt_short")));
       if (idle) nodes.push(el("span", "person-idle", ctx.word("idle")));
+      if (off) nodes.push(el("span", "person-idle", ctx.word("off_short")));
       if (split.length > 0) {
         const at = el("span", mix?.retired ? "person-mix stopped" : "person-mix");
         at.append(splitBar(split, still));

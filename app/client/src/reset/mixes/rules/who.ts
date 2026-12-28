@@ -15,7 +15,7 @@ import { Still } from "../../work/press";
 function saidOf(ctx: ScreenContext, view: View, p: Person, doing: string): HTMLElement {
   const said = el("span", "person-said");
   const hurt = hurtNow(ctx, view, p.person);
-  const idle = p.stands_idle && hurt === null ? idleSaid(ctx, view, idleDay(view, p)) : "";
+  const idle = hurt !== null ? "" : p.stands_idle ? idleSaid(ctx, view, idleDay(view, p)) : p.day_off ? ctx.word("off_short") : "";
   const at = p.at_place?.id !== TOWN ? p.at_place?.name ?? null : null;
   if (hurt !== null) said.append(el("span", "hurt-until", hurt));
   if (idle) said.append(el("span", "person-idle", idle));

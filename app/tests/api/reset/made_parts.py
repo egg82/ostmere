@@ -102,5 +102,5 @@ def answer(i: int, button: str, text: str, **over: object) -> qs.Answer:
 
 def day(i: int, crew: bool = False, **over: object) -> d.Day:
     owner = Thing(id="player", name="You") if i == 0 else Thing(id="g1", name="The painters") if crew else PEOPLE[i]
-    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "stands_idle": False, "kind": DayKind.CREW if crew else DayKind.PERSON, "person_ids": [], "idle": None, "person": None, "active": "m1", "own_mix": None, "running": "m1", "job": None, "job_parts": [], "line_waits": [], "job_has": None, "claims": [], "crew_has": None, "mix_has": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "and_waits": [], "may_add": [], 
+    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "stands_idle": False, "day_off": False, "kind": DayKind.CREW if crew else DayKind.PERSON, "person_ids": [], "idle": None, "person": None, "active": "m1", "own_mix": None, "running": "m1", "job": None, "job_parts": [], "line_waits": [], "job_has": None, "claims": [], "crew_has": None, "mix_has": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "and_waits": [], "may_add": [], 
                                  "full": [], **over})

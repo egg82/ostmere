@@ -10,7 +10,7 @@ from ....economy.cardlife.own_jobs import firsts
 from ....economy.cardlife.parties import busy_with
 from ....economy.cardlife.theirs import theirs
 from ....economy.cards import Wait, waits
-from ....economy.hands.bar import stands_idle
+from ....economy.hands.bar import day_off, stands_idle
 from ....economy.hands.people import Folk, crews_by, hands_now, one_named
 from ....economy.placing.on_crew import in_town
 from ....engine.core.ids import CardId
@@ -49,7 +49,10 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
         at = next(iter((*firsts(d.at.town, who, tuple(c for c in folk.own(who) if c in on)), *on)), None)
         job = card_name(d, at) if at else ""
         kept, out_on = _kept(d, who), busy_with(d.at.town.economy, d.catalogue, who)
-        if not job and kept is None:
+        off = who in day_off(d.at.town)
+        if off:
+            job = d.words.own.get("state:off_short", "")
+        elif not job and kept is None:
             busy = hands.get(who) or who in claiming or out_on
             job = claiming.get(who) or d.words.own.get("state:at_work" if busy else "state:idle", "")
         doing = template.replace("{person}", called(d, who, d.facts)).replace("{job}", job) if job else ""
@@ -59,7 +62,7 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
         row = crew if f"crew:{crew}" in d.words.own and crew not in sole else None
         out.append(PersonView(who, face_of(who, d.words.looks.get(who, ()), d.words.drawn, d.facts), row, place, doing or None, kept,
                               at or (out_on if out_on in shown else None), stands_idle(d.at.town, d.at.workers, d.at.table, who), short.get(who, ()),
-                              group_of(d.at.town, folk, who), places.of(who), places.why(who), job or None, places.bent(who)))
+                              group_of(d.at.town, folk, who), places.of(who), places.why(who), job or None, places.bent(who), off))
     return tuple(out)
 
 

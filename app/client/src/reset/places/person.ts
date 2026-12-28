@@ -18,7 +18,7 @@ export function personRow(ctx: ScreenContext): PersonRow {
     node: row,
     draw: (view, p) => {
       const hurt = hurtNow(ctx, view, p.person), lies = p.stands_idle && hurt === null;
-      const idle = lies ? idleSaid(ctx, view, idleDay(view, p)) : "";
+      const idle = lies ? idleSaid(ctx, view, idleDay(view, p)) : p.day_off && hurt === null ? ctx.word("off_short") : "";
       const short = shortJobs(ctx, view, p);
       const says = JSON.stringify([p.person, p.face, p.name, p.doing, p.kept, hurt, idle, short.map((n) => n.textContent)]);
       if (says !== made) {

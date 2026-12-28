@@ -36,7 +36,7 @@ function onNow(ctx: ScreenContext, drafts: Drafts, view: View, day: Day | undefi
     if (card) count.set(card, (count.get(card) ?? 0) + 1);
   }
   const ids = [...count.keys()].sort((a, b) => count.get(b)! - count.get(a)!).slice(0, MOST_CARDS);
-  return { ids, said: day.stands_idle ? idle(day) : { text: "", idle: false } };
+  return { ids, said: day.stands_idle ? idle(day) : { text: day.day_off ? ctx.word("off_short") : "", idle: false } };
 }
 
 export function nowPart(ctx: ScreenContext, drafts: Drafts): { node: HTMLElement; draw(view: View, day: Day | undefined, person: Person | undefined): void; left(): void } {

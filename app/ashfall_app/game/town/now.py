@@ -6,6 +6,7 @@ from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, PersonId
 from ...economy.limits.held import EMPTY, stopped
 from ...economy.loop import Instant
+from ...economy.hands.bar import day_off
 from ...economy.settling.by_facts import people_in, said_hurt
 from ...economy.stages import finished
 from ...engine.core.ids import CardId
@@ -29,6 +30,8 @@ class Now:
     """Who is out on a job that takes its party away."""
     up: Collection[PersonId] = ()
     """Whose state says that they are hurt and who are up again (1063)."""
+    off: Collection[PersonId] = ()
+    """Who has a day off (SC72)."""
 
 
 def burnt_out(at: Instant) -> frozenset[str]:
@@ -51,7 +54,8 @@ def now_of(catalogue: Catalogue, story: Story, at: Instant) -> Now:
                tuple(catalogue.questions[offer].who for offer, _ in asked if offer in catalogue.questions),
                tuple(sorted(built, key=lambda card: newest(story.since.get(card)), reverse=True)),
                burnt_out(at), frozenset(person for trip in trips.values() for person in (*trip.people, *trip.along)),
-               frozenset(said_hurt(catalogue, at.town.facts)) & {*people_in(catalogue, at.town.facts, economy.hurts)})
+               frozenset(said_hurt(catalogue, at.town.facts)) & {*people_in(catalogue, at.town.facts, economy.hurts)},
+               day_off(at.town))
 
 
 def focus(now: Now, figures: Sequence[FigureView], builds: Sequence[tuple[int, int]]) -> FocusView | None:
