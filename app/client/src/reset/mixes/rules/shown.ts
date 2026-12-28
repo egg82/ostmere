@@ -71,8 +71,8 @@ function claimedSaid(ctx: ScreenContext, view: View, day: Wire["Day"]): string {
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
   if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
-  if (day.rule_on === n) return !noMixOn(day) ? onSaid(ctx, seen, rule) : day.mix_has === 0 && day.crew_has === null ? claimedSaid(ctx, view, day) : "";
-  if (day.background_on.includes(n)) return onSaid(ctx, seen, rule);   // its background job runs by it, and another may have the hands
+  if (day.rule_on === n) return !noMixOn(day) ? onSaid(ctx, seen, rule, n) : day.mix_has === 0 && day.crew_has === null ? claimedSaid(ctx, view, day) : "";
+  if (day.background_on.includes(n)) return onSaid(ctx, seen, rule, n);   // its background job runs by it, and another may have the hands
   if (day.passed.includes(n)) return cantRun(ctx, view, rule);
   // behind a rule that has the hands, otherwise waits whether or not Next goes before it
   if (rule.when?.kind === "otherwise" && (then === "otherwise" || ruleAhead(day) !== null)) return after(ctx, seen);
@@ -94,8 +94,8 @@ function holds(ctx: ScreenContext, view: View, when: StoreRule): string | null {
 }
 
 /** Of a rule that is on: from what its store holds to the mark where it lets go, by the first store it waits on (1033). */
-function onSaid(ctx: ScreenContext, { view, day }: Shown, rule: Draft): string {
-  if (dayHurt(ctx, view, day)) return "";
+function onSaid(ctx: ScreenContext, { view, day }: Shown, rule: Draft, at: number): string {
+  if (!day.background_on.includes(at) && dayHurt(ctx, view, day)) return "";   // a load is laid with them in bed
   const when = [rule.when, rule.and_when].find(onStore), n = when ? holds(ctx, view, when) : null;
   const until = when ? goesAt(when, capOf(view, when.store)) : null;
   return n === null || until === null ? ctx.word("rule_on") : ctx.word("rule_on_at", { n, until });
