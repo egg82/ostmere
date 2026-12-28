@@ -4,6 +4,8 @@ import { el, place as placeIn, rekey, setText, tapFeedback } from "../../../ui/d
 import { moveRows, type Moves } from "../../../ui/handle/rows";
 import type { ScreenContext, View, Where } from "../../shell/screen";
 import { Doing } from "../../work/doing";
+import type { Drafts } from "../drafts";
+import { mixEntry } from "../list/pick";
 import { Ahead, marksOn } from "./ahead";
 import { found, isSet, moveRule, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
 import { canMake, close, waitGroups, waitId, waitsOn } from "./rulechoices";
@@ -64,17 +66,29 @@ const ruleMoves = (ctx: ScreenContext, root: HTMLElement, list: List): Moves => 
   later: (run) => { ctx.press.whenOver(run); },
 });
 
+/** Each row draws what it shows; Otherwise's mix, at rest, has `head` under it. */
+function drawRows(ctx: ScreenContext, list: List, seen: NonNullable<List["now"]>, all: ReturnType<typeof entries>, head: ReturnType<typeof mixEntry>): void {
+  let headed = false;
+  for (const e of all) {
+    const shown = shownOf(ctx, seen, e, list.open, isSet(list, e.id));
+    const mix = shown.fixed && !shown.open && shown.rule.kind === "mix" ? shown.rule.mix : null;
+    if (mix !== null) { headed = true; head.draw(seen.view, seen.day.owner, mix); }
+    rowOf(list, e.id)!.draw(shown, mix === null ? undefined : head.node);
+  }
+  if (!headed) head.shut();
+}
+
 /** `make` starts a new rule, and stands last on the page (SC84). */
 type Shows = { node: HTMLElement; make: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: Pick<Where, "rule" | "store" | "filled">): void };
 
-export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
+export function ruleList(ctx: ScreenContext, toDay: ToDay, drafts: Drafts): Shows {
   const node = el("section", "mix-rules");
   const ol = el("ol", "rule-list");
   const make = el("div", "rule-new");
   const start = el("button", "quiet-button rule-make");
   const full = el("p", "rule-full");
   const doing = new Doing(ctx, () => { ol.setAttribute("aria-busy", String(doing.busy)); });
-  const withNext = nextRow(ctx);
+  const withNext = nextRow(ctx), other = mixEntry(ctx, drafts, toDay);
   const place = el("p", "heard-only rule-place");
   place.setAttribute("role", "status");
   const ahead = new Ahead(ctx.actions, doing, () => { list.redraw(); }, () => { rested(ctx, list, place); });
@@ -135,7 +149,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     const all = entries(seen, list.draft, (n) => idAt(list, n));
     list.rows = rekey(all, (e) => `${day.owner} ${e.id}`, list.rows, (e) => ruleRow(ctx, rowHooks(list, e.id), moves));
     for (const [key, row] of before) if (list.rows.get(key) !== row) row.shut();
-    for (const e of all) rowOf(list, e.id)!.draw(shownOf(ctx, seen, e, list.open, isSet(list, e.id)));
+    drawRows(ctx, list, seen, all, other);
     placeIn(ol, withNext(seen, all, withOrder(seen, all, all.map((e) => rowOf(list, e.id)!.node))));
     moves.drawn();
     if (holds?.isConnected && document.activeElement !== holds) holds.focus({ preventScroll: true });

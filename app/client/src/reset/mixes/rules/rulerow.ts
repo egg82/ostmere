@@ -8,7 +8,7 @@ import { openedRule } from "./opened";
 import { restLine } from "./rest";
 import type { Hooks, RuleShown } from "./row";
 
-export interface RuleRow { node: HTMLElement; when: Chooser; and: Chooser; use: Chooser; draw(shown: RuleShown): void; focus(): void; shut(): void }
+export interface RuleRow { node: HTMLElement; when: Chooser; and: Chooser; use: Chooser; draw(shown: RuleShown, head?: HTMLElement): void; focus(): void; shut(): void }
 
 export function ruleRow(ctx: ScreenContext, hooks: Hooks, moves: Moves): RuleRow {
   const node = el("li", "rule-row"), grip = moves.grip(node);
@@ -24,7 +24,7 @@ export function ruleRow(ctx: ScreenContext, hooks: Hooks, moves: Moves): RuleRow
     hooks.toggle(false);
   });
 
-  function draw(shown: RuleShown): void {
+  function draw(shown: RuleShown, under?: HTMLElement): void {
     now = shown;
     grip.draw(shown.movable);
     node.classList.toggle("on", shown.on);
@@ -33,7 +33,7 @@ export function ruleRow(ctx: ScreenContext, hooks: Hooks, moves: Moves): RuleRow
     rest.node.hidden = shown.open;
     head.hidden = body.hidden = !shown.open;
     if (shown.open) opened.draw(shown);
-    else rest.draw(shown);
+    else rest.draw(shown, under);
   }
 
   return {

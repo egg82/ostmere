@@ -3,8 +3,9 @@ import { el, keyed, setText } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
 import { hueOf } from "../bar";
 import type { Drafts } from "../drafts";
-import { nameOf } from "../facts";
 import { named } from "../hands";
+import { stoppedSaid } from "../says";
+import { nameOf, stalled } from "../facts";
 import { refOf, wholes, WHOLE } from "../shares";
 import { mixList, sayRuled, type MixList, type Ruled } from "./list";
 
@@ -60,7 +61,7 @@ interface Drawn { owner: string; mix: View["mixes"][number] | undefined; by: Rul
 export interface MixPick { mix: HTMLButtonElement; edit: HTMLButtonElement; list: MixList; draw(view: View, shown: Drawn): void }
 
 /** `box` is the head that holds the two buttons: the list opens to its width. The list is drawn by the head itself. */
-export function mixPick(ctx: ScreenContext, drafts: Drafts, box: HTMLElement, open: (owner: string, mix?: string) => void): MixPick {
+export function mixPick(ctx: ScreenContext, drafts: Drafts, box: HTMLElement, open: (owner: string, mix: string) => void): MixPick {
   const mix = el("button", "quiet-button th-mix"), edit = el("button", "quiet-button to-day th-edit");
   const mixSays = el("span", "th-mixsays"), mixName = el("span", "th-name"), after = el("small", "th-after");
   let owner = "", on = "";
@@ -86,6 +87,26 @@ export function mixPick(ctx: ScreenContext, drafts: Drafts, box: HTMLElement, op
       if (!after.hidden) mix.setAttribute("aria-label", `${ctx.word("heading/which_mix")}: ${name}, ${shown.after}`);
       setText(edit, ctx.word("edit"));
       edit.setAttribute("aria-label", `${ctx.word("edit")}: ${name}`);
+    },
+  };
+}
+
+/** The same head for one mix of anybody's day, where nothing else is said with it: the Otherwise row of a day's page (SC75). */
+export function mixEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix: string) => void): { node: HTMLElement; shut(): void; draw(view: View, owner: string, mix: string): void } {
+  const node = el("div", "th th-head"), split = mixSplit();
+  const picked = mixPick(ctx, drafts, node, open);
+  node.append(picked.list.node, picked.edit, split.node, picked.list.said);
+  return {
+    node,
+    shut: () => { picked.list.shut(); },
+    draw: (view, owner, id) => {
+      const day = view.days.find((d) => d.owner === owner), mix = view.mixes.find((m) => m.mix === id);
+      const still = stalled(ctx, view, day, mix?.parts ?? []), stopped = stoppedSaid(ctx, mix) !== "";
+      node.classList.toggle("greyed", stopped);
+      picked.edit.classList.toggle("glow", stopped);
+      split.draw(partsOf(view, mix, (i) => still[i]!));
+      picked.draw(view, { owner, mix, by: null, after: "" });
+      picked.list.draw(view, owner);
     },
   };
 }

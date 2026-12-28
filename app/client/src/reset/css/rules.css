@@ -27,6 +27,11 @@
 .rule-mix { position: relative; z-index: 1; min-width: 44px; padding: .8rem 0; margin: -.8rem 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--ink-dim); text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; }
 @media (hover: hover) { .rule-mix:hover { text-decoration-color: currentcolor; } }
 .rule-row.passed :is(.rule-tap, .rule-tap > small, .rule-run) { color: var(--ink-dim); }
+/* otherwise's mix, with the head that Tasks has, on a line of its own under the row's */
+.rule-line > .th-head { grid-column: 1 / -1; padding: 0 0 .4rem; border: 0; background: none; }
+.rule-line > .th-head > .th-mixed { grid-column: 1 / -1; }
+.rule-line > .th-head :is(.th-mix, .th-edit) { position: relative; z-index: 1; }   /* over the row's press */
+.rule-line:has(> .th-head) > .rule-to { visibility: hidden; }
 .rule-chev { width: .45em; height: .45em; margin-top: -.2em; box-sizing: border-box; border: solid currentcolor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .rule-row.open .rule-line { grid-template-columns: 1.1rem minmax(0, 1fr) 1.1rem minmax(0, 1fr) 2.75rem; padding-top: .5rem; padding-right: .4rem; }
 /* otherwise has nothing to pick on its left, and the new rule nothing to close */
