@@ -3,6 +3,7 @@ _grey = "1 | ramp wolf"
 _shadow = "rect 44 3 outline"
 lying = ["oval 46 6 outline | at 6 47", "_grey | sub 0 49 52 13 | size 52 4 | at 0 46", "_grey | sub 0 28 52 22 | clear 0 0 17 22 | at 0 25", "_grey | sub 0 28 21 22 | at -1 29"]
 sitting = ["oval 34 5 outline | at 14 59", "_grey | sub 26 38 24 13 | slope 9 | at 24 38", "_grey | sub 38 48 12 14 | size 13 9 | at 32 53", "_grey | sub 0 28 26 34 | at 0 28"]
+far = "sitting | trim | size 26 20 | mul 0.72 0.74 0.82"
 lying_ash = "lying | dust ash 3 | speck ash 0.08"
 lying_frost = "lying | dust frost 2 | speck frost 0.10 5"
 sitting_ash = "sitting | dust ash 3 | speck ash 0.08"
