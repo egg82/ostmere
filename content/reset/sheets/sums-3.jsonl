@@ -260,3 +260,5 @@
 {"stretch": "iv-3", "from": "r_need_endlamps_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_endlamps_clear_whole"}, {"when": "season=drift", "source": "rate:iv-3/r_need_endlamps_drift_whole"}, {"when": "always", "source": "rate:iv-3/r_need_endlamps_still_whole"}]}
 {"stretch": "v-6", "from": "r_lost_binding, without its sign", "source": "abs(rate:v-6/r_lost_binding)"}
 {"stretch": "iv-3", "from": "r_need_endlamps_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_endlamps_clear_lesser"}, {"when": "season=drift", "source": "rate:iv-3/r_need_endlamps_drift_lesser"}, {"when": "always", "source": "rate:iv-3/r_need_endlamps_still_lesser"}]}
+{"stretch": "iii-5", "from": "r_greens_meals", "source": "rate:iii-5/r_greens_meals"}
+{"stretch": "iii-7", "from": "r_greens_sick", "source": "rate:iii-7/r_greens_sick", "as": "words"}
