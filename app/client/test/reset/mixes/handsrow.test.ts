@@ -46,7 +46,7 @@ assert.deepEqual([texts(p, ".th-head .th-mix .th-name"), texts(p, ".th-head .han
 assert.equal(segs().length, 1, "the split is what runs");
 
 // more is spoken for than there is day
-const claim = (share: number, fails: boolean) => ({ source: "e", name: "The roof", share, fails });
+const claim = (share: number, fails: boolean) => ({ source: "e", name: "The roof", share, fails, ends: false });
 p = await up({ bar: { claims: [claim(9000, false), claim(2000, true)], hands: null, idle: 0, empty: [] } });
 assert.deepEqual(texts(p, ".th-head .day-over"), ["10% over. The roof won't get done."]);
 p = await up({ bar: { claims: [claim(9000, false)], hands: null, idle: 0, empty: [] } });

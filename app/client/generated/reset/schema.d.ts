@@ -850,6 +850,11 @@ export interface components {
             share: components["schemas"]["Share"];
             /** Fails */
             fails: boolean;
+            /**
+             * Ends
+             * @description Hours owed, which are worked off. A standing claim has no end that the game knows.
+             */
+            ends: boolean;
         };
         /**
          * Coming
