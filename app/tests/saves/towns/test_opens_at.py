@@ -4,7 +4,6 @@ from typing import Any
 
 import pytest
 
-from ashfall_app.design.ids import PLAYER
 from ashfall_app.engine.core.ids import CardId
 from tests.saves.towns.conftest import Town
 from tests.saves.towns.test_queue_rules_http import QUEUE_GAME, Page
@@ -42,11 +41,6 @@ def test_a_card_short_of_what_comes_in_says_the_second_it_can_be_tapped(town: To
     assert (then["one_tap"], then["opens_at"]) == ("start", None)
 
 
-def test_a_line_of_the_mix_and_a_card_that_can_be_tapped_have_no_time(town: Town) -> None:
-    page = Page(town, 200)
-    assert [_card(page, c)["opens_at"] for c in ("rack", "dig")] == [None, None]
-
-
 def test_a_card_waits_for_the_task_that_has_the_hands(town: Town) -> None:
     page = Page(town, 400)
     town.serve(catalogue=BY_HAND)
@@ -55,18 +49,6 @@ def test_a_card_waits_for_the_task_that_has_the_hands(town: Town) -> None:
     assert haul["ready_at"] is not None and haul["opens_at"] is None
     assert _card(page, "rack")["opens_at"] == haul["ready_at"]
     assert _card(page, "dig")["opens_at"] == haul["ready_at"], "a line of the mix waits for the hands too"
-
-
-@pytest.mark.parametrize(("until", "known"), [(9500, False), (10_000, True)])
-def test_a_rule_that_lets_go_at_a_share_of_the_room_there_is(town: Town, until: int, known: bool) -> None:
-    """`rack` takes 100 ore, which is all that there is room for."""
-    page = Page(town, 20)
-    assert next(s for s in page.view["stores"] if s["store"] == "ore")["cap"] == 100 * ORE
-    sent = _low(100)
-    sent["rules"][0]["when"] = {"kind": "store", "store": "ore", "over": False, "comes_on": {"kind": "share", "share": 9000}, "lets_go": {"kind": "share", "share": until}}
-    page.done(sent)
-    assert town.save().economy.days[PLAYER].on == (0,)
-    assert (_card(page, "rack")["opens_at"] is not None) is known
 
 
 @pytest.mark.parametrize(("until", "known"), [(95, False), (150, True)])

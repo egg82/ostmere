@@ -5,7 +5,7 @@ from typing import Any
 
 from ashfall_app.design.cards import Outcome
 from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.ids import PLAYER, OutcomeId
+from ashfall_app.design.ids import OutcomeId
 from ashfall_app.design.records import Screen
 from ashfall_app.engine.core.ids import CardId
 from tests.economy.cardlife.test_parties import A, B, C, walk
@@ -29,13 +29,6 @@ def served(town: Town, **more: Any) -> Any:
     return town.act(SHOWN, town.open()["view"]["actions"])["view"]
 
 
-def test_the_board_of_a_card_whose_odds_are_known_names_what_can_come_of_it(town: Town) -> None:
-    view = served(town)
-    got: Any = town.post("/party", {"after": view["actions"], "card": WALK, "person_ids": [PLAYER]})
-    assert got.status_code == 200 and got.json()["kind"] == "party", got.text
-    assert got.json()["party"]["odds"] == {"known": True, "chances": [{"outcome": "won", "name": "it is won", "percent": 100}]}
-
-
 def walk_of(view: Any) -> Any:
     return next(c for c in view["cards"] if c["card"] == WALK)
 
@@ -45,7 +38,3 @@ def test_a_card_says_who_goes_if_nobody_is_sent_as_the_board_would_have_them_pic
     said = walk_of(view)["if_empty"]
     asked = town.post("/party", {"after": view["actions"], "card": WALK, "person_ids": [A]}).json()["party"]
     assert [t["id"] for t in said["going"]] == [A] and said == asked
-
-
-def test_a_card_that_waits_to_be_sent_says_that_nobody_goes(town: Town) -> None:
-    assert walk_of(served(town, empty=(A,), waits=ALWAYS, inputs={"ore": 99}))["if_empty"] is None

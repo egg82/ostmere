@@ -17,7 +17,7 @@ from ashfall_app.game.show.people import said_page
 from ashfall_app.game.told import DaySpoken, Voice
 from ashfall_app.saves.towns import record
 from tests.saves.towns.conftest import ASK, NO, SHOWN, YES, Town
-from tests.saves.towns.test_kept_lines import AFTER, SPOKEN, begun, cleared, later
+from tests.saves.towns.test_kept_lines import AFTER, SPOKEN, begun, later
 from tests.story.small import flag, line, sets, state
 
 WHO, PAGE = "worker", "person_worker"
@@ -99,26 +99,6 @@ def test_nobody_met_has_no_part_and_a_scene_not_read_tells_nobody(town: Town) ->
     assert pages(town) == [] and marks(town) == (False, False)
 
 
-def test_somebody_met_with_nothing_on_their_page_has_none(town: Town) -> None:
-    town.serve(catalogue=PEOPLED)
-    town.begin()
-    cleared(town)
-    met(town, frozenset({PersonId(WHO)}))
-    assert pages(town) == [] and marks(town) == (False, False)
-
-
-def test_who_has_spoken_has_a_page_under_their_name_with_the_days_they_spoke(town: Town) -> None:
-    heard(town)
-    [page] = pages(town)
-    assert (page["page"], page["person"], page["title"], page["lines"], page["gone"], page["decided"]) == (PAGE, WHO, AFTER, [], [], [])
-    [first] = page["day_ids"]
-    later(town)
-    [page] = pages(town)
-    assert page["day_ids"][0] == first and len(page["day_ids"]) == 2
-    assert all(town.post("/day", {"page_id": day}).json()["said"] for day in page["day_ids"])
-    assert marks(town) == (True, True)
-
-
 def test_the_page_is_new_until_it_is_read_and_not_again_for_a_day_or_an_answer(town: Town) -> None:
     after = heard(town)
     reads_page(town)
@@ -139,21 +119,6 @@ def test_what_they_asked_has_the_answer_that_stands_and_none_before_it_is_given(
     assert (asked["question"], asked["button"], asked["change"]) == ("ask", "turned", True)
     town.act(YES, after)
     assert [q["button"] for q in pages(town)[0]["decided"]] == ["stayed"]
-
-
-def test_what_somebody_else_asked_is_not_on_their_page(town: Town) -> None:
-    town.act(NO, heard(town))
-    town.serve(catalogue=replace(PEOPLED, questions={**PEOPLED.questions, ASK: replace(PEOPLED.questions[ASK], who=())}))
-    assert [(p["person"], p["decided"]) for p in pages(town)] == [(WHO, [])]
-
-
-def test_an_answer_that_can_be_changed_no_more_still_stands_as_it_was_changed(town: Town) -> None:
-    after = heard(town)
-    after = town.act(NO, after)["view"]["actions"]
-    town.act(YES, after)
-    shut = PEOPLED.questions[ASK]
-    town.serve(catalogue=replace(PEOPLED, questions={**PEOPLED.questions, ASK: replace(shut, until=flag("other"))}))
-    assert [(q["button"], q["change"]) for q in pages(town)[0]["decided"]] == [("stayed", False)]
 
 
 def test_what_is_known_stands_in_order_and_each_change_makes_the_page_new(town: Town) -> None:

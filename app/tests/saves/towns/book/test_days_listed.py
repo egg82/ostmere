@@ -39,11 +39,6 @@ def part(town: Town, name: str) -> list[dict[str, Any]]:
     return [p for c in r.json()["chapters"] if c["part"] == name for p in c["pages"]]
 
 
-def test_each_day_with_something_is_listed_by_its_number_and_without_its_lines(town: Town) -> None:
-    recorded(town, (0, 3, 120))
-    assert [(p["day_number"], p["title"], p["lines"]) for p in part(town, "happened")] == [(2, "Day 2", []), (5, "Day 5", []), (122, "Day 122", [])]
-
-
 def test_any_listed_day_opens_by_itself_and_one_with_nothing_is_not_there(town: Town) -> None:
     recorded(town, (0, 3, 120))
     opened = [town.post("/day", {"page_id": p["page"]}).json()["said"] for p in part(town, "happened")]

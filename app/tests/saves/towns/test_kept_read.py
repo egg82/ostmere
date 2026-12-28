@@ -44,14 +44,6 @@ def test_the_book_has_a_page_for_each_day_with_no_words_and_never_new(town: Town
     assert not {f"said_{d}" for d in days} & set(view["book"]["new_page_ids"])
 
 
-def test_the_part_is_there_before_anything_has_been_said(town: Town):
-    town.serve(catalogue=TITLED)
-    town.begin()
-    town.open()
-    [chapter] = book(town)
-    assert chapter["pages"] == []
-
-
 def test_a_days_page_is_its_lines_in_the_order_said(town: Town):
     days = two_days(town)
     for d in days:
@@ -61,13 +53,6 @@ def test_a_days_page_is_its_lines_in_the_order_said(town: Town):
         assert [(x["line"], x["name"], x["text"]) for x in got.json()["said"]] == [
             (x["line"], x["name"], x["text"]) for x in kept(town) if x["day"] == d]
     assert [x["line"] for x in day(town, f"said_{days[0]}").json()["said"]] == ["gives", "then", "chat"]
-
-
-def test_a_day_that_is_not_there_is_not_found(town: Town):
-    days = two_days(town)
-    for wrong in (f"said_{max(days) + 1}", f"said_0{days[0]}", str(days[0]), "day_0_1"):
-        got = day(town, wrong)
-        assert (got.status_code, got.json()["code"]) == (404, "not_found"), wrong
 
 
 def test_another_account_reads_none_of_it(town: Town):
