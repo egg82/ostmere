@@ -6,10 +6,8 @@ class Holder(Enum):
     """What a cap is the cap of when that isn't the town's store. What such a thing holds is its own."""
 
     POOL = "pool"
-    CACHE = "cache"
     LAMP_CAN = "lamp_can"
     HEARTH_STACK = "hearth_stack"
-    ROAD_END = "road_end"
     CELLAR = "cellar"
     """Room on top of the store's own."""
 

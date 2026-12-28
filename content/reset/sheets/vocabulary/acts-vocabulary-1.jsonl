@@ -536,10 +536,8 @@
 {"field": "of", "value": "reserve_oil", "what": "the lamp-nights of oil in Constance's reserve, a store of its own"}
 {"field": "for", "value": "lamps_bedded", "what": "each road lamp bedded in cauk"}
 {"field": "in", "value": "pool", "what": "what the stream's pool has in it"}
-{"field": "in", "value": "cache", "what": "what lies in the cache at the ring"}
 {"field": "in", "value": "lamp_can", "what": "the lamp-house's own can"}
 {"field": "in", "value": "hearth_stack", "what": "the stack beside the last hearth, over the whole game"}
-{"field": "in", "value": "road_end", "what": "what is laid out ready at the road's end"}
 {"field": "in", "value": "cellar", "what": "what the cellar holds, on top of the store"}
 {"field": "in", "value": "between", "what": "the days from one run to the next, not the hours of a run"}
 {"field": "in", "value": "flats_again", "what": "the days on the flats for one more job in the same stay"}

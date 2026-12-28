@@ -243,8 +243,8 @@
 {"id": "goal.301.14", "in": "goal", "seq": 301, "who": "telling", "when": "player_is=hurt & !done:dig_cellar", "text": "Stay off your left leg until it's better. The others can do the work.", "from": "new", "leads": null}
 {"id": "goal.301.6", "in": "goal", "seq": 301, "who": "telling", "when": "seen:B12", "text": "Get ready for the Clear.", "from": "new"}
 {"id": "goal.301.7", "in": "goal", "seq": 301, "who": "telling", "when": "done:dig_cellar", "text": "See what's at the bottom of the steps.", "from": "new"}
-{"id": "goal.301.8", "in": "goal", "seq": 301, "who": "telling", "when": "seen:DI2", "text": "Find out where the steps go. Parts dug: {n} of 4.", "from": "new", "fills": {"n": "stage:dig_cellar"}}
-{"id": "goal.301.9", "in": "goal", "seq": 301, "who": "telling", "when": "seen:DI1", "text": "Dig a food store by the ruin wall. Parts dug: {n} of 4.", "from": "new", "fills": {"n": "stage:dig_cellar"}}
+{"id": "goal.301.8", "in": "goal", "seq": 301, "who": "telling", "when": "seen:DI2", "text": "Find out where the steps go. Parts dug: {n} of 4.", "from": "new", "fills": {"n": "stage:dig_cellar"}, "leads": {"card": "dig_cellar"}}
+{"id": "goal.301.9", "in": "goal", "seq": 301, "who": "telling", "when": "seen:DI1", "text": "Dig a food store by the ruin wall. Parts dug: {n} of 4.", "from": "new", "fills": {"n": "stage:dig_cellar"}, "leads": {"card": "dig_cellar"}}
 {"id": "goal.301.10", "in": "goal", "seq": 301, "who": "telling", "when": "seen:B11", "text": "Find room for a bigger food store. The larder is too small for nine.", "from": "new"}
 {"id": "goal.301.11", "in": "goal", "seq": 301, "who": "telling", "when": "seen:Z3", "text": "Burn the dead man when it gets light.", "from": "new"}
 {"id": "goal.301.12", "in": "goal", "seq": 301, "who": "telling", "when": "seen:SL20 & seen:Z2 & spear_with!=post & !done:hunt_bear", "text": "Feed ten people through the Drift. There's a bear near the dead birch.", "from": "new"}
