@@ -326,6 +326,7 @@
 {"id": "hands_left", "kind": "state", "text": "{t} left", "where": "Tasks' head and the phone's strip, beside the job that has the hands", "serves": "SC37 SC78", "from": "new"}
 {"id": "claim_cart_guard", "kind": "claim", "text": "Guarding the carts", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
 {"id": "dog_alone", "kind": "state", "text": "Not together while the dog is here", "where": "the party board, on whoever is greyed by r_dog_crew", "serves": "SC27", "from": "new"}
+{"id": "hurt_short", "kind": "state", "text": "hurt", "where": "under a name on a tile of Town, where `idle` stands", "serves": "SC72", "from": "new"}
 {"id": "claim_tune", "kind": "claim", "text": "Working on the tune", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
 {"id": "claim_teller", "kind": "claim", "text": "Mornings with Sorrel", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
 {"id": "claim_letters", "kind": "claim", "text": "Teaching letters", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
