@@ -2311,7 +2311,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p01",
@@ -2334,7 +2335,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p02",
@@ -2357,7 +2359,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p03",
@@ -2380,7 +2383,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    }
   ],
   "places": [
@@ -3841,6 +3845,18 @@
    {
     "word": "people_find",
     "text": "Search"
+   },
+   {
+    "word": "does_not",
+    "text": "can't {job}"
+   },
+   {
+    "word": "does_slower",
+    "text": "{job} {n}% slower"
+   },
+   {
+    "word": "does_faster",
+    "text": "{job} {n}% faster"
    },
    {
     "word": "somebody_idle",

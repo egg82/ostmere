@@ -1176,7 +1176,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p01",
@@ -1199,7 +1200,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p02",
@@ -1222,7 +1224,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p03",
@@ -1245,7 +1248,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p04",
@@ -1268,7 +1272,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p05",
@@ -1291,7 +1296,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p06",
@@ -1314,7 +1320,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p07",
@@ -1337,7 +1344,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p08",
@@ -1360,7 +1368,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p09",
@@ -1383,7 +1392,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p10",
@@ -1406,7 +1416,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p11",
@@ -1429,7 +1440,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p12",
@@ -1452,7 +1464,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p13",
@@ -1475,7 +1488,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p14",
@@ -1498,7 +1512,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p15",
@@ -1521,7 +1536,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p16",
@@ -1544,7 +1560,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p17",
@@ -1567,7 +1584,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p18",
@@ -1590,7 +1608,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p19",
@@ -1613,7 +1632,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p20",
@@ -1636,7 +1656,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p21",
@@ -1659,7 +1680,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p22",
@@ -1682,7 +1704,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p23",
@@ -1705,7 +1728,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p24",
@@ -1728,7 +1752,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p25",
@@ -1751,7 +1776,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p26",
@@ -1774,7 +1800,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p27",
@@ -1797,7 +1824,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p28",
@@ -1820,7 +1848,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p29",
@@ -1843,7 +1872,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p30",
@@ -1866,7 +1896,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p31",
@@ -1889,7 +1920,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p32",
@@ -1912,7 +1944,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p33",
@@ -1935,7 +1968,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p34",
@@ -1958,7 +1992,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p35",
@@ -1981,7 +2016,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p36",
@@ -2004,7 +2040,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p37",
@@ -2027,7 +2064,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p38",
@@ -2050,7 +2088,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    },
    {
     "person": "p39",
@@ -2073,7 +2112,8 @@
     "in_group": null,
     "can_go": [],
     "crews_to_go": [],
-    "stays": null
+    "stays": null,
+    "bent": []
    }
   ],
   "places": [
@@ -3631,6 +3671,18 @@
    {
     "word": "people_find",
     "text": "Search"
+   },
+   {
+    "word": "does_not",
+    "text": "can't {job}"
+   },
+   {
+    "word": "does_slower",
+    "text": "{job} {n}% slower"
+   },
+   {
+    "word": "does_faster",
+    "text": "{job} {n}% faster"
    },
    {
     "word": "somebody_idle",
