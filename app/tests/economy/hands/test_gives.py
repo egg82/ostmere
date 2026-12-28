@@ -168,6 +168,9 @@ REACHES = {
     "iii-3/r_lewis_mine": ORE, "iii-5/r_gallery_low": ORE, "iv-4/r_down_ore": ORE, "iv-1/r_deep_lewis_forge": {"make_iron"},
     "iii-9/r_drop_stone": {"dig_stone"}}
 """From the words of each rate."""
+SET_AN_HOUR = {**{f"i-6/r_near_{how}": {"dig_roots"} for how in ("full", "thin", "gone")}, "iii-2/r_clay_dig": {"dig_clay"},
+               "iii-2/r_iron_rate": {"make_iron"}, "iii-2/r_axe_wood": {"fell_timber_iron"}}
+"""The speeds that say so many an hour of work (limits/kinds.an_hour_set)."""
 
 
 def test_each_real_rate_reaches_the_cards_it_names(made: Catalogue) -> None:
@@ -176,7 +179,7 @@ def test_each_real_rate_reaches_the_cards_it_names(made: Catalogue) -> None:
         for e in rates:
             found.setdefault(e.id, set()).add(which)
     assert found == REACHES | {"i-3/r_drift_pelts": {"walk_snares"}, "iii-5/r_home_charwood": {"fetch_charwood"},
-                               "iii-5/r_home_poles": {"fell_long_poles"}, "iii-6/r_relit_poles": {"fell_long_poles"}, "v-5/r_open_poles": {"fell_long_poles"}}
+                               "iii-5/r_home_poles": {"fell_long_poles"}, "iii-6/r_relit_poles": {"fell_long_poles"}, "v-5/r_open_poles": {"fell_long_poles"}} | SET_AN_HOUR
     assert all(on_a_card(made.effects[EffectId(name)]) for name in REACHES)
 
 
