@@ -3861,6 +3861,25 @@
           },
           "work": {
             "$ref": "#/components/schemas/HandSeconds"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/Progress",
+            "description": "The bar of all of it."
+          },
+          "steps": {
+            "title": "Steps",
+            "type": "integer"
+          },
+          "step_ends_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the step under way ends. Null: it waits."
           }
         },
         "required": [
@@ -3868,7 +3887,10 @@
           "source",
           "name",
           "done_work",
-          "work"
+          "work",
+          "progress",
+          "steps",
+          "step_ends_at"
         ],
         "title": "HoursRow",
         "type": "object"

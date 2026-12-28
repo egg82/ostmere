@@ -7,7 +7,7 @@ import { atHour, type Card, handsOn, lies, shortBy, underWay } from "../facts";
 /** With more than this in the block, those with no share fold into one row. */
 export const MOST_OPEN = 8;
 
-export const everyDay = (card: Card): boolean => card.group === "every_day";
+export const everyDay = (card: Pick<Card, "group">): boolean => card.group === "every_day";
 /** No mix takes it, as one that is laid a load at a time: it has no share, and never folds. */
 export const alone = (card: Card): boolean => everyDay(card) && !card.mixable;
 

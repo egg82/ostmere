@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
-from ..base import At, HandSeconds, Id, Price, Share, Thing, Units, Wire, Words
+from ..base import At, HandSeconds, Id, Price, Progress, Share, Thing, Units, Wire, Words
 
 
 class StoreReached(Wire):
@@ -114,6 +114,11 @@ class HoursRow(Wire):
     """The answer's button."""
     done_work: HandSeconds
     work: HandSeconds
+    progress: Progress
+    """The bar of all of it."""
+    steps: int
+    step_ends_at: At | None
+    """When the step under way ends. Null: it waits."""
 
 
 type QueueRow = Annotated[TapRow | RunRow | MixRow | HoursRow, Field(discriminator="kind")]

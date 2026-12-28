@@ -1357,6 +1357,12 @@ export interface components {
             name: components["schemas"]["Words"];
             done_work: components["schemas"]["HandSeconds"];
             work: components["schemas"]["HandSeconds"];
+            /** @description The bar of all of it. */
+            progress: components["schemas"]["Progress"];
+            /** Steps */
+            steps: number;
+            /** @description When the step under way ends. Null: it waits. */
+            step_ends_at: components["schemas"]["At"] | null;
         };
         /** Hurt */
         Hurt: {

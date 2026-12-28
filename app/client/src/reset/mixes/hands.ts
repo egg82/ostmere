@@ -9,7 +9,7 @@ import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
 import { everyDay } from "../work/every/day";
-import { dayJob, endsOf, firstFull, handsText, hasHands, inHand, shareDone, type Card } from "../work/facts";
+import { dayJob, endsOf, firstFull, handsText, hasHands, hoursOn, inHand, shareDone, type Job } from "../work/facts";
 import { hueOf } from "./bar";
 import { drop } from "../shell/pick/drop";
 import type { Drafts } from "./drafts";
@@ -19,18 +19,18 @@ import { daySays, type DaySays } from "./says";
 const TICK_MS = 1000;
 
 /** An everyday job has no end: under a mix it fills one of what it makes over and over (851). The end of the fill that it is in. */
-function fillEnds({ fill }: Card, now: number): number | null {
+function fillEnds({ fill }: Job, now: number): number | null {
   return fill && fill.rate > 0 ? now + (UNITS_PER_ITEM - heldAt(fill, now) % UNITS_PER_ITEM) / fill.rate : null;
 }
 
 /** The job that the hands are on and that ends first: a whole-day or a tapped one has them all, and a mix's go on side by side. A stopped mix has none (SC43). */
-export function doing(view: View, now: number): { card: Card; ends: number | null; done: number; hue: string } | null {
+export function doing(view: View, now: number): { card: Job; ends: number | null; done: number; hue: string } | null {
   const long = dayJob(view);
   if (long) return { card: long, ends: endsOf(long), done: shareDone(long, now), hue: "" };
-  const tapped = inHand(view);
+  const tapped = inHand(view) ?? hoursOn(view);
   const running = view.mixes.find((m) => m.mix === view.days[0]?.running);
   const parts = running && !running.retired ? running.parts : [];
-  const at = (card: Card): number => parts.findIndex((p) => "card" in p && p.card === card.card);
+  const at = (card: Job): number => parts.findIndex((p) => "card" in p && p.card === card.card);
   const mine = tapped ? [tapped] : view.cards.filter((c) => at(c) >= 0);
   return mine.flatMap((card) => {
     const end = endsOf(card), filling = tapped || end !== null || !everyDay(card) ? null : fillEnds(card, now);

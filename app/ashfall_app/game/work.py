@@ -18,7 +18,7 @@ from ..economy.state import SeasonIs as SeasonIs
 from ..economy.state import AmountMark as AmountMark, Mark as Mark, OnStore as OnStore, ShareMark as ShareMark
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .actions import Refusal
-from .views.days import ClaimView as ClaimView, DayKind as DayKind, DayView as DayView
+from .views.days import ClaimView as ClaimView, DayKind as DayKind, DayView as DayView, Progress
 
 
 class CardGroup(Enum):
@@ -148,6 +148,12 @@ class QueueRow:
     """The button of the answer whose hours it is (SC81)."""
     done: int = 0
     """What is done of those, in hand-seconds."""
+    bar: Progress | None = None
+    """Of those hours."""
+    steps: int = 0
+    """How many they are worked in."""
+    ends: int | None = None
+    """When the step under way ends."""
 
 
 @dataclass(frozen=True)

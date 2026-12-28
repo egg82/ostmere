@@ -11,6 +11,7 @@ from ...engine.core.segments import Segment
 from ..actions import Refusal
 from ..told import Beside, HurtView, Link
 from ..work import CardChange, CardGroup, CardTap, Matters, Named, Queueing, SettingView, StageView
+from .days import Progress
 
 
 @dataclass(frozen=True)
@@ -101,17 +102,6 @@ class Hour:
     takes: tuple[tuple[StoreId, int | None, int], ...]
     """Each with what there is of it, as `CardView.inputs` has it."""
     makes: tuple[tuple[StoreId, int], ...]
-
-
-@dataclass(frozen=True)
-class Progress:
-    """What is done of a bar's work at `since` and how fast it goes on, in thousandths of a second of one person's work."""
-
-    since: int
-    done_ms: int
-    gain_ms: int
-    """A second. 0: it stands."""
-    whole_ms: int
 
 
 @dataclass(frozen=True)

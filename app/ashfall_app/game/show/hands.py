@@ -37,6 +37,7 @@ from .desk import Desk
 from .placing.groups import town_mixes
 from .head.store import lost_share
 from .picked import held_off, lacking_of, lacks, line_waits, mix_row
+from .tasks.hours import hours_row
 from .tasks.loaded import load_left
 
 HOUR = 3600
@@ -194,9 +195,7 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     if isinstance(entry, QueuedMix):
         return mix_row(d.at.town, entry)
     if isinstance(entry, QueuedHours):
-        claim = claim_of(d.at.town.economy, entry)
-        assert claim is not None
-        return QueueRow(entry, claim.whole, name=claim.words, done=claim.work.start_value // RATE_SCALE)
+        return hours_row(d, entry)
     town, card = d.at.town, d.catalogue.cards[entry.card]
     bar, ahead = (length(town, entry) // RATE_SCALE, run_takes(town, entry)) if isinstance(entry, QueuedRun) else (0, None)
     if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id) and not entry.before_rules:
