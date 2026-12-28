@@ -71,7 +71,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     unnamed = any(x.row is None and x.id != EATING for s in stores for x in s.drains)   # not always among the sources: a store that says no rate lists none
     if unnamed or any(k is None for s in stores for k, _ in (*s.sources, *s.wants)):
         out[Named.SOURCE, REST] = own.get(f"state:{REST}", "")
-    out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
+    out |= {(Named.SOURCE, c.source): _claim(d, c) for c in (*claims, *(c for day in days for c in day.claims))}
     named = names_of(shown_mixes(d), lambda card: card_name(d, card) if card in d.catalogue.cards else "", d.words.page.get("idle", ""))
     out |= {(Named.MIX, mix): word for mix, word in named.items()}
     out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.kind is DayKind.CREW}
