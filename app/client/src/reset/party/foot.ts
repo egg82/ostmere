@@ -65,6 +65,8 @@ export class Foot {
     const stops = trouble ? trouble.text : this.stops(card, pick);
     setText(this.note, this.turned === pick.ids && pick.ids.length === card.most ? withFull(stops, ctx.word("party_full")) : stops);
     this.note.hidden = this.note.textContent === "";
+    // where nobody on the board can be picked there is nothing to send
+    this.button.hidden = !trouble && pick.ids.length === 0 && this.last !== null && this.last.others.every((o) => o.kept !== null);
     setText(this.button, ctx.word(...this.label(pick, names)));
     if (this.doing.busy) this.button.setAttribute("aria-busy", "true");
     else this.button.removeAttribute("aria-busy");
