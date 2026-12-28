@@ -17,7 +17,7 @@ from ..placing import split, town_mixes
 from ..placing.on_crew import Crews
 from .line_runs import held_line
 from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
-from .pace import abilities, cannot, fit, of_turn, skill_pace
+from .pace import abilities, cannot, fit, of_own, skill_pace
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..stages import finished, under_way
 from ..stores import Town, acts
@@ -195,12 +195,12 @@ class Folk(Crews):
         return by
 
     def on_card(self, who: PersonId, card: Card) -> Fraction:
-        """What an hour of theirs on the card is worth beside their others: by its skill, and by their crew's turn where it is the
-        crew's own job."""
+        """What an hour of theirs on the card is worth beside their others: by its skill, and by the rates on their crew where it is
+        the crew's own job."""
         crew, by = self.crew_of.get(who), skill_pace(self.town, who, card)
         if crew is None or card.id not in self.of_crews.get(crew, ()) and not (crew in self.records and card.id in self.records[crew].works):
             return by
-        return by * (WHOLE + of_turn(self.town, crew))
+        return by * (WHOLE + of_own(self.town, crew))
 
     def in_order(self, who: PersonId) -> bool:
         """What they do first is a mix that somebody has set, not equal parts."""

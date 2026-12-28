@@ -6,7 +6,7 @@ from fractions import Fraction
 
 from ...design.cards import Bent, ByCrew, Card
 from ...design.conditions import Fact
-from ...design.effects import CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, SkillTarget, StateTarget, StoreTarget
+from ...design.effects import CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, SceneTarget, SkillTarget, StateTarget, StoreTarget
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, EffectId, PersonId
 from ..cardlife.hurts import in_bed
@@ -30,11 +30,12 @@ BEDS = {Measured("game:loft_sleepers"): EffectId("ii-4/r_loft_beds")}
 
 
 def shifts(effect: Effect) -> bool:
-    """So much more or less of an hour's work: of everybody's, of so many of the town's hands, or of crews by turns on their own jobs."""
+    """So much more or less of an hour's work: of everybody's, of so many of the town's hands, or of crews on their own jobs, by turns after a
+    card or all at once after a visit."""
     if effect.on is not On.SPEED or effect.op not in (Do.ADD, Do.TAKE) or effect.unit not in ("percent", "fraction"):
         return False
-    by_turns = any(isinstance(t, CardTarget) for t in effect.reaches) and any(isinstance(t, CrewTarget) for t in effect.within)
-    return Flow.TOWN in effect.reaches or any(t in BEDS for t in effect.within) or by_turns
+    of_crews = any(isinstance(t, CardTarget | SceneTarget) for t in effect.reaches) and any(isinstance(t, CrewTarget) for t in effect.within)
+    return Flow.TOWN in effect.reaches or any(t in BEDS for t in effect.within) or of_crews
 
 
 def _part(effect: Effect) -> Fraction:
@@ -59,12 +60,17 @@ def of_all(town: Town) -> Fraction:
     return more
 
 
-def of_turn(town: Town, crew: CrewId) -> Fraction:
-    """What a crew's turn at a card that the crews take a stage each adds to an hour on its own jobs, from the end of its own stage. The
-    rate's `when` allows for the days from the first turn to the last, so a crew's days count on from its own as the last one's do."""
+def of_own(town: Town, crew: CrewId) -> Fraction:
+    """What the rates on a crew add to an hour on its own jobs. One after a visit holds for all of them while its `when` does. One after a
+    card that the crews take a stage each holds from the end of the crew's own stage: its `when` allows for the days from the first turn
+    to the last, so a crew's days count on from its own as the last one's do."""
     made, more = town.plan.catalogue, NONE
     for effect in made.speeds:
         if not shifts(effect) or CrewTarget(crew) not in effect.within:
+            continue
+        if any(isinstance(t, SceneTarget) for t in effect.reaches):
+            if acts(town, effect):
+                more += _part(effect)
             continue
         card = next((made.cards[t.card] for t in effect.reaches if isinstance(t, CardTarget)), None)
         if card is None or not isinstance(card.doer, ByCrew) or not isinstance(by := card.doer.crew, StateTarget):

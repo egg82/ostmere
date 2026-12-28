@@ -10,7 +10,7 @@ from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
 from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId
-from ashfall_app.economy.hands.pace import of_turn, skill_pace
+from ashfall_app.economy.hands.pace import of_own, skill_pace
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.limits.rooms import room_now
@@ -114,9 +114,13 @@ def test_more_or_less_of_an_hours_work_is_by_the_rates_number(made: Catalogue) -
     for stage, days, crews in ((1, 0, ("wood",)), (5, 6, ("wood", "stone", "scribes", "racks")), (5, 7, ())):
         facts = facts_of(made, {**FACTS, (Fact.OPENED, "v-2"): True, (Fact.STAGE, "crews_off"): stage, (Fact.DAYS, "crews_off"): days})
         economy = replace(turned.economy, cards={**turned.economy.cards, CardId("crews_off"): CardState(stage=stage)})
-        had = {c for c in ("wood", "stone", "scribes", "racks") if of_turn(replace(turned, economy=economy, facts=facts), CrewId(c))}
+        had = {c for c in ("wood", "stone", "scribes", "racks") if of_own(replace(turned, economy=economy, facts=facts), CrewId(c))}
         assert had == set(crews)
     # Where each crew's end is kept, its seven days are its own.
     kept = {"turn:crews_off:wood": 0, "turn:crews_off:stone": 86_400}
     economy = replace(turned.economy, time=7 * 86_400, tallies=kept, cards={**turned.economy.cards, CardId("crews_off"): CardState(stage=2)})
-    assert [c for c in ("wood", "stone") if of_turn(replace(turned, economy=economy, facts=facts), CrewId(c))] == ["stone"]
+    assert [c for c in ("wood", "stone") if of_own(replace(turned, economy=economy, facts=facts), CrewId(c))] == ["stone"]
+    # After a visit, all of them at once, for seven days.
+    for days, crews in ((0, {"wood", "stone", "scribes", "racks"}), (6, {"wood", "stone", "scribes", "racks"}), (7, set())):
+        facts = facts_of(made, {**FACTS, (Fact.OPENED, "v-2"): True, (Fact.SEEN, "idle_day"): True, (Fact.DAYS, "idle_day"): days})
+        assert {c for c in ("wood", "stone", "scribes", "racks") if of_own(replace(turned, facts=facts), CrewId(c))} == crews
