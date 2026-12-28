@@ -42,7 +42,7 @@ def _plain(effect: Effect) -> bool:
 
 def _of_their_day(effect: Effect) -> bool:
     """Plain hand-hours of the day of people it names, for as long as its `when` holds."""
-    return effect.on is On.HOURS and effect.unit is None and _plain(effect) and all(isinstance(t, PersonTarget | StateTarget) for t in effect.reaches) \
+    return effect.on is On.HOURS and effect.unit in (None, HAND_HOURS) and _plain(effect) and all(isinstance(t, PersonTarget | StateTarget) for t in effect.reaches) \
         and (effect.per is Per.DAY or effect.per is Per.ONCE and effect.op is Do.SET)
 
 

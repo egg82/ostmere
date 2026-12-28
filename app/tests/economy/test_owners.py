@@ -13,6 +13,7 @@ from ashfall_app.design.effects import Do, Effect, On, Per, PersonTarget
 from ashfall_app.design.parts.kept import Holder
 from ashfall_app.design.ids import EffectId, PersonId, StateId
 from ashfall_app.economy import plan
+from ashfall_app.economy.limits.kinds import counted
 from ashfall_app.economy.hands.hours import cost_in_hours, held_daily
 from ashfall_app.economy.owners import BY_WORKS, OWED, lacking, owing
 from ashfall_app.economy.limits.later import NOT_THE_TOWNS, OWED_RATES
@@ -97,6 +98,7 @@ def test_every_real_rate_of_hours_is_an_answers_cost_or_charged_once_or_owed(mad
     costs = [e for e in hours if e.id in passed_on and cost_in_hours(e)]
     plan = plan_of(made)
     done = {e.id for e in hours} & {*BY_WORKS, MEND, *(e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew))}
+    done |= {e.id for e in hours if counted(e) and any(e.id in line.price for line in made.bill)}
     assert len(costs) > 30 and sum(n for (on, _), n in owing(made).items() if on is On.HOURS) == len(hours) - len(costs) - len(done)
 
 

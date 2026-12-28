@@ -94,6 +94,11 @@ def is_fuel_cart(e: Effect) -> bool:
     return e.on is On.STORE and e.op is Do.ADD and e.per is Per.EACH and e.each == (Flow.RAIDS,) and e.within == (POST,) and isinstance(e.amount, Fraction)
 
 
+def is_gate_count(e: Effect) -> bool:
+    """Raids more or fewer on the closed gate in a season."""
+    return e.on is On.RAIDS and e.scope == "gate" and e.per is Per.SEASON and e.op in (Do.ADD, Do.TAKE) and isinstance(e.amount, Fraction)
+
+
 def of_raids(e: Effect) -> bool:
     """Any of these."""
-    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_pins, is_bend, is_camp, is_worth, is_worn, is_stop, is_most, is_more, is_cart_share, is_cart_room, is_fuel_cart))
+    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_pins, is_bend, is_camp, is_worth, is_worn, is_stop, is_most, is_more, is_cart_share, is_cart_room, is_fuel_cart, is_gate_count))

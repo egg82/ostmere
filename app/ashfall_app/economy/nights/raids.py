@@ -6,10 +6,13 @@ from fractions import Fraction
 
 from ...design.conditions import Facts
 from ...design.effects import Do, Effect, On, PlaceTarget
-from ...design.ids import PlaceId, StateId
-from ...engine.core.ids import StoreId
+from ...design.conditions import Fact
+from ...design.ids import OutcomeId, PlaceId, StateId
+from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..cardlife.odds import roll
 from ..changes import shift
+from ..limits.raiders import is_gate_count
 from ..live import LiveFacts
 from ..measures import TOOK_PELTS
 from ..plan import town_stores
@@ -21,9 +24,13 @@ A_RAID = 1_000_000
 """RaidState.due_part, once a raid is due."""
 TOWN, ROAD = PlaceId("town"), PlaceId("road")
 """ROAD is in RaidState.due_part alone, for all that is raided along it (road.py)."""
+GATE_RAIDS = "raids:gate"
+"""A tally: the raids on the town that have fallen due this Drift while a rate counts them more or fewer."""
+NTH = tuple((OutcomeId(str(n)), 1) for n in range(1, 5))
+"""Which of those raids is the one that comes twice, or not at all."""
 
 
-def raided(town: Town, seen_week: bool, visited: bool) -> Economy:
+def raided(town: Town, seen_week: bool, visited: bool, seed: int) -> Economy:
     """This dawn's raids. `visited`: somebody looked in on the day that has ended, and so has seen what stood then."""
     if visited:
         kept = {name: at for name, at in town.economy.tallies.items() if name != TOOK_PELTS}
@@ -33,9 +40,26 @@ def raided(town: Town, seen_week: bool, visited: bool) -> Economy:
     road = {place: part for place, part in town.economy.raids.due_part.items() if place == ROAD}
     parts = {**road, **{place: 0 if place in due else part for place, part in parts.items()}}
     town = replace(town, economy=replace(town.economy, raids=replace(town.economy.raids, due_part=parts)))
+    if town.facts.value((Fact.STATE, "season")) != "drift":
+        kept = {name: n for name, n in town.economy.tallies.items() if name != GATE_RAIDS}
+        town = replace(town, economy=replace(town.economy, tallies=kept))
     for place in due:
-        town = replace(town, economy=_robbed(town, place))
+        town, times = _times(town, seed) if place == TOWN else (town, 1)
+        for _ in range(times):
+            town = replace(town, economy=_robbed(town, place))
     return town.economy
+
+
+def _times(town: Town, seed: int) -> tuple[Town, int]:
+    """How often the raid that is due comes. Once in a Drift, a seeded one of those that a rate counts comes that many
+    times more or fewer, never below none."""
+    more = sum(r.amount * (-1 if r.op is Do.TAKE else 1) for r in town.plan.raiding
+               if is_gate_count(r) and isinstance(r.amount, Fraction) and acts(town, r))
+    if not more:
+        return town, 1
+    n = town.economy.tallies.get(GATE_RAIDS, 0) + 1
+    town = replace(town, economy=replace(town.economy, tallies={**town.economy.tallies, GATE_RAIDS: n}))
+    return town, max(0, 1 + int(more)) if str(n) == roll(seed, CardId(GATE_RAIDS), 0, NTH) else 1
 
 
 def coming(town: Town) -> tuple[Fraction, Mapping[StoreId, int]] | None:

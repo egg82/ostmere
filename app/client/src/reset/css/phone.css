@@ -65,9 +65,10 @@
   .th-foot .th-slot:has(> [aria-expanded="true"]) > .tq-shade { display: block; }
   .home-screen:has(.th-foot:not([hidden])) { padding-bottom: calc(var(--bar-h) + var(--foot-h, 52px) + 4px); }
   .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: calc(var(--bar-h) + var(--foot-h, 52px)); }
-  /* a row brought on screen (head/storerow.ts) stops over the bars at the foot: the tabs, this strip, and Back where a link led */
-  .stores-page .store-row { scroll-margin-bottom: calc(var(--bar-h) + var(--foot-h, 52px)); }
-  .home-screen:has(> .trail-bar:not([hidden])) .stores-page .store-row { scroll-margin-bottom: calc(var(--bar-h) + var(--foot-h, 52px) + 4rem); }
+  /* what has the keyboard, or is brought on screen, stops over the bars at the foot: the tabs (work.css, --bar-h), this strip, and Back where a link led */
+  html:has(.home-screen) { scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+  html:has(.home-screen .th-foot:not([hidden])) { scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom) + var(--foot-h, 52px)); }
+  html:has(.home-screen > .trail-bar:not([hidden])) { scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom) + var(--foot-h, 52px) + 4rem); }
 }
 .th-next > .th-name { display: block; font-variant-numeric: tabular-nums; }
 .th-next > .th-name::after { content: attr(data-room); display: block; height: 0; overflow: hidden; visibility: hidden; }
@@ -84,4 +85,5 @@
   .th-foot { bottom: 0; }
   .home-screen:has(.th-foot:not([hidden])) { padding-bottom: calc(var(--foot-h, 52px) + .75rem); }
   .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: var(--foot-h, 52px); }
+  html:has(.home-screen .th-foot:not([hidden])) { scroll-padding-bottom: var(--foot-h, 52px); }
 }

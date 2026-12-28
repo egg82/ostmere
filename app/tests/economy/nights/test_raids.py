@@ -60,6 +60,13 @@ def test_it_takes_no_more_than_hangs_there_once_the_lamps_have_had_their_share(m
     assert held(nights(made, holding(smoked_strips=8, fat=20), 4, more))[-1] == left
 
 
+@pytest.mark.parametrize(("spear", "raids"), [("davy", 6), ("edith", 4)])
+def test_whoever_stands_the_gate_brings_one_raid_more_or_fewer_in_a_drift(made: Catalogue, spear: str, raids: int) -> None:
+    """Five come in these nights as a rule, and the one that differs is among the first four."""
+    more = {(Fact.OPENED, "ii-5"): True, (Fact.STATE, "spear_with"): spear, (Fact.STATE, "davy_is"): "town"}
+    assert len(nights(made, holding(smoked_strips=200), 12, more)[-1].raids.untold) == raids
+
+
 def test_none_comes_past_a_week_unseen_and_the_count_goes_on_from_the_return(made: Catalogue) -> None:
     away = nights(made, holding(smoked_strips=30), 20, seen=6)
     assert held(away) == [30, 30, 24, 24, *[18] * 16]

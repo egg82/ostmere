@@ -107,15 +107,16 @@ class Placed:
 
     def pieces(self, inside: Callable[[int, int], bool]) -> tuple[PieceView, ...]:
         """One whose row shows nothing now isn't drawn, but what goes with it still has its place. `inside` is asked of where a thing
-        stands: a drawing may hang over the edge, and a cover's stands where the picture ends. One whose fire is out shows its unlit state and no flames, and one that is only a light
-        isn't drawn."""
+        stands: a drawing may hang over the edge, and a cover's stands where the picture ends, as may one at the `whole` picture's
+        spot whose record says `small_view`. One whose fire is out shows its unlit state and no flames, and one that is only a light isn't drawn."""
         order = [*Layer]
         out: list[tuple[bool, PieceView]] = []
         for ident, record in self.scene.items():
             at = self.piece(ident)
             dark = ident in self.cold
             laid = self.layers.get(ident, (Layer.STANDING,))
-            if at is None or laid[0] is not Layer.COVER and not inside(*at) or dark and laid[0] in (Layer.LIGHT, Layer.GROUND_LIGHT):
+            over_all = laid[0] is Layer.COVER or spot_of(record, self.facts, self.work) == "whole" and record.fields.get("small_view") is True
+            if at is None or not over_all and not inside(*at) or dark and laid[0] in (Layer.LIGHT, Layer.GROUND_LIGHT):
                 continue
             foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
             names = listed(record.fields["piece"]) or (record.fields["piece"],)
