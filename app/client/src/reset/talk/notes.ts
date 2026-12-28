@@ -15,7 +15,7 @@ import { cross } from "./cross";
 import { cut, keepKeys, uncut, wordsOf } from "./fit";
 import { leads, linked, way } from "./leads";
 import { Mention } from "./mention";
-import { type Box, edgeOf, may, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
+import { type Box, edgeOf, may, meets, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
 import { covered, readable, rectOf, seenFor, seenScreen } from "./room";
 import { type Found, TAPPED, thingOf, type Used } from "./things";
 import { Waited } from "./waited";
@@ -205,7 +205,7 @@ export class Notes {
   private put(spot: Spot, by: Box, points: boolean): void {
     this.box.style.left = `${spot.left}px`;
     this.box.style.top = `${spot.top}px`;
-    this.box.dataset["side"] = points ? spot.side : "";
+    this.box.dataset["side"] = points && meets(spot, this.size(), by) ? spot.side : "";
     this.box.style.setProperty("--point", `${pointAt(spot, this.size(), by)}px`);
   }
 

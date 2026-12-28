@@ -1,6 +1,7 @@
 // Where a lesson's box goes (SC53), apart from the page: beside its thing, whole and inside the screen, never over what is `never` to
 // be covered. On empty ground, else on a group's heading, else on what can't be pressed now; where none of these has room it waits,
-// and one that has waited a visit comes over what can, as few as may be. By a tab's mark it is right by the mark or not at all.
+// and one that has waited a visit comes over what can, as few as may be. By a tab's mark it is right by the mark or not at all,
+// but for beside it past a bar (the goal, 1001).
 export interface Box { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
 export type Side = "under" | "over" | "right" | "left";
 export interface Spot { readonly left: number; readonly top: number; readonly side: Side }
@@ -65,12 +66,14 @@ export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Si
     ?? (waited ? dearer(bestBy(thing, size, { ...round, ready: [] }, sides, true), 4) : null);
 }
 
+/** What holds a tab's mark is its own row of tabs, not a bar between. */
+const holds = (bar: Box, thing: Box): boolean => bar.left <= thing.left && bar.left + bar.width >= thing.left + thing.width
+  && bar.top <= thing.top && bar.top + bar.height >= thing.top + thing.height;
+
 /** Beside the thing, or under or over it with nothing but bars between, each a gap off the next. */
 function rightBy(box: Box, side: Side, thing: Box, never: readonly Box[]): boolean {
   if (side === "left" || side === "right") return true;
-  // what holds the thing is its own row of tabs, not a bar between
-  const holds = (n: Box): boolean => n.top <= thing.top && n.top + n.height >= thing.top + thing.height;
-  const up = side === "over", across = never.filter((n) => !holds(n) && n.left < box.left + box.width && box.left < n.left + n.width);
+  const up = side === "over", across = never.filter((n) => !holds(n, thing) && n.left < box.left + box.width && box.left < n.left + n.width);
   let edge = up ? thing.top : thing.top + thing.height;
   for (const bar of across.sort((a, b) => (up ? b.top - a.top : a.top - b.top))) {
     const end = bar.top + bar.height;
@@ -91,9 +94,11 @@ function bestBy(thing: Box, size: Size, round: Round, sides: readonly Side[], he
   const at: Record<Side, () => Box[]> = {
     under: () => lefts.map((left) => back(past({ left, top: thing.top + thing.height + GAP, width, height }, true, bars))),
     over: () => lefts.map((left) => back(past({ left, top: thing.top - height - GAP, width, height }, false, bars))),
-    right: () => [{ left: thing.left + thing.width + GAP, top: down, width, height }],
-    left: () => [{ left: thing.left - width - GAP, top: down, width, height }],
+    right: () => [beside({ left: thing.left + thing.width + GAP, top: down, width, height })],
+    left: () => [beside({ left: thing.left - width - GAP, top: down, width, height })],
   };
+  // by a tab's mark it goes down past a bar that lies beside the mark, but not past what holds the mark, its row of tabs
+  const beside = (box: Box): Box => (round.read && !never.some((n) => holds(n, thing) && over(box, n)) ? past(box, true, never) : box);
   const gap = (box: Box): number => Math.max(box.top - thing.top - thing.height, thing.top - box.top - height);
   let best: { spot: Spot; cost: number } | null = null;
   for (const side of sides) {
@@ -111,6 +116,13 @@ export const edgeOf = (thing: Box, seen: Box, beyond: "above" | "below"): Box =>
   left: within(thing.left, seen.left, seen.left + seen.width - thing.width), width: Math.min(thing.width, seen.width),
   top: beyond === "above" ? seen.top : seen.top + seen.height, height: 0,
 });
+
+/** Whether a pointer on the box's side still meets the thing: one beside it that has gone down past a bar may not. */
+export function meets(spot: Spot, size: Size, thing: Box): boolean {
+  if (spot.side === "under" || spot.side === "over") return true;
+  const at = spot.top + pointAt(spot, size, thing);
+  return at >= thing.top && at <= thing.top + thing.height;
+}
 
 /** How far along the box's side its pointer stands, so that it points at the thing. */
 export function pointAt(spot: Spot, size: Size, thing: Box): number {
