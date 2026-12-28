@@ -94,7 +94,7 @@
 {"record": "i-3/steep_roofs_up", "day": null, "night": null, "fit": "best", "wants": null}
 {"record": "i-3/bloom", "piece": "mushrooms", "day": "caps", "night": "caps", "fit": "near", "wants": "pale mushrooms on every stump and log, fewer with each load"}
 {"record": "i-3/cap_strings", "day": "strings", "night": "strings", "fit": "near", "wants": "one more string each load"}
-{"record": "i-3/crows", "day": "open", "night": null, "fit": "near", "wants": "a row of several crows"}
+{"record": "i-3/crows", "foot": [70, 42], "day": "row", "night": null, "fit": "best", "wants": null}
 {"record": "i-3/gap_wall", "piece": "stake_rings", "day": [{"when": "stage:wall_gap>=2", "state": "wall_3"}, {"when": "always", "state": "rising_2"}], "night": [{"when": "stage:wall_gap>=2", "state": "wall_3"}, {"when": "always", "state": "rising_2"}], "fit": "near", "wants": "room left for a gate in the whole side"}
 {"record": "i-3/stream_wall", "foot": [752, 440], "day": [{"when": "stage:wall_stream>=2", "state": "wall_4"}, {"when": "always", "state": "low_2"}], "night": [{"when": "stage:wall_stream>=2", "state": "wall_4"}, {"when": "always", "state": "low_2"}], "fit": "best", "wants": null}
 {"record": "i-3/ridge_wall", "foot": [32, 330], "day": "bound", "night": "bound", "fit": "near", "wants": "which stage shows half the side and which all of it"}
