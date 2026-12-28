@@ -7,7 +7,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
 import { everyDay } from "./every/day";
 import { type Card, handsOn, held, inHand, onlyShares } from "./facts";
-import { handsBusy, oneMore, runOnce, tapInNext, waits } from "./run";
+import { forLater, handsBusy, oneMore, runOnce, tapInNext, waits } from "./run";
 import { wishes } from "../shell/turn/wishes";
 import type { Part } from "./parts";
 
@@ -62,10 +62,10 @@ export function tapPart(ctx: ScreenContext): Part {
     draw: (drawn) => {
       card = drawn.card.card;
       const queued = onlyShares(drawn.card) ? null : tapInNext(drawn.view, drawn.card);
-      next = queued !== null;
       // the button of one that the hands are on is its stop; a tap of its row is what adds one
       run = onlyShares(drawn.card) || handsOn(drawn.view, drawn.card) ? null : queued ?? runOnce(drawn.view, drawn.card);
       tap = onlyShares(drawn.card) ? null : run ? "start" : drawn.card.one_tap;
+      next = queued !== null || tap === "start" && !handsOn(drawn.view, drawn.card) && forLater(drawn.view, drawn.card);
       const away = everyDay(drawn.card) && !drawn.card.needs_home ? drawn.card.cannot_go : [];
       const kept = keptFrom(ctx, drawn.view, drawn.card);
       why = kept && [...kept, ...reasons(ctx, { blocked: null, cannot_go: away })];

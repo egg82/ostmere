@@ -3,7 +3,7 @@ import type { Wire } from "../../api/reset";
 import { entryOf, setQueue, withCard } from "../queue/entries";
 import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
-import { byLoad, handsOn, inHand, onlyShares, shortBy, underWay } from "./facts";
+import { byLoad, handsOn, hasHands, inHand, onlyShares, shortBy, underWay } from "./facts";
 
 type Card = Wire["Card"];
 
@@ -53,7 +53,10 @@ export function startOf(view: View, card: Card): Action | null {
   return runOnce(view, card) ?? (card.one_tap === "start" ? { kind: "send", card: card.card, person_ids: [] } : null);
 }
 
-/** What a tap of its row sends, and whether that starts it now. Null: the tap opens it. */
+/** A job has the hands, by whoever's doing, and this one needs them: they don't go to it now, whatever its tap sends (SC23). */
+export const forLater = (view: View, card: Card): boolean => (card.queue_as === "run" || card.queue_as === "tap") && hasHands(view) !== undefined;
+
+/** What a tap of its row sends, and whether the hands go to it now. Null: the tap opens it. */
 export function oneMore(view: View, card: Card): { starts: boolean; action: Action } | null {
   // the hands are on it, and asked what it asks already
   if (handsOn(view, card)) {
@@ -61,7 +64,7 @@ export function oneMore(view: View, card: Card): { starts: boolean; action: Acti
     return action && { starts: false, action };
   }
   const start = startOf(view, card);
-  if (start) return { starts: true, action: start };
+  if (start) return { starts: !forLater(view, card), action: start };
   const next = onlyShares(card) || asksFirst(card) && !card.nobody_on || !tapInNext(view, card) ? null : tappedNext(view, card);
   return next && { starts: false, action: next };
 }
