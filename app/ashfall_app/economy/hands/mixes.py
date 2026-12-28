@@ -243,12 +243,13 @@ def latched(town: Town) -> Mapping[PersonId | CrewId, Day]:
 
 
 def ruled(town: Town) -> dict[str, int]:
-    """The tally of the line that a rule has the player's hands on, if one does. The opening's are tapped, and `Day.tap` has them."""
+    """The tally of the line that a rule has the player's hands on, if one does: 1 once they have put something in, and 0 until then. The
+    opening's are tapped, and `Day.tap` has them."""
     if not any(isinstance(rule, TapRule) for rule in town.economy.days.get(PLAYER, Day(None)).rules):
         return {}
     now = runs(town, PLAYER)
     late = now.by is not None and now.card is not None and town.plan.catalogue.cards[now.card].stretch != OPENING
-    return {f"{RULED}{now.card}": 1} if late else {}
+    return {(name := f"{RULED}{now.card}"): town.economy.tallies.get(name, 0)} if late else {}
 
 
 def _on(town: Town, rule: Rule, when: RuleKind | None, was: bool) -> bool:

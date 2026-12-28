@@ -12,6 +12,7 @@ from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ..cards import state_of, work_of
+from ..limits.rooms import RULED
 from ..needs.cures import idle_need
 from ..settling.notch import next_notch
 from ..settling.spans import moved, reaches
@@ -46,6 +47,8 @@ def worked_at(town: Town, each: Each, to: int) -> dict[str, int]:
                 of, times = bar, times + 1 + rounds
             out |= {key + OF: of, key + TIMES: times}
         out[key] = done
+        if RULED + name in tallies:
+            out[RULED + name] = 1
     return out
 
 
