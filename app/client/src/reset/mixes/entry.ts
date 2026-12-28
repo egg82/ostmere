@@ -1,5 +1,6 @@
 // The wide head of the work column: the mix's split with its percents, the mix's name, which is the list of mixes, and Edit.
 import { el, setText } from "../../ui/dom";
+import { hurtNow } from "../party/hurt";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { firstFull, hasHands } from "../work/facts";
@@ -28,8 +29,8 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   node.append(what, first, mixes.node, edit, state, mixes.said);
 
   /** Under one job nothing is idle, and the button says that the mix comes after. */
-  function drawState(says: DaySays, alone: boolean, full: string): void {
-    const said = [["hands-then", alone ? "" : says.then], ["hands-draft", says.mix ? says.draft : ""], [says.stands ? "hands-idle idle-said" : "hands-idle", alone ? "" : says.idle], ["day-over", says.over], ["hands-status", says.stopped], ["hands-wasted", full]] as const;
+  function drawState(says: DaySays, alone: boolean, full: string, hurt: string | null): void {
+    const said = [["hands-then", alone ? "" : says.then], ["hands-draft", says.mix ? says.draft : ""], ["hurt-until", alone ? "" : hurt ?? ""], [says.stands ? "hands-idle idle-said" : "hands-idle", alone || hurt !== null ? "" : says.idle], ["day-over", says.over], ["hands-status", says.stopped], ["hands-wasted", full]] as const;
     state.replaceChildren(...said.filter(([, text]) => text !== "").flatMap(([name, text]) => [el("span", name, text), " "]));
     state.hidden = state.children.length === 0;
   }
@@ -56,7 +57,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
         ? says.parts.map((name, i) => ({ key: `${i} ${name}`, name, share: null, faded: false }))
         : partsOf(view, runs, (i) => says.mix!.parts[i]?.faded ?? false));
       const full = firstFull(view);
-      drawState(says, alone, full ? ctx.word("hands_wasted", { item: full.name }) : "");
+      drawState(says, alone, full ? ctx.word("hands_wasted", { item: full.name }) : "", hurtNow(ctx, view, "player"));
       one.draw(view);
       mixes.draw(view, owner);
       if (mix.hidden || node.hidden) mixes.shut();
