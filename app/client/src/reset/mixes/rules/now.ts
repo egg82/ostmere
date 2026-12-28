@@ -25,7 +25,7 @@ function onNow(ctx: ScreenContext, drafts: Drafts, view: View, day: Day | undefi
   if (day === view.days[0]) {
     const on = doing(view, ctx.now()), says = daySays(ctx, drafts, view)!;
     const hours = on?.card.card === "" ? on.card.name : "";   // they have no card to show
-    const said = day.stands_idle ? idle(day) : { text: says.stopped || says.over || hours || says.idle || ctx.word("your_day"), idle: false };
+    const said = day.stands_idle ? idle(day) : { text: hours || says.stopped || says.over || says.idle || ctx.word("your_day"), idle: false };
     return { ids: on ? [on.card.card] : [], said };
   }
   const count = new Map<string, number>();
