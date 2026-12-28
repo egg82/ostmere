@@ -73,7 +73,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
     # Speeds that name a card and are not a pace on the card itself (limits/kinds.paces).
-    "#1057": {On.SPEED: {"card": 13}},
+    "#1057": {On.SPEED: {"card": 7}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
 Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""

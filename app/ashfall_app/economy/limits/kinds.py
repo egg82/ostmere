@@ -45,19 +45,24 @@ CAPS = {Per.STANDING, Per.ONCE}
 """A cap that is raised `once` stays up for as long as its `when` holds, as a standing one does."""
 
 
+def paced_cards(effect: Effect) -> tuple[CardId, ...]:
+    """The cards that a rate on pace names: those it reaches, else those it is within, when it reaches the skill or the store."""
+    return tuple(t.card for t in effect.reaches if isinstance(t, CardTarget)) or tuple(t.card for t in effect.within if isinstance(t, CardTarget))
+
+
 def paces(effect: Effect) -> bool:
-    """So many times the pace of the work of the cards it reaches, by hand or with a party that is out."""
+    """So many times the pace of the work of the cards it names, by hand or with a party that is out. One that goes by how many
+    there are of something is not this."""
     return (effect.on is On.SPEED and effect.op is Do.TIMES and isinstance(effect.amount, Fraction)
-            and any(isinstance(t, CardTarget) for t in effect.reaches))
+            and not effect.each and bool(paced_cards(effect)))
 
 
 def by_pace(rates: Iterable[Effect]) -> dict[CardId, tuple[Effect, ...]]:
     """Those of them that pace a card's work, by card."""
     out: dict[CardId, tuple[Effect, ...]] = {}
     for rate in filter(paces, rates):
-        for target in rate.reaches:
-            if isinstance(target, CardTarget):
-                out[target.card] = (*out.get(target.card, ()), rate)
+        for card in paced_cards(rate):
+            out[card] = (*out.get(card, ()), rate)
     return out
 
 
