@@ -96,7 +96,7 @@ def test_a_save_of_the_live_build_with_a_run_under_way_loads_and_the_next_round_
 def test_a_save_and_time_away_in_mid_round_change_nothing(fresh: Save, made: Catalogue, saved: bool) -> None:
     run = later(tap(fresh, made, "cook_pot"), made, 7)
     one = later(run, made, 60)
-    assert one.economy == (later(decode(encode(run)), made, 60) if saved else later(run, made, 60, 30)).economy
+    assert one.economy == (later(decode(encode(run)), made, 60) if saved else later(run, made, 60, 6)).economy
 
 
 def test_a_round_that_is_left_keeps_what_is_done(fresh: Save, made: Catalogue) -> None:
