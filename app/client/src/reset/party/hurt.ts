@@ -11,6 +11,13 @@ export function hurtNow(ctx: ScreenContext, view: View, person: string): string 
   return got.bed_until > now ? ctx.word("hurt", { t: span(got.bed_until - now) }) : null;
 }
 
+/** Nobody whose day it is is up, so nothing in it is "on now". */
+export function dayHurt(ctx: ScreenContext, view: View, day: View["days"][number]): boolean {
+  const one = day.person ?? (day.kind === "person" ? day.owner : null);
+  const whose = day.owner === view.days[0]?.owner ? ["player"] : one !== null ? [one] : day.person_ids;
+  return whose.length > 0 && whose.every((p) => hurtNow(ctx, view, p) !== null);
+}
+
 /** Null for somebody whom no hurt keeps from it, and where nobody can say for how long. */
 export function hurtOf(ctx: ScreenContext, { hurts }: Pick<Wire["Party"], "hurts">, person: string): string | null {
   const h = hurts.find((x) => x.person === person), now = ctx.now();

@@ -1,6 +1,7 @@
 // The jobs on somebody else's day: the one that has every hour of it, which stands at the head (SC78), and those with a part of it,
 // each a line under the mix's rows. The player's own stands on their strip.
 import { el, keyed, setText } from "../../ui/dom";
+import { hurtNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
 import { handsText, hasHands, whenText } from "../work/facts";
@@ -44,6 +45,10 @@ export function headJob(ctx: ScreenContext): { node: HTMLElement; draw(view: Vie
   const draw = ticking(node, (view: View) => {
     const card = hasHands(view), day = view.days[0];
     if (!card || !day) return;
+    const hurt = hurtNow(ctx, view, "player");
+    name.classList.toggle("hurt-until", hurt !== null);
+    bar.node.hidden = when.hidden = hurt !== null;
+    if (hurt !== null) { setText(name, hurt); return; }
     const by = day.job === card.card ? ruled(ctx, view, day) : null;
     if (by) sayRuled(name, by);
     else setText(name, card.name);

@@ -102,6 +102,9 @@
 /* somebody idle on a mix the player set (SC72): one small red dot, on the corner of a face or a tab, or before the word where neither is */
 .idle-mark::after, .idle-said::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--alarm); }
 .face.idle-mark::after, .tab.idle-mark::after { position: absolute; top: .1rem; right: .1rem; box-shadow: 0 0 0 1px var(--bg); }
+.face.idle-mark::after { width: calc(.55rem / var(--ts, 1)); height: calc(.55rem / var(--ts, 1)); }   /* one size at every text size, as the face is */
 .tab.idle-mark { position: relative; }
 @media (max-width: 1023px) { .tab.idle-mark::after { right: auto; left: max(.25rem, calc(50% - 1.2rem)); top: .35rem; } }   /* left of the icon, never past the tab: the news square stands right of it */
 .idle-said::before { display: inline-block; margin-right: .35em; }
+/* somebody hurt: a small plus where the idle one's dot is, told by its shape too */
+.face.hurt-mark::after { content: ""; position: absolute; top: .1rem; right: .1rem; width: calc(.7rem / var(--ts, 1)); height: calc(.7rem / var(--ts, 1)); background: linear-gradient(var(--alarm) 0 0) center / 100% 36% no-repeat, linear-gradient(var(--alarm) 0 0) center / 36% 100% no-repeat; filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 1px var(--bg)); }

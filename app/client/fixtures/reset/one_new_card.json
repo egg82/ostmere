@@ -4572,6 +4572,10 @@
     "text": "Hurt"
    },
    {
+    "word": "hurt_short",
+    "text": "hurt"
+   },
+   {
     "word": "full_day",
     "text": "Can work a full day in {t}"
    },
