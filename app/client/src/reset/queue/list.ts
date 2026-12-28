@@ -84,7 +84,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     const queued = view.queued;
     node.hidden = queued.length === 0 && !canPlan(view) && !view.cards.some((c) => c.queue_as !== null);   // from when anything can wait (SC75)
     const bare = queued.length === 0 && !canPlan(view);   // nothing in it to open
-    if (bare) unfolded = false;
+    unfolded &&= !bare;
     head.hidden = !inline;
     body.hidden = inline && !unfolded;
     foot.hidden = inRules || !canPlan(view);
@@ -92,11 +92,8 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     chev.classList.toggle("up", unfolded);
     chev.hidden = bare;
     setText(title, ctx.word("heading/queue"));
-    // the closed line names the first that waits, and counts the others that do
-    const count = waitingIn(view), at = queued.findIndex((row, i) => !(row.kind === "mix" && view.queued_on === i) && waiting(row, view.queued_on === i) > 0);
-    const next = queued[at], others = next ? count - waiting(next, view.queued_on === at) : 0;
-    setText(first, inRules ? note : unfolded || !next ? "" : [rowName(ctx, next, view.queued_on === at), ...(waits(view, next) ? [ctx.word("full")] : []), ...unfelt(ctx, view, next, view.queued_on === at), ...after(ctx, next)].join(" "));
-    setText(rest, inRules ? (count ? String(count) : "") : unfolded || !others ? "" : `+${others}`);
+    const words = inRules ? [note, String(waitingIn(view) || "")] : closedLine(ctx, view, unfolded);
+    [first, rest].forEach((part, i) => { setText(part, words[i]!); });
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
     const fixed = fixedRows(queued, view.queued_on), read = queued.map((row, at) => onlyRead(row, view.queued_on === at));
@@ -119,6 +116,15 @@ function reach(row: HTMLElement | undefined): void {
   row.tabIndex = -1;
   row.focus({ preventScroll: true });
   bringIntoView(document, row);
+}
+
+/** The closed line: the first entry that waits, and how much else does. */
+function closedLine(ctx: ScreenContext, view: View, open: boolean): [string, string] {
+  const queued = view.queued, at = queued.findIndex((row, i) => !(row.kind === "mix" && view.queued_on === i) && waiting(row, view.queued_on === i) > 0);
+  const next = queued[at], on = view.queued_on === at;
+  if (open || !next) return ["", ""];
+  const others = waitingIn(view) - waiting(next, on);
+  return [[rowName(ctx, next, on), ...(waits(view, next) ? [ctx.word("full")] : []), ...unfelt(ctx, view, next, on), ...after(ctx, next)].join(" "), others ? `+${others}` : ""];
 }
 
 /** Its job makes only what is full, so it is passed over until there is room. A tap entry that takes hands is never passed over for that. */
