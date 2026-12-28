@@ -1,8 +1,10 @@
 """A play from a new game or a kept save to where it stops, and the replay of its log. The log is `log.jsonl` in the play's folder,
 with `end-<stretch>.save` for each stretch that ended, `last.save` where it stopped and `start.save` where it began from one."""
 import json
+import random
 import time
 import traceback
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -13,6 +15,7 @@ from ashfall_app.game.save import Save, encode
 from .policy import Policy
 from .town import Line, Town, digest
 from .visit import Visit
+from .wrong import Watch
 
 HOUR, DAY = 3_600, 86_400
 
@@ -41,8 +44,18 @@ def marks(town: Town) -> set[object]:
             *(("answered", i) for i in story.answered), *(("opened", i) for i in story.opened), *(("ended", i) for i in story.ended)}
 
 
-def play(catalogue: Catalogue, policy: Policy, out: Path, limits: Limits, start: Path | None = None) -> str:
-    """Returns why it stopped."""
+def away_s(policy: Policy, now: int) -> int:
+    """How long the random player stays away."""
+    rng = random.Random(f"{policy.seed}:{now}:away")
+    how, short, long = rng.random(), policy.often["short_away"], policy.often["long_away"]
+    if how < short:
+        return rng.randint(60, HOUR)
+    return rng.randint(36 * HOUR, 60 * HOUR) if how < short + long else rng.randint(HOUR, 14 * HOUR)
+
+
+def play(catalogue: Catalogue, policy: Policy, out: Path, limits: Limits, start: Path | None = None,
+         tally: Counter[str] | None = None) -> str:
+    """Returns why it stopped. `tally` takes the count of each kind of thing that looked wrong."""
     out.mkdir(parents=True, exist_ok=True)
     with (out / "log.jsonl").open("w") as log:
         def write(line: Line) -> None:
@@ -50,6 +63,7 @@ def play(catalogue: Catalogue, policy: Policy, out: Path, limits: Limits, start:
             log.flush()
 
         town = Town(catalogue, write)
+        watch = Watch(town, policy, out, write, Counter() if tally is None else tally)
         try:
             if start is None:
                 town.begin(policy.game_seed, policy.second_of_day)
@@ -57,18 +71,19 @@ def play(catalogue: Catalogue, policy: Policy, out: Path, limits: Limits, start:
                 text = start.read_text()
                 (out / "start.save").write_text(text)
                 town.load(text)
-            why = _visits(town, policy, out, limits, start is None)
+            why = _visits(town, watch, policy, out, limits, start is None)
             (out / "last.save").write_text(encode(town.save))
             return why
-        except Exception:
+        except Exception as e:
             (out / "error.txt").write_text(traceback.format_exc())
             (out / "error.save").write_text(encode(town.save))
+            watch.note("raise", [type(e).__name__, "stopped"], town.save)
             return f"exception after line {town.n}: {out / 'error.txt'}"
 
 
-def _visits(town: Town, policy: Policy, out: Path, limits: Limits, fresh: bool) -> str:
+def _visits(town: Town, watch: Watch, policy: Policy, out: Path, limits: Limits, fresh: bool) -> str:
     began, still, got = time.monotonic(), 0, set[object]()
-    ended = set(map(str, town.save.story.ended))
+    ended, back = set(map(str, town.save.story.ended)), 0
     for visit in range(limits.visits):
         if limits.until in ended:
             return f"reached {limits.until}"
@@ -76,8 +91,17 @@ def _visits(town: Town, policy: Policy, out: Path, limits: Limits, fresh: bool) 
             return "action limit"
         if time.monotonic() - began >= limits.seconds:
             return "time limit"
-        at = 0 if fresh and visit == 0 else next_visit(town.save, policy.visit_hours, town.save.economy.time)
-        Visit(town, policy, at, next_visit(town.save, policy.visit_hours, at)).play()
+        now = town.save.economy.time
+        if policy.jobs == "random":
+            at = 0 if fresh and visit == 0 else max(back, now + 1)
+            back = at + away_s(policy, at)
+        else:
+            at = 0 if fresh and visit == 0 else next_visit(town.save, policy.visit_hours, now)
+            back = next_visit(town.save, policy.visit_hours, at)
+        Visit(town, policy, at, back).play()
+        watch.visit(marks(town))
+        if policy.jobs == "random":
+            watch.away(max(back, town.save.economy.time + 1))
         now_ended = set(map(str, town.save.story.ended))
         for stretch in sorted(now_ended - ended):
             (out / f"end-{stretch}.save").write_text(encode(town.save))
@@ -97,6 +121,8 @@ def replay(catalogue: Catalogue, out: Path) -> str | None:
     made: list[Line] = []
     town = Town(catalogue, made.append)
     for number, line in enumerate(logged, 1):
+        if line["do"] == "wrong":
+            continue
         try:
             if line["do"] == "load":
                 town.load((out / "start.save").read_text())
