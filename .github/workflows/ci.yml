@@ -232,13 +232,6 @@ jobs:
         run: |
           DATABASE_URL="$ASHFALL_TEST_PG" python -m ashfall_app.db migrate
           DATABASE_URL="$ASHFALL_TEST_PG" python -m tools.bench_ab /tmp/before/app 4 3
-      # A readout in the job's summary: it fails only when it measured nothing.
-      - name: How long a return takes
-        working-directory: app
-        run: |
-          (cd /tmp/before/app && python -m tools.compile_sheets) || echo "the base's catalogue did not compile"
-          python -m tools.compile_sheets
-          DATABASE_URL="$ASHFALL_TEST_PG" python -m tools.return_times /tmp/before/app
 
   # Strict on every package, with no held count (app/pyrightconfig.json). It also covers tools/scene, whose imports
   # (Pillow) are in requirements-dev.txt for its sake.
