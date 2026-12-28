@@ -171,10 +171,10 @@ def test_a_load_under_way_at_the_hand_over_ends_when_its_round_was_to(made: Cata
 def test_the_view_says_which_rules_run_the_load(start: Save, made: Catalogue) -> None:
     both = SetRules(PLAYER, (*rule(2, 6).rules, *rule(50, 60).rules))
 
-    def beside(save: Save, action: SetRules | SetQueue | Send) -> tuple[int, ...]:
-        return view(did(save, made, action), made).days[0].beside
+    def on(save: Save, action: SetRules | SetQueue | Send) -> tuple[int, ...]:
+        return view(did(save, made, action), made).days[0].background_on
 
-    assert beside(start, both) == (0, 1)
-    assert beside(start, LAY) == () and beside(holding(start, {DAMP: 2}), both) == ()
-    assert beside(holding(start, {DRY: 72}), rule(72, 72)) == ()
-    assert beside(did(start, made, SetQueue((QueuedTap(WALL, times=2),))), both) == ()
+    assert on(start, both) == (0, 1)
+    assert on(start, LAY) == () and on(holding(start, {DAMP: 2}), both) == ()
+    assert on(holding(start, {DRY: 72}), rule(72, 72)) == ()
+    assert on(did(start, made, SetQueue((QueuedTap(WALL, times=2),))), both) == ()

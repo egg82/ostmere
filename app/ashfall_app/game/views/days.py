@@ -77,7 +77,7 @@ class DayView:
     """Of a crew of several and a town mix: its lines that a store holds, each with what it is short of (823)."""
     jobs_over: tuple[int, ...] = ()
     """The positions in `rules` of those whose job is over for good."""
-    beside: tuple[int, ...] = ()
+    background_on: tuple[int, ...] = ()
     """The positions in `rules` of those that hold and whose background job, which takes no hands, is running by them (1024)."""
     idle: bool = False
     """Nothing in the mix that the player set can run (SC72): of a crew of several and a town mix, for everybody in it."""

@@ -968,12 +968,12 @@ export interface components {
              */
             holding: number[];
             /**
-             * Beside
+             * Background On
              * @description The positions in `rules`, from 0, of those that hold and whose background job, which takes no hands, is running by them: `rule_on`
              *     is said of them too. One whose job can't start (its store is full, or what it takes is short) isn't among them.
              * @default []
              */
-            beside: number[];
+            background_on: number[];
             /**
              * And Waits
              * @description The positions in `rules`, from 0, of those that wait for their `and_when` alone. Any other that doesn't hold waits for its `when`.

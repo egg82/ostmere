@@ -2793,13 +2793,13 @@
             "title": "Holding",
             "type": "array"
           },
-          "beside": {
+          "background_on": {
             "default": [],
             "description": "The positions in `rules`, from 0, of those that hold and whose background job, which takes no hands, is running by them: `rule_on`\nis said of them too. One whose job can't start (its store is full, or what it takes is short) isn't among them.",
             "items": {
               "type": "integer"
             },
-            "title": "Beside",
+            "title": "Background On",
             "type": "array"
           },
           "and_waits": {
