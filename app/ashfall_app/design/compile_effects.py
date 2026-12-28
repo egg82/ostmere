@@ -33,6 +33,8 @@ class EffectCompiler:
             raise ValueError("`cuts` is a list of one rate or more, on a need's `times`")
         if "instead_of" in record and not (record["instead_of"] and made.on is On.NEED):
             raise ValueError("`instead_of` is a list of one store or more, on a need")
+        if record.get("head_start") is not None and made.amount != 2:
+            raise ValueError("a `head_start` is paid out an hour for an hour, so its `amount` is 2")
         pool, beside = (None if record.get(key) is None else self.rate_id(stretch, str(record[key])) for key in ("pool", "goes_out_with"))
         return replace(made, at_end=made.per is Per.EACH and record["acts"].get("for") != "load", when=self._waited(made.when, record), takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
                        cuts=tuple(self.rate_id(stretch, i) for i in names(record, "cuts")),
