@@ -26,7 +26,7 @@ export const WORDS = [
   "book_next_new", "book_days", "heading/asked", "day_all", "heading/journal_pages", "heading/waiting_part",
   "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
   "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
-  "rules", "rule_under", "rule_over", "rule_else", "rule_passed", "rule_lacks", "rule_job_over", "rule_on", "with_crew", "mix_by_rule", "run_by_rule", "rule_behind", "rule_after", "rule_after_n", "rule_not", "rule_now", "rule_now_of", "heading/rule_needs", "heading/rule_seasons", "heading/rule_mixes", "heading/rule_fit", "heading/rule_jobs", "delete_rule", "heading/rule_when", "heading/rule_until", "heading/rule_and", "rule_and_none",
+  "rules", "rule_under", "rule_over", "rule_else", "rule_passed", "rule_lacks", "rule_job_over", "rule_on", "rule_on_at", "with_crew", "mix_by_rule", "run_by_rule", "rule_behind", "rule_after", "rule_after_n", "rule_not", "rule_now", "rule_now_of", "heading/rule_needs", "heading/rule_seasons", "heading/rule_mixes", "heading/rule_fit", "heading/rule_jobs", "delete_rule", "heading/rule_when", "heading/rule_until", "heading/rule_and", "rule_and_none",
   "new_rule", "rules_full", "heading/need_why", "need_ends", "heading/need_helps", "heading/need_rule", "heading/rule_run", "rule_reaches", "rule_falls",
   "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "kept_for", "held_for", "queue_out", "queue_place", "queue_times", "rule_up", "rule_down", "row_handle", "when_ready", "times_done",
   "close",

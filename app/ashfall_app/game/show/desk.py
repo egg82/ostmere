@@ -161,6 +161,11 @@ class Desk:
         return Loop(self.save.economy, self.catalogue, self.facts).now()
 
     @cached_property
+    def turning(self) -> dict[int, tuple[Instant, dict[StoreId, int]]]:
+        """Of each town that a store's time has been asked of, when the jobs' changes move each store: worked out once a view."""
+        return {}
+
+    @cached_property
     def known(self) -> "AtHand":
         return AtHand(self.save.economy, self.catalogue, self.at.town)
 

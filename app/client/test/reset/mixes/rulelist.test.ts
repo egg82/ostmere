@@ -45,7 +45,11 @@ for (const row of rows(needy).slice(0, 2)) {
 
 // why a rule on a store isn't on: behind an earlier one that runs, or what the store holds, in the unit of its first mark
 const behind = await rulesPage(withRules([OLD, TAP, { ...TAP, when: onStore("s01", true, share(90), share(10), RED) }], { rule_on: 0, holding: [0, 1] }));
-assert.deepEqual(rows(behind).slice(0, 3).map((r) => atRest(r)[4]), ["on now", "rule 1 first", "now 20%"]);
+assert.deepEqual(rows(behind).slice(0, 3).map((r) => atRest(r)[4]), ["on now, 41 →\u00a04", "rule 1 first", "now 20%"]);
+
+// what the store holds and where the rule lets go, both in the kind of its first mark, whichever way it waits and whatever "until" is kept in
+const over = await rulesPage((v) => withRules([{ ...TAP, when: onStore("s01", true, share(90), units(10), RED) }], { rule_on: 0, holding: [0] })(withCaps({ s01: 50 })(v)));
+assert.equal(atRest(rows(over)[0]!)[4], "on now, 82% →\u00a020%");
 
 // a share is rounded down, as the amount is: only a full store reads as full
 const nearly = await rulesPage((v) => withRules([{ ...TAP, when: onStore("s01", false, share(25), share(75), RED) }])(withCaps({ s01: 41.2 })(v)));
