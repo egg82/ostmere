@@ -77,7 +77,7 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     if isinstance(economy := doc.get("economy"), dict) and isinstance(skills := economy.get("skills"), dict):
         unspent: dict[str, Json] = {"spent": False}   # from before a head start
         doc = {**doc, "economy": {**economy, "skills": {name: unspent | had if isinstance(had, dict) else had for name, had in skills.items()}}}
-    doc = one_oil(one_store(doc))
+    doc = _lessons_counted(one_oil(one_store(doc)))
     page = doc.get("page")
     if not isinstance(page, dict):
         return doc
@@ -92,6 +92,25 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     page = {"top_line": None} | page
     page = {"stood": [], "unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None, "had_used": False} | page
     return {**doc, "page": page}
+
+
+LESSONS = "iii-7/r_letters_day"
+
+
+def _lessons_counted(doc: dict[str, Json]) -> dict[str, Json]:
+    """Lessons that were counted by the days since `first_dawn` alone have no tally. They keep what they showed: a dawn for that day and
+    one for each since, up to twelve, or six with the book."""
+    economy, story, calendar = doc.get("economy"), doc.get("story"), doc.get("calendar")
+    if not (isinstance(economy, dict) and isinstance(story, dict) and isinstance(calendar, dict)):
+        return doc
+    tallies, seen, states = economy.get("tallies"), story.get("seen"), story.get("states")
+    if not (isinstance(tallies, dict) and isinstance(seen, dict) and isinstance(states, dict)) or LESSONS in tallies or "letters_done" in states:
+        return doc
+    first, today = seen.get("first_dawn"), calendar.get("days")
+    if not (isinstance(first, dict) and isinstance(then := first.get("dawn"), int) and isinstance(today, int)):
+        return doc
+    done = min(today - then + 1, 6 if states.get("o_book") == "give" else 12)
+    return {**doc, "economy": {**economy, "tallies": {**tallies, LESSONS: 0}}, "story": {**story, "states": {**states, "letters_done": done}}}
 
 
 def _one_party(orders: dict[str, Json]) -> dict[str, Json]:
