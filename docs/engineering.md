@@ -238,7 +238,8 @@ suite still runs in seconds.
   after 1 and 7 days away, on a town kept of each of i-1, i-2 and i-3 (`app/tests/game/returns/`), the merge-base beside
   this build, in wall seconds and as a ratio. No time fails it; a run that measured nothing does. One run of the same
   code against itself scatters about 0.9 to 1.2. `--away 1,7,60` adds the sixty days that CI has no time for, and
-  `python -m tools.return_times --make` plays the towns anew when a change of the save's types leaves them unreadable.
+  `python -m tools.return_times --make` plays the towns anew. They are read as a player's save is, so one that can't be
+  read wants a step in `app/ashfall_app/game/versions.py`.
 
 ## Deploys with two builds live
 

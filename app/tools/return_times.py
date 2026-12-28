@@ -8,8 +8,8 @@ Run from app/, with DATABASE_URL (a migrated database) and the catalogue compile
 
 A town is put in a row of its own, the clock set that many days past it, and the page's open is posted until it has caught up.
 The time is the wall seconds over those requests, which is what a player waits; the two trees are timed at once, a process each,
-so that a busy machine slows both. Make the towns anew when a change to
-the save's types leaves them unreadable.
+so that a busy machine slows both. The towns are read as a player's save
+is, older formats too: one that this tree can't read wants a step in game/versions.py, not towns made anew.
 
 It is a readout: no time and no ratio fails it. Exit 2 is a run that measured nothing: a town that is not there or that this
 tree can't open, or a visit that moved no time. A base that can't be measured leaves its column empty. This file is copied into
