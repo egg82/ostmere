@@ -89,7 +89,8 @@ def _now(town: TownNumbers, ref: Ref) -> Answer:
 
 def _makes(town: TownNumbers, ref: Ref) -> Answer:
     """An hour, at the card's own pace."""
-    return _figure(dict(_standing(town, ref).makes), ref) * paced(town.card(ref), town.facts, town.at.town.plan.paced)
+    hourly = there(dict(_standing(town, ref).makes).get(StoreId(ref.parts[1])), ref)
+    return hourly * paced(town.card(ref), town.facts, town.at.town.plan.paced)
 
 
 def _out(town: TownNumbers, ref: Ref) -> Answer:
