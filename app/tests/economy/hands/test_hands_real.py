@@ -11,7 +11,7 @@ from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Fact, Name, Value
 from ashfall_app.design.effects import PersonTarget
-from ashfall_app.design.ids import PLAYER, EffectId, PersonId
+from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId
 from ashfall_app.economy.hands.pace import of_theirs, skill_pace
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.plan import plan_of
@@ -136,7 +136,7 @@ def test_more_or_less_of_an_hours_work_is_by_the_rates_number(made: Catalogue) -
     economy = replace(turned.economy, time=7 * 86_400, tallies=kept, cards={**turned.economy.cards, CardId("crews_off"): CardState(stage=2)})
     assert theirs(economy, {(Fact.STAGE, "crews_off"): 2, (Fact.DAYS, "crews_off"): 7}) == of("stone")
     # A person's own, and a crew's that the crew is named by.
-    less = {who: -Fraction(1, 4) for who in Crews(turned).on["scribes"]}
+    less = {who: -Fraction(1, 4) for who in Crews(turned).on[CrewId("scribes")]}
     for name, by in (("ii-5/r_lettice_weak", {PersonId("lettice"): -Fraction(1, 10)}), ("v-1/r_grace_readers", less)):
         held = replace(turned.plan.catalogue.effects[EffectId(name)], when=ALWAYS)
         small = replace(turned.plan.catalogue, effects={held.id: held})
