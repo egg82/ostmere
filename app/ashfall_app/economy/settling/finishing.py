@@ -7,7 +7,8 @@ from ...engine.core.ids import CardId
 from ..cards import state_of
 from ..limits.rooms import RULED
 from ..stages import started_once
-from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, TapRule
+from ..hands.claims import going
+from ..state import Day, Economy, Queued, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from ..hands import line_runs
 from ..hands.days import begun, credited
@@ -49,10 +50,10 @@ def _ruled_under_way(town: Town, card: CardId) -> bool:
 def joined_late(town: Town, before: tuple[Queued, ...]) -> Economy:
     """The town's economy with what the player has just added marked, where a rule had a round of the job under way (952). A job that was
     in the list before keeps what it had."""
-    had = {entry.card for entry in before if not isinstance(entry, QueuedMix) and not entry.before_rules}
+    had = {entry.card for entry in before if isinstance(entry, QueuedTap | QueuedRun) and not entry.before_rules}
     queue = tuple(
         replace(entry, rule_first=True)
-        if not isinstance(entry, QueuedMix) and not entry.before_rules and entry.card not in had and _ruled_under_way(town, entry.card) else entry
+        if isinstance(entry, QueuedTap | QueuedRun) and not entry.before_rules and entry.card not in had and _ruled_under_way(town, entry.card) else entry
         for entry in town.economy.orders.queue)
     return replace(town.economy, orders=replace(town.economy.orders, queue=queue))
 
@@ -96,7 +97,7 @@ def finishing(town: Town, called: Callable[[Town], Economy]) -> Economy:
     the first rule on a card."""
     economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
     line = ruled_round(economy)
-    if line is None or day.tap is not None or runs(replace(town, economy=called(town)), PLAYER).card == line:
+    if line is None or day.tap is not None or going(economy) or runs(replace(town, economy=called(town)), PLAYER).card == line:
         return economy
     return kept_on(town, line)
 

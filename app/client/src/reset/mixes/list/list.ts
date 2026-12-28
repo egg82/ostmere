@@ -4,7 +4,7 @@ import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
 import { wishes } from "../../shell/turn/wishes";
 import { Doing } from "../../work/doing";
-import { holding } from "../../work/facts";
+import { holding, hoursOn } from "../../work/facts";
 import { hueOf } from "../bar";
 import { drop } from "../../shell/pick/drop";
 import type { Drafts } from "../drafts";
@@ -21,7 +21,7 @@ export const byRule = (ctx: ScreenContext, day: View["days"][number]): string[] 
 
 /** What a mix says while a job has the hands, which is never that it is on (SC78). */
 export const afterJob = (ctx: ScreenContext, view: View, day: View["days"][number]): string =>
-  ctx.word("rule_after", { job: view.cards.find((c) => c.card === holding(view, day))?.name ?? "\u2014" });
+  ctx.word("rule_after", { job: view.cards.find((c) => c.card === holding(view, day))?.name ?? (day === view.days[0] ? hoursOn(view)?.name : undefined) ?? "\u2014" });
 
 /** Stands for the name in the word, so that the rule after it can be set small. */
 const MARK = "\u0001";

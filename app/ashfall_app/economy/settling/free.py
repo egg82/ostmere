@@ -9,7 +9,7 @@ from ..hands.days import begun, in_next
 from ..limits.floors import floor, spare
 from ..loads.lying import by_load
 from ..stages import under_way
-from ..state import Queued, QueuedMix, QueuedRun, QueuedTap
+from ..state import Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town, amount_in
 
 type Holds = tuple[CardId, StoreId, int]
@@ -24,12 +24,12 @@ def lacks(town: Town, card: Card) -> dict[StoreId, int]:
 
 
 def takes(town: Town, entry: Queued) -> Mapping[StoreId, int]:
-    """What the stores must still hold for its next round, where stores are all it waits for. Nothing for a mix. With one under way, what
+    """What the stores must still hold for its next round, where stores are all it waits for. Nothing for a mix or an answer's hours. With one under way, what
     the one after it takes, if there is one in Next: that one has paid."""
     from ..cards import state_of  # deferred, as in `lacks`
     from ..hands.line_runs import has_begun, needs_of, price_of
     from ..loads.laying import price
-    if isinstance(entry, QueuedMix):
+    if isinstance(entry, QueuedMix | QueuedHours):
         return {}
     more = in_next(town.economy.orders.queue, entry.card) > 1
     card = town.plan.catalogue.cards[entry.card]
@@ -83,7 +83,7 @@ def _waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:
 
 def _asked(town: Town, entries: Sequence[Queued]) -> list[Holds]:
     """A job that stands in the list twice asks once."""
-    first = {entry.card: entry for entry in reversed(entries) if not isinstance(entry, QueuedMix)}
+    first = {entry.card: entry for entry in reversed(entries) if isinstance(entry, QueuedTap | QueuedRun)}
     return [(card, store, n) for card, entry in reversed(first.items()) for store, n in takes(town, entry).items()]
 
 
@@ -98,7 +98,7 @@ def start_turns(town: Town) -> list[tuple[StoreId, int]]:
 
 def kept_from(town: Town, entry: Queued) -> tuple[tuple[StoreId, CardId], ...]:
     """Each store that has too little for it and for all above it, with the first job above that holds some of it."""
-    if isinstance(entry, QueuedMix):
+    if isinstance(entry, QueuedMix | QueuedHours):
         return ()
     queue = town.economy.orders.queue
     above = _asked(town, queue[:queue.index(entry)] if entry in queue else queue)

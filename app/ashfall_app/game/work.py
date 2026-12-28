@@ -18,7 +18,7 @@ from ..economy.state import SeasonIs as SeasonIs
 from ..economy.state import AmountMark as AmountMark, Mark as Mark, OnStore as OnStore, ShareMark as ShareMark
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .actions import Refusal
-from .views.days import ClaimView as ClaimView, DayKind as DayKind, DayView as DayView
+from .views.days import ClaimView as ClaimView, DayKind as DayKind, DayView as DayView, Progress
 
 
 class CardGroup(Enum):
@@ -124,7 +124,7 @@ class QueueRow:
 
     entry: Queued
     work: int = 0
-    """The whole of a run, in hand-seconds."""
+    """The whole of a run or of an answer's hours, in hand-seconds."""
     left_s: int | None = None
     """Of a run, what its rounds still to be done would take, in seconds. None while the player can't work. Of a job laid a load at a time, the
     same of its loads (show/tasks/loaded.py, `load_left`)."""
@@ -144,6 +144,16 @@ class QueueRow:
     """A mix that nothing in it can run now (991)."""
     job: CardId | None = None
     """The job of such a mix whose reason its row gives: the first."""
+    name: str = ""
+    """The button of the answer whose hours it is (SC81)."""
+    done: int = 0
+    """What is done of those, in hand-seconds."""
+    bar: Progress | None = None
+    """Of those hours."""
+    steps: int = 0
+    """How many they are worked in."""
+    ends: int | None = None
+    """When the step under way ends."""
 
 
 @dataclass(frozen=True)

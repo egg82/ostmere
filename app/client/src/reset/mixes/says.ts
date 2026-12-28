@@ -2,7 +2,7 @@
 // row opens `owner`'s day. What a card's own tile shows is not said again.
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
-import { dayJob, inHand } from "../work/facts";
+import { dayJob, hasHands } from "../work/facts";
 import { dayLines, emptied, idleIn, idlePercent, nameOf, stalled } from "./facts";
 import { refOf } from "./shares";
 
@@ -43,7 +43,7 @@ export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays
   const still = stalled(ctx, view, day, running?.parts ?? []);
   const nothing = !waits && !long && running !== undefined && emptied(view, running.parts);
   // the player has mixes, none is on, and no job and no rule has the hands (984)
-  const off = view.mixes.length > 0 && running === undefined && day.job === null && !long && !inHand(view);
+  const off = view.mixes.length > 0 && running === undefined && day.job === null && !hasHands(view);
   return {
     owner: day.owner,
     parts: begun.map((p) => nameOf(view, { mix: id, name: "", parts: [], retired: null }, refOf(p))),

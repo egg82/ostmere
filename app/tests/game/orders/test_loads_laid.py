@@ -8,7 +8,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import StateId, StretchId
 from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.loads.lying import count_of, lies
-from ashfall_app.economy.state import AmountMark, CardShare, Day, OnStore, QueuedMix, QueuedRun, QueuedTap, TapRule, Trip
+from ashfall_app.economy.state import AmountMark, CardShare, Day, OnStore, QueuedRun, QueuedTap, TapRule, Trip
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -108,7 +108,7 @@ def test_loads_in_next_are_laid_while_the_player_is_out(start: Save, made: Catal
     out = later(replace(asked, economy=replace(asked.economy, cards={**asked.economy.cards, CardId("walk_edge"): walk})), made, 2 * HOUR)
     assert PLAYER not in in_town(Seam().town(out.economy, made, facts_of(out, made, Seam())))
     assert damp(out) == damp(later(start, made, 2 * HOUR)) - 9 and on_wall(out, made) == 0
-    assert [entry.card for entry in out.economy.orders.queue if not isinstance(entry, QueuedMix)] == ["cut_wood"]
+    assert [entry.card for entry in out.economy.orders.queue if isinstance(entry, QueuedTap | QueuedRun)] == ["cut_wood"]
 
 
 def test_a_rule_lays_load_after_load_until_it_lets_go(start: Save, made: Catalogue) -> None:

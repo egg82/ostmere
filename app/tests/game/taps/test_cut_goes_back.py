@@ -9,7 +9,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import PLAYER, StateId
-from ashfall_app.economy.state import AmountMark, NeedIs, OnStore, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, TapRule
+from ashfall_app.economy.state import AmountMark, NeedIs, OnStore, Queued, QueuedRun, QueuedTap, Rule, TapRule
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
@@ -68,7 +68,7 @@ def begun(card: CardId, *rules: Rule) -> Save:
 
 
 def jobs_in(save: Save) -> list[QueuedTap | QueuedRun]:
-    return [entry for entry in save.economy.orders.queue if not isinstance(entry, QueuedMix)]
+    return [entry for entry in save.economy.orders.queue if isinstance(entry, QueuedTap | QueuedRun)]
 
 
 def rows(save: Save) -> list[tuple[CardId, int, bool]]:
@@ -96,7 +96,7 @@ def test_its_rest_goes_on_after_the_cure_and_then_the_rule_has_the_hands(card: C
 def test_only_the_round_that_had_begun_has_the_place_and_it_keeps_what_was_done(card: CardId) -> None:
     before = begun(card, HOLDS)
     entry = before.economy.orders.queue[0]
-    assert not isinstance(entry, QueuedMix)
+    assert isinstance(entry, QueuedTap | QueuedRun)
     asked: Queued = replace(entry, times=3)
     save = tap(did(before, SetQueue((asked,))), MEAL)
     assert rows(save) == [(MEAL, 1, False), (card, 1, True), (card, 2, False)]

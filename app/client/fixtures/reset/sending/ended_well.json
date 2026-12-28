@@ -3625,6 +3625,10 @@
     "text": "It goes to the top of Next, and starts as soon as you have what it takes."
    },
    {
+    "word": "picked_hours",
+    "text": "It goes to the top of Next."
+   },
+   {
     "word": "picked_row",
     "text": "You said you'd do this, so it stays here until it starts."
    },

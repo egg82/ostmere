@@ -2,7 +2,7 @@
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 
-from ...design.ids import StateId
+from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
 
 
@@ -183,13 +183,24 @@ class QueuedRun:
     taps: int = field(default=0, kw_only=True)
 
 
-type Queued = QueuedTap | QueuedMix | QueuedRun
+@dataclass(frozen=True)
+class QueuedHours:
+    """The hours that an answer costs (SC81), worked a step at a time. Its claim in Economy.claims holds what is done of it."""
+
+    source: EffectId
+    since: int
+    """With `source`, which claim: when it was owed."""
+    to: int | None = field(default=None, kw_only=True)
+    """Where the step under way ends, in thousandths of a hand-second. None: it waits."""
+
+
+type Queued = QueuedTap | QueuedMix | QueuedRun | QueuedHours
 
 
 def one_off(queue: tuple[Queued, ...], n: int, by: int = 1) -> tuple[Queued, ...]:
     """With so many done of the entry at `n`, which waits again, or is gone with its last."""
     entry = queue[n]
-    if isinstance(entry, QueuedMix) or entry.times <= by:
+    if isinstance(entry, QueuedMix | QueuedHours) or entry.times <= by:
         return (*queue[:n], *queue[n + 1:])
     times, taps = entry.times - by, max(0, entry.taps - by)
     less = (replace(entry, times=times, taps=taps, began=None) if isinstance(entry, QueuedTap)
@@ -199,30 +210,30 @@ def one_off(queue: tuple[Queued, ...], n: int, by: int = 1) -> tuple[Queued, ...
 
 def in_next(queue: tuple[Queued, ...], card: CardId) -> int:
     """How often it is in the queue in all, with the one under way."""
-    return sum(entry.times for entry in queue if not isinstance(entry, QueuedMix) and entry.card == card)
+    return sum(entry.times for entry in queue if isinstance(entry, QueuedTap | QueuedRun) and entry.card == card)
 
 
 def credited(queue: tuple[Queued, ...], day: "Day", card: CardId) -> tuple[Queued, ...]:
     """The queue once a round or a step that a rule had of the card is over. It is the entry's too where one asks for the job and stood as it
     started (952), and its count goes down (951). One before the rules has its own round after this one (914). A round of an entry's own is
     counted where it ends."""
-    asks = [entry for entry in queue if not isinstance(entry, QueuedMix) and entry.card == card and not entry.before_rules]
+    asks = [entry for entry in queue if isinstance(entry, QueuedTap | QueuedRun) and entry.card == card and not entry.before_rules]
     if not asks or begun(queue, card) is not None:
         return queue
     if any(entry.rule_first for entry in asks):
-        return tuple(replace(entry, rule_first=False) if not isinstance(entry, QueuedMix) and entry in asks else entry for entry in queue)
+        return tuple(replace(entry, rule_first=False) if isinstance(entry, QueuedTap | QueuedRun) and entry in asks else entry for entry in queue)
     ruled = any(isinstance(rule, TapRule) and rule.card == card for rule in day.rules)
     return one_off(queue, queue.index(asks[0])) if ruled else queue
 
 
 def placed(queue: tuple[Queued, ...]) -> int | None:
     """Where the entry is that has the place before the rules."""
-    return next((n for n, entry in enumerate(queue) if not isinstance(entry, QueuedMix) and entry.before_rules), None)
+    return next((n for n, entry in enumerate(queue) if isinstance(entry, QueuedTap | QueuedRun) and entry.before_rules), None)
 
 
 def same_job(a: Queued, b: Queued) -> bool:
     """One entry could have both, but for what an answer picked."""
-    if isinstance(a, QueuedMix) or isinstance(b, QueuedMix):
+    if isinstance(a, QueuedMix | QueuedHours) or isinstance(b, QueuedMix | QueuedHours):
         return a == b
     return type(a) is type(b) and a.card == b.card
 

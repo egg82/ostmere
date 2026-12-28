@@ -11,6 +11,7 @@ from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cardlife.theirs import named_alone
 from ...economy.cards import all_day, state_of
+from ...economy.hands.claims import claim_of, going
 from ...economy.hands.bar import bar_of, stands_idle, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running
@@ -25,7 +26,7 @@ from ...economy.settling.finishing import next_ruled, ruled_card
 from ...economy.settling.free import kept_from
 from ...economy.shares import NONE
 from ...economy.stages import finished
-from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
+from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..actions import Refusal, Why
@@ -36,6 +37,7 @@ from .desk import Desk
 from .placing.groups import town_mixes
 from .head.store import lost_share
 from .picked import held_off, lacking_of, lacks, line_waits, mix_row
+from .tasks.hours import hours_row
 from .tasks.loaded import load_left
 
 HOUR = 3600
@@ -192,6 +194,8 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     """What it lacks is what its card prints, and nothing for one that has the hands (672)."""
     if isinstance(entry, QueuedMix):
         return mix_row(d.at.town, entry)
+    if isinstance(entry, QueuedHours):
+        return hours_row(d, entry)
     town, card = d.at.town, d.catalogue.cards[entry.card]
     bar, ahead = (length(town, entry) // RATE_SCALE, run_takes(town, entry)) if isinstance(entry, QueuedRun) else (0, None)
     if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id) and not entry.before_rules:
@@ -208,6 +212,8 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
 
 
 def _has(d: Desk, entry: Queued) -> bool:
+    if isinstance(entry, QueuedHours):
+        return claim_of(d.at.town.economy, entry) is not None
     if not isinstance(entry, QueuedMix):
         return entry.card in d.catalogue.cards
     if isinstance(entry.until, SkillAt):
@@ -216,10 +222,12 @@ def _has(d: Desk, entry: Queued) -> bool:
 
 
 def _on(d: Desk) -> int | None:
-    """A run that has the hands, or the entry of the card that has the whole day, or else the entry that controls: a mix that no tap or
+    """A run or a step of an answer's hours that has the hands, or the entry of the card that has the whole day, or else the entry that controls: a mix that no tap or
     rule is over, or a card that hands are on."""
     if (now := running(d.at.town.economy)) is not None:
         return now[0]
+    if hours := going(d.at.town.economy):
+        return d.at.town.economy.orders.queue.index(hours)
     if taken := all_day(d.at.town):
         return next((n for n, entry in enumerate(d.at.town.economy.orders.queue) if isinstance(entry, QueuedTap) and entry.card in taken), None)
     head = controlling(d.at.town)

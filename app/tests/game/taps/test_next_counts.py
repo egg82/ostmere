@@ -6,7 +6,7 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
+from ashfall_app.economy.state import Queued, QueuedRun, QueuedTap, TapRule
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.actions import Send, SetQueue, SetRules
 from ashfall_app.game.save import Save
@@ -21,7 +21,7 @@ __all__ = ["made", "town", "whole"]
 
 
 def counts(save: Save) -> list[tuple[str, int]]:
-    return [(entry.card, entry.times) for entry in save.economy.orders.queue if not isinstance(entry, QueuedMix)]
+    return [(entry.card, entry.times) for entry in save.economy.orders.queue if isinstance(entry, QueuedTap | QueuedRun)]
 
 
 def tap(save: Save, made: Catalogue, card: CardId) -> Save:

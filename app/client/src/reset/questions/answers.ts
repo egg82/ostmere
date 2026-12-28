@@ -77,7 +77,8 @@ class Terms {
     return answers.map((a) => {
       if (stays(a)) return [];
       const own = costNode(this.ctx, view, without(a, shared), a.answer, this.open);
-      const picks = a.picks_job ? [el("p", "picked-next", this.ctx.word("picked_next"))] : [];
+      const next = a.picks_job ? "picked_next" : a.hours_next ? "picked_hours" : null;
+      const picks = next ? [el("p", "picked-next", this.ctx.word(next))] : [];
       return [...(own ? [own] : []), ...picks, ...whyNot(this.ctx, unsaid(a))];
     });
   }

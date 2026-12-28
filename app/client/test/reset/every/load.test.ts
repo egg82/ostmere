@@ -35,7 +35,7 @@ const fill = (id: string) => row(p, id).querySelector(".card-fill");
 assert.deepEqual(["x0", "x1", "x2", "x3", "x4"].map((id) => part(id, ".card-queue").hidden), [true, true, true, true, true], "no plus");
 // nothing lies: what it takes and how long
 assert.deepEqual(is("x0", "every-day", "running", "ready", "unready"), [true, false, true, false]);
-assert.equal(part("x0", ".card-foot").textContent, "30 minutes");
+assert.equal(part("x0", ".card-foot").textContent, "30m");
 assert.ok(needs("x0").includes("damp"));
 assert.equal(fill("x0"), null);
 

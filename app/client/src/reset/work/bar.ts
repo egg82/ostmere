@@ -4,14 +4,14 @@ import { el } from "../../ui/dom";
 import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { everyDay } from "./every/day";
-import { atHour, barEnds, byLoad, type Card, handsOn, shareDone } from "./facts";
+import { atHour, barEnds, byLoad, type Card, handsOn, type Job, shareDone } from "./facts";
 
 /** A fill that takes fewer seconds than this would flicker: the bar stands full instead. */
 const SHORTEST = 2;
 /** A bar has this many marks at most (898). */
 const MOST_MARKS = 48;
 
-export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Card, view: View): void } {
+export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Job, view: View): void } {
   const node = el("span", "card-track");
   node.setAttribute("aria-hidden", "true");
   let until: number | null = null;
@@ -43,7 +43,7 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
     if (node.lastElementChild !== marks) node.append(marks);
   }
 
-  function fillOf(card: Card, view: View): void {
+  function fillOf(card: Job, view: View): void {
     // the player's own round of one runs to its end once, as in the opening (854)
     if (everyDay(card) && !handsOn(view, card)) { until = null; turn(card.fill, byLoad(card)); return; }
     turning = "";

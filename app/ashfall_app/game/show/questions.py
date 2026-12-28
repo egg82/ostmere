@@ -3,9 +3,10 @@ from collections.abc import Container, Iterable, Iterator
 from fractions import Fraction
 
 from ...design.effects import CardTarget, Effect, PersonTarget, PlaceTarget, StoreTarget
-from ...design.ids import ROW_OF, PersonId
+from ...design.ids import PLAYER, ROW_OF, PersonId
 from ...design.records import Question, Slot
 from ...economy.changes import claimed
+from ...economy.state import Claim
 from ...engine.core.ids import LineKey, StoreId
 from ...story import questions
 from ...story.questions import Choice, Shown
@@ -91,7 +92,7 @@ def _answer(d: Desk, choice: Choice) -> AnswerView:
     lines = tuple(_worded(d, key) for key in choice.answer.card)
     due = d.known.due(choice.cost, d.facts)
     cost: tuple[tuple[StoreId, int, int], ...] = tuple((store, n, d.known.store(store, d.facts).stock) for store, n in due.items())
-    return AnswerView(choice.answer.id, lines, refused(choice, d.known, d.facts), cost, _hours(d, choice.cost), tuple((None, x) for x in lines[1:]), choice.stands, bool(choice.answer.queues))
+    return AnswerView(choice.answer.id, lines, refused(choice, d.known, d.facts), cost, _hours(d, choice.cost), tuple((None, x) for x in lines[1:]), choice.stands, bool(choice.answer.queues), choice.answer.claimed_by is None and any(c.who == PLAYER for c in _owed(d, choice.cost)))
 
 
 def _worded(d: Desk, key: LineKey) -> str:
@@ -102,6 +103,11 @@ def _worded(d: Desk, key: LineKey) -> str:
 
 
 def _hours(d: Desk, cost: tuple[Effect, ...]) -> int:
-    """What giving it would leave owed, as the economy would write it down."""
+    """What giving it would leave owed, of the player's and everybody else's."""
+    return sum(owed.whole for owed in _owed(d, cost))
+
+
+def _owed(d: Desk, cost: tuple[Effect, ...]) -> Iterator[Claim]:
+    """As the economy would write it down."""
     had = len(d.at.town.economy.claims)
-    return sum(owed.whole for effect in cost for owed in claimed(d.at.town, effect).claims[had:])
+    return (owed for effect in cost for owed in claimed(d.at.town, effect).claims[had:])

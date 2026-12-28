@@ -282,6 +282,11 @@ export interface components {
              * @description It picks a job, which goes to the top of Next (SC81).
              */
             picks_job: boolean;
+            /**
+             * Hours Next
+             * @description It costs hours of the player's own, which go to the top of Next. Hours that others owe don't (SC81).
+             */
+            hours_next: boolean;
         };
         /**
          * AnswerQuestion
@@ -1359,6 +1364,28 @@ export interface components {
             /** Makes */
             makes: components["schemas"]["Amount"][];
         };
+        /**
+         * HoursRow
+         * @description The hours that an answer costs (SC81): it can't be moved or taken out, and it is never sent back.
+         */
+        HoursRow: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "hours";
+            source: components["schemas"]["Id"];
+            /** @description The answer's button. */
+            name: components["schemas"]["Words"];
+            done_work: components["schemas"]["HandSeconds"];
+            work: components["schemas"]["HandSeconds"];
+            /** @description The bar of all of it. */
+            progress: components["schemas"]["Progress"];
+            /** Steps */
+            steps: number;
+            /** @description When the step under way ends. Null: it waits. */
+            step_ends_at: components["schemas"]["At"] | null;
+        };
         /** Hurt */
         Hurt: {
             person: components["schemas"]["Id"];
@@ -2326,7 +2353,7 @@ export interface components {
             /** Links */
             links: components["schemas"]["Link"][];
         };
-        QueueRow: components["schemas"]["TapRow"] | components["schemas"]["RunRow"] | components["schemas"]["MixRow"];
+        QueueRow: components["schemas"]["TapRow"] | components["schemas"]["RunRow"] | components["schemas"]["MixRow"] | components["schemas"]["HoursRow"];
         Queued: components["schemas"]["TapEntry"] | components["schemas"]["RunEntry"] | components["schemas"]["MixEntry"];
         /**
          * Queueing

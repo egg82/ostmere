@@ -11,7 +11,7 @@ from ashfall_app.design.ids import PLAYER, PersonId
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.cardlife.stage_steps import steps
 from ashfall_app.economy.settling.alike import Known
-from ashfall_app.economy.state import CardShare, Queued, QueuedMix, QueuedTap, Rule, TapRule
+from ashfall_app.economy.state import CardShare, Queued, QueuedTap, Rule, TapRule, QueuedRun
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.engine.core.units import RATE_SCALE
@@ -177,7 +177,7 @@ def test_a_step_and_a_round_are_finished_before_any_other_tap(town: Save, made: 
     for action, card in ((Send(FLOOR, ()), FLOOR), (round_of(save, WOOD), WOOD)):
         lacks, after = seen(save, made, card).lacks, did(save, made, action)
         assert lacks and lacks.why is Why.BUSY and lacks.card == busy
-        assert hands(after) == busy and [e.card for e in after.economy.orders.queue if not isinstance(e, QueuedMix)] == [busy, card]
+        assert hands(after) == busy and [e.card for e in after.economy.orders.queue if isinstance(e, QueuedTap | QueuedRun)] == [busy, card]
     assert seen(save, made, FLOOR).may_queue and hands(did(save, made, SetQueue((*save.economy.orders.queue, QueuedTap(FLOOR))))) == busy
 
 
