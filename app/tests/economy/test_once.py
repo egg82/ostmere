@@ -48,6 +48,16 @@ def test_the_sack_leaves_the_towns_meals_once_and_what_it_holds_is_only_shown(ma
     assert there(fallen_due(made, "iv-3/r_watch_sack", meals=20), "meals") == 20
 
 
+def test_nights_of_the_posts_meals_leave_once_and_never_below_none(made: Catalogue) -> None:
+    eats, lost = made.effects[EffectId("ii-4/r_post_eats")], made.effects[EffectId("ii-7/r_traces_post")]
+    walkers = made.effects[EffectId("ii-4/r_post_eats_walkers")]
+    only = replace(made, effects={**{e.id: replace(e, when=ALWAYS) for e in (eats, lost)}, walkers.id: walkers}, cards={}, people={})
+    for meals, left in ((150, 90), (30, 0)):
+        loop = begun(holding(post_meals=meals), only)
+        assert loop.run(HOUR) is None and loop.run(48 * HOUR) is None
+        assert there(loop.economy, "post_meals") == left
+
+
 def test_a_cap_raised_once_stays_up(made: Catalogue) -> None:
     dry = made.effects[EffectId("after-the-ending/r_lead_hall")]
     done: dict[Name, Value] = {(Fact.OPENED, "after-the-ending"): True, (Fact.DONE, "lead_hall"): True}
