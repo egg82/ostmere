@@ -28,6 +28,11 @@ def abilities(town: Town, who: PersonId) -> Bent | None:
     return first(town.plan.catalogue.abilities.get(who, ()), town.facts.holds)
 
 
+def cannot(town: Town, who: PersonId, card: Card) -> bool:
+    of = abilities(town, who)
+    return of is not None and first(card.skill, town.facts.holds) in of.cant
+
+
 def skill_pace(town: Town, who: PersonId, card: Card) -> Fraction:
     """What an hour of theirs on the card is worth beside the usual, by its skill. A rate that names them on the job stands in its place."""
     of = abilities(town, who)

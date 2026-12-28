@@ -17,7 +17,7 @@ from ..placing import split, town_mixes
 from ..placing.on_crew import Crews
 from .line_runs import held_line
 from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
-from .pace import fit, skill_pace
+from .pace import cannot, fit, skill_pace
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..stages import finished, under_way
 from ..stores import Town, acts
@@ -99,19 +99,26 @@ class Folk(Crews):
         return tuple(card.id for card in self.open if card.at_share and who == PLAYER
                      or not isinstance(card.doer, ByParty) and card.doer.crew is not None and self._is(card.doer.crew, who))
 
-    def work_of(self, crew: CrewId, also: tuple[CardId, ...] = ()) -> tuple[Shares, ...]:
-        """A job away from the town has all of them, one at a time. Else their mix, else equal parts of their cards or `works`, and `also`."""
+    def cant_of(self, who: PersonId) -> frozenset[CardId]:
+        """The cards of a skill that they can't do."""
+        return frozenset(card.id for card in self.open if cannot(self.town, who, card))
+
+    def work_of(self, crew: CrewId, also: tuple[CardId, ...] = (), but: Set[CardId] = frozenset()) -> tuple[Shares, ...]:
+        """A job away from the town has all of them, one at a time. Else their mix, else equal parts of their cards or `works`, and `also`.
+        `but`: what one of the crew can't do."""
+        for_all = tuple(card for card in self.for_all if card not in but)
         if crew in town_mixes.all_of(self.town.economy):
-            return split.merged(self.town, crew, self.for_all)
+            return split.merged(self.town, crew, for_all)
         cards = self.for_crew.get(crew, ())
         if away := next((card.id for card in cards if card.hours_out is not None), None):
             return ({away: WHOLE},)
         if (mix := runs(self.town, crew).mix) is not None:
-            return self._that_can(shares_of(self.town, mix), {card.id for card in cards} | {*self.for_all, *also})
+            return self._that_can(shares_of(self.town, mix), ({card.id for card in cards} | {*for_all, *also}) - but)
         if (day := self.day_key(crew)) != crew and ((now := runs(self.town, day)).mix is not None or now.card is not None):
             cards = tuple(card for card in cards if not card.standing)   # their mix is the crew's day: only a job under way goes before it
         works = self.records[crew].works if crew in self.records else ()
-        return alike((*(card.id for card in cards), *(card for card in works if card in self.for_all), *also))
+        theirs = (*(card.id for card in cards), *(card for card in works if card in self.for_all), *also)
+        return alike(card for card in theirs if card not in but)
 
     def _that_can(self, shares: Shares, cards: set[CardId]) -> tuple[Shares, ...]:
         """The share of a card that can't run now goes to the others in proportion, whether it waits, ran out or is finished."""
@@ -125,12 +132,13 @@ class Folk(Crews):
             return () if state_of(self.town.economy, self.away[who]).held else ({self.away[who]: WHOLE},)
         if who == PLAYER and all_day(self.town):
             return ()
-        crew, open_ = self.crew_of.get(who), (*self.for_all, *self.own(who))
-        theirs = {card.id for card in self.for_crew.get(crew, ())} if crew else set[CardId]()
+        crew, cant = self.crew_of.get(who), self.cant_of(who)
+        open_ = tuple(card for card in (*self.for_all, *self.own(who)) if card not in cant)
+        theirs = {card.id for card in self.for_crew.get(crew, ())} - cant if crew else set[CardId]()
         mine, idle = shares_now(self.town, who), idle_by_choice(self.town, who, crew)
-        own, work = self._that_can(mine, {*open_, *theirs}), self.work_of(crew) if crew else ()
+        own, work = self._that_can(mine, {*open_, *theirs}), self.work_of(crew, but=cant) if crew else ()
         if work and crew and not mine and not idle and (also := rounds(self.town, who, self.own(who))):
-            work = self.work_of(crew, also)
+            work = self.work_of(crew, also, cant)
         unset = who != PLAYER and not idle and not keeps_to_mix(self.town, who, crew)
         made = alike(self._makers(who, (*open_, *theirs))) if unset else ()
         food = food_first(self.town, (*open_, *theirs)) if self.mix_unset(who) else ()
@@ -149,13 +157,16 @@ class Folk(Crews):
 
     def rest_of(self, who: PersonId, day: tuple[Shares, ...]) -> Shares:
         """While the town is tired, half of a mix that nobody has set rests, however many jobs it has (942). A job of their own, and a store it waits for, go before it."""
-        if not self.mix_unset(who) or not (rest := rests(self.town, self.for_all)) or firsts(self.town, who, self.own(who)) or self._makers(who, tuple(card.id for card in self.open)):
+        cant = self.cant_of(who)
+        could = tuple(card.id for card in self.open if card.id not in cant)
+        if not self.mix_unset(who) or not (rest := rests(self.town, (c for c in self.for_all if c not in cant))) or firsts(self.town, who, self.own(who)) or self._makers(who, could):
             return {}
         return {card: Fraction(1, 2 * len(rest)) for card in rest if any(card in plan for plan in day)}
 
     def times_of(self, who: PersonId, off: Set[CardId]) -> Iterable[split.Timed]:
         """Their time in parts. `off`: what a hurt keeps them from."""
-        claims, mix, open_ = self.claims_of(who), self.crew_of.get(who), (*self.for_all, *self.own(who))
+        claims, mix, cant = self.claims_of(who), self.crew_of.get(who), self.cant_of(who)
+        open_ = tuple(card for card in (*self.for_all, *self.own(who)) if card not in cant)
         if mix and mix == self.town_mix_of.get(who) and not self._that_can(shares_now(self.town, who), {*open_}):
             return split.split(self.town, mix, without(alike(firsts(self.town, who, self.own(who))), off), open_, off, claims)
         day = without(self.day_of(who), off)
