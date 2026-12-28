@@ -92,7 +92,7 @@ def _answer(d: Desk, choice: Choice) -> AnswerView:
     lines = tuple(_worded(d, key) for key in choice.answer.card)
     due = d.known.due(choice.cost, d.facts)
     cost: tuple[tuple[StoreId, int, int], ...] = tuple((store, n, d.known.store(store, d.facts).stock) for store, n in due.items())
-    return AnswerView(choice.answer.id, lines, refused(choice, d.known, d.facts), cost, _hours(d, choice.cost), tuple((None, x) for x in lines[1:]), choice.stands, bool(choice.answer.queues), any(c.who == PLAYER for c in _owed(d, choice.cost)))
+    return AnswerView(choice.answer.id, lines, refused(choice, d.known, d.facts), cost, _hours(d, choice.cost), tuple((None, x) for x in lines[1:]), choice.stands, bool(choice.answer.queues), choice.answer.claimed_by is None and any(c.who == PLAYER for c in _owed(d, choice.cost)))
 
 
 def _worded(d: Desk, key: LineKey) -> str:
