@@ -9,7 +9,7 @@ from ...design.effects import Effect
 from ...design.facts import KeptFacts
 from ...design.ids import PLAYER, EffectId, PersonId, StateId
 from ...economy import steps
-from ...economy.cards import asks, passes_in, state_of
+from ...economy.cards import asks, state_of
 from ...economy.hands.until import units
 from ...economy.limits.floors import floor, spare
 from ...economy.limits.levels import to_come
@@ -18,7 +18,7 @@ from ...economy.settling.paced import by_pace
 from ...economy.settling.spans import reaches
 from ...economy.skills.learning import rising
 from ...economy.skills.tops import reach
-from ...economy.stages import by_level, goes
+from ...economy.stages import by_level, goes, passes_in
 from ...economy.state import Day, Economy, SkillAt, StoreAt, StoreShare
 from ...economy.steps import Forecast, Landing, Step, Stop
 from ...economy.stores import NO_CAP, Town, amount_in, cap
