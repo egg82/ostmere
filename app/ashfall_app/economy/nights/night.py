@@ -124,7 +124,7 @@ def passed(dawned: Dawned) -> Billed:
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
-    town = replace(town, economy=raided(replace(town, economy=paid.economy), dawned.seen_week, dawned.visited))
+    town = replace(town, economy=raided(replace(town, economy=paid.economy), dawned.seen_week, dawned.visited, dawned.seed))
     economy = landed(replace(town, economy=on_road(town, dawned.seen_week, dawned.first_days)))
     economy = every_week(replace(town, economy=economy))  # after the raids: none takes what these bring
     economy = worn(replace(town, economy=economy)) if dawned.turn else economy
