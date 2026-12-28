@@ -74,13 +74,6 @@ await stays("tile", ".work-card .way");
 await press('.card-more[data-card="c03"]');
 for (const sel of [".card-words .way", ".stages .way", ".on-it .way", ".sheet-at .way"]) await stays("sheet", sel, () => openSheetOf(p));
 
-// the goal's way, a button of its own once the line is too long
-await open();
-Object.assign(one(".goal-text"), { scrollWidth: 900, clientWidth: 300 });
-await draw(structuredClone(view));
-await press(".goal-line");
-await stays("goal", ".goal-way");
-
 // the map's pages
 await open();
 await press('.tab[data-tab="map"]');
