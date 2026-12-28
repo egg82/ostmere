@@ -2809,6 +2809,10 @@
     "text": "after {job}"
    },
    {
+    "word": "rule_after_n",
+    "text": "after rule {n}"
+   },
+   {
     "word": "rule_not",
     "text": "not {what}"
    },
