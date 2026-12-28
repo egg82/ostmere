@@ -64,14 +64,17 @@ OPEN: dict[Name, Value] = {(Fact.OPENED, "one"): True}
 
 
 class Played(Loop):
-    """A town that is told `given`, and in which a setting that falls is set."""
+    """A town that is told `given`, and in which what the economy sets is set."""
 
     def __init__(self, economy: Economy, made: Catalogue, given: Mapping[Name, Value], asks: Asks = NOW) -> None:
         super().__init__(economy, made, facts_of(made, given), asks)
         self.given = given
 
     def put(self) -> None:
-        fell: dict[Name, Value] = {(Fact.STATE, s): to.value for sets in self.sets for s, to in sets.items() if isinstance(to, SetTo)}
+        fell = dict[Name, Value]()
+        for s, to in ((s, to) for sets in self.sets for s, to in sets.items()):
+            was = self.given.get((Fact.STATE, s), 0)
+            fell[Fact.STATE, s] = to.value if isinstance(to, SetTo) else int(str(was)) + to.by
         self.given = {**self.given, **fell}
         self.live = LiveFacts(self.plan, facts_of(self.plan.catalogue, self.given))
 

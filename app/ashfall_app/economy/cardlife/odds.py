@@ -7,7 +7,7 @@ from math import lcm
 
 from ...design.cards import ByCrew, Card
 from ...design.conditions import Atom, Fact, Facts, Name, Op, Value
-from ...design.effects import CardTarget, Do, Effect, Event, Measured, On, PersonTarget, StateTarget
+from ...design.effects import CardTarget, Do, Effect, Event, Measured, On, PersonTarget, SkillTarget, StateTarget
 from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, WALK_ALONE, alone, OutcomeId, PersonId, StateId
 from ...engine.core.ids import CardId, SkillId
@@ -42,8 +42,8 @@ def built(effect: Effect) -> bool:
 
 
 def _betters(effect: Effect) -> bool:
-    """Points onto the good outcome of the cards it names (r_ward_walk)."""
-    cards = all(isinstance(t, CardTarget) for t in (*effect.reaches, *effect.within))
+    """Points onto the good outcome of the cards it names (r_ward_walk), or of those that go by a skill it names (ii-7/r_wayfind_john)."""
+    cards = all(isinstance(t, CardTarget | SkillTarget) for t in effect.reaches) and all(isinstance(t, CardTarget) for t in effect.within)
     return effect.op is Do.ADD and effect.unit == "percent_points" and not effect.each and cards
 
 
@@ -148,12 +148,14 @@ def _points(town: Town, card: Card, party: tuple[PersonId, ...], rates: list[Eff
     """What goes onto the good outcome from all the others, or off it onto them where it is below none."""
     read = {name for o in card.outcomes for case in o.odds for name in reads(case.when)}
     marked = len(_marked(town, party, read))
+    skill = first(card.skill, town.facts.holds)
+    by = {CardTarget(card.id), *([SkillTarget(skill)] if skill else [])}
     out = Fraction(0)
     for effect in rates:
         if WORST not in effect.reaches and isinstance(effect.amount, Fraction):
             if effect.each == (MARKED,):
                 out += effect.amount * marked
-            elif (CardTarget(card.id) in effect.reaches or _theirs(effect) and _in_it(town, card, party, effect)
+            elif (by.intersection(effect.reaches) or _theirs(effect) and _in_it(town, card, party, effect)
                   or _alone(effect) and alone(party) and CardTarget(card.id) in effect.within):
                 out += effect.amount
             elif _named(effect) and any(town.facts.value((Fact.STATE, t.state)) in party for t in effect.reaches if isinstance(t, StateTarget)):

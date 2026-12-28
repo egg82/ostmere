@@ -13,6 +13,7 @@ from ..limits.floors import floor
 from ..limits.pools import counted_by, pool_left, tallied
 from ..measures import DUG, FULL, WEEK, Seen, digging, last_work, turns
 from ..needs.pool import pool_at, pool_turns
+from ..nights.sheets import clearing, clears_at
 from ..shares import NONE
 from ..skills.learning import practised, turns_at
 from ..state import CardState, Economy
@@ -55,7 +56,7 @@ def crossings(at: Instant) -> list[int]:
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
     out += [reaches(hands, economy.time, left_now(economy, economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
-    out += [*(case.ends for case in economy.cases), *pool_turns(at)]
+    out += [*(case.ends for case in economy.cases), *pool_turns(at), *clears_at(at.town)]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 
@@ -66,7 +67,7 @@ def after(at: Instant, to: int) -> Economy:
     amounts = {s: there + moved(at.table.rates.get(s, NONE), economy.time, to) for s, there in was.items()}
     cellar.held_to(at.town, was, amounts, at.caps)
     tallies = tallied(at.town.plan, economy, at.town.facts, at.table.lines, to) | worked_at(at.town, at.table.each, to)
-    tallies |= theirs_at(at.town, at.table.each, at.table.lines, to)
+    tallies |= theirs_at(at.town, at.table.each, at.table.lines, to) | clearing(at.town, to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())
