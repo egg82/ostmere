@@ -1,6 +1,7 @@
 // A phone's hands, by the thumb (SC78): a strip over the tabs with what is being done and its bar, the mix, and Next with its
 // count. The last two open upward.
 import { el, setText } from "../../ui/dom";
+import { hurtNow } from "../party/hurt";
 import { waitingIn } from "../queue/entries";
 import { bareNext, nextStands } from "../queue/plan";
 import type { QueueList } from "../queue/list";
@@ -113,10 +114,11 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     const on = doing(view, ctx.now());
     // a job under way is what the strip says; the stop text stands at the top already
     const stands = says?.stands === true;
-    const one = hasHands(view);
-    sayWords(job, stands ? says.idle : (!on && says?.stopped) || (!one && says?.over) || on?.card.name || says?.idle || ctx.word("your_day"));
-    job.classList.toggle("idle-said", stands);
-    now.className = `th-now ${on?.hue ?? ""}${one ? " in-hand" : ""}`;
+    const hurt = hurtNow(ctx, view, "player"), one = hurt === null ? hasHands(view) : undefined;
+    sayWords(job, hurt !== null ? hurt : stands ? says.idle : (!on && says?.stopped) || (!one && says?.over) || on?.card.name || says?.idle || ctx.word("your_day"));
+    job.classList.toggle("idle-said", stands && hurt === null);
+    job.classList.toggle("hurt-until", hurt !== null);
+    now.className = `th-now ${(hurt === null && on?.hue) || ""}${one ? " in-hand" : ""}`;
     ground.node.hidden = !one;
     if (one) ground.draw(one, view);
     setText(time, one ? handsText(ctx, one) : "");
@@ -124,7 +126,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     const waste = firstFull(view);
     setText(full, waste ? ctx.word("store_full", { item: waste.name }) : "");
     full.hidden = !waste;
-    done.style.width = `${(on?.done ?? 0) * 100}%`;
+    done.style.width = `${hurt === null ? (on?.done ?? 0) * 100 : 0}%`;
   }
 
   const tick = (): void => {

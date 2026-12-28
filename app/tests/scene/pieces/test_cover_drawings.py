@@ -34,7 +34,7 @@ def test_every_cover_is_as_large_as_its_picture_in_every_state_and_stands_at_its
         assert row["foot"] == [wide // 2, high], row["record"]
         made = forms.FORMS[row.get("piece") or record["piece"]]([])
         for side in ("day", "night"):
-            states = [row[side]] if isinstance(row[side], str) else [case["state"] for case in row[side]]
+            states = [row[side]] if isinstance(row[side], str) else [case["state"] for case in row[side] or ()]
             for state in states:
                 drawing = made.get(state) or made[f"{state}_still"]
                 short += [f"{row['record']} {state}: {drawing.size}"] if drawing.size != (wide // 2, high // 2) else []

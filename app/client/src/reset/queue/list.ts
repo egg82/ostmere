@@ -4,6 +4,7 @@ import { moveRows, type Moves } from "../../ui/handle/rows";
 import type { ScreenContext, View } from "../shell/screen";
 import { wishes } from "../shell/turn/wishes";
 import { reasonOf } from "../shell/refusal";
+import { hurtNow } from "../party/hurt";
 import { Doing } from "../work/doing";
 import { tileTime } from "../shell/clock";
 import { priceOf } from "../work/tile";
@@ -138,6 +139,7 @@ function unfelt(ctx: ScreenContext, view: View, row: Row, on: boolean): string[]
 /** The one before the rules goes after the round in hand, so it says whose that is (914). While a rule has the hands, the first of the
  *  others names the rule, which they all wait behind (1023). A load needs no hands and waits behind none. */
 function after(ctx: ScreenContext, view: View, row: Row, at: number): string[] {
+  if (hurtNow(ctx, view, "player") !== null) return [];
   const job = afterRound(row), rule = ruleAhead(view.days[0]);
   if (job !== null || rule === null) return job === null ? [] : [ctx.word("rule_after", { job })];
   const first = view.queued.findIndex((r, i) => i !== view.queued_on && afterRound(r) === null && !loads(view, r) && waiting(r, false) > 0);

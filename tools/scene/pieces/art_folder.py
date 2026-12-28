@@ -43,7 +43,7 @@ def asked() -> Asked:
                 for r in map(json.loads, f.read_text().splitlines())}
     out: Asked = {(r["person"], r["state"]) for r in table("poses.jsonl") if r["state"]}
     for row in table("scenes.jsonl"):
-        for side in (row["day"], row["night"]):
+        for side in (row["day"], row["night"], row.get("morning")):
             piece: str | list[str] = row.get("piece") or piece_of[row["record"]]
             if isinstance(piece, list):   # a list of pieces has a list of states, one each
                 out |= {(str(p), str(s)) for p, s in zip(piece, side or (), strict=False) if s}

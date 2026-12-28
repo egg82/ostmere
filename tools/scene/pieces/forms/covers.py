@@ -88,8 +88,8 @@ def blown_cover() -> States:
     return loop("camp_blown", frame)
 
 
-def star_cover(shadow: Image.Image) -> States:
-    """By night the stars alone, over the whole town. By day the one shadow, where it has been."""
+def star_cover() -> States:
+    """The stars alone, over the whole town."""
     rng, (w, h) = random.Random(5), TOWN
     stars = {(rng.randrange(w), rng.randrange(h)): (rng.random(), i) for i in range(150)}
 
@@ -101,4 +101,4 @@ def star_cover(shadow: Image.Image) -> States:
             k = 0.85 + 0.15 * wave(t + turn) if i % 5 == 0 else 0.9 if i % 3 == 0 else 0.6
             return (225, 230, 240), round(255 * k)
         return painted(w, h, dot)
-    return loop("camp_stars", frame) | {"camp_day": over((shadow, w // 2 - shadow.width // 2, h // 2 - shadow.height), size=TOWN)}
+    return loop("camp_stars", frame)

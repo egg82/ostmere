@@ -18,7 +18,7 @@ from .figures import Seated, Stand, burns_of, feet_of, grounds_of, layers_of, ov
 from .files import files_of
 from .guests import Staged, anchor, at_table, guests
 from .now import Now, focus
-from .pieces import drawn_as, fire_of, shown
+from .pieces import drawn_as, fire_of, lit_as, shown
 
 _SIZE = re.compile(r"(\d+) x (\d+)(;.*)?")
 """`size` in pictures.jsonl. The map's says it has none of its own."""
@@ -112,16 +112,17 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
     instead = {spot.id: spot.instead for spot in spots}
-    things = shown(facts, side, drawn_as(_of(catalogue, "scene"), _of(catalogue, "scenes")))
+    rows = lit_as(_of(catalogue, "scenes"), light)
+    things = shown(facts, side, drawn_as(_of(catalogue, "scene"), rows))
     cold = {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, catalogue.effects, now.out)}
 
     def place(there: Seated, beside: dict[PersonId, Stand]) -> Placed:
         return Placed(facts, name, at, instead, catalogue.cards, things,
                       {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded, **beside},
                       here | {p: (Case(ALWAYS, True),) for p in beside}, {f.person: (f.x, f.y) for f in there.figures},
-                      states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), grounds_of(spots),
-                      layers_of(_of(catalogue, "scenes")), burns_of(_of(catalogue, "scenes")), side, anybodys, cold,
-                      unlit_of(_of(catalogue, "scenes")), over_of(_of(catalogue, "scenes")))
+                      states_of(rows), feet_of(rows), grounds_of(spots),
+                      layers_of(rows), burns_of(rows), side, anybodys, cold,
+                      unlit_of(rows), over_of(rows))
 
     there, beside = seated(everyone, name, now.scene, spots, table=table), dict[PersonId, Stand]()
     if staged is not None and not isinstance(staged.seats, tuple):

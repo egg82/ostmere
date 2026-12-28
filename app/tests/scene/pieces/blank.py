@@ -12,6 +12,13 @@ sys.path.insert(0, str(SCENE))
 from pieces import build, figures, recipe, things, today   # tools/scene, on the path from the line above
 
 
+def stones(size: tuple[int, int], recipe: object) -> Image.Image:
+    """In place of `grounds.lay.stones`, whose walls are cut from a pack: one wall across the town."""
+    mask = Image.new("L", size, 0)
+    mask.paste(255, (0, size[1] // 2, size[0], size[1] * 3 // 4))
+    return mask
+
+
 def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, set[str]]:
     """The files the build writes for each of these pieces, without their `.png`."""
     blank = Image.new("RGBA", (78, 144), (40, 60, 200, 255))

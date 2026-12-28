@@ -7,8 +7,11 @@ import random
 import tomllib
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+from draw import kit
+from draw.hoar import FROST, WASH, broken
+from grounds import lay
 from pieces.ops import CLEAR
 from pieces.palette import INKS, RAMPS
 
@@ -39,21 +42,47 @@ def _bare() -> tuple[Image.Image, int]:
 
 
 def film(warm: tuple[int, int]) -> Image.Image:
-    """Faint enough that two records may lay the same film. Single pale pixels, thicker in drifts with no edge, and here and there a pale top edge to a lump of ash."""
+    """White patches on the open ground as in the frost of the third day: dots thick in a pale wash, bare ground between
+    them and round `warm`. Faint enough that two records may lay the same film."""
     rng = random.Random(12)
     mask, far = _bare()
-    white = [INKS["frost"], INKS["white"], RAMPS["frost"][2]]
+    patches = broken(SIZE, (16, 9), rng, 160).tobytes()
     out = Image.new("RGBA", SIZE, CLEAR)
     for y in range(far, SIZE[1]):
         for x in range(SIZE[0]):
-            roll, colour, long = rng.random(), rng.choice(white), rng.randrange(2, 4)
+            roll = rng.random()
             near = math.hypot((x - warm[0]) / RING[0], (y - warm[1]) / RING[1])
-            drift = 0.5 + 0.25 * (math.sin(x / 23 + y / 11) + math.sin(x / 9 - y / 17))
-            share = (0.03 + 0.1 * drift) * min((y - far) / 14, 1) * min(max((near - 1) * 4, 0), 1)
-            if roll >= share or mask.getpixel((x, y)):
+            held = patches[y * SIZE[0] + x] / 255 * min((y - far) / 14, 1) * min(max((near - 1) * 4, 0), 1)
+            if held <= 0.25 or mask.getpixel((x, y)):
                 continue
-            edge = roll < share * 0.06 and near > 1.3
-            for step in range(long if edge else 1):
-                if x + step < SIZE[0] and not mask.getpixel((x + step, y)):
-                    out.putpixel((x + step, y), (*colour, 150 if edge else 100))
+            out.putpixel((x, y), (*FROST, 105) if roll < held * 0.45 else (*WASH, min(5, int(held * 7)) * 8))
+    return out
+
+
+def rime(warm: tuple[int, int]) -> Image.Image:
+    """White on the town's stones, in patches: a bright top edge, flecks on their faces and along their feet, and nothing
+    in the ring round `warm`."""
+    rng = random.Random(13)
+    water, _ = _bare()
+    town = tomllib.loads(TOWN.read_text())["town"]
+    size = (SIZE[0] * 2, SIZE[1] * 2)
+    solid = kit.resize(lay.stones(size, town), SIZE)
+    top = ImageChops.subtract(solid, ImageChops.offset(solid, 0, 1))
+    foot = ImageChops.subtract(solid.filter(ImageFilter.MaxFilter(7)), solid)
+    grain = (SIZE[0] // 6 + 1, SIZE[1] // 4 + 1)
+    noise = Image.frombytes("L", grain, bytes(rng.randrange(256) for _ in range(grain[0] * grain[1])))
+    patches = kit.resize(noise, SIZE, Image.Resampling.BICUBIC).tobytes()
+    masks = [(top.tobytes(), 0.9, 225, 80), (solid.tobytes(), 0.45, 170, 130), (foot.tobytes(), 0.4, 135, 125)]
+    white = [INKS["frost"], INKS["white"], RAMPS["frost"][2]]
+    out = Image.new("RGBA", SIZE, CLEAR)
+    for y in range(SIZE[1]):
+        for x in range(SIZE[0]):
+            roll, colour = rng.random(), rng.choice(white)
+            at = y * SIZE[0] + x
+            found = next(((share, alpha, over) for mask, share, alpha, over in masks if mask[at]), None)
+            if found is None or water.getpixel((x, y)) or math.hypot((x - warm[0]) / RING[0], (y - warm[1]) / RING[1]) < 1:
+                continue
+            share, alpha, over = found
+            if patches[at] > over and roll < share:
+                out.putpixel((x, y), (*colour, alpha))
     return out

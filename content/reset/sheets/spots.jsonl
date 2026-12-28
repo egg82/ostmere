@@ -48,11 +48,11 @@
 {"id": "clamp_yard", "picture": "town", "at": [694, 706], "for": "the clamp yard", "holds": 2, "row": [18, 0], "footprint": {"w": 66, "h": 46}, "box": [694, 660, 760, 706], "door": [727, 712], "during": "after-the-ending"}
 {"id": "wash_house", "picture": "town", "at": [780, 620], "for": "the wash-house, on the stream", "holds": 3, "row": [16, 0], "footprint": {"w": 70, "h": 60}, "box": [780, 560, 850, 620], "door": [815, 626], "during": "want_way_catherine"}
 {"id": "by_fire", "picture": "town", "at": [206, 235], "for": "BY_FIRE of I-1 and I-2: kneeling at the left of the fire, by the warm stone", "holds": 1, "during": "i-1 to v-5"}
-{"id": "at_the_fire", "picture": "town", "at": [216, 240], "for": "AT_THE_FIRE", "holds": 1, "during": "i-1"}
+{"id": "at_the_fire", "picture": "town", "at": [214, 274], "for": "AT_THE_FIRE", "holds": 1, "during": "i-1"}
 {"id": "hearth_near", "picture": "town", "at": [262, 311], "for": "the near side of the hearth", "holds": 2, "row": [32, 0], "during": "i-4 to v-5"}
 {"id": "fire_far", "picture": "town", "at": [272, 174], "for": "the far side of the fire, N1_FAR", "holds": 2, "row": [24, 0], "during": "i-1 to v-5"}
 {"id": "fire_left_front", "picture": "town", "at": [227, 309], "for": "N3_BY_FIRE", "holds": 1, "during": "i-2 to after-the-ending"}
-{"id": "fire_right_front", "picture": "town", "at": [320, 309], "for": "N4_BY_FIRE, the short stool", "holds": 1, "during": "i-2 to after-the-ending"}
+{"id": "fire_right_front", "picture": "town", "at": [320, 282], "for": "N4_BY_FIRE, the short stool", "holds": 1, "during": "i-2 to after-the-ending"}
 {"id": "edge_of_light", "picture": "town", "at": [230, 280], "for": "EDGE_OF_LIGHT", "holds": 1, "during": "i-1 to i-6"}
 {"id": "hearth_right", "picture": "town", "at": [345, 238], "for": "the right-hand end of the hearth: Edward's cot, then whoever sleeps there", "holds": 3, "row": [18, 0], "during": "i-2 to v-5"}
 {"id": "hearth_ring", "picture": "town", "at": [210, 330], "for": "round the fire outside the hall, in front", "holds": 10, "row": [20, 0], "during": "ii-1 to after-the-ending"}
@@ -82,7 +82,7 @@
 {"id": "ruin_wall_foot", "picture": "town", "at": [150, 216], "for": "the warm ground in front of the ruin wall", "holds": 3, "row": [20, 0], "during": "i-4 to i-5"}
 {"id": "pegged", "picture": "town", "at": [141, 275], "for": "PEGGED, the hide", "holds": 1, "during": "i-2 to i-4"}
 {"id": "beds_stone", "picture": "town", "at": [206, 290], "for": "the beds by the warm stone", "holds": 2, "row": [14, 0], "during": "mary_digs=stone"}
-{"id": "snares", "picture": "town", "at": [744, 430], "for": "the near snares, moved off the beds, downstream", "holds": 2, "row": [-14, 0], "during": "i-3 to after-the-ending"}
+{"id": "snares", "picture": "town", "at": [694, 430], "for": "the near snares, moved off the beds, downstream", "holds": 2, "row": [-14, 0], "during": "i-3 to after-the-ending"}
 {"id": "melt", "picture": "town", "at": [890, 330], "for": "the melt, past the stream wall", "holds": 4, "row": [16, 0], "during": "i-5 to after-the-ending"}
 {"id": "stream", "picture": "town", "at": [800, 440], "for": "the warm stream at the way through the wall; the intake is here", "holds": 6, "row": [0, 18], "during": "i-1 to after-the-ending"}
 {"id": "weir", "picture": "town", "at": [810, 500], "for": "the traps and the weir", "holds": 2, "row": [18, 0], "during": "iii-6 to after-the-ending"}

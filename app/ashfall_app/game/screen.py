@@ -11,7 +11,7 @@ from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
 from .views.book import PartView
-from .told import Beside, CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, OpenView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
+from .told import Beside, CampView, ComingView, DownView, EndedView, EndView, FeltView, HomeSpoken, OpenView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
 from .views.choices import Asked, CardView, QuestionView
 from .views.notes import NoteView
 from .work import ClaimView as ClaimView, DayView, GuardView, Named, QueueView, ScreenView, SettingView
@@ -227,6 +227,8 @@ class View:
     def others_jobs(self) -> tuple[CardId, ...]:
         """The jobs of others that wait for the player, for the top of Town (SC72), in the order of `cards`."""
         return tuple(card.card for card in self.cards if card.theirs is not None and card.group is not None)
+    down: tuple[DownView, ...] = ()
+    """Those off their feet now."""
     felt: tuple[FeltView, ...] = ()
     rule_needs: tuple[RuleNeedView, ...] = ()
     """What a rule can wait on besides a store and the season."""

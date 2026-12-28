@@ -4,7 +4,7 @@ import json
 import pytest
 from PIL import Image
 
-from tests.scene.pieces.blank import build
+from tests.scene.pieces.blank import build, stones
 from pieces.forms import effects, frost   # tools/scene, on the path blank puts it on
 
 SPOTS = {s["id"]: s for s in map(json.loads, (build.ROOT / "content/reset/sheets/spots.jsonl").read_text().splitlines()) if "id" in s}
@@ -14,7 +14,9 @@ WARM = {"ring": "warm_stone", "ground": "clay_hearth"}
 
 @pytest.fixture(scope="module")
 def made() -> dict[str, Image.Image]:
-    return effects.frost_and_rime([])
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(frost.lay, "stones", stones)
+        return effects.frost_and_rime([])
 
 
 def share(img: Image.Image, box: tuple[int, int, int, int]) -> float:

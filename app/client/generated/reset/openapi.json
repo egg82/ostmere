@@ -3142,6 +3142,32 @@
         "title": "DeleteTownMix",
         "type": "object"
       },
+      "Down": {
+        "additionalProperties": false,
+        "description": "Somebody off their feet now.",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "bed_until": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: nobody can say for how long."
+          }
+        },
+        "required": [
+          "person",
+          "bed_until"
+        ],
+        "title": "Down",
+        "type": "object"
+      },
       "Drain": {
         "additionalProperties": false,
         "properties": {
@@ -9012,6 +9038,14 @@
             "title": "People",
             "type": "array"
           },
+          "down": {
+            "description": "Those off their feet now, the player with them.",
+            "items": {
+              "$ref": "#/components/schemas/Down"
+            },
+            "title": "Down",
+            "type": "array"
+          },
           "places": {
             "items": {
               "$ref": "#/components/schemas/Place"
@@ -9132,6 +9166,7 @@
           "needs",
           "picture",
           "people",
+          "down",
           "places",
           "map",
           "rim_top",

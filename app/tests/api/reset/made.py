@@ -50,7 +50,7 @@ def view(**over: object) -> r.Shown:
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q),
                           level_from=30 * Q, level_to=200 * Q, brings="Level 5: work 10% faster", raised_by=[])],
-        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "away_on": None, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "others_jobs": [], "stop_lesson": False, "orders": [], "party_order": None, "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
+        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "away_on": None, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "others_jobs": [], "stop_lesson": False, "orders": [], "party_order": None, "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [], "down": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
         "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.RULES, ScreenKind.BOOK)],
         "own_words": own_words(),

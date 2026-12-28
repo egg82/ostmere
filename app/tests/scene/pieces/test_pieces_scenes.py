@@ -117,6 +117,8 @@ def scene_problems(table: list[dict[str, Any]], records: Mapping[str, Mapping[st
                 out += side_problems(key, r[side], states.get(named, set()), there)
             if records[key][side] is None and r[side] is not None:
                 out.append(f"{key}: the record draws nothing by {side}")
+        if isinstance(piece := records[key]["piece"], str):
+            out += side_problems(key, r.get("morning"), states.get(piece, set()), there)
         if fit not in ("best", "near", "none") or (fit == "best") == bool(r["wants"]):
             out.append(f"{key}: wants does not go with {fit}")
         if fit == "none" and (r["day"], r["night"]) != (None, None):

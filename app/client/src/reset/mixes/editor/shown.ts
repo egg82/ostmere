@@ -11,6 +11,7 @@ import { byRule } from "../list/list";
 import { afterRule, ruleAhead } from "../../queue/entries";
 import type { Row } from "./rows";
 import { counted, HALF, kept, keyOf, refOf, shareOf, townMixOf, wholes, WHOLE, type Ref } from "../shares";
+import { dayHurt } from "../../party/hurt";
 
 type Preview = Wire["Preview"] | null;
 
@@ -57,11 +58,12 @@ export function stateOf(ctx: ScreenContext, now: Editing): string {
   if (now.onTown && towns === null && day.job === null && day.crew_has === null) return ctx.word("town_open");
   const other = view.mixes.find((m) => m.mix === (day.running ?? day.active ?? towns));
   if (noMixOn(day) || other?.retired) return "";   // a stopped mix is never on (SC43)
-  if (day.running === mix.mix) return [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");
-  if (other === mix) return ctx.word("rule_on");
+  const down = dayHurt(ctx, view, day);
+  if (day.running === mix.mix) return down ? "" : [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");
+  if (other === mix) return down ? "" : ctx.word("rule_on");
   const rule = ruleAhead(day);
-  if (rule !== null && day.active === mix.mix) return afterRule(ctx, rule);
-  return other ? ctx.word("mix_on_now", { mix: other.name }) : "";
+  if (rule !== null && day.active === mix.mix) return down ? "" : afterRule(ctx, rule);
+  return other && !down ? ctx.word("mix_on_now", { mix: other.name }) : "";
 }
 
 export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: Preview, pending: boolean, tuned: string | null) {

@@ -4,10 +4,11 @@ from dataclasses import dataclass, replace
 
 from ...design.cards import Card
 from ...design.conditions import Atom, Condition, Fact, Join, Op
-from ...design.ids import StateId
+from ...design.ids import PLAYER, StateId
 from ...design.parts.levels import Level, Measures
 from ...economy.cardlife.parties import Cant, party_now
 from ...economy.cardlife.parties import Why as PartyWhy
+from ...economy.cardlife.hurts import in_bed
 from ...economy.cards import state_of
 from ...economy.needs.cures import gives
 from ...economy.skills.tops import NEW, reach
@@ -16,7 +17,7 @@ from ...economy.stores import Town, amount_in
 from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..actions import Refusal, Why
-from ..told import HurtView, Link, LinkTo
+from ..told import DownView, HurtView, Link, LinkTo
 from ..views.choices import Asked
 from ..work import Named
 from .desk import Desk
@@ -64,6 +65,13 @@ def hurts_of(town: Town, cant: Iterable[Cant]) -> tuple[HurtView, ...]:
     """Somebody the story put to bed has no days of their own, so nobody can say for how long."""
     kept = {c.person for c in cant if c.why is PartyWhy.HURT}
     return tuple(HurtView(h.person, h.bed_until, h.work_until) for h in town.economy.hurts if h.person in kept)
+
+
+def down(d: Desk) -> tuple[DownView, ...]:
+    """Everybody the player knows who is off their feet, the player with them: what the page says of them wherever it says what
+    somebody is doing now."""
+    until = {h.person: h.bed_until for h in d.save.economy.hurts if not h.up}
+    return tuple(DownView(who, until.get(who)) for who in sorted(in_bed(d.at.town)) if who == PLAYER or who in d.met)
 
 
 def halves(d: Desk, refusals: Iterable[Refusal]) -> Mapping[CardId, tuple[Asked, ...]]:
