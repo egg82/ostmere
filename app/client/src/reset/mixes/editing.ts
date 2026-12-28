@@ -2,6 +2,7 @@
 import type { Wire } from "../../api/reset";
 import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
+import { inside } from "../shell/amounts";
 import { Drafts, edited, fresh, type Draft } from "./drafts";
 import type { Asking } from "./editor/ask";
 import { firstTown, NEW_TOWN } from "./editor/town";
@@ -118,7 +119,7 @@ export class Editing {
     const ruled = (d: Day): boolean => d.rules.some((r) => r.kind === "mix" && r.mix === mix.mix);
     const named = (d: Day): (string | null)[] => [d.active, d.running, ...d.rules.map((r) => (r.kind === "mix" ? r.mix : null))];
     const queued = view.queued.map((row) => (row.kind === "mix" ? row.mix : null));
-    const people = view.days.filter((d, i) => d.owner !== day.owner && [...named(d), ...(i === 0 ? queued : [])].some(has)).map((d) => d.name);
+    const people = view.days.filter((d, i) => d.owner !== day.owner && [...named(d), ...(i === 0 ? queued : [])].some(has)).map((d) => inside({ id: d.owner, name: d.name }));
     const mixes = view.mixes.filter((m) => m.parts.some((p) => p.kind === "mix" && p.mix === mix.mix)).map((m) => m.name);
     return { people, mixes, ruled: view.days.some(ruled) };
   }

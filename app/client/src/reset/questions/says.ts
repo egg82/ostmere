@@ -3,7 +3,7 @@ import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { face } from "../scene/face";
 import { blockedLines } from "../shell/refusal";
-import { listed, itemsNeeded, nameFor } from "../shell/amounts";
+import { inside, listed, itemsNeeded, nameFor } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { linked } from "../talk/leads";
 
@@ -34,11 +34,11 @@ export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View, tap
   const node = el("span", "asks");
   const one = el("span", "asker");
   for (const who of q.asks) one.append(face(ctx.art, who.id, view.people.find((p) => p.person === who.id)?.face ?? null, who.name));
-  const names = q.asks.map((who) => who.name), [first] = names, own = q.asks.length === 1 && q.asks[0]!.id === "player";
+  const names = q.asks.map((who, i) => (i === 0 ? who.name : inside(who))), [first] = names, own = q.asks.length === 1 && q.asks[0]!.id === "player";
   if (first !== undefined) {
     const said = el("span");
     const text = names.length > 1 ? ctx.word("asked_by_many", { people: listed(names) }) : ctx.word("asked_by", { person: first });
-    said.append(...linked(ctx, view, text, tapped ? q.asks.map((who) => ({ to: "person" as const, id: who.id, words: who.name })) : []));
+    said.append(...linked(ctx, view, text, tapped ? q.asks.map((who, i) => ({ to: "person" as const, id: who.id, words: names[i]! })) : []));
     one.append(said);
   }
   if (!own && (first !== undefined || tapped)) node.append(one);

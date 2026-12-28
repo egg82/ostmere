@@ -3,6 +3,7 @@
 import { scrollPageBy } from "../frame/scroll";
 import type { Wire } from "../../api/reset";
 import { el, pulse, setText, tapFeedback } from "../../ui/dom";
+import { inside } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
@@ -22,7 +23,7 @@ const sameOnes = (a: readonly string[], b: readonly string[]): boolean => a.leng
 
 /** Everybody who goes: the names, those going along last, and how many go beside them. */
 function whoGoes(ctx: ScreenContext, { going, along, unnamed }: Wire["Party"]): string {
-  const names = [...going.map((t) => t.name), ...along];
+  const names = [...going.map(inside), ...along];
   if (unnamed === 0) return LIST.format(names);
   const n = String(unnamed);
   if (names.length === 0) return ctx.word(unnamed === 1 ? "only_others_one" : "only_others", { n });
