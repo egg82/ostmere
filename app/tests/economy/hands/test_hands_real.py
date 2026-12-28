@@ -121,6 +121,6 @@ def test_more_or_less_of_an_hours_work_is_by_the_rates_number(made: Catalogue) -
     economy = replace(turned.economy, time=7 * 86_400, tallies=kept, cards={**turned.economy.cards, CardId("crews_off"): CardState(stage=2)})
     assert [c for c in ("wood", "stone") if of_own(replace(turned, economy=economy, facts=facts), CrewId(c))] == ["stone"]
     # After a visit, all of them at once, for seven days.
-    for days, crews in ((0, {"wood", "stone", "scribes", "racks"}), (6, {"wood", "stone", "scribes", "racks"}), (7, set())):
+    for days, crews in ((0, {"wood", "stone", "scribes", "racks"}), (6, {"wood", "stone", "scribes", "racks"}), (7, set[str]())):
         facts = facts_of(made, {**FACTS, (Fact.OPENED, "v-2"): True, (Fact.SEEN, "idle_day"): True, (Fact.DAYS, "idle_day"): days})
         assert {c for c in ("wood", "stone", "scribes", "racks") if of_own(replace(turned, facts=facts), CrewId(c))} == crews
