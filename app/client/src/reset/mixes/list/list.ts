@@ -11,6 +11,7 @@ import type { Drafts } from "../drafts";
 import { stoppedSaid } from "../says";
 import { nameOf, noMixOn, stalled } from "../facts";
 import { offers, ofTown, refOf, wholes, WHOLE } from "../shares";
+import { personOf, placeList, placesOf } from "./places";
 
 type Mix = View["mixes"][number];
 const JOBS = 3;
@@ -90,6 +91,18 @@ export interface MixList {
   shut(): void;
 }
 
+/** The mixes in the list of `day`, the running one first: `had` is one they had before, which stands before it whatever it holds. */
+function mixesFor(view: View, day: View["days"][number] | undefined, drafts: Drafts, had: string | null): Mix[] {
+  const runs = day?.running ?? day?.active;
+  // an emptied mix is offered by what its draft has in it (808)
+  const offered = view.mixes.filter((m) => {
+    const held = m.parts.length === 0 ? { ...m, parts: drafts.work(m.mix) } : m;
+    return !day || m.mix === runs || m.mix === day.active || m.mix === had || offers({ cards: view.cards, mixes: view.mixes.map((x) => (x === m ? held : x)) }, day, held);
+  });
+  const rank = (m: Mix): number => (m.mix === had ? 2 : Number(m.mix === runs));
+  return offered.sort((a, b) => rank(b) - rank(a));
+}
+
 export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonElement, on: { edit(owner: string, mix: string): void; town?(owner: string): void; place(panel: HTMLElement): void; className: string }): MixList {
   const held = drop(handle, on.className, on.place);
   const list = el("ul", "tq-rows"), foot = el("div", "tq-foot");
@@ -130,6 +143,15 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
     edit: (mix: string): void => { shut(); on.edit(owner, mix); },
   };
 
+  const places = placeList(ctx, list, {
+    move: (who, to) => {
+      tapFeedback();
+      shut();
+      on.town?.(owner);
+      wish((view) => (view.people.find((p) => p.person === who)?.in_group?.owner === to ? null : { kind: "place_people", person_ids: [who], goes_to: to }));
+    },
+    edit: (to, mix) => { shut(); on.edit(to, mix); },
+  });
   return {
     node: held.node,
     said: doing.said,
@@ -138,19 +160,18 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
       owner = whose;
       doing.draw(next);
       const day = next.days.find((d) => d.owner === whose);
-      const runs = day?.running ?? day?.active;
-      // an emptied mix is offered by what its draft has in it (808)
-      const offered = next.mixes.filter((m) => {
-        const held = m.parts.length === 0 ? { ...m, parts: drafts.work(m.mix) } : m;
-        return !day || m.mix === runs || m.mix === day.active || offers({ cards: next.cards, mixes: next.mixes.map((x) => (x === m ? held : x)) }, day, held);
-      });
-      const mixes = offered.sort((a, b) => Number(b.mix === runs) - Number(a.mix === runs));
+      const who = personOf(next, day), there = placesOf(next, who, day);
+      // the mix they had before stays theirs to go back to, the first of the mixes
+      const had = who ? day!.own_mix : null;
+      const mixes = mixesFor(next, day, drafts, had);
       const focused = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
       const by = day && day.job !== null ? ruled(ctx, next, day) : null;
       if (by) { at = by.at; top.draw(by); }
       rows = keyed<Mix | null, Row | typeof top>(list, by ? [null, ...mixes] : mixes, (m) => m?.mix ?? "", rows, (m) => (m ? row(ctx, drafts, hooks) : top)) as Map<string, Row>;
       for (const m of mixes) rows.get(m.mix)!.draw(m, next, whose);
-      if (day && ofTown(next, day)) {
+      places(who?.person ?? "", there);   // over the rest
+      // the rows of where they can be have the town's work in them
+      if (day && ofTown(next, day) && there.length === 0) {
         list.prepend(town.node);
         town.draw(next, day);
       } else town.node.remove();

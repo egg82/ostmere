@@ -56,7 +56,7 @@ export function partsOf(view: View, mix: View["mixes"][number] | undefined, fade
 }
 
 /** `by` is the rule that runs it, and `after` what it comes after: each may be empty. */
-interface Drawn { owner: string; mix: View["mixes"][number] | undefined; by: Ruled | null; after: string }
+interface Drawn { owner: string; mix: View["mixes"][number] | undefined; by: Ruled | null; after: string; place?: string | null | undefined }
 
 export interface MixPick { mix: HTMLButtonElement; edit: HTMLButtonElement; list: MixList; draw(view: View, shown: Drawn): void }
 
@@ -76,7 +76,7 @@ export function mixPick(ctx: ScreenContext, drafts: Drafts, box: HTMLElement, op
     list,
     draw: (view, shown) => {
       owner = shown.owner;
-      const name = shown.mix?.name ?? "", by = shown.by;
+      const name = shown.mix?.name ?? shown.place ?? "", by = shown.by;
       on = shown.mix?.mix ?? "";
       setText(after, shown.after);
       after.hidden = shown.after === "";
@@ -105,7 +105,10 @@ export function mixEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       node.classList.toggle("greyed", stopped);
       picked.edit.classList.toggle("glow", stopped);
       split.draw(partsOf(view, mix, (i) => still[i]!));
-      picked.draw(view, { owner, mix, by: null, after: "" });
+      // with nothing running there, the button says where they are
+      const place = mix ? undefined : view.people.find((p) => p.person === (day?.person ?? owner))?.in_group?.name;
+      picked.edit.hidden = !mix;
+      picked.draw(view, { owner, mix, by: null, after: "", place });
       picked.list.draw(view, owner);
     },
   };
