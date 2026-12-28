@@ -62,4 +62,3 @@ button:is(.tq-pick, .tq-side, .tq-line):active { background: var(--rule); }
 
 .card-said > .refused:empty { display: none; }
 .card-said > .refused { margin: 0; padding: 0 1rem .5rem; }
-/* "Next mix" (queue/plan.ts): at the foot of Next, and in a mix's page. */
