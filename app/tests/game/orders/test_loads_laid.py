@@ -5,10 +5,10 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import StateId, StretchId
-from ashfall_app.economy.placing.on_crew import in_town
+from ashfall_app.design.ids import EffectId, StateId, StretchId
+from ashfall_app.economy.cardlife.hurts import up_again
 from ashfall_app.economy.loads.lying import count_of, lies
-from ashfall_app.economy.state import AmountMark, CardShare, Day, OnStore, QueuedRun, QueuedTap, TapRule, Trip
+from ashfall_app.economy.state import AmountMark, CardShare, Day, OnStore, QueuedRun, QueuedTap, TapRule, Trip, Hurt
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -100,15 +100,23 @@ def test_loads_in_next_hold_up_nothing_and_come_to_the_same_in_one_step_and_in_t
     assert at_once.economy == stepped.economy and not at_once.economy.orders.queue
 
 
-def test_loads_in_next_are_laid_while_the_player_is_out(start: Save, made: Catalogue) -> None:
-    """They wait for no hands (948). The run beside them does, and waits."""
-    asked = did(start, made, SetQueue((QueuedTap(WALL, times=3), QueuedRun(CardId("cut_wood")))))
-    now = asked.economy.time
-    walk = CardState(ends=now + 9 * HOUR, trip=Trip((PLAYER,), (), now, now + 9 * HOUR, {}))
-    out = later(replace(asked, economy=replace(asked.economy, cards={**asked.economy.cards, CardId("walk_edge"): walk})), made, 2 * HOUR)
-    assert PLAYER not in in_town(Seam().town(out.economy, made, facts_of(out, made, Seam())))
-    assert damp(out) == damp(later(start, made, 2 * HOUR)) - 9 and on_wall(out, made) == 0
-    assert [entry.card for entry in out.economy.orders.queue if isinstance(entry, QueuedTap | QueuedRun)] == ["cut_wood"]
+@pytest.mark.parametrize("in_bed", [False, True])
+def test_loads_in_next_are_laid_while_the_player_is_gone(start: Save, made: Catalogue, in_bed: bool) -> None:
+    """They wait for no hands (948). The run beside them does, and waits: while the player is out, or in bed (1056)."""
+    now = start.economy.time
+    if in_bed:
+        gone = replace(start.economy, hurts=(Hurt(PLAYER, EffectId("a_fall"), now, now + 2 * HOUR, now + 2 * HOUR),))
+    else:
+        walk = CardState(ends=now + 9 * HOUR, trip=Trip((PLAYER,), (), now, now + 9 * HOUR, {}))
+        gone = replace(start.economy, cards={**start.economy.cards, CardId("walk_edge"): walk})
+    asked = did(replace(start, economy=gone), made, SetQueue((QueuedTap(WALL, times=3), QueuedRun(CardId("cut_wood")))))
+    waited = later(asked, made, 2 * HOUR)
+    assert waited.economy.days[PLAYER].tap is None
+    assert damp(waited) == damp(later(start, made, 2 * HOUR)) - 9 and on_wall(waited, made) == 0
+    assert [entry.card for entry in waited.economy.orders.queue if isinstance(entry, QueuedTap | QueuedRun)] == ["cut_wood"]
+    if in_bed:
+        up = later(replace(waited, economy=up_again(waited.economy)), made, 1)
+        assert up.economy.days[PLAYER].tap == CardId("cut_wood")
 
 
 def test_a_rule_lays_load_after_load_until_it_lets_go(start: Save, made: Catalogue) -> None:
