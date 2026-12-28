@@ -7,6 +7,7 @@ import { partOpen } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { hoursOn } from "../../work/facts";
 import { emptied, noMixOn, percent } from "../facts";
+import { townMixOf } from "../shares";
 import { afterJob } from "../list/list";
 import { capOf, ruleMarks, untouched } from "./level";
 import type { RuleShown, Thing } from "./row";
@@ -96,7 +97,9 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
   const { view, day } = seen, { when, and_when } = rule;
   const follows = (slot: Slot, w: Rule["when"] | null | undefined): boolean => !!and_when && onStore(w) && !set(slot) && untouched(w, capOf(view, w.store));
   // what is for otherwise runs only while no job of the player's, and no mix of their queue's, has the day
-  const rest = rule.kind !== null && day.rule_on === null && day.job === null && !noMixOn(day) && day.running === day.active;
+  // with nothing set in it, a town mix that somebody is on still runs: whatever is open
+  const townsOwn = day.kind === "town_mix" || townMixOf(view, day) !== undefined;
+  const rest = (rule.kind !== null || townsOwn) && day.rule_on === null && day.job === null && !noMixOn(day) && day.running === day.active;
   const stopped = rule.kind === "mix" ? stoppedSaid(ctx, view.mixes.find((m) => m.mix === rule.mix)) : "";
   const on = id === FALLBACK ? rest && !stopped : n >= 0 && day.rule_on === n && !noMixOn(day);   // the server runs no rule of a stopped mix
   return {
