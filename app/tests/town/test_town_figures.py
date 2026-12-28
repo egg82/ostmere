@@ -7,6 +7,7 @@ from ashfall_app.design.conditions import Value
 from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import PersonId
 from ashfall_app.game.drawn import FigureView, Light
+from ashfall_app.game.town.now import Now
 from tests.town.sheets import Rows, facts, look, person, side, spot, town, where
 
 SPOTS = [spot("fire", 1, (100, 100), None), spot("bed", 2, (200, 200)), spot("wall", 4, (300, 300)),
@@ -68,6 +69,11 @@ def test_somebody_who_is_away_is_not_drawn() -> None:
     made = town([person("ann", side("fire"))], SPOTS, states=["ann_is"])
     assert where(made, state__ann_is="town") == {"ann": (100, 100)}
     assert where(made, state__ann_is="road") == {}
+    stays = person("ann", side("fire"), when="ann_is=town")
+    assert where(town([stays], SPOTS, states=["ann_is"]), state__ann_is="hurt") == {}, "hurt, and no record of theirs holds"
+    made = town([person("ann", side("bed", "lies"), when="ann_is=hurt"), stays], SPOTS, states=["ann_is"])
+    assert where(made, state__ann_is="hurt") == {"ann": (200, 200)}, "in bed (1063)"
+    assert where(made, state__ann_is="hurt", now=Now(up=(ANN,))) == {"ann": (100, 100)}, "up again, as anybody in town"
 
 
 def test_a_spot_in_another_picture_draws_them_there_and_not_in_town() -> None:

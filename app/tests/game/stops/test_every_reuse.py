@@ -7,7 +7,7 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import PLAYER
+from ashfall_app.design.ids import PLAYER, StateId
 from ashfall_app.economy.settling.alike import BY_AMOUNT
 from ashfall_app.economy.state import Day
 from ashfall_app.economy.stores import put
@@ -39,7 +39,8 @@ def cooks(made: Catalogue, seed: int) -> Save:
     town = save.economy
     others = {**{p: Day(chop.id) for p in made.people}, **{c.crew: Day(chop.id) for c in made.crews}}
     stores = {**{s: x for s, x in town.stores.items() if s not in BY_AMOUNT}, StoreId("roots"): put(0, town.time)}
-    return replace(save, economy=replace(town, mixes=(both, chop), days={**others, PLAYER: Day(both.id)}, stores=stores))
+    story = replace(save.story, states={**save.story.states, StateId("player_is"): "town"})   # one who is hurt lies in bed, and cooks nothing
+    return replace(save, story=story, economy=replace(town, mixes=(both, chop), days={**others, PLAYER: Day(both.id)}, stores=stores))
 
 
 @pytest.mark.parametrize(("town", "reused"), [(crossing_a_mark, 30), (at_dusk, 30), (over_a_line, 10), (running_out, 10), (learning, 30)])

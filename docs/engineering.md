@@ -234,6 +234,12 @@ suite still runs in seconds.
   and fails only if it is over both times, since a busy neighbour spoils one attempt, not two. Each attempt prints both
   sides' fastest samples in CPU seconds, but nothing gates them, so slow drift is the blind spot: each pull request is compared
   with its parent, and slowdowns under 12% add up. When touching the step path, read the printed absolute numbers. If a live step gets slow, look first at `rebuild`'s per-store `net`/`line`/`aimed_stack` and at `events()`.
+- **How long a return takes is a readout** that is run by hand (`app/tools/return_times.py`; the job above has no time for it): the new game's open
+  after 1 and 7 days away, on a town kept of each of i-1, i-2 and i-3 (`app/tests/game/returns/`), the merge-base beside
+  this build, in wall seconds and as a ratio. No time fails it; a run that measured nothing does. One run of the same
+  code against itself scatters about 0.9 to 1.2. `--away 1,7,60` adds sixty days, minutes a town, and
+  `python -m tools.return_times --make` plays the towns anew. They are read as a player's save is, so one that can't be
+  read wants a step in `app/ashfall_app/game/versions.py`.
 
 ## Deploys with two builds live
 

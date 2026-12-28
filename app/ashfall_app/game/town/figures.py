@@ -185,9 +185,10 @@ def away(here: dict[PersonId, Cases[bool]], person: PersonId, picture: object, f
 
 
 def standing(here: dict[PersonId, Cases[bool]], facts: Facts, side: str, people: Sequence[Screen],
-             spots: Sequence[Screen], poses: Sequence[Screen], work: Mapping[PersonId, str]) -> dict[PersonId, Stand | Lost]:
+             spots: Sequence[Screen], poses: Sequence[Screen], work: Mapping[PersonId, str],
+             own: Mapping[PersonId, Facts] = {}) -> dict[PersonId, Stand | Lost]:
     """Everybody whose record puts them somewhere, in the roster's order. Whether somebody who follows is away is asked once the
-    picture they follow into is known."""
+    picture they follow into is known. `own` is whose records are read by other facts than the rest (`by_facts.read_by`)."""
     theirs: dict[PersonId, list[Screen]] = {person: [] for person in here}
     for record in people:
         theirs[PersonId(record.id)].append(record)
@@ -195,7 +196,7 @@ def standing(here: dict[PersonId, Cases[bool]], facts: Facts, side: str, people:
     instead, states = {name: spot.instead for name, spot in places.items()}, states_of(poses)
     out: dict[PersonId, Stand | Lost] = {}
     for person, records in theirs.items():
-        got = stands(person, records, side, facts, places, instead, states, work.get(person))
+        got = stands(person, records, side, own.get(person, facts), places, instead, states, work.get(person))
         if got is None or (isinstance(got, Stand) and not got.beside
                            and away(here, person, places[got.spot].fields["picture"], facts)):
             continue

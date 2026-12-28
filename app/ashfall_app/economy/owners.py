@@ -22,7 +22,7 @@ from .limits.later import FIRST_GOODS, LATER, POOLS
 from .limits.pools import crops, intakes, of_pools, warmed
 from .limits.runs import of_beds, of_runs
 from .nights.counted import SILVER, STONE
-from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, brought_home, fires, is_gift, none_comes_back, spoils, starts
+from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, brought_home, fewer_fed, fires, is_gift, none_comes_back, spoils, starts
 from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
 from .settling.counts import COUNTS, HAULERS
 
@@ -44,14 +44,14 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "entries": 1, "snares": 1, "pieces": 1},
-           On.NEED: {"hand_hours": 3, "days": 5, "people": 11, "percent": 2},
+           On.NEED: {"hand_hours": 3, "days": 5, "people": 10, "percent": 2},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 27, "visit": 9}},
     "E4": {On.STORE: {"every": 3}},
     "E5": {On.CAP: {"people": 9, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
            On.STORE: {"counted": 13}, On.HOURS: {"to have": 14, "people": 23}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
-    "E6": {On.ODDS: {"steps": 1, "percent": 2}},
+    "E6": {On.ODDS: {"percent": 2}},
     "E10": {On.CAP: {"season": 11, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 4},
             On.STORE: {"loads": 2, "fires season": 3}, On.YIELD: {"fraction": 1},
             On.HOURS: {"season": 54}},
@@ -59,8 +59,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
                     "teams": 1},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
-           On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3},
-           On.YIELD: {"fires each load": 1}},
+           On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3}},
     # What the beds bear (EN115).
     "S2": {On.YIELD: {"times": 1, "fraction": 3}},
     "S3": {On.CAP: {"lamps": 1, "elsewhere": 5, "lamp_can": 1}, On.ODDS: {"fraction": 2},
@@ -144,7 +143,7 @@ def lacking(effect: Effect, passed_on: Set[EffectId]) -> str | None:
     plan.raiding, and nothing else is."""
     if effect.on is On.ODDS:
         return None if built(effect) else effect.unit or "fraction"
-    if seats(effect):
+    if seats(effect) or fewer_fed(effect):
         return None
     if effect.on in (On.RAIDS, On.WORTH):
         return effect.unit or effect.per.value

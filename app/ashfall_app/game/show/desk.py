@@ -145,7 +145,7 @@ class Desk:
     seam: Seam
 
     @property
-    def facts(self) -> Facts:
+    def facts(self) -> KeptFacts:
         return self.work.facts
 
     @cached_property

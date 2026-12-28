@@ -6,11 +6,10 @@ from functools import cached_property
 from ...design.cards import Card, Crew
 from ...design.conditions import Fact
 from ...design.effects import CrewTarget, PersonTarget, Who
-from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
-from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cardlife.on_it import on_it
+from ..settling.by_facts import people_in
 from ..settling.counts import number
 from ..skills.pupils import pupil
 from ..stages import under_way
@@ -18,15 +17,12 @@ from ..state import CardState
 from ..stores import Town
 from . import town_mixes
 
-_HERE = Same[tuple[PersonId, ...]]()
-
-
 def in_town(town: Town) -> tuple[PersonId, ...]:
     """The player first, then the roster's order, but for those out on a job that takes time and not hands. They stay out while it
     waits between two stages."""
     out = on_trips(town, lambda card, state: state.ends is not None or card.hours_out is not None)
-    here = _HERE.of(town.facts.stands, lambda: tuple(who for who, cases in town.plan.catalogue.people.items() if who != PLAYER and first(cases, town.facts.holds)))
-    return tuple(who for who in (PLAYER, *here) if who not in out)
+    here = people_in(town.plan.catalogue, town.facts, town.economy.hurts)
+    return tuple(who for who in (PLAYER, *(p for p in here if p != PLAYER)) if who not in out)
 
 
 def on_trips(town: Town, which: Callable[[Card, CardState], bool] = lambda card, state: True) -> frozenset[PersonId]:
