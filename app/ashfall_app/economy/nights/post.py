@@ -164,7 +164,8 @@ def given_back(town: Town) -> Economy:
         if (name := LENT + effect.id) not in economy.tallies or acts(now, effect):
             continue
         (store,) = town_stores(effect)
-        economy = shift(now, store, min(economy.tallies[name], held(now, store).room))
+        got, room = economy.tallies[name], held(now, store).room
+        economy = shift(now, store, got if room is None else min(got, room))
         economy = replace(economy, tallies={n: v for n, v in economy.tallies.items() if n != name})
     return economy
 

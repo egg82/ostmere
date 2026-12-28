@@ -181,7 +181,8 @@ def test_the_paces_that_name_a_skill_alone_reach_its_jobs_and_multiply(made: Cat
     only, (sort,) = alone(made, "sort_paper")
     paces = (EffectId(f"iii-6/{name}") for name in ("r_lens", "r_floor_whole", "r_reading_whole"))
     loop = begun(holding(), replace(only, effects={i: replace(made.effects[i], when=ALWAYS) for i in paces}), hands={sort.id: 1})
-    assert loop.run(DAY) and loop.economy.time == math.ceil(sort.work(bool) * HOUR * Fraction(4, 5) ** 3)
+    work = sort.work(bool)
+    assert work and loop.run(DAY) and loop.economy.time == math.ceil(work * HOUR * Fraction(4, 5) ** 3)
 
 
 def test_a_pace_that_names_a_skill_alone_is_its_jobs_unless_a_field_says_otherwise(made: Catalogue) -> None:
