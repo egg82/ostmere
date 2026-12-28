@@ -86,8 +86,8 @@
 {"field": "for", "phrase": "lens that cracks", "kind": "event", "ids": ["game:lens_cracks"]}
 {"field": "for", "phrase": "level", "kind": "measured", "ids": ["game:skill_level"]}
 {"field": "for", "phrase": "load", "rates": ["i-3/pick_bloom/pays/0", "i-3/r_caps_kept", "i-3/r_caps_strung"], "kind": "card", "ids": ["i-3/pick_bloom"]}
-{"field": "for", "phrase": "load", "rates": ["ii-6/r_load_house", "ii-6/r_load_line"], "kind": "card", "ids": ["ii-6/load_house"]}
-{"field": "for", "phrase": "load", "rates": ["ii-7/r_room_share", "ii-7/r_rope_half"], "kind": "event", "ids": ["game:cart_trip"]}
+{"field": "for", "phrase": "load", "rates": ["ii-6/r_load_house", "ii-6/r_load_line", "ii-6/r_swarm_sleep"], "kind": "card", "ids": ["ii-6/load_house"]}
+{"field": "for", "phrase": "load", "rates": ["ii-7/r_room_share"], "kind": "event", "ids": ["game:cart_trip"]}
 {"field": "for", "phrase": "load", "rates": ["ii-6/r_scav_nest"], "kind": "none", "ids": []}
 {"field": "for", "phrase": "load", "rates": ["iii-8/r_clay_load"], "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "for", "phrase": "load", "rates": ["iv-1/r_mark_room"], "kind": "tag", "ids": ["warm_room"]}

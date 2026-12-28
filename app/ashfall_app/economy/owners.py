@@ -55,7 +55,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E10": {On.CAP: {"season": 11, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 4},
             On.STORE: {"loads": 2, "fires season": 3}, On.YIELD: {"fraction": 1},
             On.HOURS: {"season": 54}},
-    "S1": {On.CAP: {"carts": 4, "loads": 3, "fraction_of_load": 1, "percent": 2, "fraction": 2, "sacks": 1, "legs_guarded": 1,
+    "S1": {On.CAP: {"carts": 4, "loads": 3, "fraction_of_load": 1, "percent": 2, "fraction": 1, "sacks": 1, "legs_guarded": 1,
                     "teams": 1},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
@@ -63,7 +63,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.YIELD: {"fires each load": 1}},
     # What the beds bear (EN115).
     "S2": {On.YIELD: {"times": 1, "fraction": 3}},
-    "S3": {On.CAP: {"lamps": 1, "elsewhere": 5, "lamp_can": 1}, On.ODDS: {"fraction": 2},
+    "S3": {On.CAP: {"lamps": 1, "elsewhere": 4, "lamp_can": 1}, On.ODDS: {"fraction": 2},
            On.NEED: {"measures": 3, "lamp_nights": 2, "housings": 1, "elsewhere": 12},
            On.STORE: {"elsewhere": 2}, On.HOURS: {"visit": 1}},
     "S4": {On.CAP: {"nights": 3, "half_nights": 5, "steps": 1, "runs": 2},
