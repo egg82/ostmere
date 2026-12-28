@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 import random
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from draw import kit
 from draw import night
@@ -116,25 +116,42 @@ def _cairn(sheet: Image.Image, x: int, y: int, s: float) -> Image.Image:
 
 
 def frost(walls: Image.Image) -> Image.Image:
-    """Frost on the ground past the firelight: a pale wash in a few steps and sparse white flecks, thicker the further
-    from the fire and broken into patches, and none on the stone (nothing where the ruin's walls and fallen stones
-    stand, nothing inside the light)."""
+    """Frost on the ground past the firelight, none on the stone: a pale wash thicker the further from the fire, and white
+    dots that lie in patches along the walls' feet and in the ruts."""
     rng = random.Random(SEED)
     img = Image.new("RGBA", (W // 2, H // 2))
     px = img.load()
     assert px is not None
     patch = {(x, y): rng.uniform(0.55, 1.15) for x in range(W // 16 + 1) for y in range(H // 16 + 1)}
+    held = _lies(walls).tobytes()
     for y in range(146 // 2, H // 2):
         for x in range(W // 2):
             reach = math.hypot(x * 2 - FIRE[0], (y * 2 - FIRE[1]) / 0.8) / (4.2 * T)
             cover = min(1.0, max(0.0, (reach - 0.7) / 0.7)) * patch[(x // 8, y // 8)]
             if cover <= 0.05:
                 continue
-            if rng.random() < cover * 0.07:
-                px[x, y] = (*FROST, 210)
+            if rng.random() < cover * held[y * img.width + x] / 255 * 0.45:
+                px[x, y] = (*FROST, 105)
             else:
-                px[x, y] = (*WASH, min(5, int(cover * 7)) * 16)
+                px[x, y] = (*WASH, min(5, int(cover * 7)) * 8)
     return behind(kit.up(img), walls)
+
+
+def _lies(walls: Image.Image) -> Image.Image:
+    """How thick the dots lie, at half size: along the walls' feet and in ruts, broken by noise."""
+    size = (W // 2, H // 2)
+    solid = kit.point(kit.resize(walls, size), lambda v: 255 if v > 40 else 0)
+    at = ImageChops.subtract(solid.filter(ImageFilter.MaxFilter(23)), solid)
+    draw = ImageDraw.Draw(at)
+    rng = random.Random(SEED + 1)
+    for x0, y0, x1, y1 in ((150, 84, 20, 200), (150, 90, 250, 222), (200, 110, 383, 150), (30, 105, 140, 215), (260, 95, 370, 215)):
+        line = [(x0 + (x1 - x0) * i / 8 + rng.uniform(-6, 6), y0 + (y1 - y0) * i / 8 + rng.uniform(-3, 3)) for i in range(9)]
+        for gap in (0, 9):
+            draw.line([(x + gap, y) for x, y in line], fill=255, width=5)
+    grain = (size[0] // 7 + 1, size[1] // 5 + 1)
+    noise = Image.frombytes("L", grain, bytes(rng.randrange(256) for _ in range(grain[0] * grain[1])))
+    broken = kit.point(kit.resize(noise, size, Image.Resampling.BICUBIC), lambda v: max(0, min(255, (v - 80) * 3)))
+    return ImageChops.multiply(at, broken)
 
 
 def warm_glow(walls_foot: int) -> Image.Image:
