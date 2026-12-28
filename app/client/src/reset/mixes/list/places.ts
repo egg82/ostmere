@@ -24,8 +24,8 @@ export function placesOf(view: View, who: Person | undefined, day: Day | undefin
   };
   return [
     ...view.days.filter((d) => d.kind === "town_mix" && who.can_go.includes(d.owner)).map((d) => at(d.owner, d.name)),
-    // somebody who is a crew of one is on their own under the crew's id
-    ...who.crews_to_go.filter((c) => c.id !== day?.owner).map((c) => at(c.id, c.name)),
+    // a crew of one with a mix of their own has it under the crew's id, and no way back to the crew without it
+    ...who.crews_to_go.filter((c) => c.id !== day?.owner || (who.in_group?.kind !== "own_mix" && day.own_mix === null)).map((c) => at(c.id, c.name)),
   ];
 }
 
