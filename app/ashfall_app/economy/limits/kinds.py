@@ -94,7 +94,7 @@ def multiplies(by: Effect, effect: Effect, store: StoreId) -> bool:
     return shares_in(by, effect)
 
 
-SICK = frozenset(map(EffectId, ("ii-4/r_sick_two", "ii-4/r_sick_one")))
+SICK = frozenset(map(EffectId, ("ii-4/r_sick_two", "ii-4/r_sick_one", "iii-8/r_sick_none")))
 """How many are sick at a time and do no work: that many days, held out of the town's."""
 OPEN_MEALS = EffectId("ii-4/r_open_meals")
 
