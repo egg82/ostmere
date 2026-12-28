@@ -15,12 +15,15 @@ from tests.economy.towns import facts_of, holding
 FAMILY = ("thomasina", "richard", "john", "ivo")
 
 
-def hours(made: Catalogue, who: str, states: Mapping[str, Value], seen: str = "") -> tuple[Fraction, Fraction]:
+def hours(made: Catalogue, who: str, states: Mapping[str, Value], seen: str = "",
+          done: str = "") -> tuple[Fraction, Fraction]:
     """What an hour of theirs is good for, and the part of it that is taken before any share."""
     facts: dict[Name, Value] = {(Fact.OPENED, f"i-{n}"): True for n in range(8)}
     facts.update({(Fact.STATE, name): value for name, value in {"season": "clear", **states}.items()})
     if seen:
         facts[(Fact.SEEN, seen)] = True
+    if done:
+        facts[(Fact.OPENED, "ii-4")] = facts[(Fact.DONE, done)] = True
     town = Loop(holding(roots=50, meat=50, meals=50, pelts=5), made, facts_of(made, facts)).now().town
     person = PersonId(who)
     if person not in in_town(town):
@@ -33,6 +36,8 @@ def test_more_hours_a_day(made: Catalogue) -> None:
     town = {"edward_is": "town"}
     assert hours(made, "edward", {**town, "o_pelt": "cot"}) == (Fraction(25, 24), 0)
     assert hours(made, "edward", {**town, "o_pelt": "kept"}) == (1, 0)
+    with_rota, without = (hours(made, "player", {"o_wood": "lucy"}, done=card)[0] for card in ("practice_wood", "spear"))
+    assert with_rota == without * Fraction(25, 24)
 
 
 def test_the_family_rest_their_first_day(made: Catalogue) -> None:
