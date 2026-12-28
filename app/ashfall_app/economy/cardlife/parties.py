@@ -107,7 +107,7 @@ def party_now(town: Town, card: Card) -> Party:
     named = state.next_party
     if named == () and goes_again(state, card) and state.last_trip:
         named = tuple(p for p in state.last_trip.people if p != PLAYER)
-    picked = tuple(p for p in named or () if not _lost(town, p) and not barred(town, card, p))
+    picked = tuple(p for p in named or () if not lost(town, p) and not barred(town, card, p))
     asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
     kept_from = [c for p in asked if (c := why_not(town, card, p))]
     missing = [cant[p] for p in picked if p in cant] + [c for c in kept_from if c.person == PLAYER]
@@ -145,7 +145,7 @@ def restarts(town: Town, card: Card) -> bool:
     return not party_now(replace(town, economy=replace(town.economy, cards=cards)), card).unsent
 
 
-def _lost(town: Town, person: PersonId) -> bool:
+def lost(town: Town, person: PersonId) -> bool:
     """Not somebody who comes back to wait for."""
     mover, at, there, fixed = TO_THE_CAMP
     if person == mover and town.facts.value((Fact.STATE, at)) == there and any(town.facts.value((Fact.STATE, f)) for f in fixed):
@@ -167,7 +167,7 @@ def needs_player(town: Town, card: Card) -> bool:
 
 def _ever(town: Town, card: Card, could: Iterable[PersonId]) -> set[PersonId]:
     """Those of them the card could ever take, busy or not."""
-    return {p for p in could if not _lost(town, p) and not barred(town, card, p) and p not in leaves_out(town, card)}
+    return {p for p in could if not lost(town, p) and not barred(town, card, p) and p not in leaves_out(town, card)}
 
 
 def leaves_now(town: Town, card: Card) -> Trip | None:

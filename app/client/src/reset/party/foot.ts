@@ -63,10 +63,11 @@ export class Foot {
     setText(this.trip, party && pick.ids.length > 0 ? tripOf(ctx, party) : "");
     this.trip.hidden = this.trip.textContent === "";
     const stops = trouble ? trouble.text : this.stops(card, pick);
-    setText(this.note, this.turned === pick.ids && pick.ids.length === card.most ? withFull(stops, ctx.word("party_full")) : stops);
+    // where nobody on the board can be picked there is nothing to send, and nothing to say of that
+    const none = !trouble && pick.ids.length === 0 && this.last !== null && this.last.others.every((o) => o.kept !== null);
+    setText(this.note, none ? "" : this.turned === pick.ids && pick.ids.length === card.most ? withFull(stops, ctx.word("party_full")) : stops);
     this.note.hidden = this.note.textContent === "";
-    // where nobody on the board can be picked there is nothing to send
-    this.button.hidden = !trouble && pick.ids.length === 0 && this.last !== null && this.last.others.every((o) => o.kept !== null);
+    this.button.hidden = none;
     setText(this.button, ctx.word(...this.label(pick, names)));
     if (this.doing.busy) this.button.setAttribute("aria-busy", "true");
     else this.button.removeAttribute("aria-busy");
