@@ -203,7 +203,7 @@ export class Looking {
       const p = view.people.find((q) => q.person === f.person), linked = paged.includes(f.person);
       const hurt = hurtNow(ctx, view, f.person), lies = !!p?.stands_idle && hurt === null;
       const idle = lies ? idleSaid(ctx, view, idleDay(view, p!)) : "";
-      return { f, p, linked, hurt, lies, idle, says: [f.person, f.name, p?.doing, p?.kept, p?.face, hurt, idle, linked && ctx.word("heading/book")] };
+      return { f, p, linked, hurt, lies, idle, says: [f.person, f.name, p?.doing, p?.kept, f.face, hurt, idle, linked && ctx.word("heading/book")] };
     });
     fill(this.card, [ctx.word("back"), rows.map((r) => r.says)], () => {
       const shut = el("button", "quiet-button who-close");
@@ -218,7 +218,7 @@ export class Looking {
         if (idle) said.append(el("span", "person-idle", idle));
         if (p && p.kept !== null) said.append(el("span", "person-kept", p.kept));
         const main = linked ? this.toPage(f.person) : row;
-        main.append(face(ctx.art, f.person, p?.face ?? null, f.name, lies), said);
+        main.append(face(ctx.art, f.person, f.face, f.name, lies), said);
         if (linked) { said.append(el("span", "heard-only", ctx.word("heading/book"))); row.append(main); }
         return row;
       }), shut];

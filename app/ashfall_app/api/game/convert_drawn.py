@@ -12,7 +12,7 @@ def picture(n: Names, p: drawn.Picture) -> wire.Picture:
         drawing=p.picture, shows=p.shows, width=p.width, height=p.height, light=p.light,
         pieces=[wire.Piece(piece=x.piece, state=x.state, x=x.x, y=x.y, layer=x.layer, loop=None if x.loop is None else wire.Loop(frames=x.loop.frames, ms=x.loop.ms))
                 for x in p.pieces],
-        figures=[wire.Figure(person=f.person, name=n(Named.PERSON, f.person), sprite=f.sprite, pose=f.pose, x=f.x, y=f.y)
+        figures=[wire.Figure(person=f.person, name=n(Named.PERSON, f.person), sprite=f.sprite, pose=f.pose, x=f.x, y=f.y, face=f.face)
                  for f in p.figures],
         focus=None if p.focus is None else wire.Focus(x=p.focus.x, y=p.focus.y),
         ash=[wire.Box(x0=b.x0, y0=b.y0, x1=b.x1, y1=b.y1) for b in p.ash], ash_amount=p.ash_amount,

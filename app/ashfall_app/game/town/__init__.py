@@ -2,6 +2,7 @@
 `picture` is the way in."""
 import re
 from collections.abc import Collection
+from dataclasses import replace
 from ...design.catalogue import Catalogue
 from ...design.conditions import ALWAYS, Case, Facts
 from ...design.facts import KeptFacts
@@ -16,7 +17,8 @@ from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .ash import ash_in
 from .company import Placed
-from .figures import Seated, Stand, burns_of, feet_of, grounds_of, layers_of, over_of, seated, standing, states_of, unlit_of, whereabouts
+from .figures import (Seated, Stand, burns_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of,
+                      whereabouts)
 from .files import files_of
 from .guests import Staged, anchor, at_table, guests
 from .now import Now, focus
@@ -144,7 +146,9 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
         return 0 <= x <= size[0] and 0 <= y <= size[1] + _HALF
 
     pieces = tuple(files.piece(p) for p in placed.pieces(inside))
-    figures = tuple(files.figure(f) for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
+    looks, posed = looks_of(catalogue.screens)
+    figures = tuple(replace(files.figure(f), face=face_of(f.person, looks.get(f.person, ()), posed, facts))
+                    for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
     return Picture(name, _shows(catalogue, told or facts, record, page), *size, light,
                    pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), *ash_in(record, facts, size, catalogue.states.values()))

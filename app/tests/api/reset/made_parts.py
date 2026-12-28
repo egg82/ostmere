@@ -35,7 +35,7 @@ def picture(drawing: str = "town", light: Light = Light.DAY, figures: int = 8) -
         drawing=drawing, shows="A yard with three sheds and a painted door", width=960, height=832, light=light,
         pieces=[p.Piece(piece=f"shed_{i}", state="whole", x=90 + 210 * i, y=300 + 60 * i, layer=Layer.STANDING,
                         loop=p.Loop(frames=8, ms=160) if i == 3 else None) for i in range(4)],
-        figures=[p.Figure(person=t.id, name=t.name, sprite=f"sprite_{t.id}", pose="standing", x=100 + 22 * (i % 30), y=340 + 40 * (i // 30))
+        figures=[p.Figure(person=t.id, name=t.name, sprite=f"sprite_{t.id}", pose="standing", x=100 + 22 * (i % 30), y=340 + 40 * (i // 30), face=f"face_{t.id}")
                  for i, t in enumerate(PEOPLE[:figures])],
         focus=p.Focus(x=320, y=360),
         ash=[p.Box(x0=0, y0=0, x1=960, y1=832)], ash_amount=1,

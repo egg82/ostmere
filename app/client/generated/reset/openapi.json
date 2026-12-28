@@ -3558,6 +3558,16 @@
           "y": {
             "title": "Y",
             "type": "integer"
+          },
+          "face": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -3566,7 +3576,8 @@
           "sprite",
           "pose",
           "x",
-          "y"
+          "y",
+          "face"
         ],
         "title": "Figure",
         "type": "object"

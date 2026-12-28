@@ -1254,6 +1254,7 @@ export interface components {
             x: number;
             /** Y */
             y: number;
+            face: components["schemas"]["Id"] | null;
         };
         /** Focus */
         Focus: {

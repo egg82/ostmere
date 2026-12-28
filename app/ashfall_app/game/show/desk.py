@@ -11,7 +11,7 @@ from ...design.conditions import ALWAYS, Case, Condition, Facts
 from ...design.facts import KeptFacts
 from ...design.ids import OPENING, PersonId, PlaceId, SumId
 from ...design.parts.tap import Lead
-from ...design.records import Blank, Line, Screen, Slot
+from ...design.records import Blank, Line, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
 from ...design.scenes.moves import Held
@@ -34,6 +34,7 @@ from ..save import Save
 from ..town.telling import in_order
 from ..told import Beside, LinkTo
 from ..town import picture, town_light
+from ..town.figures import looks_of
 from ..town.met import met
 from ..town.now import now_of
 from .before import before, unread
@@ -65,11 +66,7 @@ class Words:
         """Hours, places and carts: they are no store to the player (525)."""
         self.page = own_words(catalogue)
         self.people = catalogue.named
-        self.looks: dict[str, list[Screen]] = {}
-        for s in catalogue.screens:
-            if s.kind == "people":
-                self.looks.setdefault(s.id, []).append(s)
-        self.drawn = frozenset(s.id for s in catalogue.screens if s.kind == "poses")
+        self.looks, self.drawn = looks_of(catalogue.screens)
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
         self.standing = _standing(catalogue)
         """The words that stand on each page while their `when` holds (SC32)."""

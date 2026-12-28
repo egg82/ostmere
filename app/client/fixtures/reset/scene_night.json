@@ -94,7 +94,8 @@
       "sprite": "sprite_p00",
       "pose": "standing",
       "x": 100,
-      "y": 340
+      "y": 340,
+      "face": "face_p00"
      },
      {
       "person": "p01",
@@ -102,7 +103,8 @@
       "sprite": "sprite_p01",
       "pose": "standing",
       "x": 122,
-      "y": 340
+      "y": 340,
+      "face": "face_p01"
      },
      {
       "person": "p02",
@@ -110,7 +112,8 @@
       "sprite": "sprite_p02",
       "pose": "standing",
       "x": 144,
-      "y": 340
+      "y": 340,
+      "face": "face_p02"
      }
     ],
     "focus": {
@@ -901,7 +904,8 @@
      "sprite": "sprite_p00",
      "pose": "standing",
      "x": 100,
-     "y": 340
+     "y": 340,
+     "face": "face_p00"
     },
     {
      "person": "p01",
@@ -909,7 +913,8 @@
      "sprite": "sprite_p01",
      "pose": "standing",
      "x": 122,
-     "y": 340
+     "y": 340,
+     "face": "face_p01"
     },
     {
      "person": "p02",
@@ -917,7 +922,8 @@
      "sprite": "sprite_p02",
      "pose": "standing",
      "x": 144,
-     "y": 340
+     "y": 340,
+     "face": "face_p02"
     },
     {
      "person": "p03",
@@ -925,7 +931,8 @@
      "sprite": "sprite_p03",
      "pose": "standing",
      "x": 166,
-     "y": 340
+     "y": 340,
+     "face": "face_p03"
     },
     {
      "person": "p04",
@@ -933,7 +940,8 @@
      "sprite": "sprite_p04",
      "pose": "standing",
      "x": 188,
-     "y": 340
+     "y": 340,
+     "face": "face_p04"
     },
     {
      "person": "p05",
@@ -941,7 +949,8 @@
      "sprite": "sprite_p05",
      "pose": "standing",
      "x": 210,
-     "y": 340
+     "y": 340,
+     "face": "face_p05"
     },
     {
      "person": "p06",
@@ -949,7 +958,8 @@
      "sprite": "sprite_p06",
      "pose": "standing",
      "x": 232,
-     "y": 340
+     "y": 340,
+     "face": "face_p06"
     },
     {
      "person": "p07",
@@ -957,7 +967,8 @@
      "sprite": "sprite_p07",
      "pose": "standing",
      "x": 254,
-     "y": 340
+     "y": 340,
+     "face": "face_p07"
     }
    ],
    "focus": {
@@ -1128,7 +1139,8 @@
        "sprite": "sprite_p00",
        "pose": "standing",
        "x": 100,
-       "y": 340
+       "y": 340,
+       "face": "face_p00"
       },
       {
        "person": "p01",
@@ -1136,7 +1148,8 @@
        "sprite": "sprite_p01",
        "pose": "standing",
        "x": 122,
-       "y": 340
+       "y": 340,
+       "face": "face_p01"
       },
       {
        "person": "p02",
@@ -1144,7 +1157,8 @@
        "sprite": "sprite_p02",
        "pose": "standing",
        "x": 144,
-       "y": 340
+       "y": 340,
+       "face": "face_p02"
       },
       {
        "person": "p03",
@@ -1152,7 +1166,8 @@
        "sprite": "sprite_p03",
        "pose": "standing",
        "x": 166,
-       "y": 340
+       "y": 340,
+       "face": "face_p03"
       },
       {
        "person": "p04",
@@ -1160,7 +1175,8 @@
        "sprite": "sprite_p04",
        "pose": "standing",
        "x": 188,
-       "y": 340
+       "y": 340,
+       "face": "face_p04"
       },
       {
        "person": "p05",
@@ -1168,7 +1184,8 @@
        "sprite": "sprite_p05",
        "pose": "standing",
        "x": 210,
-       "y": 340
+       "y": 340,
+       "face": "face_p05"
       },
       {
        "person": "p06",
@@ -1176,7 +1193,8 @@
        "sprite": "sprite_p06",
        "pose": "standing",
        "x": 232,
-       "y": 340
+       "y": 340,
+       "face": "face_p06"
       },
       {
        "person": "p07",
@@ -1184,7 +1202,8 @@
        "sprite": "sprite_p07",
        "pose": "standing",
        "x": 254,
-       "y": 340
+       "y": 340,
+       "face": "face_p07"
       }
      ],
      "focus": {
@@ -1260,7 +1279,8 @@
        "sprite": "sprite_p00",
        "pose": "standing",
        "x": 100,
-       "y": 340
+       "y": 340,
+       "face": "face_p00"
       },
       {
        "person": "p01",
@@ -1268,7 +1288,8 @@
        "sprite": "sprite_p01",
        "pose": "standing",
        "x": 122,
-       "y": 340
+       "y": 340,
+       "face": "face_p01"
       },
       {
        "person": "p02",
@@ -1276,7 +1297,8 @@
        "sprite": "sprite_p02",
        "pose": "standing",
        "x": 144,
-       "y": 340
+       "y": 340,
+       "face": "face_p02"
       },
       {
        "person": "p03",
@@ -1284,7 +1306,8 @@
        "sprite": "sprite_p03",
        "pose": "standing",
        "x": 166,
-       "y": 340
+       "y": 340,
+       "face": "face_p03"
       },
       {
        "person": "p04",
@@ -1292,7 +1315,8 @@
        "sprite": "sprite_p04",
        "pose": "standing",
        "x": 188,
-       "y": 340
+       "y": 340,
+       "face": "face_p04"
       },
       {
        "person": "p05",
@@ -1300,7 +1324,8 @@
        "sprite": "sprite_p05",
        "pose": "standing",
        "x": 210,
-       "y": 340
+       "y": 340,
+       "face": "face_p05"
       },
       {
        "person": "p06",
@@ -1308,7 +1333,8 @@
        "sprite": "sprite_p06",
        "pose": "standing",
        "x": 232,
-       "y": 340
+       "y": 340,
+       "face": "face_p06"
       },
       {
        "person": "p07",
@@ -1316,7 +1342,8 @@
        "sprite": "sprite_p07",
        "pose": "standing",
        "x": 254,
-       "y": 340
+       "y": 340,
+       "face": "face_p07"
       }
      ],
      "focus": {
