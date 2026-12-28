@@ -540,6 +540,7 @@
 {"id": "crew:setters", "kind": "crew", "text": "The setters", "where": "mix editor", "serves": "SC41", "from": "new"}
 {"id": "crew:dune", "kind": "crew", "text": "The dune crew", "where": "mix editor", "serves": "SC41", "from": "new"}
 {"id": "close", "kind": "button", "text": "Close", "where": "the town picture and its list", "serves": "SC72", "from": "new"}
+{"id": "pin", "kind": "button", "text": "Pin", "where": "the town's list of people", "serves": "SC72", "from": "new"}
 {"id": "unpin", "kind": "button", "text": "Unpin", "where": "the town's list of people", "serves": "SC72", "from": "new"}
 {"id": "find_person", "kind": "heading", "text": "Find somebody", "where": "the search box over the town's list of people", "serves": "SC72", "from": "new"}
 {"id": "no_crew", "kind": "heading", "text": "In no crew", "where": "the town's list of people, over those in none", "serves": "SC72", "from": "new"}
@@ -572,6 +573,19 @@
 {"id": "claim_lost_beds", "kind": "claim", "text": "Sowing the beds again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_lost_stones", "kind": "claim", "text": "Warming the stones again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_lost_binding", "kind": "claim", "text": "Binding the stones again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_rack_sleep", "kind": "claim", "text": "Sleeping through the day", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_cart_out", "kind": "claim", "text": "Fetching the cart", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_book", "kind": "claim", "text": "Making the book", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_late_start", "kind": "claim", "text": "Starting late", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_cradle", "kind": "claim", "text": "Making the cradle", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_rope_watch", "kind": "claim", "text": "Watching beside the rope", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_pile", "kind": "claim", "text": "Guarding the pile", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_clerk", "kind": "claim", "text": "Walking the clerk home", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_reading", "kind": "claim", "text": "Reading with Kate", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_lenses", "kind": "claim", "text": "Cooling the lenses", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_sacks", "kind": "claim", "text": "Taking Marian's sacks over", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_relit", "kind": "claim", "text": "Replacing the lamps that went out", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
+{"id": "claim_hen", "kind": "claim", "text": "Building round the hen", "where": "the day bar and a person's rules", "serves": "SC42 SC75", "from": "new"}
 {"id": "claim_beds", "kind": "claim", "text": "Warming the beds", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_door", "kind": "claim", "text": "Opening the door for the carts", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_greens", "kind": "claim", "text": "Greens for sore gums", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
