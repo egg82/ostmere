@@ -38,8 +38,9 @@ def rule_for(town: Town, card: Card) -> PartyRule | None:
     return rule if first(doer.slots, town.facts.holds) == 1 and not town.facts.holds(doer.waits) else None
 
 
-def fills(town: Town, card: Card, rule: PartyRule, can: tuple[PersonId, ...]) -> PersonId | Unfilled:
-    """Which of those who can go, in the card's order, or why none of them does."""
+def fills(town: Town, card: Card, rule: PartyRule, can: tuple[PersonId, ...], turns: bool) -> PersonId | Unfilled:
+    """Which of those who can go, in the card's order, or why none of them does. `turns`: the card could ever take more than one, so
+    that "never twice running" has somebody to take turns with."""
     if not can:
         return Unfilled.NOBODY
     out = rule.me is Me.NEVER or rule.me is Me.DARK and town.economy.time >= town.economy.dusk
@@ -47,7 +48,7 @@ def fills(town: Town, card: Card, rule: PartyRule, can: tuple[PersonId, ...]) ->
     if not allowed:
         return Unfilled.YOU
     went = state_of(town.economy, card.id).last_trip
-    left = [p for p in allowed if not (rule.twice and went and p in went.people)]
+    left = [p for p in allowed if not (rule.twice and turns and went and p in went.people)]
     return min(left, key=lambda p: _rank(town, card, rule, p)) if left else Unfilled.LAST
 
 
