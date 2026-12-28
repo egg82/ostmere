@@ -1,27 +1,35 @@
-"""847: what the page is told of a load before it comes, and of a store past its room."""
+"""847: what the page is told of a load before it comes, and of a store past its room. Of one that shares its cap, when it is full."""
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.effects import Do
-from ashfall_app.design.ids import EffectId
+from ashfall_app.design.effects import Do, Per, StoreTarget
+from ashfall_app.design.ids import EffectId, StretchId
+from ashfall_app.economy.hands.days import QueuedRun
+from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.loads.lying import count_of
 from ashfall_app.economy.state import CardState
-from ashfall_app.economy.stores import amount_in, stocked
+from ashfall_app.economy.stores import POT_STANDS, amount_in, cap, stocked
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.api import view, visit
+from ashfall_app.game.actions import SetQueue
+from ashfall_app.game.api import advance, view, visit
+from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.show.cards import card_view
 from ashfall_app.game.show.desk import desk
+from ashfall_app.game.show.head.over import hands_leave
 from ashfall_app.story.state import Since
+from tests.design.saying.test_counted_names import cellared
 from tests.game.late_save import Ids, late_save
 from tests.game.past_opening import past_opening
 from tests.game.shown.test_people_listed import late as kept_late
+from tests.game.taps.test_tap_a_build import did
 from tests.story import small
 from tests.story.conftest import made
 
@@ -95,3 +103,43 @@ def test_a_store_past_its_room_that_builds_are_up_for_is_not_said_to_run_out(mad
     assert found.now is not None and found.now.rate < 0 and found.empties_at is None
     later = visit(save, made, save.economy.time + 20 * 3600, False).save   # past 18h 30m, when it was said to run out
     assert amount_in(later.economy, StoreId("dry_wood")) > 0, "it has not run out"
+
+
+JOBS = {"smoke_meat": StoreId("smoked_strips"), "walk_snares": StoreId("meat")}
+
+
+@pytest.fixture(scope="module")
+def on_a_job(made: Catalogue) -> dict[str, Save]:
+    """The cold cellar, which meat and strips share, with the player's hands on a job that makes one of them."""
+    save = cellared(made, "cold")
+    save = replace(save, story=replace(save.story, opened=save.story.opened | {StretchId("i-2"), StretchId("i-3")}))
+    done = {CardId(c): CardState(stage=made.cards[CardId(c)].stages or 1) for c in ("refill_rack", "hang_pot")}
+    save = holding(replace(save, economy=replace(save.economy, cards={**save.economy.cards, **done})), meat=20)
+    return {job: did(save, made, SetQueue((QueuedRun(CardId(job), times=50),), tapped=True)) for job in JOBS}
+
+
+@pytest.mark.parametrize(("job", "a_day", "told", "there"), [
+    ("smoke_meat", 0, False, {"meat": 60, "smoked_strips": 59.5}),     # the job's own draw lifts the cap
+    ("smoke_meat", 240, False, {"meat": 40, "smoked_strips": 75}),     # the other rises
+    ("smoke_meat", -240, False, {"meat": 40, "smoked_strips": 75}),    # and falls to within its own room
+    ("smoke_meat", 0, True, {"meat": 20, "smoked_strips": 83.5}),      # within its own room all the while
+    ("walk_snares", 0, True, {"meat": 59.5, "smoked_strips": 60, "pelts": 36}),   # past it, and still
+])
+def test_a_full_store_that_shares_its_cap_is_told_its_true_time_or_none(
+        made: Catalogue, on_a_job: dict[str, Save], job: str, a_day: int, told: bool, there: dict[str, float]) -> None:
+    store, other = JOBS[job], next(s for s in JOBS.values() if s != JOBS[job])
+    if a_day:   # no crew of this town can move the other: a sheet's rate does
+        rate = replace(made.effects[EffectId("i-6/r_strips_gone")], per=Per.DAY, amount=Fraction(a_day), reaches=(StoreTarget(other),), when=POT_STANDS)
+        made = replace(made, effects={**made.effects, rate.id: rate})
+    save = on_a_job[job]
+    stores = {StoreId(s): Segment(save.economy.time, round(n * QUANTITY_SCALE), 0) for s, n in there.items()}
+    save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, **stores}))
+    [found] = [s for s in view(save, made).stores if s.store == store]
+    assert hands_leave(desk(save, made, Seam()), made.cards[CardId(job)]) == found.fills_at
+    assert (found.fills_at is not None) is told
+    if found.fills_at is not None:
+        def full(at: int) -> bool:
+            later = advance(save, made, at).save
+            town = Loop(later.economy, made, facts_of(later, made, Seam())).now().town
+            return amount_in(town.economy, store) >= cap(town, store)
+        assert full(found.fills_at) and not full(found.fills_at - 1)

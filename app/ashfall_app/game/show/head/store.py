@@ -7,6 +7,7 @@ from ....design.conditions import Atom, Fact
 from ....design.effects import CardTarget, Cause, PersonTarget
 from ....design.ids import PLAYER, EffectId
 from ....design.saying.words import digits
+from ....economy.limits.cellar import cap_stands
 from ....economy.limits.floors import floor
 from ....economy.limits.pools import counted_by, pool_left
 from ....economy.loads.laying import price
@@ -161,9 +162,14 @@ def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction,
         fills, empties = by_loads(rate, now, there, top, floor(d.at.town, store), load, d.save.economy.dusk + NIGHTFALL, past)
         if total <= 0:
             return None, empties
-        return (fills, None) if fills is not None else (None, empties)
-    return (None if top is None or top <= there or total <= 0 else reaches(total, now, top - there),
+        return (_under_cap(d, store, fills), None) if fills is not None else (None, empties)
+    return (None if top is None or top <= there or total <= 0 else _under_cap(d, store, reaches(total, now, top - there)),
             None if total >= 0 or there == 0 else reaches(total, now, -there))
+
+
+def _under_cap(d: Desk, store: StoreId, full: int | None) -> int | None:
+    """`full`, if the cap it was worked out from is still the store's then."""
+    return full if full is None or cap_stands(d.at.town, d.at.table, store, full) else None
 
 
 def store_view(d: Desk, store: StoreId) -> StoreView:

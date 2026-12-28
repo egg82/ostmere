@@ -8,7 +8,7 @@ from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..settling.spans import moved, reaches
 from ..shares import NONE, Table
-from ..stores import MEAT, STRIPS, Town, amount_in, cellar_room, own_room
+from ..stores import MEAT, STRIPS, Town, amount_in, cap, cellar_room, own_room
 
 BOTH = (MEAT, STRIPS)
 
@@ -55,6 +55,20 @@ def cap_falls(town: Town, table: Table, store: StoreId) -> Fraction:
     held = _own(town, store) + _room(town) - over
     asked = _asked(town, store)
     return rate if inside and (held > asked or held == asked and rate < 0) else NONE
+
+
+def cap_at(town: Town, table: Table, store: StoreId, time: int) -> int:
+    """The store's cap at `time`, if the other of the two goes on as it does now."""
+    if store not in BOTH or not _room(town):
+        return cap(town, store)
+    other = STRIPS if store == MEAT else MEAT
+    over = amount_in(town.economy, other) - _own(town, other) + moved(table.rates.get(other, NONE), town.economy.time, time)
+    return max(_asked(town, store), _own(town, store) + max(0, _room(town) - max(0, over)))
+
+
+def cap_stands(town: Town, table: Table, store: StoreId, until: int) -> bool:
+    """Whether the cap is at `until` what it is now: else a time that rests on it is false, and isn't told."""
+    return cap_at(town, table, store, until) == cap_at(town, table, store, town.economy.time)
 
 
 def cap_turns(town: Town, table: Table, store: StoreId) -> Iterable[int | None]:
