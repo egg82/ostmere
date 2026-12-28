@@ -4940,6 +4940,10 @@
     "text": "can't run"
    },
    {
+    "word": "rule_lacks",
+    "text": "short of {item}"
+   },
+   {
     "word": "rule_job_over",
     "text": "This job is over."
    },
