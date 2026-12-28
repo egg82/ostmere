@@ -82,7 +82,7 @@ export class Places {
       { id: "new_town_mix", name: this.ctx.word("new_town_mix"), press: () => { this.toEditor(newTown(p.person), back); } },
       ...p.crews_to_go.filter((c) => c.id !== day?.owner).map((c) => at(c.id, c.name)),
     ];
-    if (day) places.push({ id: "own_mix", name: this.ctx.word("own_mix"), press: own ? null : () => { if (day.person !== null) void this.send(move(day.owner), back); else this.ownMix(day, back); } });
+    if (day) places.push({ id: "own_mix", name: this.ctx.word("new_mix"), press: own ? null : () => { if (day.person !== null) void this.send(move(day.owner), back); else this.ownMix(day, back); } });
     const now = this.ctx.word("now"), keep = held(this.list);
     const bent = places.map((to) => this.bentAt(view, p, day, own, to.id));
     fill(this.list, [p.person, now, this.doing.busy, places.map((to) => [to.id, to.name, to.press === null]), bent, back], () => places.map((to, i) => {
