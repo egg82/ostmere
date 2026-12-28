@@ -199,9 +199,9 @@
 {"id": "o_letters_kate.1", "in": "o_letters=kate", "seq": 1, "who": "kate", "when": "always", "text": "Tomorrow, then, before it's light. I'll need somebody to wake me up.", "from": "new"}
 {"id": "o_letters_prudence.1", "in": "o_letters=prudence", "seq": 1, "who": "prudence", "when": "always", "text": "I'm certain I can teach Sorrel the row. I'll tell you how certain I am of the rest as we go.", "from": "new"}
 {"id": "o_letters_no.1", "in": "o_letters=no", "seq": 1, "who": "sorrel", "when": "always", "text": "Thank you. I'll keep the page.", "from": "path"}
-{"id": "o_letters_to_kate.1", "in": "o_letters>kate", "seq": 1, "who": "kate", "when": "letters_done>=1", "text": "I'll go on from where Prudence stopped. Has she told them what the third one is yet? Don't say, I'll find out.", "from": "new"}
+{"id": "o_letters_to_kate.1", "in": "o_letters>kate", "seq": 1, "who": "kate", "when": "seen:first_dawn", "text": "I'll go on from where Prudence stopped. Has she told them what the third one is yet? Don't say, I'll find out.", "from": "new"}
 {"id": "o_letters_to_kate.1.v2", "in": "o_letters>kate", "seq": 1, "who": "kate", "when": "always", "text": "I've been wanting you to say that. Can we start tomorrow?", "from": "new"}
-{"id": "o_letters_to_prudence.1", "in": "o_letters>prudence", "seq": 1, "who": "prudence", "when": "letters_done>=1", "text": "I'll ask Kate how far they've got, and go on from there.", "from": "new"}
+{"id": "o_letters_to_prudence.1", "in": "o_letters>prudence", "seq": 1, "who": "prudence", "when": "seen:first_dawn", "text": "I'll ask Kate how far they've got, and go on from there.", "from": "new"}
 {"id": "o_letters_to_prudence.1.v2", "in": "o_letters>prudence", "seq": 1, "who": "prudence", "when": "always", "text": "Then I'll put the pens out tonight. We'll start at dawn.", "from": "new"}
 {"id": "o_letters_left.1", "in": "o_letters=left", "seq": 1, "who": "prudence", "when": "always", "text": "I can't write down that you said no to Sorrel's lessons, because you didn't answer. I've left a space where the answer goes, and I'm fairly sure that's the right way to do it.", "from": "path"}
 {"id": "o_letters_2_kate.1", "in": "o_letters_2=kate", "seq": 1, "who": "kate", "when": "always", "text": "Good. I've already cut the pen.", "from": "new"}
