@@ -50,6 +50,17 @@ def paced_cards(effect: Effect) -> tuple[CardId, ...]:
     return tuple(t.card for t in effect.reaches if isinstance(t, CardTarget)) or tuple(t.card for t in effect.within if isinstance(t, CardTarget))
 
 
+def an_hour_set(effect: Effect, catalogue: Catalogue) -> Effect:
+    """So many of a store an hour of work, set: a figure of the card that it names, which hands/gives.py works like any other. The
+    store is the one it reaches, else, where it reaches a skill, the first thing the card makes."""
+    if effect.on is not On.SPEED or effect.op is not Do.SET or not (effect.unit or "").endswith("per_hand_hour"):
+        return effect
+    named = (catalogue.cards.get(card) for card in paced_cards(effect))
+    stores = tuple(t for t in effect.reaches if isinstance(t, StoreTarget)) or tuple(
+        StoreTarget(card.standing.makes[0][0]) for card in named if card and card.standing)
+    return replace(effect, on=On.YIELD, per=Per.STANDING, unit=None, reaches=stores) if paced_cards(effect) else effect
+
+
 def paces(effect: Effect) -> bool:
     """So many times the pace of the work of the cards it names, by hand or with a party that is out. One that goes by how many
     there are of something is not this."""

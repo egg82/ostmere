@@ -36,11 +36,11 @@ BY_PARTY = tuple(EffectId(f"ii-2/r_haul_{site}") for site in ("road", "elk", "pa
 """A card's party does these: whoever is sent is busy for every other card until it is back (cardlife/parties.why_not), and at home
 between its loads is still off the cards these reach (went.kept_home)."""
 ELSEWHERE = (EffectId("ii-2/r_boar_thin"), EffectId("ii-5/r_post_fewer"), EffectId("v-3/r_piece_claim"), EffectId("ii-2/r_cache_reach"),
-             *(EffectId(name) for name in ("i-6/r_near_full", "iii-2/r_iron_rate", "iii-2/r_axe_wood", "ii-1/r_wayfinding_level")))
+             EffectId("ii-1/r_wayfinding_level"))
 """Another row does these. The hunt's own odds take the 15 by the flag boar_many, which never holds where the sounder was scattered.
 Davy leaves the post by the answer that gives him the spear, which sets davy_is=town. What the piece asks of whoever holds the working is
 v-5/r_hold_roll with v-5/r_hold_piece.
-The full beds, the forge and the iron axe say what their cards already make an hour. A walker's pace by the Wayfinding level is the
+A walker's pace by the Wayfinding level is the
 skill's (skills/tops.speed), and every card the rate names goes by that skill.
 The step farther that the ringed cache buys is the walk_far card, which opens once it is built."""
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
@@ -74,7 +74,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
     # Speeds that are not a pace on a card (limits/kinds.paces): those that name one, and those of the whole town's work.
-    "#1057": {On.SPEED: {"card": 7, "town": 2}},
+    "#1057": {On.SPEED: {"card": 4, "town": 2}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
 Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""
