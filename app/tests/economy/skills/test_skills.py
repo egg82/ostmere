@@ -139,35 +139,49 @@ def sharpens(meant: Meant | None, head_start: int | None = None) -> Effect:
 
 @pytest.mark.parametrize(("meant", "head_start", "hours"), [(Meant.LEARNING, None, 8), (None, None, 4), (Meant.LEARNING, 24, 4)])
 def test_a_speed_rate_in_learning_makes_the_levels_come_faster(meant: Meant | None, head_start: int | None, hours: int) -> None:
-    """`in: learning` is about levels. Without it the rate is how fast the work goes, and one with a head start waits for E3k."""
+    """`in: learning` is about levels. Without it the rate is how fast the work goes, and one with a head start gives nothing before it has hours saved."""
     made = small(lift("a"), sharpens(meant, head_start), cards=(CARVE,))
     assert craft(went(town(made, {"carve": 1}), 4)).work.start_value == hours * HOUR
 
 
-def test_a_head_start_is_capped_and_pays_as_twice_the_pace_when_the_next_part_opens() -> None:
-    made = small(lift("a"), lift("b", seen("later"), 38), cards=(lesson(PersonTarget(PLAYER), 20), CARVE))
-    loop = went(town(made, {LESSON: 1}), 20)
-    assert (craft(loop).saved, now(loop).level) == (12 * HOUR, 1)
-    full = replace(loop.economy, skills={CRAFT: replace(craft(loop), work=replace(craft(loop).work, start_value=19 * HOUR))})
-    opened = town(made, {"carve": 1}, {**OPEN, (Fact.SEEN, "later"): True}, economy=full)
+@pytest.mark.parametrize(("card_on", "held", "sized"), [(LESSON, 12, 38), ("carve", 24, 76)])
+def test_a_head_start_is_capped_and_pays_as_twice_the_pace_when_the_next_part_opens(card_on: str, held: int, sized: int) -> None:
+    """A lesson's hours, or those a head start takes past the top. The head start's are paid once."""
+    made = small(lift("a"), lift("b", seen("later"), sized), sharpens(Meant.LEARNING, 24), cards=(lesson(PersonTarget(PLAYER), 40), CARVE))
+    if card_on == LESSON:
+        made = small(lift("a"), lift("b", seen("later"), sized), cards=(lesson(PersonTarget(PLAYER), 40), CARVE))
+        start = replace(holding(), skills={CRAFT: Learned(work=replace(Learned().work, start_value=19 * HOUR), lifts=(EffectId("a"),))})
+        loop = went(town(made, {LESSON: 1}, economy=start), 20)
+    else:
+        loop = went(town(made, {"carve": 1}), 19 + 30)
+    assert (craft(loop).saved, now(loop).level) == (held * HOUR, 4)
+    opened = town(made, {"carve": 1}, {**OPEN, (Fact.SEEN, "later"): True}, economy=loop.economy)
     assert went(opened, 1) and (now(opened).level, now(opened).pace, craft(opened).saved) == (4, 2, 0)
-    assert craft(went(opened, 11)).work.start_value == (19 + 24) * HOUR and now(opened).pace == 1
-    assert craft(went(opened, 6)).work.start_value == (19 + 30) * HOUR
+    assert craft(went(opened, held - 1)).work.start_value == (19 + 2 * held) * HOUR and now(opened).pace == 1
+    assert craft(went(opened, 6)).work.start_value == (19 + 2 * held + 6) * HOUR
+    if card_on == "carve":
+        went(opened, sized)
+        assert (craft(opened).spent, craft(opened).saved, craft(opened).work.start_value) == (True, 0, (19 + sized) * HOUR)
 
 
-def test_one_mix_for_thirty_days_comes_to_the_same_with_one_visit_and_with_many() -> None:
-    """The next part opens on the tenth day, and a lesson that goes on is in the mix all along."""
+@pytest.mark.parametrize("head_start", [None, 24])
+def test_one_mix_for_thirty_days_comes_to_the_same_with_one_visit_and_with_many(head_start: int | None) -> None:
+    """The next part opens on the tenth day, and a lesson that goes on is in the mix all along, or a head start fills and is paid."""
     going = replace(lesson(PersonTarget(PLAYER), 5), stages=None)
-    made = small(lift("a"), lift("b", seen("later"), 60), rate("room", On.CAP, "spoons", 9_999, Per.STANDING), cards=(going, CARVE), stores=("spoons",))
+    rates = (sharpens(Meant.LEARNING, head_start),) if head_start else ()
+    made = small(lift("a"), lift("b", seen("later"), 60), rate("room", On.CAP, "spoons", 9_999, Per.STANDING), *rates, cards=(going, CARVE),
+                 stores=("spoons",))
+    shares = {"carve": Fraction(3, 11)} | ({} if head_start else {LESSON: Fraction(1, 7)})
 
     def played(looks: tuple[int, ...]) -> Economy:
         economy = holding()
         for stop in sorted({*looks, *range(DAY, 31 * DAY, DAY)}):
             facts: dict[Name, Value] = {**OPEN, (Fact.SEEN, "later"): economy.time >= 10 * DAY}
-            loop = through(town(made, {LESSON: Fraction(1, 7), "carve": Fraction(3, 11)}, facts, economy=economy), stop)
+            loop = through(town(made, shares, facts, economy=economy), stop)
             economy = dawn(loop.economy, made, facts_of(made, facts), frozenset(), 1).economy if stop % DAY == 0 else loop.economy
         return economy
     once, often = played(()), played(tuple(range(7_001, 30 * DAY, 7_001)))
     assert there(once, "spoons") > 200 and once.stores == often.stores and once.skills == often.skills
     learned = once.skills[CRAFT]
-    assert len(learned.lifts) == 2 and learned.saved == A_LESSON and learned.ahead == 0 and learned.work.start_value > 40 * HOUR
+    assert len(learned.lifts) == 2 and learned.ahead == 0 and learned.work.start_value > 40 * HOUR
+    assert (learned.saved, learned.spent) == ((0, True) if head_start else (A_LESSON, False))

@@ -232,13 +232,15 @@ class Learned:
     lifts: tuple[EffectId, ...] = ()
     """What has lifted its top, in the order that it did."""
     saved: int = 0
-    """Hand-seconds of lessons, for when the next part opens."""
+    """Hand-seconds of lessons, or of a head start, for when the next part opens."""
     ahead: int = 0
     """Those of a part that has opened, which are being paid out."""
     old: int = 1
     """The level before any lift: 1, or what the opening left the player with."""
     part: int = 0
     """Of the next hand-second of `work`, in thousandths."""
+    spent: bool = False
+    """Its head start has been used up, and doesn't fill again."""
 
 
 @dataclass(frozen=True)

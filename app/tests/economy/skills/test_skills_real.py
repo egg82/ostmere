@@ -58,7 +58,7 @@ def test_each_lesson_that_asks_says_who_has_it_if_left(made: Catalogue) -> None:
 
 
 def test_what_makes_levels_come_faster_says_so_and_nothing_else_does(made: Catalogue) -> None:
-    """Ruling 446. One with a head start waits for E3k."""
+    """Ruling 446. One with a head start is not one of them: it pays out of its store."""
     assert {s: [str(e.id) for e in rates] for s, rates in sharper_of(made).items()} == {SkillId("arcana"): ["iv-2/r_arcana_sharper", "iv-6/r_years_teach"]}
 
 
