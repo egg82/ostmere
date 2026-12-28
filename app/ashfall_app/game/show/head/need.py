@@ -9,9 +9,7 @@ from ....design.ids import EffectId, StateId
 from ....design.opening.needs import Need, Tone
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ....economy.limits.held import gone_out
-from ....economy.limits.levels import to_come
 from ....economy.needs.cures import opened
-from ....economy.needs.pool import rested_at, worked_on
 from ....economy.needs.town import RESTED, has_left, on as town_needs_on
 from ....economy.hands.days import waits_of
 from ....economy.state import NeedIs, OnStore, Rule, TapRule
@@ -21,7 +19,7 @@ from ....engine.core.units import QUANTITY_SCALE
 from ...told import Beside, FeltOutView, FeltView, LinkTo, RuleNeedView
 from ...work import WORK
 from ..desk import Desk
-from .store import before, known_end, rate_ends
+from .over import need_over
 
 
 def opened_up(d: Desk, felt: tuple[FeltView, ...], jobs: tuple[RuleNeedView, ...], rules: Sequence[Rule], ruled: bool) -> tuple[FeltView, ...]:
@@ -56,19 +54,11 @@ def _behind(d: Desk, need: Need | TownNeed, entry: NeedOn | None) -> StoreId | N
 
 
 def _ends_at(d: Desk, need: Need | TownNeed, entry: NeedOn | None) -> int | None:
-    """When a need that somebody's work fills is over at the rate of now, by the rule of a store's times (953). None: it is no such need,
-    or there is nothing to say."""
+    """When a need that somebody's work fills is over (`need_over`). None: it is no such need, or there is nothing to say."""
     if isinstance(need, TownNeed):
         assert entry is not None
-        if not isinstance(entry.brought, WorkedOut):
-            return None
-        jobs = worked_on(d.at)
-        ends = known_end(d, d.at, (line for line in d.at.table.lines if line.source in jobs))
-        return before(ends, rested_at(d.at, need, entry.brought))
-    if need.told is None or need.fill is None or need.fill.card is None:
-        return None
-    found = to_come(d.at.town, d.at.table).get(need.told.state)
-    return None if found is None else before(rate_ends(d, d.at, need.store), found[0])
+        return need_over(d, need, entry) if isinstance(entry.brought, WorkedOut) else None
+    return None if need.fill is None or need.fill.card is None else need_over(d, need, entry)
 
 
 def _why(d: Desk, state: StateId, need: Need | TownNeed, entry: NeedOn) -> FeltOutView | None:

@@ -56,7 +56,8 @@
 /* the job in hand: its bar's colour faint over the whole ground from the first second, never darker than another tile (SC23) */
 :is(.work-card.hands > .card-tap, .in-hand) { background: color-mix(in srgb, var(--hue, var(--ember)) 8%, var(--press)); }
 .work-card.running :is(.card-need, .card-give, .card-full) { color: var(--ink-hi); }
-.work-card.running .card-foot::before { content: ""; display: inline-block; width: .55em; height: .6em; margin-right: .45em; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.card-tap > .card-foot { padding-left: 1em; }   /* the running mark's place, kept always: no tile wraps anew as the mark comes (SC23) */
+.work-card.running .card-foot::before { content: ""; display: inline-block; width: .55em; height: .6em; margin: 0 .45em 0 -1em; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .work-card.running .card-foot:has(> .foot-time[hidden])::before { display: none; }
 /* a cross of the running mark's size and gap before the time, taking no width, so that nothing moves as it comes and goes; the mark of
    a running job stands clear of it (SC23) */
@@ -75,9 +76,9 @@
 /* large text: too few letters to a line for the time beside them */
 @container (max-width: 17em) {
   .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
-  .work-card > .card-tap > .card-foot, .work-card.build > .card-tap > .card-foot { grid-area: 3 / 1; justify-content: flex-start; }
+  .work-card > .card-tap > .card-foot, .work-card.build > .card-tap > .card-foot { grid-area: 3 / 1; justify-content: flex-start; padding-left: 0; }   /* a row of its own */
   .card-tap > .card-who { grid-area: 3 / 1; justify-self: end; }
-  .work-card .foot-next { margin-left: 0; }   /* at the row's start there is no room left of it */
+  .work-card .foot-next, .work-card.running .card-foot::before { margin-left: 0; }   /* at the row's start there is no room left of them */
   .work-card.running .card-foot.to-next::before { transform: none; }
 }
 /* dimmed as a card that waits, with its reason, which is what it is there for */
@@ -102,7 +103,7 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 :is(.card-tap, .in-hand) .card-fill { display: block; position: relative; height: 100%; width: calc(var(--done) * 100%); transform: none; background: none; animation: card-fill var(--left) linear both paused; }
 :is(.work-card.hands, .in-hand) .card-fill { background: linear-gradient(90deg, color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent) calc(100% - 2.5rem), transparent); }
 :is(.card-tap, .in-hand) .card-fill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--hue, var(--ember)); }
-.work-card.aside .card-fill::after { background: var(--ink-dim); }   /* another job has the hands: the running mark says which move */
+.work-card.aside .card-fill::after { background: var(--ink-dim); }   /* neither in the hands nor the mix's: the running mark says which move */
 @keyframes card-fill { from { width: calc(var(--from) * 100%); } to { width: 100%; } }
 :is(.card-tap, .in-hand) .card-fill.turns { animation-iteration-count: infinite; }   /* an everyday job's, once for each fill */
 :where([data-motion="off"]) :is(.card-tap, .in-hand) .card-fill { animation: none; }

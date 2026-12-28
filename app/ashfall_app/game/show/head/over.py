@@ -1,0 +1,98 @@
+"""When a need is over, and when the player's hands leave a job for that or for a mark of its rule, if every rate stays as it is (1008)."""
+from ....design.ids import PLAYER, StateId
+from ....design.cards import Card
+from ....design.opening.needs import Need
+from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
+from ....economy.hands.days import waits_of
+from ....economy.hands.mixes import rule_holds, runs
+from ....economy.limits.levels import to_come
+from ....economy.limits.rule_lines import lines
+from ....economy.needs.cures import opened
+from ....economy.needs.pool import rested_at, worked_on
+from ....economy.needs.town import on as town_needs_on, turns
+from ....economy.settling.free import freed_at
+from ....economy.settling.spans import reaches
+from ....economy.shares import NONE
+from ....economy.state import NeedIs, OnStore, Rule, RuleKind, TapRule
+from ....economy.stores import amount_in, cap
+from ....engine.core.ids import StoreId
+from ..desk import Desk
+from .store import before, known_end, rate_ends
+
+
+def need_over(d: Desk, need: Need | TownNeed, entry: NeedOn | None) -> int | None:
+    """By the rule of a store's times (953). None: nobody can say."""
+    if isinstance(need, TownNeed):
+        assert entry is not None
+        match entry.brought:
+            case WorkedOut():
+                jobs = worked_on(d.at)
+                ends = known_end(d, d.at, (line for line in d.at.table.lines if line.source in jobs))
+                return before(ends, rested_at(d.at, need, entry.brought))
+            case StoreEmpty(store):
+                return _holds(d, store, dict(turns(d.at.town))[store])
+            case FiresOut():
+                return None
+    if need.told is None:
+        return None
+    found = to_come(d.at.town, d.at.table).get(need.told.state)
+    return None if found is None else before(rate_ends(d, d.at, need.store), found[0])
+
+
+def hands_leave(d: Desk, card: Card) -> int | None:
+    """When the job that has the player's hands loses them before its bar is full: as the need that it meets is over, or as
+    the rule that runs it no longer holds. None: nothing says they leave."""
+    town = d.at.town
+    now = runs(town, PLAYER)
+    if now.card != card.id:
+        return None
+    ends = list[int | None]()
+    if card.standing and card.standing.meets:
+        ends.append(_state_over(d, StateId(card.standing.meets.need)))
+    if now.by is not None:
+        ends.append(_ruled_until(d, card, now.by))
+    return soonest(*ends)
+
+
+def _ruled_until(d: Desk, card: Card, by: int) -> int | None:
+    """When the last lets go of the rules that hold for this job, one after another from the one that runs it. None: one of them stays."""
+    town, last = d.at.town, list[int]()
+    day = town.economy.days[PLAYER]
+    for n in range(by, len(day.rules)):
+        if not rule_holds(town, day, n):
+            continue
+        rule = day.rules[n]
+        if not isinstance(rule, TapRule) or rule.card != card.id:
+            break
+        if (end := soonest(*(_waited(d, rule, when) for when in waits_of(rule)))) is None:
+            return None
+        last.append(end)
+    return max(last, default=None)
+
+
+def _waited(d: Desk, rule: Rule, when: RuleKind) -> int | None:
+    town = d.at.town
+    if isinstance(when, NeedIs):
+        return _state_over(d, when.state)
+    if isinstance(when, OnStore):
+        line = freed_at(town, when.store, lines(town, rule, when)[1] + when.over)
+        return _holds(d, when.store, line - 1 if when.over else min(line, cap(town, when.store)))
+    return None
+
+
+def soonest(*times: int | None) -> int | None:
+    return min((t for t in times if t is not None), default=None)
+
+
+def _state_over(d: Desk, state: StateId) -> int | None:
+    need = dict(opened(d.at.town)).get(state)
+    entry = next((entry for of, entry in town_needs_on(d.at.town) if of.id == state), None)
+    if need is None or isinstance(need, TownNeed) and entry is None:
+        return None
+    return need_over(d, need, entry)
+
+
+def _holds(d: Desk, store: StoreId, amount: int) -> int | None:
+    """When the store comes to that amount, from either side."""
+    rate = d.at.table.rates.get(store, NONE)
+    return before(rate_ends(d, d.at, store), reaches(rate, d.at.town.economy.time, amount - amount_in(d.at.town.economy, store)))
