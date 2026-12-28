@@ -3305,6 +3305,10 @@
     "text": "Your hands are busy until this bar is full: {card}"
    },
    {
+    "word": "hands_left",
+    "text": "{t} left"
+   },
+   {
     "word": "no_answer",
     "text": "The game didn't answer. What you did may not have been saved."
    },
