@@ -161,6 +161,8 @@ class PersonView:
     """What `doing` says they are doing, without their name: their sheet has that over it (SC72)."""
     bent: tuple[BentView, ...] = ()
     """For somebody who can be moved."""
+    day_off: bool = False
+    """They have a day off (SC72)."""
 
 
 @dataclass(frozen=True)

@@ -12,7 +12,7 @@ from ...economy.cardlife.standing import can_rule
 from ...economy.cardlife.theirs import named_alone
 from ...economy.cards import all_day, state_of
 from ...economy.hands.claims import claim_of, going
-from ...economy.hands.bar import bar_of, stands_idle, unfilled
+from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
@@ -145,7 +145,7 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])),
                    idle=_idle(d, who, whose), people=_people(d, CrewId(who)) if whose is None else (),
                    idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=_background_on(d, day, place) if who == PLAYER else (),
-                   own_mix=day.own if day.own in known else None)
+                   own_mix=day.own if day.own in known else None, day_off=_day_off(d, who, whose))
 
 
 def _background_on(d: Desk, day: Day, place: Mapping[int, int]) -> tuple[int, ...]:
@@ -164,6 +164,11 @@ def _people(d: Desk, whose: CrewId) -> tuple[PersonId, ...]:
 def _unused(d: Desk, mix: CrewId) -> int | None:
     bars = [of for who in work_at(d.at.town, mix)[0] if (of := bar_of(d.at.town, d.at.workers, d.at.table, who))]
     return round(min(of.idle for of in bars) * ALL) if bars else None
+
+
+def _day_off(d: Desk, who: PersonId | CrewId, whose: PersonId | None) -> bool:
+    people = (whose,) if whose else work_at(d.at.town, CrewId(who))[0]
+    return bool(people) and day_off(d.at.town).issuperset(people)
 
 
 def _idle(d: Desk, who: PersonId | CrewId, whose: PersonId | None) -> bool:

@@ -12,7 +12,8 @@ from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
 from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId
 from ashfall_app.economy.hands.pace import of_turn, skill_pace
 from ashfall_app.economy.loop import Loop
-from ashfall_app.economy.placing.on_crew import in_town
+from ashfall_app.economy.placing.on_crew import Crews, in_town
+from ashfall_app.economy.placing.turns import resting
 from ashfall_app.economy.limits.rooms import room_now
 from ashfall_app.economy.shares import Worker
 from ashfall_app.economy.state import CardShare, CardState, Day, Mix
@@ -120,3 +121,15 @@ def test_more_or_less_of_an_hours_work_is_by_the_rates_number(made: Catalogue) -
     kept = {"turn:crews_off:wood": 0, "turn:crews_off:stone": 86_400}
     economy = replace(turned.economy, time=7 * 86_400, tallies=kept, cards={**turned.economy.cards, CardId("crews_off"): CardState(stage=2)})
     assert [c for c in ("wood", "stone") if of_turn(replace(turned, economy=economy, facts=facts), CrewId(c))] == ["stone"]
+
+
+def test_the_day_given_to_several_crews_at_once_is_the_day_its_card_is_done(made: Catalogue) -> None:
+    """No crew of theirs works it (SC72), and a change of the sheets' words mustn't end that unseen."""
+    at = {**FACTS, **{(Fact.OPENED, s): True for s in ("i-4", "ii-1", "iii-5", "v-2")}, (Fact.STATE, "notch_way"): "stop", (Fact.DONE, "notch_day"): True,
+          **{(Fact.STATE, f"{who}_is"): "town" for who in ("edith", "john", "walter")}}
+    now = town(made).now().town
+    on = Crews(replace(now, facts=facts_of(made, at))).on
+    theirs = {who for crew in ("racks", "wood", "stone") for who in on.get(CrewId(crew), ())}
+    assert theirs
+    for days, off in ((0, theirs), (1, set[PersonId]())):
+        assert resting(replace(now, facts=facts_of(made, {**at, (Fact.DAYS, "notch_day"): days}))) == off

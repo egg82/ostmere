@@ -202,7 +202,7 @@ export class Looking {
     const rows = here.map((f) => {
       const p = view.people.find((q) => q.person === f.person), linked = paged.includes(f.person);
       const hurt = hurtNow(ctx, view, f.person), lies = !!p?.stands_idle && hurt === null;
-      const idle = lies ? idleSaid(ctx, view, idleDay(view, p!)) : "";
+      const idle = lies ? idleSaid(ctx, view, idleDay(view, p!)) : p?.day_off && hurt === null ? ctx.word("off_short") : "";
       return { f, p, linked, hurt, lies, idle, says: [f.person, f.name, p?.doing, p?.kept, f.face, hurt, idle, linked && ctx.word("heading/book")] };
     });
     fill(this.card, [ctx.word("back"), rows.map((r) => r.says)], () => {

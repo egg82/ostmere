@@ -90,3 +90,5 @@ class DayView:
     of it has it, since a hurt can leave one of them more. None: nothing is set, or it has nobody's day."""
     own_mix: MixId | None = None
     """The mix of their own that they were moved off, while it exists."""
+    day_off: bool = False
+    """They have a day off (SC72): of a crew of several and a town mix, everybody in it."""
