@@ -157,7 +157,7 @@ save_ahead = Table(
     _when("written_at"),
 )
 
-# The new game's save (saves/towns/), one for an account. `state` is its whole document; `rev` moves with every write and `actions` with
+# The new game's save (saves/towns/), one for an account. `state` is its whole document; `rev` moves with every write of a request and `actions` with
 # every action. An old game's rows in `saves` say nothing about it: nothing of theirs is carried over, and nothing of theirs goes.
 towns = Table(
     "towns", metadata,

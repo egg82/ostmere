@@ -68,7 +68,7 @@ class PgTowns:
     def begin(self, account_id: int, second_of_day: int) -> Now | Behind:
         new = api.new_save(self._catalogue, self._seed(), calendar.first_dawn(second_of_day))
         with phase("begin", account_id) as told, unit.begin(self._engine) as conn:
-            told["began"] = rows.begin(conn, account_id, _written(new), self._clock())
+            told["began"] = rows.begin(conn, account_id, written(new), self._clock())
         return self.open(account_id, True)
 
     def open(self, account_id: int, opened: bool) -> Now | Behind:
@@ -212,7 +212,7 @@ class PgTowns:
 
     def _stored[T](self, account_id: int, rev: int, done: Worked[T], save: Save, visited: bool) -> bool:
         with phase("save", account_id, rev=rev, actions=save.actions, said=len(done.said)) as told:
-            new, now = _written(save), self._clock()
+            new, now = written(save), self._clock()
             told["chars"] = len(new.state)
             with unit.begin(self._engine) as conn:
                 stored = told["stored"] = rows.replace(conn, account_id, rev, new, now, reminder_rows.visit(account_id, now) if visited else None)
@@ -228,5 +228,5 @@ class PgTowns:
         return Worked(Behind(read.save, at, read.now), reached)
 
 
-def _written(save: Save) -> rows.Written:
+def written(save: Save) -> rows.Written:
     return rows.Written(encode(save), save.actions, save.economy.time)

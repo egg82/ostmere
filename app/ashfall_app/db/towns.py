@@ -1,10 +1,10 @@
 """The new game's save rows, one for an account, in the caller's transaction. What is in `state` is saves/towns/'s to read. Nobody holds
-a row while they work: `replace` writes only over the row that was read, which `rev` tells."""
+a row while they work: a write goes only over the row that was read, which `rev` tells."""
 from collections.abc import Iterator
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
-from sqlalchemy import CTE, Connection, select, update
+from sqlalchemy import CTE, Connection, func, literal, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from .tables import town_said, towns
@@ -20,15 +20,26 @@ class Written:
 @dataclass(frozen=True)
 class TownRow:
     rev: int
-    """Moves with every write, an action or not."""
+    """Moves with every write of a request, an action or not."""
     state: str
     started_at: datetime
+    written_at: datetime
+    """When a request last wrote it."""
 
 
 def town(conn: Connection, account_id: int) -> TownRow | None:
-    row = conn.execute(select(towns.c.rev, towns.c.state, towns.c.started_at)
+    row = conn.execute(select(towns.c.rev, towns.c.state, towns.c.started_at, towns.c.written_at)
                        .where(towns.c.account_id == account_id)).one_or_none()
-    return None if row is None else TownRow(int(row.rev), str(row.state), row.started_at)
+    return None if row is None else TownRow(int(row.rev), str(row.state), row.started_at, row.written_at)
+
+
+def behind(conn: Connection, now: datetime, behind_s: int, quiet: timedelta) -> list[tuple[int, int]]:
+    """The accounts whose towns are over `behind_s` game seconds behind their clocks and that no request has written within `quiet`,
+    each with how far behind it is, the furthest first."""
+    late = func.extract("epoch", literal(now) - towns.c.started_at) - towns.c.game_time
+    found = conn.execute(select(towns.c.account_id, late.label("late")).where(late > behind_s, towns.c.written_at < now - quiet)
+                         .order_by(late.desc(), towns.c.account_id))
+    return [(int(r.account_id), int(r.late)) for r in found]
 
 
 def kept_towns(conn: Connection, batch: int) -> Iterator[tuple[int, str]]:
@@ -55,6 +66,13 @@ def replace(conn: Connection, account_id: int, rev: int, new: Written, now: date
     (reminders.visit), whichever it answers."""
     q = update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev).values(rev=rev + 1, written_at=now, **vars(new))
     return conn.execute(q if visit is None else q.add_cte(visit)).rowcount == 1
+
+
+def play_on(conn: Connection, account_id: int, rev: int, new: Written) -> bool:
+    """A town that time alone has moved (saves/towns/ahead.py), over the row that was read. `rev` and `written_at` stay: a request
+    that read the row before this has nothing to do again, since what it works out holds either way. False: a request has written."""
+    q = update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev).values(**vars(new))
+    return conn.execute(q).rowcount == 1
 
 
 def keep(conn: Connection, account_id: int, lines: list[tuple[int, str]]) -> None:
