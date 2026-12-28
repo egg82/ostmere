@@ -4,8 +4,9 @@ import { ruleAhead, waitingIn } from "../../queue/entries";
 import { stoppedSaid } from "../says";
 import { heldAt, itemsHeld, itemsStored, small } from "../../shell/amounts";
 import { partOpen } from "../../shell/parts";
+import { blockedLines } from "../../shell/refusal";
 import type { ScreenContext, View } from "../../shell/screen";
-import { hoursOn } from "../../work/facts";
+import { hoursOn, shortBy } from "../../work/facts";
 import { emptied, noMixOn, percent } from "../facts";
 import { afterJob } from "../list/list";
 import { capOf, ruleMarks, untouched } from "./level";
@@ -46,7 +47,7 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
   if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
   if (day.rule_on === n) return noMixOn(day) ? "" : ctx.word("rule_on");
   if (day.beside.includes(n)) return ctx.word("rule_on");   // its background job runs by it, and another may have the hands
-  if (day.passed.includes(n)) return ctx.word("rule_passed");
+  if (day.passed.includes(n)) return cantRun(ctx, view, rule);
   // behind a rule that has the hands, otherwise waits whether or not Next goes before it
   if (then === n || (rule.when?.kind === "otherwise" && (then === "otherwise" || ruleAhead(day) !== null))) return after(ctx, seen);
   if (day.holding.includes(n)) {
@@ -61,6 +62,17 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
   const cap = capOf(view, when.store), store = view.stores.find((s) => s.store === when.store);
   const now = ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${Math.floor((held * 100) / cap)}%` : itemsStored(store, held) });
   return named ? `${named} ${now}` : now;
+}
+
+/** "can't run", and of a rule that taps, the first thing its job is short of, in a tile's words (1025). A line whose block names no
+ *  store is short by its price. The block's reason says nothing that is short. */
+function cantRun(ctx: ScreenContext, view: View, rule: Draft): string {
+  const passed = ctx.word("rule_passed"), card = rule.kind === "tap" ? view.cards.find((c) => c.card === rule.card) : undefined;
+  if (!card) return passed;
+  const short = card.blocked?.short.length ? card.blocked.short
+    : card.price.flatMap((p) => (p.have_units !== null && shortBy(p) > 0 ? [{ store: p.store, name: p.name, one: p.one, units: shortBy(p) }] : []));
+  const [first] = blockedLines(ctx, { reason: null, unfelt: card.blocked?.unfelt ?? null, unmet: card.blocked?.unmet ?? [], halves: [], waits_for: [], short });
+  return first === undefined ? passed : `${passed}, ${first}`;
 }
 
 /** A need or a season that isn't there, a season's name with a small first letter. */
