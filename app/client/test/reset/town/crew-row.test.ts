@@ -55,7 +55,7 @@ assert.ok(idle(p).includes("10%"), idle(p));
 // a job that has the day: "after", no number beside the name, no "with", and the job has its percent beside claims
 p = await open();
 const job = p.held.view!.cards[2]!.card;
-p = await open({ active: p.held.view!.mixes[0]!.mix, running: p.held.view!.mixes[0]!.mix, job, job_has: 8200, job_parts: [], mix_has: 0, claims: [{ source: "rounds", name: "Rounds", share: 1800, fails: false }] });
+p = await open({ active: p.held.view!.mixes[0]!.mix, running: p.held.view!.mixes[0]!.mix, job, job_has: 8200, job_parts: [], mix_has: 0, claims: [{ source: "rounds", name: "Rounds", share: 1800, fails: false, ends: false }] });
 assert.equal(one(p, ".mt-has").hidden, true);
 assert.equal(one(p, ".mt-job .mt-r").textContent, "82%");
 

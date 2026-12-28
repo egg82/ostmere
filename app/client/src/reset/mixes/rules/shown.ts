@@ -58,11 +58,17 @@ function heldSaid(ctx: ScreenContext, seen: Shown, n: number): string {
   return job === undefined ? "" : ctx.word("rule_after", { job });
 }
 
+/** Of the rule that is on where claims or other lines fill the day (SC75): after the claim that ends, and else it can't run. */
+function claimedSaid(ctx: ScreenContext, day: Wire["Day"]): string {
+  const job = day.claims.find((c) => c.ends)?.name;
+  return job ? ctx.word("rule_after", { job }) : ctx.word("rule_passed");
+}
+
 /** Why it is or isn't on. Of a rule that waits on two things, the first of them that doesn't hold is named. */
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
   if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
-  if (day.rule_on === n) return noMixOn(day) ? "" : onSaid(ctx, view, rule);
+  if (day.rule_on === n) return !noMixOn(day) ? onSaid(ctx, view, rule) : day.mix_has === 0 && day.crew_has === null ? claimedSaid(ctx, day) : "";
   if (day.background_on.includes(n)) return onSaid(ctx, view, rule);   // its background job runs by it, and another may have the hands
   if (day.passed.includes(n)) return cantRun(ctx, view, rule);
   // behind a rule that has the hands, otherwise waits whether or not Next goes before it

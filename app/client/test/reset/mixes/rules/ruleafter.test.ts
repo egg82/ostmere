@@ -67,3 +67,10 @@ assert.equal(whys(p)[0], "after Climb");
 // no job's name is known
 p = await up({ holding: [0, 2], rule_on: 2, job: null });
 assert.equal(whys(p)[0], "");
+
+// claims take the whole day from the rule that is on (SC75, 1034): after the one that ends, and else it can't run
+const claim = (name: string | null, ends: boolean) => ({ source: "c", name, share: 5000, fails: false, ends });
+const claimed = async (...claims: ReturnType<typeof claim>[]): Promise<string[]> => whys(await up({ holding: [0, 1], rule_on: 0, job: null, mix_has: 0, claims })).slice(0, 2);
+assert.deepEqual(await claimed(claim("Bread", false), claim("Rounds", true)), ["after Rounds", "rule 1 first"]);
+assert.deepEqual(await claimed(claim("Bread", false)), ["can't run", "rule 1 first"]);
+assert.deepEqual(await claimed(claim(null, true)), ["can't run", "rule 1 first"]);
