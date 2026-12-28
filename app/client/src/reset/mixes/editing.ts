@@ -147,7 +147,7 @@ export class Editing {
   trying(saved: boolean): Action[] | null {
     const { mix, draft, day } = this;
     if (this.stopped || this.unsaved && (saved || kept(draft.now).length === 0)) return null;
-    if (madeFor(day.owner) !== null) return this.savingAsNew(null);
+    if (madeFor(day.owner) !== null) return day.person_ids.length > 0 ? this.savingAsNew(null) : null;
     const id = this.unsaved ? freeId(this.view) : mix.mix;
     const save: Action[] = saved ? [] : [{ kind: "save_mix", mix: id, name: this.unsaved ? this.named : null, parts: kept(draft.now) }];
     return [...save, ...(day.running === id ? [] : [{ kind: "run_mix", owner: day.owner, mix: id } as const])];
