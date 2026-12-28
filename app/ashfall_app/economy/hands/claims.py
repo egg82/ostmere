@@ -9,7 +9,7 @@ from ...design.cards import ByCrew
 from ...design.conditions import Fact
 from ...design.effects import CardTarget, CrewTarget, Do, Effect, On, PersonTarget, StateTarget, Target
 from ...design.ids import PLAYER, CrewId, EffectId, PersonId
-from ...design.parts.after_load import load_card
+from ...design.parts.after_load import filled, load_card
 from ...design.scenes.landing import stage_name
 from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
@@ -42,11 +42,11 @@ def parts_of(town: Town, here: tuple[PersonId, ...], crews: Crews, open_: Set[Ca
         if not who and gone:
             was = sum(len(_people(town, t, here, {**crews, **moved})) for t in effect.reaches)
             who = tuple(p for p in others if not any(p in moved[crew] for crew in gone))[:was]
-        heads = 1 if load_card(effect) else len(who)
         card = next((t.card for t in effect.within if isinstance(t, CardTarget) and t.card in open_
                      and goes_on(town.plan.catalogue.cards[t.card])), None)
         for person in who:
-            _take(out, person, Part(effect.id, n / A_DAY / heads, card))
+            share = n * filled(effect, town.plan.catalogue.cards, len(who)) / len(who)
+            _take(out, person, Part(effect.id, share / A_DAY, card))
     on = going(town.economy)
     for at, claim in enumerate(town.economy.claims):
         if claim.done_at is None and not waits_for_oil(town.economy, claim) and (not answers_hours(claim) or on and of_entry(claim, on)):

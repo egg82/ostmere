@@ -83,9 +83,10 @@ def test_a_claim_on_the_town_takes_the_same_of_everybody_but_the_player() -> Non
     assert on(loop, ANN) == on(loop, BO) == {"cut": Fraction(1, 4), "dig": Fraction(1, 4)}
 
 
-@pytest.mark.parametrize(("since", "each"), [(0, {}), (1, {ANN: Fraction(1, 8), BO: Fraction(1, 8)}), (2, {})])
-def test_a_load_takes_its_hours_of_each_of_its_crew_on_the_day_after(since: int, each: Mapping[PersonId, Fraction]) -> None:
-    load = replace(card("load"), doer=ByCrew(CrewTarget(CrewId("hands"))), stages=2)
+@pytest.mark.parametrize(("since", "slots", "each"), [(0, 3, {}), (1, 3, {ANN: Fraction(1, 8), BO: Fraction(1, 8)}),
+                                                     (1, 1, {ANN: Fraction(1, 16), BO: Fraction(1, 16)}), (2, 3, {})])
+def test_a_load_takes_hours_of_its_filled_places_on_the_day_after(since: int, slots: int, each: Mapping[PersonId, Fraction]) -> None:
+    load = replace(card("load"), doer=ByCrew(CrewTarget(CrewId("hands")), slots), stages=2)
     night = replace(rate("night", On.HOURS, "x", 3, Per.EACH, Do.TAKE, unit="hand_hours"), reaches=(CardTarget(CardId("load")),), each=(CardTarget(CardId("load")),))
     made = small(night, cards=(load,), mouths=2)
     at = Played(holding(), made, {**OPEN, (Fact.DAYS, "load@1"): since}).now().town
