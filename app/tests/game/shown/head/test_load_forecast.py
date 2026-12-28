@@ -64,13 +64,14 @@ def test_a_time_that_a_load_ends_short_of_is_not_said_and_one_before_it_is(cutti
     assert store.fills_at is not None and lands(near, made)[10_000] == store.fills_at
 
 
-def test_a_need_about_to_come_ends_the_time_of_a_store_that_hands_work_and_no_other(cutting: Save, made: Catalogue) -> None:
+def test_tiredness_about_to_come_leaves_a_time_said_as_it_was(cutting: Save, made: Catalogue) -> None:
     def tired(save: Save) -> Save:
         return replace(save, economy=replace(save.economy, tallies={**save.economy.tallies, f"{LEFT}tired": 5}))
 
     gathered, burned = loaded(cutting, made), dry(cutting, made).empties_at
-    assert row(view(gathered, made), "damp_wood").fills_at is not None and row(view(tired(gathered), made), "damp_wood").fills_at is None
-    assert burned is not None and dry(tired(cutting), made).empties_at == burned, "only the fire moves it"
+    filling = row(view(gathered, made), "damp_wood").fills_at
+    assert filling is not None and row(view(tired(gathered), made), "damp_wood").fills_at == filling, "at this pace (1083)"
+    assert burned is not None and dry(tired(cutting), made).empties_at == burned
 
 
 def test_with_a_rule_the_load_s_wood_is_net_of_what_the_next_takes(cutting: Save, made: Catalogue) -> None:

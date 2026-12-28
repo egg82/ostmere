@@ -1,28 +1,25 @@
-"""The second at which a change of the jobs that is known to come first changes what moves a store (953): a rule's mark reached, a
-round in hand over with Next or a rule behind it, a job with no room left, a load laid. Each is the engine's own second, and who
-has the hands after it is what the engine's own steps give. And the next second at which a need that slows everybody comes or goes."""
+"""The second at which a known change of the player's own job first changes what moves a store (953, 1083): a round in hand over with
+something else behind it, Next moving on, a rule's mark reached, a load laid, a card paid for. Each is the engine's own second, and
+what it changes is what the engine's own steps give. A job with no room left stops too, and hunger or a fire with nothing to burn
+comes or goes. A time stands for "at this pace": it stays through a change of anybody else's, and through tiredness."""
 from collections.abc import Iterable
 from dataclasses import replace
 
 from ....design.ids import PLAYER
 from ....design.parts.town_needs import FiresOut, StoreEmpty
 from ....economy.cards import paces
-from ....economy.hands.called import begins
-from ....economy.hands.line_runs import bar_now, barless, begin_turns, left, length, rate_of, running, untapped
+from ....economy.hands.called import begins, marks
+from ....economy.hands.line_runs import bar_now, barless, left, length, rate_of, running, untapped
 from ....economy.hands.mixes import latched, runs
 from ....economy.hands.days import begun, one_off
-from ....economy.hands.until import done_turns
 from ....economy.limits.rooms import has_room, running_now
-from ....economy.limits import rule_lines
 from ....economy.loads.laying import can_lay, lay_turns, price
 from ....economy.loads.lying import by_load, count_of, lies
-from ....economy.needs.pool import pool_turns, rested_at
-from ....economy.needs.town import fires_out, handed, on, turns, worked_out
+from ....economy.needs.town import fires_out, handed, turns
 from ....economy.plan import NIGHTFALL
 from ....economy.settling import notch
-from ....economy.settling.free import start_turns
 from ....economy.settling.instant import Instant
-from ....economy.settling.spans import reaches
+from ....economy.settling.spans import moved, reaches
 from ....economy.shares import NONE
 from ....economy.state import Day, Economy, TapRule
 from ....economy.stores import Town, amount_in, cap, put
@@ -35,12 +32,9 @@ Hands = tuple[CardId | None, object]
 def turning(at: Instant) -> dict[StoreId, int]:
     """Of each store that such a change moves, the first second of one."""
     out = dict[StoreId, int]()
-    for when, cards in (*_hands(at), *_stopped(at), *_laid(at)):
-        for card in cards:
-            if (work := at.town.plan.catalogue.cards[card].standing) is None:
-                continue
-            for store, _ in (*work.takes, *work.makes):
-                out[store] = min(when, out.get(store, when))
+    for when, stores in (*_hands(at), *((when, _moved(at, cards)) for when, cards in (*_stopped(at), *_laid(at)))):
+        for store in stores:
+            out[store] = min(when, out.get(store, when))
     turn, lit = _light(at)
     for store in lit:
         out[store] = min(turn, out.get(store, turn))
@@ -49,6 +43,16 @@ def turning(at: Instant) -> dict[StoreId, int]:
         for line in at.table.lines:
             if line.source in worked:
                 out[line.store] = min(when, out.get(line.store, when))
+    return out
+
+
+def _moved(at: Instant, cards: Iterable[CardId]) -> set[StoreId]:
+    """The stores that each job takes of or makes, and what else it moves now: a yield of its kind goes by no list of the card's."""
+    found = set(cards)
+    out = {line.store for line in at.table.lines if line.source in found}
+    for card in found:
+        if work := at.town.plan.catalogue.cards[card].standing:
+            out.update(store for store, _ in (*work.takes, *work.makes))
     return out
 
 
@@ -64,14 +68,11 @@ def _light(at: Instant) -> tuple[int, set[StoreId]]:
 
 
 def _needs(at: Instant) -> Iterable[int | None]:
-    """When a need that slows everybody comes or goes, at the rates of now (EN56): worked out, hunger, or a fire with nothing to burn."""
+    """When hunger, or a fire with nothing to burn, comes or goes, at the rates of now (EN56)."""
     town = at.town
     if not handed(town):
         return
-    felt, marks = {need.id for need, _ in on(town)}, dict(turns(town))
-    for (need, brought), gone in zip(worked_out(town), pool_turns(at), strict=True):
-        back = rested_at(at, need, brought)
-        yield back if need.id in felt else gone if back is None else None
+    marks = dict(turns(town))
     for need in town.plan.catalogue.town_needs:
         for entry in need.on:
             if not town.facts.holds(entry.when):
@@ -120,13 +121,49 @@ def _there(town: Town, store: StoreId, amount: int) -> Town:
     return replace(town, economy=replace(town.economy, stores=stores))
 
 
-def _takes_over(town: Town) -> Hands:
-    """Who has the hands once the engine has begun all it can."""
-    for _ in range(4):
+def _latched(town: Town) -> Town:
+    """With the player's rules on or let go as the amounts have them."""
+    day = town.economy.days.get(PLAYER, Day(None))
+    latch = latched(town).get(PLAYER, day)
+    days = {**town.economy.days, PLAYER: replace(day, on=latch.on, and_on=latch.and_on)}
+    return replace(town, economy=replace(town.economy, days=days))
+
+
+def _by(at: Instant, when: int) -> Town:
+    """The town with each store where the rates of now have it by then."""
+    town = at.town
+    for store, rate in at.table.rates.items():
+        there = amount_in(town.economy, store) + moved(rate, at.town.economy.time, when)
+        town = _there(town, store, max(0, min(there, at.caps[store])))
+    return _latched(town)
+
+
+def _last(town: Town) -> Town:
+    """With one time left of the entry of Next that runs."""
+    queue = town.economy.orders.queue
+    assert (found := running(town.economy)) is not None
+    n, entry = found
+    orders = replace(town.economy.orders, queue=(*queue[:n], replace(entry, times=1), *queue[n + 1:]))
+    return replace(town, economy=replace(town.economy, orders=orders))
+
+
+def _takes_over(town: Town) -> Town:
+    """As the engine has begun all it can."""
+    for _ in range(8):
         if (economy := begins(town)) == town.economy:
             break
         town = replace(town, economy=economy)
-    return town.economy.days.get(PLAYER, Day(None)).tap, runs(town, PLAYER).mix
+    return town
+
+
+def _who(town: Town) -> Hands:
+    day = town.economy.days.get(PLAYER, Day(None))
+    return day.tap, runs(town, PLAYER).mix
+
+
+def _paid(before: Town, after: Town) -> set[StoreId]:
+    """What the engine's steps took: a card paid for, a load laid."""
+    return {store for store in before.economy.stores if amount_in(after.economy, store) < amount_in(before.economy, store)}
 
 
 def _freed(town: Town, last: bool) -> Economy:
@@ -159,8 +196,9 @@ def _round(at: Instant) -> tuple[int | None, int | None]:
     return reaches(pace, now, left(town, entry)), (reaches(pace, now, whole) or now) - now or None
 
 
-def _hands(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
-    """A change of who has the hands, and the jobs that it starts and stops. One that comes in the middle of a round acts at its end (SC75)."""
+def _hands(at: Instant) -> Iterable[tuple[int, set[StoreId]]]:
+    """A change of who has the hands or of what is paid for, and the stores that it moves. One that comes in the middle of a round
+    acts at its end (SC75)."""
     town = at.town
     day = town.economy.days.get(PLAYER, Day(None))
     first, period = _round(at)
@@ -171,31 +209,33 @@ def _hands(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
             return first or when
         return when if period is None else first + -(-(when - first) // period) * period
 
-    def over(of: Town, last: bool = False) -> Hands:
-        return _takes_over(replace(of, economy=_freed(of, last)) if tap else of)
+    def over(of: Town, last: bool = False) -> tuple[Hands, set[StoreId]]:
+        freed = replace(of, economy=_freed(of, last)) if tap else of
+        after = _takes_over(freed)
+        return _who(after), _paid(freed, after)
 
-    def jobs(*hands: Hands) -> tuple[CardId, ...]:
+    def stirred(*hands: Hands, paid: set[StoreId]) -> set[StoreId]:
         mixes = [job.id for _, mix in hands if mix for job in town.plan.catalogue.cards.values()
                  if job.standing and any(line.source == job.id for line in at.table.lines)]
-        return (*(card for card, _ in hands if card), *mixes)
+        return paid | _moved(at, (*(card for card, _ in hands if card), *mixes))
 
-    was = (tap, runs(town, PLAYER).mix)
+    was = _who(town)
     now = running(town.economy)
     times = now[1].times if now else 1
     if first is not None:
-        if (then := over(town, times == 1)) != was:
-            yield first, jobs(was, then)
-        elif times > 1 and period and (then := over(town, True)) != was:
-            yield first + (times - 1) * period, jobs(was, then)
-    stays = over(town)
-    for store, mark in (*rule_lines.turns(town), *done_turns(town), *begin_turns(town), *start_turns(town)):
+        then, paid = over(town, times == 1)
+        if then != was or paid:
+            yield first, stirred(was, then, paid=paid)
+        elif times > 1 and period and (then := over(_last(_by(at, end := first + (times - 1) * period)), True)[0]) != was:
+            yield end, stirred(was, then, paid=set())
+    stays, paid_now = over(town)
+    for store, mark in marks(town):
         if (when := _second(at, store, mark)) is None:
             continue
         there = _there(town, store, mark if at.table.rates[store] > 0 else mark - 1)
-        latch = latched(there).get(PLAYER, day)
-        days = {**there.economy.days, PLAYER: replace(day, on=latch.on, and_on=latch.and_on)}
-        if (then := over(replace(there, economy=replace(there.economy, days=days)))) != stays:
-            yield acts(when), jobs(was, then)
+        then, paid = over(_latched(there))
+        if then != stays or paid - paid_now:
+            yield acts(when), stirred(was, then, paid=paid - paid_now)
 
 
 def _stopped(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
