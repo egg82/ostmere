@@ -96,7 +96,7 @@ def clear_night_sky(_: Sequence[Image.Image]) -> States:
     soft = painted(20, 7, lambda x, y: ((10, 12, 20), 110) if math.hypot((x - 9.5) / 10, (y - 3) / 3.5) < 1 else None)
     wide = kit.resize(soft, (44, 11))
     return loop("few_stars", sky(160, 64, 14)) | loop("stars", sky(160, 64, 130)) | {
-        "shadow": soft, "wide_shadow": wide} | star_cover(wide)
+        "shadow": soft, "wide_shadow": wide} | star_cover()
 
 
 def frost_and_rime(_: Sequence[Image.Image]) -> States:
