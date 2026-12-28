@@ -3552,6 +3552,10 @@
     "text": "on now"
    },
    {
+    "word": "rule_on_at",
+    "text": "on now, {n} → {until}"
+   },
+   {
     "word": "with_crew",
     "text": "with {crew}"
    },

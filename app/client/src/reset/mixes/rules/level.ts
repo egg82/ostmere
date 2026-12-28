@@ -33,6 +33,13 @@ export function markIn(mark: Mark, unit: Unit, cap: Cap): number | null {
 /** A mark as it is read. An amount past the limit reads 100% as a share, and itself as an amount. */
 export const markText = (kind: Unit, value: number): string => (kind === "units" ? itemsSet(value) : `${percent(value)}%`);
 
+/** Where the rule lets go, in the kind that its first mark is kept in. An amount past the limit is the limit. Null: a share of a store with no limit. */
+export function goesAt({ comes_on, lets_go }: StoreRule, cap: Cap): string | null {
+  const unit = cap === null ? "units" : comes_on.kind;
+  const at = markIn(lets_go.kind === "units" && cap !== null ? { ...lets_go, units: Math.min(lets_go.units, cap) } : lets_go, unit, cap);
+  return at === null ? null : markText(unit, at);
+}
+
 /** A rule's two marks, as its row says them. */
 export const ruleMarks = (ctx: ScreenContext, on: StoreRule): string =>
   ctx.word(on.over ? "rule_over" : "rule_under", { n: markText(on.comes_on.kind, valueOf(on.comes_on)), m: markText(on.lets_go.kind, valueOf(on.lets_go)) });

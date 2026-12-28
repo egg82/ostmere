@@ -36,7 +36,7 @@ assert.equal(on(p), 0);
 
 // a job that a rule runs, or an entry of Next, was not tapped
 p = await up({ holding: [1, 3], rule_on: 1 });
-assert.equal(whys(p)[1], "on now");
+assert.equal(whys(p)[1], "on now, 40 → 10");
 assert.equal(on(p), 1);
 const run = { kind: "run" as const, times: 1, before_rules: false, after_job: null, held: null, card: "cut", name: "Cut", left_s: null, work: 40, done_work: 10, kept_stores: [], lacks: [], laid: [] };
 p = await up({ holding: [1, 3] }, { queued_on: 0, queued: [run] });
@@ -57,7 +57,7 @@ assert.deepEqual(whys(p), ["now 40", `after ${job}`]);
 
 // one before the rule that has the hands waits only for that round's end, so it says so, and it is the only one that does
 p = await up({ holding: [0, 1, 2], rule_on: 2 });
-assert.deepEqual(whys(p).slice(0, 3), [`after ${job}`, "rule 1 first", "on now"]);
+assert.deepEqual(whys(p).slice(0, 3), [`after ${job}`, "rule 1 first", "on now, 40 → 10"]);
 // a tapped job on top goes first, so the rule names that one
 const tapped = { ...climb, before_rules: true, after_job: { id: "cut", name: job } };
 p = await up({ holding: [0, 2], rule_on: 2 }, { queued_on: null, queued: [tapped] });

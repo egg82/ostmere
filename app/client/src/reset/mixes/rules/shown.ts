@@ -9,7 +9,7 @@ import { hoursOn, shortBy } from "../../work/facts";
 import { emptied, noMixOn, percent } from "../facts";
 import { townMixOf } from "../shares";
 import { afterJob, jobInHand } from "../list/list";
-import { capOf, ruleMarks, untouched } from "./level";
+import { capOf, goesAt, ruleMarks, untouched } from "./level";
 import type { RuleShown, Thing } from "./row";
 import { andGroups, useGroups, useId, waitGroups, waitId } from "./rulechoices";
 import { onStore, type Draft, type Rule, type Slot, type StoreRule } from "./ruleset";
@@ -62,8 +62,8 @@ function heldSaid(ctx: ScreenContext, seen: Shown, n: number): string {
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
   if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
-  if (day.rule_on === n) return noMixOn(day) ? "" : ctx.word("rule_on");
-  if (day.background_on.includes(n)) return ctx.word("rule_on");   // its background job runs by it, and another may have the hands
+  if (day.rule_on === n) return noMixOn(day) ? "" : onSaid(ctx, view, rule);
+  if (day.background_on.includes(n)) return onSaid(ctx, view, rule);   // its background job runs by it, and another may have the hands
   if (day.passed.includes(n)) return cantRun(ctx, view, rule);
   // behind a rule that has the hands, otherwise waits whether or not Next goes before it
   if (rule.when?.kind === "otherwise" && (then === "otherwise" || ruleAhead(day) !== null)) return after(ctx, seen);
@@ -71,11 +71,24 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
   const when = day.and_waits.includes(n) ? rule.and_when : rule.when;
   const named = rule.and_when && when ? nameOf(ctx, view, when) : "";
   if (!onStore(when)) return when && when.kind !== "otherwise" ? notThere(ctx, view, when) : "";
-  const held = heldIn(ctx, view, when.store);
+  const held = holds(ctx, view, when);
   if (held === null) return named;
-  const cap = capOf(view, when.store), store = view.stores.find((s) => s.store === when.store);
-  const now = ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${Math.floor((held * 100) / cap)}%` : itemsStored(store, held) });
+  const now = ctx.word("rule_now", { n: held });
   return named ? `${named} ${now}` : now;
+}
+
+/** What the rule's store holds now, in the kind that its first mark is kept in. */
+function holds(ctx: ScreenContext, view: View, when: StoreRule): string | null {
+  const held = heldIn(ctx, view, when.store), cap = capOf(view, when.store);
+  if (held === null) return null;
+  return when.comes_on.kind === "share" && cap !== null ? `${Math.floor((held * 100) / cap)}%` : itemsStored(view.stores.find((s) => s.store === when.store), held);
+}
+
+/** Of a rule that is on: from what its store holds to the mark where it lets go, by the first store it waits on (1033). */
+function onSaid(ctx: ScreenContext, view: View, rule: Draft): string {
+  const when = [rule.when, rule.and_when].find(onStore), n = when ? holds(ctx, view, when) : null;
+  const until = when ? goesAt(when, capOf(view, when.store)) : null;
+  return n === null || until === null ? ctx.word("rule_on") : ctx.word("rule_on_at", { n, until });
 }
 
 /** Of a rule that taps, the first store its job is short of (1029), and "can't run" where there is none. A line whose block names no
