@@ -54,3 +54,16 @@ assert.equal(whys(p)[3], `after ${p.held.view!.cards[1]!.name}`);
 // the mix for otherwise that no rule says is one too
 p = await rulesPage((v) => ({ ...withRules([rule(1)], { job: v.cards[1]!.card, active: "m1" })(v), queued_on: null, queued_can: false }));
 assert.deepEqual(whys(p), ["now 40", `after ${job}`]);
+
+// one before the rule that has the hands waits only for that round's end, so it says so, and it is the only one that does
+p = await up({ holding: [0, 1, 2], rule_on: 2 });
+assert.deepEqual(whys(p).slice(0, 3), [`after ${job}`, "rule 1 first", "on now"]);
+// a tapped job on top goes first, so the rule names that one
+const tapped = { ...climb, before_rules: true, after_job: { id: "cut", name: job } };
+p = await up({ holding: [0, 2], rule_on: 2 }, { queued_on: null, queued: [tapped] });
+assert.equal(whys(p)[0], "after Climb");
+p = await up({ holding: [0] }, { queued_on: null, queued: [tapped] });
+assert.equal(whys(p)[0], "after Climb");
+// no job's name is known
+p = await up({ holding: [0, 2], rule_on: 2, job: null });
+assert.equal(whys(p)[0], "");

@@ -21,12 +21,16 @@ type Mix = View["mixes"][number];
 export const byRule = (ctx: ScreenContext, day: View["days"][number]): string[] =>
   (day.rule_on === null ? [] : [ctx.word("mix_by_rule", { n: String(day.rule_on + 1) })]);
 
+/** The name of the job that has the day's hands, where one is known. */
+export const jobInHand = (view: View, day: View["days"][number]): string | undefined =>
+  view.cards.find((c) => c.card === holding(view, day))?.name ?? (day === view.days[0] ? hoursOn(view)?.name : undefined);
+
 /** What a mix says while a job has the hands, which is never that it is on (SC78): the rule's number where a rule has them (1023), else
  *  the job's name. */
 export const afterJob = (ctx: ScreenContext, view: View, day: View["days"][number]): string => {
   const rule = ruleAhead(day);
   if (rule !== null) return afterRule(ctx, rule);
-  return ctx.word("rule_after", { job: view.cards.find((c) => c.card === holding(view, day))?.name ?? (day === view.days[0] ? hoursOn(view)?.name : undefined) ?? "\u2014" });
+  return ctx.word("rule_after", { job: jobInHand(view, day) ?? "\u2014" });
 };
 
 /** Stands for the name in the word, so that the rule after it can be set small. */

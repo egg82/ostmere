@@ -8,7 +8,7 @@ import type { ScreenContext, View } from "../../shell/screen";
 import { hoursOn, shortBy } from "../../work/facts";
 import { emptied, noMixOn, percent } from "../facts";
 import { townMixOf } from "../shares";
-import { afterJob } from "../list/list";
+import { afterJob, jobInHand } from "../list/list";
 import { capOf, ruleMarks, untouched } from "./level";
 import type { RuleShown, Thing } from "./row";
 import { andGroups, useGroups, useId, waitGroups, waitId } from "./rulechoices";
@@ -44,6 +44,20 @@ export function nextSays(ctx: ScreenContext, seen: Shown): string {
   return job !== undefined ? ctx.word("rule_after", { job: job! }) : turn(seen) === "next" ? after(ctx, seen) : "";
 }
 
+/** Of a rule that holds and isn't on: the one that runs once the round in hand is done says after what, which is the job tapped to go
+ *  before the rules where one waits (914), else the job in hand (1031). A later one says which rule is first. */
+function heldSaid(ctx: ScreenContext, seen: Shown, n: number): string {
+  const { view, day } = seen, then = turn(seen), on = day.rule_on;
+  if (on === null && typeof then !== "number") return "";
+  const behind = (first: number): string => ctx.word("rule_behind", { n: String(first + 1) });
+  if (on !== null && on < n) return behind(on);
+  const first = day.holding.find((m) => !day.passed.includes(m) && !day.jobs_over.includes(m) && !day.background_on.includes(m))!;
+  if (first !== n) return behind(first);
+  const tapped = day.owner === view.days[0]!.owner ? view.queued.flatMap((r, i) => (i !== view.queued_on && afterRound(r) !== null && "name" in r ? [r.name] : [])) : [];
+  const job = tapped[0] ?? jobInHand(view, day);
+  return job === undefined ? "" : ctx.word("rule_after", { job });
+}
+
 /** Why it is or isn't on. Of a rule that waits on two things, the first of them that doesn't hold is named. */
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
@@ -52,11 +66,8 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
   if (day.background_on.includes(n)) return ctx.word("rule_on");   // its background job runs by it, and another may have the hands
   if (day.passed.includes(n)) return cantRun(ctx, view, rule);
   // behind a rule that has the hands, otherwise waits whether or not Next goes before it
-  if (then === n || (rule.when?.kind === "otherwise" && (then === "otherwise" || ruleAhead(day) !== null))) return after(ctx, seen);
-  if (day.holding.includes(n)) {
-    const ahead = typeof then === "number" ? then : day.rule_on;
-    return ahead !== null && ahead < n ? ctx.word("rule_behind", { n: String(ahead + 1) }) : "";
-  }
+  if (rule.when?.kind === "otherwise" && (then === "otherwise" || ruleAhead(day) !== null)) return after(ctx, seen);
+  if (day.holding.includes(n)) return heldSaid(ctx, seen, n);
   const when = day.and_waits.includes(n) ? rule.and_when : rule.when;
   const named = rule.and_when && when ? nameOf(ctx, view, when) : "";
   if (!onStore(when)) return when && when.kind !== "otherwise" ? notThere(ctx, view, when) : "";
