@@ -126,7 +126,7 @@ def _hands(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
         if (when := _second(at, store, mark)) is None:
             continue
         there = _there(town, store, mark if at.table.rates[store] > 0 else mark - 1)
-        latch = latched(there)[PLAYER]
+        latch = latched(there).get(PLAYER, day)
         days = {**there.economy.days, PLAYER: replace(day, on=latch.on, and_on=latch.and_on)}
         if (then := over(replace(there, economy=replace(there.economy, days=days)))) != stays:
             yield acts(when), jobs(was, then)
