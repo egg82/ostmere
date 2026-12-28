@@ -96,6 +96,8 @@ export function mixPick(ctx: ScreenContext, drafts: Drafts, box: HTMLElement, op
 export function mixEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix: string) => void): { node: HTMLElement; shut(): void; draw(view: View, owner: string, mix: string): void } {
   const node = el("div", "th th-head"), split = mixSplit();
   const picked = mixPick(ctx, drafts, node, open);
+  const bar = split.node.firstElementChild as HTMLElement, anything = el("small", "th-after");
+  split.node.append(anything);
   node.append(split.node, picked.list.node, picked.edit, picked.list.said);   // in Tasks' order
   return {
     node,
@@ -110,6 +112,11 @@ export function mixEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       node.classList.toggle("greyed", stopped);
       picked.edit.classList.toggle("glow", stopped);
       split.draw(partsOf(view, does, (i) => still[i]!));
+      // a town mix with nothing set has no split: it says what it does, as its row in the list does
+      const open = !does?.parts.length && view.days.find((d) => d.owner === (place?.id ?? owner))?.kind === "town_mix";
+      bar.hidden = !does?.parts.length;   // a crew with none has no words for it either
+      anything.hidden = !open;
+      setText(anything, ctx.word("town_open"));
       // a town mix has Edit with nothing set in it too: setting something is what it is for
       picked.edit.hidden = !mix && (place?.edit ?? null) === null && day?.kind !== "town_mix";
       picked.draw(view, { owner, mix, by: null, after: "", place });
