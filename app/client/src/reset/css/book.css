@@ -121,7 +121,7 @@
 @container book (max-width: 51rem) {
   /* the tab says Book already: the parts have its room, each of them in sight */
   .bf-side > .screen-title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .bf-parts { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 0 1rem; border-bottom: 1px solid var(--rule); }
+  .bf-parts { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .75rem; padding: 0 1rem; border-bottom: 1px solid var(--rule); }
   /* six words with even gaps, wide enough for a count of two digits; a press reaches 6px into the gap at each side */
   .bf-parts > .book-part { position: relative; margin: 0 -6px; padding: 0 6px; text-align: center; }
   .bf-parts > .book-part[aria-pressed="true"]::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 2px; background: var(--ink-hi); }
