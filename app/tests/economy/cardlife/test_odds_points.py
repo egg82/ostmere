@@ -202,6 +202,15 @@ def test_a_thinned_sounder_takes_nothing_off_where_a_thick_one_takes_fifteen(mad
     assert owing(without) == owing(made)
 
 
+def test_whoever_was_caught_takes_five_off_any_party_they_are_in(made: Catalogue) -> None:
+    """`ii-2/r_mark`."""
+    opened: dict[Name, Value] = {(Fact.OPENED, "ii-1"): True, (Fact.OPENED, "ii-2"): True, (Fact.STATE, "site"): "road",
+                                 (Fact.DONE, "post_road"): True, (Fact.STATE, "boar_went"): "scattered"}
+    party, caught = (PersonId("john"), PersonId("elizabeth")), {**opened, (Fact.STATE, "caught"): "john"}
+    assert real(made, "hunt_boar", party, opened)["brought_down"] - real(made, "hunt_boar", party, caught)["brought_down"] == 5
+    assert real(made, "hunt_boar", (PersonId("elizabeth"),), caught) == real(made, "hunt_boar", (PersonId("elizabeth"),), opened)
+
+
 PRACTISED: dict[Name, Value] = {(Fact.OPENED, "ii-3"): True, (Fact.DONE, "practice_davy"): True}
 
 

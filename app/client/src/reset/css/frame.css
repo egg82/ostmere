@@ -13,6 +13,7 @@
 
 @media (max-width: 1023px) {
   .strip > .lines { height: 100%; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .strip.tall > .lines { display: block; }   /* as tall as its newest line (frame/strip.ts) */
   .left, .stage, .scene-head, .panel { display: contents; }
   .left > .strip { box-sizing: border-box; width: calc(100% - 2rem); max-width: 44rem; margin-inline: auto; }
   .telling .scene-head { display: none; }

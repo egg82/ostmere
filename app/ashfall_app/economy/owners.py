@@ -34,10 +34,11 @@ SAID = (EffectId("iii-5/r_melt_next"), EffectId("iii-5/r_melt_after"))
 BY_PARTY = tuple(EffectId(f"ii-2/r_haul_{site}") for site in ("road", "elk", "patch"))
 """A card's party does these: whoever is sent is busy for every other card until it is back (cardlife/parties.why_not), and at home
 between its loads is still off the cards these reach (went.kept_home)."""
-ELSEWHERE = (EffectId("ii-2/r_boar_thin"), EffectId("ii-5/r_post_fewer"), EffectId("v-3/r_piece_claim"))
+ELSEWHERE = (EffectId("ii-2/r_boar_thin"), EffectId("ii-5/r_post_fewer"), EffectId("v-3/r_piece_claim"), EffectId("ii-2/r_cache_reach"))
 """Another row does these. The hunt's own odds take the 15 by the flag boar_many, which never holds where the sounder was scattered.
 Davy leaves the post by the answer that gives him the spear, which sets davy_is=town. What the piece asks of whoever holds the working is
-v-5/r_hold_roll with v-5/r_hold_piece."""
+v-5/r_hold_roll with v-5/r_hold_piece.
+The step farther that the ringed cache buys is the walk_far card, which opens once it is built."""
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
 """What the carts and the roads do."""
 
@@ -47,10 +48,10 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 35, "visit": 9}},
     "E4": {On.STORE: {"every": 3}},
-    "E5": {On.CAP: {"people": 13, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
+    "E5": {On.CAP: {"people": 12, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
            On.STORE: {"counted": 13}, On.HOURS: {"to have": 16, "people": 28}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
-    "E6": {On.ODDS: {"percent_points": 2, "steps": 1, "percent": 2}},
+    "E6": {On.ODDS: {"percent_points": 1, "steps": 1, "percent": 2}},
     "E10": {On.CAP: {"season": 11, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 10},
             On.STORE: {"loads": 2, "fires season": 6}, On.YIELD: {"fraction": 1},
             On.HOURS: {"season": 55}},
@@ -65,7 +66,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S3": {On.CAP: {"lamps": 1, "elsewhere": 5, "lamp_can": 1}, On.ODDS: {"fraction": 2},
            On.NEED: {"measures": 3, "lamp_nights": 2, "housings": 1, "elsewhere": 12},
            On.STORE: {"elsewhere": 2}, On.HOURS: {"visit": 1}},
-    "S4": {On.CAP: {"nights": 3, "half_nights": 4, "steps": 3, "runs": 2, "cache": 1},
+    "S4": {On.CAP: {"nights": 3, "half_nights": 5, "steps": 1, "runs": 2},
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "map_sheets": 2, "runs": 1}},
     "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},

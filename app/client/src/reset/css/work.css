@@ -95,8 +95,9 @@
 .sheet-name { margin: 0 0 .3rem; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; color: var(--ink-hi); }
 .sheet-at { margin: 0 0 .6rem; font-size: var(--t-meta); }
 html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen still itself */
-.work-card.over { opacity: .55; }   /* over, and standing until no finger is near */
-.work-card.needs-home { opacity: .55; }
+/* over, and standing until no finger is near; and one that waits for the player at home. Faded by the colour of its words, which
+   stay at 4.5:1 or more (SC23): an opacity took them under it */
+.work-page .work-card:is(.over, .needs-home), .work-page .work-card:is(.over, .needs-home) * { color: var(--ink-dim); }
 .away-home { margin: 0; padding: .75rem 1rem .4rem; }   /* as a group's title stands */
 
 /* the bar, and on the one tile that the player's hands are on (SC23), and on that job at the head and in the strip, the fill over it: a tint that fades over its last stretch */

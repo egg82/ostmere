@@ -1,6 +1,7 @@
 """What the player's own hands teach them. An hour on a skill's card is an hour towards its next level, and is lost at the top (EN60).
 A lesson is the one card that gives no level: its hours go to whoever it is for (EN61), and where that is the player they are saved, up
-to one lesson's worth, and paid out as twice the pace from the next lift on, until they are used up (EN62)."""
+to one lesson's worth, and paid out as twice the pace from the next lift on, until they are used up (EN62). A head start is filled by
+the hours that are lost at the top, up to its own size, and paid out the same way, once."""
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
@@ -19,7 +20,7 @@ from ..shares import NONE, WHOLE
 from ..stages import by_level, under_way
 from ..state import Economy, Learned, Trip
 from ..stores import Town, acts
-from .pupils import pupil, sharper_of
+from .pupils import head_starts, pupil, sharper_of
 from .tops import HOUR, NEW, is_second, lift_of, reach
 
 A_LESSON = 12 * HOUR
@@ -78,7 +79,8 @@ def lifted(town: Town) -> Economy:
         twice = is_second(effect) and any(is_second(effects[e]) for e in had.lifts)
         if effect.id in had.lifts or twice or not acts(town, effect) or not _for_player(town, effect):
             continue
-        now = replace(_at(had, economy.time), lifts=(*had.lifts, effect.id), ahead=min(A_LESSON, had.ahead + had.saved), saved=0)
+        most = max(A_LESSON, _room(town, skill))
+        now = replace(_at(had, economy.time), lifts=(*had.lifts, effect.id), ahead=min(most, had.ahead + had.saved), saved=0)
         economy = _with(economy, {skill: now})
     return economy
 
@@ -119,13 +121,25 @@ def _sharper(town: Town, skill: SkillId) -> Fraction:
     return by
 
 
-def gained(learned: Learned, more: int, top: int) -> Learned:
-    """So much work more. What is ahead gives as much again until it is used up, and nothing is kept past the top."""
+def _room(town: Town, skill: SkillId) -> int:
+    """Hand-seconds that its head start holds, 0 where none acts."""
+    effect = head_starts(town.plan.catalogue).get(skill)
+    return (effect.head_start or 0) * HOUR if effect and acts(town, effect) else 0
+
+
+def gained(learned: Learned, more: int, top: int, room: int) -> Learned:
+    """So much work more. What is ahead gives as much again until it is used up, and nothing is kept past the top but in the room
+    that a head start has."""
     there = learned.work.start_value
     kept = min(more, max(0, top - there))
     twice = min(kept, learned.ahead, max(0, top - there - kept))
     now = there + kept + twice
-    return replace(learned, work=replace(learned.work, start_value=now), ahead=learned.ahead - twice, part=learned.part if now < top else 0)
+    ahead = learned.ahead - twice
+    spent = learned.spent or bool(room and learned.ahead and not ahead)
+    free = 0 if spent else max(0, room - ahead - learned.saved)
+    saved = learned.saved + min(free, more - kept)
+    part = learned.part if now < top or free > more - kept else 0
+    return replace(learned, work=replace(learned.work, start_value=now), ahead=ahead, part=part, saved=saved, spent=spent)
 
 
 def practised(town: Town, each: Mapping[PersonId, Hands], to: int) -> Mapping[SkillId, Learned]:
@@ -136,7 +150,7 @@ def practised(town: Town, each: Mapping[PersonId, Hands], to: int) -> Mapping[Sk
     for skill, rate in rates.items():
         if skill in out:
             more, part = divmod(out[skill].part + moved(rate, now, to), RATE_SCALE)
-            out[skill] = gained(replace(out[skill], part=part), more, reach(out[skill], effects).whole)
+            out[skill] = gained(replace(out[skill], part=part), more, reach(out[skill], effects).whole, _room(town, skill))
     for ident, hands in lessons.items():
         if skill := skill_of(town.plan.catalogue.cards[ident], town.facts):
             out[skill] = _save(out.get(skill, _at(NEW, to)), _worked(hands, now, to))
@@ -186,7 +200,7 @@ def came_back(town: Town, card: Card, trip: Trip | None, work: Fraction) -> Econ
         return _with(town.economy, {skill: _save(_at(learned, town.economy.time), more)})
     if skill not in town.economy.skills:
         return town.economy
-    return _with(town.economy, {skill: gained(learned, more, reach(learned, town.plan.catalogue.effects).whole)})
+    return _with(town.economy, {skill: gained(learned, more, reach(learned, town.plan.catalogue.effects).whole, _room(town, skill))})
 
 
 def drilled(town: Town, card: Card, trip: Trip | None) -> Economy:
@@ -195,7 +209,8 @@ def drilled(town: Town, card: Card, trip: Trip | None) -> Economy:
     if not card.practice_hh or skill is None or skill not in town.economy.skills or not _was_on(town, card, trip):
         return town.economy
     learned = town.economy.skills[skill]
-    return _with(town.economy, {skill: gained(learned, int(card.practice_hh * HOUR), reach(learned, town.plan.catalogue.effects).whole)})
+    whole = reach(learned, town.plan.catalogue.effects).whole
+    return _with(town.economy, {skill: gained(learned, int(card.practice_hh * HOUR), whole, _room(town, skill))})
 
 
 def skills_now(town: Town, each: Mapping[PersonId, Hands]) -> tuple[SkillNow, ...]:

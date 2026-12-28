@@ -1,7 +1,7 @@
 """What holds of the stores now: what fills and draws on them, their caps, the piles that open builds hold (EN35) and which of
 them live off what comes in (EN56)."""
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from functools import cached_property
 from math import prod
@@ -10,7 +10,6 @@ from ..design.cards import Card
 from ..design.catalogue import Catalogue
 from ..design.conditions import Atom, Condition, Fact, Op
 from ..design.effects import CrewTarget, Do, Effect, On, Per, StoreTarget, Target
-from ..design.evaluate import first
 from ..design.facts import KeptFacts
 from ..design.ids import PLAYER, ConsumerId, EffectId, PersonId
 from ..design.until_change.same import Same
@@ -28,6 +27,8 @@ from .limits.later import town_stores
 from .limits.spared import spared
 from .plan import HOURS, Plan
 from .nights.counted import rest_of_deep
+from .settling.by_facts import answers_take, people_in
+from .settling.once import once
 from .settling.counts import HAULERS, count_of, hauling, less_tank_fed, unwaited
 from .settling.signs import signed
 from .skills.tops import faster
@@ -75,6 +76,10 @@ class Town:
     cant_start: Callable[["Town", Queued], bool]
     takes: Callable[["Town", Card], Mapping[StoreId, Fraction]]
     goes_to: Callable[["Town", Mapping[tuple[CardId, StoreId], int], StoreId], CardId | None]
+    made_at: object = field(init=False, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "made_at", self.facts.stands)
 
     @cached_property
     def asked(self) -> Mapping[StoreId, Fraction]:
@@ -118,8 +123,8 @@ def mouths(town: Town) -> int:
         return 0
     fed = {who for card, state in town.economy.cards.items() if state.trip and card in town.plan.feeding for who in (*state.trip.people, *state.trip.along)}
     fed |= _fed_on_the_haul(town)
-    return sum(person not in fed and (person == PLAYER or bool(first(cases, town.facts.holds)))
-               for person, cases in town.plan.catalogue.people.items())
+    here = people_in(town.plan.catalogue, town.facts)
+    return sum(person not in fed for person in here) + (PLAYER in town.plan.catalogue.people and PLAYER not in here and PLAYER not in fed)
 
 
 def _fed_on_the_haul(town: Town) -> frozenset[PersonId]:
@@ -193,6 +198,7 @@ def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     return (*(u for u in out if u.takes or u.makes), *((Use(MOUTHS, ((MEALS, eaten),)),) if eaten else ()))
 
 
+@once
 def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
     """What one hand-hour does, or an hour of a card that works by itself, which is never given a share. `by_itself` is of the first
     thing it makes, and what else it makes comes with it. `takes` is for each of the first."""
@@ -219,6 +225,7 @@ def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
     return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself, carries=(work.makes[0][0], work.out_of) if work.out_of else None)
 
 
+@once
 def cap(town: Town, store: StoreId) -> int:
     """In engine units. The store's own room and the cellar's, and never less than the largest single cost asked of the store now
     (format.md, "Rates"). All that the season's bill can take at once is one cost too."""
@@ -251,15 +258,7 @@ def room_by(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
 
 def _asked(town: Town) -> Mapping[StoreId, Fraction]:
     """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
-    single = [town.takes(town, card) for card in town.builds] + [town.billed(town)]
-    for question in town.plan.catalogue.questions.values():
-        for answer in question.answers if town.facts.value((Fact.OPEN, question.id)) else ():
-            cost: dict[StoreId, Fraction] = {}
-            for effect in first(answer.cost, town.facts.holds) or ():
-                for target in effect.reaches:
-                    if isinstance(target, StoreTarget) and isinstance(effect.amount, Fraction):
-                        cost[target.store] = cost.get(target.store, NONE) + effect.amount
-            single.append(cost)
+    single = (*(town.takes(town, card) for card in town.builds), town.billed(town), *answers_take(town.plan.catalogue, town.facts))
     out: dict[StoreId, Fraction] = {}
     for price_of in single:
         for store, n in price_of.items():

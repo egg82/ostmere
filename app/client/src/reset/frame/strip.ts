@@ -44,26 +44,31 @@ export class Strip {
   private loaded = false;
   /** The room its lines have, as it last was on screen. Null: it hasn't been. */
   private room: { wide: number; high: number } | null = null;
+  private readonly sizes: ResizeObserver | null = null;
 
   /** `page`: where a copy is measured, as this may be off the page or hidden. */
   constructor(private readonly ctx: ScreenContext, private readonly page: HTMLElement) {
     this.lines.setAttribute("role", "log");
     this.node.append(this.lines, this.step);
     document.addEventListener("visibilitychange", () => { this.stamp(); this.report(); });
-    if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { this.trim(); }).observe(this.node);
+    if (typeof ResizeObserver !== "undefined") this.sizes = new ResizeObserver(() => { this.trim(); });
+    this.sizes?.observe(this.node);
   }
 
   /** Whether these lines fit in it together, whole. */
   holds(lines: readonly Line[]): boolean {
     this.measure();
-    if (!this.room) return true;
+    return !this.room || this.heightOf(lines, this.room.wide) <= this.room.high + 1;
+  }
+
+  private heightOf(lines: readonly Line[], wide: number): number {
     const probe = el("div", "strip probe");
-    probe.style.width = `${this.room.wide}px`;
+    probe.style.width = `${wide}px`;
     probe.append(...lines.map((l) => lineNode(this.ctx, l, false)));
     this.page.append(probe);
-    const fits = probe.scrollHeight <= this.room.high + 1;
+    const high = probe.scrollHeight;
     probe.remove();
-    return fits;
+    return high;
   }
 
   hasStood(end: View["ended"][number]): boolean {
@@ -81,7 +86,7 @@ export class Strip {
 
   private measure(): void {
     const { clientWidth: wide, clientHeight: high } = this.lines;
-    if (high > 0) this.room = { wide, high };
+    if (high > 0 && !this.node.classList.contains("tall")) this.room = { wide, high };
   }
 
   /** The scene that is next, if it is one to say here: a short one of the picture that is up. In one column that isn't a phone's every scene has the page. */
@@ -206,9 +211,24 @@ export class Strip {
     for (const h of this.from.values()) h.at = null;
   }
 
+  /** Above text size 1 a strip of one column is as tall as its newest line needs, so that it is never cut (SC77). */
+  private grow(): void {
+    this.node.style.height = "";
+    this.node.classList.remove("tall");
+    this.measure();
+    const newest = this.lines.lastElementChild;
+    if (!newest) return;
+    this.sizes?.observe(newest);   // a change of the text's size reaches it, where the strip's own height is held
+    if (!(this.lines.clientHeight > 0) || wide() || !(Number(document.documentElement.style.getPropertyValue("--ts")) > 1)) return;
+    const over = this.heightOf([this.from.get(newest)!.line], this.room!.wide) - this.room!.high;
+    if (over <= 1) return;
+    this.node.style.height = `${this.node.offsetHeight + over}px`;
+    this.node.classList.add("tall");
+  }
+
   /** The oldest go until the rest fit. The newest stays. */
   private trim(): void {
-    this.measure();
+    this.grow();
     const { lines } = this, room = lines.clientHeight;
     while (lines.childElementCount > 1 && (lines.childElementCount > KEPT || (room > 0 && lines.scrollHeight > room + 1))) {
       this.from.delete(lines.firstElementChild!);

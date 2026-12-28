@@ -11,6 +11,7 @@ from ..loads.lying import by_load
 from ..stages import under_way
 from ..state import Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town, amount_in
+from .once import once
 
 type Holds = tuple[CardId, StoreId, int]
 """The entry's job, and how much of the store it holds. Engine units."""
@@ -81,6 +82,7 @@ def _waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:
     return not is_open(town, card) or any(holds(town, card) for why, holds in WAITS if why not in HANDS and why is not Wait.PILE)
 
 
+@once
 def _asked(town: Town, entries: Sequence[Queued]) -> list[Holds]:
     """A job that stands in the list twice asks once."""
     first = {entry.card: entry for entry in reversed(entries) if isinstance(entry, QueuedTap | QueuedRun)}

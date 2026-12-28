@@ -74,6 +74,9 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     if isinstance(economy := doc.get("economy"), dict):
         whole: dict[str, Json] = {"worths": {}, "town_mixes": {"rows": [], "newest": 1}}
         doc = {**doc, "economy": whole | economy}
+    if isinstance(economy := doc.get("economy"), dict) and isinstance(skills := economy.get("skills"), dict):
+        unspent: dict[str, Json] = {"spent": False}   # from before a head start
+        doc = {**doc, "economy": {**economy, "skills": {name: unspent | had if isinstance(had, dict) else had for name, had in skills.items()}}}
     doc = one_oil(one_store(doc))
     page = doc.get("page")
     if not isinstance(page, dict):

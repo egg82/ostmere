@@ -58,7 +58,7 @@ def test_a_rate_is_shown_as_a_card_a_person_or_a_word(made: Catalogue) -> None:
 
 def test_every_holder_is_a_caps(made: Catalogue) -> None:
     """The next rows of the vocabulary's `in` need a home too."""
-    assert {e.held_in for e in made.effects.values() if e.held_in} == set(Holder) - {Holder.ROAD_END}  # A word of the vocabulary that no rate holds in.
+    assert {e.held_in for e in made.effects.values() if e.held_in} == set(Holder) - {Holder.CACHE, Holder.ROAD_END}  # Words of the vocabulary that no rate holds in.
     assert rate(made, "i-4/r_cellar_roots").held_in is Holder.CELLAR and rate(made, "i-4/r_cellar_roots").amount == Fraction(96)
 
 

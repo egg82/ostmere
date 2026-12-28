@@ -44,7 +44,7 @@ function figures(ctx: ScreenContext, view: View, hour: Wire["Card"]["hour"]): HT
   return [...taken, ...made];
 }
 
-export function addTiles(ctx: ScreenContext, add: (r: Ref) => void): { node: HTMLElement; draw(view: View, offers: readonly Offer[] | null): void } {
+export function addTiles(ctx: ScreenContext, add: (r: Ref) => void, opener: () => HTMLElement): { node: HTMLElement; draw(view: View, offers: readonly Offer[] | null): void } {
   const node = el("section", "mt-offer");
   const groups = (["card", "mix"] as const).map((kind) => {
     const title = el("h2", "group-title"), heading = el("span"), note = el("small", "group-note"), tiles = el("div", "mix-tiles");
@@ -63,6 +63,7 @@ export function addTiles(ctx: ScreenContext, add: (r: Ref) => void): { node: HTM
   return {
     node,
     draw: (view, offers) => {
+      const held = node.contains(document.activeElement);
       node.hidden = offers === null || offers.length === 0;
       node.setAttribute("aria-label", ctx.word("add_job"));
       for (const g of groups) {
@@ -78,6 +79,8 @@ export function addTiles(ctx: ScreenContext, add: (r: Ref) => void): { node: HTM
           button.querySelector(".tile-hour")!.replaceChildren(...figures(ctx, view, o.hour ?? null));
         }
       }
+      // the job picked is off the list: the keyboard goes back to what opened it (SC69)
+      if (held && (node.hidden || !node.contains(document.activeElement))) opener().focus({ preventScroll: true });
     },
   };
 }

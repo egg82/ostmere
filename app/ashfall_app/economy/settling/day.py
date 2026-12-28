@@ -3,6 +3,7 @@ rate by which a store is said to go down, and to last."""
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
+from functools import cached_property
 
 from ...engine.core.ids import CardId, StoreId
 from ..limits.rooms import running_now
@@ -35,21 +36,35 @@ def brought(town: Town) -> Mapping[StoreId, Fraction]:
     return out
 
 
-def a_day(town: Town, asked: Asked, settle: Callable[[Asked], Table], store: StoreId) -> Day:
-    """The store is taken as having room, or a full one would look as if nothing came into it."""
-    _, workers, held, room = asked
-    if store in held:
-        held = {**held, store: replace(held[store], full=False, eases=False, over=False)}
-    draws, comes = NONE, brought(town).get(store, NONE)
-    now = town.economy.time
-    for dark in (False, True):
-        if dark is (now >= town.economy.dusk):
-            running = asked[0]
-        else:
-            running = running_now(replace(town, economy=replace(town.economy, dusk=now if dark else now + 1)), workers)
-        table = settle((running, workers, held, room))
-        draws += HALF * table.draws(store)
-        for line in table.lines:
-            if line.store == store and line.want > 0:
-                comes += HALF * line.gets
-    return Day(draws, comes)
+@dataclass(frozen=True)
+class Days:
+    """A day of any store at one instant. What runs in the other half of the day is the same whichever store is asked about."""
+
+    town: Town
+    asked: Asked
+    settle: Callable[[Asked], Table]
+
+    def __call__(self, store: StoreId) -> Day:
+        """The store is taken as having room, or a full one would look as if nothing came into it."""
+        now, workers, held, room = self.asked
+        if store in held:
+            held = {**held, store: replace(held[store], full=False, eases=False, over=False)}
+        other, came = self._beside if self.town.facts.stands is self.town.made_at else self._work()
+        draws, comes = NONE, came.get(store, NONE)
+        for running in (now, other):
+            table = self.settle((running, workers, held, room))
+            draws += HALF * table.draws(store)
+            for line in table.lines:
+                if line.store == store and line.want > 0:
+                    comes += HALF * line.gets
+        return Day(draws, comes)
+
+    @cached_property
+    def _beside(self) -> tuple[tuple[Use, ...], Mapping[StoreId, Fraction]]:
+        return self._work()
+
+    def _work(self) -> tuple[tuple[Use, ...], Mapping[StoreId, Fraction]]:
+        """What runs in the half of the day that it isn't now, and what a night brings."""
+        economy = self.town.economy
+        turned = replace(economy, dusk=economy.time + 1 if economy.time >= economy.dusk else economy.time)
+        return running_now(replace(self.town, economy=turned), self.asked[1]), brought(self.town)

@@ -88,7 +88,7 @@ export class MixPage extends MixSends implements Screen {
       // a maker that the mix has already is only opened
       if (this.short !== null && this.now && shareOf(this.now.draft.now, r) > 0) { this.short = null; this.openRow(r); return; }
       this.share(r, (parts) => this.now?.joins(parts, r) ?? [...parts], false);
-    });
+    }, () => this.foot.add);
     this.foot = mixFoot(ctx, {
       rules: () => { ctx.goTo({ page: "rules", id: this.owner }); }, more: () => { this.ask("more"); },
       add: () => { this.adding = !this.adding; this.short = null; this.redraw(); },
