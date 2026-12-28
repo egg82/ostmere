@@ -74,14 +74,14 @@ def test_a_card_says_which_of_its_loads_goes_in_whole(made: Catalogue, late: Sav
 
 
 def test_a_store_past_its_room_with_no_load_on_its_maker_runs_out_when_it_is_said_to(made: Catalogue, town: Save) -> None:
-    """The fire draws one an hour and the wall dries nothing unasked: 150 are gone in 150 hours."""
-    save = holding(town, dry_wood=150)
+    """The fire draws one an hour and the wall dries nothing unasked: 80 are gone in 80 hours."""
+    save = holding(town, dry_wood=80)
     [found] = [s for s in wire_view(view(save, made)).stores if s.store == "dry_wood" and s.at_place is None]
-    assert found.now is not None and found.now.rate < 0 and found.empties_at == save.economy.time + 150 * 3600
+    assert found.now is not None and found.now.rate < 0 and found.empties_at == save.economy.time + 80 * 3600
     assert found.now.limit == ROOM * QUANTITY_SCALE, "what the page counts on comes down to the room and is read again there"
-    later = visit(save, made, save.economy.time + 149 * 3600, False).save
+    later = visit(save, made, save.economy.time + 79 * 3600, False).save
     assert amount_in(later.economy, StoreId("dry_wood")) > 0
-    assert amount_in(visit(later, made, save.economy.time + 150 * 3600, False).save.economy, StoreId("dry_wood")) == 0
+    assert amount_in(visit(later, made, save.economy.time + 80 * 3600, False).save.economy, StoreId("dry_wood")) == 0
 
 
 @pytest.fixture(scope="module")
