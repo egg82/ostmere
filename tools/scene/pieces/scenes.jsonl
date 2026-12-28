@@ -94,7 +94,7 @@
 {"record": "i-3/steep_roofs_up", "day": null, "night": null, "fit": "best", "wants": null}
 {"record": "i-3/bloom", "piece": "mushrooms", "day": "caps", "night": "caps", "fit": "near", "wants": "pale mushrooms on every stump and log, fewer with each load"}
 {"record": "i-3/cap_strings", "day": "strings", "night": "strings", "fit": "near", "wants": "one more string each load"}
-{"record": "i-3/crows", "day": "open", "night": null, "fit": "near", "wants": "a row of several crows"}
+{"record": "i-3/crows", "foot": [70, 42], "day": "row", "night": null, "fit": "best", "wants": null}
 {"record": "i-3/gap_wall", "piece": "stake_rings", "day": [{"when": "stage:wall_gap>=2", "state": "wall_3"}, {"when": "always", "state": "rising_2"}], "night": [{"when": "stage:wall_gap>=2", "state": "wall_3"}, {"when": "always", "state": "rising_2"}], "fit": "near", "wants": "room left for a gate in the whole side"}
 {"record": "i-3/stream_wall", "foot": [752, 440], "day": [{"when": "stage:wall_stream>=2", "state": "wall_4"}, {"when": "always", "state": "low_2"}], "night": [{"when": "stage:wall_stream>=2", "state": "wall_4"}, {"when": "always", "state": "low_2"}], "fit": "best", "wants": null}
 {"record": "i-3/ridge_wall", "foot": [32, 330], "day": "bound", "night": "bound", "fit": "near", "wants": "which stage shows half the side and which all of it"}
@@ -141,7 +141,7 @@
 {"record": "i-5/bed_edges", "day": [{"when": "stage:bed_stones>=2", "state": "long"}, {"when": "always", "state": "first"}], "night": [{"when": "stage:bed_stones>=2", "state": "long"}, {"when": "always", "state": "first"}], "fit": "near", "wants": "stones all the way round a bed"}
 {"record": "i-5/bed_covers", "day": "pelt", "night": "row", "fit": "near", "wants": "the blanket on its own condition"}
 {"record": "i-5/carried_stones", "day": null, "night": "warm", "fit": "best", "wants": null}
-{"record": "i-5/rime", "foot": [480, 448], "layer": "ground", "day": "ring", "night": "ring", "fit": "near", "wants": "white over every stone around the ring"}
+{"record": "i-5/rime", "foot": [480, 448], "layer": "ground", "day": "stones", "night": "stones", "fit": "near", "wants": "white over every stone around the ring"}
 {"record": "i-5/herd", "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "six deer together, fewer by stage"}
 {"record": "i-5/deer_prints", "foot": [32, 330], "day": "deer", "night": null, "fit": "best", "wants": null}
 {"record": "i-5/cellar_stock", "day": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "night": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "fit": "best", "wants": null}

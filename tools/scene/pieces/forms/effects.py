@@ -16,7 +16,7 @@ from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
     blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, speckle, trodden,
     wave)
-from pieces.forms.frost import FIRE, STONE, film
+from pieces.forms.frost import FIRE, STONE, film, rime
 from pieces.forms.land import short_drying_wall
 from pieces.ops import CLEAR, mul, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
@@ -103,7 +103,7 @@ def frost_and_rime(_: Sequence[Image.Image]) -> States:
     white = [INKS["frost"], INKS["white"], RAMPS["frost"][2]]
     rng = random.Random(11)
     deep = [rng.choice((1, 2, 2, 3)) for _ in range(48)]
-    return {"ground": film(FIRE), "ring": film(STONE),
+    return {"ground": film(FIRE), "ring": film(STONE), "stones": rime(STONE),
             "edge": painted(48, 4, lambda x, y: (white[(x + y) % 3], 235) if y < deep[x] else None),
             "post": painted(5, 24, lambda x, y: (white[(x * 2 + y) % 3], 235) if y < 2 or x < 1 + (y * 7 % 3) // 2 else None)}
 
