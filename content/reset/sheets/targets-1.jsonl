@@ -865,6 +865,7 @@
 {"field": "scope", "phrase": "ivo_teller", "kind": "when", "ids": ["dawn_by=ivo"]}
 {"field": "scope", "phrase": "john", "kind": "person", "ids": ["john"]}
 {"field": "scope", "phrase": "john's bed", "kind": "person", "ids": ["john"]}
+{"field": "scope", "phrase": "kate", "kind": "person", "ids": ["kate"]}
 {"field": "scope", "phrase": "kate's other reading waits", "kind": "person", "ids": ["kate"]}
 {"field": "scope", "phrase": "kept at home jobs until healed", "kind": "state", "ids": ["frost_4_down"]}
 {"field": "scope", "phrase": "kin_beds, each bed", "kind": "card", "ids": ["iii-6/kin_beds"]}

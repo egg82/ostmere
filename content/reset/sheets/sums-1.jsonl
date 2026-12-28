@@ -69,7 +69,6 @@
 {"stretch": "i-4", "from": "pelts from the bear", "source": "pays:hunt_bear.pelts"}
 {"stretch": "i-4", "from": "people in town but the player and Lucy", "source": "people:town - 2"}
 {"stretch": "i-4", "from": "r_fat_pot", "source": "rate:i-4/r_fat_pot"}
-{"stretch": "i-4", "from": "r_guard_hearth", "source": "rate:i-4/r_guard_hearth"}
 {"stretch": "i-4", "from": "r_hut_half", "source": "rate:i-4/r_hut_half"}
 {"stretch": "i-4", "from": "r_lamps_burn", "source": "rate:i-4/r_lamps_burn"}
 {"stretch": "i-4", "from": "r_raid_john less r_raid", "source": "rate:i-4/r_raid_john - rate:i-4/r_raid"}
@@ -279,6 +278,7 @@
 {"stretch": "ii-5", "from": "wolf hair B23 takes", "source": "takes:B23.wolf_hair"}
 {"stretch": "ii-5", "from": "wolves a night's meat brings in", "source": "2"}
 {"stretch": "ii-5", "from": "wolves in the far pack", "source": "pays:far_pack.singed_coats"}
+{"stretch": "ii-5", "from": "r_lettice_weak, as a percent", "source": "rate:ii-5/r_lettice_weak"}
 {"stretch": "ii-6", "from": "daub_post's hand-hours, as people for a day", "source": "work:daub_post / 24"}
 {"stretch": "ii-6", "from": "days the player is hurt by the cat", "source": "rate:ii-6/r_cat_down"}
 {"stretch": "ii-6", "from": "days until the Clear ends", "source": "game:days_to_clear_end"}
@@ -826,6 +826,7 @@
 {"stretch": "v-1", "from": "r_hand_player, in hours of the player's day", "source": "rate:v-1/r_hand_player"}
 {"stretch": "v-1", "from": "r_beacon_share for twelve lamps, and r_beacon_second, in hours of the player's day", "source": "12 * rate:iv-7/r_beacon_share + rate:iv-7/r_beacon_second"}
 {"stretch": "v-1", "from": "r_beacon_share for the lamps there are, and r_beacon_second if it holds, in hours of the player's day", "source": "game:beacon_share_total"}
+{"stretch": "v-1", "from": "r_grace_readers, as a percent", "source": "rate:v-1/r_grace_readers"}
 {"stretch": "v-5", "from": "r_piece_claim", "source": "rate:v-3/r_piece_claim"}
 {"stretch": "v-5", "from": "r_hold_piece, in hours of the player's day, with the unit", "source": "rate:v-5/r_hold_piece", "as": "count:hour"}
 {"stretch": "v-5", "from": "r_sorrel_hands, in hours of the player's day", "source": "rate:v-5/r_sorrel_hands"}
