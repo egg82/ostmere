@@ -75,7 +75,7 @@
 .rule-sheet .mix-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ember-hot); }
 .rule-sheet .mix-tile[aria-pressed="true"]::after { content: "\2713" / ""; margin-left: auto; }
 /* large text on a phone: what it runs stands under what it waits on, each the width of the row */
-@container (max-width: 16em) {
+@container (max-width: 18em) {
   .rule-lab:not(:empty) { flex-basis: 100%; }
   .rule-row.open .rule-line { grid-template-columns: min(1.1rem, 30px) minmax(0, 1fr) min(2.75rem, 44px); row-gap: 4px; padding-left: min(1rem, 16px); }
   .rule-row.open .rule-line > .rule-close { grid-column: 3; grid-row: 1; width: 100%; }
