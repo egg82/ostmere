@@ -6,7 +6,7 @@
 .tq-up { left: 0; width: 100%; max-width: none; max-height: calc(100dvh - var(--bar-h) - 5rem); border-radius: 6px 6px 0 0; }
 .tq-drop { box-sizing: border-box; border-radius: 2px; box-shadow: 0 0 0 1px var(--ink-dim), 0 1rem 2rem var(--track); }
 .tq-drop .tq-close { display: none; }
-.tq-rows { list-style: none; margin: 0; padding: 0; }
+.tq-rows { list-style: none; margin: 0; padding: 0; container-type: inline-size; }
 .tq-row { display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule); font-size: var(--t-body); line-height: 1.25; font-variant-numeric: tabular-nums; }
 .tq-rows > .tq-row:first-child { border-top: 0; }
 .tq-row.on { box-shadow: inset 3px 0 0 var(--ember); }
@@ -28,6 +28,11 @@ button.tq-pick { grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: .5rem
 .tq-on::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; background: var(--ember); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .tq-side { flex: 0 0 auto; min-width: 56px; min-height: 50px; padding: 0 .5rem; border: 0; border-left: 1px solid var(--rule); background: none; color: var(--ink); font: inherit; font-size: var(--t-meta); cursor: pointer; }
 span.tq-side { box-sizing: border-box; border-color: transparent; }
+/* large text on a phone: the words have the row's width, so that none breaks, and Edit stands under them */
+@container (max-width: 18em) {
+  .tq-row > button.tq-pick { flex-basis: 100%; }
+  .tq-row > button.tq-pick ~ .tq-side { flex: 1 0 100%; border-left: 0; padding-left: 2.6rem; text-align: left; }
+}
 .tq-lacks { box-sizing: border-box; flex: 1 0 100%; display: flex; flex-wrap: wrap; padding: 0 1rem 0 3rem; }
 .tq-lacks[hidden] { display: none; }
 .tq-lack { min-height: 44px; padding: 0; margin-right: .7em; border: 0; background: none; font: inherit; font-size: var(--t-meta); cursor: pointer; }
