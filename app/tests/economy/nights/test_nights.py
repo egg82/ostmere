@@ -4,14 +4,15 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Fact, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Atom, Fact, Name, Op, Value
 from ashfall_app.design.effects import On, Per
 from ashfall_app.design.ids import EffectId
 from ashfall_app.design.records import Move
 from ashfall_app.economy.loop import Loop
+from ashfall_app.economy.nights.sheets import R_LIT_SHEETS
 from ashfall_app.economy.steps import apply, dawn, run
 from ashfall_app.engine.core.ids import StoreId
-from tests.economy.small import DAY, HOUR, OPEN, begun, counted, rate, small, there, went
+from tests.economy.small import DAY, HOUR, OPEN, Played, begun, counted, rate, small, there, through, went
 from tests.economy.towns import facts_of, holding
 
 type Oils = tuple[Fraction, Fraction]
@@ -116,3 +117,15 @@ def test_two_days_of_wood_are_two_nights_of_the_fires_that_burn_by_night() -> No
     assert [counted(begun(holding(dry_wood=n), made), "wood_lean") for n in (51, 52)] == [True, False]
     in_the_dark = [went(begun(holding(dry_wood=n), made), 13) for n in (65, 66)]
     assert [counted(loop, "wood_lean") for loop in in_the_dark] == [True, False]
+
+
+def test_a_sheet_comes_clear_for_each_day_lit_and_part_of_one_waits_out_the_dark() -> None:
+    way, wall = (Fact.STATE, "lit_way"), (Fact.STATE, "wall_sheets")
+    made = small(rate(R_LIT_SHEETS, On.YIELD, "old_paper", 1, Per.DAY, when=Atom(*way, Op.IS, "lit"), unit="map_sheets"))
+    lit: dict[Name, Value] = {**OPEN, way: "lit", wall: 1}
+    assert through(Played(holding(), made, lit), 10 * DAY).given[wall] == 5
+    first = through(Played(holding(), made, lit), DAY * 3 // 2)
+    dark = through(Played(first.economy, made, {**first.given, way: "dark"}), 5 * DAY)
+    again = through(Played(dark.economy, made, {**dark.given, way: "lit"}), 5 * DAY + DAY // 2 - 1)
+    assert (first.given[wall], dark.given[wall], again.given[wall]) == (2, 2, 2)
+    assert through(again, 5 * DAY + DAY // 2).given[wall] == 3

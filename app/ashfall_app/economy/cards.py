@@ -15,7 +15,6 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .cardlife.comes_round import not_yet
-from .cardlife.hurts import mended
 from .cardlife.odds import odds_now, parts
 from .changes import admitted, ends, shift
 from .fires import between_loads, taken_along
@@ -24,6 +23,7 @@ from .hands.by_share import by_share
 from .hands.days import credited
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
+from .nights.sheets import to_set
 from .limits.runs import spent_on
 from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, own_days, players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, taps
 from .state import CardState, Day, Economy, Finished, Trip
@@ -260,9 +260,9 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
 
 
 def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:
-    """What the economy has to tell the story before anything else moves: what a healed hurt ends, and a setting whose value isn't
+    """What the economy has to tell the story before anything else moves: what `to_set` has, and a setting whose value isn't
     offered now, which falls to the first that is. The card says so until the player changes it (EN39)."""
-    economy, healed = mended(town)
+    economy, healed = to_set(town)
     sets = list(healed)
     for card in town.plan.settable:
         state = state_of(economy, card.id)
