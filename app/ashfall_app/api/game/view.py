@@ -3,7 +3,7 @@ from .around import BillCard, Camp, Coming, Felt, Goal, NeedBar, Opened, Road, S
 from .base import At, Id, Wire, Words
 from .day.days import Day, DayBar, Mix, OrderRows, PartyChoice, RuleNeed
 from .next.rows import QueueRow
-from .picture import MapSheet, Person, Picture, Place, Sound
+from .picture import Down, MapSheet, Person, Picture, Place, Sound
 from .words import BookMarks, End, Ended, HomeLine, Line, Note, Scene, TalkLine
 from .questions import Changeable, Question
 from .work import Card
@@ -80,6 +80,8 @@ class View(Wire):
     picture: Picture | None
     """The town. Null: there is no drawing of it."""
     people: list[Person]
+    down: list[Down]
+    """Those off their feet now, the player with them."""
     places: list[Place]
     map: list[MapSheet]
     rim_top: list[Words]

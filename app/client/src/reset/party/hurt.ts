@@ -1,7 +1,15 @@
 // How long a hurt keeps somebody from a card (SC27): up from bed, and then the days until they can work a full one.
 import { span } from "../shell/clock";
-import type { ScreenContext } from "../shell/screen";
+import type { ScreenContext, View } from "../shell/screen";
 import type { Wire } from "../../api/reset";
+
+/** What the page says of somebody off their feet, wherever it says what they are doing now. Null: they are up. */
+export function hurtNow(ctx: ScreenContext, view: View, person: string): string | null {
+  const got = view.down.find((x) => x.person === person), now = ctx.now();
+  if (!got) return null;
+  if (got.bed_until === null) return ctx.word("hurt_open");
+  return got.bed_until > now ? ctx.word("hurt", { t: span(got.bed_until - now) }) : null;
+}
 
 /** Null for somebody whom no hurt keeps from it, and where nobody can say for how long. */
 export function hurtOf(ctx: ScreenContext, { hurts }: Pick<Wire["Party"], "hurts">, person: string): string | null {

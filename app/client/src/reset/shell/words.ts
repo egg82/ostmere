@@ -15,7 +15,7 @@ export const WORDS = [
   "coming_new", "coming_later", "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open", "rate_none", "wasted_here", "stores_more", "not_counted", "catching_up",
   "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "hands_busy", "hands_left", "laid_by", "no_answer", "try_again", "goes_on_here", "asked_by_many",
   "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody", "and_others", "and_others_one", "only_others", "only_others_one",
-  "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "full_day", "meals", "many/meals",
+  "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "hurt_open", "full_day", "meals", "many/meals",
   "save", "save_new", "copy_use", "copy_use_tip", "add", "undo", "share_evenly", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
   "makes_none", "your_day", "day_of", "day_of_crew", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
   "store_empty", "drain_fed", "drain_low", "drain_out", "drain_eating", "full", "retired", "retired_heir", "ran_out", "ran_out_all", "away_home", "picked_next", "picked_hours", "picked_row", "picked_gone", "stopped_edit", "stopped_add", "stopped_save", "heading/stores", "heading/people", "more", "less",
