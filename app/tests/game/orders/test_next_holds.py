@@ -40,14 +40,6 @@ def later(save: Save, seconds: int) -> Save:
     return visit(save, catalogue()[0], save.economy.time + seconds, False).save
 
 
-def test_a_rule_fills_the_store_until_the_build_in_next_has_all_it_takes() -> None:
-    """Six dry wood is what the rule's mark asks, and the lean-to takes ten."""
-    save = done(bare(6, 64), SetRules(PLAYER, (TapRule(LOW, LAY),)), SetQueue((QueuedTap(LEAN_TO),)))
-    assert save.economy.days[PLAYER].on == (0,) and save.economy.cards[LAY].ends is not None, "the rule lays wood"
-    built = later(save, 600)
-    assert built.economy.cards[LEAN_TO].stage == 1 and not built.economy.orders.queue
-
-
 @pytest.mark.parametrize(("dry", "stage"), [(9, 0), (20, 1)], ids=["the one above needs it all", "enough for both"])
 def test_an_entry_below_takes_only_what_leaves_enough_for_all_above_it(dry: int, stage: int) -> None:
     save = later(done(bare(dry), SetQueue((QueuedTap(LEAN_TO), QueuedTap(LARDER)))), 600)

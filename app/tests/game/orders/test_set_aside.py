@@ -118,7 +118,7 @@ def never(*_: object) -> None:
 def test_a_town_settled_before_is_reused_to_the_same_end(waiting: Save, made: Catalogue, monkeypatch: pytest.MonkeyPatch) -> None:
     def walked() -> Save:
         save = waiting
-        for _ in range(4):
+        for _ in range(8):
             save = on(save, made, HOUR // 2)
         return save
 
