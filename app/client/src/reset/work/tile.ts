@@ -10,8 +10,8 @@ import { counted, lasting, span } from "../shell/clock";
 import { reasons } from "../shell/refusal";
 import { keptNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
-import { atHour, type Card, endsOf, fullOf, handsOn, held, lies, runOf, shortBy, whenText, worked } from "./facts";
-import { everyDay, waits } from "./every/day";
+import { atHour, type Card, endsOf, fullOf, handsOn, held, lies, runOf, shortBy, stepLeft, whenText, worked } from "./facts";
+import { cantStart, everyDay } from "./every/day";
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
@@ -23,10 +23,10 @@ const MOST_ASKED = 4;
  *  first. `next`: a tap puts it in Next. */
 export function statesOf(view: View, card: Card, can: boolean, next: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
   if (everyDay(card)) {
-    const unready = waits(view, card), taken = !unready && held(view, card);
+    const unready = cantStart(view, card), taken = !unready && held(view, card);
     return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready && !taken && !lies(card), busy: taken && !next, unready };
   }
-  const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, taken = flat && held(view, card);
+  const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, taken = flat && !cantStart(view, card) && held(view, card);
   return { running, ready: can, busy: taken && !next, unready: flat && !taken };
 }
 
@@ -151,7 +151,8 @@ export const fullFor = (ctx: ScreenContext, card: Card, made: Made): boolean => 
 
 /** The end of the step that the hands are on, else what the next tap takes, else what is left of it: the time alone (SC23). */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
-  if (card.step_ends_at !== null) return counted(card.step_ends_at - ctx.now());
+  const step = stepLeft(ctx, card);
+  if (step !== null) return step;
   if (card.tap_takes !== null) return lasting(card.tap_takes);
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
   if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;

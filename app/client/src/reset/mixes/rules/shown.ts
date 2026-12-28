@@ -1,5 +1,6 @@
 // What each row of the list is shown (SC75): the rows in order, and what each says and why it is or isn't on.
 import type { Wire } from "../../../api/reset";
+import { waitingIn } from "../../queue/entries";
 import { stoppedSaid } from "../says";
 import { heldAt, itemsHeld, itemsStored } from "../../shell/amounts";
 import { partOpen } from "../../shell/parts";
@@ -28,8 +29,7 @@ function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
   if (day.job === null || day.rule_on !== null || (own && onRun(view))) return null;
   const rule = day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
   if (!own) return rule ?? "otherwise";
-  const others = view.queued_on === null || view.queued.length > 1;
-  return rule ?? (view.queued_can && others ? "next" : "otherwise");
+  return rule ?? (view.queued_can && waitingIn(view) > 0 ? "next" : "otherwise");
 }
 
 const after = (ctx: ScreenContext, { view, day }: Shown): string => afterJob(ctx, view, day);

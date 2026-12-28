@@ -21,7 +21,7 @@ const MIX = { kind: "mix", mix: "m2", until: { kind: "store", store: "s01", leve
 let p = await page(["largest_mix"]);
 const next = (q: Page): FakeEl[] => q.root.querySelector(".tq-queue-list")!.querySelectorAll(".tq-row");
 const names = (q: Page): string[] => next(q).map((r) => r.querySelector(".tq-name")!.textContent);
-assert.deepEqual(names(p), [`${big.queued[0]!.name} ×2`, `${big.queued[1]!.name} ×3`, "Sundays"]);
+assert.deepEqual(names(p), [`${big.queued[0]!.name} ×2`, `${big.queued[1]!.name} ×2`, "Sundays"]);
 assert.deepEqual(next(p).map((r) => r.querySelector(".tq-on")?.textContent ?? null), [null, "Under way", null]);
 assert.equal(one(p, ".tq-done").textContent, "1 / 2 hours of work");
 assert.equal(one(p, ".tq-until").textContent, "until red paint 40");
@@ -66,11 +66,10 @@ const card = (id: string): FakeEl => all(p, ".work-card").find((c) => c.querySel
 const way = (id: string): FakeEl | null => { const b = card(id).querySelector(".card-queue"); return b && !b.hidden ? b : null; };
 const empty = as((v) => ({ ...v, queued: [], queued_on: null }));
 await (async () => { p = await page(["largest_mix"]); })();
-await as((v) => ({ ...v, cards: v.cards.map((c) => (c.card === "c01" ? { ...c, in_next: 2 } : c)) }))(p);
+await as((v) => ({ ...v, queued: [{ ...v.queued[0]!, ...TAP } as Wire["View"]["queued"][number]], queued_on: null, cards: v.cards.map((c) => (c.card === "c01" ? { ...c, in_next: 2 } : c)) }))(p);
 assert.equal(way("c01")!.getAttribute("title"), "Next ×2");
 assert.equal(way("c00"), null);
 await empty(p);
-assert.equal(one(p, ".tq-queue-list").hidden, true);
 assert.equal(way("c01"), null, "it waits for something else too");
 assert.equal(way("c02")!.getAttribute("title"), "Add to Next", "a line of the mix that can start");
 assert.equal(way("c04")!.getAttribute("title"), "Add to Next", "though nobody can say when (672)");

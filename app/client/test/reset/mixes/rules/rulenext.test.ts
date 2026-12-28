@@ -16,7 +16,7 @@ const next = (p: Page): FakeEl => p.root.querySelector(".rule-next")!;
 let p = await up([MIX, OTHER]);
 assert.deepEqual(order(p), ["rule", "next", "rule"]);
 const head = next(p).querySelector(".tq-line")!;
-assert.deepEqual([head.querySelector("b")!.textContent, head.querySelector(".tq-n")!.textContent], ["Next", "3"]);
+assert.deepEqual([head.querySelector("b")!.textContent, head.querySelector(".tq-n")!.textContent], ["Next", "5"]);
 assert.equal(onScreen(next(p).querySelector(".tq-body")!), false);
 
 press(head);

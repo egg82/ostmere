@@ -100,6 +100,12 @@ def waits_its_turn(town: Town, card: Card) -> bool:
     return busy_with(town) is not None and not cuts_in(town, card)
 
 
+def takes_now(town: Town, card: Card) -> bool:
+    """A tap of it takes the hands now from another card that has them, a rule's round too."""
+    has = busy_with(town) or ruled_round(town.economy)
+    return has is not None and has != card.id and not waits_its_turn(town, card)
+
+
 def add_first(queue: tuple[Queued, ...], entry: QueuedTap | QueuedRun) -> tuple[Queued, ...]:
     return (_one_more(queue[0], entry), *queue[1:]) if queue and _joins(queue[0], entry) else (entry, *queue)
 
