@@ -1,10 +1,11 @@
 """The second at which a change of the jobs that is known to come first changes what moves a store (953): a rule's mark reached, a
 round in hand over with Next or a rule behind it, a job with no room left, a load laid. Each is the engine's own second, and who
-has the hands after it is what the engine's own steps give."""
+has the hands after it is what the engine's own steps give. And the next second at which a need that slows everybody comes or goes."""
 from collections.abc import Iterable
 from dataclasses import replace
 
 from ....design.ids import PLAYER
+from ....design.parts.town_needs import FiresOut, StoreEmpty
 from ....economy.cards import paces
 from ....economy.hands.called import begins
 from ....economy.hands.line_runs import bar_now, barless, begin_turns, left, length, rate_of, running, untapped
@@ -14,7 +15,9 @@ from ....economy.hands.until import done_turns
 from ....economy.limits.rooms import has_room
 from ....economy.limits import rule_lines
 from ....economy.loads.laying import can_lay, lay_turns, price
-from ....economy.loads.lying import by_load, lies
+from ....economy.loads.lying import by_load, count_of, lies
+from ....economy.needs.pool import pool_turns, rested_at
+from ....economy.needs.town import fires_out, handed, on, turns, worked_out
 from ....economy.settling import notch
 from ....economy.settling.free import start_turns
 from ....economy.settling.instant import Instant
@@ -37,7 +40,55 @@ def turning(at: Instant) -> dict[StoreId, int]:
                 continue
             for store, _ in (*work.takes, *work.makes):
                 out[store] = min(when, out.get(store, when))
+    if (when := min((t for t in _needs(at) if t is not None), default=None)) is not None:
+        worked = {str(card) for cards in at.table.each.values() for card in cards}
+        for line in at.table.lines:
+            if line.source in worked:
+                out[line.store] = min(when, out.get(line.store, when))
     return out
+
+
+def _needs(at: Instant) -> Iterable[int | None]:
+    """When a need that slows everybody comes or goes, at the rates of now (EN56): worked out, hunger, or a fire with nothing to burn."""
+    town = at.town
+    if not handed(town):
+        return
+    felt, marks = {need.id for need, _ in on(town)}, dict(turns(town))
+    for (need, brought), gone in zip(worked_out(town), pool_turns(at), strict=True):
+        back = rested_at(at, need, brought)
+        yield back if need.id in felt else gone if back is None else None
+    for need in town.plan.catalogue.town_needs:
+        for entry in need.on:
+            if not town.facts.holds(entry.when):
+                continue
+            match entry.brought:
+                case StoreEmpty(store):
+                    yield _second(at, store, marks.get(store, 1))
+                case FiresOut(count, of) if fires_out(at.table, of) < count:
+                    yield from (_burnt(at, line.store) for line in at.table.lines if line.source in of and line.want < 0 and line.gets)
+                case _:
+                    pass
+
+
+def _burnt(at: Instant, store: StoreId) -> int | None:
+    """When a fire that burns of the store has nothing: as it is at nothing, or with nothing there as the loads that bring to it end."""
+    if amount_in(at.town.economy, store):
+        return _second(at, store, 1)
+    ends = [_load_end(at, CardId(line.source)) for line in at.table.lines if line.store == store and line.gets > 0]
+    known = [end for end in ends if end is not None]
+    return max(known) if known and len(known) == len(ends) else None
+
+
+def _load_end(at: Instant, name: CardId) -> int | None:
+    """When the load that lies on the job ends and no rule can lay the next."""
+    town = at.town
+    card = town.plan.catalogue.cards.get(name)
+    if card is None or not by_load(card):
+        return None
+    ruled = any(isinstance(rule, TapRule) and rule.card == name for rule in town.economy.days.get(PLAYER, Day(None)).rules)
+    if ruled and can_lay(_there(town, count_of(card), 0), card):
+        return None
+    return reaches(at.table.rates.get(count_of(card), NONE), town.economy.time, -lies(town.economy.stores, card))
 
 
 def _second(at: Instant, store: StoreId, mark: int) -> int | None:

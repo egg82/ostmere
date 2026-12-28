@@ -120,7 +120,7 @@ def lost_share(d: Desk, store: StoreId) -> Fraction:
 
 
 def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
-    """The second at which what moves the store now is known to end, or to change with the jobs. None: nothing says it does."""
+    """The second at which what moves the store now is known to end, or to change with the jobs or a need. None: nothing says it does."""
     if (found := d.turning.get(id(at))) is None:
         found = d.turning[id(at)] = at, turning(at)
     ends = (known_end(d, at, (line for line in at.table.lines if line.store == store)), found[1].get(store))
@@ -155,14 +155,14 @@ def before(ends: int | None, when: int | None) -> int | None:
 def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction, total: Fraction,
            load: int) -> tuple[int | None, int | None]:
     """When it is full and when it is at nothing. `total` has the day's share of the loads in it, and is the way the store goes. One that
-    is taken of in loads goes by them (707): a cart leaves as each dawn ends."""
+    is taken of in loads goes by them (707): a cart leaves as each dawn ends. A taker that can't work takes nothing."""
     now = d.save.economy.time
     over = top is not None and there > top
     if load or over:
         past = rate if over else Fraction(0)
         if top is not None and there >= top:   # it is made again as soon as there is room
-            rate = sum((line.want for line in d.at.table.lines   # a build takes only what a full store has no room for
-                        if line.store == store and (line.source, store) not in d.at.table.piles), Fraction(0))
+            rate = sum((line.want if line.want > 0 else line.gets for line in d.at.table.lines
+                        if line.store == store and (line.source, store) not in d.at.table.piles), Fraction(0))   # a build takes only the rest
         fills, empties = by_loads(rate, now, there, top, floor(d.at.town, store), load, d.save.economy.dusk + NIGHTFALL, past)
         if total <= 0:
             return None, empties
