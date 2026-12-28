@@ -12,6 +12,7 @@ from ...design.ids import CrewId, PersonId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..plan import NIGHTFALL
+from ..settling.once import once
 from ..stages import under_way
 from ..state import CardState, Economy
 from ..stores import Town, acts
@@ -19,7 +20,6 @@ from .on_crew import Crews
 
 DAY = 2 * NIGHTFALL
 _SHORT: Same[Mapping[CardId, Effect]] = Same()
-_RESTING: Same[frozenset[PersonId]] = Same(alike=lambda was, now: was[0] is now[0] and was[1] is now[1])
 
 
 def short(catalogue: Catalogue) -> Mapping[CardId, Effect]:
@@ -63,12 +63,9 @@ def begun(town: Town, card: Card, started: Economy) -> Economy:
                    tallies={**started.tallies, _tally(card.id, crew): ends})
 
 
+@once
 def resting(town: Town) -> frozenset[PersonId]:
-    """Whoever has their crew's day off now. Kept for the town: it is asked of each person in it, and the crews take working out."""
-    return _RESTING.of((town, town.facts.stands), lambda: _resting(town))
-
-
-def _resting(town: Town) -> frozenset[PersonId]:
+    """Whoever has their crew's day off now."""
     out = set[PersonId]()
     for name in short(town.plan.catalogue):
         state = town.economy.cards.get(name)
