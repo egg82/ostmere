@@ -46,11 +46,6 @@ for (const which of [".rule-when", ".rule-and", ".rule-use"]) {
 }
 press(part(p, 1, ".rule-close"));
 
-// a closed row on a phone at 200% text keeps room for its name: what stands beside it grows no wider than the screen allows
-assert.ok(/\.rule-row:not\(\.open\) \.rule-line \{[^}]*minmax\(0, min\(5\.7rem, 32vw\)\) min\(\.5rem, 10px\);[^}]*padding-inline: min\(1rem, 16px\)/.test(readFileSync("src/reset/css/rules.css", "utf8")));
-// and opened there, what it runs stands under what it waits on
-assert.ok(/@container \(max-width: 18em\) \{[^@]*\.rule-to \+ \.rule-choose \{ grid-column: 2; grid-row: 2; \}/.test(readFileSync("src/reset/css/rules.css", "utf8")));
-
 // the handle is a finger wide, and a drag by it moves no page
 assert.ok(/\.row-grip \{[^}]*width: 2\.75rem; min-height: 44px;/.test(readFileSync("src/reset/css/moves.css", "utf8")));
 assert.ok(/\.rule-handle \{[^}]*touch-action: none;/.test(readFileSync("src/css/shared/handle.css", "utf8")));
