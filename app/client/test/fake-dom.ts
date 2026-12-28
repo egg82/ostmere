@@ -3,7 +3,7 @@
 // classes, [attr] and [attr="v"], descendant and child combinators, selector lists). Layout is whatever a test sets
 // with `rect`. Installed on globalThis by `install()`.
 
-import { compile, hasClass, matches } from "./fake-dom-select";
+import { compile, hasClass, matches, textWalk } from "./fake-dom-select";
 
 type Listener = (e: FakeEvent) => void;
 
@@ -235,6 +235,7 @@ class FakeDocument {
   /** A page of a test gone by must not answer this one's events. */
   forget(): void { this.on.clear(); }
   createElement(tag: string): FakeEl { return new FakeEl(tag); }
+  createTreeWalker(root: FakeEl): { nextNode(): unknown } { return textWalk(root); }
   createElementNS(_ns: string, tag: string): FakeEl { return new FakeEl(tag); }
   addEventListener(type: string, f: Listener, opts?: boolean | { capture?: boolean }): void {
     const capture = typeof opts === "object" ? opts.capture === true : opts === true;
@@ -284,7 +285,7 @@ export function install(): void {
     setInterval: () => 0, clearInterval: () => undefined,   // nothing ticks unless a test says so
     scrollY: 0, scrollTo: (_x: number, y: number) => { win.scrollY = y; },
     getComputedStyle: (n: FakeEl) => ({ overflowY: n.style["overflowY"] ?? "" }) };
-  Object.assign(globalThis, { document: fakeDocument, sessionStorage, location, history, window: win, Event: FakeEvent });   // a part's own events (dom.acted) go through the fake tree
+  Object.assign(globalThis, { document: fakeDocument, sessionStorage, location, history, window: win, Event: FakeEvent, NodeFilter: { SHOW_TEXT: 4 } });   // a part's own events (dom.acted) go through the fake tree
 }
 
 /** A pointer event of `type` at (x, y), from pointer 1. */

@@ -61,3 +61,12 @@ export function matches(n: FakeEl, chains: Chain[], scope?: FakeEl): boolean {
   for (const chain of chains) if (along(n, chain, chain.length - 1, scope)) return true;
   return false;
 }
+
+/** A tree walker of the text nodes, in the page's order, which is all a part asks one for: each with its words and its element. */
+export function textWalk(root: FakeEl): { nextNode(): { data: string; parentElement: FakeEl } | null } {
+  const under = (n: FakeEl): { data: string; parentElement: FakeEl }[] =>
+    n.childNodes.flatMap((k) => (typeof k === "string" ? [{ data: k, parentElement: n }] : under(k)));
+  const all = under(root);
+  let at = 0;
+  return { nextNode: () => all[at++] ?? null };
+}
