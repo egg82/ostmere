@@ -212,6 +212,9 @@ class Day(Wire):
     """The position in `rules`, from 0, of the one that sets what runs now. Null: none does."""
     holding: list[int]
     """The positions in `rules`, from 0, of those that hold now, whatever they run."""
+    beside: list[int] = []
+    """The positions in `rules`, from 0, of those that hold and whose background job, which takes no hands, is running by them: `rule_on`
+    is said of them too. One whose job can't start (its store is full, or what it takes is short) isn't among them."""
     and_waits: list[int]
     """The positions in `rules`, from 0, of those that wait for their `and_when` alone. Any other that doesn't hold waits for its `when`."""
     full: list[Waste]

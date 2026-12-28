@@ -45,6 +45,7 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
   const { view, day } = seen, then = turn(seen);
   if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
   if (day.rule_on === n) return noMixOn(day) ? "" : ctx.word("rule_on");
+  if (day.beside.includes(n)) return ctx.word("rule_on");   // its background job runs by it, and another may have the hands
   if (day.passed.includes(n)) return ctx.word("rule_passed");
   // behind a rule that has the hands, otherwise waits whether or not Next goes before it
   if (then === n || (rule.when?.kind === "otherwise" && (then === "otherwise" || ruleAhead(day) !== null))) return after(ctx, seen);

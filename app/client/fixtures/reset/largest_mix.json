@@ -2716,6 +2716,7 @@
     "passed": [],
     "rule_on": 0,
     "holding": [],
+    "beside": [],
     "and_waits": [],
     "full": [
      {
@@ -2751,6 +2752,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "beside": [],
     "and_waits": [],
     "full": [],
     "may_add": []
@@ -2778,6 +2780,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "beside": [],
     "and_waits": [],
     "full": [],
     "may_add": []
@@ -2805,6 +2808,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "beside": [],
     "and_waits": [],
     "full": [],
     "may_add": []
