@@ -25,6 +25,8 @@ POST_EATS = (EffectId("ii-4/r_post_eats"), EffectId("ii-4/r_post_eats_walkers"))
 FIRST_NIGHT, NIGHTS, A_NIGHT, WENT_OUT, CART = "post:first", "post:nights", "post:night", "post:out", "post:cart"
 """Tallies: the night between the hold and the news has burned; the nights since the news; what the last one took, in engine units; one of
 them was short; and the dusk of the last day that a cart left on."""
+LENT = "post:lent:"
+"""A tally by rate: what its take of nights got out of its store, in engine units, to go back as the rate ends."""
 MOST = 4
 """What `nights_left` never goes over, and the nights after the news that `post_dry` is about (EN117)."""
 
@@ -143,6 +145,28 @@ def in_post_meals(town: Town, effect: Effect) -> Effect:
     eaten = [rate for rate in map(town.plan.catalogue.effects.__getitem__, POST_EATS) if acts(town, rate)]
     night = sum((rate.amount for rate in eaten if isinstance(rate.amount, Fraction)), NONE)
     return replace(effect, unit=None, amount=effect.amount * night)
+
+
+def noted_taken(town: Town, effect: Effect, after: Economy) -> Economy:
+    """`after` with what a take of nights got, against `town` before it. A store that held less gave what it held."""
+    if effect.unit != NIGHTS_OF_MEALS:
+        return after
+    (store,) = town_stores(effect)
+    got = amount_in(town.economy, store) - amount_in(after, store)
+    return replace(after, tallies={**after.tallies, LENT + effect.id: got}) if got else after
+
+
+def given_back(town: Town) -> Economy:
+    """What such a take got, back in its store as the rate ends, as far as there is room for it."""
+    economy = town.economy
+    for effect in town.plan.at_once:
+        now = replace(town, economy=economy)
+        if (name := LENT + effect.id) not in economy.tallies or acts(now, effect):
+            continue
+        (store,) = town_stores(effect)
+        economy = shift(now, store, min(economy.tallies[name], held(now, store).room))
+        economy = replace(economy, tallies={n: v for n, v in economy.tallies.items() if n != name})
+    return economy
 
 
 def on_the_fire(rate: Effect) -> bool:

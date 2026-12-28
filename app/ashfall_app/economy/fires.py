@@ -20,7 +20,7 @@ from .changes import admitted, held, shift, unlaid
 from .food import STRIPS, is_food, stewed
 from .limits.kinds import off_loads, starts
 from .nights.bound import hauled, lifted as stones_up, lit
-from .nights.post import in_post_meals, sent_fuel
+from .nights.post import given_back, in_post_meals, noted_taken, sent_fuel
 from .plan import town_stores
 from .settling.signs import signed
 from .shares import WHOLE
@@ -42,9 +42,9 @@ def fired(town: Town) -> Economy:
     town = replace(town, economy=sent_fuel(town))
     for effect in town.plan.at_once:
         if effect.id not in town.economy.spent and acts(town, effect):
-            town = _by(town, effect)
-            economy = town.economy
+            economy = noted_taken(town, effect, _by(town, effect).economy)
             town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))
+    town = replace(town, economy=given_back(town))
     for effect in town.plan.owed_anew:
         if effect.id in town.economy.spent and not acts(town, effect):
             spent = {e: n for e, n in town.economy.spent.items() if e != effect.id}
