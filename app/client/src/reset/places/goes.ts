@@ -2,7 +2,7 @@
 // move back, why somebody can't be moved, and their pin.
 import { el, only, setText } from "../../ui/dom";
 import { bentSaid, drawBent, savedParts } from "../mixes/bent";
-import { firstTown, newTown } from "../mixes/editor/town";
+import { newTown } from "../mixes/editor/town";
 import type { Action } from "../shell/actions";
 import { partOpen } from "../shell/parts";
 import { held } from "../shell/focus";
@@ -107,12 +107,12 @@ export class Places {
     keep?.(this.list);
   }
 
-  /** What differs for them of the jobs at the place `to`: a new town mix starts on the open work, as the first one does. */
+  /** What differs for them of the jobs at the place `to`. A new town mix has no jobs yet, and nor has a mix of theirs that isn't made. */
   private bentAt(view: View, p: Person, day: Day | undefined, own: boolean, to: string): string[] {
-    if (to === "new_town_mix") return bentSaid(this.ctx, view, p, firstTown(view)!.owner, []);
+    if (to === "new_town_mix") return [];
     const at = to === "own_mix" ? day! : view.days.find((d) => d.owner === to);
     const mix = to !== "own_mix" || own ? at?.running ?? at?.active : at?.active ?? at?.own_mix;
-    return bentSaid(this.ctx, view, p, at?.owner ?? to, savedParts(view, mix));
+    return to === "own_mix" && mix == null ? [] : bentSaid(this.ctx, view, p, at?.owner ?? to, savedParts(view, mix));
   }
 
   /** The mix of theirs, or with none yet the editor on a new one: left without saving, nobody has moved. */
