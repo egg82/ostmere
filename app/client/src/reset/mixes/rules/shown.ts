@@ -13,6 +13,7 @@ import { capOf, goesAt, ruleMarks, untouched } from "./level";
 import type { RuleShown, Thing } from "./row";
 import { andGroups, useGroups, useId, waitGroups, waitId } from "./rulechoices";
 import { onStore, type Draft, type Rule, type Slot, type StoreRule } from "./ruleset";
+import { dayHurt } from "../../party/hurt";
 
 /** The row of a rule that isn't in the list yet, and of otherwise where no rule says it: its mix, or the way to a first one. */
 export const DRAFT = -1;
@@ -68,8 +69,8 @@ function claimedSaid(ctx: ScreenContext, day: Wire["Day"]): string {
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
   if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
-  if (day.rule_on === n) return !noMixOn(day) ? onSaid(ctx, view, rule) : day.mix_has === 0 && day.crew_has === null ? claimedSaid(ctx, day) : "";
-  if (day.background_on.includes(n)) return onSaid(ctx, view, rule);   // its background job runs by it, and another may have the hands
+  if (day.rule_on === n) return !noMixOn(day) ? onSaid(ctx, seen, rule) : day.mix_has === 0 && day.crew_has === null ? claimedSaid(ctx, day) : "";
+  if (day.background_on.includes(n)) return onSaid(ctx, seen, rule);   // its background job runs by it, and another may have the hands
   if (day.passed.includes(n)) return cantRun(ctx, view, rule);
   // behind a rule that has the hands, otherwise waits whether or not Next goes before it
   if (rule.when?.kind === "otherwise" && (then === "otherwise" || ruleAhead(day) !== null)) return after(ctx, seen);
@@ -91,7 +92,8 @@ function holds(ctx: ScreenContext, view: View, when: StoreRule): string | null {
 }
 
 /** Of a rule that is on: from what its store holds to the mark where it lets go, by the first store it waits on (1033). */
-function onSaid(ctx: ScreenContext, view: View, rule: Draft): string {
+function onSaid(ctx: ScreenContext, { view, day }: Shown, rule: Draft): string {
+  if (dayHurt(ctx, view, day)) return "";
   const when = [rule.when, rule.and_when].find(onStore), n = when ? holds(ctx, view, when) : null;
   const until = when ? goesAt(when, capOf(view, when.store)) : null;
   return n === null || until === null ? ctx.word("rule_on") : ctx.word("rule_on_at", { n, until });
@@ -141,10 +143,11 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
   const follows = (slot: Slot, w: Rule["when"] | null | undefined): boolean => !!and_when && onStore(w) && !set(slot) && untouched(w, capOf(view, w.store));
   // what is for otherwise runs only while no job of the player's, and no mix of their queue's, has the day
   // with nothing set in it, a town mix that somebody is on still runs: whatever is open
+  const down = dayHurt(ctx, view, day);
   const townsOwn = day.kind === "town_mix" || townMixOf(view, day) !== undefined;
-  const rest = (rule.kind !== null || townsOwn) && day.rule_on === null && day.job === null && !noMixOn(day) && day.running === day.active;
+  const rest = (rule.kind !== null || townsOwn) && day.rule_on === null && day.job === null && !noMixOn(day) && day.running === day.active && !down;
   const stopped = rule.kind === "mix" ? stoppedSaid(ctx, view.mixes.find((m) => m.mix === rule.mix)) : "";
-  const on = id === FALLBACK ? rest && !stopped : n >= 0 && day.rule_on === n && !noMixOn(day);   // the server runs no rule of a stopped mix
+  const on = id === FALLBACK ? rest && !stopped : n >= 0 && day.rule_on === n && !noMixOn(day) && !down;   // the server runs no rule of a stopped mix
   return {
     rule, number, marks: (on: StoreRule) => ruleMarks(ctx, on),
     thing: when ? thingOf(ctx, view, when) : { name: "", store: null },

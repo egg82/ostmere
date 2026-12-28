@@ -14,6 +14,7 @@ import { afterRule, ruleAhead } from "../../queue/entries";
 import { offers, ofTown } from "../shares";
 import { jobsSaid } from "./jobs";
 import { personOf, placeList, placesOf } from "./places";
+import { dayHurt } from "../../party/hurt";
 
 type Mix = View["mixes"][number];
 
@@ -52,7 +53,7 @@ export function sayRuled(node: HTMLElement, by: Ruled): void {
 }
 
 /** The first row while a rule runs a job, which is no mix to pick. A press opens the rule. A mix that a rule runs says so in its own row. */
-function ruleRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; draw(by: Ruled): void } {
+function ruleRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; draw(by: Ruled, down: boolean): void } {
   const node = el("li", "tq-row on"), pick = el("button", "tq-pick"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note");
   const tick = el("i");
   pick.type = "button";
@@ -61,7 +62,7 @@ function ruleRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; dr
   pick.append(tick, words);
   node.append(pick);
   pick.addEventListener("click", press);
-  return { node, draw: (by) => { sayRuled(name, by); setText(note, ctx.word("rule_on")); } };
+  return { node, draw: (by, down) => { sayRuled(name, by); setText(note, down ? "" : ctx.word("rule_on")); } };
 }
 
 /** The town's work, for a person in town: a press takes their mix off (SC41). */
@@ -175,7 +176,7 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
       const mixes = mixesFor(next, day, drafts, had);
       const focused = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
       const by = day && day.job !== null ? ruled(ctx, next, day) : null;
-      if (by) { at = by.at; top.draw(by); }
+      if (by) { at = by.at; top.draw(by, dayHurt(ctx, next, day!)); }
       rows = keyed<Mix | null, Row | typeof top>(list, by ? [null, ...mixes] : mixes, (m) => m?.mix ?? "", rows, (m) => (m ? row(ctx, drafts, hooks) : top)) as Map<string, Row>;
       for (const m of mixes) rows.get(m.mix)!.draw(m, next, whose, who);
       places(next, who, there);   // over the rest
@@ -213,7 +214,8 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       const day = view.days.find((d) => d.owner === owner);
       const runs = day?.running === id, chosen = day?.active === id;
       const stopped = stoppedSaid(ctx, mix), held = day !== undefined && holding(view, day) !== null && (day.running ?? day.active) === id, off = runs && noMixOn(day);
-      node.classList.toggle("on", runs && !held && !off && !stopped);
+      const down = day !== undefined && dayHurt(ctx, view, day);
+      node.classList.toggle("on", runs && !held && !off && !stopped && !down);
       node.classList.toggle("stopped", stopped !== "");
       setText(why, stopped);
       why.hidden = stopped === "";
@@ -225,7 +227,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       side.classList.toggle("glow", mix.retired !== null);
       const rule = ruleAhead(day), behind = chosen && !runs && day !== undefined && rule !== null;   // a rule runs another mix
       const notes = [
-        ...(stopped ? [] : held ? [afterJob(ctx, view, day), ...(runs && rule === null ? byRule(ctx, day) : [])] : runs && !off ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
+        ...(stopped ? [] : held ? [afterJob(ctx, view, day), ...(runs && rule === null ? byRule(ctx, day) : [])] : runs && !off && !down ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
         ...(behind ? (stopped || held ? [] : [afterRule(ctx, rule)]) : chosen && !runs && day?.running ? [ctx.word("rule_else")] : []),
         ...(drafts.has(id) ? [ctx.word("draft")] : []),
         ...view.days.filter((d) => d.owner !== owner && d.active === id).map((d) => d.name),
