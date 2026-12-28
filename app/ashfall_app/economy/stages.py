@@ -63,6 +63,11 @@ def own_days(card: Card, facts: Facts) -> Fraction:
     return (first(card.inputs, facts.holds) or {}).get(OWN_DAYS, Fraction(0))
 
 
+def passes_in(card: Card, facts: Facts) -> int:
+    """Seconds of a stage that passes by itself."""
+    return int((card.work(facts.holds) or 0) * 3_600)
+
+
 def players_start(card: Card) -> bool:
     """A job with stages that anyone may do, or any of whose stages takes something from the stores. Only the player starts one, whoever
     does it, and once for all its stages (SC81)."""
