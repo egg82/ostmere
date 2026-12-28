@@ -1,6 +1,6 @@
 // What each row of the list is shown (SC75): the rows in order, and what each says and why it is or isn't on.
 import type { Wire } from "../../../api/reset";
-import { waitingIn } from "../../queue/entries";
+import { ruleAhead, waitingIn } from "../../queue/entries";
 import { stoppedSaid } from "../says";
 import { heldAt, itemsHeld, itemsStored, small } from "../../shell/amounts";
 import { partOpen } from "../../shell/parts";
@@ -25,14 +25,14 @@ export interface Entry { rule: Draft; id: number; n: number; number: string }
 /** A rule takes over from a run at once, so nothing comes "after" one. */
 const onRun = ({ queued, queued_on }: View): boolean => queued_on !== null && queued[queued_on]?.kind === "run";
 
-/** While a job has the day's hands, what runs once it is done: a rule's place, Next, or otherwise. */
+/** While a job or a rule has the day's hands, what runs once it is done: a rule's place, Next, or otherwise. */
 function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
   // Next, and a run of it, are the player's alone
-  const own = day.owner === view.days[0]?.owner;
-  if (day.job === null && !(own && hoursOn(view)) || day.rule_on !== null || (own && onRun(view))) return null;
-  const rule = day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
-  if (!own) return rule ?? "otherwise";
-  return rule ?? (view.queued_can && waitingIn(view) > 0 ? "next" : "otherwise");
+  const own = day.owner === view.days[0]?.owner, ruled = ruleAhead(day) !== null;
+  if (!ruled && (day.rule_on !== null || day.job === null && !(own && hoursOn(view)) || (own && onRun(view)))) return null;
+  const rule = ruled ? undefined : day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
+  if (rule !== undefined) return rule;
+  return own && view.queued_can && waitingIn(view) > 0 ? "next" : "otherwise";
 }
 
 const after = (ctx: ScreenContext, { view, day }: Shown): string => afterJob(ctx, view, day);
@@ -46,7 +46,8 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
   if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
   if (day.rule_on === n) return noMixOn(day) ? "" : ctx.word("rule_on");
   if (day.passed.includes(n)) return ctx.word("rule_passed");
-  if (then === n || (then === "otherwise" && rule.when?.kind === "otherwise")) return after(ctx, seen);
+  // behind a rule that has the hands, otherwise waits whether or not Next goes before it
+  if (then === n || (rule.when?.kind === "otherwise" && (then === "otherwise" || ruleAhead(day) !== null))) return after(ctx, seen);
   if (day.holding.includes(n)) {
     const ahead = typeof then === "number" ? then : day.rule_on;
     return ahead !== null && ahead < n ? ctx.word("rule_behind", { n: String(ahead + 1) }) : "";
@@ -105,7 +106,7 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
     also: and_when ? thingOf(ctx, view, and_when) : null,
     follows: { when: follows("when", when), and_when: follows("and_when", and_when) },
     runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : rule.kind === "mix" ? view.mixes.find((m) => m.mix === rule.mix)?.name ?? "" : "",
-    why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id !== FALLBACK ? reason(ctx, seen, rule, n) : stopped ? "" : rest ? ctx.word("rule_on") : turn(seen) === "otherwise" ? after(ctx, seen) : "",
+    why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id !== FALLBACK ? reason(ctx, seen, rule, n) : stopped ? "" : rest ? ctx.word("rule_on") : turn(seen) === "otherwise" || ruleAhead(day) !== null ? after(ctx, seen) : "",
     stopped: stopped || (day.kind === "town_mix" && rule.kind === null && id === FALLBACK ? ctx.word("town_open") : ""),
     on,
     passed: day.passed.includes(n) || day.jobs_over.includes(n),
