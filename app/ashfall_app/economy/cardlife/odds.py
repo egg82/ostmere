@@ -148,7 +148,8 @@ def _points(town: Town, card: Card, party: tuple[PersonId, ...], rates: list[Eff
     """What goes onto the good outcome from all the others, or off it onto them where it is below none."""
     read = {name for o in card.outcomes for case in o.odds for name in reads(case.when)}
     marked = len(_marked(town, party, read))
-    by = {CardTarget(card.id), SkillTarget(first(card.skill, town.facts.holds))}
+    skill = first(card.skill, town.facts.holds)
+    by = {CardTarget(card.id), *([SkillTarget(skill)] if skill else [])}
     out = Fraction(0)
     for effect in rates:
         if WORST not in effect.reaches and isinstance(effect.amount, Fraction):
