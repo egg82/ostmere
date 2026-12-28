@@ -102,7 +102,7 @@ Serves: `v-5/offers.jsonl`, `o_final`; its text is the longest of any card and i
 
 ## The goal, the season and the stores
 
-**SC44.** One goal line is always on screen. On a phone it scrolls away with the head, as today, and is back at the top of the page. It is the first that holds from the latest stretch that has any, and it opens in full on a tap if it doesn't fit. A phone shows about the first 50 letters, so the job and its count stand first and the reason after them. Where it leads somewhere (format.md, `leads`), a tap on it goes there, and it has an arrow. One that leads nowhere has none, and a tap only opens it.
+**SC44.** One goal line is always on screen. On a phone it scrolls away with the head, as today, and is back at the top of the page. It is the first that holds from the latest stretch that has any, and it is always there whole, at every size of text: it takes a second row, or more, where it needs them. The job and its count stand first and the reason after them. Where it leads somewhere (format.md, `leads`), a tap on it goes there, and it has an arrow. One that leads nowhere has none and is no button.
 Serves: format.md, the slots table (`goal`); #945. Carried by: `ui/story/aim.ts`. Checked by: the page against the reader's goal on one saved play.
 
 **SC45.** The season has a card in the head: its name, what it changes, and, from the sign on, what comes next and the days left at most. When nothing is counting it says so.
