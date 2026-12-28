@@ -1,4 +1,4 @@
-"""When a need is over, and when the player's hands leave a job for that or for a mark of its rule, if every rate stays as it is (1008)."""
+"""When a need is over, and when the player's hands leave a job for that or for the need its rule waits on, if every rate stays as it is (1008, SC75)."""
 from ....design.ids import PLAYER, StateId
 from ....design.cards import Card
 from ....design.opening.needs import Need
@@ -6,15 +6,13 @@ from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, 
 from ....economy.hands.days import waits_of
 from ....economy.hands.mixes import rule_holds, runs
 from ....economy.limits.levels import to_come
-from ....economy.limits.rule_lines import lines
 from ....economy.needs.cures import opened
 from ....economy.needs.pool import rested_at, worked_on
 from ....economy.needs.town import on as town_needs_on, turns
-from ....economy.settling.free import freed_at
 from ....economy.settling.spans import reaches
 from ....economy.shares import NONE
-from ....economy.state import NeedIs, OnStore, Rule, RuleKind, TapRule
-from ....economy.stores import amount_in, cap
+from ....economy.state import NeedIs, TapRule
+from ....economy.stores import amount_in
 from ....engine.core.ids import StoreId
 from ..desk import Desk
 from .store import before, known_end, rate_ends
@@ -40,8 +38,8 @@ def need_over(d: Desk, need: Need | TownNeed, entry: NeedOn | None) -> int | Non
 
 
 def hands_leave(d: Desk, card: Card) -> int | None:
-    """When the job that has the player's hands loses them before its bar is full: as the need that it meets is over, or as
-    the rule that runs it no longer holds. None: nothing says they leave."""
+    """When the job that has the player's hands loses them before its bar is full: as the need that it meets is over, or the one
+    that its rule waits on. A store's mark never cuts a round (SC75). None: nothing says they leave."""
     town = d.at.town
     now = runs(town, PLAYER)
     if now.card != card.id:
@@ -55,7 +53,8 @@ def hands_leave(d: Desk, card: Card) -> int | None:
 
 
 def _ruled_until(d: Desk, card: Card, by: int) -> int | None:
-    """When the last lets go of the rules that hold for this job, one after another from the one that runs it. None: one of them stays."""
+    """When the last need is over of the rules that hold for this job, one after another from the one that runs it. None: one of them stays,
+    or waits on a store alone."""
     town, last = d.at.town, list[int]()
     day = town.economy.days[PLAYER]
     for n in range(by, len(day.rules)):
@@ -64,20 +63,10 @@ def _ruled_until(d: Desk, card: Card, by: int) -> int | None:
         rule = day.rules[n]
         if not isinstance(rule, TapRule) or rule.card != card.id:
             break
-        if (end := soonest(*(_waited(d, rule, when) for when in waits_of(rule)))) is None:
+        if (end := soonest(*(_state_over(d, when.state) for when in waits_of(rule) if isinstance(when, NeedIs)))) is None:
             return None
         last.append(end)
     return max(last, default=None)
-
-
-def _waited(d: Desk, rule: Rule, when: RuleKind) -> int | None:
-    town = d.at.town
-    if isinstance(when, NeedIs):
-        return _state_over(d, when.state)
-    if isinstance(when, OnStore):
-        line = freed_at(town, when.store, lines(town, rule, when)[1] + when.over)
-        return _holds(d, when.store, line - 1 if when.over else min(line, cap(town, when.store)))
-    return None
 
 
 def soonest(*times: int | None) -> int | None:
