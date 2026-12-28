@@ -42,3 +42,5 @@ export function itemsRate(units: number): string {
 const LIST = new Intl.ListFormat("en");
 /** Names joined with commas and an "and". */
 export const listed = (names: readonly string[]): string => LIST.format(names);
+/** Somebody's name inside a sentence: the player is "you" there, and "You" only where it opens one or stands alone. */
+export const inside = (who: { id: string; name: string }): string => (who.id === "player" ? who.name.toLowerCase() : who.name);

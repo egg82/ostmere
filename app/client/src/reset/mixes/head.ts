@@ -10,7 +10,7 @@ import { MOST } from "../work/who";
 import { face } from "../scene/face";
 import { shared } from "./facts";
 import { wholeJob } from "./job";
-import { madeFor } from "./editor/town";
+import { NEW_TOWN } from "./editor/town";
 import { mixList } from "./list/list";
 
 export interface HeadShown { view: View; people: Choice[]; owner: string; mix: string; name: string; state: string; users: string[] }
@@ -67,7 +67,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       setText(crew, by ? ctx.word("with_crew", { crew: by.name }) : "");
       users.hidden = shown.users.length === 0;
       setText(users, ctx.word("mix_users", { people: listed(shown.users) }));
-      list.node.hidden = madeFor(shown.owner) !== null;   // a town mix that isn't made has no other mix to turn to
+      list.node.hidden = shown.owner === NEW_TOWN;   // a town mix that isn't made has no other mix to turn to
       list.draw(shown.view, shown.owner);
       crowd.draw(shown.view, day?.kind === "town_mix" ? day : undefined);
       job.draw(shown.view, shown.owner);

@@ -80,17 +80,18 @@ def test_the_player_goes_when_the_rule_lets_them(me: Me, night: bool, goes: bool
     assert (now.people, now.unfilled) == (((PLAYER,), None) if goes else ((), Unfilled.YOU))
 
 
-def test_whoever_went_last_is_left_out_and_the_job_says_so_when_there_is_nobody_else() -> None:
-    alone = job(least=0)
-    alone = replace(alone, stages=None, doer=replace(alone.doer, come=(A,)))
-    made = small(cards=(alone,), mouths=3)
-    for twice in (False, True):
-        loop = town(ruled(replace(RESTED, twice=twice)), made)
-        while state_of(loop.economy, WALK).last_trip is None:
-            loop.run(3 * DAY)
-        assert loop.economy.tallies[HOME + A] == DAY
-        now = party_now(loop.now().town, alone)
-        assert now.unfilled is (Unfilled.LAST if twice else None) and now.goes is not twice
+@pytest.mark.parametrize("come, waits", [((A,), False), ((A, B), True)])
+def test_never_twice_holds_only_where_somebody_else_could_take_the_place(come: tuple[PersonId, ...], waits: bool) -> None:
+    card = job(least=0)
+    card = replace(card, stages=None, doer=replace(card.doer, come=come))
+    made = small(cards=(walk("other", hours=96), card), mouths=3)
+    everybody_else = send(ruled(replace(RESTED, twice=True)), OTHER, come[1:]) if waits else ruled(replace(RESTED, twice=True))
+    loop = town(everybody_else, made)
+    while state_of(loop.economy, WALK).last_trip is None:
+        loop.run(3 * DAY)
+    assert loop.economy.tallies[HOME + A] == DAY
+    now = party_now(loop.now().town, card)
+    assert (now.unfilled, now.goes) == ((Unfilled.LAST, False) if waits else (None, True))
 
 
 def test_a_job_nobody_can_go_on_says_so_and_goes_by_itself_once_somebody_is_home() -> None:

@@ -41,6 +41,12 @@ export function doing(view: View, now: number): { card: Job; ends: number | null
   }).sort((a, b) => a.ends! - b.ends!)[0] ?? null;
 }
 
+/** Each word a box of its own: one wider than the strip's room ends in an ellipsis and is never broken over two lines. */
+function sayWords(node: HTMLElement, text: string): void {
+  if (node.textContent === text) return;
+  node.replaceChildren(...text.split(" ").flatMap((word, i) => [...(i > 0 ? [" "] : []), el("span", "th-word", word)]));
+}
+
 /** What opens stands on the strip, however tall large text has made it. */
 function upward(strip: HTMLElement): (panel: HTMLElement) => void {
   return (panel) => { panel.style.bottom = `${window.innerHeight - strip.getBoundingClientRect().top}px`; };
@@ -70,6 +76,8 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   const queue = drop(count, "tq-up tq-queue", upward(node));
   next.leaving = () => { if (queue.popup.open) { queue.popup.shut(); count.focus(); } };
   node.append(now, first, mixes.node, queue.node, mixes.said);
+  // large text and a long time make it higher, and what stands over it makes room
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { if (node.offsetHeight) document.documentElement.style.setProperty("--foot-h", `${node.offsetHeight}px`); }).observe(node);
   first.addEventListener("click", () => { open(owner, ""); });
 
   function draw(view: View): void {
@@ -105,7 +113,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     // a job under way is what the strip says; the stop text stands at the top already
     const stands = says?.stands === true;
     const one = hasHands(view);
-    setText(job, stands ? says.idle : (!on && says?.stopped) || (!one && says?.over) || on?.card.name || says?.idle || ctx.word("your_day"));
+    sayWords(job, stands ? says.idle : (!on && says?.stopped) || (!one && says?.over) || on?.card.name || says?.idle || ctx.word("your_day"));
     job.classList.toggle("idle-said", stands);
     now.className = `th-now ${on?.hue ?? ""}${one ? " in-hand" : ""}`;
     ground.node.hidden = !one;

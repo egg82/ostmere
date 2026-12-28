@@ -6,6 +6,7 @@ import type { ScreenContext, View, Where } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import type { Drafts } from "../drafts";
 import { mixEntry } from "../list/pick";
+import { personOf, placesOf } from "../list/places";
 import { Ahead, marksOn } from "./ahead";
 import { found, isSet, moveRule, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
 import { canMake, close, waitGroups, waitId, waitsOn } from "./rulechoices";
@@ -69,9 +70,12 @@ const ruleMoves = (ctx: ScreenContext, root: HTMLElement, list: List): Moves => 
 /** Each row draws what it shows; Otherwise's mix, at rest, has `head` under it. */
 function drawRows(ctx: ScreenContext, list: List, seen: NonNullable<List["now"]>, all: ReturnType<typeof entries>, head: ReturnType<typeof mixEntry>): void {
   let headed = false;
+  // somebody who can be moved has the list there with no mix of their own too: what runs is their town mix's or their crew's
+  const moved = placesOf(seen.view, personOf(seen.view, seen.day), seen.day).length > 0;
   for (const e of all) {
     const shown = shownOf(ctx, seen, e, list.open, isSet(list, e.id));
-    const mix = shown.fixed && !shown.open && shown.rule.kind === "mix" ? shown.rule.mix : null;
+    const rest = shown.fixed && !shown.open ? shown.rule : null;
+    const mix = rest?.kind === "mix" ? rest.mix : rest?.kind === null && moved ? seen.day.running ?? "" : null;
     if (mix !== null) { headed = true; head.draw(seen.view, seen.day.owner, mix); }
     rowOf(list, e.id)!.draw(shown, mix === null ? undefined : head.node);
   }

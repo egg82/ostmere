@@ -1,5 +1,5 @@
 // The editor's requests: saving, naming and deleting a mix, one request after another, and where the page goes once they are in.
-import { firstTown, madeFor, withNew } from "./town";
+import { firstTown, NEW_TOWN, withNew } from "./town";
 import { el } from "../../../ui/dom";
 import type { Action } from "../../shell/actions";
 import { whyNot } from "../../shell/refusal";
@@ -8,6 +8,9 @@ import type { Drafts } from "../drafts";
 import type { Editing } from "../editing";
 import { alike, shareOf } from "../shares";
 import type { Asking } from "./ask";
+
+/** A request, or one that can be written only once those before it are in. */
+type Step = Action | (() => Action);
 
 export abstract class MixSends {
   protected now: Editing | null = null;
@@ -43,19 +46,30 @@ export abstract class MixSends {
 
   protected async save(copy = false): Promise<void> {
     if (!this.now) return;
-    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.saving(copy), { owner } = this;
+    const { unsaved, day } = this.now, from = this.now.mix.mix, doing: Step[] = this.now.saving(copy), { owner } = this;
+    if (owner === NEW_TOWN && doing.length > 0) doing.push(...this.others(day.person_ids));
     await this.send(doing, from, () => {
       if (unsaved) this.back(doing);
-      else if (doing[0]?.kind === "save_own") this.now?.picked.set(owner, doing[0].mix);
+      else if (typeof doing[0] !== "function" && doing[0]?.kind === "save_own") this.now?.picked.set(owner, doing[0].mix);
     });
+  }
+
+  /** A new town mix is made with the first; the rest follow in one move to it, whose id only the view after that has. */
+  private others([first, ...rest]: readonly string[]): Step[] {
+    if (rest.length === 0) return [];
+    return [() => {
+      const town = this.ctx.actions.view!.people.find((p) => p.person === first)!.in_group!.owner;
+      this.owner = this.now!.owner = town;   // it stands with the first on it, whatever comes of this: the page is its own from here
+      return { kind: "place_people", person_ids: rest, goes_to: town };
+    }];
   }
 
   /** A name is kept at once, with the mix as saved: what isn't saved stays a draft. */
   protected async rename(name: string): Promise<void> {
     const town = this.now?.town;
-    if (town && madeFor(town.owner) !== null) {
+    if (town && town.owner === NEW_TOWN) {
       this.now!.townName = name || null;
-      this.now!.view = withNew(this.now!.view, town.owner, name || this.ctx.word("new_town_mix"));
+      this.now!.view = withNew(this.now!.view, town.owner, name || this.ctx.word("new_town_mix"), this.now!.townPeople);
       this.redraw();
       return;
     }
@@ -67,6 +81,15 @@ export abstract class MixSends {
     const { mix, unsaved } = this.now;
     if (unsaved) { this.now.named = name; this.redraw(); return; }
     await this.send([{ kind: "save_mix", mix: mix.mix, name, parts: mix.parts }], null, () => {});
+  }
+
+  /** Of the town mix that isn't made yet. */
+  protected pickPeople(people: string[]): void {
+    const now = this.now!;
+    now.townPeople = people;
+    now.view = withNew(now.view, this.owner, now.townName ?? this.ctx.word("new_town_mix"), people);
+    this.foresee();
+    this.redraw();
   }
 
   /** `name`: what the player typed for the copy, or "". */
@@ -81,12 +104,12 @@ export abstract class MixSends {
     });
   }
 
-  private back(saved: readonly Action[]): void {
+  private back(saved: readonly Step[]): void {
     this.now?.picked.delete(this.owner);
     const { made, from } = this, mix = savedAs(saved);
     this.from = null;
     // what was changed while it was on its way is left to save: the editor stays on it, unless it was asked for elsewhere
-    const stays = !made && this.drafts.has(mix) && madeFor(this.owner) === null, on = stays ? mix : from;
+    const stays = !made && this.drafts.has(mix) && this.owner !== NEW_TOWN, on = stays ? mix : from;
     if (on !== null) this.now?.picked.set(this.owner, on);
     if (made) { this.close(); made(mix); }
     else if (on === null) this.close();
@@ -106,7 +129,7 @@ export abstract class MixSends {
   }
 
   /** One request after another, and `done` once all are in; `from` is the mix whose draft is sent. */
-  protected async send(doing: Action[], from: string | null, done: () => void): Promise<void> {
+  protected async send(doing: Step[], from: string | null, done: () => void): Promise<void> {
     if (this.saving) return;
     this.saving = true;
     this.retry = null;
@@ -115,7 +138,8 @@ export abstract class MixSends {
     let at = 0;
     try {
       for (; at < doing.length; at++) {
-        const action = doing[at]!;
+        const step = doing[at]!, action = typeof step === "function" ? step() : step;
+        doing[at] = action;
         if (from !== null && (action.kind === "save_mix" || action.kind === "save_own" || action.kind === "new_town_mix")) this.drafts.sending(from, action);
         const got = await this.ctx.actions.act(action);
         if (got) {
@@ -129,7 +153,7 @@ export abstract class MixSends {
       done();
     } catch {
       // the same requests again, from the one that got no answer: the server does none of them twice
-      this.unanswered = doing[at]!;
+      this.unanswered = doing[at] as Action;
       this.retry = () => { void this.send(doing.slice(at), from, done); };
     } finally {
       this.saving = false;
@@ -147,4 +171,4 @@ export function inView(mixes: View["mixes"], action: Action): boolean {
   return saved !== undefined && alike(saved.parts, action.parts) && (action.kind === "new_town_mix" || action.name === null || saved.name === action.name);
 }
 
-const savedAs = (doing: readonly Action[]): string => doing.flatMap((a) => (a.kind === "save_mix" || a.kind === "new_town_mix" ? [a.mix] : []))[0]!;
+const savedAs = (doing: readonly Step[]): string => doing.flatMap((a) => (typeof a !== "function" && (a.kind === "save_mix" || a.kind === "new_town_mix") ? [a.mix] : []))[0]!;

@@ -34,7 +34,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "rate_none", "wasted_here", "stores_more", "not_counted", "catching_up", "sound_on", "sound_off", "nobody_on",
              "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "kept_for", "held_for", "queue_out", "queue_place", "queue_times", "rule_up", "rule_down", "row_handle", "when_ready", "times_done",
              "close",
-             "level", "skill_from", "pin", "unpin", "own_mix", "new_town_mix", "heading/own_mixes", "people_find", "does_not", "does_slower", "does_faster",
+             "level", "skill_from", "pin", "unpin", "new_town_mix", "heading/own_mixes", "people_find", "does_not", "does_slower", "does_faster",
              "somebody_idle", "hands_idle",
              "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_thanks", "feedback_later",
              "devices_open", "code_gone", "code_new", "make_limited", "heading/words_heading", "heading/credits", "credits_art", "link_words/credits_art", "link/credits_art", "credits_stains", "credits_lead",

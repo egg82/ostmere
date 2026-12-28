@@ -3,6 +3,7 @@
 import { scrollPageBy } from "../frame/scroll";
 import type { Wire } from "../../api/reset";
 import { el, pulse, setText, tapFeedback } from "../../ui/dom";
+import { inside } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
@@ -22,7 +23,7 @@ const sameOnes = (a: readonly string[], b: readonly string[]): boolean => a.leng
 
 /** Everybody who goes: the names, those going along last, and how many go beside them. */
 function whoGoes(ctx: ScreenContext, { going, along, unnamed }: Wire["Party"]): string {
-  const names = [...going.map((t) => t.name), ...along];
+  const names = [...going.map(inside), ...along];
   if (unnamed === 0) return LIST.format(names);
   const n = String(unnamed);
   if (names.length === 0) return ctx.word(unnamed === 1 ? "only_others_one" : "only_others", { n });
@@ -86,7 +87,9 @@ class Board implements Part {
     const empty = card.unfilled ? ctx.word(card.unfilled) : card.if_empty ? ctx.word("if_nobody", { people: whoGoes(ctx, card.if_empty) })
       : card.goes_at !== null ? ctx.word("goes_in", { t: span(card.goes_at - ctx.now()) })   // it goes by itself, and only the days are sure
       : ctx.word("waits_sent");
+    // the rule's line stands until somebody is tapped: the pick is then the player's, and the rule binds only itself (EN44)
     setText(this.empty, empty);
+    this.empty.hidden = this.theirs && card.unfilled !== null;
     for (const t of this.people) this.row(t, card);
     this.foot.draw(card, pick, pick.ids.map((id) => this.people.find((t) => t.id === id)?.name ?? null));
   }

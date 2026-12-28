@@ -55,3 +55,22 @@ p = await up("m");
 await press(handle(p));
 await press(p.root.querySelector(".th-head .mix-new")!);
 assert.equal(p.root.querySelectorAll(".mix-page li.mt[data-part]").length, 0);
+
+// on another person's day the places they can go stand first, the one they are on ticked, and a press moves that person there (SC72)
+const hard = payload<Wire["Shown"]>("place/hard");
+const theirs = hard.view.days.find((d) => d.owner === "p01")!;
+const on = { kind: "town_mix" as const, owner: "town_1", name: "Tee" };
+const there = { ...hard, view: { ...hard.view,
+  days: [...hard.view.days.map((d) => (d === theirs ? { ...d, active: null } : d)), { ...theirs, ...on }],
+  people: hard.view.people.map((x) => (x.person === "p01" ? { ...x, in_group: on, can_go: ["town_1", "g1"], crews_to_go: [{ id: "g1", name: "Crew" }] } : x)) } };
+const moved: unknown[] = [];
+p = await page(["place/hard"], (server) => {
+  server.open = () => Promise.resolve(there);
+  server.act = (a) => { moved.push(a.action); return Promise.resolve(there); };
+});
+await press(p.root.querySelector('.tab[data-tab="town"]')!);
+await press(p.root.querySelector('.town-tile .person-main[data-person="p01"]')!);
+await press(p.root.querySelector(".rule-row .th-mix")!);
+assert.deepEqual(p.root.querySelectorAll(".tq-row[data-place]").map((r) => [r.dataset["place"], r.querySelector(".tq-pick")!.getAttribute("aria-pressed")]), [["town_1", "true"], ["g1", "false"]]);
+await press(p.root.querySelector('.tq-row[data-place="g1"] .tq-pick')!);
+assert.deepEqual(moved, [{ kind: "place_people", person_ids: ["p01"], goes_to: "g1" }]);

@@ -5,15 +5,16 @@ import type { ScreenContext, View } from "../../shell/screen";
 import { wishes } from "../../shell/turn/wishes";
 import { Doing } from "../../work/doing";
 import { holding, hoursOn } from "../../work/facts";
-import { hueOf } from "../bar";
 import { drop } from "../../shell/pick/drop";
+import { bentSaid, drawBent } from "../bent";
 import type { Drafts } from "../drafts";
 import { stoppedSaid } from "../says";
-import { nameOf, noMixOn, stalled } from "../facts";
-import { offers, ofTown, refOf, wholes, WHOLE } from "../shares";
+import { noMixOn } from "../facts";
+import { offers, ofTown } from "../shares";
+import { jobsSaid } from "./jobs";
+import { personOf, placeList, placesOf } from "./places";
 
 type Mix = View["mixes"][number];
-const JOBS = 3;
 
 /** The rule that runs what the day is on, by its number in their list. */
 export const byRule = (ctx: ScreenContext, day: View["days"][number]): string[] =>
@@ -79,7 +80,7 @@ function townRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; dr
   } };
 }
 
-interface Row { node: HTMLElement; draw(mix: Mix, view: View, owner: string): void }
+interface Row { node: HTMLElement; draw(mix: Mix, view: View, owner: string, who: View["people"][number] | undefined): void }
 
 export interface MixList {
   /** The button it was given, and the list it opens. */
@@ -88,6 +89,18 @@ export interface MixList {
   said: HTMLElement;
   draw(view: View, owner: string): void;
   shut(): void;
+}
+
+/** The mixes in the list of `day`, the running one first: `had` is one they had before, which stands before it whatever it holds. */
+function mixesFor(view: View, day: View["days"][number] | undefined, drafts: Drafts, had: string | null): Mix[] {
+  const runs = day?.running ?? day?.active;
+  // an emptied mix is offered by what its draft has in it (808)
+  const offered = view.mixes.filter((m) => {
+    const held = m.parts.length === 0 ? { ...m, parts: drafts.work(m.mix) } : m;
+    return !day || m.mix === runs || m.mix === day.active || m.mix === had || offers({ cards: view.cards, mixes: view.mixes.map((x) => (x === m ? held : x)) }, day, held);
+  });
+  const rank = (m: Mix): number => (m.mix === had ? 2 : Number(m.mix === runs));
+  return offered.sort((a, b) => rank(b) - rank(a));
 }
 
 export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonElement, on: { edit(owner: string, mix: string): void; town?(owner: string): void; place(panel: HTMLElement): void; className: string }): MixList {
@@ -130,6 +143,15 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
     edit: (mix: string): void => { shut(); on.edit(owner, mix); },
   };
 
+  const places = placeList(ctx, list, {
+    move: (who, to) => {
+      tapFeedback();
+      shut();
+      on.town?.(owner);
+      wish((view) => (view.people.find((p) => p.person === who)?.in_group?.owner === to ? null : { kind: "place_people", person_ids: [who], goes_to: to }));
+    },
+    edit: (to, mix) => { shut(); on.edit(to, mix); },
+  });
   return {
     node: held.node,
     said: doing.said,
@@ -138,19 +160,18 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
       owner = whose;
       doing.draw(next);
       const day = next.days.find((d) => d.owner === whose);
-      const runs = day?.running ?? day?.active;
-      // an emptied mix is offered by what its draft has in it (808)
-      const offered = next.mixes.filter((m) => {
-        const held = m.parts.length === 0 ? { ...m, parts: drafts.work(m.mix) } : m;
-        return !day || m.mix === runs || m.mix === day.active || offers({ cards: next.cards, mixes: next.mixes.map((x) => (x === m ? held : x)) }, day, held);
-      });
-      const mixes = offered.sort((a, b) => Number(b.mix === runs) - Number(a.mix === runs));
+      const who = personOf(next, day), there = placesOf(next, who, day);
+      // the mix they had before stays theirs to go back to, the first of the mixes
+      const had = who ? day!.own_mix : null;
+      const mixes = mixesFor(next, day, drafts, had);
       const focused = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
       const by = day && day.job !== null ? ruled(ctx, next, day) : null;
       if (by) { at = by.at; top.draw(by); }
       rows = keyed<Mix | null, Row | typeof top>(list, by ? [null, ...mixes] : mixes, (m) => m?.mix ?? "", rows, (m) => (m ? row(ctx, drafts, hooks) : top)) as Map<string, Row>;
-      for (const m of mixes) rows.get(m.mix)!.draw(m, next, whose);
-      if (day && ofTown(next, day)) {
+      for (const m of mixes) rows.get(m.mix)!.draw(m, next, whose, who);
+      places(next, who, there);   // over the rest
+      // the rows of where they can be have the town's work in them
+      if (day && ofTown(next, day) && there.length === 0) {
         list.prepend(town.node);
         town.draw(next, day);
       } else town.node.remove();
@@ -165,20 +186,20 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
 
 function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; edit(mix: string): void }): Row {
   const node = el("li", "tq-row"), pick = el("button", "tq-pick"), side = el("button", "tq-side");
-  const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note"), jobs = el("small", "tq-jobs"), why = el("small", "tq-stopped"), bar = el("span", "tq-bar");
-  let id = "", drawn = "", waits = false;
+  const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note"), does = jobsSaid(ctx), why = el("small", "tq-stopped"), bent = el("span", "bent");
+  let id = "", waits = false;
   pick.type = side.type = "button";
   tick.setAttribute("aria-hidden", "true");
-  bar.setAttribute("aria-hidden", "true");
-  words.append(name, " ", note, " ", why, " ", jobs, bar);
+  words.append(name, " ", note, " ", why, " ", does.jobs, does.bar, bent);
   pick.append(tick, words);
   node.append(pick, side);
   pick.addEventListener("click", () => { (waits ? on.edit : on.pick)(id); });
   side.addEventListener("click", () => { on.edit(id); });
   return {
     node,
-    draw: (mix, view, owner) => {
+    draw: (mix, view, owner, who) => {
       id = mix.mix;
+      drawBent(bent, who ? bentSaid(ctx, view, who, owner, mix.parts) : []);
       waits = mix.parts.length === 0 && drafts.work(id).length > 0;   // nothing saved to put to work: the press opens the draft
       const day = view.days.find((d) => d.owner === owner);
       const runs = day?.running === id, chosen = day?.active === id;
@@ -201,18 +222,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       ].join(", ");
       setText(note, notes);
       note.hidden = notes === "";
-      const said = mix.parts.map((p) => ({ name: nameOf(view, mix, refOf(p)), share: p.share }));
-      const still = stalled(ctx, view, day, mix.parts);
-      const what = JSON.stringify([said, still]);
-      if (what === drawn) return;
-      drawn = what;
-      const more = said.length - JOBS, percent = wholes(said).parts;
-      jobs.replaceChildren(...[...said.slice(0, JOBS).map((p, i) => `${p.name} ${percent[i]}%`), ...(more > 0 ? [`+${more}`] : [])].flatMap((text) => [el("span", "", text), " "]));
-      bar.replaceChildren(...said.map((p, i) => {
-        const seg = el("i", `${hueOf(i)}${still[i] ? " faded" : ""}`);
-        seg.style.width = `${(p.share / WHOLE) * 100}%`;
-        return seg;
-      }));
+      does.draw(view, day, mix);
     },
   };
 }

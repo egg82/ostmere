@@ -11,6 +11,7 @@ from ashfall_app.economy.steps import Forecast
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import units
+from ashfall_app.game.actions import Refusal
 from ashfall_app.game.api import advance, forecast, new_save, party, visit
 from ashfall_app.game.views.choices import Party
 from ashfall_app.game.show.desk import desk
@@ -57,4 +58,5 @@ def test_every_party_card_on_the_late_saves_screen_can_be_asked_about(made: Cata
     for card in asked:
         got = party(save, made, card.id, ())
         come = set(card.doer.come if isinstance(card.doer, ByParty) else ())
-        assert isinstance(got, Party) and come & there <= {p for p, _ in got.others} | set(got.people) <= there
+        assert isinstance(got, Party) and come & there <= {p for p, _ in got.others} | set(got.people)
+        assert {p for p, kept in got.others if not isinstance(kept, Refusal)} | set(got.people) <= there  # somebody out of town is only read (1017)

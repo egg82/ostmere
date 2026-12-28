@@ -1,6 +1,6 @@
 // Edits that aren't saved: the steps undo goes back through, and what is kept when the player leaves. A draft remembers the saved mix
 // it was made from, so that one changed elsewhere since is never written over unasked.
-import { firstTown, madeFor } from "./editor/town";
+import { firstTown, NEW_TOWN } from "./editor/town";
 import type { View } from "../shell/screen";
 import { alike, anothers, holds, kept, keyOf, linesOf, mayRun, refOf, type Part } from "./shares";
 
@@ -160,7 +160,7 @@ function rowOf(view: Pick<View, "mixes" | "days">, mix: string, owner: string | 
   const names = (d: View["days"][number]): boolean => [d.active, ...d.rules.map((r) => (r.kind === "mix" ? r.mix : null))]
     .some((m) => m !== null && holds(view.mixes, m, mix));
   // a town mix that isn't made yet takes what the first one takes
-  return view.days.find((d) => d.owner === owner) ?? (madeFor(owner ?? "") === null ? undefined : firstTown(view)) ?? view.days.find((d) => d.kind === "crew" && names(d)) ?? view.days[0]!;
+  return view.days.find((d) => d.owner === owner) ?? (owner === NEW_TOWN ? firstTown(view) : undefined) ?? view.days.find((d) => d.kind === "crew" && names(d)) ?? view.days[0]!;
 }
 
 function read(store: Store | null): [string, Draft][] {

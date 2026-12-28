@@ -8,6 +8,7 @@ import { stoppedSaid } from "../says";
 import { nameOf, stalled } from "../facts";
 import { refOf, wholes, WHOLE } from "../shares";
 import { mixList, sayRuled, type MixList, type Ruled } from "./list";
+import { personOf, placesOf, type Place } from "./places";
 
 /** Under the head's button, over the cards. */
 function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => void {
@@ -56,7 +57,7 @@ export function partsOf(view: View, mix: View["mixes"][number] | undefined, fade
 }
 
 /** `by` is the rule that runs it, and `after` what it comes after: each may be empty. */
-interface Drawn { owner: string; mix: View["mixes"][number] | undefined; by: Ruled | null; after: string }
+interface Drawn { owner: string; mix: View["mixes"][number] | undefined; by: Ruled | null; after: string; place?: Place | undefined }
 
 export interface MixPick { mix: HTMLButtonElement; edit: HTMLButtonElement; list: MixList; draw(view: View, shown: Drawn): void }
 
@@ -75,9 +76,9 @@ export function mixPick(ctx: ScreenContext, drafts: Drafts, box: HTMLElement, op
     edit,
     list,
     draw: (view, shown) => {
-      owner = shown.owner;
-      const name = shown.mix?.name ?? "", by = shown.by;
-      on = shown.mix?.mix ?? "";
+      owner = shown.place?.id ?? shown.owner;
+      const name = shown.mix?.name ?? shown.place?.name ?? "", by = shown.by;
+      on = shown.mix?.mix ?? shown.place?.edit ?? "";
       setText(after, shown.after);
       after.hidden = shown.after === "";
       if (by) {
@@ -101,11 +102,17 @@ export function mixEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     shut: () => { picked.list.shut(); },
     draw: (view, owner, id) => {
       const day = view.days.find((d) => d.owner === owner), mix = view.mixes.find((m) => m.mix === id);
-      const still = stalled(ctx, view, day, mix?.parts ?? []), stopped = stoppedSaid(ctx, mix) !== "";
+      // with no mix of their own there, it is what is done where they are
+      const who = personOf(view, day), at = who?.in_group;
+      const place = mix || !at ? undefined : placesOf(view, who, day).find((p) => p.on) ?? { id: at.owner, name: at.name ?? "", on: true, mix: undefined, edit: null };
+      const does = mix ?? place?.mix;
+      const still = stalled(ctx, view, place ? view.days.find((d) => d.owner === place.id) : day, does?.parts ?? []), stopped = stoppedSaid(ctx, mix) !== "";
       node.classList.toggle("greyed", stopped);
       picked.edit.classList.toggle("glow", stopped);
-      split.draw(partsOf(view, mix, (i) => still[i]!));
-      picked.draw(view, { owner, mix, by: null, after: "" });
+      split.draw(partsOf(view, does, (i) => still[i]!));
+      // a town mix has Edit with nothing set in it too: setting something is what it is for
+      picked.edit.hidden = !mix && (place?.edit ?? null) === null && day?.kind !== "town_mix";
+      picked.draw(view, { owner, mix, by: null, after: "", place });
       picked.list.draw(view, owner);
     },
   };

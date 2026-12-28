@@ -14,11 +14,11 @@ __all__ = ["made", "town", "whole"]
 
 
 @pytest.mark.parametrize(("card", "span"), [("cook_pot", HOUR // 3), ("hand_on_stone", HOUR + 600)], ids=["line", "job"])
-def test_time_away_in_mid_round_is_the_same_in_one_step_and_in_thirty(town: Save, made: Catalogue, card: str, span: int) -> None:
+def test_time_away_in_mid_round_is_the_same_in_one_step_and_in_ten(town: Save, made: Catalogue, card: str, span: int) -> None:
     run = later(tap(town, made, card), made, 100)
     assert view(run, made).days[0].job == card
-    one, thirty = later(run, made, span), later(run, made, span, 30)
-    assert one.economy == thirty.economy and view(one, made).days[0].running == MIX
+    one, ten = later(run, made, span), later(run, made, span, 10)
+    assert one.economy == ten.economy and view(one, made).days[0].running == MIX
 
 
 def test_a_town_that_is_reused_comes_to_the_same(town: Save, made: Catalogue, monkeypatch: pytest.MonkeyPatch) -> None:

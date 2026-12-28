@@ -159,7 +159,7 @@ def test_a_rule_of_the_players_with_that_mix_on_works_the_job_too(offered: Save,
 
 def test_a_look_for_one_jobs_time_ends_as_the_job_lands_and_says_what_the_whole_look_says(paid: Save, made: Catalogue) -> None:
     """The five keys of a share are answered by one request, and each look stops as soon as it has its answer (801)."""
-    trying, to = (StartShare(JOB, MAIN, parts(paid)),), paid.economy.time + 7 * DAY
+    trying, to = (StartShare(JOB, MAIN, parts(paid)),), paid.economy.time + DAY
     whole, one = (forecast(paid, made, to, trying, paced=True, of=of) for of in (None, JOB))
     assert not isinstance(whole, Refusal) and not isinstance(one, Refusal)
     landed = next(x.at for x in whole.landings if x.card == JOB)

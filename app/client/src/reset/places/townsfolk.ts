@@ -2,6 +2,7 @@
 // a head and one row of tiles each, and anybody at all by searching their name. A tap on a tile or on a head
 // opens that day's page (SC84).
 import { el, only, rekey, place, setText } from "../../ui/dom";
+import { NEW_TOWN } from "../mixes/editor/town";
 import { shared } from "../mixes/facts";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
@@ -105,6 +106,7 @@ export class Townsfolk {
   private readonly list = el("div");
   private readonly nobody = el("p", "nobody");
   private readonly pins: Pins;
+  private readonly newMix = el("button", "quiet-button new-town");
   private tiles = new Map<string, TownsTile>();
   private sections = new Map<string, Section>();
   private row = 0;
@@ -112,6 +114,8 @@ export class Townsfolk {
 
   constructor(private readonly ctx: ScreenContext, private readonly town: string, storage?: () => Storage) {
     this.pins = new Pins(storage);
+    this.newMix.type = "button";
+    this.newMix.addEventListener("click", () => { ctx.goTo({ page: "day", id: NEW_TOWN, mix: "" }); });
     this.search.type = "search";
     this.search.addEventListener("input", () => this.say());
     const head = el("div", "people-head");
@@ -150,7 +154,12 @@ export class Townsfolk {
       const name = g.kind === "own" ? this.ctx.word("heading/own_mixes") : g.name;
       this.sections.get(g.key)!.drawHead(this.ctx, view, name, g.kind === "own" ? undefined : days.get(g.key), open);
     }
-    place(this.list, groups.map((g) => this.sections.get(g.key)!.node));
+    const nodes: HTMLElement[] = groups.map((g) => this.sections.get(g.key)!.node);
+    // after the last town mix, and only where there is somebody to put on it
+    const after = groups.map((g) => g.kind).lastIndexOf("town") + 1;
+    setText(this.newMix, this.ctx.word("new_town_mix"));
+    if (after > 0 && typed === "" && view.people.some((p) => p.can_go.length > 0)) nodes.splice(after, 0, this.newMix);
+    only(this.list, nodes);
     for (const g of groups) {
       for (const p of g.people) this.tiles.get(p.person)!.draw(view, p, days.get(p.person), g.kind === "own");
       this.sections.get(g.key)!.drawTiles(this.ctx, g.people.map((p) => this.tiles.get(p.person)!.node), g.people.filter((p) => p.stands_idle).length, typed !== "");

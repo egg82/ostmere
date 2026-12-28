@@ -42,12 +42,12 @@
   .th-foot { position: fixed; z-index: 5; left: 0; right: 0; bottom: var(--bar-h); display: flex; min-height: 52px; box-sizing: border-box; background: var(--raise); border-top: 1px solid var(--rule); font-size: var(--t-body); line-height: 1.15; }
   .th-foot:has([aria-expanded="true"]) { z-index: 12; }
   .th-now { position: relative; z-index: 2; flex: 1 1 0; min-width: 0; display: flex; align-items: center; padding: .2rem .6rem calc(.2rem + 3px) min(1rem, 4vw); color: var(--ink-hi); background: var(--raise); }
-  .th-now { flex-wrap: wrap; align-content: center; }
+  .th-now { flex-wrap: wrap; align-content: center; column-gap: .4rem; }
   .th-full { flex-basis: 100%; font-size: var(--t-meta); overflow-wrap: anywhere; }
   .th-full::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }
   .th-full[hidden], .th-time[hidden] { display: none; }
   .th-now > .th-job { flex: 1 1 4em; }
-  .th-time { margin-left: auto; padding-left: .4rem; font-size: var(--t-meta); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .th-time { margin-left: auto; text-align: right; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }   /* whole: a line of its own, and two where one is too narrow */
   .th-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--track); }
   .th-bar > i { display: block; height: 100%; background: var(--hue, var(--ember)); }
   .th-now .card-fill::after { display: none; }   /* the strip has its bar: the ground of the job in hand brings none */
@@ -58,15 +58,16 @@
   .th-open:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
   .th-open:active { background: var(--rule); }
   .th-now > .th-job, .th-open > .th-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; overflow-wrap: anywhere; }
+  .th-word { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
   .th-foot > .refused:empty { display: none; }
   .th-foot > .refused { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0; padding: .5rem 1rem; background: var(--raise); }
   .th-foot [hidden] { display: none; }
   .th-foot .th-slot:has(> [aria-expanded="true"]) > .tq-shade { display: block; }
-  .home-screen:has(.th-foot:not([hidden])) { padding-bottom: calc(var(--bar-h) + 3.5rem); }
-  .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: calc(var(--bar-h) + 52px); }
+  .home-screen:has(.th-foot:not([hidden])) { padding-bottom: calc(var(--bar-h) + var(--foot-h, 52px) + 4px); }
+  .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: calc(var(--bar-h) + var(--foot-h, 52px)); }
   /* a row brought on screen (head/storerow.ts) stops over the bars at the foot: the tabs, this strip, and Back where a link led */
-  .stores-page .store-row { scroll-margin-bottom: calc(var(--bar-h) + 52px); }
-  .home-screen:has(> .trail-bar:not([hidden])) .stores-page .store-row { scroll-margin-bottom: calc(var(--bar-h) + 52px + 4rem); }
+  .stores-page .store-row { scroll-margin-bottom: calc(var(--bar-h) + var(--foot-h, 52px)); }
+  .home-screen:has(> .trail-bar:not([hidden])) .stores-page .store-row { scroll-margin-bottom: calc(var(--bar-h) + var(--foot-h, 52px) + 4rem); }
 }
 .th-next > .th-name { display: block; font-variant-numeric: tabular-nums; }
 .th-next > .th-name::after { content: attr(data-room); display: block; height: 0; overflow: hidden; visibility: hidden; }
@@ -81,6 +82,6 @@
 /* where the tabs are at the top */
 @media (min-width: 48rem) and (max-width: 1023px) and (orientation: portrait) {
   .th-foot { bottom: 0; }
-  .home-screen:has(.th-foot:not([hidden])) { padding-bottom: 4rem; }
-  .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: 52px; }
+  .home-screen:has(.th-foot:not([hidden])) { padding-bottom: calc(var(--foot-h, 52px) + .75rem); }
+  .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: var(--foot-h, 52px); }
 }

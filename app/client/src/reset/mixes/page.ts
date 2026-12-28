@@ -20,7 +20,7 @@ import { shareRows } from "./editor/rows";
 import { inView, MixSends } from "./editor/sends";
 import { counted, dragged, evenly, kept, keyOf, listedDays, movedPart, nudged, past, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
 import { dayIdle, headName, idleSaid, shown, stateOf, townIdle } from "./editor/shown";
-import { madeFor, townPart, withNew } from "./editor/town";
+import { NEW_TOWN, townPart, withNew } from "./editor/town";
 import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
 
@@ -99,7 +99,7 @@ export class MixPage extends MixSends implements Screen {
       evenly: () => { this.ask(null); this.edit((d) => stepped(d, past(d.now, this.now?.aside ?? null, (rest) => evenly(rest, this.now?.finished ?? [])), false)); },
       yes: () => { void this.dropAsked(); }, no: () => { this.ask(null); this.foot.more.focus(); },
     });
-    this.who = townPart(ctx, (move, done) => this.send([move], null, done));
+    this.who = townPart(ctx, (move, done) => this.send([move], null, done), (people) => { this.pickPeople(people); });
     this.twice = conflict(ctx, {
       take: () => { if (this.now) this.drafts.drop(this.now.mix.mix); this.restart(); },
       keep: () => { this.edit((d) => ({ ...d, from: this.now?.mix.parts ?? d.from })); },
@@ -121,13 +121,15 @@ export class MixPage extends MixSends implements Screen {
     this.resumed = false;
     this.recalled = "";
     this.now?.picked.delete(owner);
-    if (this.now) { this.now.owner = owner; this.restart(); }
+    if (this.now) { this.now.townPeople = []; this.now.owner = owner; this.restart(); }
     this.adding = byItself(mix);   // after the restart, which still has the mix of before
   }
 
   /** As a link out of it left the page: a new mix keeps what is in it. */
   resume({ owner, mix, from, made }: DayLeft): void {
+    const people = this.now?.townPeople ?? [];
     this.show(owner, mix, made ?? undefined);
+    if (this.now) this.now.townPeople = people;
     this.from = from ?? null;
     this.resumed = true;
   }
@@ -156,7 +158,7 @@ export class MixPage extends MixSends implements Screen {
   draw(view: View): void {
     const news = this.now?.view.actions !== view.actions;
     this.now ??= new Editing(view, this.drafts);
-    this.now.view = view = withNew(view, this.owner, this.now.townName ?? this.ctx.word("new_town_mix"));
+    this.now.view = view = withNew(view, this.owner, this.now.townName ?? this.ctx.word("new_town_mix"), this.now.townPeople);
     if (!view.days.some((d) => d.owner === this.owner)) this.owner = view.days[0]?.owner ?? "";
     this.now.owner = this.owner;
     let wanted = this.wanted;
@@ -280,13 +282,13 @@ export class MixPage extends MixSends implements Screen {
     const adding = this.adding ??= now.unsaved && kept(draft.now).length === 0 && (now.town === null || now.picked.get(this.owner) === "");
     const shows = this.short === null ? adding ? offers : null : makersOf(view, this.short, day).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
     this.tiles.draw(view, shows);
-    this.who.draw(view, madeFor(day.owner) === null ? now.town : null, { day, parts: draft.now });
+    this.who.draw(view, now.town, { day, parts: draft.now });
     const unanswered = this.retry !== null;
     const save = unanswered || now.saving().length > 0 && !elsewhere;
     // a copy that got no answer is asked again by the button that sent it
     const copying = unanswered && this.unanswered?.kind === "save_own", copy = save && (copying || !unanswered && now.shared);
     this.foot.draw({
-      rules: rulesOpen(view) && madeFor(day.owner) === null, more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
+      rules: rulesOpen(view) && day.owner !== NEW_TOWN, more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
       undo: draft.steps.length > 0 || this.who.moved(day.owner), save: save && !copying, copy, saving: this.saving, retrying: unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
