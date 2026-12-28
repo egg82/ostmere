@@ -5,7 +5,8 @@
 .sm-sheet :is([hidden]), .foot [hidden] { display: none !important; }
 .sm-row { border-bottom: 1px solid var(--rule); }
 .sm-head { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 3.25rem; padding: 0 1.1rem; border: 0; background: none; color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
-.sm-head > span:first-child { flex: 1 1 auto; min-width: 0; }
+.sm-head > span:first-child { flex: 1 1 auto; overflow-wrap: break-word; }
+.sm-state { overflow-wrap: break-word; }
 .sm-head:disabled { color: var(--ink-dim); cursor: default; }
 .sm-head:focus-visible, .sm-cell:focus-visible, .sm-unit:focus-visible, .sm-x:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .sm-state { color: var(--ink); }
@@ -86,7 +87,7 @@
 /* open, it is a row like the others: stuck to the foot it would lie over them */
 .sm-soundrow.open { position: static; }
 .sm-levels { flex: 1 1 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-bottom: 1rem; }
-.sm-soundrow.off .sm-levels { opacity: .45; }
+.sm-soundrow.off .sm-levels { opacity: .6; }
 .sm-level { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr) 2.8rem; align-items: center; gap: .6rem; min-height: 2.75rem; }
 .sm-much { text-align: right; font-variant-numeric: tabular-nums; }
 .sm-level input { appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
