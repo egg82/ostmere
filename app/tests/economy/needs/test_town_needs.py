@@ -39,16 +39,16 @@ def made() -> Catalogue:
     return replace(found, town_needs=NEEDS)
 
 
-def begun() -> Played:
-    return town(made(), mix("digging", dig=10_000), days={"m0": "digging", "m1": "digging", PLAYER: Day(None, (filled("meals", "cook"), filled("dry_wood", "dry")))}, facts=COOKED, dry_wood=4, meals=3)
+def begun(dry_wood: int = 4, meals: int = 3) -> Played:
+    return town(made(), mix("digging", dig=10_000), days={"m0": "digging", "m1": "digging", PLAYER: Day(None, (filled("meals", "cook"), filled("dry_wood", "dry")))}, facts=COOKED, dry_wood=dry_wood, meals=meals)
 
 
 def test_away_is_the_same_as_staying() -> None:
-    whole, seen = begun(), set[Fraction]()
+    whole, seen = begun(0, 0), set[Fraction]()
     while whole.run(END, seen=lambda at: seen.add(slower(at.town))) is not None:
         pass
     assert {0, 20, 40} <= seen, "neither, one of them, and both"
-    parts = begun()
+    parts = begun(0, 0)
     for stop in range(977, END, 977):
         through(parts, stop)
         parts = Played(parts.economy, made(), COOKED)
@@ -71,7 +71,10 @@ def test_a_rule_that_a_need_starts_and_ends_is_the_same_away_as_staying() -> Non
 
     def saw(at: Instant) -> None:
         cooking = runs(at.town, PLAYER).card == CardId("cook")
-        assert cooking == (Fraction(20) <= slower(at.town)), "on with the need and off with it"
+        if cooking:
+            assert Fraction(20) <= slower(at.town), "off as the need ends, in the middle of a round too"
+        elif Fraction(20) <= slower(at.town):
+            assert runs(at.town, PLAYER).card == CardId("dry"), "a round under way is finished first"
         if stirred[-1:] != [cooking]:
             stirred.append(cooking)
 

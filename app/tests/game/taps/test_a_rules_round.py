@@ -56,13 +56,13 @@ def test_the_tile_has_the_end_of_the_step_or_the_round_under_way(town: Save, mad
     assert hands(on(step, made, tile.step_ends_at - step.economy.time - 1)) == TRACK
 
 
-def test_a_round_that_its_rules_mark_cuts_off_ends_and_is_full_as_the_hands_leave(town: Save, made: Catalogue) -> None:
+def test_a_round_at_a_full_store_is_said_to_end_as_the_hands_leave(town: Save, made: Catalogue) -> None:
     assert (work := made.cards[SNARES].standing)
     store = StoreId(work.makes[0][0])
     mark = OnStore(store, False, AmountMark(10 * ONE), ShareMark(10_000))
     begun = on(did(town, made, SetRules(PLAYER, (TapRule(mark, SNARES),))), made, 100)
-    room = cap(desk(begun, made, Seam()).at.town, store)
-    stores = {**begun.economy.stores, store: put(room - ONE // 5, begun.economy.time)}
+    at = desk(begun, made, Seam()).at.town
+    stores = {**begun.economy.stores, **{StoreId(s): put(cap(at, StoreId(s)) - (ONE // 5 if s == store else 0), begun.economy.time) for s, _ in work.makes}}
     near = on(replace(begun, economy=replace(begun.economy, stores=stores)), made, 1)
     tile = seen(near, made, SNARES)
     assert tile.step_ends_at and tile.progress
