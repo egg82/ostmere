@@ -309,6 +309,23 @@ export interface components {
              */
             second_of_day: number;
         };
+        /**
+         * Bent
+         * @description A job that somebody can't do, or does slower or faster than usual (SC41).
+         */
+        Bent: {
+            card: components["schemas"]["Id"];
+            /**
+             * Percent
+             * @description Faster than usual by this much, slower where it is under 0. Null: they can't do it.
+             */
+            percent: number | null;
+            /**
+             * Unset
+             * @description The places of the person's `can_go` where it is worked by the part of the day that nothing is set for.
+             */
+            unset: components["schemas"]["Id"][];
+        };
         /** Beside */
         Beside: {
             to: components["schemas"]["LinkTo"];
@@ -2039,6 +2056,11 @@ export interface components {
             crews_to_go: components["schemas"]["Thing"][];
             /** @description Why they can't be moved. Null: they can, or nothing says why. */
             stays: components["schemas"]["Words"] | null;
+            /**
+             * Bent
+             * @description For somebody who can be moved, of the jobs on screen.
+             */
+            bent: components["schemas"]["Bent"][];
         };
         /**
          * Pick
