@@ -11,7 +11,7 @@ from ..loads.laying import stands
 from ..loads.lying import by_load
 from ..settling.free import kept_from, lacks
 from ..stages import between, held_word, own_days, runs_by_tap, takes_hands, under_way
-from ..state import Queued, QueuedMix, QueuedRun
+from ..state import Queued, QueuedHours, QueuedMix, QueuedRun
 from ..stores import Town, line_use
 from .by_share import lent
 from .line_runs import can_begin, has_hands
@@ -25,6 +25,8 @@ HANDS = frozenset((Wait.TAP, Wait.DAY))
 def cant_start(town: Town, entry: Queued) -> bool:
     """Something else than the hands holds it back now, what stands above it too (SC23). A mix starts unless it has stopped (SC43) or each of its jobs
     waits (991), and a job under way is no longer held back, but by a later stretch's card that has closed."""
+    if isinstance(entry, QueuedHours):
+        return entry.to is None and PLAYER not in in_town(town)
     if isinstance(entry, QueuedMix):
         jobs = mix_jobs(town, entry.mix)
         return bool(retired_in(town, entry.mix)) or bool(jobs) and all(_job_waits(town, card) for card in jobs)

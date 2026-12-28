@@ -1342,6 +1342,22 @@ export interface components {
             /** Makes */
             makes: components["schemas"]["Amount"][];
         };
+        /**
+         * HoursRow
+         * @description The hours that an answer costs (SC81): it can't be moved or taken out, and it is never sent back.
+         */
+        HoursRow: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "hours";
+            source: components["schemas"]["Id"];
+            /** @description The answer's button. */
+            name: components["schemas"]["Words"];
+            done_work: components["schemas"]["HandSeconds"];
+            work: components["schemas"]["HandSeconds"];
+        };
         /** Hurt */
         Hurt: {
             person: components["schemas"]["Id"];
@@ -2304,7 +2320,7 @@ export interface components {
             /** Links */
             links: components["schemas"]["Link"][];
         };
-        QueueRow: components["schemas"]["TapRow"] | components["schemas"]["RunRow"] | components["schemas"]["MixRow"];
+        QueueRow: components["schemas"]["TapRow"] | components["schemas"]["RunRow"] | components["schemas"]["MixRow"] | components["schemas"]["HoursRow"];
         Queued: components["schemas"]["TapEntry"] | components["schemas"]["RunEntry"] | components["schemas"]["MixEntry"];
         /**
          * Queueing

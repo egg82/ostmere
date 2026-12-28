@@ -31,7 +31,7 @@ function tappedNext(view: View, card: Card): Action | null {
 }
 
 /** It waits its turn in Next. */
-export const waits = (view: View, card: Card): boolean => view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);
+export const waits = (view: View, card: Card): boolean => view.queued.some((q, n) => "card" in q && q.card === card.card && n !== view.queued_on);
 
 /** Other work has the hands, and nothing else keeps it. */
 export const handsBusy = (view: View, card: Card): boolean => !card.no_room && card.blocked !== null

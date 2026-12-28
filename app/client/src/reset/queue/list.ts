@@ -102,7 +102,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     else if (held && !held.isConnected) list.querySelector<HTMLElement>("button.tq-side")?.focus({ preventScroll: true });
   }
 
-  const bring = (card: string): void => { unfolded = true; redraw(); reach(lines.get(ids[shown?.view.queued.findIndex((row) => row.kind !== "mix" && row.card === card) ?? -1] ?? "")?.node); };
+  const bring = (card: string): void => { unfolded = true; redraw(); reach(lines.get(ids[shown?.view.queued.findIndex((row) => "card" in row && row.card === card) ?? -1] ?? "")?.node); };
   const made: QueueList = { node, draw, bring };
   return made;
 }
@@ -116,18 +116,18 @@ function reach(row: HTMLElement | undefined): void {
 }
 
 /** Its job makes only what is full, so it is passed over until there is room. A tap entry that takes hands is never passed over for that. */
-const waits = (view: View, row: Row): boolean => row.kind !== "mix" && view.cards.some((c) => c.card === row.card && c.no_room && (row.kind === "run" || byLoad(c)));
+const waits = (view: View, row: Row): boolean => "card" in row && view.cards.some((c) => c.card === row.card && c.no_room && (row.kind === "run" || byLoad(c)));
 
 /** Its job meets a need that nobody has: the reason its tile gives. Not of the one under way. */
 function unfelt(ctx: ScreenContext, view: View, row: Row, on: boolean): string[] {
-  const job = row.kind === "mix" ? row.job : row.card;
+  const job = row.kind === "mix" ? row.job : row.kind === "hours" ? null : row.card;
   const block = on ? null : view.cards.find((c) => c.card === job)?.blocked;
   const said = block?.unfelt ? reasonOf(ctx, block) : null;
   return said ? [said] : [];
 }
 
 /** The one before the rules says whose job it waits for (914). */
-const after = (ctx: ScreenContext, row: Row): string[] => (row.kind !== "mix" && row.after_job ? [ctx.word("rule_after", { job: row.after_job.name })] : []);
+const after = (ctx: ScreenContext, row: Row): string[] => ("after_job" in row && row.after_job ? [ctx.word("rule_after", { job: row.after_job.name })] : []);
 
 /** What the row says under its name: that it is under way, then what ends it or how far it is. One that has the whole day, or whose
  * load lies there, says its time left in place of that, as its card does. */
@@ -140,7 +140,7 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));
-  if (row.held !== null) said.push(el("span", "tq-stopped", row.held));
+  if ("held" in row && row.held !== null) said.push(el("span", "tq-stopped", row.held));
   said.push(...unfelt(ctx, view, row, on).map((words) => el("span", "tq-stopped", words)));
   const gone = row.kind === "run" && (on || row.done_work > 0) ? howFar(ctx, row) : null;
   if (gone) said.push(el("span", "tq-done", gone));
@@ -203,6 +203,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
 
 /** What the row lacks, as its card prints it, or else each store that is kept for an entry above it (SC23). */
 function shortOf(ctx: ScreenContext, view: View, row: Row): { store: string; says(): Node }[] {
+  if (row.kind === "hours") return [];
   const kept = row.kind === "mix" ? [] : row.kept_stores.map((k) => ({ store: k.kept_store.id, says: () => el("span", "tq-kept", ctx.word("kept_for", { store: k.kept_store.name, card: k.kept_for.name })) }));
   return [...row.lacks.map((p) => ({ store: p.store, says: () => priceOf(ctx, view, p) })), ...kept];
 }

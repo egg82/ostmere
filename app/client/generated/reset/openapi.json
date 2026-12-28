@@ -3840,6 +3840,39 @@
         "title": "Hour",
         "type": "object"
       },
+      "HoursRow": {
+        "additionalProperties": false,
+        "description": "The hours that an answer costs (SC81): it can't be moved or taken out, and it is never sent back.",
+        "properties": {
+          "kind": {
+            "const": "hours",
+            "title": "Kind",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The answer's button."
+          },
+          "done_work": {
+            "$ref": "#/components/schemas/HandSeconds"
+          },
+          "work": {
+            "$ref": "#/components/schemas/HandSeconds"
+          }
+        },
+        "required": [
+          "kind",
+          "source",
+          "name",
+          "done_work",
+          "work"
+        ],
+        "title": "HoursRow",
+        "type": "object"
+      },
       "Hurt": {
         "additionalProperties": false,
         "properties": {
@@ -6373,6 +6406,7 @@
       "QueueRow": {
         "discriminator": {
           "mapping": {
+            "hours": "#/components/schemas/HoursRow",
             "mix": "#/components/schemas/MixRow",
             "run": "#/components/schemas/RunRow",
             "tap": "#/components/schemas/TapRow"
@@ -6388,6 +6422,9 @@
           },
           {
             "$ref": "#/components/schemas/MixRow"
+          },
+          {
+            "$ref": "#/components/schemas/HoursRow"
           }
         ]
       },

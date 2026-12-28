@@ -18,7 +18,7 @@ from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
 from ..stages import runs_by_tap, held_word
-from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
+from ..state import Day, Economy, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, line_use
 from .days import credited, one_off, placed, same_job, stores_on
 
@@ -245,13 +245,14 @@ def sent_again(economy: Economy, queue: tuple[Queued, ...]) -> tuple[Queued, ...
     fresh = [True] * len(sent)
     for n, old in enumerate(economy.orders.queue):
         at = next((i for i, new in enumerate(sent) if fresh[i] and same_job(old, new) and _place(old) == _place(new)), None)
-        stays = now is not None and now[0] == n or at is not None and _place(old) or isinstance(old, QueuedTap) and (_held_to(economy, old) or old.answered)
+        stays = (now is not None and now[0] == n or at is not None and _place(old) or isinstance(old, QueuedHours)
+                 or isinstance(old, QueuedTap) and (_held_to(economy, old) or old.answered))
         if at is not None:
             new = sent[at]
-            sent[at] = old if isinstance(old, QueuedMix) or isinstance(new, QueuedMix) else _times(old, 1 if _place(old) else max(1, new.times))
+            sent[at] = old if isinstance(old, QueuedMix | QueuedHours) or isinstance(new, QueuedMix | QueuedHours) else _times(old, 1 if _place(old) else max(1, new.times))
             fresh[at] = False
         if stays:
-            fixed.append((n - missing, (old if isinstance(old, QueuedMix) else _times(old, 1)) if at is None else sent.pop(at)))
+            fixed.append((n - missing, (old if isinstance(old, QueuedMix | QueuedHours) else _times(old, 1)) if at is None else sent.pop(at)))
             if at is not None:
                 fresh.pop(at)
         elif at is None:
@@ -272,7 +273,7 @@ def _times(entry: QueuedTap | QueuedRun, times: int) -> Queued:
 
 
 def _place(entry: Queued) -> bool:
-    return not isinstance(entry, QueuedMix) and entry.before_rules
+    return isinstance(entry, QueuedTap | QueuedRun) and entry.before_rules
 
 
 def _asked(entry: Queued) -> Queued:
@@ -281,4 +282,4 @@ def _asked(entry: Queued) -> Queued:
 
 
 def _unplaced(entry: Queued) -> Queued:
-    return replace(entry, before_rules=False, rule_first=False) if not isinstance(entry, QueuedMix) and entry.before_rules else entry
+    return replace(entry, before_rules=False, rule_first=False) if isinstance(entry, QueuedTap | QueuedRun) and entry.before_rules else entry

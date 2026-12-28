@@ -16,13 +16,15 @@ export function untilOf(goal: Goal): Until {
   return { kind: "skill", skill: goal.skill, level: goal.level };
 }
 
-export function entryOf(row: Row): Entry {
+/** Null for the hours that an answer costs: the server keeps that row where it is. */
+export function entryOf(row: Row): Entry | null {
+  if (row.kind === "hours") return null;
   if (row.kind === "tap") return { kind: "tap", card: row.card, times: row.times, before_rules: row.before_rules };
   if (row.kind === "run") return { kind: "run", card: row.card, times: row.times, before_rules: row.before_rules };
   return { kind: "mix", mix: row.mix, until: untilOf(row.until) };
 }
 
-export const setQueue = (rows: readonly Entry[], tapped = false): SetQueue => ({ kind: "set_queue", queue: [...rows], tapped });
+export const setQueue = (rows: readonly (Entry | null)[], tapped = false): SetQueue => ({ kind: "set_queue", queue: rows.filter((r) => r !== null), tapped });
 
 export const without = (rows: readonly Row[], at: number): SetQueue => setQueue(rows.filter((_, i) => i !== at).map(entryOf));
 
@@ -30,13 +32,13 @@ export const without = (rows: readonly Row[], at: number): SetQueue => setQueue(
 export const stays = (row: Row): boolean => row.kind === "tap" && row.all_day;
 
 /** What an answer picked: it can't be moved or taken out. */
-const picked = (row: Row): boolean => row.kind === "tap" && row.answered;
+const picked = (row: Row): boolean => row.kind === "hours" || row.kind === "tap" && row.answered;
 
 /** How many of the row's jobs wait: all of them but the one under way. */
-export const waiting = (row: Row, on: boolean): number => (row.kind === "mix" ? 1 : row.times - (on ? 1 : 0));
+export const waiting = (row: Row, on: boolean): number => (row.kind === "mix" ? 1 : (row.kind === "hours" ? 1 : row.times) - (on ? 1 : 0));
 
 /** It has the one place before the rules (914). */
-const first = (row: Row): boolean => row.kind !== "mix" && row.before_rules;
+const first = (row: Row): boolean => "before_rules" in row && row.before_rules;
 
 /** The rows that stay where they stand: a job under way, with some waiting or none, the one before the rules, and what only a picked
  *  answer can change. */
@@ -47,7 +49,7 @@ export const fixedRows = (rows: readonly Row[], on: number | null): ReadonlySet<
 export const onlyRead = (row: Row, on: boolean): boolean => stays(row) || picked(row) || waiting(row, on) <= 0;
 
 /** The entry at `from` taken out and put back at `to`; those at `fixed` stay, and the others move among themselves. */
-function moved(entries: readonly Entry[], fixed: ReadonlySet<number>, from: number, to: number): Entry[] {
+function moved<T>(entries: readonly T[], fixed: ReadonlySet<number>, from: number, to: number): T[] {
   const next = entries.filter((_, i) => !fixed.has(i)), among = (at: number): number => at - [...fixed].filter((i) => i < at).length;
   next.splice(among(to), 0, ...next.splice(among(from), 1));
   for (const at of [...fixed].sort((a, b) => a - b)) next.splice(at, 0, entries[at]!);
@@ -75,14 +77,14 @@ export function goalWords(ctx: ScreenContext, goal: Goal): string {
 /** A row's name, with how many of the job where there is more than one. */
 export const rowName = (ctx: ScreenContext, row: Row): string => {
   if (row.kind === "mix") return ctx.word("queue_until", { mix: row.name, goal: goalWords(ctx, row.until) });
-  return row.times > 1 ? ctx.word("queue_times", { card: row.name, n: String(row.times) }) : row.name;
+  return row.kind !== "hours" && row.times > 1 ? ctx.word("queue_times", { card: row.name, n: String(row.times) }) : row.name;
 };
 
 /** What each entry is, with a count where the same one is in the queue twice. */
 export function keysOf(rows: readonly Row[]): string[] {
   const seen = new Map<string, number>();
   return rows.map((r) => {
-    const what = r.kind === "tap" ? `tap ${r.card}` : r.kind === "run" ? `run ${r.card}` : `mix ${r.mix} ${JSON.stringify(r.until)}`;
+    const what = r.kind === "tap" ? `tap ${r.card}` : r.kind === "run" ? `run ${r.card}` : r.kind === "hours" ? `hours ${r.source}` : `mix ${r.mix} ${JSON.stringify(r.until)}`;
     const own = first(r) ? `${what} first` : what;
     const n = (seen.get(own) ?? 0) + 1;
     seen.set(own, n);
@@ -94,7 +96,7 @@ export function keysOf(rows: readonly Row[]): string[] {
 export function oneOff(rows: readonly Row[], on: number | null, key: string): SetQueue | null {
   const at = whereNow(rows, key), row = rows[at];
   if (!row || onlyRead(row, at === on)) return null;
-  if (row.kind === "mix" || row.times === 1) return without(rows, at);
+  if (row.kind === "mix" || row.kind === "hours" || row.times === 1) return without(rows, at);
   return setQueue(rows.map((r, i) => entryOf(i === at ? { ...row, times: row.times - 1 } : r)));
 }
 

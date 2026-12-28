@@ -10,7 +10,7 @@ from ..engine.core.ids import CardId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.state import Pause
 from .hands.days import (CardShare as CardShare, Day as Day, Mix as Mix, MixRule as MixRule, MixShare as MixShare, OnStore as OnStore, AmountMark as AmountMark, Mark as Mark, ShareMark as ShareMark, NeedIs as NeedIs, Otherwise as Otherwise,
-                         Part as Part, Queued as Queued, QueuedMix as QueuedMix, QueuedRun as QueuedRun,
+                         Part as Part, Queued as Queued, QueuedMix as QueuedMix, QueuedRun as QueuedRun, QueuedHours as QueuedHours,
                          QueuedTap as QueuedTap,
                          Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, SkillAt as SkillAt,
                          StoreAt as StoreAt, StoreShare as StoreShare, TapRule as TapRule, Until as Until, Waits as Waits)

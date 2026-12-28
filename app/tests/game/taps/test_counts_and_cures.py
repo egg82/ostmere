@@ -5,7 +5,7 @@ from functools import reduce
 import pytest
 
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import AmountMark, OnStore, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
+from ashfall_app.economy.state import AmountMark, OnStore, Queued, QueuedRun, QueuedTap, TapRule
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import SetQueue, SetRules
@@ -41,7 +41,7 @@ def cut(ruled: bool) -> Save:
 def test_a_cure_that_cuts_in_takes_no_count_and_one_long_absence_is_thirty_short_ones(ruled: bool) -> None:
     save = cut(ruled)
     assert has_hands(save) == BREW
-    assert [entry.times for entry in save.economy.orders.queue if not isinstance(entry, QueuedMix)] == [1, 2, 3]
+    assert [entry.times for entry in save.economy.orders.queue if isinstance(entry, QueuedTap | QueuedRun)] == [1, 2, 3]
     start, lasts = save.economy.time, 10 * HOUR
     once = advance(save, MADE, start + lasts).save
     often = reduce(lambda s, n: advance(s, MADE, start + lasts * n // 30).save, range(1, 31), save)

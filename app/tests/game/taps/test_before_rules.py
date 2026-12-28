@@ -5,10 +5,11 @@ from functools import reduce
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import PLAYER
+from ashfall_app.design.ids import PLAYER, EffectId
 from ashfall_app.economy.limits.rooms import RULED
-from ashfall_app.economy.state import Queued, QueuedMix, QueuedRun, TapRule
+from ashfall_app.economy.state import AmountMark, Claim, OnStore, Queued, QueuedHours, QueuedRun, TapRule, QueuedTap
 from ashfall_app.economy.stores import put
+from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.game.actions import SetQueue, SetRules
@@ -32,7 +33,7 @@ def ruled(save: Save, made: Catalogue, *cards: CardId) -> Save:
 
 
 def placed(save: Save) -> list[CardId]:
-    return [entry.card for entry in save.economy.orders.queue if not isinstance(entry, QueuedMix) and entry.before_rules]
+    return [entry.card for entry in save.economy.orders.queue if isinstance(entry, QueuedTap | QueuedRun) and entry.before_rules]
 
 
 def turned(save: Save, made: Catalogue, n: int) -> tuple[list[CardId | None], Save]:
@@ -108,3 +109,19 @@ def test_one_that_cannot_pay_its_stage_keeps_the_place_while_the_rules_go_on(tow
     later = on(short, made, 4 * 3600)
     assert placed(later) == [FLOOR] and on_now(later) == SNARES
     assert turns(paid, made, 3) == [SNARES, FLOOR, SNARES]
+
+
+def test_an_answers_hours_with_a_tap_between_two_steps_come_to_the_same_away_as_watched(town: Save, made: Catalogue) -> None:
+    """96d. The rule's job pays with all there is of its store, which runs dry."""
+    now = town.economy.time
+    claim = Claim(EffectId("owed"), PLAYER, Segment(now, 0, 0), 3600, words="a")
+    orders = replace(town.economy.orders, queue=(QueuedHours(claim.source, now),))
+    stores = {**town.economy.stores, STONES: put(48 * ONE, now)}
+    save = on(replace(town, economy=replace(town.economy, claims=(claim,), orders=orders, stores=stores)), made, 60)
+    dry = TapRule(OnStore(STONES, True, AmountMark(2 * ONE), AmountMark(ONE)), FLOOR)
+    save = tap(did(save, made, SetRules(PLAYER, (dry,))), made, WOOD)
+    assert placed(save) == [WOOD]
+    paid = on(save, made, 2400)
+    assert paid.economy.cards[FLOOR].paid and paid.economy.stores[STONES].start_value < 2 * ONE
+    once = on(save, made, 9600)
+    assert once.economy == on(paid, made, 7200).economy and not once.economy.claims

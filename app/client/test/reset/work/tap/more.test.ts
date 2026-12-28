@@ -19,7 +19,7 @@ p.server.act = async (asked) => {
   await act(asked);
   if (asked.action.kind === "set_queue") {
     const queued = asked.action.queue.map((e) => mine(e.kind === "mix" ? "" : e.card, e.kind === "mix" ? 1 : e.times));
-    view = { ...view, queued, cards: view.cards.map((c) => ({ ...c, in_next: queued.reduce((n, q) => n + (q.kind !== "mix" && q.card === c.card ? q.times : 0), 0) })) };
+    view = { ...view, queued, cards: view.cards.map((c) => ({ ...c, in_next: queued.reduce((n, q) => n + ("card" in q && q.card === c.card ? q.times : 0), 0) })) };
   }
   return { kind: "view", view };
 };

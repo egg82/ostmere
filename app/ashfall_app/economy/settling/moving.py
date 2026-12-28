@@ -6,7 +6,7 @@ from ...engine.core.ids import CardId
 from ...engine.core.units import QUANTITY_SCALE
 from ..cards import paces
 from ..hands.called import counted, marks, moving_turns
-from ..hands.claims import left_of, worked
+from ..hands.claims import left_now, worked
 from ..hands.times import theirs_at, worked_at
 from ..limits import cellar
 from ..limits.floors import floor
@@ -53,7 +53,7 @@ def crossings(at: Instant) -> list[int]:
     for (card, store), left in (*at.wants.items(), *at.lacks.items()):
         more = left + floor(at.town, store) - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
-    out += [reaches(hands, economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
+    out += [reaches(hands, economy.time, left_now(economy, economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
     out += [*(case.ends for case in economy.cases), *pool_turns(at)]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
@@ -77,7 +77,7 @@ def after(at: Instant, to: int) -> Economy:
         assert state.work is not None
         done = min(left, moved(hands, economy.time, to))
         cards[card] = replace(state, work=replace(state.work, start_value=state.work.start_value + done))
-    claims = tuple(c for n, claim in enumerate(economy.claims) if (c := worked(claim, moved(at.owed.get(n, NONE), economy.time, to), at.town.plan.awaiting, to)))
+    claims = tuple(c for n, claim in enumerate(economy.claims) if (c := worked(claim, min(left_now(economy, claim), moved(at.owed.get(n, NONE), economy.time, to)), at.town.plan.awaiting, to)))
     if to > economy.time and digging(at.town.plan, at.table):
         tallies[DUG] = economy.dusk
     tallies = pool_at(at, tallies, to)
