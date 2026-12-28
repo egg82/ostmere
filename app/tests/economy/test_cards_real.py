@@ -10,6 +10,7 @@ from ashfall_app.design.effects import Do, On
 from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.cardlife.odds import can_hurt
 from ashfall_app.economy.cards import Wait, send, state_of, waits
+from ashfall_app.economy.hands.pace import skill_pace
 from ashfall_app.economy.limits.kinds import of_the_skill, paces
 from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.state import CardState, Trip
@@ -183,6 +184,13 @@ def test_the_paces_that_name_a_skill_alone_reach_its_jobs_and_multiply(made: Cat
     loop = begun(holding(), replace(only, effects={i: replace(made.effects[i], when=ALWAYS) for i in paces}), hands={sort.id: 1})
     work = sort.work(bool)
     assert work and loop.run(DAY) and loop.economy.time == math.ceil(work * HOUR * Fraction(4, 5) ** 3)
+
+
+def test_a_pace_on_a_skill_scoped_to_a_person_is_of_their_hours_alone(made: Catalogue) -> None:
+    only, (press,) = alone(made, "press_ward")
+    rate = replace(made.effects[EffectId("iv-2/r_press_two")], when=ALWAYS)
+    at = begun(holding(), replace(only, effects={rate.id: rate}, people=made.people)).now().town
+    assert [skill_pace(at, PersonId(who), press) for who in ("kate", "piers", "player")] == [2, 1, 1]
 
 
 def test_a_pace_that_names_a_skill_alone_is_its_jobs_unless_a_field_says_otherwise(made: Catalogue) -> None:
