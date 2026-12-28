@@ -8,7 +8,7 @@ import { Doing } from "../work/doing";
 import { lasting } from "../shell/clock";
 import { priceOf } from "../work/tile";
 import { byLoad, whenText } from "../work/facts";
-import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, type Row } from "./entries";
+import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
 
@@ -82,15 +82,18 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     doing.draw(view);
     plan.draw(view);
     const queued = view.queued;
-    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null));
+    node.hidden = queued.length === 0 && !canPlan(view) && !view.cards.some((c) => c.queue_as !== null);   // from when anything can wait (SC75)
+    const bare = queued.length === 0 && !canPlan(view);   // nothing in it to open
+    unfolded &&= !bare;
     head.hidden = !inline;
     body.hidden = inline && !unfolded;
     foot.hidden = inRules || !canPlan(view);
     head.setAttribute("aria-expanded", String(unfolded));
     chev.classList.toggle("up", unfolded);
+    chev.hidden = bare;
     setText(title, ctx.word("heading/queue"));
-    setText(first, inRules ? note : unfolded || !queued[0] ? "" : [rowName(ctx, queued[0]), ...(waits(view, queued[0]) ? [ctx.word("full")] : []), ...unfelt(ctx, view, queued[0], view.queued_on === 0), ...after(ctx, queued[0])].join(" "));
-    setText(rest, inRules ? String(queued.length) : unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
+    const words = inRules ? [note, String(waitingIn(view) || "")] : closedLine(ctx, view, unfolded);
+    [first, rest].forEach((part, i) => { setText(part, words[i]!); });
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
     const fixed = fixedRows(queued, view.queued_on), read = queued.map((row, at) => onlyRead(row, view.queued_on === at));
@@ -113,6 +116,15 @@ function reach(row: HTMLElement | undefined): void {
   row.tabIndex = -1;
   row.focus({ preventScroll: true });
   bringIntoView(document, row);
+}
+
+/** The closed line: the first entry that waits, and how much else does. */
+function closedLine(ctx: ScreenContext, view: View, open: boolean): [string, string] {
+  const queued = view.queued, at = queued.findIndex((row, i) => !(row.kind === "mix" && view.queued_on === i) && waiting(row, view.queued_on === i) > 0);
+  const next = queued[at], on = view.queued_on === at;
+  if (open || !next) return ["", ""];
+  const others = waitingIn(view) - waiting(next, on);
+  return [[rowName(ctx, next, on), ...(waits(view, next) ? [ctx.word("full")] : []), ...unfelt(ctx, view, next, on), ...after(ctx, next)].join(" "), others ? `+${others}` : ""];
 }
 
 /** Its job makes only what is full, so it is passed over until there is room. A tap entry that takes hands is never passed over for that. */
@@ -179,7 +191,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
     draw: (row, place, view, key) => {
       at = place;
       grip.draw(fixed ? null : key);
-      const on = view.queued_on === place, said = rowName(ctx, row);
+      const on = view.queued_on === place, said = rowName(ctx, row, on);
       node.classList.toggle("on", on);
       setText(name, row.kind === "mix" ? row.name : said);
       full.hidden = !waits(view, row);

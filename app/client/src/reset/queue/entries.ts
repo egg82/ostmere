@@ -37,6 +37,12 @@ const picked = (row: Row): boolean => row.kind === "hours" || row.kind === "tap"
 /** How many of the row's jobs wait: all of them but the one under way. */
 export const waiting = (row: Row, on: boolean): number => (row.kind === "mix" ? 1 : (row.kind === "hours" ? 1 : row.times) - (on ? 1 : 0));
 
+/** What waits in Next, of one card or of all, without what is under way (SC23): the number on a tile, in the strip and on Next's row. */
+export const waitingIn = (view: View, card?: string): number => view.queued.reduce((sum, row, at) => {
+  if (card !== undefined && (row.kind === "mix" || row.kind === "hours" || row.card !== card)) return sum;
+  return sum + (row.kind === "mix" && view.queued_on === at ? 0 : waiting(row, view.queued_on === at));
+}, 0);
+
 /** It has the one place before the rules (914). */
 const first = (row: Row): boolean => "before_rules" in row && row.before_rules;
 
@@ -74,10 +80,11 @@ export function goalWords(ctx: ScreenContext, goal: Goal): string {
   return ctx.word("queue_skill", { skill: goal.name, n: String(goal.level) });
 }
 
-/** A row's name, with how many of the job where there is more than one. */
-export const rowName = (ctx: ScreenContext, row: Row): string => {
+/** A row's name, with how many of the job wait where there is more than one. */
+export const rowName = (ctx: ScreenContext, row: Row, on: boolean): string => {
   if (row.kind === "mix") return ctx.word("queue_until", { mix: row.name, goal: goalWords(ctx, row.until) });
-  return row.kind !== "hours" && row.times > 1 ? ctx.word("queue_times", { card: row.name, n: String(row.times) }) : row.name;
+  const times = waiting(row, on);
+  return times > 1 ? ctx.word("queue_times", { card: row.name, n: String(times) }) : row.name;
 };
 
 /** What each entry is, with a count where the same one is in the queue twice. */
