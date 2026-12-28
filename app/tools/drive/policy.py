@@ -5,6 +5,17 @@ from dataclasses import dataclass, field, fields
 from pathlib import Path
 from typing import Any, Literal
 
+OFTEN: dict[str, float] = {
+    # a visit's chance of each, for the random player (`jobs` "random")
+    "move": 0.2, "town_mix": 0.1, "write_mix": 0.2, "edit_mix": 0.1, "delete_mix": 0.05, "take_off_mix": 0.05,
+    "write_rule": 0.2, "change_rule": 0.1, "drop_rule": 0.1, "reorder_next": 0.15, "take_off_next": 0.15,
+    "tend": 0.5,
+    # how long the player stays away: minutes, one and a half to two and a half days, else 1 to 14 hours
+    "short_away": 0.15, "long_away": 0.1,
+    # the chance that a time away is checked for told times, and for one advance against the same time in steps
+    "check_told": 0.5, "check_steps": 0.1,
+}
+
 
 @dataclass(frozen=True)
 class Policy:
@@ -33,6 +44,10 @@ class Policy:
     """Store to the share (of 10000) at which its rules let go."""
     stuck_after: int = 8
     """Visits in a row that show nothing new."""
+    dry_after: int = 10
+    """Visits in a row with nothing offered and nothing new, at which the town is noted as one that nothing changes."""
+    often: dict[str, float] = field(default_factory=lambda: dict(OFTEN))
+    """A file gives the numbers it changes; the rest are `OFTEN`'s."""
 
     def pick[T](self, how: str, options: list[T], *what: object) -> T:
         if how == "random":
@@ -51,4 +66,7 @@ def load(path: Path | None) -> Policy:
     unknown = set(doc) - {f.name for f in fields(Policy)}
     if unknown:
         raise ValueError(f"no such policy fields: {sorted(unknown)}")
-    return Policy(**{k: _held(v) for k, v in doc.items()})
+    often: dict[str, float] = doc.get("often", {})
+    if set(often) - set(OFTEN):
+        raise ValueError(f"no such chances: {sorted(set(often) - set(OFTEN))}")
+    return Policy(**{k: _held(v) for k, v in doc.items() if k != "often"}, often={**OFTEN, **often})
