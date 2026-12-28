@@ -7,12 +7,11 @@ from dataclasses import replace
 
 from ....design.ids import PLAYER
 from ....design.parts.town_needs import FiresOut, StoreEmpty
-from ....economy.cards import asks, between, goes_now, is_open, lacking, paces, state_of
+from ....economy.cards import paces
 from ....economy.hands.called import begins, marks
 from ....economy.hands.line_runs import bar_now, barless, left, length, rate_of, running, untapped
 from ....economy.hands.mixes import latched, runs
 from ....economy.hands.days import begun, one_off
-from ....economy.limits.floors import spare
 from ....economy.limits.rooms import has_room, running_now
 from ....economy.loads.laying import can_lay, lay_turns, price
 from ....economy.loads.lying import by_load, count_of, lies
@@ -167,15 +166,6 @@ def _paid(before: Town, after: Town) -> set[StoreId]:
     return {store for store in before.economy.stores if amount_in(after.economy, store) < amount_in(before.economy, store)}
 
 
-def _prices(town: Town) -> Iterable[tuple[StoreId, int]]:
-    """What a store crosses as a stage that lacks it can be paid for and starts by itself, as measures.Turn."""
-    for card in town.order(town):
-        if card.id in town.at_hand and is_open(town, card) and between(state_of(town.economy, card.id), card):
-            if short := lacking(town, card):
-                price, pile = asks(town, card, goes_now(town, card)), state_of(town.economy, card.id).pile
-                yield from ((store, price[store] - pile.get(store, 0) + amount_in(town.economy, store) - spare(town, store)) for store in short)
-
-
 def _freed(town: Town, last: bool) -> Economy:
     """As the round in hand is over. `last`: it was the last that its entry of Next asks for."""
     economy = town.economy
@@ -239,7 +229,7 @@ def _hands(at: Instant) -> Iterable[tuple[int, set[StoreId]]]:
         elif times > 1 and period and (then := over(_last(_by(at, end := first + (times - 1) * period)), True)[0]) != was:
             yield end, stirred(was, then, paid=set())
     stays, paid_now = over(town)
-    for store, mark in (*marks(town), *_prices(town)):
+    for store, mark in marks(town):
         if (when := _second(at, store, mark)) is None:
             continue
         there = _there(town, store, mark if at.table.rates[store] > 0 else mark - 1)
