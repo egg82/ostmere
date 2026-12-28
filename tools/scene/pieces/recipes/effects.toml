@@ -25,7 +25,7 @@ _wee_open = { rows = ".oo.b .oeor .oo.b ooo.. oooo. .oo..", o = "char0", e = "as
 # Nothing, 34 under a bird's feet: the row stands on the foot of its wall and is drawn with it, up on its top.
 _up = "rect 93 1 ink | clear 0 0 93 1 | at 0 45"
 ten = ["_wee | each 4,6 13,6 31,6 58,6 76,6", "_wee_open | each 22,6 40,6 49,6 67,6 85,6", "_up"]
-nine = ["_wee | each 4,6 13,6 31,6 58,6 76,6", "_wee_open | each 22,6 40,6 49,6 85,6", "_up"]
+nine = ["_wee | each 4,6 13,6 31,6 58,6 76,6", "_wee_open | each 40,6 49,6 67,6 85,6", "_up"]
 
 [burning_stick]
 _stick = "1 | sub 0 5 11 11 | swap any wood"
