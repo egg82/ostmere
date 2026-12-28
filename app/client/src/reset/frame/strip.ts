@@ -105,6 +105,7 @@ export class Strip {
 
   /** `open`: it is on the page, and not under the Map or the Book. */
   draw(view: View, open: boolean): void {
+    this.putAway(view);
     this.view = view;
     this.open = open;
     const owed = view.opened === null ? owedBy(view, this.past) : [];
@@ -120,6 +121,16 @@ export class Strip {
     this.ctx.sight.watch("room", this.ctx.actions, new Map([[this.node, this.node.hidden ? [] : short]]));
     if (open && document.visibilityState !== "hidden" && short.length > 0 && !this.covered(view)) for (const e of short) this.stood.add(endKey(e));
     this.report();
+  }
+
+  /** What the server let stand and doesn't any more goes (1042). */
+  private putAway(view: View): void {
+    const gone = new Set((this.view?.stood ?? []).map((l) => l.line).filter((line) => !view.stood.some((l) => l.line === line)));
+    for (const [node, { line }] of this.from) {
+      if (!gone.has(line.line)) continue;
+      this.from.delete(node);
+      node.remove();
+    }
   }
 
   /** A screen of its own is up in its place, or about to be. */
