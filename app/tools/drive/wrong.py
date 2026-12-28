@@ -6,10 +6,14 @@ from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
+from ashfall_app.economy.cards import paces
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game import api
+from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, encode
 from ashfall_app.game.screen import View
+from ashfall_app.game.show.desk import desk
 from ashfall_app.game.views.choices import CardView
 
 from .policy import Policy
@@ -85,20 +89,50 @@ class Watch:
         return api.advance(save, self.town.catalogue, at).save
 
     def _told(self, save: Save, until: int, rng: random.Random) -> None:
+        """A time told stands for "at this pace" (1083): before it comes, it may move only at a second when a rate that feeds it does."""
         now = save.economy.time
         found = [t for t in told(api.view(save, self.town.catalogue)) if now + 1 < t[0] <= until]
         if not found:
             return
         at, what, whose = rng.choice(found)
-        near = self._to(save, at - 1)
-        then = api.view(near, self.town.catalogue)
-        if (at, what, whose) not in (times := told(then)):
-            new = next((t for t, w, i in times if (w, i) == (what, whose)), None)
-            small = new is not None and abs(new - at) <= self.policy.skill_slack * (at - now)
-            if not (small and grew(api.view(save, self.town.catalogue), then)):
-                self.note("told-time", [what, whose, "moved-before"], save)
-        elif not happened(api.view(self._to(near, at), self.town.catalogue), at, what, whose):
-            self.note("told-time", [what, whose, "not-then"], save)
+        while at > save.economy.time + 1:
+            near = self._to(save, at - 1)
+            if (at, what, whose) in told(api.view(near, self.town.catalogue)):
+                if not happened(api.view(self._to(near, at), self.town.catalogue), at, what, whose):
+                    self.note("told-time", [what, whose, "not-then"], near)
+                return
+            before, after = self._moves(save, at, what, whose)
+            if self._feeds(before, what, whose) == self._feeds(after, what, whose):
+                self.note("told-time", [what, whose, "moved-before"], before)
+                return
+            new = next((t for t, w, i in told(api.view(after, self.town.catalogue)) if (w, i) == (what, whose)), None)
+            if new is None:
+                return
+            save, at = after, new
+
+    def _moves(self, save: Save, at: int, what: str, whose: str) -> tuple[Save, Save]:
+        """The town a second before the view stops telling `at`, and as it does. `save` tells it, and a second before `at` doesn't."""
+        low, high = save, at - 1
+        while high - low.economy.time > 1:
+            middle = self._to(low, (low.economy.time + high) // 2)
+            if (at, what, whose) in told(api.view(middle, self.town.catalogue)):
+                low = middle
+            else:
+                high = middle.economy.time
+        return low, self._to(low, high)
+
+    def _feeds(self, save: Save, what: str, whose: str) -> object:
+        """The rates that a time goes by: of a store, each line's and what loads take; of a card, the pace of its work."""
+        d = desk(save, self.town.catalogue, Seam())
+        lines = d.at.table.lines
+        view = api.view(save, self.town.catalogue)
+        if what in ("full", "empty"):
+            of = sorted((str(x.source), x.gets, x.want) for x in lines if x.store == whose)
+            return of, next((s.carted for s in view.stores if str(s.store) == whose), None)
+        card = CardId(whose)
+        fill = next((x.fill for x in view.cards if x.card == card), None)
+        return (d.at.table.hands.get(card), paces(d.at.town, d.at.table.hands).get(card, (None, 0))[0],
+                sorted((str(x.store), x.gets) for x in lines if x.source == whose), None if fill is None else fill.rate)
 
     def _steps(self, save: Save, until: int, rng: random.Random) -> None:
         now = save.economy.time
@@ -121,12 +155,6 @@ def told(view: View) -> list[Told]:
         out += [(at, what, str(s.store)) for what, at in (("full", s.fills_at), ("empty", s.empties_at))
                 if at is not None and (s.rate_until is None or at <= s.rate_until)]
     return out
-
-
-def grew(before: View, after: View) -> bool:
-    """Whether a skill is at a higher level."""
-    had = {s.skill: s.level for s in before.skills}
-    return any(s.level > had.get(s.skill, s.level) for s in after.skills)
 
 
 def happened(view: View, at: int, what: str, whose: str) -> bool:
