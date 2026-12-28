@@ -138,6 +138,12 @@ def stands(page: Page, groups: tuple[tuple[Said, ...], ...], shown: Set[LineKey]
     return replace(page, stood=(*(s for s in page.stood if s.line not in again), *new)[-STOOD:])
 
 
+def own_away(page: Page, written: Set[LineKey]) -> Page:
+    """As a visit begins: without what the page itself said in the strip, which stands for the visit that first shows it (1043). That
+    is every line but the `written` ones of the sheets."""
+    return replace(page, stood=tuple(s for s in page.stood if s.line in written))
+
+
 def _unheard(page: Page, said: tuple[Said, ...]) -> tuple[Said, ...]:
     return tuple(s for s in said if s.line in page.unheard)
 
