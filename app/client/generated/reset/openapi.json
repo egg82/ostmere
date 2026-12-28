@@ -2505,13 +2505,19 @@
           "fails": {
             "title": "Fails",
             "type": "boolean"
+          },
+          "ends": {
+            "description": "Hours owed, which are worked off. A standing claim has no end that the game knows.",
+            "title": "Ends",
+            "type": "boolean"
           }
         },
         "required": [
           "source",
           "name",
           "share",
-          "fails"
+          "fails",
+          "ends"
         ],
         "title": "Claim",
         "type": "object"

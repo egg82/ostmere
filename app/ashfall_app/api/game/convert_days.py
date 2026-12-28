@@ -20,7 +20,7 @@ def bar(n: Names, d: DayBar) -> days.DayBar:
 
 
 def _claim(n: Names, c: ClaimView) -> days.Claim:
-    return days.Claim(source=c.source, name=n.maybe(Named.SOURCE, c.source), share=c.share_bp, fails=c.fails)
+    return days.Claim(source=c.source, name=n.maybe(Named.SOURCE, c.source), share=c.share_bp, fails=c.fails, ends=c.ends)
 
 
 def mix(n: Names, m: Mix, stopped: tuple[CardId, CardId] | None, finished: frozenset[CardId]) -> days.Mix:

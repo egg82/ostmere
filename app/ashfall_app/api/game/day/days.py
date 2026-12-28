@@ -152,6 +152,8 @@ class Claim(Wire):
     """Null: the sheets have no word for it."""
     share: Share
     fails: bool
+    ends: bool
+    """Hours owed, which are worked off. A standing claim has no end that the game knows."""
 
 
 class JobPart(Wire):

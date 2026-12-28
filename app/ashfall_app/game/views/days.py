@@ -24,6 +24,8 @@ class ClaimView:
     source: EffectId | CardId
     share_bp: int
     fails: bool
+    ends: bool
+    """Hours owed: worked off."""
 
 
 class DayKind(Enum):
