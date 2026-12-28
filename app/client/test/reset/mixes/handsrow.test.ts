@@ -1,6 +1,5 @@
 // The head of the work column on a wide page: the mix's split with its percents, the mix's name, which is the list of mixes, and
 // Edit. With no mix, the parts of the one begun and New mix. What the running tile shows isn't said again.
-// "Next mix" is under it.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
@@ -32,12 +31,10 @@ assert.deepEqual(shown(), [`${names[0]} 60%`, `${names[1]} 40%`]);
 assert.deepEqual(segs(), ["hue-0", "hue-1"]);
 assert.deepEqual([texts(p, ".th-head .th-mix .th-name"), texts(p, ".th-head .th-edit"), texts(p, ".th-head .first")], [["Main"], ["Edit"], []]);
 assert.deepEqual(texts(p, ".th-head .th-says span"), [], "nothing to say, so nothing said");
-assert.equal(all(p, ".th-head .plan-open").length, 0, "Next mix is not in the head");
 press(all(p, ".th-head")[0]!);
 assert.equal(all(p, ".mix-page").length, 0, "the head itself is nothing to press");
 press(all(p, ".th-edit")[0]!);
 assert.ok(all(p, ".mix-page").length === 1, "Edit opens the mix");
-assert.equal(all(p, ".mix-page .plan-open").length, 1, "+ Plan is in it");
 
 // thirds stay thirds underneath and are said whole
 p = await up({ mixes: [{ ...main, parts: [part(base.cards[0]!.card, 3333), part(base.cards[1]!.card, 6667)] }, over] });

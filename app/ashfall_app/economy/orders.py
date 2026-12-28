@@ -84,9 +84,8 @@ class QueueSet:
 
 
 @dataclass(frozen=True)
-class PartiesRuled:
-    rules: tuple[PartyRule, ...]
-    """All of them: the one for every job with one place, and any job's own."""
+class PartyRuled:
+    rule: PartyRule
 
 
 @dataclass(frozen=True)
@@ -96,7 +95,7 @@ class CartsSized:
     small: bool
 
 
-type Order = PartiesRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | TownMixNamed | TownMixDeleted | StoreSplit | StoreFed | BillOrdered | QueueSet | CartsSized
+type Order = PartyRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | TownMixNamed | TownMixDeleted | StoreSplit | StoreFed | BillOrdered | QueueSet | CartsSized
 
 
 def ordered(town: Town, order: Order) -> Economy:
@@ -129,8 +128,8 @@ def ordered(town: Town, order: Order) -> Economy:
             return town_mixes.deleted(economy, mix)
         case QueueSet(queue, starts):
             return queued(town, queue, starts)
-        case PartiesRuled(rules):
-            return replace(economy, orders=replace(economy.orders, parties=rules))
+        case PartyRuled(rule):
+            return replace(economy, orders=replace(economy.orders, party=rule))
         case BillOrdered(lines):
             return replace(economy, orders=replace(economy.orders, bill=lines))
         case CartsSized(small):

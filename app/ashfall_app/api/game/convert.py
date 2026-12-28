@@ -28,7 +28,7 @@ def wire_view(v: View) -> view.View:
         notes=[note(x) for x in v.notes], questions=_questions(n, v), changeable=_changeable(n, v),
         cards=[card(n, c) for c in v.cards], others_jobs=list(v.others_jobs), stores=[_store(n, v, i) for i, s in enumerate(v.stores) if not s.camp], skills=_skills(n, v),
         queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, queued_can=v.queue.can, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id), v.finished_parts) for m in v.mixes], spare_mixes=sorted(v.spare_mixes), stop_lesson=v.stop_lesson, away_on=v.away_on,
-        orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
+        orders=_orders(n, v), party_order=_party_order(v), bill=bill(n, v.bill) if v.bill else None,
         roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[_felt(n, f) for f in v.felt],
         rule_needs=[days.RuleNeed(need=x.state, name=x.name, met_by=n.things(Named.CARD, x.cards)) for x in v.rule_needs],
         picture=None if v.picture is None else picture(n, v.picture), people=people(n, v.people), places=places(n, v.places),
@@ -113,9 +113,9 @@ def _orders(n: Names, v: View) -> list[days.OrderRows]:
     return [days.OrderRows(which=which, things=n.things(kind, ids)) for which, kind, ids in lists if ids]
 
 
-def _party_order(n: Names, v: View) -> list[days.PartyChoice]:
-    return [days.PartyChoice(who=p.who, twice=p.twice, me=p.me, only_card=None if p.card is None else n.thing(Named.CARD, p.card))
-            for p in v.orders.parties]
+def _party_order(v: View) -> days.PartyChoice | None:
+    p = v.orders.party
+    return None if p is None else days.PartyChoice(who=p.who, twice=p.twice, me=p.me)
 
 
 def _roads(n: Names, v: View) -> list[around.Road]:

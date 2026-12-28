@@ -47,5 +47,5 @@ def past(economy: Economy, *rates: str) -> Economy:
 def holding(time: int = 0, **stores: int) -> Economy:
     """A town whose dawns are at every whole day."""
     return Economy(time, {StoreId(s): put(units(n), time) for s, n in sorted(stores.items())}, {}, {}, (), {}, (), (), (),
-                   (), {}, NO_TOWN_MIXES, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {},
+                   (), {}, NO_TOWN_MIXES, Orders((), (), (), (), None, {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {},
                    time // 86_400 * 86_400 + NIGHTFALL)

@@ -5,11 +5,10 @@ from ...design.cards import ByParty, Card
 from ...design.conditions import Atom, Fact, Facts, Op
 from ...design.evaluate import first
 from ...design.ids import PLAYER, PersonId
-from ...engine.core.ids import CardId
 from ..cards import set_now, state_of
 from ..skills.learning import skill_of
 from ..skills.tops import NEW, reach
-from ..state import Economy, Me, PartyRule, Pick
+from ..state import Me, PartyRule, Pick
 from ..stores import Town
 from ..went import HOME
 from .odds import odds_now
@@ -30,26 +29,13 @@ class Unfilled(Enum):
     YOU = "order_you"
 
 
-def one_place(town: Town, card: Card) -> bool:
-    """A job that a rule can fill."""
-    return isinstance(card.doer, ByParty) and not card.at_share and not card.at_dawn and first(card.doer.slots, town.facts.holds) == 1
-
-
-def by_every_job(town: Town, card: Card) -> bool:
-    """The rule for every job with one place is for this one too, as things stand: it leaves alone a card that waits for the player."""
-    return isinstance(card.doer, ByParty) and one_place(town, card) and not town.facts.holds(card.doer.waits)
-
-
-def rule_of(economy: Economy, card: CardId | None) -> PartyRule | None:
-    return next((rule for rule in economy.orders.parties if rule.card == card), None)
-
-
 def rule_for(town: Town, card: Card) -> PartyRule | None:
-    """The rule that picks for this card now. None where the player does."""
-    if not one_place(town, card):
+    """The player's rule, where it picks for this card now: a job with one place that doesn't wait for the player to send somebody.
+    None where the player picks."""
+    rule, doer = town.economy.orders.party, card.doer
+    if rule is None or rule.who is Pick.HAND or not isinstance(doer, ByParty) or card.at_share or card.at_dawn:
         return None
-    rule = rule_of(town.economy, card.id) or (rule_of(town.economy, None) if by_every_job(town, card) else None)
-    return rule if rule and rule.who is not Pick.HAND else None
+    return rule if first(doer.slots, town.facts.holds) == 1 and not town.facts.holds(doer.waits) else None
 
 
 def fills(town: Town, card: Card, rule: PartyRule, can: tuple[PersonId, ...]) -> PersonId | Unfilled:

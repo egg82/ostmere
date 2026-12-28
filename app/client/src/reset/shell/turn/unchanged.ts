@@ -23,7 +23,7 @@ function reading(action: Action, view: View): unknown {
     case "delete_mix": return all([mix(view, action.mix), holders(view, action.mix)]);
     case "set_rules": return ruled(view, action.owner)?.rules ?? null;
     case "set_queue": return queue(view, action);
-    case "set_order": return action.which === "parties" ? rules(view, action) : null;
+    case "set_party_rule": return view.party_order && [view.party_order.who, view.party_order.twice, view.party_order.me];
     case "feed_store": return view.stores.find((s) => s.store === action.store)?.drains.map((d) => d.id) ?? null;
     case "size_carts": return view.roads.find((r) => r.settings.length > 0)?.settings ?? null;
     case "new_town_mix":   // on the count it was pressed in
@@ -33,6 +33,7 @@ function reading(action: Action, view: View): unknown {
     case "name_town_mix":
     case "delete_town_mix":
     case "split_store":
+    case "set_order":   // the bill's, which this page doesn't send
     case "pay_bill":
     case "scene_shown":
     case "start_share":
@@ -59,12 +60,6 @@ function card(view: View, id: string): unknown {
   return [c.name, c.paragraphs, c.in_sight, c.upside, c.at_place?.id, c.stage, c.stages, price(c.price), c.price_if_tapped, c.ready_at === null, c.back_at === null,
     ids(c.out), c.least, c.most, party(c.if_empty), c.usual, c.settings, c.one_tap, c.nobody_on, block(c.blocked), c.unmet_need, c.cannot_go.map((k) => [k.person, k.because]), c.hurts.map((h) => h.person), c.goes_at === null, c.queue_as, c.cuts_in,
     c.may_queue, c.times, ids(c.gives), c.theirs, queued];
-}
-
-/** The rules on screen, and each card that this gives a rule of its own. */
-function rules(view: View, action: Extract<Action, { kind: "set_order" }>): unknown {
-  const cards = action.picks.flatMap((p) => (p.card === null ? [] : [view.cards.find((c) => c.card === p.card)?.one_place || null]));
-  return all([view.party_order.map((r) => [r.who, r.twice, r.me, r.only_card?.id]), ...cards]);
 }
 
 function setting(view: View, id: string, one: string): unknown {

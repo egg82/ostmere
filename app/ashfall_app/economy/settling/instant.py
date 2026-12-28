@@ -11,10 +11,10 @@ from ...engine.core.state import Pause
 from ...engine.core.units import QUANTITY_SCALE
 from ..cards import state_of
 from ..needs.food_first import LACKS, lacking
-from ..hands.mixes import latched, ruled
+from ..hands.mixes import latched
 from ..hands.heads import queued_takes
 from ..hands.times import cut_rounds
-from .finishing import cut_asked
+from .finishing import cut_asked, ruled_tally
 from ..limits import cellar
 from ..limits.levels import kept
 from ..limits.held import SPENT, spent_kept
@@ -64,7 +64,7 @@ def noted(at: Instant) -> Economy:
     tallies |= cut_rounds(at.town)
     tallies |= kept(at.town, at.table)
     tallies |= lamps_to_keep(economy, at.town.facts)
-    tallies |= ruled(at.town)
+    tallies |= ruled_tally(at.town)
     tallies |= lacking(at.town)
     tallies |= spent_kept(economy, lambda store: an_hour(at, store) if store in at.caps else 0)
     tallies |= town_needs.met(at.town, at.table, lambda store: an_hour(at, store) if store in at.caps else 0)

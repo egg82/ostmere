@@ -4,6 +4,7 @@ import type { Wire } from "../../../api/reset";
 import type { Action, Actions } from "../../shell/actions";
 import type { Doing } from "../../work/doing";
 import type { View } from "../../shell/screen";
+import type { PartyRule } from "./order";
 import { setRules, type Rule } from "./ruleset";
 
 /** What the player has made of one day, and what of it is still to send. */
@@ -13,6 +14,8 @@ type Save = Extract<Action, { kind: "save_mix" }>;
 export class Ahead {
   private readonly wanted = new Map<string, Want>();
   private sending = false;
+  /** The rule for jobs with one place as the player has made it, and whether it is still to send. */
+  private order: { rule: PartyRule; unsent: boolean } | null = null;
   /** The mixes that a rule asked for: those still to send, which go before any rule, and those the view doesn't have yet. */
   private readonly saves: Save[] = [];
   private readonly made = new Map<string, Save>();
@@ -26,15 +29,19 @@ export class Ahead {
   rules(owner: string, rules: Rule[]): void { this.want(owner, "rules").rules = rules; this.go(); }
   mix(owner: string, mix: string): void { this.want(owner, "mix").mix = mix; this.go(); }
 
+  party(rule: PartyRule): void { this.order = { rule, unsent: true }; this.go(); }
+
   /** A mix for a rule that is asked for next. Where it isn't taken, neither is the rule. */
   make(save: Save): void {
     this.saves.push(save);
     this.made.set(save.mix, save);
   }
 
-  /** The server's view with the mixes that are on their way. */
+  /** The server's view with what is on its way: the mixes, and the rule for jobs with one place. */
   view(theirs: View): View {
     for (const m of theirs.mixes) this.made.delete(m.mix);
+    if (this.order && !this.sending && !this.order.unsent && !this.actions.untold) this.order = null;
+    if (this.order) theirs = { ...theirs, party_order: this.order.rule };
     if (this.made.size === 0) return theirs;
     const coming = [...this.made.values()].map((s) => ({ mix: s.mix, name: s.name!, parts: s.parts as View["mixes"][number]["parts"], retired: null }));
     return { ...theirs, mixes: [...theirs.mixes, ...coming] };
@@ -68,6 +75,10 @@ export class Ahead {
   private next(): Action | null {
     const save = this.saves.shift();
     if (save) return save;
+    if (this.order?.unsent) {
+      this.order.unsent = false;
+      return { kind: "set_party_rule", ...this.order.rule };
+    }
     for (const [owner, want] of this.wanted) {
       for (const what of want.unsent) {
         want.unsent.delete(what);
@@ -93,6 +104,7 @@ export class Ahead {
       this.last.clear();
       this.made.clear();
       this.saves.length = 0;
+      this.order = null;
       break;
     }
     this.sending = false;

@@ -18,14 +18,14 @@ from tests.economy.cardlife.test_parties import NEVER, OTHER, WALK, A, B, C, tow
 from tests.economy.small import DAY, HOUR, OPEN, small
 from tests.economy.towns import holding
 
-RESTED, BEST = PartyRule(Pick.RESTED, None), PartyRule(Pick.BEST, None)
+RESTED, BEST = PartyRule(Pick.RESTED), PartyRule(Pick.BEST)
 
 type Went = tuple[CardId, int, tuple[PersonId, ...], int]
 
 
-def ruled(*rules: PartyRule, home: dict[PersonId, int] | None = None, time: int = 0) -> Economy:
+def ruled(rule: PartyRule, home: dict[PersonId, int] | None = None, time: int = 0) -> Economy:
     economy = holding()
-    return replace(economy, orders=replace(economy.orders, parties=rules), tallies={HOME + p: at for p, at in (home or {}).items()}, time=economy.time + time)
+    return replace(economy, orders=replace(economy.orders, party=rule), tallies={HOME + p: at for p, at in (home or {}).items()}, time=economy.time + time)
 
 
 def job(name: str = "walk", **more: Any) -> Card:
@@ -53,17 +53,14 @@ def test_the_best_at_it_goes_and_a_tie_goes_to_the_more_rested() -> None:
     assert picks(ruled(BEST, home={A: 9, B: 5, C: 3}), job()) == ((C,), None)
 
 
-@pytest.mark.parametrize("waits, own, goes", [(NEVER, False, True), (ALWAYS, False, False), (ALWAYS, True, True)])
-def test_a_card_that_waits_for_the_player_is_filled_by_its_own_rule_alone(waits: object, own: bool, goes: bool) -> None:
-    rules = (RESTED, replace(RESTED, card=WALK)) if own else (RESTED,)
-    loop = town(ruled(*rules), small(cards=(job(waits=waits),), mouths=3))
+@pytest.mark.parametrize("waits, goes", [(NEVER, True), (ALWAYS, False)])
+def test_a_card_that_waits_for_the_player_is_never_filled_by_the_rule(waits: object, goes: bool) -> None:
+    loop = town(ruled(RESTED), small(cards=(job(waits=waits),), mouths=3))
     loop.run(HOUR)
     assert bool(state_of(loop.economy, WALK).trip) is goes
 
 
-def test_a_jobs_own_rule_counts_instead_and_a_pick_comes_before_both() -> None:
-    by_hand = PartyRule(Pick.HAND, WALK)
-    assert picks(ruled(RESTED, by_hand), job(empty=(C,))) == ((C,), None)
+def test_a_pick_comes_before_the_rule_which_is_for_a_job_with_one_place() -> None:
     assert picks(ruled(RESTED), job(empty=(C,))) == ((A,), None)
     assert picks(send(ruled(RESTED), WALK, (B,)), job()) == ((B,), None)
     mine = job()

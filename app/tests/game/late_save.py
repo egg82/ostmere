@@ -105,7 +105,7 @@ def economy(ids: Ids) -> Economy:
         placed={p: CrewId("crew") for p in people},
         town_mixes=TownMixes((TownMix(CrewId("town_2"), "Second"),), 2),
         orders=Orders((StateId("fire"),), (StateId("fire"), StateId("lamp")), (PlaceId("post"),), (BillId("salt"),),
-                      (PartyRule(Pick.RESTED, None),), {StoreId(ids.wood[0]): {ConsumerId("game:fire"): 2_500}}),
+                      PartyRule(Pick.RESTED), {StoreId(ids.wood[0]): {ConsumerId("game:fire"): 2_500}}),
         loads=(Load(PlaceId("post"), StoreId(ids.wood[0]), 5, NOW - 1, NOW + 1),),
         raids=RaidState({PlaceId("post"): 999_999}, frozenset({StateId("guard")}),
                         ((PlaceId("post"), StoreId(ids.wood[0]), 7), (PlaceId("post"), None, 0))),

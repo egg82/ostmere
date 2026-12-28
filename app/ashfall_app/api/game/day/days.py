@@ -243,8 +243,6 @@ class PartyChoice(Wire):
     twice: bool
     """Whoever went last time isn't picked."""
     me: Me
-    only_card: Thing | None
-    """Null: every job with one place."""
 
 
 class OrderRows(Wire):

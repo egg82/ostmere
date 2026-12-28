@@ -1,5 +1,5 @@
 // Next on the Rules tab (SC75): one row with its count in the player's own day, right before otherwise, that opens in place to the
-// list Tasks has, with no way to add to it there.
+// list Tasks has.
 import assert from "node:assert/strict";
 import type { FakeEl } from "../../../fake-dom";
 import { choose, wait, type Page } from "../../page";
@@ -23,7 +23,6 @@ press(head);
 await wait();
 assert.equal(onScreen(next(p).querySelector(".tq-body")!), true);
 assert.equal(next(p).querySelectorAll(".tq-row").length, 3);
-assert.equal(onScreen(next(p).querySelector(".tq-foot")!), false, "no second way to add");
 assert.equal((await sent(p, () => { press(next(p).querySelector(".tq-side")!); })).length, 1);
 
 

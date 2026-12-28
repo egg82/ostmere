@@ -167,11 +167,9 @@ class Me(Enum):
 
 @dataclass(frozen=True)
 class PartyRule:
-    """The player's rule for who fills a job with one place. All of it holds at once (EN44)."""
+    """The player's rule for who fills a job with one place, one for all such jobs. All of it holds at once (EN44)."""
 
     who: Pick
-    card: CardId | None
-    """None for every such job."""
     twice: bool = False
     """Whoever went on the job last time isn't picked for it."""
     me: Me = Me.NEVER
@@ -179,14 +177,15 @@ class PartyRule:
 
 @dataclass(frozen=True)
 class Orders:
-    """The lists the player puts in order. Each owner is one module: chain, carts, bill, parties, stores."""
+    """The lists the player puts in order. Each owner is one module: chain, carts, bill, party, stores."""
 
     chain: tuple[StateId, ...]
     chain_in_force: tuple[StateId, ...]
     """The copy taken at the last light (EN114)."""
     carts: tuple[PlaceId, ...]
     bill: tuple[BillId, ...]
-    parties: tuple[PartyRule, ...]
+    party: PartyRule | None
+    """None until the player sets it."""
     splits: Mapping[StoreId, Mapping[ConsumerId, int]]
     """Basis points of a shared store. Absent means equal parts (EN57)."""
     placed: Mapping[StateId, Value] | None = None

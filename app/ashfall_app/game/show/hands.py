@@ -8,7 +8,7 @@ from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
 from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_at
 from ...economy.cardlife import one_round
-from ...economy.cardlife.standing import can_rule, rule_of
+from ...economy.cardlife.standing import can_rule
 from ...economy.cardlife.theirs import named_alone
 from ...economy.cards import all_day, state_of
 from ...economy.hands.claims import claim_of, going
@@ -276,16 +276,12 @@ def full_waste(d: Desk, *who: PersonId, of: Set[CardId] | None = None) -> tuple[
     return tuple(out)
 
 
-def _rules(d: Desk) -> tuple[PartyRule, ...]:
-    if not can_rule(d.facts):
-        return ()
-    shown = {card.id for card in d.cards}
-    own = (rule for rule in d.save.economy.orders.parties if rule.card in shown)
-    return (rule_of(d.save.economy, None) or PartyRule(Pick.HAND, None), *own)
+def _rule(d: Desk) -> PartyRule | None:
+    return (d.save.economy.orders.party or PartyRule(Pick.HAND)) if can_rule(d.facts) else None
 
 
 def orders(d: Desk) -> Orders:
-    """The bill's list, and the player's shares of a store that is on screen. The rules for jobs with one place, that
-    for every job first, once they can be set. The other lists are neutral.py's."""
+    """The bill's list, and the player's shares of a store that is on screen. The rule for jobs with one place, once it
+    can be set. The other lists are neutral.py's."""
     splits = {s: kept for s, kept in d.save.economy.orders.splits.items() if s in d.stores}
-    return Orders((), (), (), tuple(line.id for line in on_list(d.at.town)), _rules(d), splits)
+    return Orders((), (), (), tuple(line.id for line in on_list(d.at.town)), _rule(d), splits)

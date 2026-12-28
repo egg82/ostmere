@@ -234,7 +234,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePeople"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["FeedStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"] | components["schemas"]["NameTownMix"] | components["schemas"]["DeleteTownMix"] | components["schemas"]["NewTownMix"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePeople"] | components["schemas"]["SetOrder"] | components["schemas"]["SetPartyRule"] | components["schemas"]["SplitStore"] | components["schemas"]["FeedStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"] | components["schemas"]["NameTownMix"] | components["schemas"]["DeleteTownMix"] | components["schemas"]["NewTownMix"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -573,16 +573,6 @@ export interface components {
             links: components["schemas"]["Link"][];
             /** @description In each stage, or in a round of a card with no stages. 0: it takes none. */
             work: components["schemas"]["HandSeconds"];
-            /**
-             * One Place
-             * @description It has one place, so it can have a rule of its own once `party_order` has any.
-             */
-            one_place: boolean;
-            /**
-             * Every Job
-             * @description The rule for every job with one place fills it as things stand. Not while it waits for the player to send somebody.
-             */
-            every_job: boolean;
             /** @description Why the rule that is to fill it sends nobody, as the page's own words name it. */
             unfilled: components["schemas"]["Unfilled"] | null;
             /**
@@ -1907,7 +1897,7 @@ export interface components {
          * OrderList
          * @enum {string}
          */
-        OrderList: "chain" | "carts" | "bill" | "parties";
+        OrderList: "chain" | "carts" | "bill";
         /**
          * OrderRows
          * @description One list for set_order, in its order now.
@@ -2003,16 +1993,6 @@ export interface components {
              */
             twice: boolean;
             me: components["schemas"]["Me"];
-            /** @description Null: every job with one place. */
-            only_card: components["schemas"]["Thing"] | null;
-        };
-        /** PartyPick */
-        PartyPick: {
-            who: components["schemas"]["Pick"];
-            /** Twice */
-            twice: boolean;
-            me: components["schemas"]["Me"];
-            card: components["schemas"]["Id"] | null;
         };
         PartyReply: components["schemas"]["PartyShown"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
         /**
@@ -2679,7 +2659,7 @@ export interface components {
         };
         /**
          * SetOrder
-         * @description The whole list in its new order. `picks` is for `parties` and `ids` for the others; the other one is empty.
+         * @description The whole list in its new order.
          */
         SetOrder: {
             /**
@@ -2690,8 +2670,21 @@ export interface components {
             which: components["schemas"]["OrderList"];
             /** Ids */
             ids: components["schemas"]["Id"][];
-            /** Picks */
-            picks: components["schemas"]["PartyPick"][];
+        };
+        /**
+         * SetPartyRule
+         * @description The rule for every job with one place.
+         */
+        SetPartyRule: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "set_party_rule";
+            who: components["schemas"]["Pick"];
+            /** Twice */
+            twice: boolean;
+            me: components["schemas"]["Me"];
         };
         /**
          * SetQueue
@@ -3310,8 +3303,7 @@ export interface components {
             queued_can: boolean;
             /** Orders */
             orders: components["schemas"]["OrderRows"][];
-            /** Party Order */
-            party_order: components["schemas"]["PartyChoice"][];
+            party_order: components["schemas"]["PartyChoice"] | null;
             bill: components["schemas"]["BillCard"] | null;
             /** Roads */
             roads: components["schemas"]["Road"][];

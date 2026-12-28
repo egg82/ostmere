@@ -26,7 +26,7 @@ export const afterJob = (ctx: ScreenContext, view: View, day: View["days"][numbe
 /** Stands for the name in the word, so that the rule after it can be set small. */
 const MARK = "\u0001";
 
-interface Ruled { name: string; rule: string; at: number }
+export interface Ruled { name: string; rule: string; at: number }
 
 /** What a rule runs while it has the hands, a job or a mix, by name, with the rule's number to stand small after it (SC37). */
 export function ruled(ctx: ScreenContext, view: View, day: View["days"][number]): Ruled | null {

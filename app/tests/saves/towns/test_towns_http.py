@@ -12,7 +12,6 @@ import pytest
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.engine.core.ids import AnswerId, LineKey
 from ashfall_app.game import api
-from ashfall_app.game.actions import Refusal, Why
 from ashfall_app.game.save import encode
 from tests.economy.small import DAY
 from tests.saves.towns.conftest import ASK, EVENING, GAME, NO, SHOWN, YES, Town
@@ -62,20 +61,6 @@ def test_the_same_action_twice_is_done_once_and_changes_nothing(town: Town):
     again = town.act(NO, 1)
     assert (again["kind"], again["view"]["actions"]) == ("view", 2)
     assert town.row() == kept
-
-
-def test_a_greyed_answer_says_why_in_the_version_of_its_reason_that_holds(town: Town):
-    ready(town)
-    got = town.act({**NO, "answer": "late"}, 1)
-    assert (got["kind"], got["why"], got["blocked"]["reason"]) == ("refused", "greyed", "late_now")
-
-
-def test_a_refusals_reason_has_words_when_the_view_has_no_such_question(town: Town):
-    """The first action after a dawn is refused by the visit it began, which isn't kept, so the view is of the save before it."""
-    town.begin()
-    town.open()
-    got = api.view(town.save(), GAME, Refusal(Why.GREYED, LineKey("late_first")))
-    assert not got.questions and got.words == {"late_first": "late_now"}
 
 
 def meeting(monkeypatch: pytest.MonkeyPatch) -> None:

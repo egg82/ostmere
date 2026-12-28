@@ -36,10 +36,9 @@ span.tq-side { box-sizing: border-box; border-color: transparent; }
 .tq-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .tq-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .6rem min(1rem, 4vw); border-top: 1px solid var(--rule); }
 .tq-foot[hidden] { display: none; }
-.tq-foot > .quiet-button, .tq-foot .plan-open { min-height: 44px; background: var(--press); font-size: var(--t-body); }
+.tq-foot > .quiet-button { min-height: 44px; background: var(--press); font-size: var(--t-body); }
 .tq-up > .tq-foot, .tq-drop > .tq-foot { position: sticky; bottom: 0; background: var(--raise); }
 .tq-queue .tq-foot { position: static; }
-.tq-foot > .plan { flex: 1 1 100%; min-width: 0; padding: 0; }
 .tq-queue-list > [hidden], .tq-queue-list[hidden] { display: none; }
 .tq-queue-list > .refused:empty { display: none; }
 .tq-queue-list > .refused { padding: .5rem 1rem; margin: 0; }
@@ -63,17 +62,3 @@ button:is(.tq-pick, .tq-side, .tq-line):active { background: var(--rule); }
 
 .card-said > .refused:empty { display: none; }
 .card-said > .refused { margin: 0; padding: 0 1rem .5rem; }
-/* "Next mix" (queue/plan.ts): at the foot of Next, and in a mix's page. */
-.plan { padding: 0 1rem 1.25rem; }
-.plan-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
-.plan-head > * { margin: 0; }
-.plan-title { font-size: var(--t-body); font-weight: 500; overflow-wrap: anywhere; min-width: 0; }
-.plan-close { flex: none; min-width: 2.75rem; }
-.plan-sub { margin: .25rem 0; font-size: var(--t-meta); color: var(--ink); }
-.plan-mix, .plan-goal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 .75rem; width: 100%; margin-top: .25rem; text-align: left; overflow-wrap: anywhere; }
-.plan-time { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ink); }
-.plan-shares { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .25rem; margin-top: .25rem; }
-.plan-or { font-size: var(--t-meta); color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
-.plan-or.named { flex-basis: 100%; text-align: right; }
-.plan-share { min-width: 2.75rem; }
-.plan > .refused:empty { display: none; }

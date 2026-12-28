@@ -16,6 +16,8 @@ import { onStore, type Draft, type Rule, type Slot, type StoreRule } from "./rul
 /** The row of a rule that isn't in the list yet, and of otherwise where no rule says it: its mix, or the way to a first one. */
 export const DRAFT = -1;
 export const FALLBACK = -2;
+/** The row for jobs with one place (order.ts). */
+export const ORDER = -3;
 
 export interface Shown { view: View; day: Wire["Day"] }
 export interface Entry { rule: Draft; id: number; n: number; number: string }

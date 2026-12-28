@@ -50,7 +50,7 @@ def view(**over: object) -> r.Shown:
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q),
                           level_from=30 * Q, level_to=200 * Q, brings="Level 5: work 10% faster", raised_by=[])],
-        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "away_on": None, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "others_jobs": [], "stop_lesson": False, "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
+        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "away_on": None, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "others_jobs": [], "stop_lesson": False, "orders": [], "party_order": None, "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
         "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.RULES, ScreenKind.BOOK)],
         "own_words": own_words(),
@@ -296,7 +296,7 @@ def places() -> r.Shown:
                                                     a.Bill(line="z2", name="Sweeping", costs=[], work=9 * 3600, unpaid=True)]),
         orders=[d.OrderRows(which=OrderList.CARTS, things=[MILL, QUAY]),
                 d.OrderRows(which=OrderList.BILL, things=[Thing(id="z1", name="Whitewash"), Thing(id="z2", name="Sweeping")])],
-        party_order=[d.PartyChoice(who=Pick.RESTED, twice=True, me=Me.DARK, only_card=None)], screens=[a.Screen(screen=s, new=s is ScreenKind.NEEDS) for s in kinds],
+        party_order=d.PartyChoice(who=Pick.RESTED, twice=True, me=Me.DARK), screens=[a.Screen(screen=s, new=s is ScreenKind.NEEDS) for s in kinds],
         cards=[card(1, None, at_place=MILL, stages=[], count="14 doors painted", matters=Matters.COUNT)])
 
 

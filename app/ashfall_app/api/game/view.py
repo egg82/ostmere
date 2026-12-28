@@ -64,7 +64,7 @@ class View(Wire):
     queued_can: bool
     """An entry of the queue can start now, so Next has a turn coming."""
     orders: list[OrderRows]
-    party_order: list[PartyChoice]
+    party_order: PartyChoice | None
     bill: BillCard | None
     roads: list[Road]
     camp: Camp | None

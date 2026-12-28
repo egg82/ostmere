@@ -8,13 +8,13 @@ from ..cards import state_of
 from ..limits.rooms import RULED
 from ..stages import started_once
 from ..hands.claims import going
-from ..state import Day, Economy, Queued, QueuedRun, QueuedTap, TapRule
+from ..state import Day, Economy, NeedIs, Queued, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from ..hands import line_runs
-from ..hands.days import begun, credited
+from ..hands.days import begun, credited, waits_of
 from ..hands.heads import away, tappable
 from ..hands.line_runs import Each, can_begin, length, put_in, rate_of, run_now, running, whole
-from ..hands.mixes import Runs, before_next, rule_holds, runs
+from ..hands.mixes import Runs, before_next, retired, rule_holds, ruled, runs, waiting
 from ..hands.times import OF, TIMES, WORKED, cut_rounds
 from .spans import reaches
 
@@ -26,6 +26,22 @@ def ruled_round(economy: Economy) -> CardId | None:
         return None
     done, whole = _of_round(economy, line)
     return line if 0 < done < whole else None
+
+
+def ruled_tally(town: Town) -> dict[str, int]:
+    """As `mixes.ruled`, but a round that a rule has begun keeps its tally though the rule's mark has let go (SC75): `finishing` then
+    takes it to its end. Where it couldn't go on, as with no room left, it goes as before."""
+    line, day = ruled_round(town.economy), town.economy.days.get(PLAYER, Day(None))
+    if line is None or day.tap is not None or not any(
+            isinstance(rule, TapRule) and rule.card == line and not _need_over(town, day, n) for n, rule in enumerate(day.rules)):
+        return ruled(town)
+    goes_on = town.facts.holds(town.plan.catalogue.cards[line].when) and not retired(town, line) and can_begin(town, line)
+    return {RULED + line: 1} if goes_on else ruled(town)
+
+
+def _need_over(town: Town, day: Day, n: int) -> bool:
+    """A need that the rule at that position waits on is over, which ends its round at once."""
+    return any(off and isinstance(when, NeedIs) for when, off in zip(waits_of(day.rules[n]), waiting(town, day, n)))
 
 
 def ruled_card(economy: Economy) -> CardId | None:
