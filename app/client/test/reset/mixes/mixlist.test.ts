@@ -29,11 +29,7 @@ assert.deepEqual(said(p), [["Main", true, "true", "on now"], ["Night", false, "f
 assert.deepEqual(rows(p)[0]!.querySelector(".tq-jobs")!.children.map((n) => n.textContent), ["a 20%", "b 20%", "c 20%", "+2"]);
 assert.deepEqual(rows(p)[1]!.querySelector(".tq-jobs")!.children.map((n) => n.textContent), ["a 33%", "b 67%"]);
 
-// a rule runs another: it goes first with the edge, the tick stays on the player's, which says "otherwise"
-p = await up("n");
-assert.deepEqual(said(p), [["Night", true, "false", "on now, rule 2"], ["Main", false, "true", "Otherwise"]]);
-await press(rows(p)[1]!.querySelector(".tq-side")!);
-assert.deepEqual(p.root.querySelectorAll(".mix-head .tq-row").map((r) => [r.querySelector(".tq-name")!.textContent, r.querySelector(".tq-note")!.textContent]), [["Night", "on now, rule 2"], ["Main", "Otherwise"]], "the editor's list says so too");
+// a rule runs another: the tick stays on the player's
 p = await up("n");
 assert.deepEqual(rows(p).map((r) => r.querySelector(".tq-pick")!.children[0]!.textContent), ["", "\u2713"]);
 

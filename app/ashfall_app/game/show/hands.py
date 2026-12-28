@@ -1,6 +1,6 @@
 """Everybody's day: mixes, rules, claims and what a full store wastes (SC41 to SC43)."""
 import math
-from collections.abc import Set
+from collections.abc import Mapping, Set
 from dataclasses import replace
 
 from ...design.cards import Card
@@ -19,6 +19,8 @@ from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, r
 from ...economy.hands.people import Folk, day_key, jobs_of_crews, one_named
 from ...economy.placing.on_crew import in_town
 from ...economy.hands.times import run_takes
+from ...economy.limits.rooms import has_room
+from ...economy.loads.laying import taken
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened
 from ...economy.placing.stays import stays
@@ -142,8 +144,16 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}, crew and not person),
                    jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])),
                    idle=_idle(d, who, whose), people=_people(d, CrewId(who)) if whose is None else (),
-                   idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None,
+                   idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=_background_on(d, day, place) if who == PLAYER else (),
                    own_mix=day.own if day.own in known else None)
+
+
+def _background_on(d: Desk, day: Day, place: Mapping[int, int]) -> tuple[int, ...]:
+    """The rules that hold and whose load lies with room to run (1024). A load that an entry of Next asked for too is the entry's (951)."""
+    town = d.at.town
+    entries = {e.card for e in town.economy.orders.queue if isinstance(e, QueuedTap) and e.began is not None}
+    return tuple(i for n, i in place.items() if isinstance(rule := day.rules[n], TapRule) and rule.card not in entries and rule_holds(town, day, n)
+                 and by_load(card := d.catalogue.cards[rule.card]) and taken(town, card) and has_room(town, card))
 
 
 def _people(d: Desk, whose: CrewId) -> tuple[PersonId, ...]:

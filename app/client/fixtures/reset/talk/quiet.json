@@ -723,6 +723,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "background_on": [],
     "and_waits": [],
     "full": [],
     "may_add": []
@@ -2174,6 +2175,10 @@
    {
     "word": "rule_after",
     "text": "after {job}"
+   },
+   {
+    "word": "rule_after_n",
+    "text": "after rule {n}"
    },
    {
     "word": "rule_not",

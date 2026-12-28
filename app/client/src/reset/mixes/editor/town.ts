@@ -33,7 +33,7 @@ export function withNew(view: View, owner: string, name: string, people: readonl
   const like = firstTown(view);
   if (owner !== NEW_TOWN || !like) return view;
   const made: Day = { ...like, owner, name, person_ids: [...people], active: null, own_mix: null, running: null, job: null, job_parts: [], line_waits: [], claims: [], idle: null,
-    stands_idle: false, crew_has: null, mix_has: null, job_has: null, rules: [], jobs_over: [], passed: [], rule_on: null, holding: [], and_waits: [], full: [] };
+    stands_idle: false, crew_has: null, mix_has: null, job_has: null, rules: [], jobs_over: [], passed: [], rule_on: null, holding: [], background_on: [], and_waits: [], full: [] };
   return { ...view, days: [...view.days.filter((d) => d.owner !== NEW_TOWN), made] };
 }
 
