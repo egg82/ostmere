@@ -43,7 +43,7 @@
 .sm-reading { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 /* px, whatever the text's size: the three stay where they are while it changes under the finger, and the strips under them end
    on their edge */
-.sm-size .sm-unit { flex: none; width: calc(4.3rem / var(--ts, 1)); min-width: 0; min-height: calc(2.75rem / var(--ts, 1)); padding: 0; }
+.sm-size .sm-unit { flex: none; min-width: calc(4.3rem / var(--ts, 1)); min-height: calc(2.75rem / var(--ts, 1)); padding: 0; }
 .sm-reading .sm-two { margin-right: calc(1.1rem / var(--ts, 1) - 1.1rem); }
 .sm-unit.sm-hand { font-family: "Reenie Beanie", "Segoe Print", cursive; font-size: 1.35rem; }
 .sm-times { margin: .3rem -1.1rem 0; padding: .8rem 1.1rem 0; border-top: 1px solid var(--rule); }   /* a line the full width: the times are every kind's */
