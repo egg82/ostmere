@@ -55,13 +55,10 @@ await press(p.root.querySelectorAll(".th-foot .tq-pick")[1]!);
 assert.deepEqual(open(), [false, false]);
 assert.ok(JSON.stringify(asked).includes(JSON.stringify({ kind: "run_mix", owner: day.owner, mix: "n" })), JSON.stringify(asked));
 
-// nothing queued: Next is there only for what "Next mix" can do, which takes two mixes
+// Next holds jobs (SC84): nothing queued and nothing that can wait leaves no Next, however many mixes there are
 p = await up({});
-assert.equal(at(p, ".th-next").hidden, false, "two mixes: Next mix can");
-assert.equal(at(p, ".th-next .th-name").textContent, "Next");
-p = await up({ mixes: [main] });
-assert.equal(at(p, ".th-next").hidden, true, "nothing queued and one mix");
-p = await up({ mixes: [main], queued: [TAP] });
+assert.equal(at(p, ".th-next").hidden, true, "nothing to open");
+p = await up({ queued: [TAP] });
 assert.equal(at(p, ".th-next").hidden, false, "something queued");
 
 // the job under way is what the strip says; with none, how much of the day nothing can take (SC43)

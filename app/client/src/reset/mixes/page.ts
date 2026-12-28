@@ -2,7 +2,6 @@
 import { el } from "../../ui/dom";
 import type { DayLeft, Screen, ScreenContext, View } from "../shell/screen";
 import { noAnswer, whyNot } from "../shell/refusal";
-import { queuePlan } from "../queue/plan";
 import { addTiles, byItself } from "./editor/add";
 import { goalLine } from "./editor/after";
 import { askSheet, type Asking } from "./editor/ask";
@@ -42,7 +41,6 @@ export class MixPage extends MixSends implements Screen {
   private readonly rows;
   private readonly tiles;
   private readonly foot;
-  private readonly plan;
   private readonly twice;
   private readonly who;
   /** The mix to open on, until a view is there to open it. */
@@ -101,7 +99,6 @@ export class MixPage extends MixSends implements Screen {
       evenly: () => { this.ask(null); this.edit((d) => stepped(d, past(d.now, this.now?.aside ?? null, (rest) => evenly(rest, this.now?.finished ?? [])), false)); },
       yes: () => { void this.dropAsked(); }, no: () => { this.ask(null); this.foot.more.focus(); },
     });
-    this.plan = queuePlan(ctx);
     this.who = townPart(ctx, (move, done) => this.send([move], null, done));
     this.twice = conflict(ctx, {
       take: () => { if (this.now) this.drafts.drop(this.now.mix.mix); this.restart(); },
@@ -110,7 +107,7 @@ export class MixPage extends MixSends implements Screen {
     this.said.setAttribute("role", "status");
     this.more.type = "button";
     this.more.addEventListener("click", () => { this.allStores = !this.allStores; this.redraw(); });
-    this.body.append(this.step, this.notice, this.twice.node, this.rows.node, this.who.node, this.rows.rest, this.more, this.plan.node);
+    this.body.append(this.step, this.notice, this.twice.node, this.rows.node, this.who.node, this.rows.rest, this.more);
     this.under.append(this.said, this.tiles.node, this.foot.node);
     this.node.append(this.title, this.head.node, this.bar.node, this.goal.node, this.body, this.under, this.sheet.node);
   }
@@ -283,7 +280,7 @@ export class MixPage extends MixSends implements Screen {
     const adding = this.adding ??= now.unsaved && kept(draft.now).length === 0 && (now.town === null || now.picked.get(this.owner) === "");
     const shows = this.short === null ? adding ? offers : null : makersOf(view, this.short, day).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
     this.tiles.draw(view, shows);
-    this.plan.draw(view, day.owner === view.days[0]?.owner); this.who.draw(view, madeFor(day.owner) === null ? now.town : null, { day, parts: draft.now });
+    this.who.draw(view, madeFor(day.owner) === null ? now.town : null, { day, parts: draft.now });
     const unanswered = this.retry !== null;
     const save = unanswered || now.saving().length > 0 && !elsewhere, two = save && now.shared;
     const mine = day.owner === view.days[0]?.owner ? ctx.word("save_mine") : ctx.word("save_theirs", { who: day.name });

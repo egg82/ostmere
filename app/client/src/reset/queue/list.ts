@@ -9,7 +9,7 @@ import { tileTime } from "../shell/clock";
 import { priceOf } from "../work/tile";
 import { byLoad, whenText } from "../work/facts";
 import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
-import { bareNext, canPlan, nextStands, queuePlan } from "./plan";
+import { bareNext, nextStands } from "./plan";
 
 
 interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, key: string): void }
@@ -28,10 +28,10 @@ export interface QueueList {
   leaving?: () => void;
 }
 
-/** `inRules`: Next's row of the Rules tab, whose line has the count, with no way to add to the list (SC75). */
+/** `inRules`: Next's row of the Rules tab, whose line has the count (SC75). */
 export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   const node = el("section", "tq-queue-list"), head = el("button", "tq-line"), body = el("div", "tq-body");
-  const list = el("ol", "tq-rows"), foot = el("div", "tq-foot"), plan = queuePlan(ctx);
+  const list = el("ol", "tq-rows");
   const title = el("b"), first = el("span", "tq-first"), rest = el("span", "tq-n"), chev = el("span", "tq-chev");
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
   /** For each row pressed and not yet answered, how many more presses have something to take off. */
@@ -42,8 +42,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   let unfolded = false, shown: { view: View; inline: boolean; note: string } | null = null;
   head.type = "button";
   head.append(title, " ", first, " ", rest, chev);
-  foot.append(plan.node);
-  body.append(list, foot);
+  body.append(list);
   node.append(head, body, doing.said);
   const redraw = (): void => { if (shown) draw(shown.view, shown.inline, shown.note); };
   head.addEventListener("click", () => {
@@ -80,14 +79,12 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     shown = { view, inline, note };
     if (moves.holds(redraw)) return;
     doing.draw(view);
-    plan.draw(view);
     const queued = view.queued;
     node.hidden = !nextStands(view);
     const bare = bareNext(view);
     unfolded &&= !bare;
     head.hidden = !inline;
     body.hidden = inline && !unfolded;
-    foot.hidden = inRules || !canPlan(view);
     head.setAttribute("aria-expanded", String(unfolded));
     chev.classList.toggle("up", unfolded);
     chev.hidden = bare;

@@ -1,4 +1,4 @@
-// A tap made while an earlier one has no answer is not thrown away: in the queue's order, its take-out, "Next mix" and the list of
+// A tap made while an earlier one has no answer is not thrown away: in the queue's order, its take-out and the list of
 // mixes. Each is worked out from the page as it stands when its turn comes. The server here answers only when the test says.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
@@ -9,7 +9,7 @@ import { page, payload, wait, type Page } from "../page";
 type View = Wire["View"];
 const big = payload<Wire["Shown"]>("largest_mix").view;
 const [TAP, RUN, MIX] = big.queued.map(entryOf) as [Entry, Entry, Entry];
-/** The opening, with two mixes to pick between: "Next mix" is there. */
+/** The opening, with two mixes to pick between. */
 import { key } from "./handle";
 const opening = (v: View): View => ({ ...v, queued_on: null, opened: payload<Wire["Shown"]>("first_day").view.opened, mixes: v.mixes.map((m) => ({ ...m, retired: null })) });
 const goal: Wire["Preview"]["goals"][number] = { until: { kind: "skill", skill: "k1", name: "Painting", level: 5 }, lands_at: big.at + 3600 };
@@ -58,11 +58,6 @@ const rows = (p: Page): FakeEl[] => p.root.querySelector(".tq-queue-list")!.quer
 const press = async (node: FakeEl): Promise<void> => { node.dispatchEvent(new FakeEvent("click", { detail: 1 })); await wait(5); };
 const out = (p: Page, at: number): Promise<void> => press(rows(p)[at]!.querySelector(".tq-side")!);
 const arrow = async (p: Page, at: number, k: string): Promise<void> => { key(rows(p)[at]!, k); await wait(5); };
-const plan = async (p: Page): Promise<void> => {
-  await wait(200);   // what it foretells is asked at most this often (mixes/forecast.ts, EVERY_MS)
-  for (const sel of [".plan-open", ".plan-mix", ".plan-goal"]) await press(p.root.querySelector(`.tq-queue-list ${sel}`)!);
-};
-const added = (mix: string): Entry => ({ kind: "mix", mix, until: { kind: "skill", skill: "k1", level: 5 } });
 
 // one taken off two rows: the second waits, and is taken from what the first left
 let s = await slow();
@@ -121,25 +116,6 @@ await s.answer();
 await out(s.p, 1);
 await s.all();
 assert.deepEqual([s.queues()[1], s.left()], [[one, two, MIX], [one, two, MIX]]);
-
-// "Next mix" picked while a take-out is out, and a take-out while that pick is out
-s = await slow(opening);
-await out(s.p, 0);
-await plan(s.p);
-await s.all();
-assert.deepEqual(s.left(), [one, RUN, MIX, added("m1")]);
-s = await slow(opening);
-await plan(s.p);
-await out(s.p, 0);
-await s.all();
-assert.deepEqual(s.left(), [one, RUN, MIX, added("m1")]);
-
-// two picks, the second before the first is answered: both are at the end
-s = await slow(opening);
-await plan(s.p);
-await plan(s.p);
-await s.all();
-assert.deepEqual(s.left(), [TAP, RUN, MIX, added("m1"), added("m1")]);
 
 // the list of mixes: another, and back to the first before the answer
 const listed = (p: Page): FakeEl[] => p.root.querySelectorAll(".th-head .tq-row");
