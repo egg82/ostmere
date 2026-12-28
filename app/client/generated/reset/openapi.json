@@ -2720,6 +2720,11 @@
             "title": "Stands Idle",
             "type": "boolean"
           },
+          "day_off": {
+            "description": "Whoever's day it is has a day off: of a crew of several and a town mix, everybody in it.",
+            "title": "Day Off",
+            "type": "boolean"
+          },
           "crew_has": {
             "anyOf": [
               {
@@ -2847,6 +2852,7 @@
           "claims",
           "idle",
           "stands_idle",
+          "day_off",
           "crew_has",
           "mix_has",
           "job_has",
@@ -5760,6 +5766,11 @@
             "title": "Stands Idle",
             "type": "boolean"
           },
+          "day_off": {
+            "description": "They have a day off.",
+            "title": "Day Off",
+            "type": "boolean"
+          },
           "short_jobs": {
             "description": "The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.",
             "items": {
@@ -5826,6 +5837,7 @@
           "kept",
           "card",
           "stands_idle",
+          "day_off",
           "short_jobs",
           "in_group",
           "can_go",

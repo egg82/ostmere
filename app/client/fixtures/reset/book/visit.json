@@ -980,6 +980,7 @@
     "claims": [],
     "idle": null,
     "stands_idle": false,
+    "day_off": false,
     "crew_has": null,
     "mix_has": null,
     "job_has": null,
@@ -1186,6 +1187,7 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
+    "day_off": false,
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
@@ -1210,6 +1212,7 @@
     "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
     "card": null,
     "stands_idle": false,
+    "day_off": false,
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
@@ -1234,6 +1237,7 @@
     "kept": "Out at the quay until tomorrow.",
     "card": null,
     "stands_idle": false,
+    "day_off": false,
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
@@ -1258,6 +1262,7 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
+    "day_off": false,
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
@@ -2053,6 +2058,10 @@
    {
     "word": "idle",
     "text": "idle"
+   },
+   {
+    "word": "off_short",
+    "text": "day off"
    },
    {
     "word": "now",

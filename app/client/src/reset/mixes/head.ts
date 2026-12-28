@@ -55,8 +55,9 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       named(ctx, mix, name, shown.name);
       setText(state, shown.state);
       const day = shown.view.days.find((d) => d.owner === shown.owner);
-      idle.hidden = !(day?.stands_idle && day.running === shown.mix);
-      setText(idle, idle.hidden ? "" : idleSaid(ctx, shown.view, day));
+      idle.hidden = !((day?.stands_idle || day?.day_off) && day.running === shown.mix);
+      idle.classList.toggle("idle-said", !day?.day_off);
+      setText(idle, idle.hidden ? "" : day?.day_off ? ctx.word("off_short") : idleSaid(ctx, shown.view, day));
       const stopped = shown.view.mixes.some((m) => m.mix === shown.mix && m.retired !== null);
       const part = day?.running === shown.mix && day.job === null && !stopped ? day.mix_has : null;   // "after {job}" is no 0%
       has.hidden = part === null;

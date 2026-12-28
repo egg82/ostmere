@@ -6,6 +6,7 @@ from fractions import Fraction
 
 from ...design.ids import PLAYER, EffectId, PersonId
 from ...engine.core.ids import CardId
+from ..cardlife.hurts import in_bed
 from ..cardlife.parties import busy_with
 from ..cards import all_day
 from ..shares import NONE, WHOLE, Table, Worker
@@ -13,6 +14,7 @@ from ..stores import Town
 from .mixes import runs, saved_shares, set_by_player, shares_of
 from .pace import fit
 from .people import Folk
+from ..placing import turns
 from ..placing.on_crew import in_town
 
 LEAST_IDLE = Fraction(1, 100)
@@ -87,11 +89,17 @@ def is_full(workers: tuple[Worker, ...]) -> bool:
     return any(part.short for w in workers if any(p == PLAYER for p, _ in w.people) for part in w.claims)
 
 
+def day_off(town: Town) -> frozenset[PersonId]:
+    """Whom the page says a day off of (SC72): of those resting, whoever is neither laid up nor out on a job, which it says instead."""
+    return frozenset(who for who in turns.resting(town) - frozenset(in_bed(town))
+                     if busy_with(town.economy, town.plan.catalogue, who) is None)
+
+
 def stands_idle(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId) -> bool:
     """A mix that the player set for them, or for their crew, has jobs, and nothing on their day can run (SC72). It is read off the hours that
     the table gives, so a store at its edge holds it as it holds its makers (Economy.parted)."""
     crew = None if who == PLAYER else Folk(town).crew_of.get(who)
-    if not any(whose and set_by_player(town, whose) and saved_shares(town, runs(town, whose).mix) for whose in (who, crew)):
+    if who in turns.resting(town) or not any(whose and set_by_player(town, whose) and saved_shares(town, runs(town, whose).mix) for whose in (who, crew)):
         return False
     of = bar_of(town, workers, table, who)
     return of is not None and of.idle >= LEAST_IDLE and not any(of.lines.values())

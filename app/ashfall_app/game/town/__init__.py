@@ -113,6 +113,8 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     gone = set(now.away).difference(now.scene) if name in TOWN else set[PersonId]()
     everyone = {p: got for p, got in standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work, hurt).items()
                 if p not in heard and p not in sitting and p not in gone}
+    if theirs == "day":   # a day off is drawn at rest (SC72): their piece's plain standing
+        everyone |= {p: replace(got, pose="standing") for p in now.off if isinstance(got := everyone.get(p), Stand)}
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}

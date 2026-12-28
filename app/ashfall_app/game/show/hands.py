@@ -12,7 +12,7 @@ from ...economy.cardlife.standing import can_rule
 from ...economy.cardlife.theirs import named_alone
 from ...economy.cards import all_day, state_of
 from ...economy.hands.claims import claim_of, going
-from ...economy.hands.bar import bar_of, stands_idle, unfilled
+from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
@@ -133,6 +133,7 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
     by = now.by if now.by is not None else next((n for n, rule in kept.items() if isinstance(rule, TapRule) and rule.card == job == ruled), None)
     if whose != PLAYER and job is not None:
         by = None   # no rule of theirs is what has them
+    stood = _stood(d, who, whose)
     on = said(replace(got, whole=job if whose is not None else crews.whole), whose not in (None, PLAYER) and now.mix in known)
     return DayView(who, kind, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in passed if n in place),
@@ -143,9 +144,9 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    on.parts, tuple(ClaimView(c.source, n, c.short > 0, c.owed is not None) for c, n in on.claims), got.crew, on.mix, on.job,
                    _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}, crew and not person),
                    jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])),
-                   idle=_idle(d, who, whose), people=_people(d, CrewId(who)) if whose is None else (),
+                   idle=stood[0], people=_people(d, CrewId(who)) if whose is None else (),
                    idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=_background_on(d, day, place) if who == PLAYER else (),
-                   own_mix=day.own if day.own in known else None)
+                   own_mix=day.own if day.own in known else None, day_off=stood[1])
 
 
 def _background_on(d: Desk, day: Day, place: Mapping[int, int]) -> tuple[int, ...]:
@@ -166,9 +167,10 @@ def _unused(d: Desk, mix: CrewId) -> int | None:
     return round(min(of.idle for of in bars) * ALL) if bars else None
 
 
-def _idle(d: Desk, who: PersonId | CrewId, whose: PersonId | None) -> bool:
+def _stood(d: Desk, who: PersonId | CrewId, whose: PersonId | None) -> tuple[bool, bool]:
+    """Whether all whose day it is stand idle, and whether all have a day off."""
     people = (whose,) if whose else work_at(d.at.town, CrewId(who))[0]
-    return bool(people) and all(stands_idle(d.at.town, d.at.workers, d.at.table, p) for p in people)
+    return bool(people) and all(stands_idle(d.at.town, d.at.workers, d.at.table, p) for p in people), bool(people) and day_off(d.at.town).issuperset(people)
 
 
 def _short(d: Desk, card: Card) -> Refusal | None:

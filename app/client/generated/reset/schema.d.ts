@@ -937,6 +937,11 @@ export interface components {
              * @description Nothing can run in the mix that the player set, so whoever's day it is stands idle. False too for one that was emptied.
              */
             stands_idle: boolean;
+            /**
+             * Day Off
+             * @description Whoever's day it is has a day off: of a crew of several and a town mix, everybody in it.
+             */
+            day_off: boolean;
             /** @description The crew of several that has them while their own mix gets no hours. It may have no row of its own. */
             crew_has: components["schemas"]["Id"] | null;
             /**
@@ -2070,6 +2075,11 @@ export interface components {
              * @description Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied.
              */
             stands_idle: boolean;
+            /**
+             * Day Off
+             * @description They have a day off.
+             */
+            day_off: boolean;
             /**
              * Short Jobs
              * @description The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.

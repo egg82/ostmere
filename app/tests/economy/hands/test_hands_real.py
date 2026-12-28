@@ -16,6 +16,7 @@ from ashfall_app.economy.hands.pace import of_theirs, skill_pace
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.placing.on_crew import Crews, in_town
+from ashfall_app.economy.placing.turns import resting
 from ashfall_app.economy.limits.rooms import room_now
 from ashfall_app.economy.shares import Worker
 from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix
@@ -144,3 +145,15 @@ def test_more_or_less_of_an_hours_work_is_by_the_rates_number(made: Catalogue) -
     # After a visit, all of them at once, for seven days, and somebody in two of the crews once.
     for days, crews in ((0, home), (6, home), (7, ())):
         assert theirs(turned.economy, {(Fact.SEEN, "idle_day"): True, (Fact.DAYS, "idle_day"): days}) == of(*crews)
+
+
+def test_the_day_given_to_several_crews_at_once_is_the_day_its_card_is_done(made: Catalogue) -> None:
+    """No crew of theirs works it (SC72), and a change of the sheets' words mustn't end that unseen."""
+    at = {**FACTS, **{(Fact.OPENED, s): True for s in ("i-4", "ii-1", "iii-5", "v-2")}, (Fact.STATE, "notch_way"): "stop", (Fact.DONE, "notch_day"): True,
+          **{(Fact.STATE, f"{who}_is"): "town" for who in ("edith", "john", "walter")}}
+    now = town(made).now().town
+    on = Crews(replace(now, facts=facts_of(made, at))).on
+    theirs = {who for crew in ("racks", "wood", "stone") for who in on.get(CrewId(crew), ())}
+    assert theirs
+    for days, off in ((0, theirs), (1, set[PersonId]())):
+        assert resting(replace(now, facts=facts_of(made, {**at, (Fact.DAYS, "notch_day"): days}))) == off
