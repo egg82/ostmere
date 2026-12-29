@@ -25,6 +25,7 @@ from .maps import maps_of
 from .needs import needs_of, town_needs_of
 from .opens import opens_of
 from .page import Pages, sum_of
+from .placed import presses_of
 from .released import may_join, read_released
 from .source import Json, Source, read
 
@@ -168,6 +169,7 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     ids = {"state": made.states, "store": made.stores, "card": made.cards, "rate": {r["id"] for _, r in rows["rates"]},
            "scene": {r["id"] for at, r in rows["scene"] if at in src.over}}
     made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects), maps=maps_of(src),
+                   presses=presses_of(src, made.cards.values()),
                    abilities=abilities_of(src, made.people, made.cards.values(), effects.values()))
     made = replace(made, awaited=frozenset(CardId(a.name) for when, _ in conditions(made) for a in atoms(when) if a.fact is Fact.BEGUN))
     return made, tuple(src.problems)
