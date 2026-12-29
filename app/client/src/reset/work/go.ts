@@ -5,6 +5,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
 import { type Card, going, handsOn, shortBy } from "./facts";
 import { inNext, oneMore, startOf } from "./run";
+import { sounds } from "../sound/press";
 
 const stuck = (view: View, card: Card): boolean =>
   card.blocked !== null || card.unmet_need !== null || card.cannot_go.length > 0 || going(view, card) || card.price.some((p) => shortBy(p) > 0);
@@ -25,6 +26,7 @@ export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement,
   tap.addEventListener("click", () => {
     if (!shown) return;
     const id = shown.card.card, more = oneMore(shown.view, shown.card);
+    sounds(tap, more ? shown.card.press : "silent");
     if (!more) { does.open(); return; }
     tapFeedback();
     if (more.starts) does.started(id);

@@ -15,6 +15,7 @@ import { offers, ofTown } from "../shares";
 import { jobsSaid } from "./jobs";
 import { personOf, placeList, placesOf } from "./places";
 import { dayHurt } from "../../party/hurt";
+import { opens, sounds } from "../../sound/press";
 
 type Mix = View["mixes"][number];
 
@@ -63,6 +64,7 @@ function ruleRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; dr
   pick.append(tick, words);
   node.append(pick);
   pick.addEventListener("click", press);
+  opens(pick);
   return { node, draw: (by, down) => { sayRuled(name, by); setText(note, down ? "" : ctx.word("rule_on")); } };
 }
 
@@ -136,7 +138,7 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
     on.town?.(whose);
     wish((view) => (view.days.find((d) => d.owner === whose)?.active ? { kind: "run_mix", owner: whose, mix: null } : null));
   });
-  const added = button("mix-new", () => { shut(); on.edit(owner, ""); });
+  const added = opens(button("mix-new", () => { shut(); on.edit(owner, ""); }));
   const close = button("tq-close", shut);
   foot.append(added, close);
   held.panel.append(list, foot);
@@ -202,6 +204,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
   pick.type = side.type = "button";
   tick.setAttribute("aria-hidden", "true");
   words.append(name, " ", note, " ", why, " ", does.jobs, does.bar, bent);
+  opens(side);
   pick.append(tick, words);
   node.append(pick, side);
   pick.addEventListener("click", () => { (waits ? on.edit : on.pick)(id); });
@@ -212,6 +215,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       id = mix.mix;
       drawBent(bent, who ? bentSaid(ctx, view, who, owner, mix.parts) : []);
       waits = mix.parts.length === 0 && drafts.work(id).length > 0;   // nothing saved to put to work: the press opens the draft
+      sounds(pick, waits ? "silent" : null);
       const day = view.days.find((d) => d.owner === owner);
       const runs = day?.running === id, chosen = day?.active === id;
       const stopped = stoppedSaid(ctx, mix), held = day !== undefined && holding(view, day) !== null && (day.running ?? day.active) === id, off = runs && noMixOn(day);

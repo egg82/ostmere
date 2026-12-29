@@ -54,7 +54,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
     let song: { left: number; done: () => void } | null = null;
     let shown: () => void = () => undefined;
     const speaker: Speaker = {
-      unlock: () => undefined, levels: () => undefined, breathe: () => undefined, once: (r) => { shots.push(r); return () => undefined; }, sounding: () => out.sounding || beds.at(-1)?.endsWith(" on") === true,
+      unlock: () => undefined, levels: () => undefined, breathe: () => undefined, once: (r) => { shots.push(r); return () => undefined; }, press: () => undefined, sounding: () => out.sounding || beds.at(-1)?.endsWith(" on") === true,
       // today's speaker ends a piece that was cut off for over 30 s as sound comes back
       refresh: () => { if (!state.hidden && !state.muted && cutAt !== null) { if (clock.at - cutAt > 30 * SEC) end(); cutAt = null; } else if (state.hidden || state.muted) cutAt ??= clock.at; },
       load: async (_, r) => { await slow.get(r); return !missing.includes(r); },

@@ -8,6 +8,7 @@ import type { Column, Screen, ScreenContext, View } from "../shell/screen";
 import { lightWord, Pictured } from "./picture";
 import { pastWith, playOf, restOf, type Play } from "./play";
 import { Saying } from "./saying";
+import { opens } from "../sound/press";
 
 /** The box for the lines is in the page this long before the first one, or a screen reader takes that one for old text. */
 const FIRST_LINE_MS = 60;
@@ -47,6 +48,7 @@ class SceneScreen implements Screen {
     this.saying = new Saying(ctx);
     const bar = el("div", "scene-bar");
     this.main.type = this.rest.type = "button";
+    opens(this.main, this.rest);
     bar.append(this.rest, this.main);
     this.node.append(this.picture.node, this.saying.node, bar);
     this.main.addEventListener("click", () => this.press(true));

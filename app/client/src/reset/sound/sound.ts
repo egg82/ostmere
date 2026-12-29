@@ -6,7 +6,9 @@ import { placeOnScreen } from "../shell/place";
 import { captions } from "./caption";
 import { hearCues } from "./cues";
 import type { LevelKind } from "./levels";
+import { jobEnds } from "./done";
 import { Playing } from "./playing";
+import { presses } from "./press";
 import { webSpeaker, type SpeakerContext } from "./speaker";
 
 async function fetchRecording(recording: string): Promise<ArrayBuffer> {
@@ -28,6 +30,9 @@ export function pageSound(held: Held): void {
     now: Date.now, after: (fn, ms) => { setTimeout(fn, ms); }, draw: Math.random, log: (line) => console.info(line), scene: () => document.querySelector(SCENES) !== null,
   });
   hearCues(playing);
+  const pressed = presses(speaker, Math.random), jobs = jobEnds();
+  pressed.hear(document);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) jobs.away(); });
   const tick = () => { playing.tick(); setTimeout(tick, TICK_MS); };
   setTimeout(tick, TICK_MS);
   document.body.append(said.node);
@@ -43,6 +48,8 @@ export function pageSound(held: Held): void {
   held.onChange((sent) => {
     if (sent.kind !== "view") return;
     playing.draw(sent.view.sounds);
+    pressed.list(sent.view.presses);
+    if (!document.hidden && jobs.seen(sent.view)) pressed.play("done");
     said.place();
     // a scene the view brings is on the page once the view's own work is done: the beds ease as it opens
     setTimeout(() => moved());

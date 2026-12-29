@@ -2,6 +2,7 @@
 import { el, setText } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { leads } from "../talk/leads";
+import { opens } from "../sound/press";
 
 export class GoalLine {
   readonly node = el("div", "goal-bar");
@@ -32,6 +33,7 @@ export class GoalLine {
   private remake(tag: "button" | "p"): void {
     const line = el(tag, "goal-line");
     line.setAttribute("type", "button");
+    opens(line);
     line.append(this.label, this.text, this.count);
     line.addEventListener("click", () => this.go?.());
     this.line.replaceWith(line);

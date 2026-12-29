@@ -11,6 +11,7 @@ import { priceOf } from "../work/tile";
 import { byLoad, whenText } from "../work/facts";
 import { afterRound, afterRule, fixedRows, goalWords, ruleAhead, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
 import { bareNext, nextStands } from "./plan";
+import { opens } from "../sound/press";
 
 
 interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, key: string): void }
@@ -191,6 +192,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
   const lack = (store: string): { node: HTMLElement } => {
     const b = el("button", "tq-lack");
     b.type = "button";
+    opens(b);
     b.addEventListener("click", () => { press.store(store); });
     return { node: b };
   };

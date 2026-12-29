@@ -8,6 +8,7 @@ import { Doing } from "../work/doing";
 import { byLoad, handsOn, onlyShares } from "../work/facts";
 import { inNext } from "../work/run";
 import { waitingIn } from "./entries";
+import { sounds } from "../sound/press";
 
 /** The server says what Next takes. It takes what can start, what waits for stores or the hands, and what the hands are on. */
 const offered = (card: Wire["Card"], view: View): boolean =>
@@ -37,6 +38,7 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
     said: doing.said,
     draw: (card, view) => {
       id = card.card;
+      sounds(button, card.press);
       doing.draw(view);
       button.hidden = !offered(card, view);
       if (button.hidden) return;

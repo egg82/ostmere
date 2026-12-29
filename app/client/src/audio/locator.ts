@@ -5,7 +5,7 @@ import type { BedName, PieceName, SlotName } from "./slots";
 export interface Sound {
   /** Play a slot's one-shot `delayMs` from now, on the audio clock. `pitch` multiplies the slot's own ratio (a chain's
    * rising ticks). Never throws. Returns a cut: it fades the sound over CUT_MS, so one not yet begun never sounds. */
-  play(slot: SlotName, pitch?: number, delayMs?: number): () => void;
+  play(slot: SlotName, pitch?: number, delayMs?: number, level?: number): () => void;
   /** A looping bed, silent until `setLevel`. Never throws. */
   loop(bed: BedName): Loop;
   /** A piece of music, begun now and silent until `setLevel`; it plays once and ends on its own. Never throws. */

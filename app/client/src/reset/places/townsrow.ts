@@ -9,6 +9,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { shortBy } from "../work/facts";
 import { priceOf } from "../work/tile";
 import { hurtNow } from "../party/hurt";
+import { opens } from "../sound/press";
 
 export type Person = View["people"][number];
 export type Day = View["days"][number];
@@ -18,6 +19,7 @@ export function dayButton(owner: string, open: (owner: string) => void): HTMLBut
   const button = el("button", "to-person");
   button.type = "button";
   button.dataset["owner"] = owner;
+  opens(button);
   button.addEventListener("click", () => { open(button.dataset["owner"]!); });
   return button;
 }
@@ -93,6 +95,7 @@ export class TownsTile {
     this.owner = id;
     this.main.type = "button";
     this.main.dataset["person"] = id;
+    opens(this.main);
     this.main.addEventListener("click", () => { open(this.owner); });
     this.node.append(this.main);
   }

@@ -19,6 +19,7 @@ import { type Box, edgeOf, may, meets, over, placeBy, pointAt, type Round, type 
 import { covered, readable, rectOf, seenFor, seenScreen } from "./room";
 import { type Found, TAPPED, thingOf, type Used } from "./things";
 import { Waited } from "./waited";
+import { opens } from "../sound/press";
 
 type Note = Wire["Note"];
 
@@ -150,6 +151,7 @@ export class Notes {
     const words = wordsOf(this.box);
     const button = EDGE[due.at] !== undefined && !words.querySelector(".way");
     if (button) words.setAttribute("role", "button"); else words.removeAttribute("role");
+    opens(words);
     if (button || this.box.classList.contains("long")) words.setAttribute("tabindex", "0"); else words.removeAttribute("tabindex");
     if (!this.told.has(n.line)) this.say.textContent = n.text;
     this.told.add(n.line);

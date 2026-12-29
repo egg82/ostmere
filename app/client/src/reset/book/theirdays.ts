@@ -5,6 +5,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import type { BookPage, Kept } from "./kept";
 import { written } from "./leaf";
 import { lost } from "./lost";
+import { opens } from "../sound/press";
 
 type Theirs = Pick<BookPage, "page" | "day_ids"> & { readonly person: string };
 
@@ -16,6 +17,7 @@ export function theirDays(ctx: ScreenContext, kept: Kept, of: Theirs): { readonl
   said.append(lines, missed.node, all);
   node.append(list, said);
   let view: View | null = null, drawn = "";
+  opens(all);
   const open = (): string | null => (kept.said?.of === of.page ? kept.said.day : null);
   const number = (day: string): string => String(kept.find(day)?.page.day_number ?? "");
   all.addEventListener("click", () => { tapFeedback(); const day = open(); if (day !== null) ctx.goTo({ page: "book", id: day }); });

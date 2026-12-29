@@ -6,6 +6,7 @@ import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { lasts, type Store } from "./rates";
 import { drawnOn, keyOf, placeOf } from "./storeorder";
+import { opens } from "../sound/press";
 
 const HOUR = 3600;
 
@@ -27,6 +28,7 @@ export class LowLine {
 
   constructor(private readonly ctx: ScreenContext, open: (store: string, at: string) => void) {
     this.node.type = "button";
+    opens(this.node);
     this.node.hidden = true;
     this.node.addEventListener("click", () => { open(this.node.dataset["store"]!, this.at); });
   }

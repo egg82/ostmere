@@ -11,6 +11,7 @@ import { everyDay } from "./every/day";
 import { TOWN } from "../places/town";
 import { othersWaiting, tasksOf, type Card } from "./facts";
 import { Looked, newsOf, toldAlready } from "./looked";
+import { opens } from "../sound/press";
 
 const TICK_MS = 30_000;
 
@@ -94,6 +95,7 @@ function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<s
   const rows = keyed(nav, Array.from(at.values()), (p) => p.id, made, (p) => {
     const node = el("button", "to-place");
     node.type = "button";
+    opens(node);
     node.addEventListener("click", () => { ctx.goTo({ page: "place", id: p.id, part: "work_here" }); });
     return { node };
   });

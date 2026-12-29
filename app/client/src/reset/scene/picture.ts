@@ -9,6 +9,7 @@ import type { Coming } from "./lightings";
 import { ordered } from "./layers";
 import { Lights } from "./lights";
 import { filesOf, Loops } from "./loop";
+import { opens } from "../sound/press";
 
 type Picture = Wire["Picture"];
 /** `toned`: drawn with less colour than the rest, as today's game draws them. The wire has no such field yet. */
@@ -53,6 +54,7 @@ export class Pictured {
   constructor(private readonly art: Art) {
     this.drawn.setAttribute("role", "img");
     this.mark.type = "button";
+    opens(this.mark);
     this.mark.hidden = true;
     this.mark.tabIndex = -1;   // the button with the thing's name does the same, and is the one that is read out
     this.mark.setAttribute("aria-hidden", "true");

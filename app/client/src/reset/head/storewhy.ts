@@ -15,6 +15,7 @@ import { itemsStored } from "../shell/amounts";
 import type { ScreenContext, View, Where } from "../shell/screen";
 import { rateOf, writeRate, type Store } from "./rates";
 import { emptyAt, heldOf, wasteAt } from "./storeorder";
+import { opens } from "../sound/press";
 
 /** Whose job it is, the player's own day first. Null: nobody does it. */
 function doneBy(view: View, card: string): { share: number; said: string; to: Where } | null {
@@ -107,6 +108,7 @@ class WhyRow {
     const button = el("button", cls === "rate-new" ? "quiet-button" : "rate-go");
     button.type = "button";
     button.addEventListener("click", () => { if (this.to) ctx.goTo(this.to); });
+    opens(button);
     this.node.append(button);
     this.body = button;
   }

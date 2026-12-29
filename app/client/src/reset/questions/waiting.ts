@@ -5,6 +5,7 @@ import { fill } from "../places/townsrow";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { givenKey, givenNode } from "./given";
 import { whoAsks } from "./says";
+import { opens } from "../sound/press";
 
 export interface QuestionRow { node: HTMLButtonElement; draw(q: Wire["Question"], view: View): void }
 
@@ -13,6 +14,7 @@ export function questionRow(ctx: ScreenContext, question: string): QuestionRow {
   const node = el("button", "question-row");
   node.type = "button";
   node.dataset.question = question;
+  opens(node);
   node.addEventListener("click", () => { tapFeedback(); ctx.asking.open(question); });
   return {
     node,

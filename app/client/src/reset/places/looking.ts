@@ -12,6 +12,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { fill } from "./townsrow";
 import { idleDay, idleSaid } from "./idle";
 import { hurtNow } from "../party/hurt";
+import { opens } from "../sound/press";
 
 type Picture = Wire["Picture"];
 type Figure = Picture["figures"][number];
@@ -95,6 +96,7 @@ export class Looking {
       const button = el("button", "figure-tap");
       button.type = "button";
       button.dataset["person"] = f.person;
+      opens(button);
       button.addEventListener("click", (e) => { if (!(e as MouseEvent).detail) this.tap(f.person, true); });
       return { node: button };
     });
@@ -189,6 +191,7 @@ export class Looking {
     const button = el("button", "to-person");
     button.type = "button";
     button.dataset["person"] = person;
+    opens(button);
     button.addEventListener("click", () => { this.ctx.goTo({ page: "book", id: person }); });
     return button;
   }

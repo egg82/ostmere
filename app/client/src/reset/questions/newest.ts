@@ -4,6 +4,7 @@ import { el, only, setText } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { givenKey, givenNode } from "./given";
 import { questionRow, type QuestionRow } from "./waiting";
+import { opens } from "../sound/press";
 
 export class Newest {
   readonly node = el("div", "newest");
@@ -24,6 +25,7 @@ export class Newest {
   /** `again` draws the page once more; `counted`: a new question has been seen. */
   constructor(private readonly ctx: ScreenContext, private readonly again: () => void, counted: () => void) {
     this.all.type = "button";
+    opens(this.all);
     this.all.addEventListener("click", () => ctx.asking.openList());
     this.watch = new IntersectionObserver((entries) => {
       if (!this.row || !entries.some((e) => e.isIntersecting && e.target === this.row?.node)) return;

@@ -4,6 +4,7 @@ import { el, keyed, setText, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import type { BookPage, Kept } from "./kept";
 import { faceOf } from "./leaf";
+import { opens } from "../sound/press";
 
 export interface Faces {
   readonly node: HTMLElement;
@@ -14,6 +15,7 @@ function person(ctx: ScreenContext, view: View, page: BookPage, open: (page: str
   const node = el("li"), button = el("button", "book-row");
   button.type = "button";
   button.dataset["page"] = page.page;
+  opens(button);
   button.addEventListener("click", () => { tapFeedback(); open(page.page); });
   const name = el("span", "row-title"), isNew = el("span", "book-new");
   button.append(faceOf(ctx, view, page.person!, page.title), name, " ", isNew);

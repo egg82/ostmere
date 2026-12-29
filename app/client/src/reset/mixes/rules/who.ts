@@ -10,6 +10,7 @@ import { changeableOn, decidedRows, type Decided } from "../../questions/changea
 import { face } from "../../scene/face";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Still } from "../../work/press";
+import { opens } from "../../sound/press";
 
 /** The line, the idle one having the dot on their face too, then the rest of what the town knows of them. */
 function saidOf(ctx: ScreenContext, view: View, p: Person, doing: string): HTMLElement {
@@ -33,6 +34,7 @@ export function dayWho(ctx: ScreenContext, redraw: () => void) {
   const still = new Still(ctx.press, redraw);
   let decided = new Map<string, Decided>(), has = "";
   crew.type = "button";
+  opens(crew);
   crew.addEventListener("click", () => { ctx.goTo({ page: "rules", id: has }); });
   node.append(head, crew);
   return {

@@ -9,6 +9,7 @@ import { headJob } from "./job";
 import { afterJob, ruled } from "./list/list";
 import { mixPick, mixSplit, partsOf } from "./list/pick";
 import { daySays, type DaySays } from "./says";
+import { opens } from "../sound/press";
 
 /** Whose day it is, by the word for a person or for a crew. A crew of one named person is that person. */
 export function dayName(ctx: ScreenContext, day: View["days"][number]): string {
@@ -23,6 +24,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   const picked = mixPick(ctx, drafts, node, open), { mix, edit, list: mixes } = picked;
   let owner = "";
   first.type = "button";
+  opens(first);
   first.append(offer, " ", draft);
   first.addEventListener("click", () => { open(owner, ""); });
   what.append(mixed.node, one.node);

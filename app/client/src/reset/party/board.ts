@@ -14,6 +14,7 @@ import { hurtOf } from "./hurt";
 import { oddsWith, outcomesOf } from "./odds";
 import { PersonRow } from "./person";
 import { Pick, type Party } from "./pick";
+import { sounds } from "../sound/press";
 
 const LIST = new Intl.ListFormat("en");
 
@@ -91,6 +92,7 @@ class Board implements Part {
     setText(this.empty, empty);
     this.empty.hidden = this.theirs && card.unfilled !== null;
     for (const t of this.people) this.row(t, card);
+    sounds(this.foot.button, card.press);
     this.foot.draw(card, pick, pick.ids.map((id) => this.people.find((t) => t.id === id)?.name ?? null));
   }
 
@@ -134,9 +136,12 @@ class Board implements Part {
   private tapped(id: string): void {
     const { card, pick, doing } = this;
     if (!card || doing.busy) return;
+    const { tap } = this.rows.get(id)!;
+    sounds(tap, null);
     const picked = pick.ids.includes(id);
     if (!picked && this.last?.others.find((o) => o.person === id)?.kept) return;
     if (!picked && card.most > 1 && pick.ids.length >= card.most) {
+      sounds(tap, "refused");
       this.foot.noPlace(pick);
       this.show();
       return pulse(this.foot.note, "here");

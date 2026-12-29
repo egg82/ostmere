@@ -10,6 +10,7 @@ import { type Card, handsOn, held, inHand, onlyShares } from "./facts";
 import { forLater, handsBusy, oneMore, runOnce, tapInNext, waits } from "./run";
 import { wishes } from "../shell/turn/wishes";
 import type { Part } from "./parts";
+import { sounds } from "../sound/press";
 
 /** Why a tap does nothing: a full store by the tile's own word, the job that has the hands by its name, else what the server says. Nothing
  *  while other work has the hands and it goes in Next or stands there, which its row says. */
@@ -69,6 +70,7 @@ export function tapPart(ctx: ScreenContext): Part {
       const away = everyDay(drawn.card) && !drawn.card.needs_home ? drawn.card.cannot_go : [];
       const kept = keptFrom(ctx, drawn.view, drawn.card);
       why = kept && [...kept, ...reasons(ctx, { blocked: null, cannot_go: away })];
+      sounds(button, tap === "start" ? drawn.card.press : null);
       doing.draw(drawn.view);
       show();
     },

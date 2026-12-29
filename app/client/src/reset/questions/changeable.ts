@@ -10,6 +10,7 @@ import type { ScreenContext, View, Where } from "../shell/screen";
 import { way } from "../talk/leads";
 import type { Part } from "../work/parts";
 import { caseOf, costLine, whyNot } from "./says";
+import { opens } from "../sound/press";
 
 /** One that can't be changed any more: it opens to the same, with nothing to press. */
 export interface Fixed {
@@ -86,6 +87,7 @@ function decided(ctx: ScreenContext, first: Row): Decided {
   const rest = el("div", "decided-open");
   const change = el("button", "quiet-button decided-change");
   change.type = "button";
+  opens(change);
   change.addEventListener("click", () => { tapFeedback(); ctx.asking.open(question); });
   let now = first;
   const fold = (): void => {

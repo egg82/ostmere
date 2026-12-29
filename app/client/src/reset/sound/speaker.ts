@@ -19,6 +19,8 @@ export interface Speaker {
   /** True once the recording is ready to play, false where it is missing. Settles after the first tap. */
   load(kind: Kind, recording: string): Promise<boolean>;
   once(recording: string): () => void;
+  /** A press sound (SC87): a one-shot that takes no room among what sounds, so it keeps no sample or breath waiting. */
+  press(recording: string, pitch: number, level: number): void;
   /** Comes in or goes over the beds' time, from the level it has. */
   bed(recording: string, on: boolean): void;
   /** A scene has the page, or has left it: the beds ease under it and come back. */
@@ -71,6 +73,9 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
       const cut = made.play("tap");
       const drop = held.shot(context!.currentTime + recordings.seconds(recording));
       return () => { drop(); cut(); };
+    },
+    press(recording, pitch, level) {
+      if (allowed()) recordings.player("once", recording)?.play("tap", pitch, 0, level);
     },
     bed(recording, on) {
       let loop = loops.get(recording);

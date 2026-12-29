@@ -5,6 +5,7 @@ import { shared } from "../../mixes/facts";
 import { keyOf, WHOLE } from "../../mixes/shares";
 import { fill } from "../../places/townsrow";
 import type { ScreenContext, View } from "../../shell/screen";
+import { opens } from "../../sound/press";
 
 /** The mixes with a row for the job: each inside the running one with what comes through it, and the running one where it has one. */
 function holding(view: View, card: string): { through: ReadonlyMap<string, number>; own: string | null } {
@@ -33,6 +34,7 @@ export function throughLines(ctx: ScreenContext): { node: HTMLElement; draw(view
   function change(mix: string, name: string, card: string): HTMLElement {
     const b = el("button", "quiet-button", ctx.word("mix_change", { mix: name }));
     b.type = "button";
+    opens(b);
     b.addEventListener("click", () => {
       node.closest("dialog")?.close();
       ctx.goTo({ page: "day", id: owner, mix, part: keyOf({ kind: "card", id: card }),
