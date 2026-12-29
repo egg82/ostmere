@@ -2,11 +2,12 @@
 the time away."""
 import random
 
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game import actions as a
 
 from .policy import Policy
 from .see import Pick, picks, press, startable
-from .tend import fill_next, set_mix, set_rules, send_parties
+from .tend import fill_next, set_mix, set_rules, send_parties, waiting_goals
 from .town import Town
 from .wander import send_party, wander
 
@@ -16,6 +17,8 @@ SCENES = 60
 class Visit:
     def __init__(self, town: Town, policy: Policy, at: int, next_at: int) -> None:
         self.town, self.policy, self.now, self.next_at = town, policy, at, next_at
+        self.refused: list[CardId] = []
+        """The jobs for others whose send was refused."""
 
     def act(self, action: a.Action, offer: bool = False) -> bool:
         return self.town.act(self.now, action, offer)
@@ -76,7 +79,8 @@ class Visit:
                     self.pause(self.odd(2))
                     continue
                 view, found = self.town.view(), [x for x in found if x.card != card.card]
-            waiting = [r for i, r in enumerate(view.queue.rows) if i != view.queue.on]
+            left_for_later = {x.card for x in waiting_goals(self.policy, view)}
+            waiting = [r for i, r in enumerate(view.queue.rows) if i != view.queue.on and getattr(r.entry, "card", None) not in left_for_later]
             jobs = [x for x in found if x.queue_as is not None]
             card = self._choose(jobs) if jobs and not waiting else None
             if card is not None and not self.act(press(view, card), offer=True):
