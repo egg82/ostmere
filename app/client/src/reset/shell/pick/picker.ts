@@ -125,7 +125,7 @@ export function picker(className: string, picked: (value: string) => void, says 
     e.preventDefault();
     open();
   });
-  keys(list, { names: () => all.map((c) => c.text), current, at, choose: (i) => { choose(all[i]!.id); }, close });
+  keys(list, { names: () => all.map((c) => c.text), current, at, choose: (i) => { options.get(all[i]!.id)!.node.click(); }, close });
 
   function show(to: string): void {
     value = to;

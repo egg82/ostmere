@@ -4,6 +4,7 @@ import { el, setText } from "../../../ui/dom";
 import { listed } from "../../shell/amounts";
 import { noAnswer } from "../../shell/refusal";
 import type { ScreenContext } from "../../shell/screen";
+import { sounds } from "../../sound/press";
 
 export type Asking = { kind: "more"; town: boolean; name: string; users: string[]; evenly: boolean; saveNew: boolean; drop: boolean } | { kind: "delete"; mix: string; ruled: boolean; users: string[]; to?: string | undefined };
 export interface SheetHooks { rename(name: string): void; evenly(): void; saveNew(name: string): void; drop(): void; yes(): void; no(): void }
@@ -76,6 +77,7 @@ export function askSheet(ctx: ScreenContext, on: SheetHooks): Sheet {
       setText(drop, ctx.word("delete_mix"));
       setText(yes, ctx.word("delete_yes"));
       setText(no, ctx.word(more ? "close" : "delete_no"));
+      sounds(no, more ? "silent" : null);
       setText(said, refused);
       if (unanswered) noAnswer(ctx, said, yes);
       said.hidden = said.textContent === "";
