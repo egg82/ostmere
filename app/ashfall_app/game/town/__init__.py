@@ -17,7 +17,7 @@ from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .ash import ash_in
 from .company import Placed
-from .figures import (Seated, Stand, burns_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of,
+from .figures import (Seated, Stand, abed_of, beds_of, burns_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of,
                       whereabouts)
 from .files import files_of
 from .guests import Staged, anchor, at_table, guests
@@ -131,14 +131,15 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
                       layers_of(rows), burns_of(rows), side, anybodys, cold,
                       unlit_of(rows), over_of(rows))
 
-    there, beside = seated(everyone, name, now.scene, spots, table=table), dict[PersonId, Stand]()
+    beds, abed = beds_of(rows, things), abed_of(_of(catalogue, "poses"))
+    there, beside = seated(everyone, name, now.scene, spots, table=table, beds=beds, abed=abed), dict[PersonId, Stand]()
     if staged is not None and not isinstance(staged.seats, tuple):
         first_look = place(there, {})
         placed_now = {p for p in (PLAYER, *staged.who) if first_look.person(p) is not None}
         missing = [p for p in staged.who if p not in placed_now and p not in heard]
         spot = staged.seats or _said(record.fields.get("seats"), facts)
         if spot is not None:
-            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None, hurt))
+            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None, hurt), beds=beds, abed=abed)
         elif (next_to := anchor(staged.who, placed_now)) is not None:
             beside = guests(catalogue, facts, missing, "", next_to, hurt)
     seats, placed = there.figures, place(there, beside)

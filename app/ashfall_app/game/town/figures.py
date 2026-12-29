@@ -87,6 +87,18 @@ def _corners(box: object) -> tuple[int, int, int, int]:
     return left, top, right, bottom
 
 
+def abed_of(poses: Sequence[Screen]) -> dict[tuple[str, str], str]:
+    """By a piece and a state that sleeps: the state it shows on a bed that is in the picture (`abed` on a pose's row)."""
+    return {(r.id, str(r.fields["state"])): str(r.fields["abed"]) for r in poses if "abed" in r.fields}
+
+
+def beds_of(rows: Sequence[Screen], things: Collection[str]) -> dict[str, tuple[int, int, int]]:
+    """By a spot: where the feet are of whoever sleeps there first, while a thing that is shown is their bed (`lies` on its row),
+    and how far right of their own the spot's other seats then are, to be clear of it."""
+    lies = [parts(r.fields["lies"]) for r in rows if r.id in things and "lies" in r.fields]
+    return {str(bed["spot"]): (*point(bed["at"]), int(str(bed["past"]))) for bed in lies}
+
+
 def grounds_of(spots: Sequence[Screen]) -> dict[str, tuple[int, int]]:
     """The bottom middle of each spot that says what ground it covers (ruling 539)."""
     return {s.id: ((left + right) // 2, bottom) for s in spots if s.fields.get("box") for left, _, right, bottom in [_corners(s.fields["box"])]}
@@ -226,16 +238,19 @@ def across(there: Mapping[PersonId, Stand], first_row: Screen, second_row: Scree
 
 
 def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Collection[PersonId],
-           spots: Sequence[Screen], after: Mapping[PersonId, Stand] | None = None, table: Sequence[FigureView] = ()) -> Seated:
+           spots: Sequence[Screen], after: Mapping[PersonId, Stand] | None = None, table: Sequence[FigureView] = (),
+           beds: Mapping[str, tuple[int, int, int]] = {}, abed: Mapping[tuple[str, str], str] = {}) -> Seated:
     """Whoever is in the scene is seated first, then those not at work there, then those at work, each in the order given. A
     seat is taken once, so a row counted from another's other end gets what that one has left. `after` take what is left, in
-    their order. `table` have their places before anybody."""
+    their order. `table` have their places before anybody. The first to sleep at a spot with a bed (`beds_of`) lies on it, and
+    keeps their seat from the rest."""
     places = {spot.id: seats_of(spot.fields) for spot in spots if spot.fields["picture"] == picture}
     taken = {(f.x, f.y) for f in table}
     figures = [*table]
     unseated: list[tuple[PersonId, str]] = []
     crowded: dict[PersonId, Stand] = {}
     there = [(person, got) for person, got in everyone.items() if isinstance(got, Stand) and got.spot in places]
+    empty = dict(beds)
     for person, got in (*sorted(there, key=lambda one: (one[0] not in scene, one[1].at_work)), *(after or {}).items()):
         seat = next((s for s in places[got.spot] if s not in taken), None)
         if seat is None:
@@ -245,5 +260,10 @@ def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Colle
                 unseated.append((person, got.spot))
             continue
         taken.add(seat)
-        figures.append(FigureView(person, got.piece, got.pose, *seat))
+        state, at = got.pose, seat
+        if got.spot in empty and (got.piece, got.pose) in abed:
+            x, y, past = empty.pop(got.spot)
+            state, at = abed[got.piece, got.pose], (x, y)
+            places[got.spot] = tuple((sx + past, sy) for sx, sy in places[got.spot] if (sx, sy) not in taken)
+        figures.append(FigureView(person, got.piece, state, *at))
     return Seated(tuple(sorted(figures, key=lambda f: (f.y, f.x))), tuple(unseated), crowded)
