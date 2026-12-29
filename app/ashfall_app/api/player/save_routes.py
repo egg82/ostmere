@@ -3,8 +3,9 @@ and answers in the wire models; what a system raises becomes the contract's erro
 from collections.abc import Generator
 from contextlib import contextmanager
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 
+from ... import RELEASED
 from ... import engine as e
 from ... import services
 from ...accounts.interface import About, AccountsUnavailable, Limited
@@ -77,10 +78,21 @@ _FORECAST_ERRORS: dict[int | str, dict[str, object]] = {
 
 
 _NEW_ERRORS: dict[int | str, dict[str, object]] = {
+    404: _SAVE_ERRORS[404],
     409: {"model": ApiError, "description": "too_many_saves"},
     429: {"model": ApiError, "description": "rate_limited (Retry-After on an account's new games)"},
     503: _SAVE_ERRORS[503],
 }
+
+
+async def _old_game() -> None:
+    """Once the new game is released the old one isn't played: `not_found`, on which a page of the old build still open in
+    a browser reloads, onto the new front page. The saves stay as they are."""
+    if RELEASED:
+        raise not_found("the old game is no longer played")
+
+
+_PLAYS = [Depends(_old_game)]
 
 
 def save_info(info: Info) -> SaveInfo:
@@ -141,7 +153,8 @@ def add_save_routes(router: APIRouter, game: Game) -> None:
         return Me(account=account(about), saves=[save_info(i) for i in services.of(request).saves.list(account_id)],
                   max_saves=MAX_SAVES, kept_days=KEPT_DAYS)
 
-    @router.post("/saves", response_model=NewSave, operation_id="new_save", responses=_NEW_ERRORS)
+    @router.post("/saves", response_model=NewSave, operation_id="new_save", responses=_NEW_ERRORS,
+                 dependencies=_PLAYS)
     def new_save(request: Request) -> NewSave:
         """A new save at game time 0; makes the account (and its cookie) when this browser has none. The account's
         other saves are kept."""
@@ -155,7 +168,8 @@ def add_save_routes(router: APIRouter, game: Game) -> None:
             info, played = s.saves.create(found)
         return NewSave(save=save_info(info), presentation=SavePresentation(), step=game.step(played))
 
-    @router.post("/saves/{save_id}/open", response_model=Opened, operation_id="open_save", responses=_SAVE_ERRORS)
+    @router.post("/saves/{save_id}/open", response_model=Opened, operation_id="open_save", responses=_SAVE_ERRORS,
+                 dependencies=_PLAYS)
     def open_save(request: Request, save_id: SaveId) -> Opened:
         """The save as last seen, its last lines, and the save advanced to now."""
         found = session.account(request)
@@ -167,14 +181,16 @@ def add_save_routes(router: APIRouter, game: Game) -> None:
                       step=game.step(got.played),
                       written=[WrittenLine(kind=w.kind, day=w.day, count=w.count, text=w.text) for w in got.written])
 
-    @router.post("/saves/{save_id}/advance", response_model=Step, operation_id="advance", responses=_SAVE_ERRORS)
+    @router.post("/saves/{save_id}/advance", response_model=Step, operation_id="advance", responses=_SAVE_ERRORS,
+                 dependencies=_PLAYS)
     def advance(request: Request, save_id: SaveId) -> Step:
         """The save advanced to now."""
         found = session.account(request)
         with answered(game):
             return game.step(services.of(request).saves.advance(found, save_id))
 
-    @router.post("/saves/{save_id}/decisions", response_model=Step, operation_id="decide", responses=_APPLY_ERRORS)
+    @router.post("/saves/{save_id}/decisions", response_model=Step, operation_id="decide", responses=_APPLY_ERRORS,
+                 dependencies=_PLAYS)
     def decide(request: Request, save_id: SaveId, body: DecisionRequest) -> Step:
         """Advance to now, then apply the decision, if the save has had no other since `after`."""
         found = session.account(request)
@@ -229,7 +245,7 @@ def add_unwritten_routes(router: APIRouter, game: Game) -> None:
     """The save routes that write nothing."""
 
     @router.post("/saves/{save_id}/forecast", response_model=ForecastAnswer, operation_id="forecast",
-                 responses=_FORECAST_ERRORS)
+                 responses=_FORECAST_ERRORS, dependencies=_PLAYS)
     def forecast(request: Request, save_id: SaveId) -> ForecastAnswer:
         """What lands from now if the player changes nothing (contract/time/forecast.txt, "Forecast"). Nothing is written; 409
         catching_up while the save is still behind."""
