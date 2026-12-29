@@ -22,7 +22,7 @@ from ...economy.state import QueuedMix, Trip
 from ...economy.stores import Town, amount_in
 from ...engine.core.ids import CardId, LineKey, StoreId
 from ..actions import Refusal, Why
-from ..work import QueueRow, queues_as
+from ..work import QueueRow
 
 WHY = {parties.Why.BUSY: Why.BUSY, parties.Why.LEFT_OUT: Why.LEFT_OUT, parties.Why.GONE: Why.GONE, parties.Why.HURT: Why.HURT,
        parties.Why.ALONE: Why.DOG_ALONE}
@@ -92,8 +92,8 @@ def out_on(town: Town, who: PersonId) -> CardId | None:
 
 
 def lacks(town: Town, card: Card) -> Refusal | None:
-    """Why a tap of it starts nothing. A card of a later stretch that takes no hands keeps the tap, but one that Next takes is refused while it
-    is short (1115)."""
+    """Why a tap of it starts nothing. A card of a later stretch that takes no hands is refused while it is short: Next takes it, or it is
+    ordered from whoever does it (1125)."""
     if by_load(card):
         return load_lacks(town, card)
     if held := held_off(town, card):
@@ -101,7 +101,7 @@ def lacks(town: Town, card: Card) -> Refusal | None:
     others = tuple(why for why in waits(town, card) if why is not Wait.TAP)
     later = card.stretch != OPENING and (runs_by_tap(card) or takes_hands(card, town.facts))
     if card.stretch != OPENING and not later:
-        return _short(town, card) if Wait.PILE in others and queues_as(card, town.facts) else None
+        return _short(town, card) if Wait.PILE in others and not isinstance(card.doer, ByParty) else None
     if later and (trip := out_on(town, PLAYER)):
         return Refusal(Why.BUSY, people=((PLAYER, trip),))
     if later and away(town, card) and PLAYER in in_bed(town):

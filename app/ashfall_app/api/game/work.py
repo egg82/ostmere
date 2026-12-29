@@ -1,7 +1,7 @@
 """The work page's cards and the party board."""
 from ...economy.cards import Wait
 from ...economy.cardlife.standing import Unfilled
-from ...game.work import CardChange, CardGroup, CardTap, Matters, Queueing
+from ...game.work import CardChange, CardGroup, CardTap, JobOrder, Matters, Queueing
 from .base import Amount, At, HandSeconds, Id, Motion, Price, Progress, Seconds, Thing, Wire, Words
 from .words import Hurt, Link
 
@@ -206,6 +206,7 @@ class Card(Wire):
     theirs: list[Thing] | None
     """Somebody else's job (SC24). With a `group` it waits for the player: Town has it, with these as who would go. Null: the player's."""
     in_next: int   # how many of it are in Next in all, with the one under way: the tile has its button for them
+    job_order: JobOrder | None   # of a job that takes no hand of the player's: `order_job` orders it, or takes back the order that stands; null: neither
     queue_as: Queueing | None   # what set_queue takes it as: `tap`, or `run` for a line of the mix; a rule that taps takes either; null: neither
     cuts_in: bool
     """A tap of it now takes the hands from the job that has them: the page says nothing of Next for it."""

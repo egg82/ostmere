@@ -15,6 +15,7 @@ function reading(action: Action, view: View): unknown {
   switch (action.kind) {
     // coats, food and hurts go with whoever is out, so with people picked that is part of it
     case "send": return all([card(view, action.card), action.person_ids.length > 0 ? view.cards.map((c) => ids(c.out)) : []]);
+    case "order_job": return card(view, action.card);
     case "change_setting": return setting(view, action.card, action.setting);
     case "answer": return question(view, action.question);
     case "save_mix": return { mix: mix(view, action.mix) ?? "new" };
@@ -59,7 +60,7 @@ function card(view: View, id: string): unknown {
   const queued = view.queued.flatMap((row, at) => ("card" in row && row.card === id ? [[entryOf(row), at === view.queued_on]] : []));
   return [c.name, c.paragraphs, c.in_sight, c.upside, c.at_place?.id, c.stage, c.stages, price(c.price), c.price_if_tapped, c.ready_at === null, c.back_at === null,
     ids(c.out), c.least, c.most, party(c.if_empty), c.usual, c.settings, c.one_tap, c.nobody_on, block(c.blocked), c.unmet_need, c.cannot_go.map((k) => [k.person, k.because]), c.hurts.map((h) => h.person), c.goes_at === null, c.queue_as, c.cuts_in,
-    c.may_queue, c.times, ids(c.gives), c.theirs, queued];
+    c.may_queue, c.job_order, c.times, ids(c.gives), c.theirs, queued];
 }
 
 function setting(view: View, id: string, one: string): unknown {

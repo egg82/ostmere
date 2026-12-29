@@ -234,7 +234,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePeople"] | components["schemas"]["SetOrder"] | components["schemas"]["SetPartyRule"] | components["schemas"]["SplitStore"] | components["schemas"]["FeedStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"] | components["schemas"]["NameTownMix"] | components["schemas"]["DeleteTownMix"] | components["schemas"]["NewTownMix"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["OrderJob"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePeople"] | components["schemas"]["SetOrder"] | components["schemas"]["SetPartyRule"] | components["schemas"]["SplitStore"] | components["schemas"]["FeedStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"] | components["schemas"]["NameTownMix"] | components["schemas"]["DeleteTownMix"] | components["schemas"]["NewTownMix"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -651,6 +651,7 @@ export interface components {
             theirs: components["schemas"]["Thing"][] | null;
             /** In Next */
             in_next: number;
+            job_order: components["schemas"]["JobOrder"] | null;
             queue_as: components["schemas"]["Queueing"] | null;
             /**
              * Cuts In
@@ -1416,6 +1417,12 @@ export interface components {
         /** @description An id of something on screen. Never shown to the player. */
         Id: string;
         /**
+         * JobOrder
+         * @description Where the player's order of a job stands that they have no hand in.
+         * @enum {string}
+         */
+        JobOrder: "open" | "stands";
+        /**
          * JobPart
          * @description A job that has a part of somebody's day.
          */
@@ -1921,6 +1928,21 @@ export interface components {
             name: components["schemas"]["Words"];
             /** @description What choosing it changes. Null: the sheets don't say. */
             effect: components["schemas"]["Words"] | null;
+        };
+        /**
+         * OrderJob
+         * @description Orders a job by its `job_order`, which starts by itself once its stores are there. `stands` false takes the order back, while
+         *     nothing of the job has begun.
+         */
+        OrderJob: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "order_job";
+            card: components["schemas"]["Id"];
+            /** Stands */
+            stands: boolean;
         };
         /**
          * OrderList

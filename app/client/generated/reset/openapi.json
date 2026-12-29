@@ -792,6 +792,7 @@
             "feed_store": "#/components/schemas/FeedStore",
             "name_town_mix": "#/components/schemas/NameTownMix",
             "new_town_mix": "#/components/schemas/NewTownMix",
+            "order_job": "#/components/schemas/OrderJob",
             "pay_bill": "#/components/schemas/PayBill",
             "place_people": "#/components/schemas/PlacePeople",
             "run_mix": "#/components/schemas/RunMix",
@@ -815,6 +816,9 @@
           },
           {
             "$ref": "#/components/schemas/Send"
+          },
+          {
+            "$ref": "#/components/schemas/OrderJob"
           },
           {
             "$ref": "#/components/schemas/ChangeSetting"
@@ -2000,6 +2004,16 @@
             "title": "In Next",
             "type": "integer"
           },
+          "job_order": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobOrder"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -2181,6 +2195,7 @@
           "crews_job",
           "theirs",
           "in_next",
+          "job_order",
           "queue_as",
           "cuts_in",
           "glows",
@@ -4031,6 +4046,15 @@
         "minLength": 1,
         "type": "string"
       },
+      "JobOrder": {
+        "description": "Where the player's order of a job stands that they have no hand in.",
+        "enum": [
+          "open",
+          "stands"
+        ],
+        "title": "JobOrder",
+        "type": "string"
+      },
       "JobPart": {
         "additionalProperties": false,
         "description": "A job that has a part of somebody's day.",
@@ -5363,6 +5387,31 @@
           "effect"
         ],
         "title": "Option",
+        "type": "object"
+      },
+      "OrderJob": {
+        "additionalProperties": false,
+        "description": "Orders a job by its `job_order`, which starts by itself once its stores are there. `stands` false takes the order back, while\nnothing of the job has begun.",
+        "properties": {
+          "kind": {
+            "const": "order_job",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "stands": {
+            "title": "Stands",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "card",
+          "stands"
+        ],
+        "title": "OrderJob",
         "type": "object"
       },
       "OrderList": {

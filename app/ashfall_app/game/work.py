@@ -6,6 +6,8 @@ from enum import Enum
 from ..design.cards import ByCrew, Card
 from ..design.conditions import Facts
 from ..design.ids import OPENING, PlaceId, StateId
+from ..economy.cardlife.theirs import waits_for_player
+from ..economy.cards import Wait, state_of, waits
 from ..economy.loads.lying import by_load
 from ..economy.stages import only_takes, own_days, runs_by_tap, takes_hands, taps
 from ..economy.state import CardShare as CardShare
@@ -15,6 +17,7 @@ from ..economy.state import NeedIs as NeedIs
 from ..economy.state import Otherwise as Otherwise
 from ..economy.state import RuleKind as RuleKind
 from ..economy.state import SeasonIs as SeasonIs
+from ..economy.stores import Town
 from ..economy.state import AmountMark as AmountMark, Mark as Mark, OnStore as OnStore, ShareMark as ShareMark
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .actions import Refusal
@@ -60,6 +63,15 @@ class CardTap(Enum):
     """Its people come off it after this trip (EN38)."""
 
 
+class JobOrder(Enum):
+    """Where the player's order of a job stands that they have no hand in."""
+
+    OPEN = "open"
+    """It can be ordered."""
+    STANDS = "stands"
+    """It is ordered, and waits for its stores."""
+
+
 class Queueing(Enum):
     """What the queue takes a card as. A rule that taps takes either."""
 
@@ -82,6 +94,21 @@ def queues_as(card: Card, facts: Facts) -> Queueing | None:
         return Queueing.RUN if card.stretch == OPENING or runs_by_tap(card) else None
     tapped = taps(card, facts) if card.stretch == OPENING else takes_hands(card, facts) or bool(own_days(card, facts)) or only_takes(card, facts)
     return Queueing.TAP if tapped else None
+
+
+def _by_order(town: Town, card: Card) -> bool:
+    """Of what a tap starts, the jobs that take none of the player's time and that Next doesn't take: somebody else's, or nobody's (1125)."""
+    return (isinstance(card.doer, ByCrew) and card.standing is None and taps(card, town.facts) and queues_as(card, town.facts) is None
+            and state_of(town.economy, card.id).stage == 0)
+
+
+def order_of(town: Town, card: Card) -> JobOrder | None:
+    """None too once anything of it has begun."""
+    if not _by_order(town, card):
+        return None
+    if state_of(town.economy, card.id).tapped:
+        return JobOrder.STANDS if Wait.PILE in waits(town, card) else None
+    return JobOrder.OPEN if waits_for_player(town, card) else None
 
 
 @dataclass(frozen=True)

@@ -3,7 +3,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
 from ..design.ids import BillId, ConsumerId, CrewId, EffectId, PersonId
-from ..engine.core.ids import MixId, StoreId
+from ..engine.core.ids import CardId, MixId, StoreId
+from .changes import unlaid
 from .hands.cut_in import queued
 from .hands.mixes import delete_mix
 from .hands.people import one_named
@@ -84,6 +85,13 @@ class QueueSet:
 
 
 @dataclass(frozen=True)
+class TakenBack:
+    """The player no longer asks for a job of which nothing has begun. All that was set aside for it goes back into the stores."""
+
+    card: CardId
+
+
+@dataclass(frozen=True)
 class PartyRuled:
     rule: PartyRule
 
@@ -95,7 +103,7 @@ class CartsSized:
     small: bool
 
 
-type Order = PartyRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | TownMixNamed | TownMixDeleted | StoreSplit | StoreFed | BillOrdered | QueueSet | CartsSized
+type Order = PartyRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | TownMixNamed | TownMixDeleted | StoreSplit | StoreFed | BillOrdered | QueueSet | TakenBack | CartsSized
 
 
 def ordered(town: Town, order: Order) -> Economy:
@@ -128,6 +136,9 @@ def ordered(town: Town, order: Order) -> Economy:
             return town_mixes.deleted(economy, mix)
         case QueueSet(queue, starts):
             return queued(town, queue, starts)
+        case TakenBack(card):
+            economy = unlaid(town, card)
+            return replace(economy, cards={**economy.cards, card: replace(economy.cards[card], tapped=False)})
         case PartyRuled(rule):
             return replace(economy, orders=replace(economy.orders, party=rule))
         case BillOrdered(lines):

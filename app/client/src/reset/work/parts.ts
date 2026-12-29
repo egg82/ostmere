@@ -11,6 +11,7 @@ import { settingsPart } from "../party/settings";
 import type { Card } from "./facts";
 import type { Change } from "./looked";
 import { stagesPart } from "./opened/stages";
+import { takeBackPart } from "./takeback";
 import { tapPart } from "./tap";
 import { whoPart } from "./who";
 
@@ -35,4 +36,4 @@ function wordsPart(ctx: ScreenContext): Part {
 }
 
 /** Settings and the party board go before the button (SC27 to SC30). */
-export const PARTS: readonly ((ctx: ScreenContext) => Part)[] = [wordsPart, stagesPart, whoPart, settingsPart, changeablePart, boardPart, askPart, tapPart];
+export const PARTS: readonly ((ctx: ScreenContext) => Part)[] = [wordsPart, stagesPart, whoPart, settingsPart, changeablePart, boardPart, askPart, tapPart, takeBackPart];
