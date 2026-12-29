@@ -208,14 +208,14 @@ from = [0, 0]
 deep = [5, 2]
 grade = { sat = 0.4, mul = [0.95, 1.0, 1.05], bright = 0.72, contrast = 0.8 }
 
-[mire]
+[bog_water]
 sheet = "TimeFantasy_TILES_6.24.17/TILESETS/water.png"
 box = [176, 48, 144, 48]
 scale = 2
 kind = "water"
 grade = { sat = 0.15, mul = [1.05, 1.0, 0.88], bright = 0.58, contrast = 1.0 }
 
-[mire.rim]
+[bog_water.rim]
 sheet = "tf_ashlands/1x/tf_A1_ashlands_1.png"
 box = [0, 16, 32, 32]
 from = [0, 0]
