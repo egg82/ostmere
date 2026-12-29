@@ -6,12 +6,11 @@ import math
 import random
 from collections.abc import Callable
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from draw import kit
-from grounds import build, lay
 from pieces.forms.drawn import loop, over, painted, silhouettes, wave
-from pieces.ops import CLEAR, halve
+from pieces.ops import CLEAR
 from pieces.palette import RAMPS
 from pieces.recipe import States
 
@@ -22,6 +21,9 @@ PALE = (176, 184, 194)
 """Today's fog (tools/scene/day_one/dayone_world.py)."""
 SKY = 46
 """How many rows of the town are sky, down to the hills."""
+SKYLINE = ((0, 69, 12), (93, 99, 38), (138, 150, 30), (182, 186, 34), (218, 226, 30), (297, 304, 30), (317, 326, 30), (343, 346, 30),
+           (396, 404, 30), (466, 474, 30))
+"""What stands up into that sky on the ground `town`, the roof and then the trees: first and last column, and top row."""
 THICK, THIN = (22, 34, 46, 58, 70, 84), (12, 20, 28, 36)
 Weight = Callable[[int, int], float]
 
@@ -91,20 +93,15 @@ def blown_cover() -> States:
     return loop("camp_blown", frame)
 
 
-def _open_sky() -> Callable[[int, int], bool]:
-    """Where the ground `town` shows bare sky: down to SKY, a pixel that is no other colour than most of its row."""
-    band = halve(lay.lay(build.sizes()["town"], build.recipes()["town"])).convert("RGBA").crop((0, 0, TOWN[0], SKY))
-    px = band.load()
-    assert px is not None
-    rows = [ImageStat.Stat(band.crop((0, y, band.width, y + 1))).median for y in range(SKY)]
-    return lambda x, y: y < SKY and sum(abs(a - b) for a, b in zip(kit.rgba(px, x, y), rows[y], strict=True)) < 14
+def _open_sky(x: int, y: int) -> bool:
+    return y < SKY and not any(left <= x <= right and y >= top for left, right, top in SKYLINE)
 
 
 def star_cover() -> States:
     """The stars alone, in the sky of the town, fewer the lower they are."""
-    rng, (w, h), bare = random.Random(5), TOWN, _open_sky()
+    rng, (w, h) = random.Random(5), TOWN
     spots = [(rng.randrange(w), int(SKY * rng.random() ** 1.4)) for _ in range(110)]
-    stars = {at: (rng.random(), i) for i, at in enumerate(spots) if bare(*at)}
+    stars = {at: (rng.random(), i) for i, at in enumerate(spots) if _open_sky(*at)}
 
     def frame(t: float) -> Image.Image:
         def dot(x: int, y: int) -> tuple[tuple[int, int, int], int] | None:
