@@ -20,6 +20,7 @@ FACE, UNDER, WIDE = 3, 9, 22
 """The first row of its face, the row under that, and how long the board is made."""
 PLAIN = (FACE, 7, 8, FACE, 7, 8)
 """Rows of the sign that have no writing in them, for each row of the face."""
+LETTERS = ((13, 5), (13, 6), (15, 5), (16, 6), (18, 5), (18, 6))
 
 
 def _board() -> Image.Image:
@@ -47,8 +48,18 @@ def _cut(columns: Iterable[int]) -> Image.Image:
     return board
 
 
+def _second() -> Image.Image:
+    """The board of `tally 1` with a second cut in it, and by that a short row of letters too small to read."""
+    board = _cut((5,))
+    for y in range(FACE, UNDER - 1):
+        board.putpixel((11, y), (*INKS["ink"], 255))
+    for x, y in LETTERS:
+        board.putpixel((x, y), (*INKS["bark"], 255))
+    return board
+
+
 def tally_boards(_: Sequence[Image.Image]) -> States:
-    return {"_scored": _cut((3, 6, 9, 14, 17))}
+    return {"_scored": _cut((3, 6, 9, 14, 17)), "_second": _second()}
 
 
 def tally(cuts: int) -> Image.Image:

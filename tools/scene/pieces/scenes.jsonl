@@ -171,7 +171,7 @@
 {"record": "i-7/kitchen_smoke", "day": "hung", "night": "hung", "fit": "near", "wants": "the low smoky fire under the strips"}
 {"record": "i-7/kitchen_stew", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "the lid on at night"}
 {"record": "i-7/kitchen_fat", "day": "pan", "night": "pan", "fit": "near", "wants": "the low fire and the row of fat crocks"}
-{"record": "i-7/road_end_up", "piece": "ridge_road", "foot": null, "day": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "past the last length of the other road, ending at the first hill, and paler by night"}
+{"record": "i-7/road_end_up", "piece": "ridge_road", "foot": null, "layer": "ground", "day": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "past the last length of the other road, ending at the first hill, and paler by night"}
 {"record": "i-7/road_pale", "foot": [240, 288], "layer": "ground", "day": null, "night": "road", "fit": "best", "wants": null}
 {"record": "i-7/bridge", "foot": [218, 241], "day": "over_bog", "night": [{"when": "seen:T11 & season=clear", "state": "over_bog_pale"}, {"when": "always", "state": "over_bog"}], "fit": "best", "wants": null}
 {"record": "i-7/marker_cloths", "day": "cloth", "night": "cloth", "fit": "near", "wants": "a different cloth on each of several stakes"}
@@ -179,7 +179,7 @@
 {"record": "i-7/last_stump", "day": "bare", "night": "bare", "fit": "near", "wants": "the prints on both sides of the stump"}
 {"record": "i-7/road_end_lamp", "day": [{"when": "no_fat", "state": null}, {"when": "always", "state": "dark"}], "night": [{"when": "no_fat", "state": null}, {"when": "always", "state": "lit"}], "fit": "near", "wants": "the ring of burned sticks when there is no fat"}
 {"record": "i-7/robert_axe", "day": "axe", "night": "axe", "fit": "best", "wants": null}
-{"record": "i-7/second_mark", "day": "tally", "night": "tally", "fit": "near", "wants": "two marks in wood, one bare, with letters cut"}
+{"record": "i-7/second_mark", "day": "second_mark", "night": "second_mark", "fit": "near", "wants": "two marks in wood, one bare, with letters cut"}
 {"record": "i-7/map_first", "day": "line_alive", "night": "line_alive", "fit": "near", "wants": "the one hill on the hide"}
 {"record": "ii-1/still_fog", "piece": "fog_layers", "layer": "cover", "foot": [480, 832], "day": "camp_thin", "night": "camp_thin_night", "fit": "near", "wants": "ash specks that hang without falling, and lit a little round each fire at night"}
 {"record": "ii-1/door_cord", "day": "strung", "night": "strung", "fit": "best", "wants": null}
