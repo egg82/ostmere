@@ -31,7 +31,7 @@ def _bare() -> tuple[Image.Image, int]:
     mask = Image.new("L", SIZE, 0)
     draw = ImageDraw.Draw(mask)
     for shape in town["shapes"]:
-        if shape["of"] not in ("water", "damp"):
+        if shape["of"] not in ("brook", "earth"):
             continue
         if "oval" in shape:
             draw.ellipse([n / 2 for n in shape["oval"]], fill=255)
