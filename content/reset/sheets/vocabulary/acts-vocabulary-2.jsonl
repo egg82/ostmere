@@ -38,7 +38,6 @@
 {"field": "scope", "value": "beds_two", "what": "the play ii-3 id"}
 {"field": "scope", "value": "below", "what": "only below"}
 {"field": "scope", "value": "bench", "what": "the scene i-6 id"}
-{"field": "scope", "value": "bench_by", "what": "the states i-6 id"}
 {"field": "scope", "value": "bend", "what": "the beats ii-6 id"}
 {"field": "scope", "value": "bend_way", "what": "the states ii-6 id"}
 {"field": "scope", "value": "big_carts", "what": "only big carts"}
@@ -300,7 +299,6 @@
 {"field": "scope", "value": "o_craft", "what": "the offers ii-7 id"}
 {"field": "scope", "value": "o_first_job", "what": "the offers v-6 id"}
 {"field": "scope", "value": "o_lesson", "what": "the offers ii-1 id"}
-{"field": "scope", "value": "o_light", "what": "the offers i-7 id"}
 {"field": "scope", "value": "o_mary=left", "what": "a condition: it holds for this only while the condition does"}
 {"field": "scope", "value": "o_scav", "what": "the states ii-6 id"}
 {"field": "scope", "value": "o_way", "what": "the offers ii-7 id"}
