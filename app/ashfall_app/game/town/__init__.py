@@ -20,7 +20,7 @@ from .company import Placed
 from .figures import (Seated, Stand, abed_of, beds_of, burns_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of,
                       whereabouts)
 from .files import files_of
-from .guests import Staged, anchor, at_table, guests
+from .guests import Staged, anchor, at_table, awake, guests
 from .now import Now, focus
 from .pieces import drawn_as, fire_of, lit_as, shown
 
@@ -120,6 +120,8 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
                 if p not in heard and p not in sitting and p not in gone}
     if theirs == "day":   # a day off is drawn at rest (SC72): their piece's plain standing
         everyone |= {p: replace(got, pose="standing") for p in now.off if isinstance(got := everyone.get(p), Stand)}
+    if staged is not None:
+        everyone |= {p: awake(catalogue, hurt.get(p, facts), p, got) for p in staged.who if isinstance(got := everyone.get(p), Stand)}
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}

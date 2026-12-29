@@ -15,6 +15,8 @@ from ..drawn import FigureView, Layer
 type States = Mapping[tuple[str, str], Cases[str]]
 ASLEEP = "asleep"
 """The state of every figure that lies asleep on the ground."""
+SLEEPS = frozenset({ASLEEP, "asleep_side", "asleep_sitting", "bound_arm_asleep", "bound_foot_asleep"})
+"""The pose table's drawings of somebody asleep. `covered` is left out: it also lies over somebody ill."""
 
 
 class Lost(Enum):

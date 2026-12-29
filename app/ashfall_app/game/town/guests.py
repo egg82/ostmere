@@ -1,7 +1,7 @@
 """Whoever of a scene's `who` has no spot of their own in its picture (ruling 565). They are drawn in that scene's picture and
 nowhere else."""
 from collections.abc import Collection, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ...design.catalogue import Catalogue
 from ...design.compile.page import WHERE
@@ -9,7 +9,7 @@ from ...design.conditions import Fact, Facts
 from ...design.ids import PLAYER, PersonId, StateId
 from ...design.records import PersonTarget, Screen
 from ..drawn import FigureView
-from .figures import Stand, across, posed
+from .figures import SLEEPS, Stand, across, posed
 
 
 @dataclass(frozen=True)
@@ -21,9 +21,14 @@ class Staged:
     """Those of `who` who aren't drawn."""
 
 
-def dead(catalogue: Catalogue, facts: Facts, person: PersonId) -> bool:
+def _is(catalogue: Catalogue, facts: Facts, person: PersonId, what: str) -> bool:
     state = StateId(WHERE.get(person, f"{person}_is"))
-    return state in catalogue.states and facts.value((Fact.STATE, state)) == "dead"
+    return state in catalogue.states and facts.value((Fact.STATE, state)) == what
+
+
+def awake(catalogue: Catalogue, facts: Facts, person: PersonId, stand: Stand) -> Stand:
+    """Nobody a scene seats is drawn asleep but the hurt: they stand."""
+    return stand if stand.pose not in SLEEPS or _is(catalogue, facts, person, "hurt") else replace(stand, pose="standing")
 
 
 def anchor(who: Sequence[PersonId], placed: Collection[PersonId]) -> PersonId | None:
@@ -38,12 +43,13 @@ def guests(catalogue: Catalogue, facts: Facts, who: Sequence[PersonId], spot: st
     poses = [s for s in catalogue.screens if s.kind == "poses"]
     out: dict[PersonId, Stand] = {}
     for person in who:
-        if dead(catalogue, facts, person):
+        if _is(catalogue, facts, person, "dead"):
             continue
-        got = posed(person, [r for r in records if r.id == person], own.get(person, facts), poses)
+        theirs = own.get(person, facts)
+        got = posed(person, [r for r in records if r.id == person], theirs, poses)
         if got is not None:
             piece, pose = got
-            out[person] = Stand(spot, piece, pose, None if next_to is None else PersonTarget(next_to))
+            out[person] = awake(catalogue, theirs, person, Stand(spot, piece, pose, None if next_to is None else PersonTarget(next_to)))
     return out
 
 

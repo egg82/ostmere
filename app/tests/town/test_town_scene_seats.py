@@ -54,6 +54,18 @@ def test_at_night_somebody_stood_there_is_awake() -> None:
     assert seen is not None and [f.pose for f in seen.figures] == ["is sits"]
 
 
+def test_a_scene_draws_nobody_asleep_but_the_hurt() -> None:
+    """At a spot of their own or stood at the seats. With no scene on, a sleeper sleeps."""
+    poses = [{"person": who, "pose": "sleeps", "state": "asleep", "fit": "best", "wants": None} for who in ("ann", "bob", "cat")]
+    catalogue = town([person("ann", side("fire", "sleeps")), person("bob", side("yard", "sleeps")), person("cat", side("fire", "sleeps"))],
+                     SPOTS, pictures=PICTURES, poses=poses, states=["cat_is"], pages=[{"place": "den", "name": "Den", "opens": "always", "picture": "den"}])
+    known = facts_of(catalogue, {**{(Fact.OPENED, s): True for s in STRETCHES}, (Fact.STATE, "cat_is"): "hurt"})
+    seen = drawn(catalogue, known, "den", Light.DAY, staged=Staged(tuple(map(PersonId, ("ann", "bob", "cat")))))
+    assert seen is not None and {f.person: f.pose for f in seen.figures} == {"ann": "standing", "bob": "standing", "cat": "asleep"}
+    quiet = drawn(catalogue, known, "den", Light.DAY)
+    assert quiet is not None and [f.pose for f in quiet.figures] == ["asleep", "asleep"]
+
+
 def test_somebody_with_a_spot_of_their_own_keeps_it_and_follows_counts_as_one() -> None:
     catalogue = made(person("ann", side("fire")), person("bob", side("follows", "stands", **{"with": {"person": "ann"}})))
     assert shown(catalogue, "den", "ann", "bob") == {"ann": (100, 100), "bob": (114, 100)}
