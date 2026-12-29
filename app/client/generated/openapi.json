@@ -1588,31 +1588,6 @@
           }
         }
       }
-    },
-    "/changes": {
-      "get": {
-        "tags": [
-          "ops"
-        ],
-        "summary": "Recent Changes",
-        "operationId": "recent_changes_changes_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/Change"
-                  },
-                  "type": "array",
-                  "title": "Response Recent Changes Changes Get"
-                }
-              }
-            }
-          }
-        }
-      }
     }
   },
   "components": {
@@ -2710,24 +2685,6 @@
         ],
         "title": "ChainInfo",
         "description": "A card's chain: the standing fight whose due fights it resolves (its threat always a group), and the keys its\nlink lines use: link i, from 1, reads link_line_keys[min(i, n) - 1] (contract/fights/spells.txt, \"SPELLS\")."
-      },
-      "Change": {
-        "properties": {
-          "date": {
-            "type": "string",
-            "title": "Date"
-          },
-          "subject": {
-            "type": "string",
-            "title": "Subject"
-          }
-        },
-        "type": "object",
-        "required": [
-          "date",
-          "subject"
-        ],
-        "title": "Change"
       },
       "Chapter": {
         "properties": {

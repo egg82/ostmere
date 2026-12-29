@@ -122,7 +122,7 @@ def test_the_web_server_serves_the_page_its_bundle_and_the_assets(page_files: Pa
         assert r.headers["x-ashfall-build"] == "main-abc-1", path
         assert r.headers.get_list("x-ashfall-server") == ["web"], path
     assert client.get("/assets/art/ruin.png").headers["content-type"] == "image/png"
-    for path in ["/api/content", "/healthz", "/page-config.json", "/changes", "/openapi.json"]:
+    for path in ["/api/content", "/healthz", "/page-config.json", "/openapi.json"]:
         r = client.get(path)
         assert r.status_code == 404, path
         assert r.headers["x-ashfall-build"] == "main-abc-1", path
@@ -175,7 +175,7 @@ def test_head_answers_every_page_and_file_as_get_does_without_a_body(page_files:
     """A site that embeds the game checks its link with HEAD first (head.py)."""
     assert_head_as_get(web.create_app(), HEAD_FILES)
     game = main.create_app()   # built once: it compiles every shipped chapter's rules
-    assert_head_as_get(game, [*HEAD_FILES, "/healthz", "/changes", "/page-config.json"])
+    assert_head_as_get(game, [*HEAD_FILES, "/healthz", "/page-config.json"])
     write = TestClient(game).head("/api/saves/1/advance")
     assert write.status_code == 405 and "POST" in write.headers["allow"]
 

@@ -84,9 +84,6 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
 }
 #dev .tag { display: inline-block; min-width: 3.4em; }
 #dev .ok { color: #8ea67a; } #dev .wip { color: #c9a35c; } #dev .todo { color: #6f7b8c; } #dev .warn { color: #c47a5c; }
-#dev .commits { margin-top: .4rem; padding-top: .35rem; border-top: 1px solid var(--rule); }
-#dev .commits div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 520px) { #dev .commits { display: none; } }
 
 /* the list of games (ui/front/places.ts): a raised rail over the scene on a desktop, the same list in a sheet on a phone */
 #rail {

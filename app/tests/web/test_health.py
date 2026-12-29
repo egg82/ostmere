@@ -3,7 +3,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from ashfall_app.web import page as page_files
-from ashfall_app.main import create_app, read_changes
+from ashfall_app.main import create_app
 from pytest import MonkeyPatch
 
 
@@ -12,13 +12,6 @@ def test_healthz_reports_the_build(monkeypatch: MonkeyPatch):
     response = TestClient(create_app()).get("/healthz")
     assert response.status_code == 200
     assert response.json() == {"status": "ok", "version": "abc123"}
-
-
-def test_changes_read_from_the_file_ci_writes(tmp_path: Path):
-    f = tmp_path / "changes.txt"
-    f.write_text("2026-10-11 ashfall: a thing\n2026-10-10 ashfall: an older thing\n\n")
-    assert [c.subject for c in read_changes(f)] == ["ashfall: a thing", "ashfall: an older thing"]
-    assert read_changes(f)[0].date == "2026-10-11"
 
 
 def test_assets_served_from_the_volume_with_types_and_long_cache(tmp_path: Path, monkeypatch: MonkeyPatch):

@@ -121,7 +121,6 @@ function bootFailed() {
           <summary class="head">alpha · build <span id="build">…</span></summary>
           <div class="dev-body">
             <div id="status"></div>
-            <div class="commits" id="commits" hidden></div>
           </div>
         </details>
         <a id="privacy" href="/privacy" target="_blank" rel="noopener">Privacy</a>
@@ -142,7 +141,7 @@ const LINES = [
   "you sit close. your back stays cold.",
 ];
 
-// The dev log: the game is being built, and these say how far along it is. Real commits come from /changes.
+// The dev log: the game is being built, and these say how far along it is.
 const STATUS = [
   ["ok", "campfire: lit. still one (1). no known issues"],
   ["ok", "dead trees: several now. all dead, as designed"],
@@ -184,11 +183,6 @@ function startDevLog() {
   }
   fetch("/healthz").then((r) => r.json()).then((h) => { document.getElementById("build").textContent = h.version; })
     .catch(() => { document.getElementById("build").textContent = "unknown"; });
-  fetch("/changes").then((r) => r.json()).then((list) => {
-    const box = document.getElementById("commits");
-    for (const c of list.slice(0, 4)) box.append(text("div", "", `${c.date}  ${c.subject.replace(/^ashfall[^:]*:\s*/, "")}`));
-    box.hidden = list.length === 0;
-  }).catch(() => {});
 }
 
 startLog();

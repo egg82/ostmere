@@ -335,17 +335,10 @@ jobs:
       digest: ${{ steps.build.outputs.digest }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 7
 
-      # The placeholder page's dev log shows the latest commit subjects (served at /changes; ashfall_app/main.py).
-      - name: Short sha and dev log
+      - name: Short sha
         id: sha
-        run: |
-          echo "short=${GITHUB_SHA::8}" >> "$GITHUB_OUTPUT"
-          mkdir -p app/ashfall_app/build
-          git log -6 --format='%cs %s' > app/ashfall_app/build/changes.txt
-          test -s app/ashfall_app/build/changes.txt
+        run: echo "short=${GITHUB_SHA::8}" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@v3
 
@@ -522,15 +515,11 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 7
-      - name: Name the tag and write the dev log
+      - name: Name the tag
         id: tag
         run: |
           echo "short=${GITHUB_SHA::8}" >> "$GITHUB_OUTPUT"
           echo "tag=reset-${GITHUB_SHA::8}-$(git show -s --format=%ct HEAD)" >> "$GITHUB_OUTPUT"
-          mkdir -p app/ashfall_app/build
-          git log -6 --format='%cs %s' > app/ashfall_app/build/changes.txt
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:

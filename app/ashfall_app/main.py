@@ -41,30 +41,9 @@ from .services import Services
 from .web import page
 from .writer.live import build_writer
 
-HERE = Path(__file__).parent
-CHANGES = HERE / "build" / "changes.txt"   # written by CI before the image build (.github/workflows/ci.yml); absent locally
-
-
 class Health(BaseModel):
     status: str
     version: str
-
-
-class Change(BaseModel):
-    date: str
-    subject: str
-
-
-def read_changes(path: Path) -> list[Change]:
-    """The recent commits CI wrote, one `YYYY-MM-DD subject` per line; none when the file is missing."""
-    if not path.is_file():
-        return []
-    changes: list[Change] = []
-    for line in path.read_text().splitlines():
-        date, _, subject = line.partition(" ")
-        if subject:
-            changes.append(Change(date=date, subject=subject))
-    return changes
 
 
 def wire(database: db.Database | None, rs: Ruleset, clock: Clock) -> Services:
@@ -148,16 +127,11 @@ def create_app(clock: Clock = system) -> FastAPI:
     app.include_router(client_errors.routes())
     sink = None if database is None else PgFeedback(database.engine, clock, rs.build, rs.release, rate_key())
     app.include_router(feedback_routes(sink))
-    changes = read_changes(CHANGES)
     page.serve_bundle(app, version)
 
     @app.get("/healthz", response_model=Health, tags=["ops"])
     def healthz() -> Health:
         return Health(status="ok", version=version)
-
-    @app.get("/changes", response_model=list[Change], tags=["ops"])
-    def recent_changes() -> list[Change]:
-        return changes
 
     page.serve_shell(app, version)
     return app
