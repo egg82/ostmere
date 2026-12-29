@@ -118,7 +118,7 @@
 {"id": "stone_ask.4", "in": "stone_ask", "seq": 4, "who": "telling", "when": "always", "text": "There's a flat stone outside, beside the hall door. The ladle is lying right in the middle of it.", "from": "new"}
 {"id": "stone_ask.5", "in": "stone_ask", "seq": 5, "who": "sorrel", "when": "always", "text": "Ivo said things turn up on the stone, so I put the ladle there for Mary to find.", "from": "new"}
 {"id": "stone_ask.6", "in": "stone_ask", "seq": 6, "who": "ivo", "when": "always", "text": "It's for finding things! You put a spoon on it, and you go to bed, and in the morning there's a spoon!", "from": "path"}
-{"id": "stone_ask.7", "in": "stone_ask", "seq": 7, "who": "martin", "when": "martin_is=town", "text": "One ladle, six people standing at a cold pot, and a quarter of the morning gone.", "from": "path"}
+{"id": "stone_ask.7", "in": "stone_ask", "seq": 7, "who": "martin", "when": "martin_is=town & !martin_hauls", "text": "One ladle, six people standing at a cold pot, and a quarter of the morning gone.", "from": "path"}
 {"id": "stone_ask.7.2", "in": "stone_ask", "seq": 7, "who": "lucy", "when": "always", "text": "The first crew should have been out of the gate by now.", "from": "new"}
 {"id": "stone_ask.8", "in": "stone_ask", "seq": 8, "who": "telling", "when": "always", "text": "Mary wipes the ladle on her apron and starts to serve. Ivo is looking at you.", "from": "new"}
 {"id": "card_stone", "in": "card:o_stone", "seq": 1, "who": "telling", "when": "always", "text": "What do you tell Ivo about the flat stone?", "from": "new"}
