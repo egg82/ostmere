@@ -204,7 +204,7 @@ class Felt(Wire):
     ends_at: At | None
     """Under "Why" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said."""
     helps: list[Id]
-    """The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`."""
+    """The cards of "What helps", in order: those of the need's `met_by` in `rule_needs` that can help now. Their tiles are in `cards`."""
     waiting: list[int]
     """The player's rules under "Rule": places in the `rules` of the first of `days`."""
     new_rule: TapRule | None

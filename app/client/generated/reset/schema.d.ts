@@ -1232,7 +1232,7 @@ export interface components {
             ends_at: components["schemas"]["At"] | null;
             /**
              * Helps
-             * @description The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.
+             * @description The cards of "What helps", in order: those of the need's `met_by` in `rule_needs` that can help now. Their tiles are in `cards`.
              */
             helps: components["schemas"]["Id"][];
             /**
