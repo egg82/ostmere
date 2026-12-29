@@ -12,7 +12,8 @@ dry = "1 | row 3 25"
 wet = "dry | ramp wetwood"
 laid_out = ["dry", "wet | at 0 9", "dry | at 0 18"]
 _long = "dry | sub 0 0 48 6"
-pyre = ["_long | each 3,0", "_long | each 1,5", "_long | each 4,10", "_long | each 0,15", "rect 2 24 bark | each 4,0 46,0"]
+_post = "1 | sub 0 0 21 6 | turn"
+pyre = ["_post | each 7,-5 41,-5", "_long | each 3,0", "_long | each 1,5", "_long | each 4,10", "_long | each 0,15", "_post | size 6 26 | each 3,-1 45,-1"]
 
 [ruin_beams]
 _post = "2 | sub 0 0 6 64 | ramp greywood"
@@ -78,7 +79,7 @@ axe = "1"
 bare = "2"
 
 [bracket_fungus]
-_shelf = ["mushrooms._cap | sub 0 0 9 4 | size 18 8 | ramp clay", "rect 14 1 bone | at 2 7"]
+_shelf = ["1 | sub 0 1 9 7 | ramp tallow | sub 0 0 9 4 | size 18 8 | ramp clay", "rect 14 1 bone | at 2 7"]
 _trunk = "trunk_line._bole | size 16 40"
 fungus = ["_trunk", "_shelf | at 8 14"]
 

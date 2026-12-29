@@ -29,13 +29,13 @@ thatch_walls = ["walls", "rect 1 1 ink | fade 0.004 | each 0,0 108,119"]
 [cellar]
 _earth = "1 | sub 48 40 32 24 | ramp earth"
 _wall = "1 | sub 0 146 128 26 | ramp earth"
-_floor = "_earth | grid 4 2 32 24"
-room = ["_floor | at 0 26", "_wall"]
 slab = "1 | sub 48 40 24 16 | ramp stone | rim stonedark"
 _pole = "2"
 slab_pole = ["slab", "_pole | at 8 -14"]
-board = ["rect 40 14 wood", "rect 40 1 woodlight", "rect 40 1 wooddark | at 0 13", "rect 1 5 ink | each 3,4 5,4 7,4 9,4", "line 2 8 10 4 ink", "rect 1 5 ink | each 14,4 16,4 18,4 20,4", "line 13 8 21 4 ink", "rect 1 5 ink | each 25,4 27,4 29,4 31,4", "ring 5 5 ink | at 34 4"]
-stool = "3 | sub 0 0 16 19"
+_scores = ["rect 1 5 ink | each 3,4 5,4 7,4 9,4", "line 2 8 10 4 ink", "rect 1 5 ink | each 14,4 16,4 18,4 20,4", "line 13 8 21 4 ink", "rect 1 5 ink | each 25,4 27,4 29,4 31,4", "ring 5 5 ink | at 34 4"]
+board = ["_plank | ramp wood", "_scores | at 2 1"]
+stool = "_seat | clear 0 10 4 1"
+room = ["board", "stool | at 49 22"]
 
 [hall_inside]
 _plank = "1 | halve | sub 5 6 20 14"
