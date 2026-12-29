@@ -15,17 +15,17 @@ STOP = "stop"
 
 
 def sounds(d: Desk, lines: Collection[str] = ()) -> tuple[SoundView, ...]:
-    """Beds, silences and music come the latest stretch's first, then the once sounds in story order: the page takes the first
-    three beds and the first music, and of the once sounds it missed plays the last. One that is placed on a line (`on_line`) comes
-    last, and only while one of those lines is among `lines`, the view's own: nothing tells of it before. A bed with no off_line is
-    listed past them too, once its scene is read, with none of them."""
+    """Beds, silences and music come the latest stretch's first, but the sound of a fire that burns before all of them; then the
+    once sounds in story order. The page takes the first three beds and the first music, and of the once sounds it missed plays
+    the last. One that is placed on a line (`on_line`) comes last, and only while one of those lines is among `lines`, the view's
+    own: nothing tells of it before. A bed with no off_line is listed past them too, once its scene is read, with none of them."""
     records = {s.id: s for s in d.catalogue.screens if s.kind == "screen" and "plays" in s.fields}
     order = {s.id: s.order for s in d.catalogue.stretches}
     told = sorted((s for s in records.values() if "on_line" not in s.fields and d.facts.holds(s.when)), key=lambda s: order[s.stretch])
     ended = {name for s in told if s.fields["plays"] == STOP for name in listed(s.fields["ends"])}
     there = [s for s in told if s.fields["plays"] != STOP and s.id not in ended and not _cold(d, s)]
     once = [s for s in there if s.fields["plays"] == Plays.ONCE.value]
-    going = sorted((s for s in there if s.fields["plays"] != Plays.ONCE.value), key=lambda s: -order[s.stretch])
+    going = sorted((s for s in there if s.fields["plays"] != Plays.ONCE.value), key=lambda s: (fire_of(s) is None, -order[s.stretch]))
     hung = tuple(_sound(d, s, records, placed) for s in records.values()
                  if "on_line" in s.fields and d.facts.holds(s.when) and s.id not in ended and not _cold(d, s)
                  and (placed := _placed(s, lines) or _past(d, s)) is not None)
