@@ -72,7 +72,7 @@
 {"record": "i-2/log_row", "foot": [246, 352], "day": "wet", "night": "wet", "fit": "near", "wants": "the pale dry logs by the stone among the dark ones"}
 {"record": "i-2/lucys_shovel", "foot": [350, 276], "day": "shovel", "night": "shovel", "fit": "best", "wants": null}
 {"record": "i-2/short_stool", "piece": "office_furniture", "day": "stool", "night": "stool", "fit": "best", "wants": null}
-{"record": "i-2/cot", "foot": [366, 238], "layer": "laid", "lies": {"spot": "hearth_right", "at": [366, 249], "past": 21}, "day": "bare", "night": "bare", "fit": "near", "wants": "the pelt only at its condition, and the sleeper on it"}
+{"record": "i-2/cot", "foot": [380, 238], "layer": "laid", "lies": {"spot": "hearth_right", "at": [380, 249], "past": 35}, "day": "bare", "night": "bare", "fit": "near", "wants": "the pelt only at its condition, and the sleeper on it"}
 {"record": "i-2/cord_basket", "day": "fill_1", "night": "fill_1", "fit": "near", "wants": "the amount of cord at which each fill shows"}
 {"record": "i-2/short_wall", "day": "short", "night": "short", "fit": "near", "wants": "the whole wall, for after a move"}
 {"record": "i-2/seed_cloth", "day": "seeded", "night": "cloth_night", "fit": "best", "wants": null}
@@ -96,8 +96,8 @@
 {"record": "i-3/cap_strings", "foot": [443, 286], "day": "strings", "night": "strings", "fit": "near", "wants": "one more string each load"}
 {"record": "i-3/crows", "foot": [70, 42], "day": "row", "night": null, "fit": "best", "wants": null}
 {"record": "i-3/gap_wall", "piece": "stake_rings", "foot": [269, 150], "day": [{"when": "stage:wall_gap>=2", "state": "rising_2"}, {"when": "always", "state": "rising_1"}], "night": [{"when": "stage:wall_gap>=2", "state": "rising_2"}, {"when": "always", "state": "rising_1"}], "fit": "near", "wants": "room left for a gate in the whole side"}
-{"record": "i-3/stream_wall", "foot": [752, 440], "day": [{"when": "stage:wall_stream>=2", "state": "wall_4"}, {"when": "always", "state": "low_2"}], "night": [{"when": "stage:wall_stream>=2", "state": "wall_4"}, {"when": "always", "state": "low_2"}], "fit": "best", "wants": null}
-{"record": "i-3/ridge_wall", "foot": [32, 330], "day": "bound", "night": "bound", "fit": "near", "wants": "which stage shows half the side and which all of it"}
+{"record": "i-3/stream_wall", "foot": [752, 440], "layer": "ground", "day": [{"when": "stage:wall_stream>=2", "state": "run_all"}, {"when": "always", "state": "run_half"}], "night": [{"when": "stage:wall_stream>=2", "state": "run_all"}, {"when": "always", "state": "run_half"}], "fit": "best", "wants": null}
+{"record": "i-3/ridge_wall", "foot": [30, 440], "layer": "ground", "day": [{"when": "stage:wall_ridge>=2", "state": "run_all"}, {"when": "always", "state": "run_half"}], "night": [{"when": "stage:wall_ridge>=2", "state": "run_all"}, {"when": "always", "state": "run_half"}], "fit": "best", "wants": null}
 {"record": "i-3/gate", "piece": "wall_gate", "foot": [291, 149], "day": "shut", "night": "shut", "fit": "near", "wants": "the gate open by day once B10 has played"}
 {"record": "i-3/bait", "foot": [322, 164], "day": null, "night": "meat", "fit": "near", "wants": "a trodden patch with paw marks by day; a wolf at the meat"}
 {"record": "i-3/rack_again", "piece": "smoking_rack", "day": [{"when": "stage:refill_rack>=3", "state": "row_3"}, {"when": "stage:refill_rack>=2", "state": "row_2"}, {"when": "stage:refill_rack>=1", "state": "row_1"}, {"when": "always", "state": "plain"}], "night": [{"when": "stage:refill_rack>=3", "state": "row_3"}, {"when": "stage:refill_rack>=2", "state": "row_2"}, {"when": "stage:refill_rack>=1", "state": "row_1"}, {"when": "always", "state": "plain"}], "unlit": {"plain": "plain", "row_1": "row_1", "row_2": "row_2", "row_3": "row_3"}, "fit": "near", "wants": "smoke under the rows, lit from under at night"}
