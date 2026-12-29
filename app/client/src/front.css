@@ -114,7 +114,9 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
   .front-in { grid-template-columns: 1fr; text-align: center; gap: .8rem; }
   .front-acts { width: 100%; }
   .join-panel { width: min(22rem, 100%); }
-  .front-foot { justify-content: center; margin-top: -.3rem; }
+  .front-foot { position: relative; justify-content: center; margin-top: -.3rem; }
+  #dev { position: static; }   /* the log hangs from the centred foot, so it stays on the screen */
+  #dev .dev-body { left: 0; margin: 0 auto; }
   #log { min-height: calc(2 * 1.35em + .3rem); font-size: var(--t-body); }
 }
 @media (min-width: 761px) { .phone-only { display: none; } }
