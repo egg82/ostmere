@@ -124,12 +124,12 @@
 {"id": "slope_runs", "picture": "slope", "at": [120, 166], "for": "the three near runs", "holds": 0, "footprint": {"w": 220, "h": 36}, "box": [120, 130, 340, 166], "during": "seen:B33"}
 {"id": "slope_grass", "picture": "slope", "at": [330, 90], "for": "the grass below the ridge, with the deer", "holds": 0, "footprint": {"w": 160, "h": 50}, "box": [300, 40, 460, 90], "during": "seen:X1"}
 {"id": "slope_far", "picture": "slope", "at": [60, 100], "for": "the far runs", "holds": 1, "during": "from iii-9"}
-{"id": "road_party", "picture": "road", "at": [108, 186], "for": "the road itself; a party in one line, and everybody on the rope", "holds": 27, "row": [41, -4], "rows": {"of": 9, "step": [18, -16]}, "during": "always"}
+{"id": "road_party", "picture": "road", "at": [108, 186], "for": "the road itself; a party in one line, and everybody on the rope", "holds": 27, "row": [41, -4], "rows": {"of": 9, "step": [20, -32]}, "during": "always"}
 {"id": "road_end", "picture": "road", "at": [390, 160], "for": "the last edge stone and the far stakes", "holds": 5, "row": [-38, 6], "during": "from i-5"}
 {"id": "road_stakes", "picture": "road", "at": [60, 156], "for": "the marker stakes, with their cloths", "holds": 3, "row": [40, 0], "during": "seen:T11"}
 {"id": "road_bend", "picture": "road", "at": [332, 106], "for": "the bend, the fork and the stump", "holds": 4, "row": [18, 0], "during": "seen:bend"}
 {"id": "road_bog", "picture": "road", "at": [180, 250], "for": "the bog and the bridge", "holds": 0, "footprint": {"w": 130, "h": 26}, "box": [120, 224, 250, 250], "during": "stage:road_robert>=1"}
-{"id": "road_carts", "picture": "road", "at": [60, 240], "for": "a cart stopped on the road, and its people", "holds": 4, "row": [-14, 0], "footprint": {"w": 46, "h": 28}, "box": [64, 216, 110, 244], "during": "always"}
+{"id": "road_carts", "picture": "road", "at": [60, 240], "for": "a cart stopped on the road, and its people", "holds": 4, "row": [-34, 0], "rows": {"of": 2, "step": [14, -34]}, "footprint": {"w": 46, "h": 28}, "box": [64, 216, 110, 244], "during": "always"}
 {"id": "road_moss", "picture": "road", "at": [330, 250], "for": "the moss and the peat bank", "holds": 1, "footprint": {"w": 104, "h": 28}, "box": [336, 226, 440, 254], "during": "from iii-1"}
 {"id": "road_far", "picture": "road", "at": [240, 50], "for": "the far hills and the north road's fire", "holds": 0, "footprint": {"w": 480, "h": 30}, "box": [0, 20, 480, 50], "during": "always"}
 {"id": "trunks_line", "picture": "trunks", "at": [200, 190], "for": "the trunk line: people with their backs to one tree", "holds": 7, "row": [18, 0], "during": "done:walk_1"}
