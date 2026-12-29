@@ -77,6 +77,15 @@ def _fire(room: Spot, middle: Spot, reach: Spot, count: int, sticks: int, flames
     return kit.up(out)
 
 
+def burned_patch() -> Image.Image:
+    """A heap of the kindling alight on burned ground, with no stones round it: a step for a recipe, at the packs' 1x."""
+    room, burned = (42, 34), Image.new("RGBA", (42, 34))
+    _shade(burned, (0, 18, 42, 34))
+    _shade(burned, (6, 20, 36, 32))
+    burned.alpha_composite(_wood(room, (21, 28), 3, "big"))
+    return burned
+
+
 def camp_fire(state: str) -> Image.Image:
     return _fire((43, 39), (21, 26), (17, 10), 14, 3, "big", state)
 

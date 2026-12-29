@@ -90,7 +90,7 @@ stiff = "_stiff | each 0,0 30,0 60,0 90,0"
 
 [stumps]
 axe = "1"
-bare = "2"
+bare = "_grey"
 
 [bracket_fungus]
 _shelf = ["1 | sub 0 1 9 7 | ramp tallow | sub 0 0 9 4 | size 18 8 | ramp clay", "rect 14 1 bone | at 2 7"]

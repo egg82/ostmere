@@ -1,5 +1,7 @@
-"""The board by the fire that the cuts are made in."""
+"""The board by the fire that the cuts are made in, and the others like it."""
 from __future__ import annotations
+
+from collections.abc import Iterable, Sequence
 
 from PIL import Image
 
@@ -8,6 +10,7 @@ from draw import kit
 from draw.place import canvas, put
 from pieces.ops import halve, mul
 from pieces.palette import INKS
+from pieces.recipe import States
 
 SIGN = ("TimeFantasy_TILES_6.24.17/RPGMAKER/RMVX/tileB_outside.png", (32, 0, 64, 32))
 """The pack's signboard, on its post."""
@@ -34,12 +37,22 @@ def _board() -> Image.Image:
     return mul(out, 0.8, 0.8, 0.84)
 
 
-def tally(cuts: int) -> Image.Image:
-    """So many cuts in the board, each with bare wood beside it."""
-    board, out = _board(), canvas()
-    for n in range(cuts):
+def _cut(columns: Iterable[int]) -> Image.Image:
+    """The board with a cut in each of these columns, and bare wood beside it."""
+    board = _board()
+    for x in columns:
         for y in range(FACE, UNDER - 1):
-            board.putpixel((5 + 4 * n, y), (*INKS["ink"], 255))
-            board.putpixel((6 + 4 * n, y), (*INKS["bone"], 255))
+            board.putpixel((x, y), (*INKS["ink"], 255))
+            board.putpixel((x + 1, y), (*INKS["bone"], 255))
+    return board
+
+
+def tally_boards(_: Sequence[Image.Image]) -> States:
+    return {"_scored": _cut((3, 6, 9, 14, 17))}
+
+
+def tally(cuts: int) -> Image.Image:
+    """So many cuts in the board, on the whole scene."""
+    board, out = _cut(range(5, 5 + 4 * cuts, 4)), canvas()
     put(out, kit.up(board), BOARD_AT[0] - board.width, BOARD_AT[1] - 2 * board.height)
     return out

@@ -44,3 +44,8 @@ def second_ridge(_: Sequence[Image.Image]) -> States:
 def short_drying_wall(_: Sequence[Image.Image]) -> States:
     """The drying rail (forms/camp.py) with its wood, three quarters as long."""
     return {"short": camp.rail("drying", 27)}
+
+
+def stumps(_: Sequence[Image.Image]) -> States:
+    """The stump that the grounds stand along their roads."""
+    return {"_grey": halve(lay.thing("stump"))}

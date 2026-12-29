@@ -26,7 +26,8 @@ def _middle(top: int) -> list[tuple[float, int]]:
 
 def _outline(top: int) -> list[tuple[int, int]]:
     """Up its left side and down its right, narrower as it goes away, with a round end short of the picture's top."""
-    left, right = [], []
+    left: list[tuple[int, int]] = []
+    right: list[tuple[int, int]] = []
     for x, y in _middle(top):
         half = FAR + (NEAR - FAR) * y / FOOT
         if top and y - top < half:

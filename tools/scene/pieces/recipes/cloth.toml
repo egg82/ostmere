@@ -96,7 +96,7 @@ _coal = "full | ramp char"
 boarded_two = ["_coal | each 3,6 23,6", "rect 46 4 wood | at 0 9", "rect 46 1 woodlight | at 0 9"]
 
 [torn_sack]
-torn = ["1", "line 3 9 6 13 ink", "line 6 13 4 17 ink", "line 4 9 7 13 ink", "line 7 13 5 17 ink", "rect 2 1 straw | each 2,21 5,22 9,22 0,22 7,23"]
+torn = ["1 | ramp sacking", "line 3 9 6 13 ink", "line 6 13 4 17 ink", "line 4 9 7 13 ink", "line 7 13 5 17 ink", "rect 2 1 straw | each 2,21 5,22 9,22 0,22 7,23"]
 
 [bundled_coats]
 _fold = "1 | sub 0 13 16 12"
