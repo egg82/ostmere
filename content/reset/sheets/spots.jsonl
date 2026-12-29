@@ -233,7 +233,7 @@
 {"id": "wall_rest", "picture": "town", "at": [91, 162], "for": "WALL_REST: the player sat against the ruin's wall to rest", "holds": 1, "during": "i-0"}
 {"id": "cleared_spot", "picture": "town", "at": [282, 246], "for": "where the player kneels to clear the ground for the fire", "holds": 1, "during": "i-0"}
 {"id": "lookout", "picture": "town", "at": [306, 157], "for": "LOOKOUT: stood in the gap with the back to the camp, facing the ridge", "holds": 1, "during": "i-0"}
-{"id": "snare_run", "picture": "town", "at": [428, 244], "for": "where whoever sets or walks the first snares crouches", "holds": 2, "row": [-30, 14], "during": "i-0 to i-2"}
+{"id": "snare_run", "picture": "town", "at": [428, 244], "for": "where whoever sets or walks the first snares crouches", "holds": 2, "row": [-38, 14], "during": "i-0 to i-2"}
 {"id": "lean_to_work", "picture": "town", "at": [78, 256], "for": "where the player stands to build the lean-to", "holds": 1, "during": "i-0"}
 {"id": "larder_work", "picture": "town", "at": [158, 204], "for": "where the player stands to build the larder", "holds": 1, "during": "i-0"}
 {"id": "rack_work", "picture": "town", "at": [136, 301], "for": "where the player stands to build the smoking rack", "holds": 1, "during": "i-0"}
