@@ -55,6 +55,11 @@ const kinds: Record<Action["kind"], Case[]> = {
     same: [(v) => { v.cards[0].done_work = 7; }],
     differs: [other, (v) => { v.cards[0].least = 1; }],
   }],
+  order_job: [{
+    action: { kind: "order_job", card: a.card, stands: true },
+    same: [other, (v) => { v.cards[0].done_work = 7; }],
+    differs: [(v) => { v.cards[0].job_order = "stands"; }, (v) => { v.cards.splice(0, 1); }],
+  }],
   change_setting: [{
     action: { kind: "change_setting", card: a.card, setting: "t1", option: "o2" },
     same: [other, (v) => { v.cards[0].done_work = 7; v.cards[0].one_tap = "stop"; }],

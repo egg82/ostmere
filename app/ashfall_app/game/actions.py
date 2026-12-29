@@ -27,6 +27,15 @@ class Send:
 
 
 @dataclass(frozen=True)
+class OrderJob:
+    """Orders a job that takes no hand of the player's, also while a store is short: it starts by itself once it can. Or takes that back,
+    while nothing of it has begun."""
+
+    card: CardId
+    stands: bool
+
+
+@dataclass(frozen=True)
 class ChangeSetting:
     card: CardId
     state: StateId
@@ -193,7 +202,7 @@ class SceneShown:
     beat: BeatId
 
 
-type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder
+type Action = (GiveAnswer | Send | OrderJob | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder
                | SetPartyRule
                | SplitStore | FeedStore | PayBill | SizeCarts | SceneShown | StartShare
                | SaveOwn | NameTownMix | DeleteTownMix | NewTownMix)

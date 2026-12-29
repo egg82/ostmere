@@ -32,6 +32,15 @@ class Send(Wire):
     person_ids: Annotated[list[Id], Field(max_length=MOST_PEOPLE)]
 
 
+class OrderJob(Wire):
+    """Orders a job by its `job_order`, which starts by itself once its stores are there. `stands` false takes the order back, while
+    nothing of the job has begun."""
+
+    kind: Literal["order_job"]
+    card: Id
+    stands: bool
+
+
 class ChangeSetting(Wire):
     kind: Literal["change_setting"]
     card: Id
@@ -205,7 +214,7 @@ class SceneShown(Wire):
 
 
 type Action = Annotated[
-    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder | SetPartyRule | SplitStore | FeedStore | PayBill
+    AnswerQuestion | Send | OrderJob | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder | SetPartyRule | SplitStore | FeedStore | PayBill
     | SizeCarts | SceneShown | StartShare | SaveOwn | NameTownMix | DeleteTownMix | NewTownMix,
     Field(discriminator="kind"),
 ]

@@ -27,7 +27,7 @@ from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..story import steps
 from . import answers, sharing
-from .actions import (Action, ChangeSetting, DeleteMix, DropMix, GiveAnswer, OrderList, PayBill, PlacePeople, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder, SetPartyRule,
+from .actions import (Action, ChangeSetting, DeleteMix, DropMix, GiveAnswer, OrderJob, OrderList, PayBill, PlacePeople, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder, SetPartyRule,
                       SetQueue, SetRules, SizeCarts, SplitStore, FeedStore, StartShare, SaveOwn, NameTownMix, DeleteTownMix,
                       NewTownMix, Why)
 from .answers import Given
@@ -43,6 +43,7 @@ from .show.head.drains import drains
 from .show.party import unnamed
 from .show.places.carts import offered
 from .show.picked import load_lacks, picked, tap_lacks
+from .work import JobOrder, order_of
 from .town.telling import read
 
 WHOLE = 10_000
@@ -78,7 +79,7 @@ def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Gi
     return Given(kept(replace(save, economy=step.economy), catalogue, step, seam), ())
 
 
-type _Order = Send | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | NameTownMix | DeleteTownMix | SplitStore | FeedStore | SetOrder | SetPartyRule | PayBill | SizeCarts
+type _Order = Send | OrderJob | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | NameTownMix | DeleteTownMix | SplitStore | FeedStore | SetOrder | SetPartyRule | PayBill | SizeCarts
 
 
 def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
@@ -86,6 +87,8 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
     match action:
         case Send():
             return _sent(catalogue, town, action)
+        case OrderJob():
+            return _job_ordered(catalogue, town, action)
         case SaveMix():
             return mix_asked(catalogue, town, action)
         case DeleteMix(mix):
@@ -178,6 +181,16 @@ def _sent(catalogue: Catalogue, town: Town, action: Send) -> Change | Refusal:
     if action.people:
         return Refusal(Why.BAD_SHAPE)
     return (tap_lacks(town, card) or Sent(card.id)) if _can_tap(town, card) else Refusal(Why.GONE)
+
+
+def _job_ordered(catalogue: Catalogue, town: Town, action: OrderJob) -> Change | Refusal:
+    card = catalogue.cards.get(action.card)
+    if card is None or not is_open(town, card) or order_of(town, card) is not (JobOrder.OPEN if action.stands else JobOrder.STANDS):
+        return Refusal(Why.GONE)
+    if not action.stands:
+        return orders.TakenBack(card.id)
+    why = tap_lacks(town, card)
+    return Sent(card.id) if why is None or why.why is Why.SHORT else why
 
 
 def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) -> Change | Refusal:

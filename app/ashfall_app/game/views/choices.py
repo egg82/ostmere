@@ -10,7 +10,7 @@ from ...engine.core.ids import AnswerId, CardId, OfferId, StoreId
 from ...engine.core.segments import Segment
 from ..actions import Refusal
 from ..told import Beside, HurtView, Link
-from ..work import CardChange, CardGroup, CardTap, Matters, Named, Queueing, SettingView, StageView
+from ..work import CardChange, CardGroup, CardTap, JobOrder, Matters, Named, Queueing, SettingView, StageView
 from .days import Progress
 
 
@@ -178,6 +178,7 @@ class CardView:
     cuts_in: bool = False
     """A tap of it now takes the hands from the card that has them."""
     in_next: int = 0
+    job_order: JobOrder | None = None
     may_queue: bool = False
     opens_at: int | None = None
     glows: bool = False
