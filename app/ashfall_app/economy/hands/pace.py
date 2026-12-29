@@ -169,17 +169,27 @@ def fit(town: Town, who: PersonId) -> Fraction:
     if who in in_bed(town) or who in turns.resting(town):
         return NONE
     pace_now = player_pace(town) if who == PLAYER else at_pace(slower(town))
-    return pace_now * _to_have(town, who) * (WHOLE + of_all(town)) * (WHOLE + of_theirs(town).get(who, NONE))
+    return pace_now * of_their_days(town).get(who, WHOLE) * (WHOLE + of_all(town)) * (WHOLE + of_theirs(town).get(who, NONE))
 
 
-def _to_have(town: Town, who: PersonId) -> Fraction:
-    """Their day beside everybody's, by the rates on it: the last that sets it, and what others add."""
-    day, more = Fraction(A_DAY), NONE
+@once
+def of_their_days(town: Town) -> Mapping[object, Fraction]:
+    """Each day beside everybody's that a rate is on: the last that sets it, and what others add, times what multiplies that."""
+    out = dict[object, tuple[Fraction, Fraction, Fraction]]()
     for effect in town.plan.day_changes:
-        if acts(town, effect) and who in _named(town, effect):
-            assert isinstance(effect.amount, Fraction)
-            day, more = (effect.amount, more) if effect.op is Do.SET else (day, more + effect.amount)
-    return max(NONE, day + more) / A_DAY
+        if not acts(town, effect):
+            continue
+        assert isinstance(effect.amount, Fraction)
+        for who in set(_named(town, effect)):
+            day, more, times = out.get(who, (Fraction(A_DAY), NONE, WHOLE))
+            if effect.op is Do.SET:
+                day = effect.amount
+            elif effect.op is Do.TIMES:
+                times *= effect.amount
+            else:
+                more += effect.amount
+            out[who] = day, more, times
+    return {who: max(NONE, day + more * times) / A_DAY for who, (day, more, times) in out.items()}
 
 
 def _named(town: Town, effect: Effect) -> tuple[object, ...]:

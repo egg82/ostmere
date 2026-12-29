@@ -21,6 +21,7 @@ from ..measures import DAYS, DUG, PEN_UNFED, PENNED
 from ..plan import NIGHTFALL, POST_MEALS, town_stores
 from .lenses import cracked
 from .raids import raided
+from .sheets import lesson
 from .places import worn
 from .post import burned, landed
 from .road import on_road, rested
@@ -107,12 +108,16 @@ def glass(dawned: Dawned) -> Economy:
     return cracked(dawned.town, dawned.visited, dawned.seed)
 
 
+def taught(dawned: Dawned) -> Economy:
+    return lesson(dawned.town)
+
+
 def printed(dawned: Dawned) -> Economy:
     """What the lines count by the day (item E9)."""
     return dawned.town.economy
 
 
-SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, worked, glass, printed)
+SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, worked, glass, taught, printed)
 
 
 def passed(dawned: Dawned) -> Billed:
