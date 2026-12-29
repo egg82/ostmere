@@ -20,7 +20,7 @@ from ....economy.loads.laying import stands
 from ....economy.settling.free import freed_at
 from ....economy.settling.notch import ends_at
 from ....economy.settling.spans import reaches
-from ....economy.stages import only_takes, under_way
+from ....economy.stages import under_way
 from ....economy.state import Day, OnStore
 from ....economy.stores import Town
 from ....engine.core.ids import CardId, StoreId
@@ -47,9 +47,7 @@ def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
         return is_open(town, card) and lacking is not None and busy_with(town) != card.id
     if under_way(state):
         return nobody_on and not (lent(town, card) and lacking is None)
-    wants = waits(town, card)
-    kept = lacking is None and Wait.PILE in wants and only_takes(card, town.facts) and not state.tapped   # a tap would be kept for its stores (1101)
-    return is_open(town, card) and (lacking is not None or kept) and set(wants) <= {Wait.TAP, Wait.PILE, Wait.HELD}
+    return is_open(town, card) and lacking is not None and set(waits(town, card)) <= {Wait.TAP, Wait.PILE, Wait.HELD}
 
 
 def opens_at(d: Desk, card: Card, ready: Mapping[CardId, int], nobody_on: bool) -> int | None:
