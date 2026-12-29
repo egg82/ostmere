@@ -276,6 +276,7 @@
 {"id": "who_more", "kind": "state", "text": "+{n}", "where": "the last tile of a group with more people than its row holds", "serves": "SC41 SC72", "from": "new"}
 {"id": "retired_heir", "kind": "state", "text": "{card} is over, so this mix has stopped. {new} takes its place.", "where": "a mix that has stopped, in the mix bar and the editor, where another job takes the old one's place", "serves": "SC43", "from": "new"}
 {"id": "stopped_edit", "kind": "state", "text": "{card} is over, and {new} takes its place. Your mix {mix} has stopped. Open Edit.", "where": "the strip, the first time a mix that is running, or that a rule runs, stops: the first step", "serves": "SC43", "from": "new"}
+{"id": "job_over", "kind": "state", "text": "{card} is over, and what it took is back in your stores.", "where": "the strip, once, when a job's card closes under the player's own hands and it had taken something (ruling 1099)", "serves": "SC43", "from": "new"}
 {"id": "stopped_add", "kind": "state", "text": "Add {new}, and take {card} out.", "where": "the editor, the first time a mix stops: the second step", "serves": "SC43", "from": "new"}
 {"id": "stopped_save", "kind": "state", "text": "Save, and the mix runs again.", "where": "the editor, the first time a mix stops: the last step", "serves": "SC43", "from": "new"}
 {"id": "ran_out", "kind": "state", "text": "Nothing left for: {card}. The rest of your mix has its time.", "where": "the strip, once, when a job in the player's mix has used up what it lived on", "serves": "SC43", "from": "new"}
