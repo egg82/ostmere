@@ -37,14 +37,8 @@ export const waits = (view: View, card: Card): boolean => view.queued.some((q, n
 export const handsBusy = (view: View, card: Card): boolean => !card.no_room && card.blocked !== null
   && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0) && inHand(view) !== undefined;
 
-/** It needs no hands and is short of what it takes: from Next it gathers that, and starts by itself (1101). */
-const gathers = (view: View, card: Card): boolean => card.may_queue && card.blocked === null && card.one_tap === "start"
-  && !underWay(view, card) && card.price.some((p) => shortBy(p) > 0);
-
-/** What a tap of it sends while other work has the hands, or while it has yet to gather: its place in Next. Null where neither is what
- *  keeps it, or it can't go there. */
-export const tapInNext = (view: View, card: Card): Action | null =>
-  (card.may_queue && !byLoad(card) && (handsBusy(view, card) || gathers(view, card)) ? inNext(view, card) : null);
+/** What a tap of it sends while other work has the hands: its place in Next. Null where that isn't what keeps it, or it can't go there. */
+export const tapInNext = (view: View, card: Card): Action | null => (card.may_queue && !byLoad(card) && handsBusy(view, card) ? inNext(view, card) : null);
 
 /** Who goes, or a setting, comes before the start. */
 const asksFirst = (card: Card): boolean => card.settings.length > 0 || card.most > 0;
@@ -69,10 +63,6 @@ export function oneMore(view: View, card: Card): { starts: boolean; action: Acti
   // the hands are on it, and asked what it asks already
   if (handsOn(view, card)) {
     const action = tappedNext(view, card);
-    return action && { starts: false, action };
-  }
-  if (gathers(view, card) && !asksFirst(card)) {
-    const action = inNext(view, card);
     return action && { starts: false, action };
   }
   if (cantStart(view, card)) return null;
