@@ -1,7 +1,8 @@
 // Every control has a hover look, a pressed look and the focus ring. Headless Firefox reports no hover, so the rule is held on the
 // css: a hover look only where there is a mouse, so that nothing stays lit after a tap.
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { filesIn } from "../page";
 
 interface Rule { file: string; selector: string; mouse: boolean }
 
@@ -21,7 +22,7 @@ function rulesOf(file: string): Rule[] {
   return rules;
 }
 
-const rules = readdirSync("src/reset/css").filter((f) => f.endsWith(".css")).flatMap(rulesOf);
+const rules = filesIn("src/reset/css", ".css").flatMap(rulesOf);
 const hovers = rules.filter((r) => r.selector.includes(":hover"));
 assert.ok(hovers.length > 10, "the reader finds the rules");
 assert.deepEqual(hovers.filter((r) => !r.mouse).map((r) => `${r.file}: ${r.selector}`), [], "a hover look with no mouse to hold it");

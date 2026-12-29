@@ -1,4 +1,4 @@
-/* The drawn map, a road's page and the Rim screen (places/). The sheet is a picture (css/scene.css) at its own shape. */
+/* The drawn map, a road's page and the Rim screen (places/). The sheet is a picture (css/scene/scene.css) at its own shape. */
 .sheet-bar { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem 1rem; }
 .sheet-tab { min-width: 2.75rem; min-height: 2.75rem; padding: .4rem .7rem; box-sizing: border-box; border: 0; border-radius: 2px; cursor: pointer; font: inherit; line-height: 1.3; color: var(--ink); background: var(--raise); }
 .sheet-tab[aria-current] { box-shadow: inset 0 -3px 0 var(--ink-hi); color: var(--ink-hi); }

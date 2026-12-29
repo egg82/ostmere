@@ -52,7 +52,9 @@ function bootFailed() {
 </style>
 </head>
 <body>
-<!-- The front page (src/front.css, src/begin.ts): the game's own scene over a strip of story lines and the panel. -->
+<!-- The front page (src/front.css, src/begin.ts): the game's own scene over a strip of story lines and the panel. Before it,
+     the picture of the new game's camp (src/door/camp.ts). -->
+<script id="camp" type="application/json">{{camp}}</script>
 <main id="front">
   <div id="stage"><aside id="rail" hidden></aside></div>
   <div class="front-strip"><ul id="log" aria-live="polite"></ul></div>

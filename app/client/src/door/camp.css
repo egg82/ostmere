@@ -1,0 +1,2 @@
+/* The camp behind the front page's panel: camp.ts places it, and #stage clips it. */
+.front-camp { position: absolute; }
