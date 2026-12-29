@@ -55,8 +55,8 @@ def test_at_night_somebody_stood_there_is_awake() -> None:
 
 
 def test_a_scene_draws_nobody_asleep_but_the_hurt() -> None:
-    """At a spot of their own or stood at the seats. With no scene on, a sleeper sleeps."""
-    poses = [{"person": who, "pose": "sleeps", "state": "asleep", "fit": "best", "wants": None} for who in ("ann", "bob", "cat")]
+    """The player is at their day's spot and the others at the seats, not at their beds. With no scene on, a sleeper sleeps."""
+    poses = [{"person": who, "pose": "sleeps", "state": "asleep", "fit": "best", "wants": None} for who in (PLAYER, "ann", "bob", "cat")]
     catalogue = town([person("ann", side("fire", "sleeps")), person("bob", side("yard", "sleeps")), person("cat", side("fire", "sleeps"))],
                      SPOTS, pictures=PICTURES, poses=poses, states=["cat_is"], pages=[{"place": "den", "name": "Den", "opens": "always", "picture": "den"}])
     known = facts_of(catalogue, {**{(Fact.OPENED, s): True for s in STRETCHES}, (Fact.STATE, "cat_is"): "hurt"})
@@ -64,6 +64,9 @@ def test_a_scene_draws_nobody_asleep_but_the_hurt() -> None:
     assert seen is not None and {f.person: f.pose for f in seen.figures} == {"ann": "standing", "bob": "standing", "cat": "asleep"}
     quiet = drawn(catalogue, known, "den", Light.DAY)
     assert quiet is not None and [f.pose for f in quiet.figures] == ["asleep", "asleep"]
+    mine = town([person(PLAYER, side("bank"), side("fire", "sleeps")), person("ann", side("yard"), side("fire", "sleeps"))], SPOTS, pictures=PICTURES, poses=poses[:2] + [{"person": who, "pose": "stands", "state": "standing", "fit": "best", "wants": None} for who in (PLAYER, "ann")])
+    seen = drawn(mine, facts_of(mine, {(Fact.OPENED, s): True for s in STRETCHES}), "den", Light.NIGHT, staged=Staged((PLAYER, PersonId("ann"))))
+    assert seen is not None and {f.person: (f.x, f.y) for f in seen.figures} == {PLAYER: (500, 500), "ann": (300, 300)}
 
 
 def test_somebody_with_a_spot_of_their_own_keeps_it_and_follows_counts_as_one() -> None:

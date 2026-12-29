@@ -1,6 +1,6 @@
 """Whoever of a scene's `who` has no spot of their own in its picture (ruling 565). They are drawn in that scene's picture and
 nowhere else."""
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 
 from ...design.catalogue import Catalogue
@@ -30,6 +30,12 @@ def sleeps(catalogue: Catalogue, facts: Facts, person: PersonId, stand: object) 
     """Drawn asleep, which nobody of a scene is but the hurt (ruling 1127): the player is where an idle day has
     them, and the others are guests."""
     return isinstance(stand, Stand) and stand.pose in SLEEPS and not _is(catalogue, facts, person, "hurt")
+
+
+def awake(stands: Sequence[object], at: Mapping[str, tuple[int, int]], inside: Callable[[int, int], bool]) -> Stand | None:
+    """The first of these that is at a spot in view, up from their sleep."""
+    got = next((s for s in stands if isinstance(s, Stand) and s.spot in at and inside(*at[s.spot])), None)
+    return replace(got, pose="standing") if got is not None and got.pose in SLEEPS else got
 
 
 def anchor(who: Sequence[PersonId], placed: Collection[PersonId]) -> PersonId | None:

@@ -260,7 +260,7 @@ def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Colle
     for person, got in (*sorted(there, key=lambda one: (one[0] not in scene, one[1].at_work)), *(after or {}).items()):
         seat = next((s for s in places[got.spot] if s not in taken), None)
         if seat is None:
-            if got.at_work:
+            if got.at_work or person in (after or {}):
                 crowded[person] = got
             else:
                 unseated.append((person, got.spot))
