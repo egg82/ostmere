@@ -142,7 +142,7 @@ smokes = { today = "day_eight.dayeight_world.road_smoke walls" }
 hut = { today = "day_eleven.dayeleven_made.hut" }
 
 [tally_stump]
-one_cut = { today = "day_eleven.dayeleven_made.tally_board" }
+one_cut = { today = "pieces.forms.boards.tally 1" }
 
 [leaning_spear]
 leaning = { today = "day_four.dayfour_made.spear_leaning" }

@@ -39,9 +39,11 @@ thatch_walls = ["_cut_walls", "rect 1 1 ink | fade 0.004 | each 0,12 108,119"]
 [cellar]
 _earth = "1 | sub 48 40 32 24 | ramp earth"
 _wall = "1 | sub 0 146 128 26 | ramp earth"
-slab = "1 | sub 48 40 24 16 | ramp stone | rim stonedark"
+_lid = ["rect 18 9 stone0 | at 0 1", "rect 16 11 stone0 | at 1 0", "rect 16 7 stone1 | at 1 1", "rect 15 6 stonedark | at 1 1", "rect 13 1 stone2 | at 2 1", "rect 1 4 stone2 | at 1 2", "line 10 2 8 7 stone0"]
 _pole = "2"
-slab_pole = ["slab", "_pole | at 8 -14"]
+slab = ["_steps_left | ramp stone | mul 0.8 0.82 0.88", "_steps_right | ramp stone | mul 0.8 0.82 0.88 | at 15 0",
+        "rect 6 1 stonedark | fade 0.45 | at 12 15", "rect 8 1 stonedark | fade 0.7 | at 11 17", "rect 8 1 stonedark | at 11 19", "rect 9 1 stone | fade 0.8 | at 11 22"]
+slab_pole = ["slab", "_lid | at 24 15", "_pole | turn | mul 0.72 0.72 0.74 | at 21 13"]
 _scores = ["rect 1 5 ink | each 3,4 5,4 7,4 9,4", "line 2 8 10 4 ink", "rect 1 5 ink | each 14,4 16,4 18,4 20,4", "line 13 8 21 4 ink", "rect 1 5 ink | each 25,4 27,4 29,4 31,4", "ring 5 5 ink | at 34 4"]
 board = ["_plank | ramp wood", "_scores | at 2 1"]
 stool = "_seat | clear 0 10 4 1"
