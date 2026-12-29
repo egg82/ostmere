@@ -1,4 +1,4 @@
-"""A job at home whose card's `when` stops holding, while the hands are on it or it is in Next, leaves both that second (ruling 1099).
+"""A job at home whose card's `when` stops holding, while the hands are on it or it is under way in Next, leaves both that second (ruling 1099).
 What its stage under way had paid comes back whole, past a store's room if it must (ruling 1103), and the work is lost. Whoever is out on a card finishes it."""
 from dataclasses import replace
 
@@ -20,7 +20,7 @@ def shut_now(town: Town, card: CardId) -> bool:
 
 
 def closed(town: Town) -> Economy:
-    """The hands and what is under way. What of Next was never begun goes with the rest of what is gone from it."""
+    """The hands and what is under way. An entry of Next that was never begun goes only once its card is shut for good, as `called` has it."""
     economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
     under = (e.card for e in economy.orders.queue if isinstance(e, QueuedTap | QueuedRun) and state_of(economy, e.card).work is not None)
     for card in (*([day.tap] if day.tap is not None else ()), *under):
