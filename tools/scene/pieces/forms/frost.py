@@ -22,6 +22,8 @@ STONE, FIRE = (108, 123), (136, 108)
 RING = (46, 33)
 """How far the bare ground goes, across and down: far enough that it shows round what stands on it, and the stone's takes in
 the hearth."""
+THIN = 36
+"""Over how many rows the film thins out at its foot, where the picture's ground goes on."""
 WHOLE = (480, 416)
 """The whole of the town's picture, at 1x."""
 TOWN = Path(__file__).resolve().parents[2] / "grounds/recipes/town.toml"
@@ -45,7 +47,8 @@ def _bare() -> tuple[Image.Image, int]:
 
 def film(warm: tuple[int, int]) -> Image.Image:
     """White patches on the open ground as in the frost of the third day: dots thick in a pale wash, bare ground between
-    them and round `warm`. Faint enough that two records may lay the same film."""
+    them and round `warm`, and the patches smaller and fewer down to none at the foot of the stretch. Faint enough
+    that two records may lay the same film."""
     rng = random.Random(12)
     mask, far = _bare()
     patches = broken(SIZE, (16, 9), rng, 160).tobytes()
@@ -54,7 +57,8 @@ def film(warm: tuple[int, int]) -> Image.Image:
         for x in range(SIZE[0]):
             roll = rng.random()
             near = math.hypot((x - warm[0]) / RING[0], (y - warm[1]) / RING[1])
-            held = patches[y * SIZE[0] + x] / 255 * min((y - far) / 14, 1) * min(max((near - 1) * 4, 0), 1)
+            ends = min((y - far) / 14, (SIZE[1] - y) / THIN, 1)
+            held = patches[y * SIZE[0] + x] / 255 * ends * min(max((near - 1) * 4, 0), 1)
             if held <= 0.25 or mask.getpixel((x, y)):
                 continue
             out.putpixel((x, y), (*FROST, 105) if roll < held * 0.45 else (*WASH, min(5, int(held * 7)) * 8))

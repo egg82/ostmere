@@ -377,6 +377,12 @@ box = [32, 288, 64, 352]
 sheet = "tf_ashlands/2x_RMVX/tf_B_ashlands_2.png"
 box = [32, 224, 64, 288]
 
+[things.rooted_snag]
+sheet = "tf_ashlands/2x_RMVX/tf_B_ashlands_2.png"
+box = [32, 224, 64, 272]
+foot = [32, 352, 64, 384]
+grade = { sat = 0.38, mul = [0.97, 0.97, 1.02], bright = 0.8, contrast = 0.92 }
+
 [things.stair]
 sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
 box = [128, 288, 160, 352]
