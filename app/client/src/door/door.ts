@@ -6,11 +6,9 @@ import type { Wire } from "../api/reset";
 import type { Straight } from "../app/straight";
 import { Text, UI } from "../game/page/text";
 import { Served } from "../reset/shell/served";
-import { cardLanes } from "../scene/conditions";
 import { noteBegin } from "../telemetry";
 import { checkChoice } from "../ui/front/straightchoice";
-import { glimpse } from "../ui/front/glimpse";
-import { Pictures } from "../ui/front/pictures";
+import { camp } from "./camp";
 import { showFramed, whoAmI, wireHave } from "./have";
 import { joinBox } from "./joinbox";
 
@@ -75,13 +73,11 @@ async function dressDoor(api: GameApi, me: Me | null, game: Wire["Glance"] | Unr
   by("old-notice").hidden = !old;
   by("sub").hidden = old || game === "unread";
   if (game && game !== "unread") by("sub").textContent = game.goal_text ? `${game.town} · ${game.goal_text}` : game.town;
-  const content = await api.content();
-  const text = new Text(content);
+  camp(by("stage"));
+  const text = new Text(await api.content());
   if (game) {
     const choice = checkChoice(text.get(UI.gameStraight), straight, "front-keep", "");
     by("keep").replaceChildren(choice.root);
     choice.show();
   } else if (!old) by("sub").textContent = text.get(UI.frontFirst);
-  const pictures = await Pictures.open(content.scales.quantity_per_item, cardLanes(content));
-  glimpse(by("stage"), pictures);
 }

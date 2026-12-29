@@ -8,7 +8,7 @@ type Box = Wire["Picture"]["ash"][number];
 /** How far each further one is set across and down: no simple part of the drawing's 480 x 288, or its specks would stand in rows. */
 const ALONG = [173, 101] as const;
 
-/** What falls is as much higher than its part as the drawing is, so that it falls by one drawing and begins again unseen (css/scene.css). */
+/** What falls is as much higher than its part as the drawing is, so that it falls by one drawing and begins again unseen (picture.css). */
 const over = (boxes: readonly Box[], amount: number, src: string): HTMLElement[] => boxes.map((box) => {
   const part = el("div", "ash"), falling = el("div", "ash-falling");
   Object.assign(part.style, { left: `${box.x0}px`, top: `${box.y0}px`, width: `${box.x1 - box.x0}px`, height: `${box.y1 - box.y0}px` });

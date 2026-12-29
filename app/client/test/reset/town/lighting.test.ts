@@ -1,5 +1,5 @@
 // A light goes on coming while the Town is shut: opened after so many seconds, the picture stands where the light has got to and
-// goes on from there, by the seconds the page first heard of it (css/scene.css has how long each takes).
+// goes on from there, by the seconds the page first heard of it (css/scene/picture.css has how long each takes).
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import type { FakeEl } from "../../fake-dom";

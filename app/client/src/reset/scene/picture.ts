@@ -17,7 +17,7 @@ type Figure = Picture["figures"][number] & { toned?: boolean };
 type Spot = { x: number; y: number };
 
 /** Today's filter for each light (tools/scene/frame/grades.py; its `warm` is day and morning here). The colour over it is
-    css/scene.css's. */
+    picture.css's. */
 const WARM = "brightness(1.04) saturate(1.1) contrast(1.2)";
 const FILTERS: Record<Picture["light"], string> = {
   dark: "brightness(0.5) saturate(0.6) contrast(1.1)",
@@ -65,7 +65,7 @@ export class Pictured {
   }
 
   /** `light` is the light's own word, for a screen reader. Null: there is none to say. No picture: nothing is shown.
-      `coming`: the light goes on from where it has got to (css/scene.css, its seconds). */
+      `coming`: the light goes on from where it has got to (picture.css, its seconds). */
   draw(picture: Picture | null, light: string | null, coming: Coming | null = null): void {
     this.node.classList.toggle("eases", picture !== null && this.picture?.drawing === picture.drawing);
     this.picture = picture;

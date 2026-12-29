@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const css = readFileSync("src/reset/css/scene.css", "utf8");
+const css = readFileSync("src/reset/css/scene/scene.css", "utf8");
 const phone = /@media \(max-width: 1023px\) \{ \.tab\.idle-mark::after \{([^}]*)\}/.exec(css)?.[1] ?? "";
 assert.ok(/right: auto;/.test(phone), phone);
 assert.ok(/left: max\(\.25rem, calc\(50% - 1\.2rem\)\);/.test(phone), phone);
