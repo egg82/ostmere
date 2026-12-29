@@ -130,13 +130,13 @@ one = { today = "draw.parts.dry_stack 0" }
 two = { today = "draw.parts.dry_stack 0 | draw.parts.dry_stack 1" }
 
 [scored_line]
-line = { today = "day_eight.dayeight_world.scored_line" }
+line = { today = "pieces.forms.outside.scored_line" }
 
 [wall_gate]
 shut = { today = "day_eight.dayeight_made.gate" }
 
 [road_smokes]
-smokes = { today = "day_eight.dayeight_world.road_smoke walls" }
+smokes = { today = "pieces.forms.outside.smokes walls" }
 
 [stake_hut]
 hut = { today = "day_eleven.dayeleven_made.hut" }

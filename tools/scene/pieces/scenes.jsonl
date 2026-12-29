@@ -87,7 +87,7 @@
 {"record": "i-2/spear_up", "day": "head", "night": "head", "fit": "near", "wants": "a whole spear leaning, with the broad head as well as the thin one"}
 {"record": "i-2/eyes", "piece": "night_eyes", "foot": [448, 288], "day": null, "night": "eyes", "fit": "near", "wants": "one pair fewer on hunt_went=won"}
 {"record": "i-2/sick_bowl", "day": "one", "night": "one", "fit": "best", "wants": null}
-{"record": "i-3/scored_line", "piece": "scored_line", "foot": [368, 150], "layer": "ground", "day": "line", "night": null, "fit": "near", "wants": "the line carried right round the camp"}
+{"record": "i-3/scored_line", "piece": "scored_line", "foot": [368, 162], "layer": "ground", "day": "line", "night": null, "fit": "near", "wants": "the line carried right round the camp"}
 {"record": "i-3/near_snares", "day": "knot_1", "night": null, "fit": "near", "wants": "bitten empty loops"}
 {"record": "i-3/drift_sky", "piece": "blown_ash", "layer": "cover", "foot": [480, 832], "day": "camp_blown", "night": "camp_blown", "fit": "near", "wants": "the brown dusk at noon, and the ash showing in the firelight at night"}
 {"record": "i-3/roof_ash", "piece": null, "day": null, "night": null, "fit": "none", "wants": "a grey cap of ash on each roof that is up and not steep, thinner after shovelling"}
@@ -101,7 +101,7 @@
 {"record": "i-3/gate", "piece": "wall_gate", "foot": [291, 149], "day": "shut", "night": "shut", "fit": "near", "wants": "the gate open by day once B10 has played"}
 {"record": "i-3/bait", "day": null, "night": "meat", "fit": "near", "wants": "a trodden patch with paw marks by day; a wolf at the meat"}
 {"record": "i-3/rack_again", "piece": "smoking_rack", "day": [{"when": "stage:refill_rack>=3", "state": "row_3"}, {"when": "stage:refill_rack>=2", "state": "row_2"}, {"when": "stage:refill_rack>=1", "state": "row_1"}, {"when": "always", "state": "plain"}], "night": [{"when": "stage:refill_rack>=3", "state": "row_3"}, {"when": "stage:refill_rack>=2", "state": "row_2"}, {"when": "stage:refill_rack>=1", "state": "row_1"}, {"when": "always", "state": "plain"}], "unlit": {"plain": "plain", "row_1": "row_1", "row_2": "row_2", "row_3": "row_3"}, "fit": "near", "wants": "smoke under the rows, lit from under at night"}
-{"record": "i-3/road_smoke", "piece": "road_smokes", "foot": [329, 102], "day": "smokes", "night": null, "fit": "near", "wants": "the smokes nearer each day"}
+{"record": "i-3/road_smoke", "piece": "road_smokes", "foot": [326, 104], "day": "smokes", "night": null, "fit": "near", "wants": "the smokes nearer each day"}
 {"record": "i-3/starved_wolf", "day": "lying", "night": null, "fit": "near", "wants": "a dead wolf with its ribs showing"}
 {"record": "i-3/blanket_prints", "piece": "wolf_low", "day": "prints", "night": null, "fit": "near", "wants": "one line going in and coming out, from the blankets to the shelters"}
 {"record": "i-3/own_snare", "day": "knot_1", "night": null, "fit": "near", "wants": "a twist of wire on a stake alone"}
