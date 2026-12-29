@@ -4,7 +4,7 @@ from collections.abc import Callable, Mapping
 from fractions import Fraction
 
 from ...design.cards import ByParty, Card, Standing
-from ...design.conditions import Fact
+from ...design.conditions import Fact, Facts
 from ...design.evaluate import first, reads
 from ...design.facts import KeptFacts
 from ...design.ids import PLAYER, EffectId, OutcomeId
@@ -43,9 +43,15 @@ def _rate(town: TownNumbers, ref: Ref) -> Answer:
 
 
 def _input(town: TownNumbers, ref: Ref) -> Answer:
-    card, item = town.card(ref), ref.parts[1]
-    one = own_days(card, town.facts) if item == OWN_DAYS else price(card, town.facts).get(StoreId(item), Fraction(0))
-    return one * (card.stages or 1) if ref.whole else one
+    """`*all` adds up what each stage takes, as things stand but for the stage: a price can go by it."""
+    card, item, facts = town.card(ref), ref.parts[1], town.facts
+
+    def one(facts: Facts) -> Fraction:
+        return own_days(card, facts) if item == OWN_DAYS else price(card, facts).get(StoreId(item), Fraction(0))
+    if not ref.whole:
+        return one(facts)
+    assert isinstance(facts, KeptFacts)
+    return sum((one(facts.supposing({(Fact.STAGE, card.id): n})) for n in range(card.stages or 1)), Fraction(0))
 
 
 def _cost(town: TownNumbers, ref: Ref) -> Answer:

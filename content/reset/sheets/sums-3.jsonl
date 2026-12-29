@@ -23,7 +23,7 @@
 {"stretch": "v-4", "from": "broken_n", "source": "broken_n"}
 {"stretch": "v-4", "from": "days looked in on before it becomes a dig", "source": [{"when": "trips_home>=1 & !trips_home>=2", "source": "2"}, {"when": "always", "source": "4"}]}
 {"stretch": "v-4", "from": "days looked in on before the crew goes by itself", "source": [{"when": "trips_home>=1 & !trips_home>=2", "source": "2"}, {"when": "always", "source": "4"}]}
-{"stretch": "v-4", "from": "dig_1's hours_out, in days", "source": "there:dig_1 / 24", "as": "words"}
+{"stretch": "v-4", "from": "dig_1's hours_out, in days", "source": "there:dig_1 / 24", "as": "noun:day"}
 {"stretch": "v-4", "from": "everybody else on the job he is on", "source": "game:others_on_job"}
 {"stretch": "v-4", "from": "lamp-nights a burn takes", "source": "input:burn_1.lamp_nights*all"}
 {"stretch": "v-4", "from": "points of cauk a dig brings", "source": "game:cauk_dig"}
