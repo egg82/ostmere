@@ -10,7 +10,7 @@ from ...design.ids import OPENING, PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId
 from ..limits.rooms import RULED
 from ..limits.rule_lines import full, lines
-from ..loads.laying import of_loads
+from ..loads.laying import beside
 from ..loads.lying import by_load
 from ..settling.free import free
 from ..shares import NONE, WHOLE
@@ -74,8 +74,8 @@ def before_next(town: Town, day: Day) -> Day:
 
 def controlling(town: Town) -> Queued | None:
     """The entry of the queue whose card is tapped or line run next, or whose mix runs: the first that can start. No rate is asked, since
-    the rates come of it. A load is none of these: it is laid beside whatever else goes on."""
-    return next((entry for entry in town.economy.orders.queue if not of_loads(town, entry) and not town.cant_start(town, entry)), None)
+    the rates come of it. What wants no hands is none of these: it starts beside whatever else goes on."""
+    return next((entry for entry in town.economy.orders.queue if not beside(town, entry) and not town.cant_start(town, entry)), None)
 
 
 def queued_mix(town: Town) -> QueuedMix | None:

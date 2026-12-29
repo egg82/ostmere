@@ -9,14 +9,14 @@ from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
 from ..cards import all_day, started, state_of
 from ..limits import rule_lines
-from ..loads.laying import can_lay, laid, lay_turns, of_loads, taken
+from ..loads.laying import beside, can_lay, laid, lay_turns, of_loads, taken
 from ..loads.lying import by_load
 from ..settling.finishing import counted as counted, finishing, full_at as full_at
 from ..settling.free import start_turns
 from ..settling.notch import stepped
 from ..settling.place import goes_first
 from ..shares import Table
-from ..stages import finished, runs_by_tap, started_once, takes_hands, under_way
+from ..stages import finished, only_takes, runs_by_tap, started_once, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
@@ -198,12 +198,19 @@ def _next_step(town: Town, head: QueuedHours) -> Economy:
 
 
 def _laid_next(town: Town) -> Economy:
-    """The first load in Next that can be laid is, whatever is above it in the list and wherever the hands are: the player's may be out (948)."""
+    """The first load in Next that can be laid is, whatever is above it in the list and wherever the hands are: the player's may be out (948). So
+    is a job that only takes something started, while a tap could; one that was started otherwise is its entry's (1101)."""
     queue = town.economy.orders.queue
     for entry in queue:
-        if not isinstance(entry, QueuedTap) or not of_loads(town, entry) or town.cant_start(town, entry):
+        if not isinstance(entry, QueuedTap) or not beside(town, entry):
             continue
         card = town.plan.catalogue.cards[entry.card]
+        if not by_load(card) and state_of(town.economy, card.id).tapped and entry.began is None:
+            return begin(town, entry).economy
+        if town.cant_start(town, entry):
+            continue
+        if not by_load(card) and tappable(town, card) and not away(town, card):
+            return tap_it(begin(town, entry), card.id)
         if can_lay(town, card):
             return _laid(town, card)
     return town.economy
@@ -242,7 +249,7 @@ def called(town: Town) -> Economy:
             continue
         if card.standing and not runs_by_tap(card) and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):
             return tapped(town, card.id, ruled=True)
-        if tappable(town, card) and (card.passes or _free(town, day, n)):
+        if tappable(town, card) and (card.passes or only_takes(card, town.facts) or _free(town, day, n)):
             return tap_it(town, card.id)
     return town.economy
 
