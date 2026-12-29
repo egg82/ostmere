@@ -5,6 +5,7 @@ import type { Screen, ScreenContext, Where } from "../shell/screen";
 import { placePage } from "./page";
 import { rimPage } from "./rim";
 import { roadPage } from "./road";
+import { closes } from "../sound/press";
 
 export type Visited = { readonly page: "place" | "road" | "rim"; readonly id: string };
 
@@ -72,6 +73,7 @@ export class Visits {
     const bar = el("div", "foot-bar");
     const back = el("button", "quiet-button");
     back.type = "button";
+    closes(back);
     back.addEventListener("click", () => { this.drop(layer); this.redraw(); });
     bar.append(back);
     node.append(inner.node, bar);
