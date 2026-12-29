@@ -12,7 +12,7 @@ from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game import actions as a
 from ashfall_app.game.screen import CardView, View
 from ashfall_app.game.show.picked import could_go
-from ashfall_app.game.work import Queueing
+from ashfall_app.game.work import JobOrder, Queueing
 
 from .see import goal_cards, level, makers, picks, press, rows, short, toward
 
@@ -40,6 +40,13 @@ def send_parties(visit: Visit) -> None:
                 break
         else:
             visit.refused.append(card.card)
+
+
+def order_jobs(visit: Visit) -> None:
+    """The plus of a goal's job that Next doesn't take, a crew's."""
+    for card in goal_cards(visit.town.view()):
+        if card.job_order is JobOrder.OPEN and visit.act(a.OrderJob(card.card, True)):
+            visit.pause(2)
 
 
 def set_rules(visit: Visit) -> None:
