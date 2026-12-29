@@ -43,6 +43,9 @@ export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement,
     draw: (card, view) => {
       shown = { card, view };
       doing.draw(view);
+      // a greyed tile says nothing of opening, so that it still sounds refused
+      if (oneMore(view, card) || (tap as HTMLButtonElement).disabled) tap.removeAttribute("aria-haspopup");
+      else tap.setAttribute("aria-haspopup", "dialog");
     },
   };
 }

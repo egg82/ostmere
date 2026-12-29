@@ -46,21 +46,12 @@ def fireback() -> Image.Image:
     return baked("fireback", parts.fireback())
 
 
-def lean_to() -> Image.Image:
-    return baked("lean_to", dayone.lean_to())
-
-
 def larder() -> Image.Image:
     return baked("larder", dayone.larder(WOOD))
 
 
 def smoke_rack() -> Image.Image:
     return baked("smoke_rack", dayone.smoke_rack())
-
-
-def shelter() -> Image.Image:
-    """The windbreak as i-0 has it: a hide hung on the pole frame."""
-    return baked("n1_shelter", daytwo.n1_shelter(daytwo.hide_frame()))
 
 
 def stump() -> Image.Image:

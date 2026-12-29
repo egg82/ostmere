@@ -14,10 +14,12 @@ Box = tuple[int, int, int, int]
 INSIDE = "TimeFantasy_TILES_6.24.17/TILESETS/inside.png"
 FIRES = "hometown_TFcolor_update_8.24/_tfrecolor_8.24/1X/characters/!fires.png"
 ASHLANDS = "tf_ashlands/1x/tf_B_ashlands_1.png"
+CAVES = "cavesandmines_TFcolor_update_8.24/_tfrecolor_8.24/master_cavesmines.png"
 FALL = "fourseasons_terrain/fourseasons_terrain/tiles_fourseasons/tileB_outside_fall.png"
 FARM, ICONS = "tf_farmandfort/ff_master_tile_sheet.png", "tf_farmandfort/IconSet/tf_icon_16.png"
 CUTS: dict[str, dict[str, tuple[str, Box]]] = {
-    "cellar": {"_plank": (FARM, (514, 276, 558, 291)), "_seat": (INSIDE, (418, 501, 430, 512))},
+    "cellar": {"_plank": (FARM, (514, 276, 558, 291)), "_seat": (INSIDE, (418, 501, 430, 512)),
+               "_steps_left": (CAVES, (502, 422, 517, 448)), "_steps_right": (CAVES, (523, 422, 538, 448))},
     "mushrooms": {"_one": (ICONS, (192, 240, 208, 256)), "_tuft": (ICONS, (208, 240, 224, 256)),
                   "_flame": (FIRES, (16, 14, 32, 30))},
     "seed_cloth": {"_sheet_of": (FARM, (355, 577, 398, 608)), "_tied": (ICONS, (208, 192, 224, 208))},

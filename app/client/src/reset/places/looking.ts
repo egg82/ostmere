@@ -12,7 +12,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { fill } from "./townsrow";
 import { idleDay, idleSaid } from "./idle";
 import { hurtNow } from "../party/hurt";
-import { opens } from "../sound/press";
+import { closes, opens } from "../sound/press";
 
 type Picture = Wire["Picture"];
 type Figure = Picture["figures"][number];
@@ -211,6 +211,7 @@ export class Looking {
     fill(this.card, [ctx.word("back"), rows.map((r) => r.says)], () => {
       const shut = el("button", "quiet-button who-close");
       shut.type = "button";
+      closes(shut);
       setText(shut, ctx.word("back"));
       shut.addEventListener("click", () => this.close());
       return [...rows.map(({ f, p, linked, hurt, lies, idle }) => {

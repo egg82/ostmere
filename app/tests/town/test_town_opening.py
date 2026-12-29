@@ -55,7 +55,7 @@ GIVEN = STOOL | {"done__give_stool": True}
 
 @pytest.mark.parametrize("roof", [{}, {"stage__build_lean_to": 1, "done__build_lean_to": True}])
 @pytest.mark.parametrize(("state", "idle"), [
-    (LIT, ("by_fire", 206, 235)), (STOOL, ("on_stool", 358, 259)), (GIVEN, ("by_fire_stool_away", 230, 280))])
+    (LIT, ("by_fire", 196, 236)), (STOOL, ("on_stool", 358, 262)), (GIVEN, ("by_fire_stool_away", 230, 280))])
 def test_with_nothing_in_hand_they_sit_on_the_stool_only_while_its_theirs(state: dict[str, Any], idle: tuple[str, int, int],
                                                                           roof: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
     """Ruling 538: by the fire before there is one, and at the edge of the light once it is given away."""
@@ -87,21 +87,21 @@ AT_WORK = [
     pytest.param(LIT, "forage", ("picking", 384, 160), id="foraging"),
     pytest.param(UP, "rest", ("against_wall", 91, 162), id="resting"),
     pytest.param(UP, "clear_spot", ("kneeling_work", 282, 246), id="clearing"),
-    pytest.param(LIT, "knap_edge", ("knapping", 206, 235), id="knapping"),
-    pytest.param(STOOL, "knap_edge", ("knapping_seated", 358, 259), id="knapping-on-the-stool"),
-    pytest.param(LIT, "roast_roots", ("roasting", 206, 235), id="roasting"),
-    pytest.param(STOOL, "roast_roots", ("roasting_seated", 358, 259), id="roasting-on-the-stool"),
-    pytest.param(GIVEN, "roast_roots", ("roasting", 206, 235), id="roasting-once-the-stool-is-given"),
-    pytest.param(LIT, "read_by_fire", ("reading", 206, 235), id="reading"),
-    pytest.param(STOOL, "read_by_fire", ("reading_seated", 358, 259), id="reading-on-the-stool"),
-    pytest.param(LIT, "sit_up", ("sitting_up_low", 206, 235), id="sitting-up"),
-    pytest.param(STOOL, "sit_up", ("sitting_up", 358, 259), id="sitting-up-on-the-stool"),
+    pytest.param(LIT, "knap_edge", ("knapping", 196, 236), id="knapping"),
+    pytest.param(STOOL, "knap_edge", ("knapping_seated", 358, 262), id="knapping-on-the-stool"),
+    pytest.param(LIT, "roast_roots", ("roasting", 196, 236), id="roasting"),
+    pytest.param(STOOL, "roast_roots", ("roasting_seated", 358, 262), id="roasting-on-the-stool"),
+    pytest.param(GIVEN, "roast_roots", ("roasting", 196, 236), id="roasting-once-the-stool-is-given"),
+    pytest.param(LIT, "read_by_fire", ("reading", 196, 236), id="reading"),
+    pytest.param(STOOL, "read_by_fire", ("reading_seated", 358, 262), id="reading-on-the-stool"),
+    pytest.param(LIT, "sit_up", ("sitting_up_low", 196, 236), id="sitting-up"),
+    pytest.param(STOOL, "sit_up", ("sitting_up", 358, 262), id="sitting-up-on-the-stool"),
     pytest.param(LIT, "look_out", ("looking_out", 306, 157), id="looking-out"),
-    pytest.param(LIT, "set_snare", ("snaring", 424, 246), id="snaring"),
+    pytest.param(LIT, "set_snare", ("snaring", 428, 244), id="snaring"),
     pytest.param(LOOKED, "build_lean_to", ("building", 78, 256), id="lean-to"),
-    pytest.param(LOOKED, "build_larder", ("building", 158, 210), id="larder"),
-    pytest.param(LOOKED, "build_smoke_rack", ("building", 192, 283), id="smoke-rack"),
-    pytest.param(ROOMED, "build_shelter", ("building", 525, 350), id="shelter"),
+    pytest.param(LOOKED, "build_larder", ("building", 158, 204), id="larder"),
+    pytest.param(LOOKED, "build_smoke_rack", ("building", 136, 301), id="smoke-rack"),
+    pytest.param(ROOMED, "build_shelter", ("building", 478, 352), id="shelter"),
     pytest.param(ROOMED, "build_woodstack", ("building", 400, 162), id="woodstack"),
     pytest.param(STOOL, "give_stool", ("giving", 398, 265), id="giving-the-stool"),
 ]
@@ -117,7 +117,7 @@ def test_while_a_card_runs_the_player_is_at_the_work(state: dict[str, Any], card
 
 @pytest.mark.parametrize(("cards", "there"), [
     (("gather_wood", "scavenge_opening"), ("picking", 384, 160)), (("scavenge_opening", "woodcutting"), ("carrying", 261, 171)),
-    (("woodcutting", "forage"), ("picking", 384, 160)), (("give_stool", "build_shelter"), ("building", 525, 350)),
+    (("woodcutting", "forage"), ("picking", 384, 160)), (("give_stool", "build_shelter"), ("building", 478, 352)),
     (("build_lean_to", "give_stool"), ("giving", 398, 265))])
 def test_of_two_cards_in_hand_the_pose_is_of_the_one_whose_spot_they_are_at(cards: tuple[str, ...], there: tuple[str, int, int],
                                                                             monkeypatch: pytest.MonkeyPatch) -> None:
