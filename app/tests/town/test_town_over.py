@@ -17,6 +17,17 @@ def test_a_row_of_several_pieces_may_lay_each_on_its_own_layer() -> None:
     assert [(p.piece, p.layer) for p in seen.pieces] == [("ground_ring", Layer.GROUND), ("glow", Layer.GROUND_LIGHT), ("flat_stone", Layer.STANDING)]
 
 
+def test_each_of_several_pieces_may_go_by_cases_of_its_own() -> None:
+    hut = thing("hut", "yard")
+    record = (hut[0], hut[1] | {"piece": ["hut", "hut"]})
+    cases = [[{"when": "x", "state": f"steep{of}"}, {"when": "always", "state": f"low{of}"}] for of in ("", "_back")]
+    row = shows("i-1/hut", None) | {"day": cases, "layer": ["standing", "ground"]}
+    for x, pitch in ((False, "low"), (True, "steep")):
+        seen = look(town(scene=[record], spots=SPOTS, scenes=[row], states=["x"]), state__x=x)
+        assert seen is not None
+        assert [(p.state, p.layer) for p in seen.pieces] == [(f"{pitch}_back", Layer.GROUND), (pitch, Layer.STANDING)]
+
+
 def test_the_cracks_run_under_the_flat_stone_and_over_the_ash_round_it(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("tests.town.sheets.STRETCHES", ("i-0", "i-1"))
     seen = look(compiled(), light=Light.NIGHT, state__player_is="town", stage__stand_up=3, done__stand_up=True, done__clear_spot=True,

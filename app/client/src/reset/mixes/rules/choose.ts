@@ -2,6 +2,7 @@
 import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import { Layer } from "../../../ui/back";
 import type { Choice } from "../../shell/pick/picker";
+import { closes } from "../../sound/press";
 
 /** `note`: why what it picks has stopped. It is dimmed, and picked like any other (908). */
 export interface Tile extends Choice { note?: string }
@@ -30,6 +31,7 @@ export function chooser(className: string, picked: (value: string) => void): Cho
   const back = new Layer(() => { sheet.close(); });
   button.type = "button";
   close.type = "button";
+  closes(close);
   button.setAttribute("aria-haspopup", "dialog");
   actions.append(close);
   sheet.append(title, lists, actions);

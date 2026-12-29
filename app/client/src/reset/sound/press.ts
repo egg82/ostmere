@@ -1,4 +1,4 @@
-// The press sounds (SC87): every button has the click and an opener none, unless sounds() says otherwise of it, as its own
+// The press sounds (SC87): every button has the click and an opener, Back and Close none, unless sounds() says otherwise of it, as its own
 // listener may while it is pressed. A press is heard at once or never: what isn't loaded by then stays silent.
 import type { Wire } from "../../api/reset";
 import type { Speaker } from "./speaker";
@@ -23,6 +23,9 @@ export function opens<T extends HTMLElement>(node: T, ...more: HTMLElement[]): T
   for (const each of [node, ...more]) sounds(each, "silent");
   return node;
 }
+
+/** Back and Close, by their word or shown as a cross: the other half of opening. */
+export const closes: typeof opens = opens;
 
 export function presses(speaker: Speaker, draw: () => number) {
   let listed: Wire["Press"][] = [];

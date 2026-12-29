@@ -8,6 +8,7 @@ import { Layer } from "../../../ui/back";
 import { el, setText } from "../../../ui/dom";
 import { RAIL } from "../../../ui/layout";
 import { devicePart } from "../device/part";
+import { closes } from "../../sound/press";
 import type { AccountServer } from "../device/account";
 import type { ScreenContext } from "../../shell/screen";
 import type { Server } from "../../shell/server";
@@ -34,7 +35,7 @@ export class More {
   private readonly panel = el("div", "sm-sheet");
   private readonly title = el("div", "sm-title");
   private readonly heading = el("h2");
-  private readonly shut = button("sm-x", () => this.close());
+  private readonly shut = closes(button("sm-x", () => this.close()));
   private readonly soundRow = el("div", "sm-soundrow");
   private readonly levels: SoundLevels;
   private readonly on = button("sm-unit", () => this.sound(true));

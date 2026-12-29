@@ -10,7 +10,7 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Cases, Condition, Fact, 
 from ashfall_app.design.effects import (Bound, CardTarget, Cause, Changed, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
                                         StateTarget, StoreTarget)
 from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnInstant, OnStage, PieceTarget, Question, Screen, Slot, StateDef
-from ashfall_app.design.sides import words
+from ashfall_app.design.sides import listed, words
 
 type Said = dict[str, Any]
 
@@ -242,6 +242,8 @@ def screen(s: Screen) -> Any:
     if s.kind == "scenes":
         out |= {side: cases(words(s.fields[side]), "state") for side in ("day", "morning", "night")
                 if isinstance(s.fields.get(side), tuple) and words(s.fields[side])}
+        out |= {side: [cases(words(one), "state") for one in listed(s.fields[side])] for side in ("day", "night")
+                if any(words(one) for one in listed(s.fields.get(side)) if not isinstance(one, str))}   # a list for each of several pieces
     for side, to in s.goes_with.items():
         what, name = (("person", to.person) if isinstance(to, PersonTarget) else ("piece", to.piece) if isinstance(to, PieceTarget)
                       else ("card", to.card))

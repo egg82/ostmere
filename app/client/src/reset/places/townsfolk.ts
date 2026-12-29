@@ -66,7 +66,7 @@ class Section {
 
   constructor(private readonly redraw: () => void) {
     this.press.type = "button";
-    opens(this.press);
+    this.press.setAttribute("aria-expanded", "false");   // open, it is off the page
     this.press.addEventListener("click", () => {
       const first = Array.from(this.list.children).indexOf(this.more);
       this.whole = true;

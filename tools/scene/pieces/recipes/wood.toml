@@ -40,10 +40,18 @@ pull_8 = ["beams_8 | at 5 30", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
 
 [smoking_rack]
 _poles = "1 | drop blue | clear 18 28 10 26 | swap any wood"
-_bay = ["_poles | sub 5 8 32 6 | at 5 8", "_poles | sub 5 24 32 6 | at 5 24", "_poles | sub 0 0 6 52 | each 0,0 36,0"]
-plain = "_bay"
-greased = ["_bay", "_poles | sub 0 34 6 9 | mul 0.5 0.46 0.48 | dots woodlight 2,1 2,2 2,3 2,4 2,5 2,6 | dots grease 2,2 2,3 | each 0,34 36,34"]
-thorned = ["_bay", "2 | ramp dead | sub 0 0 12 14 | each -4,36 32,36", "2 | ramp dead | sub 0 0 12 14 | flip | each -3,40 33,40"]
+# As high as a person reaches, and as wide as its spot. Three rails, for the three rows that it is filled in.
+_rail = "_poles | sub 5 8 28 6"
+_leg = "_poles | sub 0 0 5 34"
+_strips = { today = "pieces.forms.camp.strips" }
+_row = "_strips | mul 0.74 0.72 0.76 | row 2 12"
+plain = ["_rail | each 4,2 4,11 4,20", "_leg | each 0,0 31,0"]
+row_1 = ["plain", "_row | at 7 3"]
+row_2 = ["row_1", "_row | at 7 12"]
+row_3 = ["row_2", "_row | at 7 21"]
+# These two are laid over whichever rack stands there: its rows show between the legs.
+greased = ["_leg | each 0,0 31,0", "_leg | sub 0 20 5 8 | mul 0.42 0.4 0.44 | dots wetwood3 1,2 1,3 2,5 | each 0,23 31,23"]
+thorned = ["_leg | each 0,0 31,0", "2 | ramp dead | sub 0 0 12 14 | each -4,16 27,16", "2 | ramp dead | sub 0 0 12 14 | flip | each -3,20 27,20"]
 
 [meat_strips]
 line = ["line 0 0 43 0 cord", "cellar_stores._meat | row 6 7 | at 1 0"]
@@ -82,7 +90,7 @@ stiff = "_stiff | each 0,0 30,0 60,0 90,0"
 
 [stumps]
 axe = "1"
-bare = "2"
+bare = "_grey"
 
 [bracket_fungus]
 _shelf = ["1 | sub 0 1 9 7 | ramp tallow | sub 0 0 9 4 | size 18 8 | ramp clay", "rect 14 1 bone | at 2 7"]

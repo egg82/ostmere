@@ -58,6 +58,7 @@ assert.equal(await sounds(() => tap(p, "x0")), "skill:cooking", "a start");
 assert.equal(await sounds(() => tap(p, "x1")), "press", "a start of a job whose skill has none");
 assert.equal(await sounds(() => row(p, "x0").querySelector(".card-queue")!.click()), "skill:cooking", "into Next");
 assert.equal(await sounds(() => row(p, "x0").querySelector(".card-more")!.click()), "", "a tile opens");
+assert.equal(await sounds(() => document.querySelector<HTMLElement>(".card-sheet .sheet-actions button")!.click()), "", "closes");
 assert.equal(await sounds(click("[data-tab]")), "", "a page opens");
 const other = document.createElement("button");
 document.body.append(other);

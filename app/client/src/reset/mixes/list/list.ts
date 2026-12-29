@@ -15,7 +15,7 @@ import { offers, ofTown } from "../shares";
 import { jobsSaid } from "./jobs";
 import { personOf, placeList, placesOf } from "./places";
 import { dayHurt } from "../../party/hurt";
-import { opens, sounds } from "../../sound/press";
+import { closes, opens, sounds } from "../../sound/press";
 
 type Mix = View["mixes"][number];
 
@@ -139,7 +139,7 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
     wish((view) => (view.days.find((d) => d.owner === whose)?.active ? { kind: "run_mix", owner: whose, mix: null } : null));
   });
   const added = opens(button("mix-new", () => { shut(); on.edit(owner, ""); }));
-  const close = button("tq-close", shut);
+  const close = closes(button("tq-close", shut));
   foot.append(added, close);
   held.panel.append(list, foot);
   handle.addEventListener("click", () => {

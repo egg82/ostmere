@@ -5,6 +5,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { resultOf, told } from "../party/ended";
 import { changeableOn } from "../questions/changeable";
 import { queueWay } from "../queue/way";
+import { closes } from "../sound/press";
 import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
 import { timeBar } from "./bar";
@@ -78,6 +79,7 @@ export class CardRow {
     this.go = tileTap(ctx, this.node, this.top, { open: () => { this.show(); }, started: (card) => { looked.opened(card); this.redraw(); } });
     const close = el("button", "quiet-button", ctx.word("close"));
     close.type = "button";
+    closes(close);
     close.addEventListener("click", () => { this.sheet.close(); });
     this.actions.append(close);
     this.sheet.append(this.sheetName, this.at, this.good, this.tally, this.body, this.actions);

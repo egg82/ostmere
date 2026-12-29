@@ -12,7 +12,7 @@ import { shared } from "./facts";
 import { wholeJob } from "./job";
 import { NEW_TOWN } from "./editor/town";
 import { mixList } from "./list/list";
-import { opens } from "../sound/press";
+import { closes } from "../sound/press";
 
 export interface HeadShown { view: View; people: Choice[]; owner: string; mix: string; name: string; state: string; users: string[] }
 export interface HeadHooks { back(): void; person(id: string): void; crew(id: string): void; mix(owner: string, id: string): void; town(owner: string): void }
@@ -36,7 +36,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
   const mix = el("button", "quiet-button mt-mix"), name = el("span", "th-name"), state = el("span", "mt-on"), users = el("p", "mt-users"), idle = el("p", "mt-idle idle-said"), has = el("span", "mt-r mt-has");
   const crowd = dayFaces(ctx);
   back.type = mix.type = "button";
-  opens(mix);
+  closes(back);
   back.addEventListener("click", on.back);
   mix.append(name, el("span", "tq-chev"));
   const person = personPick(ctx, on.person);

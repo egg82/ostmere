@@ -51,14 +51,14 @@ def kill(walls: Image.Image) -> Image.Image:
     d.line((x - 6, y, x + 3, y), fill=(96, 58, 50, 150))
     d.line((x - 3, y + 1, x + 5, y + 1), fill=(96, 58, 50, 110))
     out = kit.up(img)
-    deer = _downed_doe()
+    deer = downed_doe()
     out.alpha_composite(deer, (KILL[0] - deer.width // 2, KILL[1] - deer.height))
     bone = cut(FF_MASTER, (628, 51, 639, 62))
     out.alpha_composite(bone, (KILL[0] + 2, KILL[1] - bone.height - 3))
     return behind(out, walls)
 
 
-def _downed_doe() -> Image.Image:
+def downed_doe() -> Image.Image:
     """The doe's side frame (Animals sheet 5, 50x46 cells) laid down: the body above the legs, a dark outline row
     under it, the head and neck dropped to the same ground line in front, drained to the haze's tones."""
     frame = kit.load(DEER).crop((4 * 50, 46, 5 * 50, 92))
