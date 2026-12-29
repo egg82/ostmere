@@ -12,6 +12,8 @@ ENDPOINTS
                                       no_account without an account.
   A {save_id} below is 1 to 2^53; anything else is 422 invalid_decision before any lookup. In range but not this
   account's is 404 not_found.
+  Once the new game is released (ashfall_app.RELEASED) the old one isn't played: POST /api/saves and a save's open,
+  advance, decisions and forecast are 404 not_found, before any lookup, and write nothing.
   POST /api/saves/{save_id}/delete    Games: the save deleted (GAMES ON ONE ACCOUNT).
   POST /api/saves/{save_id}/restore   Games: a deleted save live again (GAMES ON ONE ACCOUNT).
   POST /api/saves/{save_id}/open      Opened {save, was, history, presentation, journal_days, step}: the save as the

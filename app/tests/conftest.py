@@ -22,6 +22,7 @@ from pathlib import Path
 import pytest
 
 from ashfall_app import main
+from ashfall_app.api.player import save_routes
 from ashfall_app.rules.schema import IN_WRITING, Opening, merge_chapters
 from tests import pg
 from tests.game_client import GameClient, game_client
@@ -95,6 +96,7 @@ def app_reuses_the_shipped_opening(request: pytest.FixtureRequest, monkeypatch: 
     monkeypatch.setattr(main, "load_opening", lambda: shipped_opening)
     monkeypatch.setattr(main, "ruleset", shipped_ruleset.ruleset)
     monkeypatch.setattr(main, "Game", shipped_ruleset.make_game)
+    monkeypatch.setattr(save_routes, "RELEASED", False)   # the old game's suites play it
 
 
 @pytest.fixture(scope="session")

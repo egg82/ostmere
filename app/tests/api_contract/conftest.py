@@ -8,6 +8,7 @@ from collections.abc import Iterator
 import pytest
 
 from ashfall_app import main
+from ashfall_app.api.player import save_routes
 from ashfall_app.rules.schema import Opening
 from tests import pg
 from tests.api_contract.site import SET_NO_ORDERS, Browser, Pod, begun, ok, pod
@@ -30,6 +31,7 @@ def warm_request_paths(shipped_opening: Opening, shipped_ruleset: ShippedRuleset
             mp.setattr(main, "load_opening", lambda: shipped_opening)
             mp.setattr(main, "ruleset", shipped_ruleset.ruleset)
             mp.setattr(main, "Game", shipped_ruleset.make_game)
+            mp.setattr(save_routes, "RELEASED", False)
             with pod(url, "warm-request-paths") as warm:
                 b = Browser(warm)
                 save_id, _ = begun(b)

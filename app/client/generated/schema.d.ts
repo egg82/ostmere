@@ -3016,6 +3016,15 @@ export interface operations {
                     "application/json": components["schemas"]["NewSave"];
                 };
             };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
             /** @description too_many_saves */
             409: {
                 headers: {

@@ -7,6 +7,7 @@ import pytest
 
 import ashfall_app
 from ashfall_app import logs
+from ashfall_app.api.player import save_routes
 from ashfall_app.saves.towns.service import PgTowns
 from tests.accounts.devices import JOIN_KEY, Browser, Site, code_of, site
 from tests.accounts.test_devices_merge import games
@@ -143,6 +144,22 @@ def test_no_game_is_lost_by_a_join(s: Site, there_has_a_game: bool, keep: bool):
         b.join(code, merge=merge, keep=keep and merge)
     assert counts(s) == before
     assert s.scalar("SELECT count(*) FROM town_said s LEFT JOIN towns t USING (account_id) WHERE t.account_id IS NULL") == 0
+
+
+def test_the_old_game_is_no_longer_played_and_its_saves_stay_as_they_are(s: Site, monkeypatch: pytest.MonkeyPatch):
+    a = Browser(s)
+    save_id = a.play()
+    kept = "SELECT (SELECT string_agg(s::text, '|') FROM saves s) || (SELECT count(*) FROM accounts)"
+    before = s.scalar(kept)
+    s.clock.tick(3600)
+    monkeypatch.setattr(save_routes, "RELEASED", True)
+    for path in ("open", "advance", "forecast", "decisions"):
+        r = a.http.post(f"/api/saves/{save_id}/{path}")
+        assert (r.status_code, r.json()["code"]) == (404, "not_found"), path   # the old page reloads on this code alone
+    for who in (a, Browser(s)):
+        r = who.http.post("/api/saves")
+        assert (r.status_code, r.json()["code"]) == (404, "not_found")
+    assert s.scalar(kept) == before
 
 
 def test_no_log_line_holds_a_code_words_a_hash_a_token_or_the_address(s: Site, capsys: pytest.CaptureFixture[str]):
