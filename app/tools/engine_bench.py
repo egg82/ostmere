@@ -22,6 +22,7 @@ import psycopg
 from fastapi.testclient import TestClient
 
 from ashfall_app.api.convert import condition, mix, order_verb
+from ashfall_app.api.player import save_routes
 from ashfall_app.engine import SaveMix, SetOrders, SetQueue, SwitchMix, TapCard, Verb
 from ashfall_app.main import create_app
 from tests.rules.play.playthrough import Player, opening_rules
@@ -126,6 +127,7 @@ def report(name: str, refs: list[float], runs: list[float]) -> None:
 
 def main(repeats: int, as_json: bool) -> int:
     logging.disable(logging.INFO)  # one request line per step would bury the results
+    save_routes.RELEASED = False  # the old game's routes are what is timed
     os.environ.setdefault("ASHFALL_RATE_KEY", "bench-rate-key")  # the app refuses to make an account without it
     with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as db:
         db.execute("DELETE FROM tries")  # each process makes an account and saves; the limits count them for a day
