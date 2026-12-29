@@ -1,5 +1,5 @@
 """EN77, "Changing a released stretch": what a save knows by its place in a list keeps that place, and a card its stages."""
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 from fractions import Fraction
 
@@ -11,14 +11,11 @@ from ashfall_app.design.compile import released
 from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.effects import Effect
 from ashfall_app.design.ids import EffectId, StretchId
+from ashfall_app.engine.core.ids import CardId
 
 pytestmark = pytest.mark.usefixtures("made")
 
 type Paid = Sequence[tuple[Effect, int | None]]
-
-
-def _held(made: Catalogue) -> dict[str, released.Row]:
-    return released.read_released(released.added("", made, StretchId("after-the-ending")))
 
 
 def _paying() -> tuple[Catalogue, str, list[tuple[Effect, int | None]]]:
@@ -56,15 +53,15 @@ def _paid_earlier(pays: Paid) -> Paid:
 
 
 @pytest.mark.parametrize("move", [_between, _taken_out, _swapped, _paid_earlier], ids=lambda f: f.__name__)
-def test_a_released_pay_keeps_its_place(move: Callable[[Paid], Paid]) -> None:
+def test_a_released_pay_keeps_its_place(move: Callable[[Paid], Paid], whole: Mapping[str, released.Row]) -> None:
     made, card, pays = _paying()
-    assert any(f"/{card}/pays/" in p for p in released.kept(_paid(made, card, move(pays)), _held(made)))
+    assert any(f"/{card}/pays/" in p for p in released.kept(_paid(made, card, move(pays)), whole))
 
 
-def test_a_pay_at_the_end_and_another_amount_pass_and_the_file_holds_no_amount() -> None:
+def test_a_pay_at_the_end_and_another_amount_pass_and_the_file_holds_no_amount(whole: Mapping[str, released.Row]) -> None:
     made, card, pays = _paying()
     more = [(replace(e, amount=Fraction(977)), stage) for e, stage in pays]
-    assert not list(released.kept(_paid(made, card, [*more, pays[0]]), _held(made)))
+    assert not list(released.kept(_paid(made, card, [*more, pays[0]]), whole))
     assert released.added("", _paid(made, card, more), StretchId("i-0")) == released.added("", made, StretchId("i-0"))
 
 
@@ -73,25 +70,26 @@ def test_of_two_entries_that_are_alike_the_condition_tells_which_is_which() -> N
     first, stage = pays[0]
     other = replace(first, when=Atom(Fact.DONE, card))
     both = _paid(made, card, [(first, stage), (other, stage)])
-    assert not list(released.kept(both, _held(both)))
-    assert len(list(released.kept(_paid(made, card, [(other, stage), (first, stage)]), _held(both)))) == 2
+    held = released.read_released(released.added("", both, made.cards[CardId(card)].stretch))
+    assert not list(released.kept(both, held))
+    assert len(list(released.kept(_paid(made, card, [(other, stage), (first, stage)]), held))) == 2
 
 
-def test_an_answers_costs_keep_their_places() -> None:
+def test_an_answers_costs_keep_their_places(whole: Mapping[str, released.Row]) -> None:
     made = compiled()
     two = next(cost.value for q in made.questions.values() for a in q.answers for cost in a.cost
                if len(cost.value) == 2 and cost.value[0].of != cost.value[1].of)
     a, b = two
     swapped = replace(made, effects={**made.effects, a.id: replace(b, id=a.id), b.id: replace(a, id=b.id)})
-    found = list(released.kept(swapped, _held(made)))
+    found = list(released.kept(swapped, whole))
     assert [p.partition(":")[0] for p in found] == [f"effect/{a.id}", f"effect/{b.id}"]
 
 
 @pytest.mark.parametrize("by", [1, -1])
-def test_a_released_card_neither_gains_nor_loses_a_stage(by: int) -> None:
+def test_a_released_card_neither_gains_nor_loses_a_stage(by: int, whole: Mapping[str, released.Row]) -> None:
     made = compiled()
     card = next(c for c in made.cards.values() if c.stages and c.stages > 1)
     assert card.stages
     changed = replace(made, cards={**made.cards, card.id: replace(card, stages=card.stages + by)})
-    assert list(released.kept(changed, _held(made))) == [
+    assert list(released.kept(changed, whole)) == [
         f"card/{card.id}: released with {card.stages} stages, and has {card.stages + by}: a released card keeps its number"]

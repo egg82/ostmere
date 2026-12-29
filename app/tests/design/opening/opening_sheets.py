@@ -21,4 +21,4 @@ def rows(kind: str) -> tuple[Row, ...]:
 
 def first_two() -> dict[str, str]:
     """The sheets with no stretch after `i-1`: enough for a play of the opening, in a tenth of the time."""
-    return {path: text for path, text in files().items() if "/" not in path or path.split("/")[0] in ("i-0", "i-1")}
+    return {path: text for path, text in files().items() if "/" not in path or path.split("/")[0] in ("vocabulary", "i-0", "i-1")}

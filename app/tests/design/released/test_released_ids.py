@@ -1,6 +1,6 @@
 """EN77: what a release had by name is in content/reset/released.jsonl, and the compile refuses to lose it or to use it again."""
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
@@ -20,7 +20,6 @@ from tools import release_ids
 pytestmark = pytest.mark.usefixtures("made")
 
 LAST = StretchId("i-1")
-EVERY = StretchId("after-the-ending")
 
 
 def _ids(text: str) -> set[str]:
@@ -59,11 +58,10 @@ def _moved_line(made: Catalogue) -> tuple[Catalogue, str]:
 
 @pytest.mark.parametrize("lose", [_without_card, _without_value, _without_skill, _without_place, _without_outcome, _moved_line],
                          ids=lambda f: f.__name__)
-def test_what_a_release_had_may_not_go(lose: Callable[[Catalogue], tuple[Catalogue, str]]) -> None:
-    held = released.read_released(released.added("", compiled(), EVERY))
-    assert not list(released.kept(compiled(), held))
+def test_what_a_release_had_may_not_go(lose: Callable[[Catalogue], tuple[Catalogue, str]], whole: Mapping[str, released.Row]) -> None:
+    assert not list(released.kept(compiled(), whole))
     made, name = lose(compiled())
-    assert f"{name}: a release had it, and it isn't here" in list(released.kept(made, held))
+    assert f"{name}: a release had it, and it isn't here" in list(released.kept(made, whole))
 
 
 def test_no_row_takes_an_id_out() -> None:
