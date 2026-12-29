@@ -1,8 +1,6 @@
 [wolf_low]
-_grey = "1 | ramp wolf"
-_shadow = "rect 44 3 outline"
-lying = ["oval 46 6 outline | at 6 47", "_grey | sub 0 49 52 13 | size 52 4 | at 0 46", "_grey | sub 0 28 52 22 | clear 0 0 17 22 | at 0 25", "_grey | sub 0 28 21 22 | at -1 29"]
-sitting = ["oval 34 5 outline | at 14 59", "_grey | sub 26 38 24 13 | slope 9 | at 24 38", "_grey | sub 38 48 12 14 | size 13 9 | at 32 53", "_grey | sub 0 28 26 34 | at 0 28"]
+lying = ["oval 50 6 ink | fade 0.5 | at 2 13", "made wolf_lying"]
+sitting = ["oval 42 5 ink | fade 0.5 | at 4 32", "made wolf_sitting"]
 far = "sitting | trim | size 26 20 | mul 0.72 0.74 0.82"
 lying_ash = "lying | dust ash 3 | speck ash 0.08"
 lying_frost = "lying | dust frost 2 | speck frost 0.10 5"
@@ -15,21 +13,21 @@ pressed_ash = ["oval 48 14 print | fade 0.5", "oval 38 9 print | fade 0.4 | at 5
 [deer_and_elk]
 _elk = "1 | swap yellow+brown+red deer"
 elk_standing = "_elk"
-_doe = "2 | sub 0 0 50 46"
+_coat = "2 | mul 0.74 0.76 0.84"
+_doe = "_coat | sub 0 0 50 46"
 deer_standing = "_doe"
 deer_walk_1 = "_doe"
-deer_walk_2 = "2 | sub 50 0 50 46"
-deer_walk_3 = "2 | sub 100 0 50 46"
+deer_walk_2 = "_coat | sub 50 0 50 46"
+deer_walk_3 = "_coat | sub 100 0 50 46"
 deer_grazing = ["_doe | clear 0 0 19 28 | clear 19 0 5 26", "_doe | sub 14 24 8 10 | at 13 27", "_doe | sub 8 15 14 12 | at 4 32"]
-deer_lying = ["oval 30 4 outline | at 12 37", "_doe | sub 14 26 27 9 | at 12 30", "_doe | sub 18 35 22 9 | size 22 3 | at 15 37", "_doe | sub 8 15 14 16 | at 6 20"]
-elk_lying = ["oval 46 5 outline | at 14 58", "_elk | sub 16 34 38 16 | at 14 43", "_elk | sub 18 50 36 12 | size 34 4 | at 17 57", "_elk | sub 0 0 32 46 | at -2 8"]
+deer_lying = ["oval 30 4 ink | fade 0.5 | at 12 37", "_doe | sub 14 26 27 9 | at 12 30", "_doe | sub 18 35 22 9 | size 22 3 | at 15 37", "_doe | sub 8 15 14 16 | at 6 20"]
+elk_lying = ["oval 42 5 ink | fade 0.5 | at 13 58", "_elk | sub 16 34 38 16 | at 14 43", "_elk | sub 18 50 36 12 | size 34 4 | at 17 57", "_elk | sub 0 0 32 46 | at -2 8"]
 elk_grazing = ["_elk | clear 0 0 32 33 | clear 0 30 16 12", "_elk | sub 0 20 24 20 | lean -3 | at -4 40", "_elk | sub 16 32 10 14 | at 12 34", "_elk | sub 5 2 27 22 | lean -8 | at -10 22"]
 locked = ["_elk | flip", "_elk | at 49 1"]
-standing_12 = ["oval 204 48 green | fade 0.8 | at 0 12", "deer_standing | each 14,2 40,2 66,2 92,2 118,2 144,2 27,16 53,16 79,16 105,16 131,16 157,16"]
-standing_6 = ["oval 204 48 green | fade 0.8 | at 0 12", "deer_standing | each 20,10 48,18 76,10 104,18 132,10 160,18"]
-lying_12 = ["oval 204 48 green | fade 0.8 | at 0 12", "deer_lying | each 14,2 40,2 66,2 92,2 118,2 144,2 27,16 53,16 79,16 105,16 131,16 157,16"]
-lying_6 = ["oval 204 48 green | fade 0.8 | at 0 12", "deer_lying | each 20,10 48,18 76,10 104,18 132,10 160,18"]
-green = "oval 204 48 green | fade 0.8"
+standing_12 = ["green | at -4 8", "deer_standing | each 14,2 40,2 66,2 92,2 118,2 144,2 27,16 53,16 79,16 105,16 131,16 157,16"]
+standing_6 = ["green | at -4 8", "deer_standing | each 20,10 48,18 76,10 104,18 132,10 160,18"]
+lying_12 = ["green | at -4 8", "deer_lying | each 14,2 40,2 66,2 92,2 118,2 144,2 27,16 53,16 79,16 105,16 131,16 157,16"]
+lying_6 = ["green | at -4 8", "deer_lying | each 20,10 48,18 76,10 104,18 132,10 160,18"]
 
 [grey_cats]
 _cat = "1 | sub 8 17 12 18"
@@ -61,8 +59,11 @@ loaded_one = "_loaded"
 
 [brass_dog]
 _ribs = { rows = "swwwsswwwsswwwsswwwsswwws. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. .kklmskklmskklmskklmskklms .kklmskklmskklmskklmskksss ..kkssskklmskklmskksss.... ........kkssskksss........ ..........................", k = "ink", l = "brass3", m = "brass2", s = "brass1", w = "bone3" }
-_sit = "wolf_low.sitting | trim"
-_lie = "wolf_low.lying | trim"
+_grey = "1 | sub 65 0 65 66 | ramp wolf"
+_down = ["oval 46 6 outline | at 6 47", "_grey | sub 0 49 52 13 | size 52 4 | at 0 46", "_grey | sub 0 28 52 22 | clear 0 0 17 22 | at 0 25", "_grey | sub 0 28 21 22 | at -1 29"]
+_up = ["oval 34 5 outline | at 14 59", "_grey | sub 26 38 24 13 | slope 9 | at 24 38", "_grey | sub 38 48 12 14 | size 13 9 | at 32 53", "_grey | sub 0 28 26 34 | at 0 28"]
+_sit = "_up | trim"
+_lie = "_down | trim"
 _bone = "1 | ramp bone"
 _brass = "1 | ramp brass"
 walk_1 = ["_bone | sub 0 0 65 66", "_brass | mul 0.88 0.85 0.85 | sub 18 30 26 22 | at 18 30", "_ribs | at 18 41"]

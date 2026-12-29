@@ -1,6 +1,6 @@
 """How far each skill can rise and how far it has (EN60): read from the lifts it has had and the hand-hours the player has put in."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from functools import cache, lru_cache
 from itertools import accumulate
@@ -8,7 +8,7 @@ from math import prod
 
 from ...design.cards import Card
 from ...design.conditions import Facts
-from ...design.effects import Effect, On, SkillTarget, Top
+from ...design.effects import Do, Effect, Meant, On, SkillTarget, Top
 from ...design.evaluate import first
 from ...design.ids import EffectId
 from ...engine.core.ids import CardId, SkillId
@@ -92,6 +92,13 @@ def reach(learned: Learned, effects: Mapping[EffectId, Effect]) -> Reach:
 def speed(learned: Learned, effects: Mapping[EffectId, Effect]) -> Fraction:
     """The sheets' figures are for the level the player had as they began, so only what has come since counts."""
     return FASTER ** sum(_quickens(_ById(effects), learned.lifts)[:reach(learned, effects).level - learned.old])
+
+
+def of_the_work(effect: Effect) -> Effect:
+    """So many times the work that jobs want is, with the same hands, that much less of their pace."""
+    if effect.meant is not Meant.WORK or effect.op is not Do.TIMES or not isinstance(effect.amount, Fraction):
+        return effect
+    return replace(effect, on=On.SPEED, amount=1 / effect.amount, meant=None)
 
 
 def paced(card: Card, facts: Facts, rates: Mapping[CardId, tuple[Effect, ...]]) -> Fraction:

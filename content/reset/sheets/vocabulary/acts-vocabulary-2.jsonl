@@ -38,7 +38,6 @@
 {"field": "scope", "value": "beds_two", "what": "the play ii-3 id"}
 {"field": "scope", "value": "below", "what": "only below"}
 {"field": "scope", "value": "bench", "what": "the scene i-6 id"}
-{"field": "scope", "value": "bench_by", "what": "the states i-6 id"}
 {"field": "scope", "value": "bend", "what": "the beats ii-6 id"}
 {"field": "scope", "value": "bend_way", "what": "the states ii-6 id"}
 {"field": "scope", "value": "big_carts", "what": "only big carts"}
@@ -49,7 +48,6 @@
 {"field": "scope", "value": "broken stone", "what": "only broken stone"}
 {"field": "scope", "value": "brush sections, each Drift", "what": "only brush sections, each Drift"}
 {"field": "scope", "value": "building", "what": "the skill in ui-words"}
-{"field": "scope", "value": "cache_fail", "what": "the states ii-3 id"}
 {"field": "scope", "value": "cage_gate", "what": "the play iii-2 id"}
 {"field": "scope", "value": "cage_gate, unfed", "what": "only cage gate, unfed"}
 {"field": "scope", "value": "camp", "what": "the play iii-8 id"}
@@ -128,15 +126,11 @@
 {"field": "scope", "value": "family", "what": "only family"}
 {"field": "scope", "value": "far lamps guard", "what": "only far lamps guard"}
 {"field": "scope", "value": "far road", "what": "only far road"}
-{"field": "scope", "value": "far table", "what": "only far table"}
-{"field": "scope", "value": "far_lamps", "what": "the states iv-7 id"}
-{"field": "scope", "value": "far_table", "what": "the states iii-7 id"}
 {"field": "scope", "value": "feeding a place that is outside", "what": "only feeding a place that is outside"}
 {"field": "scope", "value": "fever's worst", "what": "only fever's worst"}
 {"field": "scope", "value": "field", "what": "only field"}
 {"field": "scope", "value": "fight", "what": "only fight"}
 {"field": "scope", "value": "fill_rack", "what": "the play i-2 id"}
-{"field": "scope", "value": "film_way", "what": "the states ii-1 id"}
 {"field": "scope", "value": "filter", "what": "only filter"}
 {"field": "scope", "value": "filter_bed", "what": "the play ii-4 id"}
 {"field": "scope", "value": "first in the standing order until full", "what": "only first in the standing order until full"}
@@ -287,7 +281,6 @@
 {"field": "scope", "value": "nest_from", "what": "the states iv-3 id"}
 {"field": "scope", "value": "nets", "what": "only nets"}
 {"field": "scope", "value": "newt", "what": "only newt"}
-{"field": "scope", "value": "next Clear", "what": "only next Clear"}
 {"field": "scope", "value": "night gallery", "what": "only night gallery"}
 {"field": "scope", "value": "night_lamps", "what": "only night lamps"}
 {"field": "scope", "value": "night_stakes", "what": "the play ii-3 id"}
@@ -300,7 +293,6 @@
 {"field": "scope", "value": "o_craft", "what": "the offers ii-7 id"}
 {"field": "scope", "value": "o_first_job", "what": "the offers v-6 id"}
 {"field": "scope", "value": "o_lesson", "what": "the offers ii-1 id"}
-{"field": "scope", "value": "o_light", "what": "the offers i-7 id"}
 {"field": "scope", "value": "o_mary=left", "what": "a condition: it holds for this only while the condition does"}
 {"field": "scope", "value": "o_scav", "what": "the states ii-6 id"}
 {"field": "scope", "value": "o_way", "what": "the offers ii-7 id"}
@@ -308,7 +300,6 @@
 {"field": "scope", "value": "o_wood", "what": "the offers ii-4 id"}
 {"field": "scope", "value": "oil on the cold road", "what": "only oil on the cold road"}
 {"field": "scope", "value": "old_paper", "what": "the item in ui-words"}
-{"field": "scope", "value": "oliver if he lives there, else the guard", "what": "only oliver if he lives there, else the guard"}
 {"field": "scope", "value": "one cart's load", "what": "only one cart's load"}
 {"field": "scope", "value": "one day", "what": "only one day"}
 {"field": "scope", "value": "one party", "what": "only one party"}
@@ -364,7 +355,6 @@
 {"field": "scope", "value": "road", "what": "the road crew, or the road"}
 {"field": "scope", "value": "road_2", "what": "the play iv-7 id"}
 {"field": "scope", "value": "road_lead", "what": "the states i-4 id"}
-{"field": "scope", "value": "road_party", "what": "only road party"}
 {"field": "scope", "value": "road_stretch", "what": "only road stretch"}
 {"field": "scope", "value": "roofs and film", "what": "only roofs and film"}
 {"field": "scope", "value": "rope_from", "what": "the states ii-7 id"}
@@ -461,7 +451,6 @@
 {"field": "scope", "value": "town", "what": "everybody in town, or anybody's hours"}
 {"field": "scope", "value": "town end lamps", "what": "only town end lamps"}
 {"field": "scope", "value": "town_guard", "what": "only town guard"}
-{"field": "scope", "value": "trade", "what": "only trade"}
 {"field": "scope", "value": "trade_run", "what": "the play iii-8 id"}
 {"field": "scope", "value": "two days", "what": "only two days"}
 {"field": "scope", "value": "two far lamps out; walks past them a day longer", "what": "only two far lamps out; walks past them a day longer"}
@@ -533,7 +522,6 @@
 {"field": "scope", "value": "wood_from", "what": "the states ii-7 id"}
 {"field": "scope", "value": "work done out on the walk", "what": "only work done out on the walk"}
 {"field": "scope", "value": "work_in_street_alone", "what": "only work in street alone"}
-{"field": "scope", "value": "working", "what": "only working"}
 {"field": "scope", "value": "worst_way", "what": "the states after-the-ending id"}
 {"field": "scope", "value": "wraps", "what": "the item in ui-words"}
 {"field": "scope", "value": "yard", "what": "the lift yard"}

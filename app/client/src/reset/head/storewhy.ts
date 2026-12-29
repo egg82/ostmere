@@ -1,5 +1,6 @@
-// What a store's row opens to (SC46): everything that changes it, each with its own rate, the rules that name it, what is written of it and "New rule".
-import { el, keyed } from "../../ui/dom";
+// What a store's row opens to (SC46): everything that changes it, each with its own rate, the rules that name it, what is written of it and "New rule",
+// then the tiles of the jobs that give it, as on Tasks.
+import { el, keyed, only } from "../../ui/dom";
 import { percent, rowSaid } from "../mixes/facts";
 import { ruleMarks } from "../mixes/rules/level";
 import { canMake } from "../mixes/rules/rulechoices";
@@ -7,6 +8,9 @@ import { onStore, rulesOpen } from "../mixes/rules/ruleset";
 import { keyOf, listedDays, refOf, shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
+import { type CardRow, rowsOf } from "../work/card";
+import type { Card } from "../work/facts";
+import { Looked } from "../work/looked";
 import { itemsStored } from "../shell/amounts";
 import type { ScreenContext, View, Where } from "../shell/screen";
 import { rateOf, writeRate, type Store } from "./rates";
@@ -84,6 +88,13 @@ function linesOf(ctx: ScreenContext, view: View, store: Store, turned: boolean):
   return lines;
 }
 
+/** The player's own jobs on the page that give it. */
+const givenBy = (view: View, store: Store): Card[] => store.made_by.flatMap((id) => view.cards.find((c) => c.card === id && !c.theirs) ?? []);
+
+/** Whether anything but its rate stands under it: a job that gives it, or a rule that names it (1107). */
+export const hasUnder = (ctx: ScreenContext, view: View, store: Store): boolean =>
+  givenBy(view, store).length > 0 || ruleLines(ctx, view, store).length > 0;
+
 /** One line of the list. What can be pressed stays the same button through every draw. */
 class WhyRow {
   readonly node: HTMLLIElement;
@@ -109,12 +120,33 @@ class WhyRow {
 export class Why {
   readonly node = el("ul", "rate-list");
   private rows = new Map<string, WhyRow>();
+  readonly jobs = el("ul", "card-list store-jobs");
+  private readonly looked: Looked;
+  private cards = new Map<string, CardRow>();
 
-  constructor(private readonly ctx: ScreenContext) {}
+  constructor(private readonly ctx: ScreenContext) {
+    this.looked = new Looked(ctx);
+  }
+
+  shut(): void {
+    this.jobs.hidden = true;
+    if (this.cards.size === 0) return;
+    for (const row of this.cards.values()) row.shut();
+    this.looked.left();
+  }
 
   draw(view: View, store: Store, turned: boolean): void {
     const lines = linesOf(this.ctx, view, store, turned);
     this.rows = keyed(this.node, lines, (l) => `${l.key} ${l.to ? "to" : ""}`, this.rows, (l) => new WhyRow(this.ctx, l.cls, l.to !== null));
     for (const l of lines) this.rows.get(`${l.key} ${l.to ? "to" : ""}`)!.draw(l);
+    this.drawJobs(view, store);
+  }
+
+  private drawJobs(view: View, store: Store): void {
+    const mine = givenBy(view, store);
+    this.cards = rowsOf(this.ctx, this.looked, this.cards, mine, view.opened !== null);
+    only(this.jobs, mine.map((c) => this.cards.get(c.card)!.node));
+    for (const c of mine) this.cards.get(c.card)!.draw(c, view);
+    this.jobs.hidden = mine.length === 0;
   }
 }

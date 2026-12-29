@@ -1,31 +1,33 @@
 # Effects cut from the packs; the drawn ones are in forms/effects.py.
 
 [black_ash]
-_low = "1 | ramp char"
-_tall = "2 | ramp char"
+_low = "1 | ramp char | mul 0.72 0.76 0.9"
+_tall = "2 | ramp char | mul 0.72 0.76 0.9"
+_small = "_tall | sub 4 0 17 9 | rim char0"
 hearth_mouth = "_low | speck ember1 0.03 2"
-heap = "_tall"
-drift = ["_low", "_low | flip | at 20 2"]
-against_wall = "_low | sub 0 0 27 7 | row 4 21 0"
-_round = "bedrolls.bedroll | size 12 18"
-sick_fire = ["_round | each 0,4 46,4 9,24 37,24", "_round | each 23,-6", "hearth_mouth | at 15 10"]
+heap = ["_tall | sub 0 0 25 19 | at 4 0", "_low | flip | at 0 9", "_small | at 18 14"]
+drift = ["_small | at 24 1", "_low", "_low | flip | sub 0 5 27 8 | at 18 7"]
+against_wall = ["_small | sub 0 0 17 7 | each 20,0 62,1", "_low | sub 0 0 27 7", "_low | flip | sub 0 2 27 5 | at 33 2", "_low | sub 0 1 27 6 | at 64 1"]
+_round = "bedrolls.bedroll | size 18 12"
+sick_fire = ["_round | each 0,4 40,4 5,26 35,26", "_round | each 20,-4", "hearth_mouth | at 15 10"]
 sick_fire_night = ["oval 58 30 ember1 | fade 0.35 | at 0 4", "sick_fire"]
 _grey = "drift | ramp ash"
 ash_falling = ["_grey | at 8 34", "rect 2 1 ash | each 3,4 19,11 37,2 55,14 10,22 46,27 29,19 60,36 2,39", "rect 1 1 pale | each 12,3 28,8 50,5 6,15 41,17 62,22 22,29 35,33 14,35 52,41"]
-ash_falling_night = "ash_falling | mul 0.55 0.58 0.72"
+ash_falling_night = "ash_falling | mul 0.6 0.6 0.64"
 
 [crows]
-_bird = "1 | sub 3 16 13 12 | ramp char | mul 0.8 0.8 0.88 | clear 7 1 6 4 | clear 8 5 5 1 | dots char0 7,2 7,3 7,4 | dots char1 7,1 | dots ash2 5,2"
-shut = "_bird | dots blackiron2 8,2 9,2 8,3 | dots blackiron1 9,3 10,3"
-open = "_bird | dots blackiron2 8,1 9,1 10,2 8,2 | dots blackiron1 8,4 9,4 | dots red1 8,3"
+_own = "1 | sub 3 16 13 12 | swap light soot | clear 7 1 6 4 | clear 8 5 5 1"
+_bird = ["_own | sub 0 0 13 10 | swap any crow", "_own | sub 0 10 13 2 | ramp soot | at 0 10", "rect 1 4 crow0 | at 7 1", "rect 1 1 ash2 | at 5 2"]
+shut = ["_bird", "rect 3 1 blackiron2 | at 8 2", "rect 3 1 crow0 | at 8 3"]
+open = ["_bird", "line 8 2 10 1 blackiron2", "rect 1 1 red1 | at 8 3", "rect 2 1 crow0 | at 8 4"]
 row = ["shut | each 0,0 10,0 33,0", "open | each 21,0 45,0 56,0"]
-# Along a wall the bird is 5 wide at 1x, so that wall shows between every two of them.
-_wee = { rows = ".oo.. .oeob .oo.. ooo.. oooo. .oo..", o = "char0", e = "ash2", b = "blackiron2" }
-_wee_open = { rows = ".oo.b .oeor .oo.b ooo.. oooo. .oo..", o = "char0", e = "ash2", b = "blackiron2", r = "red1" }
+# Along a wall the bird is 7 wide at 1x, so that wall shows between every two of them.
+_wee = { rows = "...oo.. ..oeobb ..ooo.. .owwo.. .owwoo. owwoo.. oo.l...", o = "crow0", w = "crow3", e = "ash2", b = "blackiron1", l = "crow1" }
+_wee_open = { rows = "...oo.b ..oeob. ..oo.rb .owwo.b .owwoo. owwoo.. oo.l...", o = "crow0", w = "crow3", e = "ash2", b = "blackiron1", r = "red1", l = "crow1" }
 # Nothing, 34 under a bird's feet: the row stands on the foot of its wall and is drawn with it, up on its top.
 _up = "rect 93 1 ink | clear 0 0 93 1 | at 0 45"
-ten = ["_wee | each 4,6 13,6 31,6 58,6 76,6", "_wee_open | each 22,6 40,6 49,6 67,6 85,6", "_up"]
-nine = ["_wee | each 4,6 13,6 31,6 58,6 76,6", "_wee_open | each 40,6 49,6 67,6 85,6", "_up"]
+ten = ["_wee | each 3,5 12,5 30,5 57,5 75,5", "_wee_open | each 21,5 39,5 48,5 66,5 84,5", "_up"]
+nine = ["_wee | each 3,5 12,5 30,5 57,5 75,5", "_wee_open | each 39,5 48,5 66,5 84,5", "_up"]
 
 [burning_stick]
 _stick = "1 | sub 0 5 11 11 | swap any wood"

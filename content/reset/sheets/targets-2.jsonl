@@ -20,7 +20,6 @@
 {"field": "scope", "phrase": "town", "kind": "place", "ids": ["town"]}
 {"field": "scope", "phrase": "town end lamps", "kind": "none", "ids": []}
 {"field": "scope", "phrase": "town_guard", "kind": "when", "ids": ["watch_by=giles"]}
-{"field": "scope", "phrase": "trade", "kind": "when", "ids": ["fifth_is=hides"]}
 {"field": "scope", "phrase": "trade_run", "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "scope", "phrase": "two days", "kind": "state", "ids": ["deep_down"]}
 {"field": "scope", "phrase": "two far lamps out; walks past them a day longer", "kind": "when", "ids": ["ounce_next=far_lamps"]}

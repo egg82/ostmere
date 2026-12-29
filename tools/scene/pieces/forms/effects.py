@@ -10,22 +10,17 @@ from collections.abc import Callable, Sequence
 
 from PIL import Image, ImageDraw
 
-from draw import kit, parts as scenery
+from draw import kit, parts as scenery, smoke
 from pieces import today
 from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
-    blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, speckle, trodden,
+    blown, cracked, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, trodden,
     wave)
 from pieces.forms.frost import FIRE, STONE, film, rime
 from pieces.forms.land import short_drying_wall
-from pieces.ops import CLEAR, mul, swap, trim
+from pieces.ops import CLEAR, mul, remap, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
-
-
-def clean_ground_ring(_: Sequence[Image.Image]) -> States:
-    bare = [INKS["brownstone2"], INKS["brownstone3"]]
-    return {"patch": patch(56, 32, bare, 50, 3), "ring": patch(56, 32, bare, 120, 3, 0.55)}
 
 
 def _wetted(img: Image.Image) -> Image.Image:
@@ -70,26 +65,23 @@ def wet_wood(_: Sequence[Image.Image]) -> States:
     return loop("drips", drip)
 
 
-def wet_ground(_: Sequence[Image.Image]) -> States:
-    dark = [(28, 26, 30), (34, 32, 36)]
-    return {"patch": patch(72, 16, dark, 150, 6), "round_roof": patch(120, 40, dark, 140, 7, 0.6)}
-
-
-def fine_ash(_: Sequence[Image.Image]) -> States:
-    pale = [RAMPS["ash"][3], INKS["white"], RAMPS["ash"][2]]
-    film = patch(44, 26, pale, 200, 8)
-    hand = film.copy()
-    draw = ImageDraw.Draw(hand)
-    draw.ellipse((18, 11, 25, 18), fill=CLEAR)
-    for x, y, long in ((17, 7, 5), (20, 5, 7), (22, 5, 7), (25, 7, 5)):
-        draw.line((x, y, x, y + long), fill=CLEAR)
-    draw.line((26, 14, 29, 11), fill=CLEAR)
-    return {"dust": film, "hand": hand, "tile": speckle(32, 32, pale, 0.22, 200, 9),
-            "heap": dunes(18, 7, [(9, 9, 7)], RAMPS["ash"][:1] + RAMPS["ash"][2:] + (INKS["white"],), 0.8)}
-
-
 def straight_smoke(_: Sequence[Image.Image]) -> States:
-    return loop("smoke", plume(18, 84, "lead", (2.5, 6), 16, 215, 0.4))
+    """The packs' own puffs one over another, to the left and the right, wider and thinner the higher they are. A loop
+    lifts each by four places, and every fourth is alike, so the last frame runs into the first."""
+    own, count = [mul(p, 0.66, 0.7, 0.78) for p in smoke.puffs()], 14
+
+    def frame(t: float) -> Image.Image:
+        whole = Image.new("RGBA", (18, 84), CLEAR)
+        for i in reversed(range(-4, count)):
+            up = (i + 4 * t) / count
+            puff = own[0 if up < 0.3 else 1 if up < 0.6 else 2]
+            lean, broad = ((-1, 1), (0.7, 0.8), (-0.2, 1.15), (1, 0.9))[i % 4]
+            wide = round((8 + 6 * min(max(up, 0) * 1.4, 1)) * broad)
+            puff = kit.resize(puff, (wide, round(wide * 0.7)))
+            side = lean * (1 + 2 * max(up, 0))
+            whole.alpha_composite(puff, (round(9 + side - wide / 2), max(round(78 - up * 78), 0)))
+        return remap(whole, lambda x, y, p: (p[0], p[1], p[2], round(p[3] * min(0.85, y / 50))))
+    return loop("smoke", frame)
 
 
 def clear_night_sky(_: Sequence[Image.Image]) -> States:
@@ -106,38 +98,6 @@ def frost_and_rime(_: Sequence[Image.Image]) -> States:
     return {"ground": film(FIRE), "ring": film(STONE), "stones": rime(STONE),
             "edge": painted(48, 4, lambda x, y: (white[(x + y) % 3], 235) if y < deep[x] else None),
             "post": painted(5, 24, lambda x, y: (white[(x * 2 + y) % 3], 235) if y < 2 or x < 1 + (y * 7 % 3) // 2 else None)}
-
-
-def crop_strip(_: Sequence[Image.Image]) -> States:
-    def band(ramp: str, tall: int, seed: int) -> Image.Image:
-        rng, shades = random.Random(seed), RAMPS[ramp]
-        tops = [rng.randrange(tall // 2 + 1) for _ in range(64)]
-        return painted(64, tall + 8, lambda x, y: None if y < tops[x] else (
-            shades[3 if y == tops[x] else 2 if (x + y // 3) % 3 else 1] if y < tall + 5 else RAMPS["earth"][(x // 2 + y) % 2 + 1], 255))
-    return {"green": band("green", 7, 14), "cut": band("dead", 2, 15)}
-
-
-def meat_strips(_: Sequence[Image.Image]) -> States:
-    rng, red = random.Random(16), RAMPS["dried"]
-    long = [rng.randrange(8, 12) for _ in range(8)]
-
-    def dot(x: int, y: int) -> tuple[Rgb, int] | None:
-        i, j = divmod(x - 2, 5)
-        if y == 0:
-            return INKS["cord"], 255
-        return (red[(0, 3, 2)[j] if y < long[i] else 0], 255) if 0 <= i < 8 and j < 3 and y <= long[i] else None
-    return {"line": painted(44, 13, dot)}
-
-
-def night_road(_: Sequence[Image.Image]) -> States:
-    """From wide at the door to narrow where it stops, to lay on the night's own ground."""
-    rng = random.Random(17)
-
-    def dot(x: int, y: int) -> tuple[Rgb, int] | None:
-        half = 4 + 16 * (y / 79) ** 1.4
-        off = abs(x - 24 - 5 * math.sin(y / 17) * (1 - y / 79))
-        return ((150, 160, 178), 105 if (x * 3 + y) % 7 else 80) if off < half - rng.random() * 2 else None
-    return {"road": painted(48, 80, dot)}
 
 
 def drag_marks(_: Sequence[Image.Image]) -> States:
@@ -264,6 +224,6 @@ def burning_stick(_: Sequence[Image.Image]) -> States:
 
 
 ALL: dict[str, Callable[[Sequence[Image.Image]], States]] = {f.__name__: f for f in (
-    clean_ground_ring, wet_wood, wet_ground, fine_ash, straight_smoke, clear_night_sky, frost_and_rime, crop_strip, meat_strips,
-    night_road, drag_marks, ash_film, thin_smoke, fog_layers, steam, blown_ash, hot_pool, far_glows, scorch_mark, ground_crack,
+    wet_wood, straight_smoke, clear_night_sky, frost_and_rime,
+    drag_marks, ash_film, thin_smoke, fog_layers, steam, blown_ash, hot_pool, far_glows, scorch_mark, ground_crack,
     ashed_causeway, round_bare_patch, crusted_ash, red_line, ash_dunes, burning_stick)}

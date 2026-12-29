@@ -21,7 +21,7 @@ from .limits.kinds import AMOUNTS, CAPS, NIGHTS_OF_MEALS, NIGHTS_OF_WOOD, TURNS,
 from .limits.later import FIRST_GOODS, LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
-from .skills.tops import lift_of
+from .skills.tops import lift_of, of_the_work
 from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
@@ -74,7 +74,7 @@ class Plan:
     @cached_property
     def _brought(self) -> tuple[Effect, ...]:
         waited = {EffectId(name) for names in NOT_THE_TOWNS.values() for name in names}
-        return tuple(e for e in (in_jars(on_heap(of_the_post(a_night(her_share_off(frost_off(brought_home(an_hour_set(e, self.catalogue), self.catalogue), self.catalogue)))), self.catalogue.heaps), self.catalogue.effects) for said in self.catalogue.effects.values() for e in map(by_the_day, reached(said)))
+        return tuple(e for e in (in_jars(on_heap(of_the_work(of_the_post(a_night(her_share_off(frost_off(brought_home(an_hour_set(e, self.catalogue), self.catalogue), self.catalogue))))), self.catalogue.heaps), self.catalogue.effects) for said in self.catalogue.effects.values() for e in map(by_the_day, reached(said)))
                      if not e.instead_of and (e.id not in LATER or e.id in waited and town_stores(e) and set(town_stores(e)) <= self.uncapped))
 
     @cached_property

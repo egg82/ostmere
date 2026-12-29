@@ -1,7 +1,8 @@
 # What a ground is laid with. `sheet` is a file of the packs, `cells` the squares of it that are dealt at random, `box` one
 # block that is repeated instead (a wall: its top half and its foot). `scale` is 2 for a sheet at the packs' 1x. `kind` is
 # what the check goes by: nobody's place is on `water` or `wall`. `edge` and `lip` are the darkening of a shape's outline and
-# of the first rows inside its top edge.
+# of the first rows inside its top edge. A `rim` is the edge a pack drew for the same ground, laid round any outline (rims.py),
+# and `worn` the material of a path's middle and how far in it starts.
 
 [ash]
 sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
@@ -151,6 +152,187 @@ kind = "floor"
 grade = { sat = 0.3, mul = [0.98, 1.0, 1.05], bright = 0.68, contrast = 0.8 }
 edge = 0.4
 
+[earth]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0]]
+kind = "floor"
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.86, contrast = 0.8 }
+
+[earth.rim]
+sheet = "tf_ashlands/1x/tf_A2_ashlands_1.png"
+box = [64, 16, 32, 32]
+hung = true
+from = [9, 6]
+deep = [7, 6]
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.86, contrast = 0.8 }
+
+[track]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0]]
+kind = "floor"
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.86, contrast = 0.8 }
+worn = { of = "tread", in = 4 }
+
+[track.rim]
+sheet = "tf_ashlands/1x/tf_A2_ashlands_1.png"
+box = [64, 16, 32, 32]
+hung = true
+from = [9, 6]
+deep = [7, 6]
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.86, contrast = 0.8 }
+
+[tread]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[0, 2], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2]]
+kind = "floor"
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.8, contrast = 0.8 }
+
+[tread.rim]
+sheet = "tf_ashlands/1x/tf_A2_ashlands_1.png"
+box = [96, 16, 32, 32]
+from = [0, 0]
+deep = [6, 6]
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.8, contrast = 0.8 }
+
+[brook]
+sheet = "TimeFantasy_TILES_6.24.17/TILESETS/water.png"
+box = [176, 48, 144, 48]
+scale = 2
+kind = "water"
+grade = { sat = 0.35, mul = [0.95, 1.0, 1.0], bright = 0.62, contrast = 0.7 }
+
+[brook.rim]
+sheet = "tf_ashlands/1x/tf_A1_ashlands_1.png"
+box = [0, 16, 32, 32]
+from = [0, 0]
+deep = [5, 2]
+grade = { sat = 0.4, mul = [0.95, 1.0, 1.05], bright = 0.72, contrast = 0.8 }
+
+[clay]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[0, 2], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2]]
+kind = "floor"
+grade = { sat = 0.62, mul = [1.06, 0.95, 0.9], bright = 0.8, contrast = 0.85 }
+
+[clay.rim]
+sheet = "tf_ashlands/1x/tf_A2_ashlands_1.png"
+box = [64, 16, 32, 32]
+hung = true
+from = [9, 6]
+deep = [7, 6]
+grade = { sat = 0.7, mul = [1.06, 0.95, 0.9], bright = 0.86, contrast = 0.8 }
+
+[warm_brook]
+sheet = "TimeFantasy_TILES_6.24.17/TILESETS/water.png"
+box = [176, 48, 144, 48]
+scale = 2
+kind = "water"
+grade = { sat = 0.4, mul = [0.86, 1.08, 1.0], bright = 0.8, contrast = 0.75 }
+
+[warm_brook.rim]
+sheet = "tf_ashlands/1x/tf_A1_ashlands_1.png"
+box = [0, 16, 32, 32]
+from = [0, 0]
+deep = [5, 2]
+grade = { sat = 0.62, mul = [1.06, 0.95, 0.9], bright = 0.76, contrast = 0.85 }
+
+[bog_water]
+sheet = "TimeFantasy_TILES_6.24.17/TILESETS/water.png"
+box = [176, 48, 144, 48]
+scale = 2
+kind = "water"
+grade = { sat = 0.15, mul = [1.05, 1.0, 0.88], bright = 0.58, contrast = 1.0 }
+
+[bog_water.rim]
+sheet = "tf_ashlands/1x/tf_A1_ashlands_1.png"
+box = [0, 16, 32, 32]
+from = [0, 0]
+deep = [5, 2]
+grade = { sat = 0.3, mul = [1.05, 0.98, 0.84], bright = 0.6, contrast = 0.8 }
+
+[sward]
+sheet = "fourseasons_terrain/fourseasons_terrain/tiles_fourseasons/tileA2_spring.png"
+cells = [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.42, mul = [1.0, 1.0, 0.95], bright = 0.62, contrast = 0.8 }
+
+[sward.rim]
+sheet = "fourseasons_terrain/fourseasons_terrain/tiles_fourseasons/tileA2_spring.png"
+box = [32, 16, 32, 32]
+hung = true
+from = [4, 4]
+deep = [5, 5]
+grade = { sat = 0.42, mul = [1.0, 1.0, 0.95], bright = 0.62, contrast = 0.8 }
+
+[stubble]
+sheet = "fourseasons_terrain/fourseasons_terrain/tiles_fourseasons/tileA2_fall.png"
+cells = [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.3, mul = [0.95, 1.0, 0.9], bright = 0.95, contrast = 0.8 }
+
+[cliff]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[1, 9], [1, 9], [1, 9], [1, 9], [1, 9], [3, 9]]
+kind = "wall"
+grade = { sat = 0.35, mul = [0.93, 1.0, 1.1], bright = 0.82, contrast = 0.85 }
+
+[cliff.rim]
+sheet = "tf_ashlands/1x/tf_A5_ashlands_1.png"
+box = [0, 144, 48, 48]
+from = [0, 0]
+deep = [15, 10]
+grade = { sat = 0.35, mul = [0.93, 1.0, 1.1], bright = 0.82, contrast = 0.85 }
+
+[seam]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[1, 9], [1, 9], [3, 9]]
+kind = "wall"
+grade = { sat = 0.5, mul = [0.98, 0.99, 1.04], bright = 0.82, contrast = 0.85 }
+
+[seam.rim]
+sheet = "tf_ashlands/1x/tf_A5_ashlands_1.png"
+box = [80, 192, 48, 48]
+from = [0, 3]
+deep = [15, 12]
+grade = { sat = 0.5, mul = [0.98, 0.99, 1.04], bright = 0.82, contrast = 0.85 }
+
+[mire]
+sheet = "tf_jungle/tf_jungle_tileset.png"
+cells = [[17, 2]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.2, mul = [0.92, 1.0, 1.12], bright = 0.68, contrast = 0.85 }
+
+[mire.rim]
+sheet = "tf_jungle/tf_jungle_tileset.png"
+box = [256, 16, 48, 48]
+from = [5, 4]
+deep = [5, 4]
+grade = { sat = 0.2, mul = [0.92, 1.0, 1.12], bright = 0.68, contrast = 0.85 }
+
+[pale]
+sheet = "TimeFantasy_Winter/TimeFantasy_Winter/tiles/tf_winter_terrain.png"
+cells = [[10, 13]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.1, mul = [1.0, 1.0, 0.98], bright = 0.62, contrast = 1.8 }
+
+[pale.rim]
+sheet = "TimeFantasy_Winter/TimeFantasy_Winter/tiles/tf_winter_terrain.png"
+box = [144, 192, 48, 48]
+from = [6, 5]
+deep = [4, 4]
+grade = { sat = 0.1, mul = [1.0, 1.0, 0.98], bright = 0.62, contrast = 1.8 }
+
+[things.cave]
+sheet = "tf_ashlands/1x/tf_A5_ashlands_1.png"
+box = [13, 192, 67, 208]
+foot = [13, 224, 67, 240]
+scale = 2
+grade = { sat = 0.35, mul = [0.93, 1.0, 1.1], bright = 0.74, contrast = 1.25 }
+
 [things.window]
 sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_ext.png"
 box = [35, 35, 46, 60]
@@ -194,6 +376,12 @@ box = [32, 288, 64, 352]
 [things.snag]
 sheet = "tf_ashlands/2x_RMVX/tf_B_ashlands_2.png"
 box = [32, 224, 64, 288]
+
+[things.rooted_snag]
+sheet = "tf_ashlands/2x_RMVX/tf_B_ashlands_2.png"
+box = [32, 224, 64, 272]
+foot = [32, 352, 64, 384]
+grade = { sat = 0.38, mul = [0.97, 0.97, 1.02], bright = 0.8, contrast = 0.92 }
 
 [things.stair]
 sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"

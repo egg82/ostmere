@@ -7,7 +7,7 @@ from ...engine.core.ids import CardId, StoreId
 from ..catalogue import Catalogue, CatalogueError, Sum
 from ..compile_effects import cards as cards_of
 from ..conditions import Cases, Fact
-from ..effect_sheets import Sheets, by_kind, effects_of, known
+from ..effect_sheets import Sheets, by_kind, effects_of, known, narrowed
 from ..effects import CardTarget, Effect, Meant, SceneTarget, Target
 from ..ids import BUILT, BeatId, EffectId, SumId
 from ..sum_index import Bad, Index
@@ -65,7 +65,7 @@ def _bared(e: Effect) -> Effect:
 def _effects(src: Source, sheets: Sheets) -> dict[EffectId, Effect]:
     """Rates, pays and costs. What a scene or an answer gives is a Move, so no gift is here to be given twice."""
     made = effects_of(sheets, src.when)
-    src.problems += made.problems
+    src.problems += made.problems + narrowed(sheets, src.when, made.effects)
     rates = {f"{at}/{r['id']}": at for at, r in src.rows["rates"]}
     out: dict[EffectId, Effect] = {}
     for name, e in made.effects.items():

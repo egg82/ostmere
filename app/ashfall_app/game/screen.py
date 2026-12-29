@@ -46,7 +46,7 @@ class StoreView:
     """The rows of the rate, adding up to it: each card on screen that is on it, then what they don't account for as one row
     with None (SC46)."""
     made_by: tuple[CardId, ...]
-    """The cards on screen that make it (SC40)."""
+    """The cards on screen that give it, trips left out (SC40, 1105)."""
     split: tuple[tuple[ConsumerId, int], ...]
     """Who shares it and each one's basis points, empty for a store that nothing shares."""
     fills_at: int | None
@@ -214,8 +214,8 @@ class View:
     """The player's first."""
     greyed_mixes: Mapping[MixId, tuple[CardId, CardId]]
     """Each that has stopped, with the job in it that is over and the one that took its place (SC43)."""
-    stop_lesson: bool = False
-    """Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43)."""
+    stop_lesson: MixId | None = None
+    """The mix that has stopped, while the page says what to do with one, as nobody has dealt with one yet (SC43)."""
     away_on: CardId | None = None
     """The job the player is out on. None: they are in town (SC86)."""
     finished_parts: frozenset[CardId] = frozenset()

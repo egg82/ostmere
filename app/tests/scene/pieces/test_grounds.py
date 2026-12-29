@@ -66,7 +66,7 @@ def test_the_wear_is_not_in_the_ground_and_laid_on_it_is_the_ground_as_it_was(mo
 
 def test_the_towns_ground_is_the_one_with_wear_to_come():
     assert {p for p, r in BOOK.items() if any(s.get("worn") for s in r.get("shapes", []))} == {"town"}
-    assert [s["of"] for s in BOOK["town"]["shapes"] if not s.get("worn")] == ["damp", "damp", "water", "water"]
+    assert [s["of"] for s in BOOK["town"]["shapes"] if not s.get("worn")] == ["earth", "earth", "brook", "brook"]
     assert all(s["scatter"] for s in BOOK["town"]["shapes"] if s.get("worn"))
 
 

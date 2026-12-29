@@ -36,7 +36,7 @@ open = { today = "day_three.daythree_made.bay" }
 steep = { today = "pieces.forms.roofs.bay" }
 
 [ground_frost]
-white = { today = "day_three.daythree_world.frost walls" }
+white = { today = "pieces.forms.frost.over_town" }
 
 [crack_glow]
 red = { today = "day_three.daythree_world.warm_glow 146" }

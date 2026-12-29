@@ -3390,11 +3390,8 @@ export interface components {
             opened: components["schemas"]["Opened"] | null;
             /** @description The job the player is out on, which the top of Tasks says (SC86). Null: they are in town. */
             away_on: components["schemas"]["Id"] | null;
-            /**
-             * Stop Lesson
-             * @description Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43).
-             */
-            stop_lesson: boolean;
+            /** @description The mix that has stopped, while the page says what to do with one, as nobody has dealt with one yet (SC43). */
+            stop_lesson: components["schemas"]["Id"] | null;
             /** Own Words */
             own_words: components["schemas"]["Word"][];
         };

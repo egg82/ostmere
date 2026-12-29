@@ -1610,7 +1610,7 @@
   ],
   "opened": null,
   "away_on": null,
-  "stop_lesson": false,
+  "stop_lesson": null,
   "own_words": [
    {
     "word": "next",
@@ -2185,6 +2185,10 @@
     "text": "Nothing left for: {card}. Your mix has nothing to do now."
    },
    {
+    "word": "job_over",
+    "text": "{card} is over, and what it took is back in your stores."
+   },
+   {
     "word": "away_home",
     "text": "{where}, home in {t}"
    },
@@ -2206,7 +2210,7 @@
    },
    {
     "word": "stopped_edit",
-    "text": "{card} is over, so your mix has stopped. Open Edit."
+    "text": "{card} is over, and {new} takes its place. Your mix {mix} has stopped. Open Edit."
    },
    {
     "word": "stopped_add",

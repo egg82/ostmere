@@ -3,16 +3,19 @@ import math
 from collections.abc import Iterable
 from fractions import Fraction
 
+from ....design.cards import ByParty
 from ....design.conditions import Atom, Fact
 from ....design.effects import CardTarget, Cause, PersonTarget
 from ....design.ids import PLAYER, EffectId
 from ....design.saying.words import digits
+from ....economy.cards import state_of
 from ....economy.limits.cellar import cap_at, cap_stands, full_at
 from ....economy.limits.floors import floor
 from ....economy.limits.pools import counted_by, pool_left
 from ....economy.loads.laying import price
 from ....economy.loads.lying import by_load, count_of, lies
 from ....economy.loop import Instant
+from ....economy.needs.cures import gives
 from ....economy.nights.post import leaving
 from ....economy.nights.raids import coming
 from ....economy.nights.weekly import on_order
@@ -204,7 +207,9 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     of = _by_row(d, shown, (*lines, *((source, by) for source, by in (*carts, *ordered) if by)))
     rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
     named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
-    makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
+    # what goes on, is brought or is paid; a party is a trip
+    makes = tuple(card.id for card in d.cards
+                  if not isinstance(card.doer, ByParty) and gives(card, store, d.facts.holds, state_of(economy, card.id).stage))
     if seg is None and not d.first_day:   # past the opening nobody has counted it (SC47)
         return StoreView(store, None, None, _limit(d, store), (), makes, (), None, None, new, rated=rated)
     seg = seg or Segment(economy.time, 0, 0, None)

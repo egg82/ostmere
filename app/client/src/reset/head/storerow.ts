@@ -1,5 +1,5 @@
 // One store (SC46). One that something changes is a row, and the whole row is one button; a still one is its name and its numbers, and no button
-// until it starts to move or has an answer that can still be changed (SC85).
+// until it starts to move, a job gives it, a rule names it (1107) or it has an answer that can still be changed (SC85).
 import { el, only, place, setText } from "../../ui/dom";
 import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
 import { Drains } from "./drains";
@@ -8,7 +8,7 @@ import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { rateOf, writeRate, type Store } from "./rates";
 import { changes, drawnOn, fullAt, wasteAt } from "./storeorder";
-import { Why } from "./storewhy";
+import { hasUnder, Why } from "./storewhy";
 
 const HOUR = 3600;
 
@@ -80,6 +80,7 @@ export class StoreRow {
     this.why.node.hidden = !this.open;
     this.changed.hidden = !this.open || this.decided.size === 0;
     if (this.open) this.why.draw(view, store, this.turned);
+    else this.why.shut();
   }
 
   /** Opens it, where there is something to open, on screen and with the keyboard on it. */
@@ -101,7 +102,7 @@ export class StoreRow {
     const moving = changes(view, store, ctx.now());
     this.decided = decidedRows(ctx, changeableOn(view, { store: store.store }), this.decided);
     only(this.changed, Array.from(this.decided.values(), (r) => r.node));
-    const pressed = (this.row ? store.now !== null : moving || this.open) || this.decided.size > 0;
+    const pressed = (this.row ? store.now !== null : moving || this.open || hasUnder(ctx, view, store)) || this.decided.size > 0;
     const name = [store.name, ...(isNew ? [" ", el("span", "news", ctx.word("new_entry"))] : [])];
     if (this.name.textContent !== name.map((n) => (typeof n === "string" ? n : n.textContent)).join("")) this.name.replaceChildren(...name);
     if (store.now) numbers(ctx, store, this.have);
@@ -113,6 +114,7 @@ export class StoreRow {
       this.drains.draw(view, store);
       this.button.remove();
       this.why.node.remove();
+      this.why.jobs.remove();
       this.changed.remove();
       return;
     }
@@ -122,7 +124,7 @@ export class StoreRow {
       this.button.classList.toggle("down", rateOf(store) < 0);
       place(this.button, [this.name, this.have]);
     }
-    place(this.node, [this.button, ...(store.drains.length > 0 ? [this.drains.node] : []), this.why.node, this.changed]);
+    place(this.node, [this.button, ...(store.drains.length > 0 ? [this.drains.node] : []), this.why.node, this.why.jobs, this.changed]);
     this.drains.draw(view, store);
     this.fold(view, store);
   }

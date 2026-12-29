@@ -17,8 +17,8 @@ const READ_MS = 4000;
 
 /** The first step for a stopped mix (SC43), or "" once it has been dealt with. */
 export function stopStep(ctx: ScreenContext, view: View): string {
-  const stopped = view.stop_lesson ? view.mixes.find((m) => m.retired)?.retired : null;
-  return stopped ? ctx.word("stopped_edit", { card: stopped.name }) : "";
+  const mix = view.mixes.find((m) => m.mix === view.stop_lesson);
+  return mix?.retired ? ctx.word("stopped_edit", { card: mix.retired.name, new: mix.retired.heir.name, mix: mix.name }) : "";
 }
 
 export class Strip {
