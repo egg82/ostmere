@@ -14,18 +14,13 @@ from draw import kit, parts as scenery
 from pieces import today
 from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
-    blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, speckle, trodden,
+    blown, cracked, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, trodden,
     wave)
 from pieces.forms.frost import FIRE, STONE, film, rime
 from pieces.forms.land import short_drying_wall
 from pieces.ops import CLEAR, mul, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
-
-
-def clean_ground_ring(_: Sequence[Image.Image]) -> States:
-    bare = [INKS["brownstone2"], INKS["brownstone3"]]
-    return {"patch": patch(56, 32, bare, 50, 3), "ring": patch(56, 32, bare, 120, 3, 0.55)}
 
 
 def _wetted(img: Image.Image) -> Image.Image:
@@ -68,24 +63,6 @@ def wet_wood(_: Sequence[Image.Image]) -> States:
             img.putpixel((x, max(y - 1, 0)), (*INKS["water"], 200))
         return img
     return loop("drips", drip)
-
-
-def wet_ground(_: Sequence[Image.Image]) -> States:
-    dark = [(28, 26, 30), (34, 32, 36)]
-    return {"patch": patch(72, 16, dark, 150, 6), "round_roof": patch(120, 40, dark, 140, 7, 0.6)}
-
-
-def fine_ash(_: Sequence[Image.Image]) -> States:
-    pale = [RAMPS["ash"][3], INKS["white"], RAMPS["ash"][2]]
-    film = patch(44, 26, pale, 200, 8)
-    hand = film.copy()
-    draw = ImageDraw.Draw(hand)
-    draw.ellipse((18, 11, 25, 18), fill=CLEAR)
-    for x, y, long in ((17, 7, 5), (20, 5, 7), (22, 5, 7), (25, 7, 5)):
-        draw.line((x, y, x, y + long), fill=CLEAR)
-    draw.line((26, 14, 29, 11), fill=CLEAR)
-    return {"dust": film, "hand": hand, "tile": speckle(32, 32, pale, 0.22, 200, 9),
-            "heap": dunes(18, 7, [(9, 9, 7)], RAMPS["ash"][:1] + RAMPS["ash"][2:] + (INKS["white"],), 0.8)}
 
 
 def straight_smoke(_: Sequence[Image.Image]) -> States:
@@ -264,6 +241,6 @@ def burning_stick(_: Sequence[Image.Image]) -> States:
 
 
 ALL: dict[str, Callable[[Sequence[Image.Image]], States]] = {f.__name__: f for f in (
-    clean_ground_ring, wet_wood, wet_ground, fine_ash, straight_smoke, clear_night_sky, frost_and_rime, crop_strip, meat_strips,
+    wet_wood, straight_smoke, clear_night_sky, frost_and_rime, crop_strip, meat_strips,
     night_road, drag_marks, ash_film, thin_smoke, fog_layers, steam, blown_ash, hot_pool, far_glows, scorch_mark, ground_crack,
     ashed_causeway, round_bare_patch, crusted_ash, red_line, ash_dunes, burning_stick)}
