@@ -521,7 +521,7 @@
 {"field": "of", "phrase": "road_lamps", "on": ["shown"], "kind": "place", "ids": ["game:road_lamps"]}
 {"field": "of", "phrase": "road_stretch", "kind": "card", "ids": ["iv-7/road_1", "iv-7/road_2", "iv-7/road_3"]}
 {"field": "of", "phrase": "road_way", "kind": "state", "ids": ["road_way"]}
-{"field": "of", "phrase": "road_way", "on": ["time"], "kind": "work", "ids": ["i-5/road_start", "i-6/road_robert", "i-6/road_mine", "i-7/road_end_robert", "i-7/road_end_mine", "ii-2/post_road", "ii-6/cut_bend"]}
+{"field": "of", "phrase": "road_way", "on": ["time"], "kind": "card", "ids": ["i-5/road_start", "i-6/road_robert", "i-6/road_mine", "i-7/road_end_robert", "i-7/road_end_mine", "ii-2/post_road", "ii-6/cut_bend"]}
 {"field": "of", "phrase": "robert", "kind": "person", "ids": ["robert"]}
 {"field": "of", "phrase": "roots", "kind": "store", "ids": ["roots"]}
 {"field": "of", "phrase": "row_case", "kind": "card", "ids": ["iv-5/row_case"]}

@@ -88,10 +88,9 @@ class Targets:
         crossing = kind == "crosses" and field == "for"
         if kind in ("crosses", "tag"):
             kind = "card"
-        cards = kind in ("card", "work")
-        if cards and not crossing:
+        if kind == "card" and not crossing:
             ids = tuple(dict.fromkeys(card for i in ids for card in (i, *self.also(i))))
-        return Reach(tuple(self.target("card" if cards else kind, i) for i in ids), kind=kind)
+        return Reach(tuple(self.target(kind, i) for i in ids), kind=kind)
 
     def also(self, card: str) -> tuple[str, ...]:
         """The cards that unpick this case (EN95)."""

@@ -14,7 +14,7 @@ from .parts.cart_load import CartLoad
 from .targets import Reach, Record, Targets, UnknownTarget, exact, names, top_of
 
 type Parse = Callable[[str], Condition]
-MEANT = {On.TIME: (Meant.BETWEEN, Meant.FLATS_AGAIN, Meant.LATE), On.SPEED: (Meant.LEARNING,)}
+MEANT = {On.TIME: (Meant.BETWEEN, Meant.FLATS_AGAIN, Meant.LATE, Meant.WORK), On.SPEED: (Meant.LEARNING,)}
 
 
 @dataclass(frozen=True)
@@ -124,12 +124,7 @@ class EffectCompiler:
         on, of = On(acts["on"]), str(acts["of"])
         op, per = Do(acts["op"]), Per.STANDING if acts.get("per") is None else Per(acts["per"])
         unit = None if acts.get("unit") is None else str(acts["unit"])
-        reach = self.targets.reach("of", of, at, on.value)
-        reaches, amount = reach.targets, self._amount(at, record)
-        if reach.kind == "work":
-            if on is not On.TIME or op is not Do.TIMES or not isinstance(amount, Fraction):
-                raise ValueError("a rate on the work that jobs want is `time`, `times` a number")
-            on, amount = On.SPEED, 1 / amount  # So many times the work, with the same hands, is that much less of their pace.
+        reaches = self.targets.reach("of", of, at, on.value).targets
         if not reaches and on is not On.SHOWN:
             raise ValueError(f"{of!r} reaches nothing")
         scope = self._word("scope", acts, at)
@@ -148,7 +143,7 @@ class EffectCompiler:
         person = None if acts.get("person") is None else self.targets.target("person", str(acts["person"]))
         if person and not (each.targets and all(isinstance(t, CardTarget) for t in each.targets) and per is Per.EACH):
             raise ValueError("`person` is only for what comes with a trip")
-        return Effect(EffectId(at), on, of, op, amount, per, acts.get("scope"), reaches, scope.targets,
+        return Effect(EffectId(at), on, of, op, self._amount(at, record), per, acts.get("scope"), reaches, scope.targets,
                       self._when(record, (scope, each)), each=each.targets if "for" in acts or per is not Per.EACH else reaches, days=_whole(record.get("days")),
                       upto=_upto(record.get("upto")), sized_hh=_maybe(record.get("sized_hh")), same_pace=bool(record.get("same_pace", False)),
                       cart_days=_maybe(record.get("cart_days")), unit=unit,
