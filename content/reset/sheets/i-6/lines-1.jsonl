@@ -217,7 +217,7 @@
 {"id": "btn_bench_long", "in": "card:o_bench=long", "seq": 1, "who": "telling", "when": "always", "text": "Make it long, for the road crew", "from": "new"}
 {"id": "card_bench_long", "in": "card:o_bench=long", "seq": 2, "who": "telling", "when": "always", "text": "It goes by the door, so they can all sit together.", "from": "new"}
 {"id": "btn_bench_no", "in": "card:o_bench=no", "seq": 1, "who": "telling", "when": "always", "text": "Say no", "from": "new"}
-{"id": "card_bench_no", "in": "card:o_bench=no", "seq": 2, "who": "telling", "when": "always", "text": "Robert makes it, and the road waits half a day.", "from": "new"}
+{"id": "card_bench_no", "in": "card:o_bench=no", "seq": 2, "who": "telling", "when": "always", "text": "Robert makes it, and road work goes 50% slower until he's done.", "from": "new"}
 {"id": "o_bench_low.1", "in": "o_bench=low", "seq": 1, "who": "lucy", "when": "always", "text": "Cut it to the height of Edward's knee, so he can get up again by himself. The plane is on my shelf.", "from": "new"}
 {"id": "o_bench_long.1", "in": "o_bench=long", "seq": 1, "who": "lucy", "when": "always", "text": "Use the whole trunk, then. Plane the top twice, so nobody gets splinters.", "from": "new"}
 {"id": "o_bench_no.1", "in": "o_bench=no", "seq": 1, "who": "lucy", "when": "always", "text": "Robert will do it in the morning, before he goes out to the road.", "from": "new"}

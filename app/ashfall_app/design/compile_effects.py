@@ -14,7 +14,7 @@ from .parts.cart_load import CartLoad
 from .targets import Reach, Record, Targets, UnknownTarget, exact, names, top_of
 
 type Parse = Callable[[str], Condition]
-MEANT = {On.TIME: (Meant.BETWEEN, Meant.FLATS_AGAIN, Meant.LATE), On.SPEED: (Meant.LEARNING,)}
+MEANT = {On.TIME: (Meant.BETWEEN, Meant.FLATS_AGAIN, Meant.LATE, Meant.WORK), On.SPEED: (Meant.LEARNING,)}
 
 
 @dataclass(frozen=True)

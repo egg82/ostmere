@@ -64,7 +64,6 @@
 {"field": "unit", "value": "lamp_nights", "what": "a count of lamp nights"}
 {"field": "unit", "value": "lamps", "what": "a count of lamps"}
 {"field": "unit", "value": "legs_guarded", "what": "a count of legs guarded"}
-{"field": "unit", "value": "lengths_per_eight", "what": "a count of lengths per eight"}
 {"field": "unit", "value": "levels", "what": "a count of levels"}
 {"field": "unit", "value": "loads", "what": "a count of loads"}
 {"field": "unit", "value": "loads_a_stay", "what": "a count of loads a stay"}
@@ -542,4 +541,5 @@
 {"field": "in", "value": "between", "what": "the days from one run to the next, not the hours of a run"}
 {"field": "in", "value": "flats_again", "what": "the days on the flats for one more job in the same stay"}
 {"field": "in", "value": "late", "what": "the hours a cart is late in fog or falling ash, not those of its trip"}
+{"field": "in", "value": "work", "what": "a time that is the work its jobs want, not time away"}
 {"field": "in", "value": "learning", "what": "how fast a skill's levels come, not how fast its work goes"}

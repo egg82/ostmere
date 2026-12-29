@@ -12,7 +12,7 @@
 {"id": "goal.501.12", "in": "goal", "seq": 501, "who": "telling", "when": "o_rack=yes & !seen:rack_night", "text": "Sit up by the smoking rack tonight and see who comes.", "from": "new"}
 {"id": "goal.501.13", "in": "goal", "seq": 501, "who": "telling", "when": "o_cart=yes & !seen:cart_fork", "text": "Walk out along the old road with John and fetch the handcart.", "from": "new"}
 {"id": "goal.501.14", "in": "goal", "seq": 501, "who": "telling", "when": "o_bench & !seen:bench_done & bench_by=player", "text": "Finish the bench, and give everybody a place to sit.", "from": "new"}
-{"id": "goal.501.15", "in": "goal", "seq": 501, "who": "telling", "when": "o_bench & !seen:bench_done", "text": "Keep the pot going while Robert makes the bench. The road waits until he's finished it.", "from": "new"}
+{"id": "goal.501.15", "in": "goal", "seq": 501, "who": "telling", "when": "o_bench & !seen:bench_done", "text": "Keep the pot going while Robert makes the bench. The road goes slower until he's done.", "from": "new"}
 {"id": "goal.501.16", "in": "goal", "seq": 501, "who": "telling", "when": "seen:B15 & !stage:warm_beds>=1", "text": "Put your hand on the beds again tonight, and stay down there until they hold their heat.", "from": "new"}
 {"id": "goal.501.17", "in": "goal", "seq": 501, "who": "telling", "when": "seen:rack_ask & !seen:T9 & !seen:rack_after", "text": "Keep twelve people fed, and find out where Lucy's missing meat is going.", "from": "new"}
 {"id": "goal.501.18", "in": "goal", "seq": 501, "who": "telling", "when": "!seen:T9", "text": "Keep twelve people fed. The roots near camp won't last, and more beds would help.", "from": "new"}
