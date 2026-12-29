@@ -28,15 +28,17 @@ export function hurtOf(ctx: ScreenContext, { hurts }: Pick<Wire["Party"], "hurts
   return said.length > 0 ? `${said.join(". ")}.` : null;
 }
 
-/** When somebody who is out is home, and unless it is `short` the job they are out on. Null: they aren't out, or nobody can say when. */
-function outOf(ctx: ScreenContext, view: View, person: string, short: boolean): string | null {
-  const job = view.cards.find((c) => (person === "player" ? c.card === view.away_on : c.out.some((p) => p.id === person)));
+/** When somebody who is out is home, and unless it is `short` the job they are out on; or the job at home that has the player's whole day,
+ *  and how long still. Null: neither, or nobody can say when. */
+function keptBy(ctx: ScreenContext, view: View, person: string, short: boolean): string | null {
+  const job = view.cards.find((c) => (person === "player" ? c.card === view.away_on || c.all_day : c.out.some((p) => p.id === person)));
   const home = job?.back_at ?? job?.ready_at ?? null;
   if (!job || home === null || home <= ctx.now()) return null;
   const t = lasting(home - ctx.now());
+  if (job.card !== view.away_on && job.all_day) return `${job.name}, ${ctx.word("ready_in", { t })}`;
   return short ? ctx.word("home_in", { t }) : ctx.word("away_home", { where: job.name, t });
 }
 
 /** Who can't go, each with why as it stands now, the same on a closed card as on an open one, but that a tile (`short`) names no job. */
 export const keptNow = (ctx: ScreenContext, view: View, got: Pick<Wire["Party"], "hurts" | "cannot_go">, short = false): Wire["Kept"][] =>
-  got.cannot_go.map((k) => ({ ...k, because: hurtOf(ctx, got, k.person) ?? outOf(ctx, view, k.person, short) ?? k.because }));
+  got.cannot_go.map((k) => ({ ...k, because: hurtOf(ctx, got, k.person) ?? keptBy(ctx, view, k.person, short) ?? k.because }));

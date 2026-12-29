@@ -227,7 +227,7 @@ def _done_times(d: Desk, card: CardId) -> tuple[Fraction, ...]:
 def _one_tap(town: Town, card: Card, why: tuple[Wait, ...]) -> CardTap | None:
     if not isinstance(card.doer, ByParty) or card.at_share:
         return CardTap.START if Wait.TAP in why or lent(town, card) else None
-    if order_of(town, card) is JobOrder.STANDS:
+    if (order := order_of(town, card)) is JobOrder.STANDS or order is None and lacking(town, card):
         return None
     if comes_off(town, card):
         return CardTap.STOP
