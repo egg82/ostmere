@@ -11,7 +11,7 @@ import { settingsPart } from "../party/settings";
 import type { Card } from "./facts";
 import type { Change } from "./looked";
 import { stagesPart } from "./opened/stages";
-import { takeBackPart } from "./takeback";
+import { takeBackPart } from "./opened/takeback";
 import { tapPart } from "./tap";
 import { whoPart } from "./who";
 

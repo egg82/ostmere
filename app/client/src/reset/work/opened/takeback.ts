@@ -1,8 +1,8 @@
 // Taking back an order of somebody else's job, in Next's own word (1128): only while the order stands, so before anything of it has begun.
-import { el, setText } from "../../ui/dom";
-import type { ScreenContext } from "../shell/screen";
-import { Doing } from "./doing";
-import type { Part } from "./parts";
+import { el, setText } from "../../../ui/dom";
+import type { ScreenContext } from "../../shell/screen";
+import { Doing } from "../doing";
+import type { Part } from "../parts";
 
 export function takeBackPart(ctx: ScreenContext): Part {
   const node = el("section", "card-start"), button = el("button", "quiet-button");
