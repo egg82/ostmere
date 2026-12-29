@@ -7,7 +7,7 @@ from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Atom, Fact, Join, Op
 from ...design.compile.checks_names import atoms
-from ...design.effects import CardTarget, CrewTarget, Do, Effect, Meant, Measured, On, Per, PlaceTarget, SkillTarget, StateTarget, StoreTarget
+from ...design.effects import CardTarget, CrewTarget, Do, Effect, Measured, On, Per, PlaceTarget, SkillTarget, StateTarget, StoreTarget
 from ...design.facts import KeptFacts
 from ...design.ids import WALK_ALONE, EffectId, PlaceId
 from ...design.until_change.same import Same
@@ -69,13 +69,6 @@ def of_the_skill(effect: Effect, cards: Iterable[Card]) -> Effect:
         return effect
     jobs = tuple(CardTarget(c.id) for c in cards if not c.lesson and any(case.value in skills for case in c.skill))
     return replace(effect, reaches=jobs, within=())
-
-
-def of_the_work(effect: Effect) -> Effect:
-    """So many times the work that jobs want is, with the same hands, that much less of their pace."""
-    if effect.meant is not Meant.WORK or effect.op is not Do.TIMES or not isinstance(effect.amount, Fraction):
-        return effect
-    return replace(effect, on=On.SPEED, amount=1 / effect.amount, meant=None)
 
 
 def paced_cards(effect: Effect) -> tuple[CardId, ...]:

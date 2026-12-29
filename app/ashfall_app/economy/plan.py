@@ -17,11 +17,11 @@ from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.kinds import AMOUNTS, CAPS, NIGHTS_OF_MEALS, NIGHTS_OF_WOOD, TURNS, a_night, an_hour_set, brought_home, by_lots, by_pace, by_store, by_the_day, fewer_fed, fires, frost_off, her_share_off, in_jars, is_gift, loaded, none_comes_back, of_the_post, of_the_work, of_the_skill, reached, shares_in, spoils
+from .limits.kinds import AMOUNTS, CAPS, NIGHTS_OF_MEALS, NIGHTS_OF_WOOD, TURNS, a_night, an_hour_set, brought_home, by_lots, by_pace, by_store, by_the_day, fewer_fed, fires, frost_off, her_share_off, in_jars, is_gift, loaded, none_comes_back, of_the_post, of_the_skill, reached, shares_in, spoils
 from .limits.later import FIRST_GOODS, LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
-from .skills.tops import lift_of
+from .skills.tops import lift_of, of_the_work
 from .stages import goes
 
 HOURS = {Per.HOUR: 1, Per.DAY: 24, Per.WEEK: 168, Per.NIGHT: 12}
