@@ -1,10 +1,11 @@
 """A job at home whose card's `when` stops holding, while the hands are on it or it is under way in Next, leaves both that second (ruling 1099).
-What its stage under way had paid comes back whole, past a store's room if it must (ruling 1103), and the work is lost. Whoever is out on a card finishes it."""
+What its stage under way had paid comes back whole, past a store's room if it must (ruling 1103), and so does what has gathered in its pile (1110), and the work is lost. Whoever is out on a card finishes it."""
 from dataclasses import replace
 
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId
 from ..cards import state_of
+from ..changes import unlaid
 from ..stages import finished
 from ..state import Day, Economy, QueuedRun, QueuedTap
 from ..stores import Town, amount_in, put
@@ -44,4 +45,5 @@ def _let_go(town: Town, day: Day, card: CardId) -> Economy:
     days = economy.days
     if day.tap == card:
         days = {**days, PLAYER: replace(day, tap=None, step=None, bars={c: n for c, n in day.bars.items() if c != card})}
-    return replace(economy, stores=stores, cards=cards, tallies=tallies, days=days, orders=replace(economy.orders, queue=queue))
+    out = replace(economy, stores=stores, cards=cards, tallies=tallies, days=days, orders=replace(economy.orders, queue=queue))
+    return unlaid(replace(town, economy=out), card) if card in cards and cards[card].pile else out

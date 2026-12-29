@@ -176,11 +176,11 @@ def hands_on(town: Town, card: Card) -> Economy:
 
 def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
     new = joined_late(replace(town, economy=_queued(town, queue, starts)), town.economy.orders.queue)
-    return _given_back(replace(town, economy=new), town.economy.orders.queue)
+    return given_back(replace(town, economy=new), town.economy.orders.queue)
 
 
-def _given_back(town: Town, was: tuple[Queued, ...]) -> Economy:
-    """A job that the player takes out of Next before it has begun gives its whole pile back (1103)."""
+def given_back(town: Town, was: tuple[Queued, ...]) -> Economy:
+    """A job that is out of Next before it has begun gives its whole pile back, whether the player took it out or it left by itself (1103, 1110)."""
     listed = {entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedTap)}
     out = {entry.card for entry in was if isinstance(entry, QueuedTap)} - listed
     out = {card for card in out if state_of(town.economy, card).pile and not under_way(state_of(town.economy, card))}

@@ -22,7 +22,7 @@ from ..state import Day, Economy, Queued, QueuedHours, QueuedMix, QueuedRun, Que
 from ..stores import Town
 from .by_share import lent
 from .claims import claim_of, going, step_to
-from .cut_in import begin, tap_it
+from .cut_in import begin, given_back, tap_it
 from ..needs import food_first
 from .days import credited, one_off, only
 from .heads import away, gone, mix_jobs, tappable
@@ -93,7 +93,7 @@ def _left(town: Town) -> Economy:
         n = queue.index(head)
         queue = (*queue[:n], *queue[n + 1:])
     free = untapped(economy) if now and (ended or _gone(town, now[1])) else economy
-    return replace(free, orders=replace(economy.orders, queue=queue), tallies={**free.tallies, **unstarted})
+    return given_back(replace(town, economy=replace(free, orders=replace(economy.orders, queue=queue), tallies={**free.tallies, **unstarted})), economy.orders.queue)
 
 
 def _unstarted(town: Town, entry: Queued) -> bool:
