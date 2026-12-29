@@ -2,15 +2,15 @@
 {"id": "cellar", "picture": "town", "at": [88, 147], "for": "the cellar under the ruin wall; CELLAR is the middle of its mouth", "holds": 1, "footprint": {"w": 42, "h": 40}, "box": [66, 130, 108, 170], "door": [76, 176], "during": "i-4 to after-the-ending"}
 {"id": "drying_wall", "picture": "town", "at": [108, 163], "for": "the drying wall and the roof over it", "holds": 2, "row": [20, 0], "footprint": {"w": 82, "h": 43}, "box": [108, 120, 190, 163], "during": "i-1 to ii-3"}
 {"id": "rack_roof", "picture": "town", "at": [86, 340], "for": "the same roof, carried on along the ruin wall when people sleep under it", "holds": 12, "row": [34, 0], "rows": {"of": 6, "step": [0, 52]}, "footprint": {"w": 148, "h": 47}, "box": [108, 120, 256, 167], "door": [114, 168], "during": "ii-4 to after-the-ending"}
-{"id": "larder", "picture": "town", "at": [86, 203], "for": "the larder; its floor spreads from FLOOR (140, 176)", "holds": 1, "footprint": {"w": 56, "h": 32}, "box": [86, 171, 142, 203], "door": [114, 206], "during": "i-1 to after-the-ending"}
+{"id": "larder", "picture": "town", "at": [86, 197], "for": "the larder; its floor spreads from FLOOR (140, 176)", "holds": 1, "footprint": {"w": 56, "h": 32}, "box": [86, 165, 142, 197], "door": [114, 200], "during": "i-1 to after-the-ending"}
 {"id": "dig", "picture": "town", "at": [40, 196], "for": "the dig beside the old ruin wall", "holds": 3, "row": [0, -14], "footprint": {"w": 60, "h": 30}, "box": [10, 196, 70, 226], "door": [74, 222], "during": "iii-9 to after-the-ending"}
 {"id": "dug_store", "picture": "town", "at": [76, 232], "for": "the dug store beside the cellar; the turnips lie in it", "holds": 2, "row": [16, 0], "footprint": {"w": 52, "h": 24}, "box": [76, 208, 128, 232], "door": [102, 236], "during": "larder_kind=dug & stage:dig_store>=1"}
-{"id": "smoking_rack", "picture": "town", "at": [133, 232], "for": "the smoking rack; the rail and the nets hang here too", "holds": 4, "row": [20, 0], "footprint": {"w": 72, "h": 36}, "box": [132, 234, 204, 270], "door": [142, 276], "during": "i-1 to after-the-ending"}
+{"id": "smoking_rack", "picture": "town", "at": [112, 298], "for": "the smoking rack; the rail and the nets hang here too", "holds": 4, "row": [20, 0], "footprint": {"w": 72, "h": 36}, "box": [76, 252, 148, 288], "door": [86, 294], "during": "i-1 to after-the-ending"}
 {"id": "edith_house", "picture": "town", "at": [60, 306], "for": "the small house past the end of the rack", "holds": 2, "row": [14, 0], "footprint": {"w": 64, "h": 44}, "box": [60, 262, 124, 306], "door": [92, 310], "during": "stage:reed_roof>=1"}
 {"id": "far_rack", "picture": "town", "at": [140, 318], "for": "the rough second rack", "holds": 3, "row": [20, 0], "footprint": {"w": 60, "h": 22}, "box": [140, 296, 200, 318], "door": [170, 322], "during": "ii-1 to ii-5"}
-{"id": "clay_hearth", "picture": "town", "at": [272, 222], "for": "the first fire and the clay hearth round it; also \"the fire outside the hall\"", "holds": 4, "row": [20, 0], "footprint": {"w": 90, "h": 68}, "box": [228, 182, 318, 250], "door": [236, 262], "during": "until stage:hearth>=1"}
+{"id": "clay_hearth", "picture": "town", "at": [266, 306], "for": "the first fire and the clay hearth round it; also \"the fire outside the hall\"", "holds": 4, "row": [20, 0], "footprint": {"w": 90, "h": 68}, "box": [228, 182, 318, 250], "door": [236, 262], "during": "until stage:hearth>=1"}
 {"id": "the_hearth", "picture": "town", "at": [228, 262], "for": "the Hearth, on the ground the clay hearth leaves", "holds": 8, "row": [12, 0], "footprint": {"w": 94, "h": 80}, "box": [228, 182, 322, 262], "door": [236, 270], "during": "stage:hearth>=1"}
-{"id": "warm_stone", "picture": "town", "at": [216, 254], "for": "the warm stone beside the fire", "holds": 2, "row": [0, 14], "footprint": {"w": 20, "h": 14}, "box": [206, 240, 226, 254], "door": [218, 262], "during": "i-1 to after-the-ending"}
+{"id": "warm_stone", "picture": "town", "at": [212, 268], "for": "the warm stone beside the fire", "holds": 2, "row": [0, 14], "footprint": {"w": 20, "h": 14}, "box": [206, 240, 226, 254], "door": [218, 262], "during": "i-1 to after-the-ending"}
 {"id": "gate", "picture": "town", "at": [291, 149], "for": "the gate in the gap side; its posts at x 270 and 312", "holds": 1, "footprint": {"w": 42, "h": 29}, "box": [270, 120, 312, 149], "during": "i-3 to after-the-ending"}
 {"id": "woodstack", "picture": "town", "at": [323, 150], "for": "the low stack of day two, only for a player who built it", "holds": 3, "row": [18, 0], "footprint": {"w": 90, "h": 42}, "box": [323, 108, 413, 150], "door": [368, 154], "during": "the player built the woodstack on day two"}
 {"id": "hut", "picture": "town", "at": [428, 167], "for": "Thomasina's hut", "holds": 4, "row": [10, 0], "footprint": {"w": 64, "h": 54}, "box": [420, 113, 484, 167], "door": [446, 170], "closed": true, "during": "i-4 to after-the-ending"}
@@ -18,7 +18,7 @@
 {"id": "watch_fire", "picture": "town", "at": [573, 192], "for": "the watch fire", "holds": 2, "row": [32, 3], "footprint": {"w": 60, "h": 55}, "box": [542, 164, 602, 219], "during": "i-1 to ii-7"}
 {"id": "hall", "picture": "town", "at": [632, 222], "for": "the hall; up, down and up again on one footprint", "holds": 6, "row": [12, 0], "footprint": {"w": 128, "h": 84}, "box": [632, 138, 760, 222], "door": [672, 226], "during": "i-5 to after-the-ending"}
 {"id": "tally_board", "picture": "town", "at": [352, 292], "for": "the tally board, on Lucy's side of the hearth", "holds": 1, "footprint": {"w": 56, "h": 38}, "box": [324, 254, 380, 292], "door": [352, 298], "during": "i-4 to after-the-ending"}
-{"id": "shelter", "picture": "town", "at": [493, 288], "for": "Lucy's shelter", "holds": 1, "footprint": {"w": 68, "h": 42}, "box": [465, 262, 533, 304], "during": "i-1 to i-6"}
+{"id": "shelter", "picture": "town", "at": [432, 346], "for": "Lucy's shelter", "holds": 1, "footprint": {"w": 68, "h": 42}, "box": [398, 308, 466, 350], "during": "i-1 to i-6"}
 {"id": "wood_store", "picture": "town", "at": [570, 296], "for": "the wood store, or woodshed", "holds": 4, "row": [16, 0], "footprint": {"w": 72, "h": 64}, "box": [566, 276, 638, 340], "door": [602, 344], "during": "stage:hall>=1"}
 {"id": "beds", "picture": "town", "at": [655, 352], "for": "the beds by the stream; TURNED is the top left", "holds": 5, "row": [28, 0], "rows": {"of": 4, "step": [0, -44]}, "footprint": {"w": 76, "h": 42}, "box": [628, 348, 704, 390], "door": [636, 396], "during": "i-2 to after-the-ending"}
 {"id": "beds_more", "picture": "town", "at": [712, 412], "for": "the later beds, beyond the old rows", "holds": 2, "row": [16, 0], "footprint": {"w": 50, "h": 64}, "box": [712, 348, 762, 412], "door": [737, 418], "during": "i-6 to after-the-ending"}
@@ -47,10 +47,10 @@
 {"id": "walters_floor", "picture": "town", "at": [694, 640], "for": "the boards by the warm stream", "holds": 4, "row": [14, 0], "footprint": {"w": 66, "h": 40}, "box": [694, 600, 760, 640], "door": [704, 646], "during": "want_way_edith!=hall"}
 {"id": "clamp_yard", "picture": "town", "at": [694, 706], "for": "the clamp yard", "holds": 2, "row": [18, 0], "footprint": {"w": 66, "h": 46}, "box": [694, 660, 760, 706], "door": [727, 712], "during": "after-the-ending"}
 {"id": "wash_house", "picture": "town", "at": [780, 620], "for": "the wash-house, on the stream", "holds": 3, "row": [16, 0], "footprint": {"w": 70, "h": 60}, "box": [780, 560, 850, 620], "door": [815, 626], "during": "want_way_catherine"}
-{"id": "by_fire", "picture": "town", "at": [206, 235], "for": "BY_FIRE of I-1 and I-2: kneeling at the left of the fire, by the warm stone", "holds": 1, "during": "i-1 to v-5"}
-{"id": "at_the_fire", "picture": "town", "at": [214, 274], "for": "AT_THE_FIRE", "holds": 1, "during": "i-1"}
-{"id": "hearth_near", "picture": "town", "at": [262, 311], "for": "the near side of the hearth", "holds": 2, "row": [32, 0], "during": "i-4 to v-5"}
-{"id": "fire_far", "picture": "town", "at": [272, 174], "for": "the far side of the fire, N1_FAR", "holds": 2, "row": [24, 0], "during": "i-1 to v-5"}
+{"id": "by_fire", "picture": "town", "at": [196, 236], "for": "BY_FIRE of I-1 and I-2: kneeling at the left of the fire, by the warm stone", "holds": 1, "during": "i-1 to v-5"}
+{"id": "at_the_fire", "picture": "town", "at": [222, 284], "for": "AT_THE_FIRE", "holds": 1, "during": "i-1"}
+{"id": "hearth_near", "picture": "town", "at": [282, 322], "for": "the near side of the hearth", "holds": 2, "row": [32, 0], "during": "i-4 to v-5"}
+{"id": "fire_far", "picture": "town", "at": [278, 174], "for": "the far side of the fire, N1_FAR", "holds": 2, "row": [24, 0], "during": "i-1 to v-5"}
 {"id": "fire_left_front", "picture": "town", "at": [227, 309], "for": "N3_BY_FIRE", "holds": 1, "during": "i-2 to after-the-ending"}
 {"id": "fire_right_front", "picture": "town", "at": [320, 282], "for": "N4_BY_FIRE, the short stool", "holds": 1, "during": "i-2 to after-the-ending"}
 {"id": "edge_of_light", "picture": "town", "at": [230, 280], "for": "EDGE_OF_LIGHT", "holds": 1, "during": "i-1 to i-6"}
@@ -80,7 +80,7 @@
 {"id": "lean_to", "picture": "town", "at": [38, 242], "for": "the lean-to, in the open below the ruin's roof, and whoever lies in it", "holds": 1, "footprint": {"w": 68, "h": 50}, "box": [4, 196, 72, 246], "during": "i-0 to i-7"}
 {"id": "lies", "picture": "town", "at": [108, 158], "for": "LIES, the sick bed by the ruin wall", "holds": 1, "during": "i-4"}
 {"id": "ruin_wall_foot", "picture": "town", "at": [150, 216], "for": "the warm ground in front of the ruin wall", "holds": 3, "row": [20, 0], "during": "i-4 to i-5"}
-{"id": "pegged", "picture": "town", "at": [141, 275], "for": "PEGGED, the hide", "holds": 1, "during": "i-2 to i-4"}
+{"id": "pegged", "picture": "town", "at": [176, 286], "for": "PEGGED, the hide", "holds": 1, "during": "i-2 to i-4"}
 {"id": "beds_stone", "picture": "town", "at": [206, 290], "for": "the beds by the warm stone", "holds": 2, "row": [14, 0], "during": "mary_digs=stone"}
 {"id": "snares", "picture": "town", "at": [694, 430], "for": "the near snares, moved off the beds, downstream", "holds": 2, "row": [-14, 0], "during": "i-3 to after-the-ending"}
 {"id": "melt", "picture": "town", "at": [890, 330], "for": "the melt, past the stream wall", "holds": 4, "row": [16, 0], "during": "i-5 to after-the-ending"}
@@ -218,25 +218,25 @@
 {"id": "work", "picture": null, "at": null, "for": "no place of its own", "holds": 0}
 {"id": "none", "picture": null, "at": null, "for": "no place of its own", "holds": 0}
 {"id": "stool", "picture": "town", "at": [331, 248], "for": "the player's first stool, at the right of the fire", "holds": 0, "footprint": {"w": 18, "h": 18}, "box": [331, 230, 349, 248], "during": "i-0 to i-1"}
-{"id": "seat", "picture": "town", "at": [358, 259], "for": "SEAT: whoever sits on that stool, their feet", "holds": 1, "during": "i-0 to i-1"}
+{"id": "seat", "picture": "town", "at": [358, 262], "for": "SEAT: whoever sits on that stool, their feet", "holds": 1, "during": "i-0 to i-1"}
 {"id": "roof_corner", "picture": "town", "at": [56, 152], "for": "LIE: on the ground under the ruin's roof, against the wall, before there is a lean-to", "holds": 1, "during": "i-0"}
 {"id": "damp_heap", "picture": "town", "at": [195, 173], "for": "the damp wood, by the end of the drying wall", "holds": 0, "footprint": {"w": 39, "h": 36}, "box": [195, 137, 234, 173], "during": "i-0"}
 {"id": "dry_stack", "picture": "town", "at": [4, 151], "for": "the dry wood, under the ruin's roof", "holds": 0, "footprint": {"w": 38, "h": 26}, "box": [4, 125, 42, 151], "during": "i-0"}
 {"id": "stone_pile", "picture": "town", "at": [346, 212], "for": "the stones brought in", "holds": 0, "footprint": {"w": 45, "h": 31}, "box": [346, 181, 391, 212], "during": "i-0"}
 {"id": "fireback", "picture": "town", "at": [230, 190], "for": "the stones stacked behind the first fire", "holds": 0, "footprint": {"w": 88, "h": 34}, "box": [230, 156, 318, 190], "during": "i-0 to i-1"}
-{"id": "birch", "picture": "town", "at": [368, 210], "for": "the birch trunk on the ground and its stump", "holds": 0, "footprint": {"w": 90, "h": 26}, "box": [368, 184, 458, 210], "during": "i-0 to i-3"}
-{"id": "first_snares", "picture": "town", "at": [429, 286], "for": "the three snares, by the birch", "holds": 0, "footprint": {"w": 46, "h": 70}, "box": [429, 216, 475, 286], "during": "i-0 to i-2"}
+{"id": "birch", "picture": "town", "at": [389, 206], "for": "the birch trunk on the ground and its stump", "holds": 0, "footprint": {"w": 90, "h": 26}, "box": [389, 180, 479, 206], "during": "i-0 to i-3"}
+{"id": "first_snares", "picture": "town", "at": [433, 284], "for": "the three snares, by the birch", "holds": 0, "footprint": {"w": 46, "h": 70}, "box": [433, 214, 479, 284], "during": "i-0 to i-2"}
 {"id": "ridge_light", "picture": "town", "at": [291, 124], "for": "the light far off on the ridge, seen through the gap in the wall", "holds": 0, "during": "i-0"}
-{"id": "rack_strips", "picture": "town", "at": [132, 270], "for": "the smoking rack with the strips on its pole", "holds": 0, "footprint": {"w": 72, "h": 38}, "box": [132, 232, 204, 270], "during": "i-0 to i-1"}
+{"id": "rack_strips", "picture": "town", "at": [76, 288], "for": "the smoking rack with the strips on its pole", "holds": 0, "footprint": {"w": 72, "h": 38}, "box": [76, 250, 148, 288], "during": "i-0 to i-1"}
 {"id": "first_prints", "picture": "town", "at": [148, 196], "for": "one line of prints, from the gap to the larder", "holds": 0, "footprint": {"w": 156, "h": 56}, "box": [148, 140, 304, 196], "during": "i-0"}
 {"id": "gap_heap", "picture": "town", "at": [261, 171], "for": "GAP: where the player comes in through the wall's gap with wood, at the heap", "holds": 1, "during": "i-0"}
 {"id": "wall_rest", "picture": "town", "at": [91, 162], "for": "WALL_REST: the player sat against the ruin's wall to rest", "holds": 1, "during": "i-0"}
 {"id": "cleared_spot", "picture": "town", "at": [282, 246], "for": "where the player kneels to clear the ground for the fire", "holds": 1, "during": "i-0"}
 {"id": "lookout", "picture": "town", "at": [306, 157], "for": "LOOKOUT: stood in the gap with the back to the camp, facing the ridge", "holds": 1, "during": "i-0"}
-{"id": "snare_run", "picture": "town", "at": [424, 246], "for": "where the player crouches at the first snare's run", "holds": 1, "during": "i-0"}
+{"id": "snare_run", "picture": "town", "at": [428, 244], "for": "where the player crouches at the first snare's run", "holds": 1, "during": "i-0"}
 {"id": "lean_to_work", "picture": "town", "at": [78, 256], "for": "where the player stands to build the lean-to", "holds": 1, "during": "i-0"}
-{"id": "larder_work", "picture": "town", "at": [158, 210], "for": "where the player stands to build the larder", "holds": 1, "during": "i-0"}
-{"id": "rack_work", "picture": "town", "at": [192, 283], "for": "where the player stands to build the smoking rack", "holds": 1, "during": "i-0"}
+{"id": "larder_work", "picture": "town", "at": [158, 204], "for": "where the player stands to build the larder", "holds": 1, "during": "i-0"}
+{"id": "rack_work", "picture": "town", "at": [136, 301], "for": "where the player stands to build the smoking rack", "holds": 1, "during": "i-0"}
 {"id": "stool_giving", "picture": "town", "at": [398, 265], "for": "GIVING: stood off the stool, at its right, facing it", "holds": 1, "during": "i-0"}
-{"id": "shelter_work", "picture": "town", "at": [525, 350], "for": "where the player stands to build the shelter", "holds": 1, "during": "i-0"}
+{"id": "shelter_work", "picture": "town", "at": [478, 352], "for": "where the player stands to build the shelter", "holds": 1, "during": "i-0"}
 {"id": "woodstack_work", "picture": "town", "at": [400, 162], "for": "where the player stands to build the woodstack", "holds": 1, "during": "i-0"}
