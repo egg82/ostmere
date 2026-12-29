@@ -32,8 +32,10 @@ laid = { today = "pieces.forms.camp.watch_fire laid" }
 lit = { today = "pieces.forms.camp.watch_fire lit" }
 
 [pole_bay]
-open = { today = "day_three.daythree_made.bay" }
-steep = { today = "pieces.forms.roofs.bay" }
+open = { today = "pieces.forms.shelters.bay front low" }
+open_back = { today = "pieces.forms.shelters.bay back low" }
+steep = { today = "pieces.forms.shelters.bay front steep" }
+steep_back = { today = "pieces.forms.shelters.bay back steep" }
 
 [ground_frost]
 white = { today = "pieces.forms.frost.over_town" }
@@ -87,8 +89,10 @@ stones = { today = "day_one.dayone_pieces.fireback" }
 stands = { today = "day_one.dayone_pieces.stump" }
 
 [opened_lean_to]
-built = { today = "day_one.dayone_pieces.lean_to" }
-steep = { today = "pieces.forms.roofs.lean_to" }
+built = { today = "pieces.forms.shelters.lean_to front low" }
+built_back = { today = "pieces.forms.shelters.lean_to back low" }
+steep = { today = "pieces.forms.shelters.lean_to front steep" }
+steep_back = { today = "pieces.forms.shelters.lean_to back steep" }
 
 [opened_larder]
 built = { today = "day_one.dayone_pieces.larder" }
@@ -97,8 +101,10 @@ built = { today = "day_one.dayone_pieces.larder" }
 poles = { today = "day_one.dayone_pieces.smoke_rack" }
 
 [opened_shelter]
-built = { today = "day_one.dayone_pieces.shelter" }
-steep = { today = "pieces.forms.roofs.shelter" }
+built = { today = "pieces.forms.shelters.shelter front low" }
+built_back = { today = "pieces.forms.shelters.shelter back low" }
+steep = { today = "pieces.forms.shelters.shelter front steep" }
+steep_back = { today = "pieces.forms.shelters.shelter back steep" }
 
 [opened_woodstack]
 built = { today = "day_one.dayone_pieces.woodstack" }

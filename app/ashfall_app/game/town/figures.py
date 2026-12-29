@@ -74,9 +74,9 @@ def states_of(rows: Sequence[Screen]) -> States:
 
 
 def each(value: object) -> tuple[object, ...]:
-    """A list of words is one for each piece. A word, or a list of cases, is for the one piece."""
+    """A list of words, or of lists of cases, is one for each piece. A word, or a list of cases, is for the one piece."""
     several = listed(value)
-    return several if several and all(isinstance(s, str) for s in several) else (value,)
+    return several if several and all(isinstance(s, (str, tuple)) for s in several) else (value,)
 
 
 def feet_of(rows: Sequence[Screen]) -> dict[str, tuple[int, int]]:
