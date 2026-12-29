@@ -96,6 +96,8 @@ def recipe_problems(piece: str, recipe: build.Recipe, n_parts: int, drawn: bool,
             other, _, state = first[0].rpartition(".")
             if first[0] in SHAPES:
                 layer(" ".join(first), lambda _: Image.new("RGBA", (1, 1)))
+            elif first[0] == "made":
+                out += [] if len(first) == 2 else [f"{piece}/{name}: made wants one name"]
             elif first[0].isdigit():
                 out += [] if 1 <= int(first[0]) <= n_parts else [f"{piece}/{name}: no part {first[0]}"]
             elif other:
@@ -131,6 +133,7 @@ def test_planted_faults_in_a_recipe_are_caught():
     assert recipe_problems("p", {"s": {"today": "draw.parts.stool | draw.parts.nosuch 1"}}, 0, False, {}) == [
         "p/s: today's code has no draw.parts.nosuch"]
     assert recipe_problems("p", {"s": "t", "t": "q.r"}, 0, False, {}) == ["p/s: t is not an earlier state", "p/t: no state q.r"]
+    assert recipe_problems("p", {"s": "made wolf", "t": "made | flip"}, 0, False, {}) == ["p/t: made wants one name"]
     with pytest.raises(TypeError):
         recipe_problems("p", {"s": "1 | size 4"}, 1, False, {})
     with pytest.raises(ValueError, match="nosuch"):
