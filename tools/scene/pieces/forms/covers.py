@@ -6,11 +6,12 @@ import math
 import random
 from collections.abc import Callable
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 from draw import kit
+from grounds import build, lay
 from pieces.forms.drawn import loop, over, painted, silhouettes, wave
-from pieces.ops import CLEAR
+from pieces.ops import CLEAR, halve
 from pieces.palette import RAMPS
 from pieces.recipe import States
 
@@ -19,6 +20,8 @@ GAP, FIRE = (130, 86), (136, 111)
 """Today's GAP and FIRE (tools/scene/draw/place.py)."""
 PALE = (176, 184, 194)
 """Today's fog (tools/scene/day_one/dayone_world.py)."""
+SKY = 46
+"""How many rows of the town are sky, down to the hills."""
 THICK, THIN = (22, 34, 46, 58, 70, 84), (12, 20, 28, 36)
 Weight = Callable[[int, int], float]
 
@@ -88,10 +91,20 @@ def blown_cover() -> States:
     return loop("camp_blown", frame)
 
 
+def _open_sky() -> Callable[[int, int], bool]:
+    """Where the ground `town` shows bare sky: down to SKY, a pixel that is no other colour than most of its row."""
+    band = halve(lay.lay(build.sizes()["town"], build.recipes()["town"])).convert("RGBA").crop((0, 0, TOWN[0], SKY))
+    px = band.load()
+    assert px is not None
+    rows = [ImageStat.Stat(band.crop((0, y, band.width, y + 1))).median for y in range(SKY)]
+    return lambda x, y: y < SKY and sum(abs(a - b) for a, b in zip(kit.rgba(px, x, y), rows[y], strict=True)) < 14
+
+
 def star_cover() -> States:
-    """The stars alone, over the whole town."""
-    rng, (w, h) = random.Random(5), TOWN
-    stars = {(rng.randrange(w), rng.randrange(h)): (rng.random(), i) for i in range(150)}
+    """The stars alone, in the sky of the town, fewer the lower they are."""
+    rng, (w, h), bare = random.Random(5), TOWN, _open_sky()
+    spots = [(rng.randrange(w), int(SKY * rng.random() ** 1.4)) for _ in range(110)]
+    stars = {at: (rng.random(), i) for i, at in enumerate(spots) if bare(*at)}
 
     def frame(t: float) -> Image.Image:
         def dot(x: int, y: int) -> tuple[tuple[int, int, int], int] | None:
