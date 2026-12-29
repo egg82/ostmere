@@ -17,6 +17,7 @@ from ...economy.limits.floors import spare
 from ...economy.loads.laying import free, short, taken
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import idle_need, unfelt
+from ...economy.placing.party_waits import waits_home
 from ...economy.stages import counts_taps, held_word, runs_by_tap, takes_hands
 from ...economy.state import QueuedMix, Trip
 from ...economy.stores import Town, amount_in
@@ -83,6 +84,11 @@ def _cant_go(now: parties.Party) -> Refusal | None:
     if now.missing:
         return Refusal(WHY[now.missing[0].why], people=tuple((c.person, keeps(c)) for c in now.missing))
     return None if now.goes else Refusal(Why.PARTY_SIZE)
+
+
+def once_home(town: Town, card: Card, got: Picked) -> bool:
+    """The player alone keeps it, and is out: named now, the party leaves as they come home (1130)."""
+    return bool(got.now.missing) and all(c.person == PLAYER and c.why is parties.Why.BUSY for c in got.now.missing) and waits_home(town, card)
 
 
 def out_on(town: Town, who: PersonId) -> CardId | None:

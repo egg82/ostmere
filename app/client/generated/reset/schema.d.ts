@@ -1418,10 +1418,10 @@ export interface components {
         Id: string;
         /**
          * JobOrder
-         * @description Where the player's order of a job stands that they have no hand in.
+         * @description Where the player's order of a job stands that they have no hand in, or of a party that can't leave before they are home.
          * @enum {string}
          */
-        JobOrder: "open" | "stands";
+        JobOrder: "open" | "pick" | "stands";
         /**
          * JobPart
          * @description A job that has a part of somebody's day.

@@ -1,5 +1,5 @@
 // How long a hurt keeps somebody from a card (SC27): up from bed, and then the days until they can work a full one.
-import { span } from "../shell/clock";
+import { lasting, span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Wire } from "../../api/reset";
 
@@ -28,6 +28,13 @@ export function hurtOf(ctx: ScreenContext, { hurts }: Pick<Wire["Party"], "hurts
   return said.length > 0 ? `${said.join(". ")}.` : null;
 }
 
+/** The job somebody is out on and when they are home. Null: they aren't out, or nobody can say when. */
+function outOf(ctx: ScreenContext, view: View, person: string): string | null {
+  const job = view.cards.find((c) => (person === "player" ? c.card === view.away_on : c.out.some((p) => p.id === person)));
+  const home = job?.back_at ?? job?.ready_at ?? null;
+  return job && home !== null && home > ctx.now() ? ctx.word("away_home", { where: job.name, t: lasting(home - ctx.now()) }) : null;
+}
+
 /** Who can't go, each with why as it stands now, the same on a closed card as on an open one. */
-export const keptNow = (ctx: ScreenContext, got: Pick<Wire["Party"], "hurts" | "cannot_go">): Wire["Kept"][] =>
-  got.cannot_go.map((k) => ({ ...k, because: hurtOf(ctx, got, k.person) ?? k.because }));
+export const keptNow = (ctx: ScreenContext, view: View, got: Pick<Wire["Party"], "hurts" | "cannot_go">): Wire["Kept"][] =>
+  got.cannot_go.map((k) => ({ ...k, because: hurtOf(ctx, got, k.person) ?? outOf(ctx, view, k.person) ?? k.because }));
