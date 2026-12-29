@@ -48,4 +48,4 @@ def test_out_of_next_all_of_it_goes_back() -> None:
     lies, there = pile(loop.economy, "well"), amount_in(loop.economy, STONE)
     rest: tuple[Queued, ...] = (QueuedTap(PIT),)
     after = queued(loop.now().town, rest, False)
-    assert lies and not after.cards[WELL].pile and amount_in(after, STONE) == there + units(lies)
+    assert lies and not after.cards[WELL].pile and amount_in(after, STONE) == there + units(1) * lies
