@@ -2,7 +2,7 @@
 from ...design.cards import ByParty, Card
 from ...design.ids import PLAYER, PersonId
 from ..cards import Wait, state_of, waits
-from ..cardlife.parties import Cant, Why, needs_player, party_now, why_not
+from ..cardlife.parties import Cant, Why, busy_with, needs_player, party_now, why_not
 from ..cardlife.places import one_or_the_player, places_of
 from ..stores import Town
 
@@ -10,9 +10,8 @@ COMES_BACK = frozenset({Why.BUSY, Why.HURT})
 
 
 def waits_home(town: Town, card: Card) -> bool:
-    """It can't go without the player, whom another job has."""
-    cant = why_not(town, card, PLAYER)
-    return cant is not None and cant.why is Why.BUSY and needs_player(town, card)
+    """It can't go without the player, who is out on another job. A day at home that a job has whole is no trip."""
+    return busy_with(town.economy, town.plan.catalogue, PLAYER) is not None and needs_player(town, card)
 
 
 def ordered(town: Town, card: Card) -> bool:
