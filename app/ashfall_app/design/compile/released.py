@@ -9,9 +9,10 @@ from typing import Any
 from ...engine.core.ids import CardId, OfferId
 from ..catalogue import Catalogue
 from ..conditions import Join, Not
-from ..ids import StretchId
+from ..ids import BUILT, StateId, StretchId, SumId
 from ..parse import parse
 from ..records import Line, Slot, Stretch
+from .named import named
 from .source import Json
 
 
@@ -21,6 +22,11 @@ type Row = Mapping[str, Any]
 LATE = frozenset({Slot.CHATTER, Slot.JOURNAL, Slot.NAG, Slot.SCREEN})
 """The slots whose lines wait for whoever hasn't heard them. A goal, a return and a raid speak of now."""
 NEW = {"beats": "beat", "offers": "question", "play": "card", "lines": "line"}
+
+
+BY_NAMING = frozenset(("store", "person", "crew", "bill", "place"))
+"""An id of no stretch of one of these kinds is released only once something of a released stretch names it. Every skill
+is: the hand-over writes into a town's save each skill it had before."""
 
 
 def place(line: Line) -> str:
@@ -89,6 +95,25 @@ def ids(made: Catalogue) -> Mapping[str, StretchId]:
     return out
 
 
+def _reached(made: Catalogue, upto: frozenset[StretchId]) -> frozenset[str]:
+    """What the records of the stretches `upto` name, as `<kind>/<name>`. With them go those of no stretch that a town has
+    from its first day: the states the game gives (EN14) and the needs."""
+    of = ids(made)
+    records: list[object] = [made.needs, made.opens, made.town_needs]
+    records += [s for s in made.states.values() if s.stretch in upto or not s.stretch]
+    records += [s for s in made.stretches if s.id in upto]
+    for group in (made.beats.values(), made.questions.values(), made.cards.values(), made.crews, made.screens, made.carried,
+                  *made.lines.values()):
+        records += [r for r in group if r.stretch in upto]
+    records += [e for name, e in made.effects.items() if of[f"effect/{name}"] in upto]
+    walked = set[tuple[int, object]]()
+    found = {one for record in records for one in named(record, walked=walked)}
+    found |= {one for kind, name in found if kind == "sum" and name != BUILT for one in named(made.sums[SumId(name)])}
+    found |= {(kind, value) for who, state in found if who == "who"
+              for value in made.states[StateId(state)].values for kind in ("person", "crew")}
+    return frozenset(f"{kind}/{name}" for kind, name in found)
+
+
 def read_released(text: str) -> dict[str, Row]:
     """content/reset/released.jsonl, by id: `{"id": "<kind>/<name>"}` for each id a release had. None is ever taken out: what
     is not wanted any more has `"when": "!always"`."""
@@ -96,13 +121,15 @@ def read_released(text: str) -> dict[str, Row]:
 
 
 def added(text: str, made: Catalogue, last: StretchId) -> str:
-    """`text` with each id of `made` it lacks, of a stretch up to `last` or of none. A later stretch is still closed and may
-    change. Nothing is dropped, and the rows are in the order of their ids."""
+    """`text` with each id of `made` it lacks, of a stretch up to `last`, or of none and in `_reached`. A later stretch is still
+    closed and may change. Nothing is dropped, and the rows are in the order of their ids."""
     order = {s.id: s.order for s in made.stretches}
     rows = read_released(text)
     marks = _marks(made)
+    upto = frozenset(i for i, at in order.items() if at <= order[last])
+    reached = _reached(made, upto)
     for name, stretch in ids(made).items():
-        if not stretch or order[stretch] <= order[last]:
+        if stretch in upto if stretch else name.partition("/")[0] not in BY_NAMING or name in reached:
             rows.setdefault(name, {"id": name, **marks.get(name, {})})
     return "".join(json.dumps(rows[name], ensure_ascii=False) + "\n" for name in sorted(rows))
 

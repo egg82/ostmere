@@ -2,6 +2,7 @@
 import json
 from collections.abc import Callable
 from dataclasses import replace
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -10,10 +11,10 @@ from tests.design.design_sheets import SHEETS, compiled, files
 from ashfall_app.design.catalogue import Catalogue, CatalogueError
 from ashfall_app.design.compile import released
 from ashfall_app.design.compile.build import compile_sheets
-from ashfall_app.design.conditions import ALWAYS, Join, Not
+from ashfall_app.design.conditions import ALWAYS, Case, Join, Not
 from ashfall_app.design.ids import BeatId, StretchId
 from ashfall_app.design.records import Slot
-from ashfall_app.engine.core.ids import CardId, OfferId
+from ashfall_app.engine.core.ids import CardId, OfferId, StoreId
 from tools import release_ids
 
 pytestmark = pytest.mark.usefixtures("made")
@@ -56,13 +57,17 @@ def _moved_line(made: Catalogue) -> tuple[Catalogue, str]:
     return replace(made, lines={**made.lines, where: (replace(line, seq=line.seq + 1000), *group[1:])}), f"seq/{line.id}={line.seq}"
 
 
+@pytest.fixture(scope="module")
+def whole(made: Catalogue) -> dict[str, released.Row]:
+    return released.read_released(released.added("", made, EVERY))
+
+
 @pytest.mark.parametrize("lose", [_without_card, _without_value, _without_skill, _without_place, _without_outcome, _moved_line],
                          ids=lambda f: f.__name__)
-def test_what_a_release_had_may_not_go(lose: Callable[[Catalogue], tuple[Catalogue, str]]) -> None:
-    held = released.read_released(released.added("", compiled(), EVERY))
-    assert not list(released.kept(compiled(), held))
+def test_what_a_release_had_may_not_go(lose: Callable[[Catalogue], tuple[Catalogue, str]], whole: dict[str, released.Row]) -> None:
+    assert not list(released.kept(compiled(), whole))
     made, name = lose(compiled())
-    assert f"{name}: a release had it, and it isn't here" in list(released.kept(made, held))
+    assert f"{name}: a release had it, and it isn't here" in list(released.kept(made, whole))
 
 
 def test_no_row_takes_an_id_out() -> None:
@@ -92,7 +97,7 @@ def test_what_is_not_wanted_any_more_compiles_and_never_holds(unwanted: tuple[Ca
         assert isinstance(when, Join) and when.every and Not(ALWAYS) in when.parts
 
 
-def test_an_id_of_a_later_stretch_may_go_and_one_of_no_stretch_is_always_in() -> None:
+def test_an_id_of_a_later_stretch_may_go() -> None:
     made = compiled()
     first = _ids(released.added("", made, StretchId("i-0")))
     order = {s.id: s.order for s in made.stretches}
@@ -102,6 +107,16 @@ def test_an_id_of_a_later_stretch_may_go_and_one_of_no_stretch_is_always_in() ->
     held = released.read_released("\n".join(json.dumps({"id": i}) for i in first))
     less = replace(made, cards={i: c for i, c in made.cards.items() if i != late})
     assert not [p for p in released.kept(less, held) if p.startswith(f"card/{late}:")]
+
+
+def test_an_id_of_no_stretch_is_in_once_a_released_stretch_names_it() -> None:
+    made = compiled()
+    early, late = (next(c for c in made.cards.values() if c.stretch == at) for at in ("i-0", "i-1"))
+    cards = {c.id: replace(c, inputs=(Case(ALWAYS, {StoreId(store): Fraction(1)}),))
+             for c, store in ((early, "planted_early"), (late, "planted_late"))}
+    stores = made.stores | {StoreId("planted_early"), StoreId("planted_late")}
+    held = _ids(released.added("", replace(made, cards={**made.cards, **cards}, stores=stores), StretchId("i-0")))
+    assert "store/planted_early" in held and "store/planted_late" not in held
 
 
 def test_every_effect_is_of_a_stretch_that_is_there() -> None:
