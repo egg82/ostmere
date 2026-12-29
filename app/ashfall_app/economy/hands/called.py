@@ -3,7 +3,7 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from ...design.cards import Card
-from ...design.conditions import Atom, Condition, Fact, Facts, Join, Op
+from ...design.conditions import Atom, Condition, Fact, Facts, Join, Not, Op
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
@@ -11,6 +11,7 @@ from ..cards import all_day, started, state_of
 from ..limits import rule_lines
 from ..loads.laying import can_lay, laid, lay_turns, of_loads, taken
 from ..loads.lying import by_load
+from ..settling.closed import closed
 from ..settling.finishing import counted as counted, finishing, full_at as full_at
 from ..settling.free import start_turns
 from ..settling.notch import stepped
@@ -39,7 +40,7 @@ MIX_GONE = "mix_gone:"
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (paced, stepped, _left, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _laid_next, _next):
+    for step in (paced, stepped, _left, closed, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _laid_next, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -154,12 +155,18 @@ def over(town: Town, card: CardId) -> bool:
 
 
 def _never_again(town: Town, card: CardId) -> bool:
-    """Retired, or a later stretch has closed it for good (EN34). Whoever is out on a closed one finishes it."""
+    """Retired, or its `when` is shut for good, as by a later stretch's `closes` (EN34). Whoever is out on a closed one finishes it."""
     if retired(town, card):
         return True
     state = state_of(town.economy, card)
-    return not under_way(state) and not state.trip and any(
-        card in close.cards and _lasts(close.when, town.facts) for stretch in town.plan.catalogue.stretches for close in stretch.closes)
+    return not under_way(state) and not state.trip and _shut(town.plan.catalogue.cards[card].when, town.facts)
+
+
+def _shut(when: Condition, facts: Facts) -> bool:
+    """It doesn't hold and never will again: something that it rules out holds for good. One that only doesn't hold yet is not."""
+    if isinstance(when, Join):
+        return (any if when.every else all)(_shut(part, facts) for part in when.parts)
+    return isinstance(when, Not) and _lasts(when.part, facts)
 
 
 def _lasts(when: Condition, facts: Facts) -> bool:
