@@ -81,6 +81,12 @@ def test_with_a_rule_the_load_s_wood_is_net_of_what_the_next_takes(cutting: Save
     assert (store.fills_at is None) == (store.now.rate + store.carted <= 0), "the time goes the way the figure says"
 
 
+def test_no_empty_is_said_of_a_store_that_the_next_load_only_waits_for(cutting: Save, made: Catalogue) -> None:
+    store = row(view(ruled(loaded(holding(cutting, "damp_wood", 0.5), made)), made), "damp_wood")
+    assert store.now is not None and store.now.rate > 0 > store.now.rate + store.carted
+    assert store.empties_at is None, "a load is laid whole, so what comes by itself never lets the store get to nothing"
+
+
 def test_what_a_rule_s_loads_take_of_a_full_store_is_not_wasted(cutting: Save, made: Catalogue) -> None:
     top = row(view(cutting, made), "damp_wood").cap
     assert top is not None
