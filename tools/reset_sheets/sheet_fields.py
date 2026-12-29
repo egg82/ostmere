@@ -118,6 +118,8 @@ def _sounds(sheet: Sheet) -> Iterator[str]:
     yield from (f"screen {s['id']}: a caption goes on a sound that plays, in words" for s in sheet["screen"]
                 if "caption" in s and ("sound" not in s or s.get("plays") not in ("once", "bed") or not _said(s["caption"])))
     yield from (f"screen {s['id']}: a sound can't play as {s.get('plays')}" for s in sheet["screen"] if "sound" in s and s.get("plays") not in PLAYS)
+    yield from (f"screen {s['id']}: an hour is day or night, and goes on a sound" for s in sheet["screen"]
+                if "hour" in s and (s["hour"] not in ("day", "night") or not ("sound" in s or "same_as" in s)))
 
 
 def _named(sheet: Sheet) -> Iterator[str]:
