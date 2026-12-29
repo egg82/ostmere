@@ -1,4 +1,4 @@
-/* A scene (scene/scene.ts), its picture and the close's end. One column that is the screen's height: the lines scroll, and the
+/* A scene (scene/scene.ts) and the close's end. The picture's own are in scene/picture.css. One column that is the screen's height: the lines scroll, and the
    buttons stay where the thumb is. */
 .scene-screen, .end-screen { display: flex; flex-direction: column; min-height: calc(100dvh - var(--head-h, 0px)); max-width: 46rem; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
 .scene-screen { height: calc(100dvh - var(--head-h, 0px)); cursor: pointer; -webkit-tap-highlight-color: transparent; }   /* all of it is tapped: a phone would tint the whole screen */
@@ -7,34 +7,6 @@
 .scene-screen > .saying { min-height: min(6rem, 18dvh); }
 .end-screen { height: calc(100dvh - var(--head-h, 0px)); }
 .end-screen > .picture { flex: 0 100 38dvh; min-height: 6rem; }
-
-.picture { position: relative; overflow: hidden; background: var(--stage); }
-.picture-drawn { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; }
-.picture-drawn > img { position: absolute; image-rendering: pixelated; }
-.picture-drawn > .ground { left: 0; top: 0; max-width: none; }   /* its own size: an early town is the top left corner of it */
-.picture-drawn > .stood { transform: translate(-50%, -100%); }
-.picture-drawn > .stood.laid { transform: translate(-50%, -50%); }
-/* as far back to its own grey as tools/scene's `soften` takes today's sheets (0.55) */
-.picture-drawn > .toned { filter: saturate(.55); }
-/* light brightens what it falls on, as today's scene blends it; a fire's is over the wash, so the night doesn't dim it */
-.picture-drawn > .glow, .picture-lit { mix-blend-mode: screen; }
-.picture-burning, .picture-lit, .picture-ash { pointer-events: none; }
-.ash { position: absolute; overflow: hidden; }
-.ash-falling { position: absolute; inset: -288px 0 0; image-rendering: pixelated; animation: ash-falls 48s steps(288) -17ms infinite paused; }   /* 288: the drawing's height, so a step is one drawn pixel; -17ms keeps the steps off the clock's beats */
-@keyframes ash-falls { to { transform: translateY(288px); } }
-.picture-drawn > .unseen { position: absolute; display: grid; place-items: center; width: calc(26px * var(--ts, 1)); height: calc(26px * var(--ts, 1)); border-radius: 50%; font-size: calc(15px * var(--ts, 1)); font-weight: 500; color: var(--ink-hi); background: var(--raise); box-shadow: 0 0 0 2px var(--bg); }
-.wash { position: absolute; inset: 0; pointer-events: none; }
-/* one light goes over to the next in today's seconds (scene/manifest.ts, GRADE_S; a slow one is grades.py's ease_s), while
-   it is the same picture */
-.picture.eases > .picture-drawn { transition: filter var(--ease, 2.5s) linear; }
-.picture.eases > .wash { transition: background-color var(--ease, 2.5s) linear; }
-.picture[data-light="dusk"] { --ease: 40s; }
-.picture[data-light="dark"] > .wash { background: rgba(12, 16, 30, .24); }
-.picture[data-light="cold"] > .wash { background: rgba(84, 62, 40, .08); }
-.picture[data-light="night"] > .wash { background: rgba(14, 18, 40, .28); }
-.picture[data-light="morning"] > .wash { background: rgba(255, 140, 60, .06); }
-.picture[data-light="day"] > .wash { background: rgba(255, 140, 60, .06); }
-.picture[data-light="dusk"] > .wash { background: rgba(34, 38, 84, .34); }
 
 /* the thing to tap: two rings, dark on light so one of them shows on any drawing, and a pointer over it */
 .tap-mark { position: absolute; width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; padding: 0; box-sizing: border-box; cursor: pointer; background: transparent; border: 3px dashed var(--ink-hi); border-radius: 50%; box-shadow: 0 0 0 3px var(--bg), inset 0 0 0 2px var(--bg); }
@@ -93,8 +65,7 @@
   .scene-screen > .picture { grid-row: 1 / 3; }
   .scene-screen > .picture[hidden] ~ * { grid-column: 1 / -1; }
 }
-:where([data-motion="off"]) .said, :where([data-motion="off"]) .tap-mark::before, :where([data-motion="off"]) .ash-falling { animation: none; }
-:where([data-motion="off"]) .picture.eases > .picture-drawn, :where([data-motion="off"]) .picture.eases > .wash { transition: none; }
+:where([data-motion="off"]) .said, :where([data-motion="off"]) .tap-mark::before { animation: none; }
 :where([data-motion="off"]) .here { animation: here-still .6s linear; }
 @keyframes here-still { 0%, 90% { outline: 3px solid var(--ink-hi); outline-offset: 3px; } }
 

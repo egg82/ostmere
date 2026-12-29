@@ -16,6 +16,7 @@ import "../css/shared/tab-signs.css";
 import "./css/shell.css";
 import "./css/head.css";
 import "./css/scene.css";
+import "./scene/picture.css";
 import "./css/questions.css";
 import "./css/work.css";
 import "./css/queue.css";
