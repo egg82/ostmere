@@ -5,7 +5,7 @@ import { fill } from "../places/townsrow";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { givenKey, givenNode } from "./given";
 import { whoAsks } from "./says";
-import { opens } from "../sound/press";
+import { closes, opens } from "../sound/press";
 
 export interface QuestionRow { node: HTMLButtonElement; draw(q: Wire["Question"], view: View): void }
 
@@ -49,6 +49,7 @@ export function waitingScreen(ctx: ScreenContext): Screen {
   const bar = el("div", "foot-bar");
   const back = el("button", "quiet-button");
   back.type = "button";
+  closes(back);
   back.addEventListener("click", () => ctx.asking.closeList());
   name.tabIndex = -1;
   bar.append(back);

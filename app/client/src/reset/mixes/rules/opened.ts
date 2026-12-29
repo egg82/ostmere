@@ -4,6 +4,7 @@ import type { ScreenContext } from "../../shell/screen";
 import { chooser, type Chooser } from "./choose";
 import { arrow, button, type Hooks, type RuleShown } from "./row";
 import { thingMarks } from "./thing";
+import { closes } from "../../sound/press";
 
 export interface Opened {
   head: HTMLElement;
@@ -20,7 +21,7 @@ function footBar(ctx: ScreenContext, hooks: Hooks): { node: HTMLElement; add: HT
   const node = el("div", "rule-bar");
   const out = button("quiet-button rule-out", () => { hooks.remove(); });
   const add = button("main-button rule-add", () => { hooks.add(); });
-  const back = button("quiet-button rule-back", () => { hooks.back(); });
+  const back = closes(button("quiet-button rule-back", () => { hooks.back(); }));
   node.append(add, back, out);
 
   function draw(shown: RuleShown): void {

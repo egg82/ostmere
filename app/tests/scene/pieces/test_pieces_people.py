@@ -15,6 +15,8 @@ from tests.scene.pieces.blank import stones
 
 PUFFS = [Image.new("RGBA", size, (200, 200, 200, 255)) for size in ((9, 6), (12, 9), (14, 9))]
 """In place of `smoke.puffs`, which are cut from a pack."""
+PATCH = Image.new("RGBA", (42, 34), (90, 60, 50, 255))
+"""In place of `camp.burned_patch`, which is cut from a pack too."""
 DRAWN = {name: draw for name, draw in effects.ALL.items() if name != "burning_stick"}
 
 
@@ -62,6 +64,7 @@ def flashes(made: States, name: str) -> int:
 def test_a_drawn_effect_loops_without_a_jump_or_a_flash(name: str, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(frost.lay, "stones", stones)
     monkeypatch.setattr(effects.smoke, "puffs", lambda: PUFFS)
+    monkeypatch.setattr(effects.camp, "burned_patch", lambda: PATCH)
     made = DRAWN[name]([])
     assert made and all(img.getchannel("A").getbbox() for img in made.values()), "a state is empty"
     assert loop_faults(made) == []
@@ -71,6 +74,7 @@ def test_a_drawn_effect_loops_without_a_jump_or_a_flash(name: str, monkeypatch: 
 
 def test_planted_faults_in_a_loop_are_caught(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(effects.smoke, "puffs", lambda: PUFFS)
+    monkeypatch.setattr(effects.camp, "burned_patch", lambda: PATCH)
     made = effects.straight_smoke([])
     assert loop_faults(made) == []
     assert loop_faults({n: i for n, i in made.items() if n != "smoke_4"}) == ["smoke: frames missing or of different sizes"]

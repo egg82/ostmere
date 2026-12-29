@@ -2,6 +2,7 @@
 // phone's Back, and a button under the home screen's page. The newest step goes first.
 import { el, setText } from "../../ui/dom";
 import { Layer } from "../../ui/back";
+import { closes } from "../sound/press";
 import type { ScreenContext } from "./screen";
 
 export class Trail {
@@ -40,6 +41,7 @@ export function trailBar(ctx: ScreenContext): { node: HTMLElement; draw(): void 
   const node = el("div", "trail-bar");
   const button = el("button", "quiet-button");
   button.type = "button";
+  closes(button);
   button.addEventListener("click", () => { ctx.trail.back(); });
   node.append(button);
   return {

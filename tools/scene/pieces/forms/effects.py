@@ -10,8 +10,9 @@ from collections.abc import Callable, Sequence
 
 from PIL import Image, ImageDraw
 
-from draw import kit, parts as scenery, smoke
+from draw import kit, smoke
 from pieces import today
+from pieces.forms import camp
 from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
     blown, cracked, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, trodden,
@@ -28,9 +29,7 @@ def _wetted(img: Image.Image) -> Image.Image:
 
 
 def _rail() -> dict[str, Image.Image]:
-    bare, drying = scenery.rack(), scenery.wood_drying()
-    drying.alpha_composite(bare)
-    return {"bare": bare, "drying": drying}
+    return {state: camp.drying(state) for state in ("bare", "drying")}
 
 
 def wet_rail(state: str) -> Image.Image:
@@ -66,9 +65,10 @@ def wet_wood(_: Sequence[Image.Image]) -> States:
 
 
 def straight_smoke(_: Sequence[Image.Image]) -> States:
-    """The packs' own puffs one over another, to the left and the right, wider and thinner the higher they are. A loop
-    lifts each by four places, and every fourth is alike, so the last frame runs into the first."""
+    """The first camp's fire on a burned patch, and from it the packs' own puffs one over another, to the left and the right,
+    wider and thinner the higher they are. A loop lifts each by four places, and every fourth is alike, so the last frame runs into the first."""
     own, count = [mul(p, 0.66, 0.7, 0.78) for p in smoke.puffs()], 14
+    fire = camp.burned_patch()
 
     def frame(t: float) -> Image.Image:
         whole = Image.new("RGBA", (18, 84), CLEAR)
@@ -80,7 +80,8 @@ def straight_smoke(_: Sequence[Image.Image]) -> States:
             puff = kit.resize(puff, (wide, round(wide * 0.7)))
             side = lean * (1 + 2 * max(up, 0))
             whole.alpha_composite(puff, (round(9 + side - wide / 2), max(round(78 - up * 78), 0)))
-        return remap(whole, lambda x, y, p: (p[0], p[1], p[2], round(p[3] * min(0.85, y / 50))))
+        thin = remap(whole, lambda x, y, p: (p[0], p[1], p[2], round(p[3] * min(0.85, y / 50))))
+        return over((thin, 12, 0), (fire, 0, 61), size=(fire.width, 61 + fire.height))
     return loop("smoke", frame)
 
 

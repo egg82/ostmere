@@ -2,6 +2,7 @@
 // chronicle, and "Next new" at the far end while a page is new. A wide screen has "Next new" under the parts and the
 // rest under what it turns (css/book.css).
 import { el, setText, tapFeedback } from "../../ui/dom";
+import { closes } from "../sound/press";
 import type { ScreenContext } from "../shell/screen";
 
 export interface Way {
@@ -33,10 +34,10 @@ function mark(way: string): HTMLElement {
 export function bar(ctx: ScreenContext, nextNew: () => void): { readonly node: HTMLElement; draw(shows: BarShows, more: boolean): void } {
   const node = el("div", "bf-bar"), way = el("div", "bf-way");
   let now: BarShows = null;
-  const out = button("quiet-button bf-back", () => { now?.back?.(); });
+  const out = closes(button("quiet-button bf-back", () => { now?.back?.(); }));
   const outName = el("span");
   out.append(mark("bf-left"), outName);
-  const back = button("quiet-button bf-turn", () => { now?.back?.(); });
+  const back = closes(button("quiet-button bf-turn", () => { now?.back?.(); }));
   back.append(mark("bf-left"));
   const on = button("quiet-button bf-turn", () => { if (now && now.kind !== "page") now.on?.(); });
   on.append(mark("bf-right"));
