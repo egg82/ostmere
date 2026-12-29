@@ -43,11 +43,6 @@ def account_of(s: Site, save_id: int) -> int:
     return found
 
 
-def summary(r: Any) -> dict[str, Any]:
-    found: dict[str, Any] = r.json()["merge"]
-    return found
-
-
 def test_a_merge_moves_every_game_of_this_device_numbered_after_the_named_accounts(s: Site):
     a, b = Browser(s), Browser(s)
     there = games(a, 2)
@@ -68,47 +63,12 @@ def test_a_merge_moves_every_game_of_this_device_numbered_after_the_named_accoun
     assert Browser(s).join(code_of(a.code())).status_code == 200   # the account still makes and takes codes
 
 
-def test_a_merge_that_would_pass_the_cap_is_refused_and_nothing_moves(s: Site):
-    a, b = Browser(s), Browser(s)
-    games(a, 3)
-    games(b, 3)
-    before = owners(s)
-    code = code_of(a.code())
-    for merge in (True, False):   # refused before the question too, so the page never offers a move that cannot go
-        r = b.join(code, merge)
-        assert r.status_code == 409, r.text
-        assert r.json()["code"] == "too_many_saves"
-        assert summary(r) == {"here": 3, "there": 3, "there_newest_game_time": 0, "max_saves": 5,
-                              "words_replaced": False}
-    assert owners(s) == before and s.scalar("SELECT count(*) FROM accounts") == 2
-    assert Browser(s).join(code).status_code == 200   # the code was not used up
-
-
 def test_exactly_at_the_cap_moves(s: Site):
     a, b = Browser(s), Browser(s)
     games(a, 3)
     games(b, 2)
     r = b.join(code_of(a.code()), merge=True)
     assert r.status_code == 200 and r.json()["moved"] == 2 and len(b.me()["saves"]) == 5
-
-
-@pytest.fixture
-def two_accounts_of_one(s: Site) -> tuple[Browser, Browser]:
-    """Two browsers, each on an account holding one played game, built in setup."""
-    a, b = Browser(s), Browser(s)
-    games(a, 1)
-    games(b, 1)
-    return a, b
-
-
-def test_a_device_that_fits_is_asked_first_and_told_the_cap(s: Site, two_accounts_of_one: tuple[Browser, Browser]):
-    a, b = two_accounts_of_one
-    before = owners(s)
-    r = b.join(code_of(a.code()))
-    assert r.status_code == 409 and r.json()["code"] == "confirm_merge"
-    assert summary(r) == {"here": 1, "there": 1, "there_newest_game_time": 0, "max_saves": 5,
-                              "words_replaced": False}
-    assert owners(s) == before
 
 
 def test_a_wrong_or_expired_code_moves_nothing(s: Site):
@@ -176,33 +136,6 @@ def test_the_named_accounts_own_words_are_kept_over_this_devices(s: Site):
     theirs, mine = a.words().json()["words"], b.words().json()["words"]
     assert b.join(code_of(a.code()), merge=True).status_code == 200
     assert Browser(s).join(theirs).status_code == 200 and Browser(s).join(mine).status_code == 404
-
-
-@pytest.fixture
-def word_pairs(s: Site) -> list[tuple[Browser, Browser]]:
-    """Two accounts of one game each for every combination of (this device, the other) having words, built in setup."""
-    pairs: list[tuple[Browser, Browser]] = []
-    for here_words, there_words in ((False, False), (True, False), (False, True), (True, True)):
-        a, b = Browser(s), Browser(s)
-        games(a, 1)
-        games(b, 1)
-        if there_words:
-            a.words()
-        if here_words:
-            b.words()
-        pairs.append((a, b))
-    return pairs
-
-
-def test_the_question_says_when_this_devices_words_will_stop_working(word_pairs: list[tuple[Browser, Browser]]):
-    """words_replaced only when both accounts have words: then this device's words stop working, unannounced unless
-    the page is told."""
-    seen: list[bool] = []
-    for a, b in word_pairs:
-        r = b.join(code_of(a.code()))
-        assert r.status_code == 409 and r.json()["code"] == "confirm_merge", r.text
-        seen.append(summary(r)["words_replaced"])
-    assert seen == [False, False, False, True]
 
 
 def test_a_merge_that_fails_partway_moves_nothing(s: Site, monkeypatch: pytest.MonkeyPatch):

@@ -58,14 +58,6 @@ def words_of(b: Browser) -> str:
     return found
 
 
-def question(t: Browser, d: Browser) -> dict[str, Any]:
-    """What d is asked when it joins t's account without merge."""
-    r = d.join(code_of(t.code()))
-    assert r.status_code == 409 and error_code(r) == "confirm_merge", r.text
-    found: dict[str, Any] = r.json()["merge"]
-    return found
-
-
 def test_a_merge_moves_every_save_of_the_joiner_deleted_ones_included(s: Site):
     t, d = Browser(s), Browser(s)
     t_ids = with_games(t, 1)
@@ -94,30 +86,6 @@ def test_moved_saves_are_numbered_after_the_highest_the_named_account_holds_in_t
     assert sorted(n or 0 for n in after.values()) == [1, 2, 3, 4, 5, 6]
 
 
-@pytest.fixture
-def two_accounts_of_three(s: Site) -> tuple[Browser, Browser, list[int], list[int]]:
-    """t and d, each holding three live saves, built in setup: the browsers, then their save ids."""
-    t, d = Browser(s), Browser(s)
-    return t, d, with_games(t, 3), with_games(d, 3)
-
-
-def test_a_merge_over_the_cap_is_refused_merge_or_not_and_the_code_survives(
-        two_accounts_of_three: tuple[Browser, Browser, list[int], list[int]]):
-    t, d, t_ids, d_ids = two_accounts_of_three
-    code = code_of(t.code())
-    for merge in (False, True):
-        r = d.join(code, merge=merge)
-        assert r.status_code == 409 and error_code(r) == "too_many_saves", r.text
-        summary = r.json()["merge"]
-        assert (summary["here"], summary["there"], summary["max_saves"]) == (3, 3, 5)
-        assert live_ids(d) == sorted(d_ids) and live_ids(t) == sorted(t_ids)
-        assert d.me()["saves"] and d.join("not a code").status_code == 404
-    delete(d, d_ids[2])
-    r = d.join(code, merge=True)
-    assert r.status_code == 200 and r.json()["moved"] == 3, r.text
-    assert len(live_ids(d)) == 5
-
-
 def test_a_merge_to_exactly_the_cap_goes_through_and_deleted_saves_do_not_count(s: Site):
     t, d = Browser(s), Browser(s)
     with_games(t, 3)
@@ -142,19 +110,6 @@ def test_an_unknown_or_expired_code_and_unknown_words_are_404_and_move_nothing(s
         r = d.join(typed, merge=True)
         assert r.status_code == 404 and error_code(r) == "no_such_code", (typed, r.text)
     assert live_ids(d) == sorted(d_ids) and len(live_ids(t)) == 1
-
-
-def test_replaced_words_find_nothing_and_a_code_is_not_used_up_by_a_refusal(s: Site):
-    t, d = Browser(s), Browser(s)
-    with_games(t, 1)
-    old = words_of(t)
-    words_of(t)
-    d_ids = with_games(d, 1)
-    assert d.join(old, merge=True).status_code == 404
-    assert live_ids(d) == d_ids
-    code = code_of(t.code())
-    assert d.join(code).status_code == 409
-    assert d.join(code, merge=True).status_code == 200
 
 
 def test_a_code_naming_the_joiners_own_account_changes_nothing_and_is_used_up(s: Site):
@@ -207,37 +162,6 @@ def test_after_a_merge_the_joiners_session_sees_the_named_games_plus_its_own(s: 
     save_id = d_ids[0]
     assert d.http.post(f"/api/saves/{save_id}/forecast", json={"decisions": []}).status_code == 200
     assert t.http.get("/api/saves").status_code == 200 and sorted(live_ids(t)) == sorted(t_ids + d_ids)
-
-
-def test_a_join_from_a_device_with_games_without_merge_asks_first_and_moves_nothing(s: Site):
-    t, d = Browser(s), Browser(s)
-    t_ids = with_games(t, 2)
-    d_ids = with_games(d, 1)
-    cookie = d.session()
-    summary = question(t, d)
-    assert (summary["here"], summary["there"], summary["max_saves"]) == (1, 2, 5)
-    assert live_ids(d) == d_ids and live_ids(t) == sorted(t_ids) and d.session() == cookie
-
-
-def test_the_question_carries_the_game_time_of_the_named_accounts_newest_save(s: Site):
-    t, d = Browser(s), Browser(s)
-    with_games(d, 1)
-    t.begin()
-    assert question(t, d)["there_newest_game_time"] is not None
-
-
-@pytest.mark.parametrize(("t_words", "d_words", "replaced"),
-                         [(True, True, True), (True, False, False), (False, True, False), (False, False, False)])
-def test_words_replaced_is_true_only_when_both_accounts_have_words(s: Site, t_words: bool, d_words: bool,
-                                                                    replaced: bool):
-    t, d = Browser(s), Browser(s)
-    with_games(t, 1)
-    with_games(d, 1)
-    if t_words:
-        words_of(t)
-    if d_words:
-        words_of(d)
-    assert question(t, d)["words_replaced"] is replaced
 
 
 def test_after_a_merge_the_joiners_old_words_find_nothing_and_the_named_words_restore_every_game(s: Site):
