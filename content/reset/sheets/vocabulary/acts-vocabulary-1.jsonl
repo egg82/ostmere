@@ -64,7 +64,6 @@
 {"field": "unit", "value": "lamp_nights", "what": "a count of lamp nights"}
 {"field": "unit", "value": "lamps", "what": "a count of lamps"}
 {"field": "unit", "value": "legs_guarded", "what": "a count of legs guarded"}
-{"field": "unit", "value": "lengths_per_eight", "what": "a count of lengths per eight"}
 {"field": "unit", "value": "levels", "what": "a count of levels"}
 {"field": "unit", "value": "loads", "what": "a count of loads"}
 {"field": "unit", "value": "loads_a_stay", "what": "a count of loads a stay"}
