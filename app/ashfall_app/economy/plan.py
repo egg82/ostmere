@@ -200,15 +200,6 @@ class Plan:
         return {e.id: e for e in self._brought if e.pool is not None}
 
     @cached_property
-    def beside(self) -> Mapping[EffectId, tuple[EffectId, ...]]:
-        """What goes out beside each rate that an empty store shuts."""
-        out: dict[EffectId, tuple[EffectId, ...]] = {}
-        for e in self._brought:
-            if e.goes_out_with is not None:
-                out[e.goes_out_with] = (*out.get(e.goes_out_with, ()), e.id)
-        return out
-
-    @cached_property
     def scaling(self) -> tuple[Effect, ...]:
         """What multiplies the needs of a store, and the yields by the day that multiply what a rate brings in."""
         needs = tuple(e for e in self._brought if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
