@@ -81,8 +81,8 @@ def stopped(table: Table, store: StoreId) -> frozenset[str]:
 
 
 def first_out(town: Town, store: StoreId) -> tuple[str, ...]:
-    """The first to go out first, each with what goes out beside it."""
-    return tuple(one for named in reversed(fed_order(town, store)) for one in (named, *town.plan.beside.get(named, ())))
+    """The first to go out first."""
+    return tuple(reversed(fed_order(town, store)))
 
 
 def fed_order(town: Town, store: StoreId) -> tuple[EffectId, ...]:
@@ -100,6 +100,6 @@ def fed_order(town: Town, store: StoreId) -> tuple[EffectId, ...]:
 
 
 def draining(town: Town, store: StoreId) -> tuple[EffectId, ...]:
-    """Of `fed_order`, those with a rate that holds now: itself or one beside it."""
+    """Of `fed_order`, those that hold now."""
     effects, holds = town.plan.catalogue.effects, town.facts.holds
-    return tuple(name for name in fed_order(town, store) if any(holds(effects[one].when) for one in (name, *town.plan.beside.get(name, ()))))
+    return tuple(name for name in fed_order(town, store) if holds(effects[name].when))

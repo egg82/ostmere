@@ -274,8 +274,6 @@ class Effect:
     """It acts only on a trip that this person is on."""
     leaves: Fraction | None = None
     """On a card's pay out of a pool: what it always leaves in it (EN112)."""
-    goes_out_with: EffectId | None = None
-    """Where an empty store shuts what burns, this goes out beside that one (StateDef.goes_out)."""
     shown_as: ShownAs | None = None
     """The name of its row where a store's rate is opened up. Rates of one store with the same name are one row, with their sum."""
     out_as: str | None = None

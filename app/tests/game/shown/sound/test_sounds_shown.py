@@ -54,8 +54,9 @@ def test_every_sound_of_the_first_two_stretches_with_a_recording_is_sent_with_it
     new = begun(made)
     first = replace(struck(new), story=replace(new.story, seen={**new.story.seen, **{BeatId(b): Since(0, 1) for b in ("t_evening", "t_h1")}}))
     save = past_opening(begun(made), made)
+    lit = replace(save, economy=replace(save.economy, stores={**save.economy.stores, StoreId("dry_wood"): put(units(9), save.economy.time)}))   # with wood its fire burns, until B5 (1108)
     since = next(iter(save.story.since.values()))
     seen = {**save.story.seen, **{BeatId(b): since for b in ("SL1", "B5")}}
-    got = {s.sound: s.pieces for each in (first, replace(save, story=replace(save.story, seen=seen))) for s in view(each, made).sounds}
+    got = {s.sound: s.pieces for each in (first, lit, replace(save, story=replace(save.story, seen=seen))) for s in view(each, made).sounds}
     assert [i for i in mine if i not in placed and not got.get(i)] == []
     assert placed.isdisjoint(got)   # each plays with its line alone (SC62)
