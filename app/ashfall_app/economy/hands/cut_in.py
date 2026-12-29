@@ -4,6 +4,7 @@ from dataclasses import replace
 from ...design.cards import Card
 from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
+from ..cardlife.aside import on_the_way
 from ..cardlife.comes_round import called_off
 from ..cardlife.parties import comes_off
 from ..cards import Wait, all_day, send, start, state_of, waits
@@ -174,7 +175,18 @@ def hands_on(town: Town, card: Card) -> Economy:
 
 
 def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
-    return joined_late(replace(town, economy=_queued(town, queue, starts)), town.economy.orders.queue)
+    new = joined_late(replace(town, economy=_queued(town, queue, starts)), town.economy.orders.queue)
+    return _given_back(replace(town, economy=new), town.economy.orders.queue)
+
+
+def _given_back(town: Town, was: tuple[Queued, ...]) -> Economy:
+    """A job that the player takes out of Next before it has begun gives its whole pile back (1103)."""
+    listed = {entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedTap)}
+    out = {entry.card for entry in was if isinstance(entry, QueuedTap)} - listed
+    out = {card for card in out if state_of(town.economy, card).pile and not under_way(state_of(town.economy, card))}
+    for card in sorted(out - on_the_way(town, out)):
+        town = replace(town, economy=unlaid(town, card))
+    return town.economy
 
 
 def _queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:

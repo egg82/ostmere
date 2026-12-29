@@ -27,7 +27,7 @@ def _alone(town: Town) -> Mapping[StoreId, tuple[CardId, ...]]:
     return out
 
 
-def _started(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
+def on_the_way(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
     """Those tapped, or with a share in a mix that is on, or that comes on again after the one round of a line that has the hands. The
     lines and loads of rules and of Next are left out: whether one can begin asks for its room, and that asks here. Asked of all the cards at once:
     everybody's shares are worked out for it."""
@@ -57,7 +57,7 @@ def _wanted(town: Town, wants: Mapping[tuple[CardId, StoreId], int], lines: Mapp
     """Of the piles of started jobs, those of a store that a line takes by itself, in the order they have it."""
     open_ = [(card, store) for card in sorted(town.builds, key=lambda c: _first(town, c)) for store in lines
              if (card.id, store) in wants]
-    started = _started(town, {card.id for card, _ in open_})
+    started = on_the_way(town, {card.id for card, _ in open_})
     return [(card.id, store) for card, store in open_ if card.id in started]
 
 
@@ -80,20 +80,24 @@ def goes_to(town: Town, wants: Mapping[tuple[CardId, StoreId], int], store: Stor
 
 def gathers(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Collection[StoreId]) -> Mapping[StoreId, CardId]:
     """By store, the one job that what it wants gathers for (1100): the first of the plan that has started, and else the first entry of Next that
-    waits for nothing but stores and the hands."""
-    from ..settling.free import waits_for_more  # deferred: free -> days -> ... -> here
+    wants it and waits for nothing but stores and the hands. Where that is a line or a load, which have no pile, it gathers for none (1102)."""
+    from ..settling.free import takes, waits_for_more  # deferred: free -> days -> ... -> here
     wants = {key: n for key, n in wants.items() if key[1] in stores}
     out = dict(first_started(town, wants, stores)) if wants else {}
-    for entry in town.economy.orders.queue if wants.keys() - out.items() else ():
-        if isinstance(entry, QueuedTap) and not town.plan.catalogue.cards[entry.card].standing and (its := [s for c, s in wants if c == entry.card and s not in out]):
-            out |= {} if waits_for_more(town, entry) else dict.fromkeys(its, entry.card)
+    held = set[StoreId]()
+    for entry in town.economy.orders.queue if {store for _, store in wants} - out.keys() else ():
+        if isinstance(entry, QueuedTap) and not town.plan.catalogue.cards[entry.card].standing:
+            its = [s for c, s in wants if c == entry.card and s not in out and s not in held]
+            out |= {} if not its or waits_for_more(town, entry) else dict.fromkeys(its, entry.card)
+        elif isinstance(entry, QueuedTap | QueuedRun):
+            held |= takes(town, entry).keys()
     return out
 
 
 def first_started(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Collection[StoreId]) -> Mapping[StoreId, CardId]:
     """By store, the first of the plan that wants it and has started."""
     open_ = [(card, store) for card, store in wants if store in stores]
-    started, out = _started(town, {card for card, _ in open_}), dict[StoreId, CardId]()
+    started, out = on_the_way(town, {card for card, _ in open_}), dict[StoreId, CardId]()
     for card, store in open_:
         if card in started:
             out.setdefault(store, card)
@@ -106,7 +110,7 @@ def set_aside(town: Town) -> Economy:
     wants = wanting(town)
     found = _wanted(town, wants, lines) if lines and wants else []
     was = {name: CardId(name.removeprefix(SINCE)) for name in economy.tallies if name.startswith(SINCE)}
-    still = _started(town, set(was.values()))
+    still = on_the_way(town, set(was.values()))
     gone = [name for name, card in was.items() if card not in still]
     since = {SINCE + card: economy.tallies.get(SINCE + card, economy.time) for card, _ in found}
     if gone or any(name not in economy.tallies for name in since):
