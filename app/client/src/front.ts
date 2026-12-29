@@ -2,7 +2,7 @@
 import "./controls.css";
 import "./game.css";
 import "./front.css";
-import "./reset/scene/picture.css";
+import "./reset/css/scene/picture.css";
 import "./door/camp.css";
 import { httpApi } from "./api/api";
 import { takeJoinLink } from "./app/joinlink";

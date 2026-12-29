@@ -6,7 +6,7 @@ import { filterFor, lightWord } from "../../../src/reset/scene/picture";
 import { GRADE_S } from "../../../src/scene/manifest";
 
 const grades = readFileSync("../../tools/scene/frame/grades.py", "utf8");
-const css = readFileSync("src/reset/scene/picture.css", "utf8");
+const css = readFileSync("src/reset/css/scene/picture.css", "utf8");
 const rgba = String.raw`rgba\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)\s*\)`;
 const numbers = (match: RegExpExecArray): number[] => match.slice(-4).map(Number);
 
