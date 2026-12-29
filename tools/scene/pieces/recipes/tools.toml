@@ -8,7 +8,7 @@ shovel = "1"
 head = ["1 | swap blue+light iron", "rect 1 1 wire | each 10,7 11,8 9,6"]
 
 [ground_meat]
-meat = "1"
+meat = ["oval 14 4 ink | fade 0.5 | at 0 9", "stool_with_meat._raw | ramp meat | mul 0.86 0.9 0.92"]
 
 [near_snares]
 _stake = "1 | sub 2 0 4 12"
