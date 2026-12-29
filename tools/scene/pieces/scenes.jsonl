@@ -72,7 +72,7 @@
 {"record": "i-2/log_row", "day": "wet", "night": "wet", "fit": "near", "wants": "the pale dry logs by the stone among the dark ones"}
 {"record": "i-2/lucys_shovel", "day": "shovel", "night": "shovel", "fit": "best", "wants": null}
 {"record": "i-2/short_stool", "piece": "office_furniture", "day": "stool", "night": "stool", "fit": "best", "wants": null}
-{"record": "i-2/cot", "foot": [365, 236], "day": "bare", "night": "bare", "fit": "near", "wants": "the pelt only at its condition, and the sleeper on it"}
+{"record": "i-2/cot", "foot": [366, 238], "layer": "laid", "lies": {"spot": "hearth_right", "at": [366, 249], "past": 48}, "day": "bare", "night": "bare", "fit": "near", "wants": "the pelt only at its condition, and the sleeper on it"}
 {"record": "i-2/cord_basket", "day": "fill_1", "night": "fill_1", "fit": "near", "wants": "the amount of cord at which each fill shows"}
 {"record": "i-2/short_wall", "day": "short", "night": "short", "fit": "near", "wants": "the whole wall, for after a move"}
 {"record": "i-2/seed_cloth", "day": "seeded", "night": "cloth_night", "fit": "best", "wants": null}

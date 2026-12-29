@@ -52,11 +52,12 @@ def _foot(img: Image.Image, x: int, up: int) -> None:
     img.paste((*INKS["linen1"], 255), (x + 3, FEET[1] - up + 1, x + 4, FEET[1] - up + 5))
 
 
-def _bed(who: Figure, shut: bool, cover: str, up_to: int) -> Image.Image:
+def _bed(who: Figure, shut: bool, cover: str, up_to: int, mat: bool = True) -> Image.Image:
     body, out = _flat(who, "front", shut), square()
     long, deep = body.width + 5, max(body.height, 14) + 1
     x, y = FEET[0] - long // 2, FEET[1] - deep
-    out.alpha_composite(_roll(long, deep, ROLL), (x, y))
+    if mat:
+        out.alpha_composite(_roll(long, deep, ROLL), (x, y))
     out.alpha_composite(body, (x + 2, y + (deep - body.height) // 2))
     blanket = _roll(long - up_to + 1, deep + 1, [(*s, 255) for s in RAMPS[cover]], 7)
     out.alpha_composite(blanket, (x + up_to, y - 1))
@@ -65,8 +66,9 @@ def _bed(who: Figure, shut: bool, cover: str, up_to: int) -> Image.Image:
     return out
 
 
-def asleep(who: Figure, cover: str) -> Image.Image:
-    return _bed(who, True, cover, 12 if who.child else 15)
+def asleep(who: Figure, cover: str, mat: bool = True) -> Image.Image:
+    """Without the `mat`: on a bed that is a drawing of its own."""
+    return _bed(who, True, cover, 12 if who.child else 15, mat)
 
 
 def on_side(who: Figure, cover: str) -> Image.Image:
