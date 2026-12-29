@@ -114,7 +114,7 @@ def on_a_job(made: Catalogue) -> dict[str, Save]:
     save = cellared(made, "cold")
     save = replace(save, story=replace(save.story, opened=save.story.opened | {StretchId("i-2"), StretchId("i-3")}))
     done = {CardId(c): CardState(stage=made.cards[CardId(c)].stages or 1) for c in ("refill_rack", "hang_pot")}
-    save = holding(replace(save, economy=replace(save.economy, cards={**save.economy.cards, **done})), meat=20)
+    save = holding(replace(save, economy=replace(save.economy, cards={**save.economy.cards, **done})), meat=20, dry_wood=60)
     return {job: did(save, made, SetQueue((QueuedRun(CardId(job), times=50),), tapped=True)) for job in JOBS}
 
 
