@@ -234,7 +234,7 @@ The page's list is `story.questions.shown`. Nothing else works out a price or a 
 - **One seed, in the save.** `run` and `dawn` are given it. A card's roll is made from the seed, the card and its try.
 - **An effect that fires on something the story does**, such as an answer or a scene, comes back in `Told.asks`. The economy
   fires the rest itself.
-- **The sheets' `of`, `scope`, `for` and a crew's `per` words reach targets through data, not code.** `content/reset/sheets/targets-*.jsonl`
+- **The sheets' `of`, `scope`, `for` and a crew's `per` words reach targets through data, not code.** `content/reset/sheets/vocabulary/targets-*.jsonl`
   says what each word stands for, the compile step reads it (`design/targets.py`), and every word comes to one closed set,
   `design.effects.Target`. `of` and `scope` are kept apart, as `reaches` and `within`, because some rates name one person in
   each.

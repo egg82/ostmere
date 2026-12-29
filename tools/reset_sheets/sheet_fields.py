@@ -26,8 +26,8 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     words = defaultdict[str, set[str | None]](set)
     for word in shared(root / "vocabulary", "acts-vocabulary"):
         words[word["field"]].add(word["value"])
-    targets = shared(root, "targets")
     own = shared(root / OPENING, "targets") if (root / OPENING).exists() else list[Record]()
+    targets = [*shared(root / "vocabulary", "targets"), *own]
     here = defaultdict[str, set[str | None]](set, {k: set(v) for k, v in words.items()})
     for row in own:
         here[row["field"]].add(row["phrase"])
