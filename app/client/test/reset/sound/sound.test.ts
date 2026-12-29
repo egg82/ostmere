@@ -125,8 +125,8 @@ assert.deepEqual(await series([]), expected.map((s) => s.filter((l) => l.startsW
 const without = await series(ALL.filter((f) => f !== "two" && f !== "wind" && f !== "crow"));
 assert.deepEqual(without[1], ["bed hum on", "bed rain on", "caption Rain.", "caption Ten calls.", "once wing"]);
 
-// a bed with no pick still takes one of the three places, and a recording two records want plays once
-assert.deepEqual(pick([sound("a", "bed", []), wind, rain, hum], "town").looping.map((s) => s.sound), ["a", "wind", "rain"]);
+// a bed with no pick still takes one of the four places, and a recording two records want plays once
+assert.deepEqual(pick([sound("a", "bed", []), wind, rain, hum, sound("b", "bed", ["b"])], "town").looping.map((s) => s.sound), ["a", "wind", "rain", "hum"]);
 {
   const r = run(ALL), playing = r.open();
   await step(r, () => playing.draw([]));

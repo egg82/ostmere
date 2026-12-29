@@ -208,7 +208,7 @@ class View:
     places: tuple[PlaceView, ...]
     map: tuple[SheetView, ...]
     sounds: tuple[SoundView, ...]
-    """The latest stretch's first. The page plays the first three beds and the first music that belong where it is."""
+    """The latest stretch's first. The page plays the first four beds and the first music that belong where it is."""
     screens: tuple[ScreenView, ...]
     days: tuple[DayView, ...]
     """The player's first."""

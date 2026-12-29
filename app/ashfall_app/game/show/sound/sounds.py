@@ -17,7 +17,7 @@ STOP = "stop"
 
 def sounds(d: Desk, lines: Collection[str] = ()) -> tuple[SoundView, ...]:
     """Beds, silences and music come the latest stretch's first, but the sound of a fire that burns before all of them; then the
-    once sounds in story order. The page takes the first three beds and the first music, and of the once sounds it missed plays
+    once sounds in story order. The page takes the first four beds and the first music, and of the once sounds it missed plays
     the last. One that is placed on a line (`on_line`) comes last, and only while one of those lines is among `lines`, the view's
     own: nothing tells of it before. A bed with no off_line is listed past them too, once its scene is read, with none of them."""
     records = {s.id: s for s in d.catalogue.screens if s.kind == "screen" and "plays" in s.fields}
