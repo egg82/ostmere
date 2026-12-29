@@ -8,7 +8,7 @@ those files differ about the new game, this folder wins.
   `act-5/after-the-ending.md`. Start with `act-1/the-arc-in-one-page.md`; `act-1/words-and-ids.md` explains the ids.
 - `cast/`: who everyone is (`roster/`), how they speak (`voices.md`), and what was decided about them (`ledger.md`).
 - `numbers/`: the paper calendar and the units the sizes are counted in. Every size marked "starting size" is a sum on paper.
-- `sheets/`: the build sheets, one folder a stretch, written from `path/`. `format.md` says what each file holds, and
+- `sheets/`: the build sheets, one folder a stretch, written from `path/`. `format.md` and `format-build.md` say what each file holds, and
   `tools/reset_sheets/sheets.py` checks them or plays them as a story. Where a sheet and the path differ, the sheet wins.
 - `requirements/`: what the build must make true, each with the part of the design it serves: `engine.md` (state, rules, saves, time) and
   `screen.md` (scenes, questions, the stores, the town picture, sound) and `work.md` (cards, places, the mix editor). These replace every older simulation, pacing and engine requirement.
