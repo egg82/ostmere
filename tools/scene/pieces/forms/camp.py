@@ -133,3 +133,15 @@ def rail(state: str, wide: int) -> Image.Image:
 
 def drying(state: str) -> Image.Image:
     return kit.up(rail(state, 36))
+
+
+def strips() -> Image.Image:
+    """The pack's two smoked strips, off their rod: a step for a recipe, at the packs' 1x."""
+    out = Image.new("RGBA", (11, 8))
+    for n, x in enumerate((114, 120)):
+        strip = kit.load(OUTSIDE).crop((x, 268, x + 5, 280))
+        for y in (3, 4):
+            strip.putpixel((0, y), (0, 0, 0, 0))
+            strip.putpixel((4, y), (0, 0, 0, 0))
+        out.alpha_composite(trim(strip).crop((0, 0, 5, 8)), (n * 6, 0))
+    return out
