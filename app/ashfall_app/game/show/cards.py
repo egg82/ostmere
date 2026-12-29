@@ -51,6 +51,7 @@ from .tasks.done import by_days, progress, turn_of
 from .tasks.fill import fill
 from .tasks.loaded import load_shown
 from .kept import found_at, run_waits, waited_on
+from .sound.sounds import press_of
 from .next.opens import may_queue, opens_at, step_ends_at
 from .head import change
 
@@ -174,7 +175,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         work=bar_shown(town, d.at.table.each, card), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
         unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
         no_room=card.standing is not None and not has_room(town, card), laid_for=laid_for(town, card),
-        mixable=mixable(state, card) and not card.on_tasks, needs_home=needs_home(town, card),
+        mixable=mixable(state, card) and not card.on_tasks, press=press_of(d, card), needs_home=needs_home(town, card),
         times=times_done(d.save.economy, card, d.facts, (d.catalogue.cards[old] for old in places_taken(d.at.town).get(card.id, ()))), progress=progress(d, card, state, turn),
         gives=tuple(sorted(store for store in d.catalogue.named_stores if gives(card, store, d.facts.holds))),
         makes=_amounts(d, one_round.makes(town, card)), makes_whole=() if card.standing else tuple(s for s, n in _amounts(d, one_round.makes(town, card)) if past_room(town, s, n, card.comes_again)),

@@ -3,7 +3,7 @@ from .around import BillCard, Camp, Coming, Felt, Goal, NeedBar, Opened, Road, S
 from .base import At, Id, Wire, Words
 from .day.days import Day, DayBar, Mix, OrderRows, PartyChoice, RuleNeed
 from .next.rows import QueueRow
-from .picture import Down, MapSheet, Person, Picture, Place, Sound
+from .picture import Down, MapSheet, Person, Picture, Place, Press, Sound
 from .words import BookMarks, End, Ended, HomeLine, Line, Note, Scene, TalkLine
 from .questions import Changeable, Question
 from .work import Card
@@ -90,6 +90,8 @@ class View(Wire):
     """And under them."""
     book: BookMarks
     sounds: list[Sound]
+    presses: list[Press]
+    """The sounds of the page's own buttons (SC87), each `on` once. A card's `press` names one."""
     screens: list[Screen]
     opened: Opened | None
     """Null: the opening is over, and all of it is open."""

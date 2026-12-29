@@ -10,7 +10,7 @@ from . import around, questions, view, words
 from .day import days
 from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row, tap_rule
-from .convert_drawn import people, picture, places, sheet, sound
+from .convert_drawn import people, picture, places, press, sheet, sound
 from .convert_work import answers, card, setting
 from .convert_words import beside, book_marks, chapter, end, ended, home_line, line, link, note, revision, scene, talk_line
 from .names import Names
@@ -33,7 +33,7 @@ def wire_view(v: View) -> view.View:
         roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[_felt(n, f) for f in v.felt],
         rule_needs=[days.RuleNeed(need=x.state, name=x.name, met_by=n.things(Named.CARD, x.cards)) for x in v.rule_needs],
         picture=None if v.picture is None else picture(n, v.picture), people=people(n, v.people), down=[Down(person=x.person, bed_until=x.bed_until) for x in v.down], places=places(n, v.places),
-        map=[sheet(n, s) for s in v.map], rim_top=list(v.rim_top), rim_under=list(v.rim_under), book=book_marks(v.book), sounds=[sound(s) for s in v.sounds],
+        map=[sheet(n, s) for s in v.map], rim_top=list(v.rim_top), rim_under=list(v.rim_under), book=book_marks(v.book), sounds=[sound(s) for s in v.sounds], presses=[press(p) for p in v.presses],
         screens=[around.Screen(screen=s.screen, new=s.new) for s in v.screens],
         opened=None if v.opened is None else around.Opened(open_parts=list(v.opened.parts), open_skills=list(v.opened.skills)),
         own_words=[view.Word(word=k, text=t) for k, t in v.words.items()],

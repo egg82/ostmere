@@ -50,5 +50,5 @@ def made_view() -> View:
         words={LineKey("why_1"): "Not today."}, town="Example", names=names,
         home=(), scene=SceneView(BeatId("b1"), (spoken("Hello."),), PICTURE, ((STORE, -2),), 9, False), end=None, ended=(), top_line=None, stood=(), talk=(), notes=(),
         book=(), goal_links=(), goal_counts=((1, 3),), picture=PICTURE,
-        people=(PersonView(ANN, None, None, SHED, "Painting", None),), places=(), map=(), sounds=(), screens=(),
+        people=(PersonView(ANN, None, None, SHED, "Painting", None),), places=(), map=(), sounds=(), presses=(), screens=(),
         days=(DayView("p1", DayKind.PERSON, MixId("m1"), MixId("m1"), (), (), None, (), (), None),), greyed_mixes={})

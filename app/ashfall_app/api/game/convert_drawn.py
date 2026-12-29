@@ -1,6 +1,7 @@
 """Pictures, people, places, the map and sounds, from the view to the wire."""
 from collections.abc import Iterable
 
+from ...design.parts.presses import Press
 from ...game import drawn
 from ...game.work import Named
 from . import picture as wire
@@ -50,6 +51,10 @@ def sheet(n: Names, s: drawn.SheetView) -> wire.MapSheet:
         rim=[wire.MapLine(points=[wire.MapPoint(x=x, y=y) for x, y in line]) for line in s.rim],
         dunes=s.dunes,
     )
+
+
+def press(p: Press) -> wire.Press:
+    return wire.Press(on=p.on, recordings=list(p.pieces))
 
 
 def sound(s: drawn.SoundView) -> wire.Sound:

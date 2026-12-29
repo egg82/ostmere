@@ -228,6 +228,15 @@ class Sound(Wire):
     """Null: it plays by its condition. Else only with its lines."""
 
 
+class Press(Wire):
+    """The sound of one kind of press (SC87)."""
+
+    on: Id
+    """`press`, `refused`, `done` or `skill:<skill>`."""
+    recordings: list[Id]
+    """Parts of one sound. A file that is missing: silence."""
+
+
 class Credit(Wire):
     name: Words
     licence: Words | None

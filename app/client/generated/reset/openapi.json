@@ -1960,6 +1960,17 @@
             ],
             "description": "When a card that goes by itself after days next does. Null: it doesn't, its days are over, or the player has stopped it."
           },
+          "press": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `on` of the view's `presses` that starting it, or putting it in Next, sounds. Null: it has the `press` one."
+          },
           "mixable": {
             "description": "save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.",
             "title": "Mixable",
@@ -2165,6 +2176,7 @@
           "cannot_go",
           "hurts",
           "goes_at",
+          "press",
           "mixable",
           "crews_job",
           "theirs",
@@ -6155,6 +6167,30 @@
         "title": "Plays",
         "type": "string"
       },
+      "Press": {
+        "additionalProperties": false,
+        "description": "The sound of one kind of press (SC87).",
+        "properties": {
+          "on": {
+            "$ref": "#/components/schemas/Id",
+            "description": "`press`, `refused`, `done` or `skill:<skill>`."
+          },
+          "recordings": {
+            "description": "Parts of one sound. A file that is missing: silence.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Recordings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "on",
+          "recordings"
+        ],
+        "title": "Press",
+        "type": "object"
+      },
       "Preview": {
         "additionalProperties": false,
         "description": "How things would stand. The stores are those in the view, in the same order.",
@@ -7836,7 +7872,7 @@
       },
       "Sound": {
         "additionalProperties": false,
-        "description": "A sound that should play while it is in the view, in the order given. The page takes the first three beds and the first\nmusic that belong where it is. One seen in the view before isn't started again.",
+        "description": "A sound that should play while it is in the view, in the order given. The page takes the first four beds and the first\nmusic that belong where it is. One seen in the view before isn't started again.",
         "properties": {
           "sound": {
             "$ref": "#/components/schemas/Id"
@@ -9109,6 +9145,14 @@
             "title": "Sounds",
             "type": "array"
           },
+          "presses": {
+            "description": "The sounds of the page's own buttons (SC87), each `on` once. A card's `press` names one.",
+            "items": {
+              "$ref": "#/components/schemas/Press"
+            },
+            "title": "Presses",
+            "type": "array"
+          },
           "screens": {
             "items": {
               "$ref": "#/components/schemas/Screen"
@@ -9202,6 +9246,7 @@
           "rim_under",
           "book",
           "sounds",
+          "presses",
           "screens",
           "opened",
           "away_on",

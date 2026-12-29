@@ -152,6 +152,8 @@ class CardView:
     """The started build that gets what it makes while its stores are full."""
     mixable: bool
     """A mix can take it in."""
+    press: str | None = None
+    """The `on` of presses.jsonl that starting it sounds (SC87). None: the click."""
     fill: Segment | None = None
     """An everyday job's bar (show/tasks/fill.py)."""
     all_day: bool = False

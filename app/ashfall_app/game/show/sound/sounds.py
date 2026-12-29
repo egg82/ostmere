@@ -1,8 +1,10 @@
 """The sounds whose `when` holds, at their `hour` if they have one (SC62, SC63). The page picks what of them is heard."""
 from collections.abc import Collection, Mapping
 
+from ....design.cards import Card
 from ....design.evaluate import first
 from ....design.ids import BeatId, PlaceId
+from ....economy.skills.learning import skill_of
 from ....engine.core.ids import LineKey
 from ....design.records import Screen
 from ....design.sides import listed, parts, words
@@ -31,6 +33,12 @@ def sounds(d: Desk, lines: Collection[str] = ()) -> tuple[SoundView, ...]:
                  if "on_line" in s.fields and d.facts.holds(s.when) and _in_hour(d, s) and s.id not in ended and not _cold(d, s)
                  and (placed := _placed(s, lines) or _past(d, s)) is not None)
     return (*(_sound(d, s, records) for s in (*going, *once)), *hung)
+
+
+def press_of(d: Desk, card: Card) -> str | None:
+    """The `on` of presses.jsonl for the skill that the card has now. None: it has the click."""
+    on = f"skill:{skill_of(card, d.facts)}"
+    return on if any(p.on == on for p in d.catalogue.presses) else None
 
 
 def _placed(record: Screen, lines: Collection[str]) -> PlacedOn | None:
