@@ -1,10 +1,12 @@
 [cord_basket]
-_coil = ["rect 7 2 cord", "rect 5 1 linen | at 1 0", "rect 1 1 bark | each 1,1 4,1"]
-_heap = ["oval 9 5 cord", "line 1 2 7 2 bark", "line 2 1 6 1 linen", "line 2 3 6 3 bark"]
-fill_1 = ["1", "_coil | sub 0 0 6 1 | at 2 4"]
-fill_2 = ["1", "_coil | at 2 3"]
-fill_3 = ["1", "_heap | sub 0 0 9 5 | at 1 0"]
-fill_4 = ["1", "_heap | at 1 0", "_heap | size 7 5 | at 2 -3"]
+_body = ["tubs.empty | sub 0 0 14 13 | ramp cord", "rect 1 1 cord0 | grid 4 3 3 2 1 | at 2 7"]
+_woven = ["_body | clear 0 12 1 1 | clear 13 12 1 1", "rect 1 3 cord1 | each -1,4 14,4", "rect 1 1 cord3 | each -1,3 14,3"]
+_front = "_woven | clear 1 0 14 5 | clear 4 5 8 1"
+_coil = "cords.coiled | size 12 9"
+fill_1 = ["_woven", "_coil | sub 0 0 12 5 | at 2 4", "_front"]
+fill_2 = ["_woven", "_coil | at 2 2", "_front"]
+fill_3 = ["_woven", "_coil | at 2 -1", "_front"]
+fill_4 = ["_woven", "_coil | at 2 -1", "_coil | flip | size 10 8 | at 3 -5", "_front"]
 
 [wooden_bowls]
 one = "1"
@@ -18,14 +20,16 @@ down_stamped = ["down", "rect 2 2 red | each 5,2 20,2 35,2 12,10 27,10"]
 two = ["full", "one | at 15 0"]
 
 [mushrooms]
-_cap = "1 | sub 0 1 9 7 | ramp tallow"
-_pair = "1 | sub 12 4 11 8 | ramp tallow"
-_red = "1 | sub 31 4 9 8 | ramp tallow"
-caps = ["_cap | at 2 0", "_pair | at 11 3", "_red | at 0 7"]
-strings = ["line 0 0 34 2 cord", "_cap | sub 0 0 9 6 | each 2,1 20,2", "_red | sub 0 0 9 6 | each 11,2", "line 0 10 34 12 cord", "_red | sub 0 0 9 6 | each 3,11 20,13", "_cap | sub 0 0 9 6 | at 12 12"]
-cloth = ["rect 36 20 linen | rim bone", "_cap | each 3,2 21,8", "_red | each 13,3 5,11", "_pair | at 23 1"]
-basket = ["2 | at 0 5", "_cap | each -1,2 5,2", "_red | at 2 -1"]
-over_fire = ["_cap | each 0,0 18,1", "_red | at 9 3", "rect 1 1 ink | each 3,1 5,3 6,1 12,5 14,7 21,2 23,4 24,2"]
+_cap = ["_one | trim | ramp bone | sub 0 0 9 6", "_one | trim | ramp bone | sub 0 9 9 2 | at 0 6"]
+_pair = ["_tuft | trim | ramp bone | sub 0 0 13 6", "_tuft | trim | ramp bone | sub 0 9 13 4 | at 0 6"]
+_low = "_cap | flip"
+caps = ["_pair", "_cap | at 14 4", "_low | at 6 9"]
+_strung = ["line 0 0 18 3 cord", "line 18 3 36 0 cord", "_cap | each 1,1 19,3", "_low | each 10,3 28,1"]
+strings = ["_strung", "_strung | at 0 13"]
+cloth = ["seed_cloth.cloth | size 38 21", "_cap | at 7 1", "_pair | at 3 6", "_low | at 25 2", "_pair | flip | at 21 7"]
+basket = ["cord_basket._woven | at 0 5", "_low | at 4 -2", "_cap | each 0,1 7,1", "_low | at 3 4", "cord_basket._front | at 0 5"]
+_lattice = "rect 1 1 white | each 0,0 2,0 4,0 1,1 3,1 0,2 2,2 4,2"
+over_fire = ["_flame | each 0,-6 10,-7", "_pair | at 1 3", "_cap | at 14 6", "_low | at 7 9", "_lattice | each 4,4 16,7 9,10"]
 
 [tubs]
 _side = "1 | sub 0 9 14 4 | swap any wood"
