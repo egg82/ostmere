@@ -12,7 +12,7 @@ from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game import actions as a
 from ashfall_app.game.screen import CardView, View
 from ashfall_app.game.show.picked import could_go
-from ashfall_app.game.work import Queueing
+from ashfall_app.game.work import JobOrder, Queueing
 
 from .see import goal_cards, level, makers, picks, press, rows, short, toward
 
@@ -31,14 +31,22 @@ def send_parties(visit: Visit) -> None:
         rule = known.doer
         if not card.most or card.out or card.back_at is not None or not isinstance(rule, ByParty) or known.at_share:
             continue
-        parties: list[tuple[PersonId, ...]] = [tuple(card.usual), tuple(card.if_empty.people) if card.if_empty else (),
-                                               could_go(rule)[:card.most], could_go(rule)[:card.least]]
+        boards = {p: visit.town.party(card.card, (p,)) for p in could_go(rule)}
+        here = tuple(p for p, board in boards.items() if not isinstance(board, a.Refusal) and not (board.refusal and board.refusal.people))
+        parties: list[tuple[PersonId, ...]] = [tuple(card.usual), tuple(card.if_empty.people) if card.if_empty else (), here[:card.most], here[:card.least]]
         for people in dict.fromkeys(p for p in parties if p):
             if visit.act(a.Send(card.card, people)):
                 visit.pause(2)
                 break
         else:
             visit.refused.append(card.card)
+
+
+def order_jobs(visit: Visit) -> None:
+    """The plus of a goal's job that Next doesn't take, a crew's."""
+    for card in goal_cards(visit.town.view()):
+        if card.job_order is JobOrder.OPEN and visit.act(a.OrderJob(card.card, True)):
+            visit.pause(2)
 
 
 def set_rules(visit: Visit) -> None:

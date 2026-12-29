@@ -7,7 +7,7 @@ from ashfall_app.game import actions as a
 
 from .policy import Policy
 from .see import Pick, picks, press, startable
-from .tend import fill_next, set_mix, set_rules, send_parties, waiting_goals
+from .tend import fill_next, order_jobs, set_mix, set_rules, send_parties, waiting_goals
 from .town import Town
 from .wander import send_party, wander
 
@@ -118,6 +118,7 @@ class Visit:
         if self.random:
             send_party(self)
         send_parties(self)
+        order_jobs(self)
         if not self.random or wander(self):
             set_rules(self)
             fill_next(self)
