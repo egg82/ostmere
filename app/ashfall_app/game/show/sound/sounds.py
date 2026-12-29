@@ -1,4 +1,4 @@
-"""The sounds whose `when` holds (SC62, SC63). The page picks what of them is heard."""
+"""The sounds whose `when` holds, at their `hour` if they have one (SC62, SC63). The page picks what of them is heard."""
 from collections.abc import Collection, Mapping
 
 from ....design.evaluate import first
@@ -7,6 +7,7 @@ from ....engine.core.ids import LineKey
 from ....design.records import Screen
 from ....design.sides import listed, parts, words
 from ...drawn import PlacedOn, Plays, SoundView
+from ...town import side_of
 from ...town.now import burnt_out
 from ...town.pieces import fire_of
 from ..desk import Desk
@@ -21,13 +22,13 @@ def sounds(d: Desk, lines: Collection[str] = ()) -> tuple[SoundView, ...]:
     own: nothing tells of it before. A bed with no off_line is listed past them too, once its scene is read, with none of them."""
     records = {s.id: s for s in d.catalogue.screens if s.kind == "screen" and "plays" in s.fields}
     order = {s.id: s.order for s in d.catalogue.stretches}
-    told = sorted((s for s in records.values() if "on_line" not in s.fields and d.facts.holds(s.when)), key=lambda s: order[s.stretch])
+    told = sorted((s for s in records.values() if "on_line" not in s.fields and d.facts.holds(s.when) and _in_hour(d, s)), key=lambda s: order[s.stretch])
     ended = {name for s in told if s.fields["plays"] == STOP for name in listed(s.fields["ends"])}
     there = [s for s in told if s.fields["plays"] != STOP and s.id not in ended and not _cold(d, s)]
     once = [s for s in there if s.fields["plays"] == Plays.ONCE.value]
     going = sorted((s for s in there if s.fields["plays"] != Plays.ONCE.value), key=lambda s: (fire_of(s) is None, -order[s.stretch]))
     hung = tuple(_sound(d, s, records, placed) for s in records.values()
-                 if "on_line" in s.fields and d.facts.holds(s.when) and s.id not in ended and not _cold(d, s)
+                 if "on_line" in s.fields and d.facts.holds(s.when) and _in_hour(d, s) and s.id not in ended and not _cold(d, s)
                  and (placed := _placed(s, lines) or _past(d, s)) is not None)
     return (*(_sound(d, s, records) for s in (*going, *once)), *hung)
 
@@ -61,6 +62,11 @@ def _named(named: object) -> tuple[str, ...]:
 def _there(named: object, lines: Collection[str]) -> tuple[str, ...]:
     """Of one name, or a list of them, those among `lines`."""
     return tuple(n for n in _named(named) if n in lines)
+
+
+def _in_hour(d: Desk, record: Screen) -> bool:
+    """One with no `hour` plays at both."""
+    return record.fields.get("hour", side_of(d.light)) == side_of(d.light)
 
 
 def _cold(d: Desk, record: Screen) -> bool:
