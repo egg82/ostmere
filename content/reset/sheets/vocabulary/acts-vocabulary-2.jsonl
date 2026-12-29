@@ -128,15 +128,11 @@
 {"field": "scope", "value": "family", "what": "only family"}
 {"field": "scope", "value": "far lamps guard", "what": "only far lamps guard"}
 {"field": "scope", "value": "far road", "what": "only far road"}
-{"field": "scope", "value": "far table", "what": "only far table"}
-{"field": "scope", "value": "far_lamps", "what": "the states iv-7 id"}
-{"field": "scope", "value": "far_table", "what": "the states iii-7 id"}
 {"field": "scope", "value": "feeding a place that is outside", "what": "only feeding a place that is outside"}
 {"field": "scope", "value": "fever's worst", "what": "only fever's worst"}
 {"field": "scope", "value": "field", "what": "only field"}
 {"field": "scope", "value": "fight", "what": "only fight"}
 {"field": "scope", "value": "fill_rack", "what": "the play i-2 id"}
-{"field": "scope", "value": "film_way", "what": "the states ii-1 id"}
 {"field": "scope", "value": "filter", "what": "only filter"}
 {"field": "scope", "value": "filter_bed", "what": "the play ii-4 id"}
 {"field": "scope", "value": "first in the standing order until full", "what": "only first in the standing order until full"}
@@ -287,7 +283,6 @@
 {"field": "scope", "value": "nest_from", "what": "the states iv-3 id"}
 {"field": "scope", "value": "nets", "what": "only nets"}
 {"field": "scope", "value": "newt", "what": "only newt"}
-{"field": "scope", "value": "next Clear", "what": "only next Clear"}
 {"field": "scope", "value": "night gallery", "what": "only night gallery"}
 {"field": "scope", "value": "night_lamps", "what": "only night lamps"}
 {"field": "scope", "value": "night_stakes", "what": "the play ii-3 id"}
@@ -364,7 +359,6 @@
 {"field": "scope", "value": "road", "what": "the road crew, or the road"}
 {"field": "scope", "value": "road_2", "what": "the play iv-7 id"}
 {"field": "scope", "value": "road_lead", "what": "the states i-4 id"}
-{"field": "scope", "value": "road_party", "what": "only road party"}
 {"field": "scope", "value": "road_stretch", "what": "only road stretch"}
 {"field": "scope", "value": "roofs and film", "what": "only roofs and film"}
 {"field": "scope", "value": "rope_from", "what": "the states ii-7 id"}
@@ -461,7 +455,6 @@
 {"field": "scope", "value": "town", "what": "everybody in town, or anybody's hours"}
 {"field": "scope", "value": "town end lamps", "what": "only town end lamps"}
 {"field": "scope", "value": "town_guard", "what": "only town guard"}
-{"field": "scope", "value": "trade", "what": "only trade"}
 {"field": "scope", "value": "trade_run", "what": "the play iii-8 id"}
 {"field": "scope", "value": "two days", "what": "only two days"}
 {"field": "scope", "value": "two far lamps out; walks past them a day longer", "what": "only two far lamps out; walks past them a day longer"}
