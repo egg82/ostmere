@@ -31,6 +31,7 @@ from .limits.kinds import off_loads
 from .settling.signs import signed
 from .limits.pools import POOLED, ash_turned, drawn_from, let_go, of_pools, open_to, pools, stands
 from .limits.wood import in_dry_wood
+from .cardlife.aside import with_an_end
 from .cardlife.piles import wanting
 from .stores import Town, acts, amount_in, amounts, cap, put, scaled, uses
 from .went import back_home
@@ -92,7 +93,7 @@ def shift(town: Town, store: StoreId, by: int) -> Economy:
 def _laid_by(town: Town, store: StoreId, by: int) -> tuple[Town, int]:
     """With what of a gift goes to the job that gathers the store, and what is left of it: half while something else draws on the store, else
     all (1100). What the store is short of its least stays there first, and so does the odd unit."""
-    wants = wanting(town)
+    wants = with_an_end(town, wanting(town))
     if not any(s == store for _, s in wants) or (card := town.goes_to(town, wants, store)) is None:
         return town, by
     workers = town.workers(town)

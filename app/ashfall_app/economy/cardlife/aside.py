@@ -9,6 +9,7 @@ from ...engine.core.ids import CardId, StoreId
 from ..hands.days import only
 from ..hands.mixes import shares_now
 from ..limits.floors import spare
+from ..stages import goes_on
 from ..state import CardState, Day, Economy, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, put
 from .piles import wanting
@@ -75,7 +76,13 @@ def goes_to(town: Town, wants: Mapping[tuple[CardId, StoreId], int], store: Stor
     store too (852), and else the first of the plan. Where none has started, the first entry of Next that waits for it (1100)."""
     if (first := kept(town, wants).get(store)) is not None:
         return first[0]
-    return gathers(town, wants, (store,)).get(store)
+    return first_started(town, wants, (store,)).get(store) or gathers(town, wants, (store,)).get(store)
+
+
+def with_an_end(town: Town, wants: Mapping[tuple[CardId, StoreId], int]) -> Mapping[tuple[CardId, StoreId], int]:
+    """Those of jobs that are done one day. One that is done over and over is what they share a store with, and gathers nothing for its next round
+    (1100): it would put half by for itself."""
+    return {key: n for key, n in wants.items() if not goes_on(town.plan.catalogue.cards[key[0]])}
 
 
 def gathers(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Collection[StoreId]) -> Mapping[StoreId, CardId]:
@@ -83,7 +90,8 @@ def gathers(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Col
     wants it and waits for nothing but stores and the hands. Where that is a line or a load, which have no pile, it gathers for none (1102)."""
     from ..settling.free import next_price, waits_for_more  # deferred: free -> days -> ... -> here
     wants = {key: n for key, n in wants.items() if key[1] in stores}
-    out = dict(first_started(town, wants, stores)) if wants else {}
+    ends = with_an_end(town, wants)
+    out = dict(first_started(town, ends, stores)) if ends else {}
     held = set[StoreId]()
     for entry in town.economy.orders.queue if {store for _, store in wants} - out.keys() else ():
         if isinstance(entry, QueuedTap) and not town.plan.catalogue.cards[entry.card].standing:

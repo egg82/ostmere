@@ -7,7 +7,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..shares import Held, Source, Table, Use, Worker, drawn_on
 from ..state import Economy
-from ..cardlife.aside import gathers, kept
+from ..cardlife.aside import first_started, gathers, kept
 from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_out, is_short, open_backings
 from .cellar import packed
 from .floors import gathers_from
@@ -54,12 +54,13 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
     aside = kept(town, wants)
     filled = {store for store, top in caps.items() if amount_in(town.economy, store) >= top or packed(town, store)}
     first, drawn = gathers(town, wants, caps.keys() - aside.keys()), drawn_on(running, workers)
+    spare_to = {**first, **first_started(town, wants, filled - aside.keys())}
     out: dict[StoreId, Held] = {}
     for store, top in caps.items():
         there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
         full = store in filled
         least, level = gathers_from(town, store) or (0, 0)
-        job, left_by = aside.get(store, (first.get(store) if full or there >= least else None, ()))
+        job, left_by = aside.get(store, (spare_to.get(store) if full else first.get(store) if there >= least else None, ()))
         half = job is not None and store not in aside and store in drawn and there <= top and there >= least
         wanted_by = _spare_to(wants, store, job)
         out[store] = Held(full or job is not None and not half, there == 0 or parted and dry, full or parted and not dry, there > top, wanted_by,
