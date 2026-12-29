@@ -2,7 +2,6 @@
 games of its own moves them into the account a code or words name, through the app on a database of the test's own
 (devices.py). Each refusal moves nothing; only the requesting session's own games ever move, and only one way."""
 from collections.abc import Iterator
-from typing import Any
 
 import pytest
 
