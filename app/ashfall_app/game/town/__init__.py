@@ -20,7 +20,7 @@ from .company import Placed
 from .figures import (Seated, Stand, abed_of, beds_of, burns_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of,
                       whereabouts)
 from .files import files_of
-from .guests import Staged, anchor, at_table, awake, guests
+from .guests import Staged, anchor, at_table, guests, sleeps
 from .now import Now, focus
 from .pieces import drawn_as, fire_of, lit_as, shown
 
@@ -120,8 +120,9 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
                 if p not in heard and p not in sitting and p not in gone}
     if theirs == "day":   # a day off is drawn at rest (SC72): their piece's plain standing
         everyone |= {p: replace(got, pose="standing") for p in now.off if isinstance(got := everyone.get(p), Stand)}
-    if staged is not None:
-        everyone |= {p: awake(catalogue, hurt.get(p, facts), p, got) for p in staged.who if isinstance(got := everyone.get(p), Stand)}
+    up = [p for p in staged.who if sleeps(catalogue, hurt.get(p, facts), p, everyone.get(p))] if staged else []
+    by_day = standing(here, facts, "day", _of(catalogue, "people"), spots, _of(catalogue, "poses"), {}, hurt) if up else {}
+    everyone = {p: got for p, got in everyone.items() if p not in up} | {p: by_day[p] for p in up if p == PLAYER and p in by_day}
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
     anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
     at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
@@ -142,13 +143,18 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     there, beside = seated(everyone, name, now.scene, spots, table=table, beds=beds, abed=abed), dict[PersonId, Stand]()
     if staged is not None and not isinstance(staged.seats, tuple):
         first_look = place(there, {})
-        placed_now = {p for p in (PLAYER, *staged.who) if first_look.person(p) is not None}
+        placed_now = {p for p in (PLAYER, *staged.who) if first_look.person(p) is not None and not sleeps(catalogue, hurt.get(p, facts), p, everyone.get(p))}
         missing = [p for p in staged.who if p not in placed_now and p not in heard]
         spot = staged.seats or _said(record.fields.get("seats"), facts)
+        next_to = anchor(staged.who, placed_now)
+        if spot is None and next_to is None and (next_to := next((p for p in up if p in by_day), None)):   # everybody slept: the first is up
+            everyone[next_to] = by_day[next_to]
+            there = seated(everyone, name, now.scene, spots, beds=beds, abed=abed)
+            missing.remove(next_to)
         if spot is not None:
-            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None, hurt), beds=beds, abed=abed)
-        elif (next_to := anchor(staged.who, placed_now)) is not None:
-            beside = guests(catalogue, facts, missing, "", next_to, hurt)
+            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None, hurt, up), beds=beds, abed=abed)
+        elif next_to is not None:
+            beside = guests(catalogue, facts, missing, "", next_to, hurt, up)
     seats, placed = there.figures, place(there, beside)
     files = files_of(_of(catalogue, "files"))
 

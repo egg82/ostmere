@@ -26,9 +26,10 @@ def _is(catalogue: Catalogue, facts: Facts, person: PersonId, what: str) -> bool
     return state in catalogue.states and facts.value((Fact.STATE, state)) == what
 
 
-def awake(catalogue: Catalogue, facts: Facts, person: PersonId, stand: Stand) -> Stand:
-    """Nobody a scene seats is drawn asleep but the hurt: they stand."""
-    return stand if stand.pose not in SLEEPS or _is(catalogue, facts, person, "hurt") else replace(stand, pose="standing")
+def sleeps(catalogue: Catalogue, facts: Facts, person: PersonId, stand: object) -> bool:
+    """Drawn asleep, which nobody of a scene is but the hurt (ruling 1127): the player is where an idle day has
+    them, and the others are guests."""
+    return isinstance(stand, Stand) and stand.pose in SLEEPS and not _is(catalogue, facts, person, "hurt")
 
 
 def anchor(who: Sequence[PersonId], placed: Collection[PersonId]) -> PersonId | None:
@@ -37,8 +38,8 @@ def anchor(who: Sequence[PersonId], placed: Collection[PersonId]) -> PersonId | 
 
 
 def guests(catalogue: Catalogue, facts: Facts, who: Sequence[PersonId], spot: str,
-           next_to: PersonId | None, own: Mapping[PersonId, Facts] = {}) -> dict[PersonId, Stand]:
-    """Those of `who` who can be drawn, in its order: at `spot`, or next to `next_to`."""
+           next_to: PersonId | None, own: Mapping[PersonId, Facts] = {}, up: Collection[PersonId] = ()) -> dict[PersonId, Stand]:
+    """Those of `who` who can be drawn, in its order: at `spot`, or next to `next_to`. Those `up` from their sleep only stand."""
     records = [s for s in catalogue.screens if s.kind == "people"]
     poses = [s for s in catalogue.screens if s.kind == "poses"]
     out: dict[PersonId, Stand] = {}
@@ -49,7 +50,8 @@ def guests(catalogue: Catalogue, facts: Facts, who: Sequence[PersonId], spot: st
         got = posed(person, [r for r in records if r.id == person], theirs, poses)
         if got is not None:
             piece, pose = got
-            out[person] = awake(catalogue, theirs, person, Stand(spot, piece, pose, None if next_to is None else PersonTarget(next_to)))
+            stand = Stand(spot, piece, pose, None if next_to is None else PersonTarget(next_to))
+            out[person] = replace(stand, pose="standing") if person in up or sleeps(catalogue, theirs, person, stand) else stand
     return out
 
 
