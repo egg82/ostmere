@@ -63,14 +63,14 @@ def test_assets_404_and_app_starts_without_the_volume(tmp_path: Path, monkeypatc
 def test_the_page_loads_the_bundle_of_its_own_build(tmp_path: Path, monkeypatch: MonkeyPatch):
     """Mid-deploy a page and its bundle can come from two builds: the page names its build in the bundle's path, so the
     other build answers 404 there (and the page reloads once, static/index.html) instead of running a foreign bundle."""
-    (tmp_path / "game.js").write_text("// js")
-    (tmp_path / "game.css").write_text("/* css */")
+    (tmp_path / "front.js").write_text("// js")
+    (tmp_path / "front.css").write_text("/* css */")
     monkeypatch.setattr(page_files, "CLIENT", tmp_path)
     monkeypatch.setenv("BUILD_VERSION", "main-abc-1")
     client = TestClient(create_app())
     page = client.get("/").text
     assert "{{build}}" not in page
-    for name in ["game.js", "game.css"]:
+    for name in ["front.js", "front.css"]:
         assert f'"/build/main-abc-1/{name}" onerror="bootFailed()"' in page
         assert client.get(f"/build/main-abc-1/{name}").status_code == 200
         assert client.get(f"/build/main-abc-0/{name}").status_code == 404   # another build's path

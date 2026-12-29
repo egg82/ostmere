@@ -114,8 +114,8 @@ def test_every_route_of_the_app_is_a_server_path_or_a_file_the_web_pods_serve(pa
 def test_the_web_server_serves_the_page_its_bundle_and_the_assets(page_files: Path):
     client = TestClient(web.create_app())
     front = client.get("/")
-    assert front.status_code == 200 and '"/build/main-abc-1/game.js"' in front.text
-    for path in ["/build/main-abc-1/game.js", "/build/main-abc-1/game.css",
+    assert front.status_code == 200 and '"/build/main-abc-1/front.js"' in front.text
+    for path in ["/build/main-abc-1/front.js", "/build/main-abc-1/front.css",
                  "/icons/favicon.svg", "/favicon.ico", "/fonts/im-fell-english-sc-latin.woff2", "/fonts/fonts.css", "/privacy", "/robots.txt", "/llms.txt", "/assets/art/ruin.png"]:
         r = client.get(path)
         assert r.status_code == 200, path
@@ -127,16 +127,6 @@ def test_the_web_server_serves_the_page_its_bundle_and_the_assets(page_files: Pa
         assert r.status_code == 404, path
         assert r.headers["x-ashfall-build"] == "main-abc-1", path
         assert r.headers.get_list("x-ashfall-server") == ["web"], path
-
-
-def test_the_new_games_page_has_its_own_path_and_bundle(page_files: Path):
-    client = TestClient(web.create_app())
-    new = client.get("/new")
-    assert new.status_code == 200 and "{{build}}" not in new.text and "game.js" not in new.text
-    for name in ["new.js", "new.css"]:
-        assert f'"/build/main-abc-1/{name}"' in new.text
-        assert client.get(f"/build/main-abc-1/{name}").status_code == 200
-    assert "new.js" not in client.get("/").text
 
 
 def test_webz_is_ready_when_the_images_bundle_is_there(page_files: Path):
