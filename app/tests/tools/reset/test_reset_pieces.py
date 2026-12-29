@@ -16,13 +16,14 @@ GONE: Record = {"id": "not_had_yet", "kind": "sound", "shows": "a hen", "from": 
 """Planted, because the sheets may have every piece they want."""
 
 
-def found(monkeypatch: pytest.MonkeyPatch, rows: list[Record], records: dict[str, list[Record]] | None = None) -> list[str]:
+def found(monkeypatch: pytest.MonkeyPatch, rows: list[Record], records: dict[str, list[Record]] | None = None,
+          presses: list[Record] | None = None) -> list[str]:
     sheets = copy.deepcopy(SHEETS)
     for kind, more in (records or {}).items():
         sheets[0].records[kind] += more
 
-    def instead(_root: Path, _kind: str) -> list[Record]:
-        return rows
+    def instead(root: Path, kind: str) -> list[Record]:
+        return {"pieces": rows, "presses": presses}.get(kind) or shared(root, kind)
     monkeypatch.setattr(pieces, "shared", instead)
     return pieces.problems(sheets, ROOT)
 
@@ -129,3 +130,19 @@ def test_a_record_at_odds_with_its_pieces_is_found(plant: str, monkeypatch: pyte
     kind, record, says = RECORD_PLANTS[plant]
     rows = [*ROWS, GONE] if GONE["id"] in record["piece"] else ROWS
     assert found(monkeypatch, rows, {kind: [{"id": "x"} | record]}) == [f"{SHEETS[0].id}: {kind} x: {says}"]
+
+
+PRESS_PLANTS: dict[str, tuple[Record, str]] = {
+    "for no skill": ({"on": "skill:no_such"}, "presses: skill:no_such is no press, and no card's skill"),
+    "there twice": ({"on": "press"}, "presses: press is there 2 times"),
+    "no such piece": ({"piece": "no_such", "asset": "no_such"}, "presses: skill:mining: no piece called no_such"),
+    "not picked": ({"asset": None}, "presses: skill:mining: it has no asset"),
+}
+
+
+@pytest.mark.parametrize("plant", PRESS_PLANTS)
+def test_a_faulty_press_is_found(plant: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    change, says = PRESS_PLANTS[plant]
+    rows = shared(ROOT, "presses")
+    row = {k: v for k, v in (rows[0] | {"on": "skill:mining"} | change).items() if v is not None}
+    assert found(monkeypatch, ROWS, presses=[*rows, row]) == [says]

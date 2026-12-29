@@ -1,0 +1,9 @@
+{"on": "press", "piece": "press_click", "asset": "press_click", "sound": "a small click", "why": "Every button that nothing else here is for"}
+{"on": "refused", "piece": "press_refused", "asset": "press_refused", "sound": "the same click, lower and dull", "why": "The press was felt, and did nothing"}
+{"on": "done", "piece": "press_done", "asset": "press_done", "sound": "a small hard thing set down", "why": "A job under the player's own hands has ended"}
+{"on": "skill:woodcutting", "piece": "press_wood", "asset": "press_wood", "sound": "one chop into wood", "why": "The job's own work"}
+{"on": "skill:foraging", "piece": "press_forage", "asset": "press_forage", "sound": "one dig in wet sand", "why": "The job's own work"}
+{"on": "skill:scavenging", "piece": "press_stone", "asset": "press_stone", "sound": "gravel turned over", "why": "The job's own work"}
+{"on": "skill:building", "piece": "press_build", "asset": "press_build", "sound": "two blows on a stake", "why": "The job's own work"}
+{"on": "skill:cooking", "piece": "press_cook", "asset": "press_cook", "sound": "a clay pot touched", "why": "The job's own work"}
+{"on": "skill:crafting", "piece": "press_craft", "asset": "press_craft", "sound": "leather bent in the hands", "why": "The job's own work"}

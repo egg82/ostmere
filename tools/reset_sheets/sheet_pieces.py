@@ -11,6 +11,8 @@ WANTS = (("scene", "art"), ("people", "sprite"), ("screen", "sound"))
 """The files whose records name pieces, and the field that says in words what is wanted."""
 FROM = ("owned", "made", "drawn", "missing")
 MISSING = "missing: "
+PRESSES = ("press", "refused", "done")
+"""What a sound in `presses.jsonl` can be for, beside a card's skill."""
 NAMED: dict[str, tuple[str, ...]] = {"owned": ("credit",), "made": ("how", "credit"), "drawn": ("how",)}
 
 
@@ -35,7 +37,23 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
                 (placed if "on_line" in s else loose).update(_ids(s, "piece"))
     out += [f"piece {i} is held back for a line, and other music plays it" for i in sorted(placed & loose)]
     whole = len(sheets) == len(list(root.glob("*/stretch.json")))
+    presses = shared(root, "presses")
+    used |= {i for r in presses for i in _ids(r, "piece")}
+    out += [f"presses: {r['on']}: {x}" for r in presses for x in _record(r, "sound", by_id)]
+    out += _presses(presses, {c["skill"] for s in sheets for c in s["play"] if isinstance(c["skill"], str)} if whole else None)
     return out + [f"piece {i}: no record wants it" for i in by_id if whole and i not in used]
+
+
+def _presses(rows: list[Record], skills: set[str] | None) -> Iterator[str]:
+    """Each is for one thing, once, and has its pick. `skills` are the cards', or None where not every sheet is read."""
+    for on, n in Counter(r["on"] for r in rows).items():
+        if n > 1:
+            yield f"presses: {on} is there {n} times"
+        kind, _, skill = on.partition(":")
+        if on not in PRESSES and (kind != "skill" or skill in ("", "none") or (skills is not None and skill not in skills)):
+            yield f"presses: {on} is no press, and no card's skill"
+    yield from (f"presses: there is none for {on}" for on in PRESSES if on not in {r["on"] for r in rows})
+    yield from (f"presses: {r['on']}: it has no {key}" for r in rows for key in ("piece", "asset", "sound", "why") if not r.get(key))
 
 
 def _ids(record: Record, key: str) -> list[str]:

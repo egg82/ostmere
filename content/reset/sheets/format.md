@@ -24,6 +24,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `open`, `works`, `source` |
 | `abilities.jsonl` | one person's bent for some kinds of work, for the whole game and beside the stretches' folders | `person`, `cant`, `slow`, `good`, `when` |
 | `needs.jsonl` | one thing that everybody in town needs, for the whole game and beside the stretches' folders | `id`, `on`, `met_by`, `source` |
+| `presses.jsonl` | one sound that a press or a finished job makes, for the whole game and beside the stretches' folders | `on`, `piece`, `asset`, `sound`, `why` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art`, `small_view` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `beside`, `page`, `leads`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture`, `reached`, `became` |
