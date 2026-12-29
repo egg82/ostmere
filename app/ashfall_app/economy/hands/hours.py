@@ -47,20 +47,26 @@ def _of_their_day(effect: Effect) -> bool:
         and (effect.per is Per.DAY or effect.per is Per.ONCE and effect.op is Do.SET)
 
 
+def _of_a_crews_day(effect: Effect) -> bool:
+    """Hand-hours a day of a crew's people's, where the rate says that is its unit."""
+    return effect.on is On.HOURS and effect.unit == HAND_HOURS and effect.per is Per.DAY and _plain(effect) and all(isinstance(t, CrewTarget) for t in effect.reaches)
+
+
 def _of_the_towns_week(effect: Effect) -> bool:
     """Days a week of the town's people, held evenly for as long as its `when` holds."""
     return effect.per is Per.WEEK and _known(effect) and _on_the_town(effect)
 
 
 def changes_day(effect: Effect) -> bool:
-    """It gives somebody more or fewer hours to have. One that only takes some of them is a claim (`held_daily`)."""
-    return _of_their_day(effect) and effect.op in (Do.SET, Do.ADD) and not is_less(effect)
+    """It gives somebody more or fewer hours to have, or multiplies what they are given. One that only takes some of them is a claim
+    (`held_daily`)."""
+    return _of_their_day(effect) and effect.op in (Do.SET, Do.ADD, Do.TIMES) and not is_less(effect)
 
 
 def held_daily(effect: Effect) -> bool:
     """A part of the day that is taken before any share. What gives somebody more or fewer hours to have is no claim (`changes_day`)."""
     if effect.on is On.HOURS:
-        return is_less(effect) and (_of_their_day(effect) or _of_the_towns_week(effect) or load_card(effect) is not None)
+        return is_less(effect) and (_of_their_day(effect) or _of_a_crews_day(effect) or _of_the_towns_week(effect) or load_card(effect) is not None)
     if effect.per is Per.EACH and effect.on is On.SHARE:
         return _takes(effect) and bool(effect.each) and all(isinstance(t, StateTarget) or t in COUNTED for t in effect.each)
     if effect.per is not Per.DAY or not _known(effect):

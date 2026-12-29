@@ -892,7 +892,6 @@
 {"field": "scope", "phrase": "lens_office", "kind": "card", "ids": ["iv-4/lens_walk"]}
 {"field": "scope", "phrase": "lens_strip_and_row_strip", "kind": "card", "ids": ["iv-4/lens_strip", "iv-5/row_strip"]}
 {"field": "scope", "phrase": "less_deep_loads", "kind": "state", "ids": ["deep_loads"]}
-{"field": "scope", "phrase": "lessons", "kind": "when", "ids": ["letters_way=prudence"]}
 {"field": "scope", "phrase": "lettice", "kind": "person", "ids": ["lettice"]}
 {"field": "scope", "phrase": "lift", "kind": "card", "ids": ["ii-7/lift"]}
 {"field": "scope", "phrase": "lift_room", "kind": "state", "ids": ["lift_room"]}

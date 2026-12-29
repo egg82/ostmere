@@ -266,8 +266,9 @@ class Loop:
             if (new := step(at.town)) != self.economy:
                 self.economy = new
                 return None
-        self.economy, self.sets = withdrawn(at.town)
-        if self.sets:
+        economy, self.sets = withdrawn(at.town)
+        if self.sets or economy != self.economy:
+            self.economy = economy
             return None
         if (begun := begins(at.town)) != self.economy:
             self._left(begun)
