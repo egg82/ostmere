@@ -52,8 +52,12 @@ bare = ["smoking_rack._poles | sub 5 8 22 6 | at 4 4", "smoking_rack._poles | su
 hung = ["bare", "pegged_pelts._meat | row 5 4 | at 6 9"]
 
 [pole_bridge]
-bridge = "1 | halve"
-planks = "1 | halve | sub 4 9 45 25"
+_poles = "1 | halve | ramp wetwood | mul 0.82 0.8 0.8"
+planks = "_poles | sub 4 9 45 25"
+_narrow = ["_poles | sub 0 0 53 14", "_poles | sub 0 28 53 12 | at 0 14"]
+bridge = ["_narrow | sub 0 0 44 26", "_narrow | sub 12 0 41 26 | at 44 0"]
+over_bog = ["_way", "bridge | at 52 110"]
+over_bog_pale = ["_pale_way", "bridge | at 52 110"]
 
 [signpost]
 bare = ["1", "rect 12 4 wood | at 2 3", "rect 12 1 woodlight | at 2 3", "rect 8 1 wooddark | at 4 5"]
