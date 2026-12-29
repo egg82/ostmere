@@ -1,11 +1,11 @@
 """What lies on the low ground past the ruin, seen from the camp: the way out through the gap, and the old field over the
-crest. Both are the packs' own ground, laid flat and then drawn row by row as it lies away from the eye: the farther a
-row, the narrower and the hazier. Worked at the packs' 1x."""
+crest. The way's shape is a picture made for this game, in the colours of the packs' own path; the field is the packs' soil,
+drawn row by row as it lies away from the eye. Both are hazier the farther they lie. Worked at the packs' 1x."""
 from __future__ import annotations
 
 import random
+from bisect import bisect_left
 from collections.abc import Callable
-from itertools import pairwise
 
 from PIL import Image, ImageChops
 
@@ -14,14 +14,8 @@ from draw.place import H, W, canvas
 from grounds import build, lay
 from pieces.ops import halve
 
-WAY = ((78, 151), (74, 149), (70, 149), (66, 150), (62, 149), (58, 146), (55, 145), (53, 145))
-"""The way's middle, (row, column), from inside the gap up to the crest."""
-EYE = 44
-"""The row it would shrink to nothing at."""
-BROAD = 0.52
-"""How many columns it is wide for each row it lies under EYE."""
-FLAT = 28
-"""How wide the way is laid before it is drawn off into the distance."""
+CORNER = (140, 52)
+"""Where the made way's left top lies, (column, row)."""
 CLEARER = 0.55
 """How much of the low ground's haze the way takes: with all of it, it is lost at the crest."""
 FURROWS = "curated/terrain/terrain_summer_ff_field_plot_b.png"
@@ -32,13 +26,6 @@ FAN = (146, 30)
 APART = 0.21
 """How far apart they are for each row below that."""
 SOIL = kit.Grade(sat=0.0, mul=(0.95, 0.98, 1.08), bright=0.7, contrast=0.85)
-
-
-def _between(points: tuple[tuple[int, int], ...], row: int) -> float:
-    for (y0, x0), (y1, x1) in pairwise(points):
-        if y1 <= row <= y0:
-            return x0 + (x1 - x0) * (y0 - row) / (y0 - y1)
-    raise ValueError(f"row {row} is off the way")
 
 
 def _in_front(walls: Image.Image) -> Image.Image:
@@ -68,25 +55,41 @@ def _veiled(img: Image.Image) -> Image.Image:
     return out
 
 
-def track(walls: Image.Image) -> Image.Image:
-    """The way of the ground `road`, going off through the gap to the crest."""
-    flat = Image.new("RGBA", (96, 512))
-    lay.put(flat, {"of": "track", "line": [[48, -20], [48, 532]], "wide": 2 * FLAT}, lay.SEED)
-    way, out, rng = halve(flat), Image.new("RGBA", (W // 2, H // 2)), random.Random(lay.SEED)
-    for y in range(WAY[-1][0], WAY[0][0] + 1):
-        wide, mid = BROAD * (y - EYE), _between(WAY, y)
-        along = round(2400 / (y - EYE)) % way.height
-        for x in range(round(mid - wide / 2), round(mid + wide / 2)):
-            at = way.width / 2 + (x + 0.5 - mid) / wide * (FLAT - 7)
-            if y < 74 or rng.random() < (79 - y) / 5:
-                out.putpixel((x, y), kit.rgba(_load(way), min(max(int(at), 0), way.width - 1), along))
-    return _shown(out, _veiled, walls)
-
-
 def _load(img: Image.Image) -> kit.Pixels:
     px = img.load()
     assert px is not None
     return px
+
+
+def _light(c: tuple[int, int, int, int]) -> int:
+    return 299 * c[0] + 587 * c[1] + 114 * c[2]
+
+
+def _ramp() -> list[tuple[int, int, int, int]]:
+    """The colours of the ground `track` as the camp's paths are laid, dark to light, its few darkest and palest left out."""
+    flat = Image.new("RGBA", (96, 512))
+    lay.put(flat, {"of": "track", "line": [[48, -20], [48, 532]], "wide": 56}, lay.SEED)
+    small = halve(flat)
+    px = _load(small)
+    laid = sorted((c for x in range(small.width) for y in range(small.height) if (c := kit.rgba(px, x, y))[3] == 255), key=_light)
+    return laid[len(laid) // 50:-len(laid) // 50]
+
+
+def track(walls: Image.Image) -> Image.Image:
+    """The way going off through the gap to the crest: its shape and shading are the made picture `grounds/camp_way`, its
+    colours the ground `track`."""
+    way, ramp = kit.made("grounds/camp_way"), _ramp()
+    px, lights = _load(way), [_light(c) for c in ramp]
+    spots = [(x, y) for y in range(way.height) for x in range(way.width) if kit.rgba(px, x, y)[3]]
+    own = [_light(kit.rgba(px, x, y)) for x, y in spots]
+    lo, hi = sorted(own)[len(own) // 4], sorted(own)[-len(own) // 6]        # its edge to the ramp's dark end, its worn middle to the light
+    out, rng = Image.new("RGBA", (W // 2, H // 2)), random.Random(lay.SEED)
+    for (x, y), light in zip(spots, own, strict=True):
+        row = CORNER[1] + y
+        if row < 74 or rng.random() < (79 - row) / 5:        # its near end goes out into the camp's ground
+            aim = lights[0] + (light - lo) / (hi - lo) * (lights[-1] - lights[0])
+            out.putpixel((CORNER[0] + x, row), ramp[min(bisect_left(lights, aim), len(ramp) - 1)])
+    return _shown(out, _veiled, walls)
 
 
 def field(walls: Image.Image) -> Image.Image:
