@@ -2,7 +2,7 @@
 from ...design.cards import ByParty, Card
 from ...design.ids import PLAYER, PersonId
 from ..cards import Wait, state_of, waits
-from ..cardlife.parties import Cant, Why, busy_with, needs_player, party_now, why_not
+from ..cardlife.parties import Cant, Why, busy_with, lost, needs_player, party_now, why_not
 from ..cardlife.places import one_or_the_player, places_of
 from ..stores import Town
 
@@ -37,8 +37,8 @@ def lacking(town: Town, card: Card) -> tuple[Cant, ...]:
     if not isinstance(card.doer, ByParty) or card.at_share or card.between is not None or Wait.PARTY not in why or set(why) - {Wait.PARTY, Wait.PILE}:
         return ()
     party = party_now(town, card)
-    if not party.unsent and not ordered(town, card):
-        return ()
+    if not party.unsent and not ordered(town, card):   # it goes by itself: only what nobody else can do waits for somebody by name
+        return tuple(c for c in party.cant if not lost(town, c.person)) if len({*card.doer.come, *card.doer.if_empty}) == 1 else ()
     if missing := tuple(c for c in party.missing if c.why in COMES_BACK):
         return missing
     if ordered(town, card):
