@@ -5,7 +5,10 @@ _plank = "2 | sub 40 78 32 16"
 _wall = "_plank | row 4 32 | sub 0 0 103 16 | each 0,0 0,14"
 _door = "1 | sub 92 48 24 30"
 _house = ["_wall | at 4 90", "_door | at 44 90", "1 | sub 2 80 10 28 | each 2,92 99,92"]
-camp_whole = ["_house", "_thatched"]
+# Where the hall stands the roof is 12 rows lower than it is drawn, to keep its ridge in the town picture: whole rows of
+# shingles out of the slope, and under the frame a flatter pair of rafters.
+_cut_thatch = ["_thatched | sub 0 0 111 42 | at 0 12", "_thatched | sub 0 54 111 42 | at 0 54"]
+camp_whole = ["_house", "_cut_thatch"]
 plank_whole = ["_house", "_gable | swap grey+blue+green greywood"]
 _pole = "1 | sub 52 10 6 68"
 posts = ["_pole | at 52 0", "_pole | each 4,52 100,52", "_pole | at 52 52"]
@@ -14,7 +17,11 @@ _beam = "_log | row 2 50"
 _rafters = ["_log | slope -53 | at 3 -1", "_log | slope 53 | at 54 -1"]
 frame = ["_rafters", "posts", "_log | sub 0 0 45 6 | each 9,56 57,56", "_beam | at 4 92"]
 walls = ["frame", "_house"]
-half_thatch = ["walls", "_thatched | sub 0 0 56 96"]
+_cut_rafters = ["_log | slope -40 | at 3 12", "_log | slope 40 | at 54 12"]
+_cut_posts = ["_pole | sub 0 0 6 30 | at 52 12", "_pole | sub 0 42 6 26 | at 52 42", "_pole | each 4,52 100,52", "_pole | at 52 52"]
+_cut_frame = ["_cut_rafters", "_cut_posts", "_log | sub 0 0 45 6 | each 9,56 57,56", "_beam | at 4 92"]
+_cut_walls = ["_cut_frame", "_house"]
+half_thatch = ["_cut_walls", "_cut_thatch | sub 0 0 56 96"]
 half_plank = ["walls", "_gable | swap grey+blue+green greywood | sub 0 0 56 96"]
 _low_top = ["1 | sub 2 14 22 16 | at 0 55", "1 | sub 8 14 34 16 | row 2 34 | at 22 55", "1 | sub 24 14 22 16 | at 89 55"]
 _low_eave = ["1 | sub 2 54 22 25 | at 0 71", "1 | sub 8 54 34 25 | row 2 34 | at 22 71", "1 | sub 24 54 22 25 | at 89 71"]
@@ -22,12 +29,12 @@ _low_roof = ["_low_top", "_low_eave"]
 low_whole = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.74 0.62"]
 under_earth = "clay_heap.heap"
 loft_timber = ["pole_bridge.planks", "roof_props.prop | turn | ramp wetwood | each 2,-7 6,-3"]
-hall_posts = ["posts", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
-hall_frame = ["frame", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
-hall_walls = ["walls", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
-hall_half_thatch = ["half_thatch", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
-hall_low = ["low_whole", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
-thatch_walls = ["walls", "rect 1 1 ink | fade 0.004 | each 0,0 108,119"]
+hall_posts = ["_cut_posts", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
+hall_frame = ["_cut_frame", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
+hall_walls = ["_cut_walls", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
+hall_half_thatch = ["half_thatch", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
+hall_low = ["low_whole", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
+thatch_walls = ["_cut_walls", "rect 1 1 ink | fade 0.004 | each 0,12 108,119"]
 
 [cellar]
 _earth = "1 | sub 48 40 32 24 | ramp earth"
