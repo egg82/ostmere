@@ -10,7 +10,7 @@ from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.floors import spare
 from ..limits.rooms import has_room
-from ..stages import held_word
+from ..stages import held_word, only_takes
 from ..state import Day, Economy, Queued, QueuedTap, TapRule
 from ..stores import Town, amount_in, cap, line_use, put, shut
 from .lying import by_load, count_of, dries_until, lies
@@ -60,6 +60,12 @@ def laid(town: Town, card: Card) -> Economy:
 def of_loads(town: Town, entry: Queued) -> bool:
     """An entry of Next for a job laid a load at a time: it wants no hands, and `began` says that its own load lies there."""
     return isinstance(entry, QueuedTap) and by_load(town.plan.catalogue.cards[entry.card])
+
+
+def beside(town: Town, entry: Queued) -> bool:
+    """An entry of Next that wants no hands, so that it starts whatever stands above it and stops nothing under it: a load, or a job that only
+    takes something (1101)."""
+    return of_loads(town, entry) or isinstance(entry, QueuedTap) and only_takes(town.plan.catalogue.cards[entry.card], town.facts)
 
 
 def lay_turns(town: Town) -> list[tuple[StoreId, int]]:

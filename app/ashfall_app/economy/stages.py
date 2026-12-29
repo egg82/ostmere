@@ -116,6 +116,12 @@ def takes_hands(card: Card, facts: Facts) -> bool:
     return card.doer.crew == PersonTarget(PLAYER) or card.doer.crew is None and bool(first(card.work_hh, facts.holds))
 
 
+def only_takes(card: Card, facts: Facts) -> bool:
+    """The player's to start, it takes something from the stores and has no work of its own. Next starts it beside whatever has the hands (1101)."""
+    return (card.stretch != OPENING and isinstance(card.doer, ByCrew) and card.standing is None and taps(card, facts) and not takes_hands(card, facts)
+            and not any(case.value for case in card.work_hh) and not own_days(card, facts) and any(n for case in card.inputs for n in case.value.values()))
+
+
 def counts_taps(card: Card, facts: Facts) -> bool:
     """A tap of it takes the player's hands or their whole day, and is an entry of Next. A line is one too, as a run."""
     return isinstance(card.doer, ByCrew) and card.standing is None and (takes_hands(card, facts) or taps(card, facts) and bool(own_days(card, facts)))

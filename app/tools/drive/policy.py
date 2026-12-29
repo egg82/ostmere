@@ -36,6 +36,8 @@ class Policy:
     """How often Next repeats a tap of the goal's."""
     own_rules: tuple[str, ...] = ("damp_wood", "dry_wood", "meals")
     """Stores the player sets a rule of their own on."""
+    queue_goal: bool = True
+    """A job of the goal's that is short of a store is put into Next and left there, as by its tile's button."""
     prefer: tuple[str, ...] = ("cook_pot",)
     """Makers tried first for such a rule."""
     rules_off: tuple[str, ...] = ()

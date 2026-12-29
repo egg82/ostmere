@@ -1,6 +1,6 @@
 """Whether a line that takes something has room for what it makes. One that would only waste what it takes gives up the hands. What a
 hand-hour teaches or adds to the camp is no reason to go on."""
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 from dataclasses import replace
 from fractions import Fraction
 
@@ -28,17 +28,23 @@ RULED = "ruled:"
 what it takes, where another waits for a whole thing of each."""
 
 
-def has_room(town: Town, card: Card) -> bool:
+def has_room(town: Town, card: Card, piles: Set[StoreId] | None = None) -> bool:
     """For the line that has the hands any room will do, and another begins once there is room for a whole thing. What an open build
     wants always has room, and so has a line that takes nothing. An everyday job of a later stretch has room by the stores alone, whatever
-    it takes, or by a build that has started (`laid_for`): the tile, the opened card, the refusal and the hands' letting go all ask here."""
+    it takes, or by a build that has started (`laid_for`): the tile, the opened card, the refusal and the hands' letting go all ask here.
+    `piles` are the stores whose spare goes to a pile, for who can't ask `laid_for` since that asks him."""
     if (made := _made(town, card)) is None:
         return True
+    in_piles = made & piles if piles is not None else None
     if by_load(card):   # any room at all takes a load
-        return any(amount_in(town.economy, store) < cap(town, store) and not packed(town, store) for store in made) or laid_for(town, card) is not None
+        return any(amount_in(town.economy, store) < cap(town, store) and not packed(town, store) for store in made) or _in_a_pile(town, card, in_piles)
     if _any_room(town, card, made):
         return True
-    return laid_for(town, card) is not None if runs_by_tap(card) else any(store in made for _, store in wanting(town))
+    return _in_a_pile(town, card, in_piles) if runs_by_tap(card) else any(store in made for _, store in wanting(town))
+
+
+def _in_a_pile(town: Town, card: Card, known: Set[StoreId] | None) -> bool:
+    return laid_for(town, card) is not None if known is None else bool(known)
 
 
 def laid_for(town: Town, card: Card) -> CardId | None:

@@ -9,6 +9,7 @@ from ...engine.core.ids import CardId, StoreId
 from ..hands.days import only
 from ..hands.mixes import shares_now
 from ..limits.floors import spare
+from ..stages import goes_on
 from ..state import CardState, Day, Economy, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, put
 from .piles import wanting
@@ -27,7 +28,7 @@ def _alone(town: Town) -> Mapping[StoreId, tuple[CardId, ...]]:
     return out
 
 
-def _started(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
+def on_the_way(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
     """Those tapped, or with a share in a mix that is on, or that comes on again after the one round of a line that has the hands. The
     lines and loads of rules and of Next are left out: whether one can begin asks for its room, and that asks here. Asked of all the cards at once:
     everybody's shares are worked out for it."""
@@ -57,7 +58,7 @@ def _wanted(town: Town, wants: Mapping[tuple[CardId, StoreId], int], lines: Mapp
     """Of the piles of started jobs, those of a store that a line takes by itself, in the order they have it."""
     open_ = [(card, store) for card in sorted(town.builds, key=lambda c: _first(town, c)) for store in lines
              if (card.id, store) in wants]
-    started = _started(town, {card.id for card, _ in open_})
+    started = on_the_way(town, {card.id for card, _ in open_})
     return [(card.id, store) for card, store in open_ if card.id in started]
 
 
@@ -71,17 +72,50 @@ def kept(town: Town, wants: Mapping[tuple[CardId, StoreId], int]) -> Mapping[Sto
 
 
 def goes_to(town: Town, wants: Mapping[tuple[CardId, StoreId], int], store: StoreId) -> CardId | None:
-    """The one started job that a full store's spare goes whole to (863): the job started first where a line that works by itself takes the
-    store too (852), and else the first of the plan. None where no job that wants it has started."""
+    """The one job that a full store's spare goes whole to (863): the job started first where a line that works by itself takes the
+    store too (852), and else the first of the plan. Where none has started, the first entry of Next that waits for it (1100)."""
     if (first := kept(town, wants).get(store)) is not None:
         return first[0]
-    return first_started(town, wants, (store,)).get(store)
+    return first_started(town, wants, (store,)).get(store) or gathers(town, wants, (store,)).get(store)
+
+
+def with_an_end(town: Town, wants: Mapping[tuple[CardId, StoreId], int]) -> Mapping[tuple[CardId, StoreId], int]:
+    """Those of jobs that are done one day. One that is done over and over is what they share a store with, and gathers nothing for its next round
+    (1100): it would put half by for itself."""
+    return {key: n for key, n in wants.items() if not goes_on(town.plan.catalogue.cards[key[0]])}
+
+
+def gathers(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Collection[StoreId]) -> Mapping[StoreId, CardId]:
+    """By store, the one job that what it wants gathers for (1100): the first of the plan that has started, and else the first entry of Next that
+    is short of a store and waits for nothing else but the hands, with what stands above it held (1110). Where that is done over and over, as a line
+    or a load is, it has no pile, and the store gathers for none."""
+    from ..settling.free import takes  # deferred: free -> days -> ... -> here
+    ends = {key: n for key, n in with_an_end(town, wants).items() if key[1] in stores}
+    out = dict(first_started(town, ends, stores)) if ends else {}
+    if not {store for _, store in ends} - out.keys():
+        return out
+    piles, above, held = _taking_in(town, wants), dict[StoreId, int](), set[StoreId]()
+    for entry in town.economy.orders.queue:
+        asked = takes(town, entry, piles)
+        above |= {store: above.get(store, 0) + n for store, n in asked.items()}
+        if isinstance(entry, QueuedTap | QueuedRun) and any(above[store] > spare(town, store) for store in asked):
+            out |= {store: entry.card for store in asked if (entry.card, store) in ends and store not in out and store not in held}
+            held |= asked.keys()
+    return out
+
+
+def _taking_in(town: Town, wants: Mapping[tuple[CardId, StoreId], int]) -> frozenset[StoreId]:
+    """The stores whose spare some job's pile takes, whichever it is: which one asks who waits for room, and that asks this."""
+    from ..settling.free import waits_for_more  # deferred, as in `gathers`
+    ahead = {entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedTap) and not goes_on(town.plan.catalogue.cards[entry.card])
+             and not waits_for_more(town, entry)}
+    return frozenset(store for card, store in wants if card in ahead) | first_started(town, wants, {store for _, store in wants}).keys()
 
 
 def first_started(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Collection[StoreId]) -> Mapping[StoreId, CardId]:
     """By store, the first of the plan that wants it and has started."""
     open_ = [(card, store) for card, store in wants if store in stores]
-    started, out = _started(town, {card for card, _ in open_}), dict[StoreId, CardId]()
+    started, out = on_the_way(town, {card for card, _ in open_}), dict[StoreId, CardId]()
     for card, store in open_:
         if card in started:
             out.setdefault(store, card)
@@ -94,7 +128,7 @@ def set_aside(town: Town) -> Economy:
     wants = wanting(town)
     found = _wanted(town, wants, lines) if lines and wants else []
     was = {name: CardId(name.removeprefix(SINCE)) for name in economy.tallies if name.startswith(SINCE)}
-    still = _started(town, set(was.values()))
+    still = on_the_way(town, set(was.values()))
     gone = [name for name, card in was.items() if card not in still]
     since = {SINCE + card: economy.tallies.get(SINCE + card, economy.time) for card, _ in found}
     if gone or any(name not in economy.tallies for name in since):

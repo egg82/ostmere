@@ -64,12 +64,12 @@ def opens_at(d: Desk, card: Card, ready: Mapping[CardId, int], nobody_on: bool) 
     if Wait.PILE not in waits(town, card):
         lacking = lacks(town, card)
         return _done_at(d, lacking.card if lacking else None, ready)
-    return _paid_at(d, {store: n - state.pile.get(store, 0) for store, n in asks(town, card, None).items()})
+    return _paid_at(d, {store: n - state.pile.get(store, 0) for store, n in asks(town, card, None).items()}, card.id)
 
 
-def _paid_at(d: Desk, takes: Mapping[StoreId, int]) -> int | None:
+def _paid_at(d: Desk, takes: Mapping[StoreId, int], card: CardId | None = None) -> int | None:
     """When the stores hold all of it that they are short of now."""
-    times = [_there(d, store, n) for store, n in takes.items() if n > spare(d.at.town, store)]
+    times = [_there(d, store, n, card) for store, n in takes.items() if n > spare(d.at.town, store)]
     known = [t for t in times if t is not None]
     return max(known) if known and len(known) == len(times) else None
 
@@ -91,7 +91,7 @@ def _done_at(d: Desk, card: CardId | None, ready: Mapping[CardId, int]) -> int |
     return soonest(ready.get(card) if end is None else end, hands_leave(d, town.plan.catalogue.cards[card]))
 
 
-def _there(d: Desk, store: StoreId, takes: int) -> int | None:
+def _there(d: Desk, store: StoreId, takes: int, card: CardId | None = None) -> int | None:
     """When the store can pay that. None: it doesn't rise, has no room for it, or a rule that is on lets go of it before then."""
     town, cap = d.at.town, d.at.caps.get(store)
     need = takes + floor(town, store)
@@ -101,5 +101,5 @@ def _there(d: Desk, store: StoreId, takes: int) -> int | None:
     on = [(rule, when) for i, rule in enumerate(day.rules) if rule_holds(town, day, i) for when in waits_of(rule)]
     if any(isinstance(w, OnStore) and w.store == store and not w.over and freed_at(town, store, lines(town, rule, w)[1]) < need for rule, w in on):
         return None
-    when = reaches(d.at.table.rates.get(store, Fraction(0)), d.save.economy.time, takes - spare(town, store))
+    when = reaches(d.at.table.rates.get(store, Fraction(0)) + (d.at.table.piles.get((card, store), Fraction(0)) if card else 0), d.save.economy.time, takes - spare(town, store))
     return None if when is not None and need > cap_at(town, d.at.table, store, when) else when

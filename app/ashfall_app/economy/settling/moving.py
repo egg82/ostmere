@@ -9,7 +9,7 @@ from ..hands.called import counted, marks, moving_turns
 from ..hands.claims import left_now, worked
 from ..hands.times import theirs_at, worked_at
 from ..limits import cellar
-from ..limits.floors import floor
+from ..limits.floors import floor, gathers_from
 from ..limits.pools import counted_by, pool_left, tallied
 from ..measures import DUG, FULL, WEEK, Seen, digging, last_work, turns
 from ..needs.pool import pool_at, pool_turns
@@ -44,7 +44,7 @@ def crossings(at: Instant) -> list[int]:
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
         lines = [*([] if packed and store in cellar.BOTH else [at.caps[store] + (there > at.caps[store])]), *([at.caps[store] - an_hour(at, store)] if store in economy.parted else []),
-                 *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
+                 *(gathers_from(at.town, store) or ()), *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
         out.append(reaches(rate, economy.time, -there))
@@ -53,7 +53,7 @@ def crossings(at: Instant) -> list[int]:
             if (left := pool_left(at.town.plan, economy, at.town.facts, x.source)) and (got := counted_by(at.town.plan, x)) > 0]
     for (card, store), left in (*at.wants.items(), *at.lacks.items()):
         more = left + floor(at.town, store) - amount_in(economy, store)
-        out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
+        out.append(reaches(at.table.rates.get(store, NONE) + at.table.piles.get((card, store), NONE), economy.time, more))
     out += [reaches(hands, economy.time, left_now(economy, economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
     out += [*(case.ends for case in economy.cases), *pool_turns(at), *clears_at(at.town)]

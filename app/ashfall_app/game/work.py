@@ -7,7 +7,7 @@ from ..design.cards import ByCrew, Card
 from ..design.conditions import Facts
 from ..design.ids import OPENING, PlaceId, StateId
 from ..economy.loads.lying import by_load
-from ..economy.stages import own_days, runs_by_tap, takes_hands, taps
+from ..economy.stages import only_takes, own_days, runs_by_tap, takes_hands, taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
 from ..economy.state import Queued, Until
@@ -72,14 +72,15 @@ class Queueing(Enum):
 
 
 def queues_as(card: Card, facts: Facts) -> Queueing | None:
-    """For the view and for the refusals alike. None: neither. After the opening, only what a tap gives the player's hands or their whole day."""
+    """For the view and for the refusals alike. None: neither. After the opening, only what a tap gives the player's hands or their whole day,
+    and what takes something and no hands at all (1101)."""
     if not isinstance(card.doer, ByCrew):
         return None
     if by_load(card):
         return Queueing.LOAD
     if card.standing is not None:
         return Queueing.RUN if card.stretch == OPENING or runs_by_tap(card) else None
-    tapped = taps(card, facts) if card.stretch == OPENING else takes_hands(card, facts) or bool(own_days(card, facts))
+    tapped = taps(card, facts) if card.stretch == OPENING else takes_hands(card, facts) or bool(own_days(card, facts)) or only_takes(card, facts)
     return Queueing.TAP if tapped else None
 
 

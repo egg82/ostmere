@@ -6,16 +6,18 @@ from typing import TYPE_CHECKING
 
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.ids import PLAYER, CrewId, PersonId
-from ashfall_app.economy.state import AmountMark, CardShare, MixRule, OnStore, QueuedRun, QueuedTap, ShareMark, TapRule
-from ashfall_app.engine.core.ids import MixId, StoreId
+from ashfall_app.economy.state import AmountMark, CardShare, MixRule, OnStore, Queued, QueuedRun, QueuedTap, ShareMark, TapRule
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game import actions as a
-from ashfall_app.game.screen import CardView
+from ashfall_app.game.screen import CardView, View
 from ashfall_app.game.show.picked import could_go
+from ashfall_app.game.work import Queueing
 
-from .see import goal_cards, level, makers, picks, press, rows, short
+from .see import goal_cards, level, makers, picks, press, rows, short, toward
 
 if TYPE_CHECKING:
+    from .policy import Policy
     from .visit import Visit
 
 NEXT_ROWS = 6
@@ -35,6 +37,8 @@ def send_parties(visit: Visit) -> None:
             if visit.act(a.Send(card.card, people)):
                 visit.pause(2)
                 break
+        else:
+            visit.refused.append(card.card)
 
 
 def set_rules(visit: Visit) -> None:
@@ -73,16 +77,42 @@ def _change_rules(visit: Visit) -> None:
         visit.act(a.SetRules(PLAYER, want))
 
 
+def waiting_goals(policy: Policy, view: View) -> list[CardView]:
+    """The goal's jobs that wait in Next for a store, where the player leaves them there."""
+    if not policy.queue_goal:
+        return []
+    return [x for x in goal_cards(view) if x.queue_as is not None and short(x)]
+
+
+def _queued(card: CardView) -> Queued:
+    return QueuedRun(card.card) if card.queue_as == Queueing.RUN else QueuedTap(card.card)
+
+
+def _add_waiting(visit: Visit) -> None:
+    for card in waiting_goals(visit.policy, visit.town.view()):
+        have = rows(visit.town.view())
+        if card.may_queue and not card.in_next and len(have) < NEXT_ROWS:
+            visit.act(a.SetQueue((*have, _queued(card))))
+
+
+def _picks(view: View, refused: list[CardId]) -> list[CardView]:
+    """What leads to a job whose send was refused, then the rest."""
+    first = [y for x in view.cards if x.card in refused for y in toward(view, x)]
+    return list({x.card: x for x in (*first, *picks(view))}.values())
+
+
 def fill_next(visit: Visit, clear_only: bool = False) -> None:
     """Up to six jobs that can start, the runs pressed as often as they fit before the next visit."""
     queued = rows(visit.town.view())
-    keep = tuple(e for e in queued
-                 if getattr(e, "answered", False) or getattr(e, "before_rules", False) or not isinstance(e, QueuedRun | QueuedTap))
+    waits = {x.card for x in waiting_goals(visit.policy, visit.town.view())}
+    keep = tuple(e for e in queued if getattr(e, "answered", False) or getattr(e, "before_rules", False)
+                 or not isinstance(e, QueuedRun | QueuedTap) or e.card in waits)
     if keep != queued:
         visit.act(a.SetQueue(keep))
     if clear_only:
         return
-    for pick in [x.card for x in picks(visit.town.view())]:
+    _add_waiting(visit)
+    for pick in [x.card for x in _picks(visit.town.view(), visit.refused)]:
         view = visit.town.view()
         card = next((x for x in view.cards if x.card == pick), None)
         have = rows(view)
@@ -91,7 +121,7 @@ def fill_next(visit: Visit, clear_only: bool = False) -> None:
         if card is None or card.in_next or card.queue_as is None:
             continue
         if card.may_queue:
-            visit.act(a.SetQueue((*have, QueuedRun(pick) if card.queue_as.value == "run" else QueuedTap(pick))))
+            visit.act(a.SetQueue((*have, _queued(card))))
         elif card.queue_as.value == "run" and not have:
             visit.act(press(view, card))
     _repeat_next(visit)
@@ -100,6 +130,7 @@ def fill_next(visit: Visit, clear_only: bool = False) -> None:
 def _repeat_next(visit: Visit) -> None:
     view = visit.town.view()
     goal = {x.card for x in goal_cards(view)}
+    waits = {x.card for x in waiting_goals(visit.policy, view)}
     runs = [(r.entry, r.left_s) for r in view.queue.rows
             if isinstance(r.entry, QueuedRun) and r.left_s and not r.lacks]
     if not runs:
@@ -112,7 +143,7 @@ def _repeat_next(visit: Visit) -> None:
     queued = rows(view)
     want = tuple(
         replace(e, times=times[e.card]) if isinstance(e, QueuedRun) and e.card in times
-        else replace(e, times=visit.policy.goal_taps) if isinstance(e, QueuedTap) and e.card in goal else e
+        else replace(e, times=visit.policy.goal_taps) if isinstance(e, QueuedTap) and e.card in goal and e.card not in waits else e
         for e in queued)
     if want != queued:
         visit.act(a.SetQueue(want))
