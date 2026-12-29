@@ -23,6 +23,8 @@ from .town import Line, Town
 
 FATAL = ("raise", "differs")
 """The kinds that fail a play."""
+TOLD_STEPS = 100
+"""Advances that the check of one told time may cost, several halvings of two days."""
 
 type Told = tuple[int, str, str]
 """The second told, what of, and whose id."""
@@ -34,6 +36,7 @@ class Watch:
         self._filed = set[tuple[str, ...]]()
         self._out_of_room = set[tuple[str, str]]()
         self._dry, self._accepted, self._seen = 0, 0, set[object]()
+        self._advances = 0
         town.wrong, town.viewed = self.note, self.stores
 
     def note(self, kind: str, ids: list[str], before: Save) -> None:
@@ -87,6 +90,7 @@ class Watch:
             (self.out / "error.txt").write_text(traceback.format_exc())
 
     def _to(self, save: Save, at: int) -> Save:
+        self._advances += 1
         return api.advance(save, self.town.catalogue, at).save
 
     def _told(self, save: Save, until: int, rng: random.Random) -> None:
@@ -97,13 +101,18 @@ class Watch:
         if not found:
             return
         at, what, whose = rng.choice(found)
+        stop = self._advances + TOLD_STEPS
         while at > save.economy.time + 1:
             near = self._to(save, at - 1)
             if (at, what, whose) in told(api.view(near, self.town.catalogue)):
                 if not happened(api.view(self._to(near, at), self.town.catalogue), at, what, whose):
                     self.note("told-time", [what, whose, "not-then"], near)
                 return
-            before, after = self._moves(save, at, what, whose)
+            moved = self._moves(save, at, what, whose, stop)
+            if moved is None:
+                self.note("told-unfinished", [what, whose, "step-limit"], save)
+                return
+            before, after = moved
             if self._feeds(before, what, whose) == self._feeds(after, what, whose) and not self._paid(before, after, at, what, whose):
                 self.note("told-time", [what, whose, "moved-before"], before)
                 return
@@ -112,10 +121,13 @@ class Watch:
                 return
             save, at = after, new
 
-    def _moves(self, save: Save, at: int, what: str, whose: str) -> tuple[Save, Save]:
-        """The town a second before the view stops telling `at`, and as it does. `save` tells it, and a second before `at` doesn't."""
+    def _moves(self, save: Save, at: int, what: str, whose: str, stop: int) -> tuple[Save, Save] | None:
+        """The town a second before the view stops telling `at`, and as it does. `save` tells it, and a second before `at` doesn't.
+        None where the steps run out first."""
         low, high = save, at - 1
         while high - low.economy.time > 1:
+            if self._advances >= stop:
+                return None
             middle = self._to(low, (low.economy.time + high) // 2)
             if (at, what, whose) in told(api.view(middle, self.town.catalogue)):
                 low = middle
