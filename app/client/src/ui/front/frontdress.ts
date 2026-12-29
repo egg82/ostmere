@@ -42,11 +42,10 @@ function byId(id: string): HTMLElement | null {
 export function dress(d: DressIn): void {
   const text = new Text(d.content);
   const stageBox = byId("stage");
-  const chip = byId("ledger");
   const sub = byId("sub");
-  if (!stageBox || !chip || !sub) return;
+  if (!stageBox || !sub) return;
   const pictures = Pictures.open(d.content.scales.quantity_per_item, cardLanes(d.content));
-  const stage = pictures.then((p) => glimpse(stageBox, chip, p, text, d.content));
+  const stage = pictures.then((p) => glimpse(stageBox, p));
   const main = byId("begin");
   if (main) main.textContent = text.get(UI.frontBegin);
   const [newest] = d.saves;
@@ -91,7 +90,6 @@ export function dress(d: DressIn): void {
     if (main) main.textContent = text.get(s ? UI.frontContinue : UI.frontBegin);
     sub.textContent = s ? savedLine(text, s, Date.now()) : text.get(UI.frontFirst);
     keep.root.hidden = s === null;
-    chip.hidden = s !== null;   // the ledger line's figures are the canned moment's, never a save's
     asking = false;
     showTrash();
     const view = s ? places.view(s.save_id) : Promise.resolve(null);

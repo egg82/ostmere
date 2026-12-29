@@ -83,5 +83,5 @@ async function dressDoor(api: GameApi, me: Me | null, game: Wire["Glance"] | Unr
     choice.show();
   } else if (!old) by("sub").textContent = text.get(UI.frontFirst);
   const pictures = await Pictures.open(content.scales.quantity_per_item, cardLanes(content));
-  glimpse(by("stage"), by("ledger"), pictures, text, content);
+  glimpse(by("stage"), pictures);
 }

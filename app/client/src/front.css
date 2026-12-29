@@ -9,9 +9,6 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
 #stage { position: relative; flex: 1 1 auto; min-height: 14rem; overflow: hidden; background: var(--stage); }
 .pic-in { position: absolute; inset: 0; }
 .pic-art { position: absolute; display: block; image-rendering: pixelated; }
-#ledger { position: absolute; top: .5rem; right: .75rem; z-index: 1; font-size: var(--t-meta); color: var(--ink); text-shadow: 0 1px 3px #000, 0 0 8px #000; font-variant-numeric: tabular-nums; pointer-events: none; }
-#ledger b { color: var(--ink-hi); font-weight: 400; }
-#ledger .rate { color: var(--ink-hi); font-weight: 500; margin-left: .35em; }
 
 /* the story strip: the newest line bright, the one before dimmer */
 .front-strip { flex: none; padding: .5rem .75rem .6rem; background: var(--bg); color: var(--ink-hi); border-top: 1px solid var(--rule); }
