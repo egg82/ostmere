@@ -13,11 +13,12 @@ pressed_ash = ["oval 48 14 print | fade 0.5", "oval 38 9 print | fade 0.4 | at 5
 [deer_and_elk]
 _elk = "1 | swap yellow+brown+red deer"
 elk_standing = "_elk"
-_doe = "2 | sub 0 0 50 46"
+_coat = "2 | mul 0.74 0.76 0.84"
+_doe = "_coat | sub 0 0 50 46"
 deer_standing = "_doe"
 deer_walk_1 = "_doe"
-deer_walk_2 = "2 | sub 50 0 50 46"
-deer_walk_3 = "2 | sub 100 0 50 46"
+deer_walk_2 = "_coat | sub 50 0 50 46"
+deer_walk_3 = "_coat | sub 100 0 50 46"
 deer_grazing = ["_doe | clear 0 0 19 28 | clear 19 0 5 26", "_doe | sub 14 24 8 10 | at 13 27", "_doe | sub 8 15 14 12 | at 4 32"]
 deer_lying = ["oval 30 4 ink | fade 0.5 | at 12 37", "_doe | sub 14 26 27 9 | at 12 30", "_doe | sub 18 35 22 9 | size 22 3 | at 15 37", "_doe | sub 8 15 14 16 | at 6 20"]
 elk_lying = ["oval 42 5 ink | fade 0.5 | at 13 58", "_elk | sub 16 34 38 16 | at 14 43", "_elk | sub 18 50 36 12 | size 34 4 | at 17 57", "_elk | sub 0 0 32 46 | at -2 8"]
