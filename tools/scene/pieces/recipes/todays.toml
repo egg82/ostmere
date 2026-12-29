@@ -27,9 +27,9 @@ stage_2 = { today = "day_three.daythree_made.rack_roof 1 | day_three.daythree_ma
 steep = { today = "pieces.forms.roofs.wood_roof" }
 
 [ridge_watch]
-ring = { today = "day_three.daythree_fire.watch_ring" }
-laid = { today = "day_three.daythree_fire.watch_ring | day_three.daythree_fire.watch_laid" }
-lit = { today = "day_three.daythree_fire.watch_ring | day_three.daythree_fire.watch_lit" }
+ring = { today = "pieces.forms.camp.watch_fire ring" }
+laid = { today = "pieces.forms.camp.watch_fire laid" }
+lit = { today = "pieces.forms.camp.watch_fire lit" }
 
 [pole_bay]
 open = { today = "day_three.daythree_made.bay" }
@@ -42,14 +42,16 @@ white = { today = "pieces.forms.frost.over_town" }
 red = { today = "day_three.daythree_world.warm_glow 146" }
 
 [track_kill]
-kill = { today = "day_four.dayfour_world.kill walls | day_four.dayfour_world.wolf_prints walls" }
+kill = { today = "pieces.forms.tracks.kill walls" }
 
 [print_ring]
-ring = { today = "day_four.dayfour_world.ring_prints" }
+ring = { today = "pieces.forms.tracks.ring" }
 
 [turned_beds]
-stage_1 = { today = "day_four.dayfour_made.turned 1" }
-stage_2 = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3" }
+stage_1 = { today = "pieces.beds.turned 1" }
+stage_2 = { today = "pieces.beds.turned 3" }
+# Clods, for the pieces that borrow them.
+_clods = { today = "day_four.dayfour_made.turned 1" }
 
 [ridge_light]
 lit = { today = "draw.night.ridge" }
@@ -73,9 +75,10 @@ evening = { today = "draw.parts.firelight 0.55 + draw.parts.firelight 0.7" }
 evening_backed = { today = "draw.parts.firelight 0.55 + draw.parts.firelight 0.25 + draw.parts.firelight 0.7" }
 
 [opened_fire]
-laid = { today = "day_one.dayone_pieces.camp_fire 0" }
-lit = { today = "day_one.dayone_pieces.camp_fire 1" }
-flames = { today = "day_one.dayone_pieces.flames" }
+laid = { today = "pieces.forms.camp.camp_fire laid" }
+lit = { today = "pieces.forms.camp.camp_fire lit" }
+flames = { today = "pieces.forms.camp.camp_fire flames" }
+_from_above = { today = "day_one.dayone_pieces.flames" }
 
 [opened_fireback]
 stones = { today = "day_one.dayone_pieces.fireback" }
@@ -101,16 +104,16 @@ steep = { today = "pieces.forms.roofs.shelter" }
 built = { today = "day_one.dayone_pieces.woodstack" }
 
 [opened_drying]
-bare = { today = "draw.parts.rack" }
-drying = { today = "draw.parts.wood_drying | draw.parts.rack" }
+bare = { today = "pieces.forms.camp.drying bare" }
+drying = { today = "pieces.forms.camp.drying drying" }
 
 [opened_birch]
 felled = { today = "draw.parts.birch 0 | draw.parts.birch 1" }
 
 [opened_snares]
-one = { today = "day_one.dayone.snare 0" }
-two = { today = "day_one.dayone.snare 0 | day_one.dayone.snare 1" }
-three = { today = "day_one.dayone.snare 0 | day_one.dayone.snare 1 | day_one.dayone.snare 2" }
+one = { today = "pieces.forms.camp.snares 1" }
+two = { today = "pieces.forms.camp.snares 2" }
+three = { today = "pieces.forms.camp.snares 3" }
 
 [opened_stones]
 one = { today = "draw.parts.stones_heap 0" }
@@ -127,53 +130,59 @@ one = { today = "draw.parts.dry_stack 0" }
 two = { today = "draw.parts.dry_stack 0 | draw.parts.dry_stack 1" }
 
 [scored_line]
-line = { today = "day_eight.dayeight_world.scored_line" }
+line = { today = "pieces.forms.outside.scored_line" }
 
 [wall_gate]
 shut = { today = "day_eight.dayeight_made.gate" }
 
 [road_smokes]
-smokes = { today = "day_eight.dayeight_world.road_smoke walls" }
+smokes = { today = "pieces.forms.outside.smokes walls" }
 
 [stake_hut]
 hut = { today = "day_eleven.dayeleven_made.hut" }
 
 [tally_stump]
-one_cut = { today = "day_eleven.dayeleven_made.tally_board" }
+one_cut = { today = "pieces.forms.boards.tally 1" }
 
 [leaning_spear]
 leaning = { today = "day_four.dayfour_made.spear_leaning" }
 
 [camp_road]
-length_1 = { today = "day_sixteen.daysixteen_made.road road_1 walls" }
-length_2 = { today = "day_sixteen.daysixteen_made.road road_2 walls" }
-length_3 = { today = "day_sixteen.daysixteen_made.road road_3 walls" }
-length_4 = { today = "day_sixteen.daysixteen_made.road road_4 walls" }
+length_1 = { today = "pieces.forms.ways.road road_1" }
+length_2 = { today = "pieces.forms.ways.road road_2" }
+length_3 = { today = "pieces.forms.ways.road road_3" }
+length_4 = { today = "pieces.forms.ways.road road_4" }
+far_1 = { today = "pieces.forms.ways.far_road road_1 walls" }
+far_2 = { today = "pieces.forms.ways.far_road road_2 walls" }
+far_3 = { today = "pieces.forms.ways.far_road road_3 walls" }
+far_4 = { today = "pieces.forms.ways.far_road road_4 walls" }
 
 [ridge_road]
-length_1 = { today = "day_sixteen.daysixteen_made.road road_over_1 walls" }
-length_2 = { today = "day_sixteen.daysixteen_made.road road_over_2 walls" }
+length_1 = { today = "pieces.forms.ways.road road_over_1" }
+length_2 = { today = "pieces.forms.ways.road road_over_2" }
 
 [wood_shed]
 built = { today = "day_four.dayfour_made.woodshed 1 | day_four.dayfour_made.woodshed 2 | day_four.dayfour_made.woodshed 3" }
 
 [sown_beds]
-sown = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | day_fifteen.dayfifteen_made.beds 1" }
-green = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | day_fifteen.dayfifteen_made.beds 2" }
-green_but_row = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | pieces.beds.left row" }
+sown = { today = "pieces.beds.turned 3 | pieces.beds.sown" }
+green = { today = "pieces.beds.turned 3 | pieces.beds.green" }
+green_but_row = { today = "pieces.beds.turned 3 | pieces.beds.left row" }
 black_row = { today = "pieces.beds.killed row" }
 bare_row = { today = "pieces.beds.pulled row" }
-green_but_bed = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | pieces.beds.left bed" }
+green_but_bed = { today = "pieces.beds.turned 3 | pieces.beds.left bed" }
 black_bed = { today = "pieces.beds.killed bed" }
 bare_bed = { today = "pieces.beds.pulled bed" }
-green_but_two_beds = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | pieces.beds.left two_beds" }
+green_but_two_beds = { today = "pieces.beds.turned 3 | pieces.beds.left two_beds" }
 black_two_beds = { today = "pieces.beds.killed two_beds" }
 bare_two_beds = { today = "pieces.beds.pulled two_beds" }
 white = { today = "pieces.beds.white" }
+# Tall, for the pieces that borrow it.
+_tall = { today = "day_four.dayfour_made.turned 1 | day_four.dayfour_made.turned 2 | day_four.dayfour_made.turned 3 | day_fifteen.dayfifteen_made.beds 2" }
 
 [opened_strips]
 # The rack is in it: it stands on the rack's own foot, and so is drawn over the rack.
 hung = { today = "day_one.dayone.smoke_rack | day_one.dayone.meat_on_rack" }
 
 [opened_prints]
-line = { today = "day_one.dayone_world.prints PRINTS" }
+line = { today = "pieces.forms.tracks.first" }

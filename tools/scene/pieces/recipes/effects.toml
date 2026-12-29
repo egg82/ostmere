@@ -5,7 +5,7 @@ _low = "1 | ramp char | mul 0.72 0.76 0.9"
 _tall = "2 | ramp char | mul 0.72 0.76 0.9"
 _small = "_tall | sub 4 0 17 9 | rim char0"
 hearth_mouth = "_low | speck ember1 0.03 2"
-heap = ["_tall | sub 0 0 25 19 | at 4 0", "_low | flip | at 0 9", "_small | at 18 14"]
+heap = ["_low | sub 3 0 21 9 | at 6 0", "_low | flip | at 0 4", "_low | sub 0 3 24 10 | at 14 7 | speck char2 0.05"]
 drift = ["_small | at 24 1", "_low", "_low | flip | sub 0 5 27 8 | at 18 7"]
 against_wall = ["_small | sub 0 0 17 7 | each 20,0 62,1", "_low | sub 0 0 27 7", "_low | flip | sub 0 2 27 5 | at 33 2", "_low | sub 0 1 27 6 | at 64 1"]
 _round = "bedrolls.bedroll | size 18 12"
@@ -58,7 +58,7 @@ small_light = ["ring 7 7 ember1 | fade 0.6 | at 3 46", "rect 3 3 flame | at 5 48
 
 [steam]
 over_wet = ["oval 72 16 soot | fade 0.55", "oval 58 11 mud | speck soot 0.4 | at 7 3", "column_still | sub 0 24 16 56 | each 14,-48 34,-42 52,-50"]
-_mound = ["turned_beds.stage_1 | trim | sub 0 0 22 18 | at 0 9", "column_still | sub 0 48 16 32 | size 6 11 | at 8 0"]
+_mound = ["turned_beds._clods | trim | sub 0 0 22 18 | at 0 9", "column_still | sub 0 48 16 32 | size 6 11 | at 8 0"]
 warm_1 = ["_mound", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
 warm_2 = ["_mound | each 0,0 24,0", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
 warm_3 = ["_mound | each 0,0 24,0 48,0", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
