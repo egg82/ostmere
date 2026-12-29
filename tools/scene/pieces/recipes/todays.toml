@@ -148,14 +148,18 @@ one_cut = { today = "day_eleven.dayeleven_made.tally_board" }
 leaning = { today = "day_four.dayfour_made.spear_leaning" }
 
 [camp_road]
-length_1 = { today = "day_sixteen.daysixteen_made.road road_1 walls" }
-length_2 = { today = "day_sixteen.daysixteen_made.road road_2 walls" }
-length_3 = { today = "day_sixteen.daysixteen_made.road road_3 walls" }
-length_4 = { today = "day_sixteen.daysixteen_made.road road_4 walls" }
+length_1 = { today = "pieces.forms.ways.road road_1" }
+length_2 = { today = "pieces.forms.ways.road road_2" }
+length_3 = { today = "pieces.forms.ways.road road_3" }
+length_4 = { today = "pieces.forms.ways.road road_4" }
+far_1 = { today = "pieces.forms.ways.far_road road_1 walls" }
+far_2 = { today = "pieces.forms.ways.far_road road_2 walls" }
+far_3 = { today = "pieces.forms.ways.far_road road_3 walls" }
+far_4 = { today = "pieces.forms.ways.far_road road_4 walls" }
 
 [ridge_road]
-length_1 = { today = "day_sixteen.daysixteen_made.road road_over_1 walls" }
-length_2 = { today = "day_sixteen.daysixteen_made.road road_over_2 walls" }
+length_1 = { today = "pieces.forms.ways.road road_over_1" }
+length_2 = { today = "pieces.forms.ways.road road_over_2" }
 
 [wood_shed]
 built = { today = "day_four.dayfour_made.woodshed 1 | day_four.dayfour_made.woodshed 2 | day_four.dayfour_made.woodshed 3" }
