@@ -237,6 +237,13 @@ from = [4, 4]
 deep = [5, 5]
 grade = { sat = 0.42, mul = [1.0, 1.0, 0.95], bright = 0.62, contrast = 0.8 }
 
+[stubble]
+sheet = "fourseasons_terrain/fourseasons_terrain/tiles_fourseasons/tileA2_fall.png"
+cells = [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.3, mul = [0.95, 1.0, 0.9], bright = 0.95, contrast = 0.8 }
+
 [cliff]
 sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
 cells = [[1, 9], [1, 9], [1, 9], [1, 9], [1, 9], [3, 9]]

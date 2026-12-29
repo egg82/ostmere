@@ -31,14 +31,27 @@ def _melt() -> Image.Image:
                                  (330, 108), (258, 116), (184, 110), (116, 114), (56, 104), (22, 88)]},
         {"of": "sward", "area": [(26, 64), (54, 44), (106, 34), (164, 30), (226, 24), (292, 30), (350, 34), (388, 50), (398, 72), (382, 90),
                                  (322, 96), (254, 104), (184, 98), (118, 102), (66, 92), (36, 80)]}])
+    return _tufted(img, ((CLUMP, ((42, 6), (118, 4), (92, 33), (156, 31))), (BLADES, ((76, 4), (166, 8), (26, 30), (126, 34))),
+                         (SPRIG, ((62, 14), (102, 10), (146, 9), (184, 26), (58, 37)))))
+
+
+def _tufted(img: Image.Image, tufts: Sequence[tuple[Tuft, Sequence[tuple[int, int]]]]) -> Image.Image:
+    """Long grass set on it, in the colours of `sward`."""
     sheet, g = kit.load(SEASONS), lay.materials()["sward"]["grade"]
-    for box, spots in ((CLUMP, ((42, 6), (118, 4), (92, 33), (156, 31))), (BLADES, ((76, 4), (166, 8), (26, 30), (126, 34))),
-                       (SPRIG, ((62, 14), (102, 10), (146, 9), (184, 26), (58, 37)))):
-        x, y, w, h = box
+    for (x, y, w, h), spots in tufts:
         tuft = kit.grade(sheet.crop((x, y, x + w, y + h)), g["sat"], tuple(g["mul"]), g["bright"], g["contrast"])
         for at in spots:
             img.alpha_composite(tuft, at)
     return img
+
+
+def crop_strip(_: Sequence[Image.Image]) -> States:
+    """A small melt: long grass, and the same place eaten down to the stubble."""
+    bank = [(4, 30), (8, 16), (24, 8), (48, 8), (62, 16), (66, 32), (64, 50), (54, 62), (30, 64), (10, 54)]
+    grass = [(6, 32), (10, 18), (26, 11), (47, 11), (60, 18), (64, 32), (61, 48), (52, 58), (30, 60), (12, 50)]
+    eaten = [(12, 32), (18, 24), (30, 18), (46, 18), (54, 26), (58, 34), (56, 44), (48, 52), (32, 54), (18, 46)]
+    green, cut = (_ground((72, 72), [{"of": "earth", "area": bank}, inner]) for inner in ({"of": "sward", "area": grass}, {"of": "stubble", "area": eaten}))
+    return {"green": _tufted(green, ((SPRIG, ((2, 2), (20, 22))), (BLADES, ((19, 0),)))), "cut": cut}
 
 
 def bog(_: Sequence[Image.Image]) -> States:

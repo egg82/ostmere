@@ -108,15 +108,6 @@ def frost_and_rime(_: Sequence[Image.Image]) -> States:
             "post": painted(5, 24, lambda x, y: (white[(x * 2 + y) % 3], 235) if y < 2 or x < 1 + (y * 7 % 3) // 2 else None)}
 
 
-def crop_strip(_: Sequence[Image.Image]) -> States:
-    def band(ramp: str, tall: int, seed: int) -> Image.Image:
-        rng, shades = random.Random(seed), RAMPS[ramp]
-        tops = [rng.randrange(tall // 2 + 1) for _ in range(64)]
-        return painted(64, tall + 8, lambda x, y: None if y < tops[x] else (
-            shades[3 if y == tops[x] else 2 if (x + y // 3) % 3 else 1] if y < tall + 5 else RAMPS["earth"][(x // 2 + y) % 2 + 1], 255))
-    return {"green": band("green", 7, 14), "cut": band("dead", 2, 15)}
-
-
 def meat_strips(_: Sequence[Image.Image]) -> States:
     rng, red = random.Random(16), RAMPS["dried"]
     long = [rng.randrange(8, 12) for _ in range(8)]
@@ -253,6 +244,6 @@ def burning_stick(_: Sequence[Image.Image]) -> States:
 
 
 ALL: dict[str, Callable[[Sequence[Image.Image]], States]] = {f.__name__: f for f in (
-    clean_ground_ring, wet_wood, wet_ground, fine_ash, straight_smoke, clear_night_sky, frost_and_rime, crop_strip, meat_strips,
+    clean_ground_ring, wet_wood, wet_ground, fine_ash, straight_smoke, clear_night_sky, frost_and_rime, meat_strips,
     drag_marks, ash_film, thin_smoke, fog_layers, steam, blown_ash, hot_pool, far_glows, scorch_mark, ground_crack,
     ashed_causeway, round_bare_patch, crusted_ash, red_line, ash_dunes, burning_stick)}
