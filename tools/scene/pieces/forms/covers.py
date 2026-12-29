@@ -19,6 +19,11 @@ GAP, FIRE = (130, 86), (136, 111)
 """Today's GAP and FIRE (tools/scene/draw/place.py)."""
 PALE = (176, 184, 194)
 """Today's fog (tools/scene/day_one/dayone_world.py)."""
+SKY = 46
+"""How many rows of the town are sky, down to the hills."""
+SKYLINE = ((0, 69, 12), (93, 99, 38), (138, 150, 30), (182, 186, 34), (218, 226, 30), (297, 304, 30), (317, 326, 30), (343, 346, 30),
+           (396, 404, 30), (466, 474, 30))
+"""What stands up into that sky on the ground `town`, the roof and then the trees: first and last column, and top row."""
 THICK, THIN = (22, 34, 46, 58, 70, 84), (12, 20, 28, 36)
 Weight = Callable[[int, int], float]
 
@@ -88,10 +93,15 @@ def blown_cover() -> States:
     return loop("camp_blown", frame)
 
 
+def _open_sky(x: int, y: int) -> bool:
+    return y < SKY and not any(left <= x <= right and y >= top for left, right, top in SKYLINE)
+
+
 def star_cover() -> States:
-    """The stars alone, over the whole town."""
+    """The stars alone, in the sky of the town, fewer the lower they are."""
     rng, (w, h) = random.Random(5), TOWN
-    stars = {(rng.randrange(w), rng.randrange(h)): (rng.random(), i) for i in range(150)}
+    spots = [(rng.randrange(w), int(SKY * rng.random() ** 1.4)) for _ in range(110)]
+    stars = {at: (rng.random(), i) for i, at in enumerate(spots) if _open_sky(*at)}
 
     def frame(t: float) -> Image.Image:
         def dot(x: int, y: int) -> tuple[tuple[int, int, int], int] | None:

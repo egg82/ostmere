@@ -1415,6 +1415,7 @@
 {"piece": "walter", "state": "standing_bowl", "file": "standing_bowl_front", "frames": null, "ms": null}
 {"piece": "walter", "state": "standing_sack", "file": "standing_sack_front", "frames": null, "ms": null}
 {"piece": "walter", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "warm_stream", "state": "bank", "file": "bank", "frames": 8, "ms": 160}
 {"piece": "watson", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "watson", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "watson", "state": "crouching", "file": "crouching_right", "frames": null, "ms": null}

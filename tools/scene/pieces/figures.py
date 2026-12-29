@@ -147,7 +147,7 @@ def common(who: Figure, cover: str) -> States:
     """What everybody has: the walk, standing with the load put down, sitting, bending to work, and the beds."""
     return walking(who) | {f"{how}_{f}": BODY[how](who, f) for how in ("standing", "sitting") for f in FACINGS} | {
         f"{how}_{f}": BODY[how](who, f) for how in ("crouching", "bending") for f in ("left", "right")} | {
-        "lying": lying(who), "asleep": asleep(who, cover), "covered": covered(who, cover), "propped": propped(who, cover),
+        "lying": lying(who), "asleep": asleep(who, cover), "asleep_bare": asleep(who, cover, False), "covered": covered(who, cover), "propped": propped(who, cover),
         "asleep_side": on_side(who, cover)} | {f"asleep_sitting_{f}": dozing(who, f) for f in FACINGS}
 
 

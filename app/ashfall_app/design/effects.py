@@ -197,6 +197,8 @@ class Meant(Enum):
     FLATS_AGAIN = "flats_again"
     LATE = "late"
     LEARNING = "learning"
+    WORK = "work"
+    """A time that is the work its jobs want (1093)."""
 
 
 @dataclass(frozen=True)

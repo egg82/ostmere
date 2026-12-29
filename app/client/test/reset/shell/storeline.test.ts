@@ -33,7 +33,7 @@ let p = await up(shown);
 assert.equal(row(p).querySelector(".store-lasts")!.textContent, "", "a full store says no time until it is full");
 
 const still = structuredClone(shown);
-Object.assign(still.view.stores.find((s) => s.store === full.store)!, { sources: [], fills_at: null });
+Object.assign(still.view.stores.find((s) => s.store === full.store)!, { sources: [], made_by: [], fills_at: null });
 p = await up(still);
 assert.equal(row(p).querySelector("button"), null);
 assert.equal(row(p).textContent, `${full.name}${full.cap! / 3600000} / ${full.cap! / 3600000}`);

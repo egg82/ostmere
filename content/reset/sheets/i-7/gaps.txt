@@ -4,7 +4,7 @@
    Whichever is picked retires the plain stew card, the pot's card from I-2 on, which has no record of its own in any sheet. The pot card's when is what shows it.
 2. Ruled: the Renderer gets 1 fat from every 4 pieces of meat cooked (r_fat_made). A starting size nobody has worked out.
 3. The last two lengths wait for an answer to o_light, or a day if it is left. That is one wait the path doesn't name.
-   Pressing on saves 12 hours as a rate (r_press_road), because an answer can't finish a stage in the reader.
+   Pressing on lays the first of the two last lengths at once: that stage has no work and no price.
 4. Owed to II-1: bag_sown is declared here and II-1 must set it. Until it does, a bag tied up can always be ground.
 5. The search is 12 hand-hours, proposed. Its odds of a hurt are hunt_bear's by how many go (45, 30, 15 percent). Hurt order: John, the player, Martin. Two days laid up.
    Ruled: anyone laid up is left out of the party (search_dark's leaves_out). With fewer than two on their feet, or once T12 has played, the question offers only waiting.

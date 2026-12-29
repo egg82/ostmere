@@ -208,6 +208,34 @@ from = [0, 0]
 deep = [5, 2]
 grade = { sat = 0.4, mul = [0.95, 1.0, 1.05], bright = 0.72, contrast = 0.8 }
 
+[clay]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[0, 2], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2]]
+kind = "floor"
+grade = { sat = 0.62, mul = [1.06, 0.95, 0.9], bright = 0.8, contrast = 0.85 }
+
+[clay.rim]
+sheet = "tf_ashlands/1x/tf_A2_ashlands_1.png"
+box = [64, 16, 32, 32]
+hung = true
+from = [9, 6]
+deep = [7, 6]
+grade = { sat = 0.7, mul = [1.06, 0.95, 0.9], bright = 0.86, contrast = 0.8 }
+
+[warm_brook]
+sheet = "TimeFantasy_TILES_6.24.17/TILESETS/water.png"
+box = [176, 48, 144, 48]
+scale = 2
+kind = "water"
+grade = { sat = 0.4, mul = [0.86, 1.08, 1.0], bright = 0.8, contrast = 0.75 }
+
+[warm_brook.rim]
+sheet = "tf_ashlands/1x/tf_A1_ashlands_1.png"
+box = [0, 16, 32, 32]
+from = [0, 0]
+deep = [5, 2]
+grade = { sat = 0.62, mul = [1.06, 0.95, 0.9], bright = 0.76, contrast = 0.85 }
+
 [bog_water]
 sheet = "TimeFantasy_TILES_6.24.17/TILESETS/water.png"
 box = [176, 48, 144, 48]
@@ -348,6 +376,12 @@ box = [32, 288, 64, 352]
 [things.snag]
 sheet = "tf_ashlands/2x_RMVX/tf_B_ashlands_2.png"
 box = [32, 224, 64, 288]
+
+[things.rooted_snag]
+sheet = "tf_ashlands/2x_RMVX/tf_B_ashlands_2.png"
+box = [32, 224, 64, 272]
+foot = [32, 352, 64, 384]
+grade = { sat = 0.38, mul = [0.97, 0.97, 1.02], bright = 0.8, contrast = 0.92 }
 
 [things.stair]
 sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
