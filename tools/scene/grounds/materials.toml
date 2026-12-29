@@ -221,19 +221,25 @@ from = [0, 0]
 deep = [15, 10]
 grade = { sat = 0.35, mul = [0.93, 1.0, 1.1], bright = 0.82, contrast = 0.85 }
 
+[seam]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[1, 9], [1, 9], [3, 9]]
+kind = "wall"
+grade = { sat = 0.5, mul = [0.98, 0.99, 1.04], bright = 0.82, contrast = 0.85 }
+
+[seam.rim]
+sheet = "tf_ashlands/1x/tf_A5_ashlands_1.png"
+box = [80, 192, 48, 48]
+from = [0, 3]
+deep = [15, 12]
+grade = { sat = 0.5, mul = [0.98, 0.99, 1.04], bright = 0.82, contrast = 0.85 }
+
 [things.cave]
 sheet = "tf_ashlands/1x/tf_A5_ashlands_1.png"
 box = [13, 192, 67, 208]
 foot = [13, 224, 67, 240]
 scale = 2
-grade = { sat = 0.35, mul = [0.93, 1.0, 1.1], bright = 0.82, contrast = 0.85 }
-
-[things.seam]
-sheet = "tf_ashlands/1x/tf_A5_ashlands_1.png"
-box = [80, 192, 127, 208]
-foot = [80, 224, 127, 236]
-scale = 2
-grade = { sat = 0.6, mul = [1.06, 0.97, 0.94], bright = 0.74, contrast = 0.85 }
+grade = { sat = 0.35, mul = [0.93, 1.0, 1.1], bright = 0.74, contrast = 1.25 }
 
 [things.window]
 sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_ext.png"
