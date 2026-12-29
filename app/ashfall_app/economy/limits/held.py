@@ -5,9 +5,9 @@ from ...design.evaluate import first
 from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..shares import Held, Source, Table
+from ..shares import Held, Source, Table, Use, Worker, drawn_on
 from ..state import Economy
-from ..cardlife.aside import first_started, kept
+from ..cardlife.aside import gathers, kept
 from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_out, is_short, open_backings
 from .cellar import packed
 
@@ -47,24 +47,26 @@ def spent_kept(economy: Economy, hour: Callable[[StoreId], int]) -> dict[str, in
     return out
 
 
-def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int]) -> dict[StoreId, Held]:
+def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int],
+             running: tuple[Use, ...], workers: tuple[Worker, ...]) -> dict[StoreId, Held]:
     behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
     aside = kept(town, wants)
     filled = {store for store, top in caps.items() if amount_in(town.economy, store) >= top or packed(town, store)}
-    spare_to = first_started(town, wants, filled - aside.keys())
+    first, drawn = gathers(town, wants, caps.keys() - aside.keys()), drawn_on(running, workers)
     out: dict[StoreId, Held] = {}
     for store, top in caps.items():
         there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
         full = store in filled
-        job, left_by = aside.get(store, (None, ()))
-        wanted_by = (job,) if job is not None else _spare_to(wants, store, spare_to.get(store))
-        out[store] = Held(full or job is not None, there == 0 or parted and dry, full or parted and not dry, there > top, wanted_by,
-                          behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), left_by)
+        job, left_by = aside.get(store, (first.get(store), ()))
+        half = job is not None and store not in aside and store in drawn and there <= top
+        wanted_by = _spare_to(wants, store, job)
+        out[store] = Held(full or job is not None and not half, there == 0 or parted and dry, full or parted and not dry, there > top, wanted_by,
+                          behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), job if half else None, left_by)
     return out
 
 
 def _spare_to(wants: Mapping[tuple[CardId, StoreId], int], store: StoreId, started: CardId | None) -> tuple[CardId, ...]:
-    """A full store's spare goes whole to one started build, which `rooms.laid_for` names too (863). Where none has started, to all that
+    """A full store's spare goes whole to one build, started or in Next, which `rooms.laid_for` names too (863, 1100). Where there is none, to all that
     want it."""
     return (started,) if started is not None else tuple(card for card, s in wants if s == store)
 

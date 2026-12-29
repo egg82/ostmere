@@ -36,9 +36,9 @@ def takes(town: Town, entry: Queued) -> Mapping[StoreId, int]:
     card = town.plan.catalogue.cards[entry.card]
     if by_load(card):
         on = begun(town.economy.orders.queue, card.id) is not None
-        return {} if on and not more or _waits_for_more(town, entry) else price(card)
+        return {} if on and not more or waits_for_more(town, entry) else price(card)
     if isinstance(entry, QueuedRun):
-        if _waits_for_more(town, entry):
+        if waits_for_more(town, entry):
             return {}
         if not has_begun(town, entry.card):
             return price_of(town, entry.card)
@@ -47,7 +47,7 @@ def takes(town: Town, entry: Queued) -> Mapping[StoreId, int]:
         if not (more and _ends_its_stage(town, card)):
             return {}
         town = _stage_done(town, card.id)
-    return {} if _waits_for_more(town, entry) else lacks(town, card)
+    return {} if waits_for_more(town, entry) else lacks(town, card)
 
 
 def _ends_its_stage(town: Town, card: Card) -> bool:
@@ -65,7 +65,7 @@ def _stage_done(town: Town, card: CardId) -> Town:
     return replace(town, economy=replace(town.economy, cards={**town.economy.cards, card: done}))
 
 
-def _waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:
+def waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:
     """A season, a person, a level, a flag or no room for what it makes keeps it from starting, whatever is in the stores."""
     from ..cards import WAITS, Wait, is_open  # deferred, as in `lacks`
     from ..hands.heads import HANDS, away

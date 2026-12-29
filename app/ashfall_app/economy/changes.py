@@ -23,7 +23,7 @@ from .hands.claims import owe
 from .hands.hours import cost_in_hours
 from .owners import kind
 from .plan import AMOUNTS, POST_MEALS, town_stores
-from .shares import Source, parted
+from .shares import Source, drawn_on, parted
 from .state import CardState, Economy
 from .limits.asked import SEASON
 from .limits.floors import spare
@@ -32,7 +32,7 @@ from .settling.signs import signed
 from .limits.pools import POOLED, ash_turned, drawn_from, let_go, of_pools, open_to, pools, stands
 from .limits.wood import in_dry_wood
 from .cardlife.piles import wanting
-from .stores import Town, acts, amount_in, amounts, cap, put, scaled
+from .stores import Town, acts, amount_in, amounts, cap, put, scaled, uses
 from .went import back_home
 
 type Moved = Mapping[StoreId, int]
@@ -73,6 +73,9 @@ def pays_again(catalogue: Catalogue) -> frozenset[EffectId]:
 def shift(town: Town, store: StoreId, by: int) -> Economy:
     """Below 0 for out of the store, never more than is there. All of a gift goes in: the room first, then the open builds' piles,
     and what is left over past the room."""
+    laid = _laid_by(town, store, by) if by > 0 else None
+    if laid is not None:
+        town, by = laid
     economy, there = town.economy, amount_in(town.economy, store)
     kept = max(there, min(there + by, cap(town, store))) if by > 0 else there + by
     cards, over = dict(economy.cards), there + by - kept
@@ -84,6 +87,19 @@ def shift(town: Town, store: StoreId, by: int) -> Economy:
         over -= more
     stores = {**economy.stores, store: put(kept + max(0, over), economy.time)}
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards=cards if by > 0 else economy.cards)
+
+
+def _laid_by(town: Town, store: StoreId, by: int) -> tuple[Town, int]:
+    """With what of a gift goes to the job that gathers the store, and what is left of it: half while something else draws on the store, else
+    all (1100). The odd unit stays in the store."""
+    wants = wanting(town)
+    if not any(s == store for _, s in wants) or (card := town.goes_to(town, wants, store)) is None:
+        return town, by
+    workers = town.workers(town)
+    some = min(wants[card, store], by // 2 if store in drawn_on(uses(town, workers), workers) else by)
+    state = town.economy.cards.get(card, CardState())
+    laid = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + some})
+    return replace(town, economy=replace(town.economy, cards={**town.economy.cards, card: laid})), by - some
 
 
 def unlaid(town: Town, card: CardId, only: StoreId | None = None) -> Economy:

@@ -90,6 +90,12 @@ class Worker:
         return sum((n for _, n in self.people), NONE)
 
 
+def drawn_on(uses: Iterable[Use], workers: Iterable[Worker]) -> frozenset[StoreId]:
+    """The stores that something takes from now, or would if there were any: what goes by itself, and the cards that somebody has a share on."""
+    on = {card for worker in workers for plan in worker.plans for card, share in plan.items() if share > 0}
+    return frozenset(store for use in uses if not use.worked or use.source in on for store, _ in use.takes)
+
+
 @dataclass(frozen=True)
 class Held:
     """How a store stands, as far as the shares go."""
@@ -111,6 +117,8 @@ class Held:
     """Sources that go without in that order. What an equal part each comes to between them feeds the last named first (EN56, ruling 529)."""
     fed_last: tuple[str, ...] = ()
     """Sources that go without before any other, together."""
+    half_to: CardId | None = None
+    """The one job that half of all that comes in goes to, while something else draws on the store too (1100)."""
     left_by: tuple[Source, ...] = ()
     """Lines that work by themselves and leave it all to a started job (852)."""
 

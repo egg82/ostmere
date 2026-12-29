@@ -184,7 +184,7 @@ class Loop:
         behind = {b.reserve for b in open_backings(town)}
         stores = {s for u in running for s, _ in (*u.takes, *u.makes)} | self.economy.stores.keys() | {s for _, s in wants} | behind
         caps = {s: cap(town, s) for s in sorted(stores)}
-        held = how_held(town, wants, caps)
+        held = how_held(town, wants, caps, running, workers)
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
         filled = frozenset(s for u in running for s, _ in u.makes)
         of = running, workers, held, room_now(town, workers)
