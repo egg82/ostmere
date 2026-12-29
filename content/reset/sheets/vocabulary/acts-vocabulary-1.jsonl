@@ -52,7 +52,6 @@
 {"field": "unit", "value": "flag", "what": "1 is yes, 0 is no"}
 {"field": "unit", "value": "fraction", "what": "part of what it acts on, one being all"}
 {"field": "unit", "value": "fraction_of_base", "what": "part of the run's base price"}
-{"field": "unit", "value": "fraction_of_claim", "what": "part of a working's claim"}
 {"field": "unit", "value": "fraction_of_load", "what": "part of one load"}
 {"field": "unit", "value": "guards", "what": "a count of guards"}
 {"field": "unit", "value": "half_days", "what": "a count of half days"}

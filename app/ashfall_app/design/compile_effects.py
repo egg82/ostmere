@@ -155,6 +155,8 @@ class EffectCompiler:
             raise ValueError("what comes by the `hand_hour` goes into a store, and `for` names its one card")
         skips = self.targets.skips(at)
         held_in, meant = _in(on, acts.get("in"))
+        if on is On.TIME and of == "road_way" and meant is not Meant.WORK:
+            raise ValueError('a time of `road_way` wants `"in": "work"`: without it no job in the town reads it')
         if "every" in acts and per is not Per.DAY:
             raise ValueError("`every` is only for what comes by the day")
         person = None if acts.get("person") is None else self.targets.target("person", str(acts["person"]))
