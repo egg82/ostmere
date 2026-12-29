@@ -136,8 +136,8 @@ wide_1 = ["_one", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_3 = ["_two", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_5 = ["_three", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_8 = ["_cut_wide", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-camp_fire = "opened_fire.flames | trim | size 22 20"
-camp_flames = "opened_fire.flames | trim | size 22 20"
+camp_fire = "opened_fire._from_above | trim | size 22 20"
+camp_flames = "opened_fire._from_above | trim | size 22 20"
 
 [reeds_and_frame]
 _stack = "1 | swap any dead"

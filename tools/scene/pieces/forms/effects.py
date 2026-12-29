@@ -10,8 +10,9 @@ from collections.abc import Callable, Sequence
 
 from PIL import Image, ImageDraw
 
-from draw import kit, parts as scenery, smoke
+from draw import kit, smoke
 from pieces import today
+from pieces.forms import camp
 from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
     blown, cracked, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, trodden,
@@ -28,9 +29,7 @@ def _wetted(img: Image.Image) -> Image.Image:
 
 
 def _rail() -> dict[str, Image.Image]:
-    bare, drying = scenery.rack(), scenery.wood_drying()
-    drying.alpha_composite(bare)
-    return {"bare": bare, "drying": drying}
+    return {state: camp.drying(state) for state in ("bare", "drying")}
 
 
 def wet_rail(state: str) -> Image.Image:

@@ -12,10 +12,9 @@ meat = ["oval 14 4 ink | fade 0.5 | at 0 9", "stool_with_meat._raw | ramp meat |
 
 [near_snares]
 _stake = "1 | sub 2 0 4 12"
-_loop = { rows = "...ooooo... ..olllllo.. .ollooollo. ollo...ollo olo.....olo olo.....olo olo.....olo occo...occo .occooocco. ..occccco.. ...ooooo...", o = "outline", l = "cord3", c = "cord2" }
-_set = ["_stake", "_loop | at 6 1", "line 3 4 7 6 outline", "line 3 3 7 5 cord3"]
-knot_1 = ["_set", "rect 4 2 cord3 | at 0 3", "rect 4 1 outline | at 0 5"]
-knot_2 = ["_set", "rect 4 1 cord3 | at 0 3", "rect 4 1 cord2 | at 0 5", "rect 1 4 cord3 | at 1 6"]
+_set = { today = "pieces.forms.camp.snare" }
+knot_1 = ["_set", "rect 3 1 cord3 | at 0 7"]
+knot_2 = ["_set", "rect 3 1 cord3 | each 0,6 0,8", "rect 1 1 cord3 | at 1 7"]
 _grey = "knot_1 | ramp stone"
 _down = ["rect 11 2 stone2", "rect 11 1 stone3 | at 0 2"]
 _new = ["rect 11 2 woodlight", "rect 11 1 bark | at 0 2"]
