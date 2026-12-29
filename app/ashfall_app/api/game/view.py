@@ -91,7 +91,7 @@ class View(Wire):
     book: BookMarks
     sounds: list[Sound]
     presses: list[Press]
-    """The sounds of the page's own buttons (SC87), each `on` once. A card's `press` names one."""
+    """The sounds of the page's own buttons (SC87), each once. A card's `press` names one."""
     screens: list[Screen]
     opened: Opened | None
     """Null: the opening is over, and all of it is open."""

@@ -231,8 +231,8 @@ class Sound(Wire):
 class Press(Wire):
     """The sound of one kind of press (SC87)."""
 
-    on: Id
-    """`press`, `refused`, `done` or `skill:<skill>`."""
+    press: Id
+    """`press`, `refused`, `done` or `skill:<skill>` (presses.jsonl's `on`)."""
     recordings: list[Id]
     """Parts of one sound. A file that is missing: silence."""
 

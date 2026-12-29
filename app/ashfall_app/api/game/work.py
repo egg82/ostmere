@@ -198,7 +198,7 @@ class Card(Wire):
     goes_at: At | None
     """When a card that goes by itself after days next does. Null: it doesn't, its days are over, or the player has stopped it."""
     press: Id | None
-    """The `on` of the view's `presses` that starting it, or putting it in Next, sounds. Null: it has the `press` one."""
+    """The one of the view's `presses` that starting it, or putting it in Next, sounds. Null: it has `press`."""
     mixable: bool
     """save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it."""
     crews_job: bool

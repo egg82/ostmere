@@ -1969,7 +1969,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `on` of the view's `presses` that starting it, or putting it in Next, sounds. Null: it has the `press` one."
+            "description": "The one of the view's `presses` that starting it, or putting it in Next, sounds. Null: it has `press`."
           },
           "mixable": {
             "description": "save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.",
@@ -6171,9 +6171,9 @@
         "additionalProperties": false,
         "description": "The sound of one kind of press (SC87).",
         "properties": {
-          "on": {
+          "press": {
             "$ref": "#/components/schemas/Id",
-            "description": "`press`, `refused`, `done` or `skill:<skill>`."
+            "description": "`press`, `refused`, `done` or `skill:<skill>` (presses.jsonl's `on`)."
           },
           "recordings": {
             "description": "Parts of one sound. A file that is missing: silence.",
@@ -6185,7 +6185,7 @@
           }
         },
         "required": [
-          "on",
+          "press",
           "recordings"
         ],
         "title": "Press",
@@ -9146,7 +9146,7 @@
             "type": "array"
           },
           "presses": {
-            "description": "The sounds of the page's own buttons (SC87), each `on` once. A card's `press` names one.",
+            "description": "The sounds of the page's own buttons (SC87), each once. A card's `press` names one.",
             "items": {
               "$ref": "#/components/schemas/Press"
             },

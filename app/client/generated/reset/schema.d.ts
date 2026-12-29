@@ -632,7 +632,7 @@ export interface components {
             hurts: components["schemas"]["Hurt"][];
             /** @description When a card that goes by itself after days next does. Null: it doesn't, its days are over, or the player has stopped it. */
             goes_at: components["schemas"]["At"] | null;
-            /** @description The `on` of the view's `presses` that starting it, or putting it in Next, sounds. Null: it has the `press` one. */
+            /** @description The one of the view's `presses` that starting it, or putting it in Next, sounds. Null: it has `press`. */
             press: components["schemas"]["Id"] | null;
             /**
              * Mixable
@@ -2230,8 +2230,8 @@ export interface components {
          * @description The sound of one kind of press (SC87).
          */
         Press: {
-            /** @description `press`, `refused`, `done` or `skill:<skill>`. */
-            on: components["schemas"]["Id"];
+            /** @description `press`, `refused`, `done` or `skill:<skill>` (presses.jsonl's `on`). */
+            press: components["schemas"]["Id"];
             /**
              * Recordings
              * @description Parts of one sound. A file that is missing: silence.
@@ -3401,7 +3401,7 @@ export interface components {
             sounds: components["schemas"]["Sound"][];
             /**
              * Presses
-             * @description The sounds of the page's own buttons (SC87), each `on` once. A card's `press` names one.
+             * @description The sounds of the page's own buttons (SC87), each once. A card's `press` names one.
              */
             presses: components["schemas"]["Press"][];
             /** Screens */

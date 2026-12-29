@@ -54,7 +54,7 @@ def sheet(n: Names, s: drawn.SheetView) -> wire.MapSheet:
 
 
 def press(p: Press) -> wire.Press:
-    return wire.Press(on=p.on, recordings=list(p.pieces))
+    return wire.Press(press=p.on, recordings=list(p.pieces))
 
 
 def sound(s: drawn.SoundView) -> wire.Sound:
