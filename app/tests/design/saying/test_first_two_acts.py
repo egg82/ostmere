@@ -53,3 +53,11 @@ def test_en73_no_days_are_said_of_a_clear_that_isnt_counted(made: Catalogue, sea
     assert isinstance(facts, KeptFacts)
     with pytest.raises(NoNumber, match="nothing counts it"):
         numbers(save, made, Seam())(facts)(Ref("game", ("days_to_clear_end",), "game:days_to_clear_end"))
+
+
+@pytest.mark.parametrize(("stage", "answered", "says_it"), [
+    *((n, {}, "24 long poles and 480 cord") for n in range(4)), *((n, {"wood_from": "floor", "rope_from": "loft"}, "12 long poles and 240 cord") for n in range(4))])
+def test_en73_a_whole_price_is_every_stages_own_and_the_same_at_each(made: Catalogue, stage: int, answered: dict[str, str], says_it: str) -> None:
+    save = story.with_states(new_save(made, 7, 20 * 3600), **answered)
+    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, CardId("lift"): CardState(stage=stage)}))
+    assert says_it in says(save, made, "lift_text.3.2")

@@ -1,5 +1,6 @@
 """What a line's blanks may ask of a save (EN73): the town's numbers, then what only the game knows, by name."""
 from collections.abc import Callable, Mapping
+from dataclasses import replace
 from fractions import Fraction
 
 from ..design.catalogue import Catalogue
@@ -14,6 +15,7 @@ from ..economy.stores import STRIPS
 from ..engine.core.units import QUANTITY_SCALE
 from ..story.lines import called, fill
 from ..story.reading import Working
+from ..story.seasons import counts
 from ..story.state import Season
 from .calendar import Calendar, since
 from .joint import facts_of
@@ -23,13 +25,16 @@ from .save import Save
 SEASON, CLEAR = StateId("season"), "clear"
 GAME: Mapping[str, Callable[[Save], Answer]] = {
     "days_played": lambda save: Fraction(_dawn(save.calendar)),
-    "season_days_left": lambda save: _number(season_left(save)),
-    "days_to_clear_end": lambda save: _number(season_left(save) if save.story.states.get(SEASON) == CLEAR else None),
-    "sign_days": lambda save: _number(sign_left(save)),
     "gate_strips": lambda save: Fraction(sum(n for _, store, n in save.economy.raids.untold if store == STRIPS) // QUANTITY_SCALE),
 }
 """One row for each `game:` name that is built from the calendar, the story or the raids still to be heard.
 economy/saying/named.py's NAMED has the town's."""
+SEASONS: Mapping[str, Callable[[Save], int | None]] = {
+    "season_days_left": lambda save: season_left(save),
+    "days_to_clear_end": lambda save: season_left(save) if save.story.states.get(SEASON) == CLEAR else None,
+    "sign_days": lambda save: sign_left(save),
+}
+"""The names that are the season's count. A scene that is a sign says the days it begins, before the clock has them."""
 
 def _named(catalogue: Catalogue, facts: KeptFacts, person: str) -> str:
     return called(catalogue.named.get(person, ()), PersonId(person), facts)
@@ -114,6 +119,16 @@ def sign_left(save: Save) -> int | None:
     return None if ends is None else max(1, ends - save.calendar.days)
 
 
+def _signed(save: Save, catalogue: Catalogue, facts: KeptFacts) -> Save:
+    """With the clock running where the only sign is one that has been seen this very moment."""
+    if save.story.season.ends_dawn is not None:
+        return save
+    new = [c.days for beat, found in counts(catalogue) if beat.stretch in save.story.opened and beat.id not in save.story.seen
+           for c in found if c.sign not in save.story.seen and facts.value((Fact.DAYS, c.sign)) == 0]
+    return replace(save, story=replace(save.story, season=replace(
+        save.story.season, ends_dawn=save.calendar.days + min(new), phase=Season.COUNTING))) if new else save
+
+
 def _number(n: int | None) -> Fraction:
     if n is None:
         raise NoNumber("nothing counts it")
@@ -140,6 +155,8 @@ def numbers(save: Save, catalogue: Catalogue, seam: Seam) -> Numbers:
                 raise NoNumber(f"{ref.text} is owed by {item}")
             if ref.kind == "game" and (who := WHO.get(ref.parts[0])) is not None:
                 return who(catalogue, facts)
+            if ref.kind == "game" and (left := SEASONS.get(ref.parts[0])) is not None:
+                return _number(left(_signed(save, catalogue, facts)))
             return GAME[ref.parts[0]](save) if ref.kind == "game" and ref.parts[0] in GAME else asked(ref)
         return ask
     return read

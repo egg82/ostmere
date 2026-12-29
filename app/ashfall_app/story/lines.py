@@ -4,7 +4,7 @@ from collections.abc import Callable, Mapping, Sequence
 from fractions import Fraction
 from functools import partial
 from itertools import groupby
-from math import ceil
+from math import ceil, floor
 from typing import Protocol
 
 from ..design.catalogue import Catalogue
@@ -14,9 +14,9 @@ from ..design.facts import KeptFacts
 from ..design.ids import BUILT, PLAYER, BeatId, PersonId, StateId
 from ..design.records import Blank, Line, Screen, Slot
 from ..design.saying.sums import Answer, NeverOut, NoNumber, comes_to
-from ..design.saying.words import digits, said, words
+from ..design.saying.words import digits, nearest, said, words
 from ..design.sets import applied
-from ..design.sum_language import Ref
+from ..design.sum_language import Node, Ref, nodes
 from ..engine.core.ids import CardId, OfferId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .reading import Working
@@ -100,9 +100,19 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
         if not blank.never:
             raise
         return said(blank.never, "", plain, before)
-    if isinstance(body, Ref) and body.kind == "store" and body.parts[0] in work.catalogue.rounded_up and isinstance(answer, Fraction):
-        answer = Fraction(ceil(answer))   # Only as it is said: a sum that reckons with the store has what is there.
+    if isinstance(answer, Fraction) and (isinstance(body, Ref) or not blank.style):   # Only as it is said: a sum that reckons with a store has what is there.
+        answer = _whole(work.catalogue, body, answer, bool(blank.style))
     return said(_counted(line, blank, answer), blank.style, plain, before, blank.zero)
+
+
+def _whole(catalogue: Catalogue, body: Node, answer: Fraction, styled: bool) -> Fraction:
+    """A count of things in whole ones: of a store as the page counts it, of anything else the game counts the nearest. A figure of the
+    sheets is said as it is written, and one with an `as` of its own by that, but for a store that the page rounds up."""
+    counted = [ref for ref in nodes(body) if isinstance(ref, Ref) and ref.kind in ("store", "game")]
+    stores = {StoreId(ref.parts[0]) for ref in counted if ref.kind == "store"}
+    if not counted or styled and not stores & catalogue.rounded_up:
+        return answer
+    return Fraction(ceil(answer) if stores & catalogue.rounded_up else floor(answer) if stores else nearest(answer))
 
 
 def _as_answered(catalogue: Catalogue, line: Line, facts: KeptFacts) -> KeptFacts:

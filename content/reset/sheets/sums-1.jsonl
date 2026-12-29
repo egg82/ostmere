@@ -73,7 +73,7 @@
 {"stretch": "i-4", "from": "r_raid_john less r_raid", "source": "rate:i-4/r_raid_john - rate:i-4/r_raid"}
 {"stretch": "i-4", "from": "r_warm_minding", "source": "rate:i-4/r_warm_minding"}
 {"stretch": "i-4", "from": "strips a bare gate loses", "source": "rate:i-4/r_raid_bare"}
-{"stretch": "i-4", "from": "strips the wolves have taken at the gate since the player last looked in", "source": "game:gate_strips"}
+{"stretch": "i-4", "from": "strips the wolves have taken at the gate since the player last looked in", "source": "game:gate_strips", "as": "noun:strip"}
 {"stretch": "i-4", "from": "the change's hand_hours", "source": "cost:o_family.hut.hand_hours"}
 {"stretch": "i-4", "from": "what the cold store holds", "source": "rate:i-4/r_cellar_meat"}
 {"stretch": "i-4", "from": "r_lamps, as a percent", "source": "rate:i-4/r_lamps * 100"}
@@ -151,7 +151,7 @@
 {"stretch": "ii-2", "from": "r_caught_elizabeth", "source": "rate:ii-2/r_caught_elizabeth"}
 {"stretch": "ii-2", "from": "r_caught_john", "source": "rate:ii-2/r_caught_john"}
 {"stretch": "ii-2", "from": "r_caught_martin", "source": "rate:ii-2/r_caught_martin"}
-{"stretch": "ii-2", "from": "r_stone_late, as a time", "source": "rate:ii-2/r_stone_late", "as": "article"}
+{"stretch": "ii-2", "from": "r_stone_late, as a time", "source": "rate:ii-2/r_stone_late", "as": "noun:hour"}
 {"stretch": "ii-2", "from": "r_tender", "source": "rate:ii-2/r_tender"}
 {"stretch": "ii-2", "from": "run_fog's odds for edith, out of 100", "source": "odds:run_fog.Edith"}
 {"stretch": "ii-2", "from": "run_fog's odds for elizabeth, out of 100", "source": "odds:run_fog.Elizabeth"}
@@ -262,7 +262,7 @@
 {"stretch": "ii-5", "from": "moth dust John took", "source": "takes:john_dust.dust"}
 {"stretch": "ii-5", "from": "moth dust the first evening brings", "source": "gives:moths.dust"}
 {"stretch": "ii-5", "from": "pack_size", "source": "game:pack_size"}
-{"stretch": "ii-5", "from": "pack_size, in capitals", "source": "game:pack_size", "as": "capital"}
+{"stretch": "ii-5", "from": "pack_size, in capitals", "source": "game:pack_size", "as": "capitals"}
 {"stretch": "ii-5", "from": "places on the job", "source": "slots:spear_pack"}
 {"stretch": "ii-5", "from": "r_dust_quiet", "source": "rate:ii-5/r_dust_quiet"}
 {"stretch": "ii-5", "from": "r_half_film, as a percent", "source": "rate:ii-5/r_half_film * 100"}
@@ -347,7 +347,7 @@
 {"stretch": "ii-7", "from": "r_twist_wait", "source": "rate:ii-7/r_twist_wait"}
 {"stretch": "ii-7", "from": "r_wake_dog", "source": "rate:ii-7/r_wake_dog"}
 {"stretch": "ii-7", "from": "r_wake_wedge", "source": "rate:ii-7/r_wake_wedge"}
-{"stretch": "ii-7", "from": "r_wall_footings, in days", "source": "rate:ii-7/r_wall_footings"}
+{"stretch": "ii-7", "from": "r_wall_footings, in days", "source": "rate:ii-7/r_wall_footings", "as": "noun:day"}
 {"stretch": "ii-7", "from": "r_way_alone_save", "source": "rate:ii-7/r_way_alone_save"}
 {"stretch": "ii-7", "from": "r_way_line_slow", "source": "rate:ii-7/r_way_line_slow"}
 {"stretch": "ii-7", "from": "r_way_party, as a fraction in digits", "source": "rate:ii-7/r_way_party - 1", "as": "over"}
@@ -361,8 +361,8 @@
 {"stretch": "ii-7", "from": "stones for the whole of wall_stone", "source": "input:wall_stone.stones*all"}
 {"stretch": "ii-7", "from": "what o_ride costs with the ward broken", "source": "0.5", "as": "days"}
 {"stretch": "ii-7", "from": "what o_ride costs with the ward whole", "source": "1", "as": "days"}
-{"stretch": "ii-7", "from": "work_hh of reline, in days", "source": "work:reline / 24"}
-{"stretch": "ii-7", "from": "work_hh of wall_hedge, in days", "source": "work:wall_hedge / 24"}
+{"stretch": "ii-7", "from": "work_hh of reline, in days", "source": "work:reline / 24", "as": "noun:day"}
+{"stretch": "ii-7", "from": "work_hh of wall_hedge, in days", "source": "work:wall_hedge / 24", "as": "noun:day"}
 {"stretch": "iii-1", "from": "days Sybil and Ralph walked from the Moss", "source": "16", "as": "words"}
 {"stretch": "iii-1", "from": "days until oliver_fit", "source": "max(1, up(42 - days:fall))"}
 {"stretch": "iii-1", "from": "dig_ore's makes, ore, after the live rates on it", "source": "now:dig_ore.ore"}
@@ -435,12 +435,12 @@
 {"stretch": "iii-2", "from": "r_crowd_sleep, as a percent", "source": "rate:iii-2/r_crowd_sleep * 100"}
 {"stretch": "iii-2", "from": "r_face_hands, in words", "source": "rate:iii-1/r_face_hands"}
 {"stretch": "iii-2", "from": "r_cage_feed", "source": "abs(rate:iii-2/r_cage_feed)"}
-{"stretch": "iii-2", "from": "r_forge_late, in days", "source": "rate:iii-2/r_forge_late / 24"}
+{"stretch": "iii-2", "from": "r_forge_late, in days", "source": "rate:iii-2/r_forge_late / 24", "as": "noun:day"}
 {"stretch": "iii-2", "from": "r_house_beds", "source": "rate:iii-2/r_house_beds"}
 {"stretch": "iii-2", "from": "r_house_beds, in words", "source": "rate:iii-2/r_house_beds"}
 {"stretch": "iii-2", "from": "r_iron_charcoal", "source": "abs(rate:iii-2/r_iron_charcoal)"}
 {"stretch": "iii-2", "from": "r_iron_ore", "source": "abs(rate:iii-2/r_iron_ore)"}
-{"stretch": "iii-2", "from": "r_met_sooner, in days", "source": "rate:iii-2/r_met_sooner"}
+{"stretch": "iii-2", "from": "r_met_sooner, in days", "source": "rate:iii-2/r_met_sooner", "as": "noun:day"}
 {"stretch": "iii-2", "from": "r_nails_house", "source": "rate:iii-2/r_nails_house"}
 {"stretch": "iii-2", "from": "r_pick_ore, as a percent more", "source": "(rate:iii-2/r_pick_ore - 1) * 100"}
 {"stretch": "iii-2", "from": "r_pins_turn, in words", "source": "rate:iii-2/r_pins_turn"}
