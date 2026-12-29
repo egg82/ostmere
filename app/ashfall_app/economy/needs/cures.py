@@ -81,10 +81,10 @@ def gives_burned(card: Card, rate: Effect, holds: Callable[[Condition], bool]) -
     return rate.on is On.NEED and any(isinstance(t, StoreTarget) and gives(card, t.store, holds) for t in rate.reaches)
 
 
-def gives(card: Card, store: StoreId, holds: Callable[[Condition], bool]) -> bool:
-    """What the card says it gives: at once, as a line of work, or by what it pays now."""
+def gives(card: Card, store: StoreId, holds: Callable[[Condition], bool], done: int = 0) -> bool:
+    """What the card says it gives: at once, as a line of work, or by what it pays now. `done` stages of it are paid."""
     return (store in card.brings or card.standing is not None and any(s == store for s, _ in card.standing.makes)
-            or any(isinstance(t, StoreTarget) and t.store == store for pay, _ in card.pays if holds(pay.when) for t in pay.reaches))
+            or any(isinstance(t, StoreTarget) and t.store == store for pay, stage in card.pays if (stage is None or stage > done) and holds(pay.when) for t in pay.reaches))
 
 
 def _reaches(effect: Effect, need: Need) -> bool:

@@ -46,7 +46,7 @@ class StoreView:
     """The rows of the rate, adding up to it: each card on screen that is on it, then what they don't account for as one row
     with None (SC46)."""
     made_by: tuple[CardId, ...]
-    """The cards on screen that make it (SC40)."""
+    """The cards on screen that give it, trips left out (SC40, 1105)."""
     split: tuple[tuple[ConsumerId, int], ...]
     """Who shares it and each one's basis points, empty for a store that nothing shares."""
     fills_at: int | None
