@@ -23,6 +23,8 @@ AIR = (480, 288)
 SPECKS = 420
 """How many specks of ash the air's own tile has: as many as today's first frame."""
 SPECK = (196, 188, 176)
+STEP = 24
+"""How much lighter a pixel is for the next colour of a `ramp`."""
 
 Shape = dict[str, Any]
 Recipe = dict[str, Any]
@@ -212,7 +214,15 @@ def thing(name: str) -> Image.Image:
         art.paste(head, (0, 0))
         art.paste(foot, (0, head.height))
     g = t.get("grade", {"sat": 0.35, "mul": (0.93, 1.0, 1.1), "bright": 0.85, "contrast": 0.8})
-    return kit.grade(kit.resize(art, (art.width * k, art.height * k)), g["sat"], tuple(g["mul"]), g["bright"], g["contrast"])
+    art = kit.grade(kit.resize(art, (art.width * k, art.height * k)), g["sat"], tuple(g["mul"]), g["bright"], g["contrast"])
+    return _ramped(art, t["ramp"]) if "ramp" in t else art
+
+
+def _ramped(img: Image.Image, ramp: Sequence[Sequence[int]]) -> Image.Image:
+    """The drawing in the few colours of `ramp`, by how light each pixel is, and whole wherever it has any."""
+    light = img.convert("L")
+    bands = [kit.point(light, lambda v, c=c: ramp[min(len(ramp) - 1, v // STEP)][c]) for c in range(3)]
+    return Image.merge("RGBA", (*bands, kit.point(img.getchannel("A"), lambda v: 255 if v else 0)))
 
 
 def lost(img: Image.Image, foot: int) -> None:
