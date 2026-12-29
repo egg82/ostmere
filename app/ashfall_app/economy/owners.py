@@ -4,7 +4,8 @@ from collections import Counter
 from collections.abc import Mapping, Set
 
 from ..design.catalogue import Catalogue
-from ..design.effects import CardTarget, CrewTarget, Do, Effect, Event, Flow, Meant, Measured, On, Per, StateTarget, StoreTarget, Target
+from ..design.effects import (CardTarget, CrewTarget, Do, Effect, Event, Flow, Meant, Measured, On, Per, PersonTarget, StateTarget,
+                              StoreTarget, Target)
 from ..design.compile.cards import stage_hours
 from ..design.compile.heaps import at_place, on_heap
 from ..design.parts.kept import Holder
@@ -75,6 +76,9 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "runs": 1}},
     "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
+    # Ruling 1093: what `unread` finds, of the later acts.
+    "1093": {On.TIME: {"state": 30, "person": 24, "crew": 4}, On.MARK: {"mark": 10}, On.LESSER_NEED: {"lesser_need": 16},
+             On.SHARE: {"times": 3}, On.SPLIT: {"each": 2}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
 Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""
@@ -99,7 +103,7 @@ def kind(effect: Effect) -> str | None:
         names_card = any(isinstance(t, CardTarget) for t in (*effect.reaches, *effect.within))
         return "card" if names_card and effect.meant is not Meant.LEARNING else None
     if effect.on not in (*AMOUNTS, On.CAP):
-        return None
+        return unread(effect)
     if isinstance(effect.amount, Measured):
         return "game"
     if effect.held_in not in (None, Holder.CELLAR):
@@ -123,6 +127,19 @@ def kind(effect: Effect) -> str | None:
         return "level" if effect.on is On.STORE else "times"
     wrong = effect.per not in CAPS if effect.on is On.CAP else effect.per is Per.STANDING and effect.op is not Do.TIMES
     return effect.per.value if wrong else None
+
+
+def unread(effect: Effect) -> str | None:
+    """What it is about a time, a mark, a lesser need, a share or a split that nothing reads, where its fields say that much. A party
+    reads a time that reaches cards or the crossing (cardlife/parties.py), never one on a state, a person or a crew."""
+    if effect.on is On.TIME:
+        kinds = (("state", StateTarget), ("person", PersonTarget), ("crew", CrewTarget))
+        return next((word for word, kind_of in kinds if all(isinstance(t, kind_of) for t in effect.reaches)), None)
+    if effect.on in (On.MARK, On.LESSER_NEED):
+        return effect.on.value
+    if effect.on is On.SHARE and effect.op is Do.TIMES:
+        return "times"
+    return "each" if effect.on is On.SPLIT and effect.per is Per.EACH else None
 
 
 def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
