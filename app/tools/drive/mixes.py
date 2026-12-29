@@ -37,11 +37,10 @@ def mixes_open(view: View) -> bool:
 
 
 def takes_of(view: View, day: DayView) -> list[CardView]:
-    """The jobs that a mix of this day can take, as CardView.crews_job and DayView.may_add say."""
-    if day.who == PLAYER:
-        return [x for x in view.cards if x.mixable and x.theirs is None]
-    return [x for x in view.cards
-            if x.mixable and (x.card in day.may_add or day.kind is DayKind.TOWN_MIX and not x.crews_job and x.theirs is None)]
+    """The jobs that the page offers to a mix of this day (client, mixes/editor/offered.ts): none that people are picked for."""
+    whole_crew = day.kind is DayKind.CREW and day.person is None
+    return [x for x in view.cards if x.mixable and not x.most
+            and (x.card in day.may_add or not whole_crew and not x.crews_job and x.theirs is None)]
 
 
 @dataclass(frozen=True)
@@ -55,6 +54,8 @@ class Eyes:
     """Empty, or empty before the next visit."""
     others: bool
     """The mix is the town's or a crew's."""
+    waits: dict[CardId, frozenset[StoreId]]
+    """The jobs of anybody's mix that stand still, each with the stores that the page says it is short of."""
 
     def lays(self, card: CardId) -> list[StoreId]:
         """What the job uses up."""
@@ -68,7 +69,8 @@ class Eyes:
             return None
         found, down = [x.card for x in makers(self.view, [store])], (*over, store)
         for card in found:
-            below = (self.job_for(s, down) for s in self.lays(card) if s in self.low or card not in self.takes)
+            below = (self.job_for(s, down) for s in self.lays(card)
+                     if s in self.low or s in self.waits.get(card, ()) or card not in self.takes)
             if job := next((x for x in below if x is not None), None):
                 return job
             if card in self.takes:
@@ -102,6 +104,10 @@ def _low(visit: Visit, view: View) -> frozenset[StoreId]:
     """`level` is in whole ones."""
     return frozenset(s.store for s in view.stores if s.rated and not s.find and (h := level(view, s)) is not None
                      and (h < 1 or s.empties_at is not None and s.empties_at < visit.next_at))
+
+
+def _waits(view: View) -> dict[CardId, frozenset[StoreId]]:
+    return {card: frozenset(store for store, _ in why.short) for day in view.days for card, why in day.line_waits if why.short}
 
 
 def _wanted(eyes: Eyes, has: dict[CardId, int]) -> list[CardId]:
@@ -163,7 +169,7 @@ def _set_mix(visit: Visit, who: str) -> None:
     takes = frozenset(x.card for x in takes_of(view, day))
     if not takes or day.kind is DayKind.CREW and len(takes) < 2:   # a crew of one job has nothing to choose
         return
-    eyes, mix = Eyes(visit, view, takes, _low(visit, view), who != PLAYER), MixId(f"m_{who}")
+    eyes, mix = Eyes(visit, view, takes, _low(visit, view), who != PLAYER, _waits(view)), MixId(f"m_{who}")
     have = next((x for x in view.mixes if x.id == mix), None)
     has = {p.card: p.share_bp for p in have.parts if isinstance(p, CardShare)} if have else {}
     want = _changed(eyes, has) if has else _new(eyes)
