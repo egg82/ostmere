@@ -67,7 +67,7 @@
 {"id": "bench", "picture": "town", "at": [566, 360], "for": "Edward's bench, in the lee of the wood store", "holds": 3, "row": [18, 0], "during": "ii-2 to after-the-ending"}
 {"id": "behind_racks", "picture": "town", "at": [146, 332], "for": "behind the racks", "holds": 2, "row": [14, 0], "during": "ii-5 to after-the-ending"}
 {"id": "stool_dig", "picture": "town", "at": [74, 244], "for": "the grass beside the dig", "holds": 3, "row": [14, 0], "during": "iii-9 to v-6"}
-{"id": "gate_inside", "picture": "town", "at": [250, 176], "for": "inside the gate, on the ruin side: the guard and whoever works there", "holds": 5, "row": [-18, 0], "during": "i-3 to after-the-ending"}
+{"id": "gate_inside", "picture": "town", "at": [250, 176], "for": "inside the gate, on the ruin side: the guard and whoever works there", "holds": 5, "row": [-30, 0], "rows": {"of": 3, "step": [-15, 26]}, "during": "i-3 to after-the-ending"}
 {"id": "gate_waiting", "picture": "town", "at": [330, 200], "for": "inside the gate, on the hut side: people who have come in and wait, six in one row. After the ending the six arrivals stand here, though their records say only \"the gate\"", "holds": 6, "row": [20, 0], "during": "i-3 to after-the-ending"}
 {"id": "gate_outside", "picture": "town", "at": [270, 147], "for": "just outside the gate; the four AT_GATE spots of I-3 are (270,147), (284,148), (297,147), (322,146)", "holds": 4, "row": [14, 0], "during": "i-3 to after-the-ending"}
 {"id": "road_head", "picture": "town", "at": [300, 132], "for": "the start of the road, past the gate", "holds": 4, "row": [14, -3], "during": "i-5 to after-the-ending"}
