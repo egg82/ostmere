@@ -173,7 +173,7 @@
 {"record": "i-7/kitchen_fat", "day": "pan", "night": "pan", "fit": "near", "wants": "the low fire and the row of fat crocks"}
 {"record": "i-7/road_end_up", "piece": "ridge_road", "foot": null, "day": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "past the last length of the other road, ending at the first hill, and paler by night"}
 {"record": "i-7/road_pale", "foot": [240, 288], "layer": "ground", "day": null, "night": "road", "fit": "best", "wants": null}
-{"record": "i-7/bridge", "day": "bridge", "night": "bridge", "fit": "best", "wants": null}
+{"record": "i-7/bridge", "foot": [218, 241], "layer": "laid", "day": "over_bog", "night": [{"when": "seen:T11 & season=clear", "state": "over_bog_pale"}, {"when": "always", "state": "over_bog"}], "fit": "best", "wants": null}
 {"record": "i-7/marker_cloths", "day": "cloth", "night": "cloth", "fit": "near", "wants": "a different cloth on each of several stakes"}
 {"record": "i-7/food_bag", "day": "torn", "night": null, "fit": "best", "wants": null}
 {"record": "i-7/last_stump", "day": "bare", "night": "bare", "fit": "near", "wants": "the prints on both sides of the stump"}
@@ -729,7 +729,7 @@
 {"record": "iv-6/nest_back_smoked", "day": "burnt", "night": "burnt", "fit": "near", "wants": "the nest small, with lines of writing and wasps out by day"}
 {"record": "iv-6/nest_back_cut", "day": "cut", "night": "cut", "fit": "near", "wants": "the nest small, with lines of writing and wasps out by day"}
 {"record": "iv-6/tallyhouse_map", "piece": "maps", "day": "floors", "night": "floors", "fit": "near", "wants": "the floors drawn as rooms"}
-{"record": "iv-6/planks_out", "foot": [140, 204], "day": "bridge", "night": "bridge", "fit": "best", "wants": null}
+{"record": "iv-6/planks_out", "foot": [246, 198], "layer": "laid", "day": "bridge", "night": "bridge", "fit": "best", "wants": null}
 {"record": "iv-6/deep_clerks_sit", "piece": "warm_street", "day": "deep_sit", "night": "deep_sit", "fit": "near", "wants": "the clerks seen writing, and fewer as they are walked home"}
 {"record": "iv-6/deep_stacks_cold", "day": "robe", "night": "robe", "fit": "near", "wants": "the fallen clerks and the four bare shelves"}
 {"record": "iv-6/copied_shelves", "piece": "old_papers", "day": [{"when": "shelves_n>=4", "state": "pages_4"}, {"when": "shelves_n>=3", "state": "pages_3"}, {"when": "shelves_n>=2", "state": "pages_2"}, {"when": "always", "state": "pages_1"}], "night": [{"when": "shelves_n>=4", "state": "pages_4"}, {"when": "shelves_n>=3", "state": "pages_3"}, {"when": "shelves_n>=2", "state": "pages_2"}, {"when": "always", "state": "pages_1"}], "fit": "best", "wants": null}

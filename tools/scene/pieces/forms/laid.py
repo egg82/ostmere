@@ -54,7 +54,22 @@ def night_road(_: Sequence[Image.Image]) -> States:
     road = _ground(size, [s for s in recipe["shapes"] if s["of"] == "track"])
     apart = ImageChops.difference(road.convert("RGB"), halve(lay.lay(size, recipe)).convert("RGB")).convert("L")
     road.paste((0, 0, 0, 0), (0, 0), kit.point(apart, lambda v: 255 if v else 0))
-    return {"road": kit.grade(road, 0.35, (0.94, 1.0, 1.14), 1.6, 0.9)}
+    return {"road": _starlit(road)}
+
+
+def _starlit(way: Image.Image) -> Image.Image:
+    return kit.grade(way, 0.35, (0.94, 1.0, 1.14), 1.6, 0.9)
+
+
+def pole_bridge(_: Sequence[Image.Image]) -> States:
+    """The way over the bog: what two more arms change in the road of the ground `road`, so that they leave it without a seam."""
+    size, recipe = build.sizes()["road"], build.recipes()["road"]
+    road = next(s for s in recipe["shapes"] if s["of"] == "track")
+    ends: list[lay.Shape] = [{"line": [[66, 222], [92, 240], [116, 248]], "wide": 34}, {"line": [[262, 248], [300, 248], [344, 242]], "wide": 34}]
+    was, way = _ground(size, [road]), _ground(size, [road | {"arms": [*road["arms"], *ends]}])
+    same = kit.point(ImageChops.difference(was.convert("RGB"), way.convert("RGB")).convert("L"), lambda v: 0 if v else 255)
+    way.paste((0, 0, 0, 0), (0, 0), ImageChops.darker(same, was.getchannel("A")))
+    return {"_way": way, "_pale_way": _starlit(way)}
 
 
 def melt() -> States:

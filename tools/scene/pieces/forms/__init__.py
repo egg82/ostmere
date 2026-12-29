@@ -11,6 +11,6 @@ from pieces.recipe import States
 
 Form = Callable[[Sequence[Image.Image]], States]
 FORMS: dict[str, Form] = {
-    "bog": laid.bog, "night_road": laid.night_road,
+    "bog": laid.bog, "night_road": laid.night_road, "pole_bridge": laid.pole_bridge,
     "broken_shell": stones.broken_shell, "cairns": stones.cairns, "deer_and_elk": animals.deer_and_elk, "paper_nests": nests.paper_nests, "round_hearth": stones.round_hearth,
     "second_ridge": land.second_ridge, "short_drying_wall": land.short_drying_wall} | effects.ALL
