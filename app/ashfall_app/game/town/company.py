@@ -18,6 +18,8 @@ from .pieces import spot_of
 
 STEP = 14
 """How far to one side somebody is drawn from what they are next to, in pixels: the closest two seats of a row in spots.jsonl."""
+TURNS = 60
+"""How many places are tried for somebody of a scene next to a place before they go out of view: more than fit in any picture's width."""
 
 type Point = tuple[int, int]
 
@@ -56,6 +58,10 @@ class Placed:
     """`figures.unlit_of` them."""
     over: Collection[str]
     """`figures.over_of` them."""
+    inside: Callable[[int, int], bool]
+    """Whether a point is in view."""
+    who: Collection[PersonId]
+    """The playing scene's."""
     _beside: Counter[Point] = field(default_factory=Counter[Point])
     _found: dict[Company, Point | None] = field(default_factory=dict[Company, Point | None])
     """By whom or what: a person or a piece. None: it isn't in this picture, or goes with itself."""
@@ -79,15 +85,22 @@ class Placed:
         return self.at.get(spot or "")
 
     def _once(self, own: Company, found: Callable[[], Point | None]) -> Point | None:
-        """Those next to the same place take turns to the right and the left of it, further out each time."""
+        """Those next to the same place take turns to the right and the left of it, further out each time. Nobody of a scene next to a place in view is
+        put out of view, or over somebody who is there."""
         if own not in self._found:
             self._found[own] = None
             there = found()
             if there is not None:
-                n = self._beside[there]
-                self._beside[there] += 1
-                self._found[own] = there[0] + STEP * (n // 2 + 1) * (-1 if n % 2 else 1), there[1]
+                turn = self._beside[there]
+                places = [(n, (there[0] + STEP * (n // 2 + 1) * (-1 if n % 2 else 1), there[1])) for n in range(turn, turn + TURNS)]
+                kept = isinstance(own, PersonTarget) and own.person in self.who and self.inside(*there)
+                n, self._found[own] = next((p for p in places if not kept or self._free(p[1])), places[0])
+                self._beside[there] = n + 1
         return self._found[own]
+
+    def _free(self, at: Point) -> bool:
+        there = (*self.seats.values(), *(p for who, p in self._found.items() if p is not None and isinstance(who, PersonTarget)))
+        return self.inside(*at) and all(abs(at[0] - x) >= STEP or abs(at[1] - y) >= STEP for x, y in there)
 
     def _of(self, target: Company, walks: bool) -> Point | None:
         if isinstance(target, PersonTarget):
@@ -105,7 +118,7 @@ class Placed:
         found = ((person, got, self.person(person)) for person, got in self.people.items())
         return tuple(FigureView(person, got.piece, got.pose, *at) for person, got, at in found if at is not None)
 
-    def pieces(self, inside: Callable[[int, int], bool]) -> tuple[PieceView, ...]:
+    def pieces(self) -> tuple[PieceView, ...]:
         """One whose row shows nothing now isn't drawn, but what goes with it still has its place. `inside` is asked of where a thing
         stands: a drawing may hang over the edge, and a cover's stands where the picture ends, as may one at the `whole` picture's
         spot whose record says `small_view`. One whose fire is out shows its unlit state and no flames, and one that is only a light isn't drawn."""
@@ -116,7 +129,7 @@ class Placed:
             dark = ident in self.cold
             laid = self.layers.get(ident, (Layer.STANDING,))
             over_all = laid[0] is Layer.COVER or spot_of(record, self.facts, self.work) == "whole" and record.fields.get("small_view") is True
-            if at is None or not over_all and not inside(*at) or dark and laid[0] in (Layer.LIGHT, Layer.GROUND_LIGHT):
+            if at is None or not over_all and not self.inside(*at) or dark and laid[0] in (Layer.LIGHT, Layer.GROUND_LIGHT):
                 continue
             foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
             names = listed(record.fields["piece"]) or (record.fields["piece"],)
