@@ -1,7 +1,8 @@
 # What a ground is laid with. `sheet` is a file of the packs, `cells` the squares of it that are dealt at random, `box` one
 # block that is repeated instead (a wall: its top half and its foot). `scale` is 2 for a sheet at the packs' 1x. `kind` is
 # what the check goes by: nobody's place is on `water` or `wall`. `edge` and `lip` are the darkening of a shape's outline and
-# of the first rows inside its top edge.
+# of the first rows inside its top edge. A `rim` is the edge a pack drew for the same ground, laid round any outline (rims.py),
+# and `worn` the material of a path's middle and how far in it starts.
 
 [ash]
 sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
@@ -150,6 +151,89 @@ scale = 2
 kind = "floor"
 grade = { sat = 0.3, mul = [0.98, 1.0, 1.05], bright = 0.68, contrast = 0.8 }
 edge = 0.4
+
+[earth]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0]]
+kind = "floor"
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.86, contrast = 0.8 }
+
+[earth.rim]
+sheet = "tf_ashlands/1x/tf_A2_ashlands_1.png"
+box = [64, 16, 32, 32]
+hung = true
+from = [9, 6]
+deep = [7, 6]
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.86, contrast = 0.8 }
+
+[track]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0]]
+kind = "floor"
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.86, contrast = 0.8 }
+worn = { of = "tread", in = 4 }
+
+[track.rim]
+sheet = "tf_ashlands/1x/tf_A2_ashlands_1.png"
+box = [64, 16, 32, 32]
+hung = true
+from = [9, 6]
+deep = [7, 6]
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.86, contrast = 0.8 }
+
+[tread]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[0, 2], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2]]
+kind = "floor"
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.8, contrast = 0.8 }
+
+[tread.rim]
+sheet = "tf_ashlands/1x/tf_A2_ashlands_1.png"
+box = [96, 16, 32, 32]
+from = [0, 0]
+deep = [6, 6]
+grade = { sat = 0.6, mul = [1.0, 1.0, 1.0], bright = 0.8, contrast = 0.8 }
+
+[brook]
+sheet = "TimeFantasy_TILES_6.24.17/TILESETS/water.png"
+box = [176, 48, 144, 48]
+scale = 2
+kind = "water"
+grade = { sat = 0.35, mul = [0.95, 1.0, 1.0], bright = 0.62, contrast = 0.7 }
+
+[brook.rim]
+sheet = "tf_ashlands/1x/tf_A1_ashlands_1.png"
+box = [0, 16, 32, 32]
+from = [0, 0]
+deep = [5, 2]
+grade = { sat = 0.4, mul = [0.95, 1.0, 1.05], bright = 0.72, contrast = 0.8 }
+
+[cliff]
+sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
+cells = [[1, 9], [1, 9], [1, 9], [1, 9], [1, 9], [3, 9]]
+kind = "wall"
+grade = { sat = 0.35, mul = [0.93, 1.0, 1.1], bright = 0.82, contrast = 0.85 }
+
+[cliff.rim]
+sheet = "tf_ashlands/1x/tf_A5_ashlands_1.png"
+box = [0, 144, 48, 48]
+from = [0, 0]
+deep = [15, 10]
+grade = { sat = 0.35, mul = [0.93, 1.0, 1.1], bright = 0.82, contrast = 0.85 }
+
+[things.cave]
+sheet = "tf_ashlands/1x/tf_A5_ashlands_1.png"
+box = [13, 192, 67, 208]
+foot = [13, 224, 67, 240]
+scale = 2
+grade = { sat = 0.35, mul = [0.93, 1.0, 1.1], bright = 0.82, contrast = 0.85 }
+
+[things.seam]
+sheet = "tf_ashlands/1x/tf_A5_ashlands_1.png"
+box = [80, 192, 127, 208]
+foot = [80, 224, 127, 236]
+scale = 2
+grade = { sat = 0.6, mul = [1.06, 0.97, 0.94], bright = 0.74, contrast = 0.85 }
 
 [things.window]
 sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_ext.png"
