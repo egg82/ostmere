@@ -6,6 +6,7 @@ from functools import reduce
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import Join
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.state import QueuedTap
 from ashfall_app.economy.stores import amount_in, put
@@ -97,3 +98,13 @@ def test_one_whose_next_stage_cannot_be_paid_keeps_its_row_and_the_others_go_on(
     bare = replace(save, economy=replace(save.economy, stores={**save.economy.stores, STONES: put(0, save.economy.time)}))
     over = ending(bare, made)
     assert counts(over) == [(FLOOR, 15), (WOOD, 1)] and hands(over) == WOOD
+
+
+def test_one_whose_card_closes_under_the_hands_lets_go_and_gives_its_price_back(town: Save, made: Catalogue) -> None:
+    before = tap(twenty(town, made), made, WOOD)
+    shut = replace(made, cards={**made.cards, FLOOR: replace(made.cards[FLOOR], when=Join(False, ()))})
+    after = on(before, shut, 1)
+    assert counts(after) == [(WOOD, 1)] and hands(after) == WOOD and state_of(after.economy, FLOOR).work is None
+    price = amount_in(town.economy, STONES) - amount_in(before.economy, STONES)
+    back = amount_in(after.economy, STONES) - amount_in(before.economy, STONES)
+    assert price > 0 and abs(back - price) < price // 1000, "but for what is dug in a second"

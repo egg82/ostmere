@@ -11,6 +11,7 @@ from ..cards import all_day, started, state_of
 from ..limits import rule_lines
 from ..loads.laying import can_lay, laid, lay_turns, of_loads, taken
 from ..loads.lying import by_load
+from ..settling.closed import closed, shut_now
 from ..settling.finishing import counted as counted, finishing, full_at as full_at
 from ..settling.free import start_turns
 from ..settling.notch import stepped
@@ -39,7 +40,7 @@ MIX_GONE = "mix_gone:"
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (paced, stepped, _left, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _laid_next, _next):
+    for step in (paced, stepped, _left, closed, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _laid_next, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -144,8 +145,8 @@ def _gone(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedHours):
         return claim_of(town.economy, entry) is None
     if isinstance(entry, QueuedTap):
-        return over(town, entry.card)
-    return _never_again(town, entry.card)
+        return over(town, entry.card) or shut_now(town, entry.card)
+    return _never_again(town, entry.card) or shut_now(town, entry.card)
 
 
 def over(town: Town, card: CardId) -> bool:
