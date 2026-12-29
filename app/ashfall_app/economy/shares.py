@@ -119,6 +119,8 @@ class Held:
     """Sources that go without before any other, together."""
     half_to: CardId | None = None
     """The one job that half of all that comes in goes to, while something else draws on the store too (1100)."""
+    at_least: bool = False
+    """It stands at the least that is kept in it, so that job has no more of the rate than the others leave (limits/floors.py)."""
     left_by: tuple[Source, ...] = ()
     """Lines that work by themselves and leave it all to a started job (852)."""
 

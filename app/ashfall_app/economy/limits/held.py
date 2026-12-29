@@ -10,6 +10,7 @@ from ..state import Economy
 from ..cardlife.aside import gathers, kept
 from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_out, is_short, open_backings
 from .cellar import packed
+from .floors import gathers_from
 
 EMPTY: Mapping[StoreId, StateId] = {DRY_WOOD: StateId("wood_out"), StoreId("charwood"): StateId("charwood_out"),
                                     StoreId("fat"): StateId("fat_out")}
@@ -57,11 +58,12 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
     for store, top in caps.items():
         there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
         full = store in filled
-        job, left_by = aside.get(store, (first.get(store), ()))
-        half = job is not None and store not in aside and store in drawn and there <= top
+        least, level = gathers_from(town, store) or (0, 0)
+        job, left_by = aside.get(store, (first.get(store) if full or there >= least else None, ()))
+        half = job is not None and store not in aside and store in drawn and there <= top and there >= least
         wanted_by = _spare_to(wants, store, job)
         out[store] = Held(full or job is not None and not half, there == 0 or parted and dry, full or parted and not dry, there > top, wanted_by,
-                          behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), job if half else None, left_by)
+                          behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), job if half else None, there < level, left_by)
     return out
 
 

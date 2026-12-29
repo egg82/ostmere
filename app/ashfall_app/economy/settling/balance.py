@@ -101,7 +101,7 @@ def table(uses: tuple[Use, ...], workers: tuple[Worker, ...], held: Mapping[Stor
 
 def _halved(uses: tuple[Use, ...], held: Mapping[StoreId, Held]) -> tuple[Use, ...]:
     """What each leaves in the stores for those that draw on them, where half of what comes in goes to a job (1100)."""
-    halves = {store for store, how in held.items() if how.half_to}
+    halves = {store for store, how in held.items() if how.half_to and not how.at_least}
     return tuple(replace(use, makes=tuple((s, n * HALF if s in halves else n) for s, n in use.makes))
                  if any(s in halves for s, _ in use.makes) else use for use in uses) if halves else uses
 
@@ -113,13 +113,19 @@ def _dug(uses: tuple[Use, ...], lines: tuple[Line, ...]) -> list[Line]:
             if (carried := carries.get(x.source)) and x.store == carried[0] and x.gets > 0]
 
 
+def _share(how: Held, gets: list[Fraction]) -> Fraction:
+    """Half of what comes in, and at the least that is kept no more than the others leave of it."""
+    half = HALF * total(n for n in gets if n > 0)
+    return min(half, total(gets)) if how.at_least else half
+
+
 def _spare(lines: list[Line], working: Mapping[Source, Fraction], spares: Set[Source], held: Mapping[StoreId, Held]) -> Table:
     """What a full store can't keep goes to the builds that want it, or is lost, and a reserve gives what an empty one can't. One that
     is over its cap keeps nothing of what comes in."""
     piles: dict[tuple[CardId, StoreId], Fraction] = {}
     wasted: dict[Source, Fraction] = {}
     for store, how in held.items():
-        if how.half_to and (half := HALF * total(line.gets for line in lines if line.store == store and line.gets > 0)):
+        if how.half_to and (half := _share(how, [line.gets for line in lines if line.store == store])) > 0:
             piles[how.half_to, store] = half
             lines.append(Line(how.half_to, store, -half, -half))
         stay = spares if how.over else frozenset[Source]()

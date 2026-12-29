@@ -20,7 +20,7 @@ from ..hands.called import marks
 from ..hands.line_runs import needs_of, rest_of
 from ..hands.times import THEIRS, WORKED
 from ..limits import cellar
-from ..limits.floors import floor
+from ..limits.floors import floor, gathers_from
 from ..limits.levels import practice
 from ..limits.rooms import room_turns
 from ..needs.town import LEFT
@@ -100,6 +100,7 @@ def _lines(at: Instant) -> Iterator[tuple[StoreId, int]]:
     for store, top in at.caps.items():
         hour = an_hour(at, store)
         yield from ((store, line) for line in (1, floor(town, store) + 1, hour, top - hour, top, top + 1))
+        yield from ((store, line) for line in gathers_from(town, store) or ())
     for ident in lines_of(town):
         yield from ((store, needs + floor(town, store)) for store, needs in (needs_of(town, rest_of(town.economy, ident)) or {}).items())
     for card in town.plan.standing:
