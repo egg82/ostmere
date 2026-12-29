@@ -5,7 +5,7 @@ from tests.design.opening.test_opening_compiles import opened as opened
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.stages import own_days, runs_by_tap, takes_hands
+from ashfall_app.economy.stages import only_takes, own_days, runs_by_tap, takes_hands
 from ashfall_app.economy.loads.lying import by_load
 from ashfall_app.economy.state import AmountMark, OnStore, QueuedRun, QueuedTap, TapRule
 from ashfall_app.game import doing
@@ -39,7 +39,7 @@ def test_every_opening_card_is_taken_by_the_queue_and_the_rules_as_the_view_says
 
 def test_of_the_later_stretches_next_and_a_rule_take_what_has_the_hands_and_a_line_of_the_mix_that_a_tap_runs(made: Catalogue) -> None:
     """The sheets' own cards, none of which is the opening's. The one tap of a line is a run of its round (854), and Next and the rules
-    take any other job that has the player's hands or their whole day (SC23, SC75)."""
+    take any other job that has the player's hands or their whole day (SC23, SC75), or that only takes from the stores (1101)."""
     save = new_save(made, 7, 20 * 3600)
     facts, low = facts_of(save, made, Seam()), OnStore(sorted(made.shown_stores - made.finds)[0], False, AmountMark(0), AmountMark(1))
     town, seen = Seam().town(save.economy, made, facts), set[Queueing | None]()
@@ -47,7 +47,7 @@ def test_of_the_later_stretches_next_and_a_rule_take_what_has_the_hands_and_a_li
         says = queues_as(card, facts)
         seen.add(says)
         line = card.standing is not None
-        hands = isinstance(card.doer, ByCrew) and (runs_by_tap(card) if line else takes_hands(card, facts) or bool(own_days(card, facts)))
+        hands = isinstance(card.doer, ByCrew) and (runs_by_tap(card) if line else takes_hands(card, facts) or bool(own_days(card, facts)) or only_takes(card, facts))
         load = line and by_load(card)
         assert says is (Queueing.LOAD if load else (Queueing.RUN if line else Queueing.TAP) if hands else None), card.id
         got = tuple(
