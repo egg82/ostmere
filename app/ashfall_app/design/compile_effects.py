@@ -35,10 +35,10 @@ class EffectCompiler:
             raise ValueError("`instead_of` is a list of one store or more, on a need")
         if record.get("head_start") is not None and made.amount != 2:
             raise ValueError("a `head_start` is paid out an hour for an hour, so its `amount` is 2")
-        pool, beside = (None if record.get(key) is None else self.rate_id(stretch, str(record[key])) for key in ("pool", "goes_out_with"))
+        pool = None if record.get("pool") is None else self.rate_id(stretch, str(record["pool"]))
         return replace(made, at_end=made.per is Per.EACH and record["acts"].get("for") != "load", when=self._waited(made.when, record), takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
                        cuts=tuple(self.rate_id(stretch, i) for i in names(record, "cuts")),
-                       out_of=self._out_of(record), instead_of=tuple(StoreId(i) for i in names(record, "instead_of")), pool=pool, goes_out_with=beside, shown_as=_shown_as(record.get("shown_as")),
+                       out_of=self._out_of(record), instead_of=tuple(StoreId(i) for i in names(record, "instead_of")), pool=pool, shown_as=_shown_as(record.get("shown_as")),
                        draws=_draws(record.get("draws")), no_cap=bool(record.get("no_cap", False)), past_floor=bool(record.get("past_floor", False)),
                        hurt=None if record.get("hurt") is None else Laid(record["hurt"]),
                        clears=None if record.get("clears") is None else StateId(str(record["clears"])),

@@ -38,7 +38,6 @@ def test_a_rates_new_fields(made: Catalogue) -> None:
     assert rate(made, "iii-7/r_hoard_draw").pool == "iii-7/r_hoard_most"
     assert rate(made, "v-6/r_job_beds_pay").after == After(EffectId("v-6/r_job_beds"), 7)
     assert rate(made, "iii-1/r_sack_hers").every == 2 and rate(made, "iii-1/r_sack_second").every == 4
-    assert rate(made, "i-3/r_rack_smoke_on").goes_out_with == "i-2/r_rack_smoke"
     assert rate(made, "ii-4/r_hers_meals").each == (StateTarget(StateId("hers_carts")),)
     assert rate(made, "v-4/r_case_again").each == (Measured("game:short_party"),)
 

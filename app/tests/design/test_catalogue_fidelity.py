@@ -243,7 +243,7 @@ def rates() -> Iterable[Pair]:
         want |= {"id": name}
         if "takes_over" in want:
             want["takes_over"] = [whole_rate(i) for i in want["takes_over"]]
-        want |= {k: whole_rate(want[k]) for k in ("pool", "goes_out_with") if k in want}
+        want |= {k: whole_rate(want[k]) for k in ("pool",) if k in want}
         if "after" in want:
             back.waited(want, r["acts"], at)
         if "load" in want:

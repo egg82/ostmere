@@ -21,11 +21,13 @@ from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.town.now import now_of
 from ashfall_app.story.steps import begin
 from tests.economy.small import HOUR, OPEN, Number, begun, counted, line, rate, small, there, through, went
-from tests.economy.test_split_spans import FACTS
+from tests.economy.test_split_spans import FACTS as SPANS
 from tests.economy.towns import holding
 
 RACK, GAP, HEARTH, CAMP = FIRES = "i-2/r_rack_smoke", "i-1/r_watch_fire", "i-1/r_hearth", "i-1/r_camp_fire"
 COOKED: dict[Name, Value] = {**OPEN, (Fact.STAGE, "cook_pot"): 1}
+FACTS: dict[Name, Value] = {**SPANS, (Fact.BEGUN, "fill_rack"): True}
+"""A rack burns only while a row on it is begun (1106)."""
 
 
 def drawn(loop: Loop, store: str) -> dict[str, Fraction]:

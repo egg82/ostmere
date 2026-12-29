@@ -142,13 +142,13 @@
 {"record": "i-5/bed_covers", "day": "pelt", "night": "row", "fit": "near", "wants": "the blanket on its own condition"}
 {"record": "i-5/carried_stones", "day": null, "night": "warm", "fit": "best", "wants": null}
 {"record": "i-5/rime", "foot": [480, 448], "layer": "ground", "day": "stones", "night": "stones", "fit": "near", "wants": "white over every stone around the ring"}
-{"record": "i-5/herd", "foot": [925, 396], "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "six deer together, fewer by stage"}
+{"record": "i-5/herd", "foot": [923, 250], "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "six deer together, fewer by stage"}
 {"record": "i-5/deer_prints", "foot": [32, 330], "day": "deer", "night": null, "fit": "best", "wants": null}
 {"record": "i-5/cellar_stock", "foot": [120, 84], "day": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "night": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "fit": "best", "wants": null}
 {"record": "i-5/door_lamp_up", "day": "dark", "night": [{"when": "door_lamp=lit & !no_fat", "state": "lit"}, {"when": "always", "state": "dark"}], "fit": "best", "wants": null}
 {"record": "i-5/night_frost", "foot": [480, 448], "layer": "ground", "day": null, "morning": [{"when": "seen:T5", "state": "ring"}, {"when": "always", "state": "ground"}], "night": [{"when": "seen:T5", "state": "ring"}, {"when": "always", "state": "ground"}], "fit": "near", "wants": "frost on the roofs"}
 {"record": "i-5/ridge_row", "day": "row", "night": null, "fit": "best", "wants": null}
-{"record": "i-5/melt_strip", "foot": [924, 382], "layer": "laid", "day": [{"when": "done:hunt_deer", "state": "cut"}, {"when": "always", "state": "green"}], "night": [{"when": "done:hunt_deer", "state": "cut"}, {"when": "always", "state": "green"}], "fit": "best", "wants": null}
+{"record": "i-5/melt_strip", "foot": [922, 398], "layer": "laid", "day": [{"when": "done:hunt_deer", "state": "cut"}, {"when": "always", "state": "green"}], "night": [{"when": "done:hunt_deer", "state": "cut"}, {"when": "always", "state": "green"}], "fit": "best", "wants": null}
 {"record": "i-5/wood_store", "piece": "wood_shed", "foot": [602, 340], "day": [{"when": "stage:hall>=1", "state": "built"}, {"when": "always", "state": null}], "night": null, "fit": "best", "wants": null}
 {"record": "i-6/day_strips", "day": "line", "night": "line", "fit": "near", "wants": "the stool beside the strips on the raid night"}
 {"record": "i-6/rack_grease", "day": "greased", "night": null, "fit": "near", "wants": "thorn round the legs on its own condition"}
@@ -173,7 +173,7 @@
 {"record": "i-7/kitchen_fat", "day": "pan", "night": "pan", "fit": "near", "wants": "the low fire and the row of fat crocks"}
 {"record": "i-7/road_end_up", "piece": "ridge_road", "foot": null, "day": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "past the last length of the other road, ending at the first hill, and paler by night"}
 {"record": "i-7/road_pale", "foot": [240, 288], "layer": "ground", "day": null, "night": "road", "fit": "best", "wants": null}
-{"record": "i-7/bridge", "foot": [218, 241], "layer": "laid", "day": "over_bog", "night": [{"when": "seen:T11 & season=clear", "state": "over_bog_pale"}, {"when": "always", "state": "over_bog"}], "fit": "best", "wants": null}
+{"record": "i-7/bridge", "foot": [218, 241], "day": "over_bog", "night": [{"when": "seen:T11 & season=clear", "state": "over_bog_pale"}, {"when": "always", "state": "over_bog"}], "fit": "best", "wants": null}
 {"record": "i-7/marker_cloths", "day": "cloth", "night": "cloth", "fit": "near", "wants": "a different cloth on each of several stakes"}
 {"record": "i-7/food_bag", "day": "torn", "night": null, "fit": "best", "wants": null}
 {"record": "i-7/last_stump", "day": "bare", "night": "bare", "fit": "near", "wants": "the prints on both sides of the stump"}
