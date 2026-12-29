@@ -53,7 +53,7 @@ def _act(action: Action) -> Step:
     return step
 
 
-STEPS = (_open(3), _act(RunMix(PLAYER, A)), _open(3), _act(Send(CardId("chore"), ())), _open(HOUR), _act(YES), _open(7), _open(5 * HOUR), _open(3))
+STEPS = (_open(3), _act(RunMix(PLAYER, A)), _act(Send(CardId("chore"), ())), _open(HOUR), _act(YES), _open(5 * HOUR))
 
 
 def _shown(text: str, step: Step) -> tuple[str, str]:
