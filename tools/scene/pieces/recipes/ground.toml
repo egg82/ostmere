@@ -1,9 +1,27 @@
 [warm_stream]
-_reeds = "1 | halve | drop blue | swap green dead"
 _bank = "2 | sub 0 0 32 16 | ramp clay | mul 0.82 0.8 0.82"
 _far = "_bank | sub 0 0 32 7"
-bank = ["_far | row 4 32", "_bank | sub 0 4 32 8 | row 4 32 | at 0 22", "rect 128 16 water | at 0 7", "rect 128 1 mud | at 0 7", "rect 14 1 frost | fade 0.5 | each 8,11 52,16 90,12 30,19", "_reeds | sub 0 0 16 15 | each 4,-7 74,-9", "_reeds | sub 0 16 16 16 | each 30,-8 104,-8 58,16"]
-reeds = "_reeds | sub 0 0 16 15"
+_rushes = "1 | halve | drop blue | ramp dead | mul 0.95 0.88 0.8"
+reeds = "_rushes | sub 0 0 16 15"
+_low = "_rushes | sub 0 16 16 16"
+_high = "_tall | ramp dead | mul 0.95 0.88 0.8"
+_short = "_tuft | ramp dead | mul 0.95 0.88 0.8"
+_wide = "_tufts | ramp dead | mul 0.95 0.88 0.8"
+_rock = "_stone | mul 0.72 0.78 0.9"
+_pebble = "_stonelet | mul 0.72 0.78 0.9"
+_rocks = "_stones | mul 0.72 0.78 0.9"
+_foot = "oval 18 5 tan0 | fade 0.45"
+_corners = "rect 1 1 ink | fade 0.004 | each 0,0 119,71"
+_set = ["_corners", "_foot | at 69 32", "_short | at 70 18", "_foot | at 16 39", "_high | at 17 14", "_foot | at 10 45", "_short | at 11 31", "oval 11 5 tan0 | fade 0.45 | at 70 40", "_pebble | at 67 32", "_foot | at 14 56", "_rocks | at 15 49", "oval 14 5 tan0 | fade 0.45 | at 24 53", "_rock | at 23 47", "_foot | at 102 49", "_low | at 103 37", "_foot | at 99 58", "_high | at 100 33", "oval 28 5 tan0 | fade 0.45 | at 85 64", "_wide | at 85 54", "oval 17 5 tan0 | fade 0.45 | at 80 67", "reeds | at 80 56", "_foot | at 102 64", "_rocks | at 103 57"]
+bank_1 = ["_set", "_hill_1 | fade 0.5 | at 82 12", "_hill_5 | fade 0.5 | flip | at 35 24"]
+bank_2 = ["_set", "_hill_2 | fade 0.5 | at 82 12", "_hill_6 | fade 0.5 | flip | at 35 24"]
+bank_3 = ["_set", "_hill_3 | fade 0.5 | at 82 12", "_hill_7 | fade 0.5 | flip | at 35 24"]
+bank_4 = ["_set", "_hill_4 | fade 0.5 | at 82 12", "_hill_8 | fade 0.5 | flip | at 35 24"]
+bank_5 = ["_set", "_hill_5 | fade 0.5 | at 82 12", "_hill_1 | fade 0.5 | flip | at 35 24"]
+bank_6 = ["_set", "_hill_6 | fade 0.5 | at 82 12", "_hill_2 | fade 0.5 | flip | at 35 24"]
+bank_7 = ["_set", "_hill_7 | fade 0.5 | at 82 12", "_hill_3 | fade 0.5 | flip | at 35 24"]
+bank_8 = ["_set", "_hill_8 | fade 0.5 | at 82 12", "_hill_4 | fade 0.5 | flip | at 35 24"]
+bank_still = ["_set", "_hill_still | fade 0.5 | at 82 12", "_hill_still | fade 0.5 | flip | at 35 24"]
 
 [rubble_steps]
 _lumps = "1 | halve | ramp stone"
