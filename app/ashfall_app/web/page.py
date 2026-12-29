@@ -48,6 +48,7 @@ def assetlinks(fingerprint: str) -> list[dict[str, object]]:
     return [{"relation": ["delegate_permission/common.handle_all_urls"],
              "target": {"namespace": "android_app", "package_name": ANDROID_PACKAGE,
                         "sha256_cert_fingerprints": [fingerprint]}}]
+CAMP = HERE / "build" / "camp.json"   # the front page's picture (tools/front_picture.py), made as the image is built; absent locally
 CLIENT = HERE / "build" / "client"   # the bundled game (app/client/), copied in by the Containerfile; absent locally
 
 GZIP_MIN = 1024   # bytes: a smaller answer is sent as it is, by both servers (main.py, web/app.py)
@@ -167,7 +168,8 @@ def serve_bundle(app: FastAPI, version: str) -> None:
 
 
 def serve_shell(app: FastAPI, version: str) -> None:
-    front = INDEX.replace("{{build}}", version)
+    camp = CAMP.read_text(encoding="utf-8") if CAMP.is_file() else "null"
+    front = INDEX.replace("{{build}}", version).replace("{{camp}}", camp.replace("<", "\\u003c"))
     if ashfall_app.RELEASED:   # the same page, loading the bundle that leads into the new game
         front = front.replace("/game.css", "/front.css").replace("/game.js", "/front.js")
 

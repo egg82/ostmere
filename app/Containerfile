@@ -41,6 +41,8 @@ COPY ashfall_app ./ashfall_app
 COPY --from=client /built ./ashfall_app/build/client
 RUN python -m compileall -q ashfall_app
 COPY --from=catalogue /built/catalogue.jsonl ./ashfall_app/build/catalogue.jsonl
+# The front page's picture, from the game that was just copied in. A game that can't light its first fire fails the build.
+RUN --mount=type=bind,source=tools,target=/app/tools python -m tools.front_picture
 # The commit this image is built from (CI passes it); /healthz reports it.
 ARG BUILD_VERSION=dev
 ENV BUILD_VERSION=$BUILD_VERSION
