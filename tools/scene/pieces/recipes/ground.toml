@@ -60,7 +60,7 @@ low_3 = ["wall_3 | at 0 6", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
 
 [warm_stones]
 warm = "1 | ramp brownstone | mul 1.12 1.0 0.9"
-_flat = "cut_stones.one | size 14 8"
+_flat = "1 | sub 3 3 12 9 | ramp brownstone | mul 0.86 0.84 0.86"
 bed_stones_sacked = ["_flat | each 0,8 16,8 32,8 48,8", "shape_under_sacking.shape | size 50 14 | at 6 0"]
 bed_stones_apart = "_flat | each 0,8 28,8 56,8 84,8"
 

@@ -42,15 +42,17 @@ pull_8 = ["beams_8 | at 5 30", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
 _poles = "1 | drop blue | clear 18 28 10 26 | swap any wood"
 _bay = ["_poles | sub 5 8 32 6 | at 5 8", "_poles | sub 5 24 32 6 | at 5 24", "_poles | sub 0 0 6 52 | each 0,0 36,0"]
 plain = "_bay"
-greased = ["_bay", "rect 6 7 bark | each 0,36 36,36", "rect 2 7 grease | each 1,36 37,36"]
+greased = ["_bay", "_poles | sub 0 34 6 9 | mul 0.5 0.46 0.48 | dots woodlight 2,1 2,2 2,3 2,4 2,5 2,6 | dots grease 2,2 2,3 | each 0,34 36,34"]
 thorned = ["_bay", "2 | ramp dead | sub 0 0 12 14 | each -4,36 32,36", "2 | ramp dead | sub 0 0 12 14 | flip | each -3,40 33,40"]
 
+[meat_strips]
+line = ["line 0 0 43 0 cord", "cellar_stores._meat | row 6 7 | at 1 0"]
+
 [indoor_rack]
-_strip = ["rect 3 12 red", "rect 1 12 wooddark | at 2 0"]
-eight = ["rect 46 2 wood", "_strip | each 2,2 7,2 12,2 17,2 22,2 27,2 32,2 37,2"]
+eight = ["smoking_rack._poles | sub 5 8 32 6 | each 0,0 20,0", "cellar_stores._meat | row 8 6 | at 2 3"]
 
 bare = ["smoking_rack._poles | sub 5 8 22 6 | at 4 4", "smoking_rack._poles | sub 0 0 6 30 | each 0,0 24,0"]
-hung = ["bare", "pegged_pelts._meat | row 5 4 | at 6 9"]
+hung = ["bare", "cellar_stores._meat | row 3 5 | at 6 7"]
 
 [pole_bridge]
 _poles = "1 | halve | ramp wetwood | mul 0.82 0.8 0.8"
@@ -75,7 +77,7 @@ roped = "1"
 cloth = ["_long", "2 | sub 5 5 8 13 | ramp linen | at 3 2"]
 sawn = "_bare | sub 0 5 6 12"
 iron_bound = ["_long", "rect 5 2 stone | each 0,4 0,14", "rect 5 1 stonedark | each 0,6 0,16"]
-_stiff = ["_bare", "rect 14 6 linen | at 4 3", "rect 14 1 white | at 4 3"]
+_stiff = ["_bare", "2 | sub 5 5 8 13 | ramp linen | turn | at 4 2"]
 stiff = "_stiff | each 0,0 30,0 60,0 90,0"
 
 [stumps]

@@ -76,14 +76,16 @@ late = ["big_pot", "rect 6 3 ember1 | at 26 21", "rect 2 2 flame | at 28 20"]
 late_lidded = ["late", "oval 22 7 iron1 | at 2 3", "oval 18 4 iron2 | at 4 3", "rect 4 3 iron0 | at 11 1"]
 
 [cellar_stores]
-_sack = "1"
-_crock = "2"
-_meat = "3 | swap red+purple dried"
-_shelf = ["rect 62 3 wood", "rect 62 1 woodlight", "rect 62 1 bark | at 0 3"]
-_turnips = "5 | drop green | each 0,6 9,6 5,1"
-_carrots = "4 | each 0,3 6,5 3,0"
-kind_1 = ["_shelf | at 0 12", "_meat | row 5 12 | at 0 -2", "_sack | row 2 14 | at 0 18", "_crock | row 2 15 | at 30 26"]
-kind_2 = ["_shelf | at 0 12", "_crock | row 4 15 | at 1 -2", "_carrots | at 0 20", "_turnips | at 24 19", "_sack | at 48 19"]
+_sack = "1 | ramp sacking"
+_crock = "2 | mul 0.62 0.66 0.7"
+_meat = "_string | swap red dried"
+_shelf = "_board | mul 0.7 0.66 0.66"
+_turnip = "5 | sub 0 5 16 11 | drop green | swap any bone | mul 0.8 0.76 0.72"
+_turnips = "_turnip | each 6,0 0,5 11,5"
+_carrot = "4 | sub 4 5 12 9 | drop green+blue | swap any rust"
+_carrots = "_carrot | each 6,0 0,3 9,4 3,7"
+kind_1 = ["smoking_rack._poles | sub 5 8 32 6 | row 2 30", "_meat | row 7 8 | at 3 3", "_sack | row 2 14 | at 0 19", "_crock | row 2 15 | at 30 26"]
+kind_2 = ["_shelf | at 0 12", "_crock | row 4 15 | at 1 -2", "_carrots | at 0 24", "_turnips | at 21 24", "_sack | at 47 19"]
 
 [road_lamps]
 dark = "1 | ramp lead"
