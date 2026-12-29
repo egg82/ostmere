@@ -23,6 +23,9 @@ class EffectSheets:
     problems: list[str] = field(default_factory=list[str])
 
 
+NARROWED = frozenset({"i-6/r_ash_beds_crop", "ii-6/r_bend_found", "iv-5/r_birth_odds_both", "iv-5/r_birth_odds_one",
+                      "iv-6/r_ash_lamps", "iii-5/r_greens_frost", "iii-5/r_fed_beds_low", "iii-6/r_small_low"})
+"""The rates that a phrase of the targets still gives a condition their own `when` doesn't say (ruling 1092). It only shrinks."""
 type Sheets = Mapping[str, list[tuple[str, Record]]]
 
 
@@ -61,12 +64,31 @@ def compile_effects(files: Mapping[str, str], parse: Parse) -> EffectSheets:
     return effects_of(by_kind(files), parse)
 
 
-def effects_of(sheets: Sheets, parse: Parse) -> EffectSheets:
-    """Every rate, `pays`, cost and gift, or a problem that names the record."""
+def _maker(sheets: Sheets, parse: Parse) -> EffectCompiler:
     stretches: dict[str, tuple[str, ...]] = {}
     for stretch, r in sheets.get("rates", []):
         stretches[str(r["id"])] = (*stretches.get(str(r["id"]), ()), stretch)
-    maker = EffectCompiler(Targets((r for _, r in sheets.get("targets", [])), known(sheets)), parse, stretches)
+    return EffectCompiler(Targets((r for _, r in sheets.get("targets", [])), known(sheets)), parse, stretches)
+
+
+def narrowed(sheets: Sheets, parse: Parse, made: Mapping[EffectId, Effect]) -> list[str]:
+    """A rate's `when` alone says when it holds: a phrase says whom or what it reaches. Needs the conditions' own parser."""
+    maker, found = _maker(sheets, parse), list[str]()
+    for stretch, record in sheets.get("rates", []):
+        at = EffectId(f"{stretch}/{record['id']}")
+        if at not in made:
+            continue
+        word = maker.narrowed(at, record)
+        if word is not None and at not in NARROWED:
+            found.append(f"{at}: the phrase {word!r} adds a condition that its `when` doesn't say")
+        elif word is None and at in NARROWED:
+            found.append(f"{at}: no phrase adds a condition to it any more: take it out of NARROWED")
+    return found
+
+
+def effects_of(sheets: Sheets, parse: Parse) -> EffectSheets:
+    """Every rate, `pays`, cost and gift, or a problem that names the record."""
+    maker = _maker(sheets, parse)
     out = EffectSheets()
     for name, make in _jobs(sheets, maker, out.moves):
         try:

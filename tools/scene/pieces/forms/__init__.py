@@ -6,7 +6,7 @@ from collections.abc import Callable, Sequence
 
 from PIL import Image
 
-from pieces.forms import animals, effects, indoors, laid, land, nests, stones
+from pieces.forms import animals, cuts, effects, indoors, laid, land, lying, nests, stones
 from pieces.recipe import States
 
 Form = Callable[[Sequence[Image.Image]], States]
@@ -14,4 +14,4 @@ FORMS: dict[str, Form] = {
     "bog": laid.bog, "crop_strip": laid.crop_strip, "night_road": laid.night_road, "pole_bridge": laid.pole_bridge,
     "broken_shell": stones.broken_shell, "cairns": stones.cairns, "deer_and_elk": animals.deer_and_elk, "paper_nests": nests.paper_nests, "round_hearth": stones.round_hearth,
     "cellar_stores": indoors.cellar_stores, "hall_inside": indoors.hall_inside, "maps": indoors.maps,
-    "second_ridge": land.second_ridge, "short_drying_wall": land.short_drying_wall} | effects.ALL
+    "second_ridge": land.second_ridge, "short_drying_wall": land.short_drying_wall} | cuts.ALL | effects.ALL | lying.ALL

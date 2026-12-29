@@ -71,11 +71,6 @@ def patch(w: int, h: int, colours: Sequence[Rgb], strong: int, seed: int, hole: 
     return painted(w, h, dot)
 
 
-def speckle(w: int, h: int, colours: Sequence[Rgb], share: float, strong: int, seed: int) -> Image.Image:
-    rng = random.Random(seed)
-    return painted(w, h, lambda x, y: (rng.choice(colours), strong) if rng.random() < share else None)
-
-
 def flame(w: int, h: int, seed: int = 3) -> Callable[[float], Image.Image]:
     """One small flame: a tongue that leans and stretches, red at its edge and pale at its heart."""
     hot = RAMPS["ember"]
@@ -177,19 +172,6 @@ def cracked(w: int, h: int, wide: float, seed: int, heart: Sequence[Rgb], lip: R
         for j in range(-half, half + 1):
             img.putpixel((x, y + j), (*heart[min(abs(j) * len(heart) // (half + 1), len(heart) - 1)], 255))
     return img
-
-
-def dunes(w: int, h: int, humps: Sequence[tuple[int, int, int]], ramp: Sequence[Rgb], sharp: float) -> Image.Image:
-    """Low ridges, (middle, half its length, height) each, lit along the top and shaded down the far slope."""
-    def dot(x: int, y: int) -> tuple[Rgb, int] | None:
-        best: tuple[Rgb, int] | None = None
-        for mid, half, tall in humps:
-            d = abs(x - mid) / half
-            top = h - round(tall * max(1 - d, 0) ** sharp) if d < 1 else h
-            if y >= top:
-                best = (ramp[3 if y == top else 2 if x < mid + (y - top) else 1], 255)
-        return best
-    return painted(w, h, dot)
 
 
 def ridges(w: int, h: int, crests: Sequence[tuple[int, int, int]], ramp: Sequence[Rgb], seed: int) -> Image.Image:

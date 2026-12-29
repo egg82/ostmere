@@ -679,7 +679,6 @@
 {"field": "scope", "phrase": "broken stone", "kind": "none", "ids": []}
 {"field": "scope", "phrase": "brush sections, each Drift", "kind": "state", "ids": ["laid_bundles"]}
 {"field": "scope", "phrase": "building", "kind": "skill", "ids": ["building"]}
-{"field": "scope", "phrase": "cache_fail", "kind": "when", "ids": ["cache_fail=killed"]}
 {"field": "scope", "phrase": "cage_gate", "kind": "card", "ids": ["iii-2/cage_gate"]}
 {"field": "scope", "phrase": "cage_gate, unfed", "kind": "card", "ids": ["iii-2/cage_gate"]}
 {"field": "scope", "phrase": "camp", "kind": "card", "ids": ["iii-8/camp"]}
@@ -764,10 +763,7 @@
 {"field": "scope", "phrase": "family", "kind": "person", "ids": ["thomasina", "richard", "john", "ivo", "behind"]}
 {"field": "scope", "phrase": "far lamps guard", "kind": "state", "ids": ["far_guard"]}
 {"field": "scope", "phrase": "far road", "kind": "state", "ids": ["on_far"]}
-{"field": "scope", "phrase": "far table", "kind": "when", "ids": ["far_table"]}
 {"field": "scope", "phrase": "far table's hoard growth", "kind": "when", "ids": ["far_table"]}
-{"field": "scope", "phrase": "far_lamps", "kind": "when", "ids": ["far_lamps=dark"]}
-{"field": "scope", "phrase": "far_table", "kind": "when", "ids": ["far_table"]}
 {"field": "scope", "phrase": "fat", "kind": "store", "ids": ["fat"]}
 {"field": "scope", "phrase": "feeding a place that is outside", "kind": "state", "ids": ["o_go_on"]}
 {"field": "scope", "phrase": "fell_timber", "kind": "card", "ids": ["iii-1/fell_timber"]}
@@ -778,7 +774,6 @@
 {"field": "scope", "phrase": "field", "kind": "when", "ids": ["choir_work=field"]}
 {"field": "scope", "phrase": "fight", "kind": "tag", "ids": ["fight"]}
 {"field": "scope", "phrase": "fill_rack", "kind": "card", "ids": ["i-2/fill_rack"]}
-{"field": "scope", "phrase": "film_way", "kind": "when", "ids": ["film_way=wash"]}
 {"field": "scope", "phrase": "filter", "kind": "card", "ids": ["ii-4/filter_bed"]}
 {"field": "scope", "phrase": "filter_bed", "kind": "card", "ids": ["ii-4/filter_bed"]}
 {"field": "scope", "phrase": "first in the standing order until full", "kind": "when", "ids": ["short_way=send"]}
@@ -934,7 +929,6 @@
 {"field": "scope", "phrase": "nest_from", "kind": "state", "ids": ["nest_from"]}
 {"field": "scope", "phrase": "nets", "kind": "when", "ids": ["nets_way=traps"]}
 {"field": "scope", "phrase": "newt", "kind": "when", "ids": ["newt_is=shelf"]}
-{"field": "scope", "phrase": "next Clear", "kind": "when", "ids": ["season=clear"]}
 {"field": "scope", "phrase": "night gallery", "kind": "when", "ids": ["ralph_sees"]}
 {"field": "scope", "phrase": "night_lamps", "kind": "when", "ids": ["guard_line=lamps"]}
 {"field": "scope", "phrase": "night_stakes", "kind": "card", "ids": ["ii-3/night_stakes"]}
@@ -959,7 +953,6 @@
 {"field": "scope", "phrase": "oil on the cold road", "kind": "when", "ids": ["final_way=sorrel"]}
 {"field": "scope", "phrase": "old paper", "kind": "when", "ids": ["letters_key"]}
 {"field": "scope", "phrase": "old_paper", "kind": "store", "ids": ["old_paper"]}
-{"field": "scope", "phrase": "oliver if he lives there, else the guard", "kind": "when", "ids": ["lives_up=oliver"]}
 {"field": "scope", "phrase": "one cart's load", "kind": "crew", "ids": ["carters"]}
 {"field": "scope", "phrase": "one party", "kind": "when", "ids": ["shell_warm"]}
 {"field": "scope", "phrase": "one setter", "kind": "crew", "ids": ["setters"]}
@@ -1020,7 +1013,6 @@
 {"field": "scope", "phrase": "road", "rates": ["ii-6/r_bend_true"], "kind": "tag", "ids": ["road_walk", "cart"]}
 {"field": "scope", "phrase": "road_2", "kind": "card", "ids": ["iv-7/road_2"]}
 {"field": "scope", "phrase": "road_lead", "kind": "when", "ids": ["road_lead=martin"]}
-{"field": "scope", "phrase": "road_party", "kind": "when", "ids": ["ration=full"]}
 {"field": "scope", "phrase": "road_stretch", "kind": "card", "ids": ["iv-7/road_1", "iv-7/road_2", "iv-7/road_3"]}
 {"field": "scope", "phrase": "roofs and film", "kind": "when", "ids": ["stone_held"]}
 {"field": "scope", "phrase": "rope_from", "kind": "state", "ids": ["rope_from"]}

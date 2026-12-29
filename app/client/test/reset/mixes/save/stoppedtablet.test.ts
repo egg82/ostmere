@@ -13,18 +13,18 @@ const ran = { line: "ran_out:x", text: "Nothing left.", voice: "telling" as cons
 const up = (change: Partial<Wire["View"]>): Promise<Page> => page(["first_day"], (server) => {
   Object.assign(window, { matchMedia: () => ({ matches: false, addEventListener: () => undefined }) });
   const got = payload<Wire["Shown"]>("first_day");
-  server.open = () => Promise.resolve({ ...got, view: { ...got.view, opened: null, mixes: [main], days: [day], talk: [], stop_lesson: false, ...change } });
+  server.open = () => Promise.resolve({ ...got, view: { ...got.view, opened: null, mixes: [main], days: [day], talk: [], stop_lesson: null, ...change } });
 });
 const under = (p: Page): string[] => {
   const node = p.root.querySelector(".talk-end")!;
   return node.hidden ? [] : node.children.map((n) => n.textContent);
 };
-const step = `${retired.name} is over, so your mix has stopped. Open Edit.`;
+const step = `${retired.name} is over, and ${retired.heir.name} takes its place. Your mix Main has stopped. Open Edit.`;
 
-assert.deepEqual(under(await up({ mixes: [{ ...main, retired }], stop_lesson: true })), [step]);
-const both = under(await up({ mixes: [{ ...main, retired }], stop_lesson: true, talk: [ran] }));
+assert.deepEqual(under(await up({ mixes: [{ ...main, retired }], stop_lesson: "m" })), [step]);
+const both = under(await up({ mixes: [{ ...main, retired }], stop_lesson: "m", talk: [ran] }));
 assert.equal(both.length, 2);
 assert.equal(both[0], step);
 assert.equal(both[1]!.includes("Nothing left."), true);
 assert.deepEqual(under(await up({ mixes: [{ ...main, retired }] })), []);
-assert.deepEqual(under(await up({ stop_lesson: true })), []);
+assert.deepEqual(under(await up({ stop_lesson: "m" })), []);

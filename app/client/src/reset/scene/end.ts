@@ -1,5 +1,6 @@
 // The end of the close, and of the last open part of the story: a screen of its own, all its lines at once, and the button that goes on.
 import { el, setText } from "../../ui/dom";
+import { MoreCue } from "../../ui/morecue";
 import type { Screen, ScreenContext } from "../shell/screen";
 import { lightWord, Pictured } from "./picture";
 
@@ -16,7 +17,10 @@ export function endScreen(ctx: ScreenContext, past: Set<string>): Screen {
     if (edge) ctx.actions.goingPast({ end_ids: [edge] }, () => past.delete(key));
     ctx.done();
   });
-  words.tabIndex = -1;
+  on.addEventListener("keydown", (e) => { if (e.repeat && (e.key === "Enter" || e.key === " ")) e.preventDefault(); });   // a key held down since the scene before
+  words.id = "end-words";
+  on.setAttribute("aria-describedby", words.id);
+  const cue = new MoreCue(words, words);
   node.append(picture.node, words, on);
   let drawn = "";
   return {
@@ -31,7 +35,8 @@ export function endScreen(ctx: ScreenContext, past: Set<string>): Screen {
       if (now === drawn) return;
       drawn = now;
       words.replaceChildren(...end.title ? [el("h1", "", end.title)] : [], ...end.lines.map((l) => el("p", "", l.text)));
-      words.focus({ preventScroll: true });   // a screen reader reads the words, and the button is next
+      cue.update();
+      on.focus({ preventScroll: true });   // a screen reader reads the words with it
     },
   };
 }

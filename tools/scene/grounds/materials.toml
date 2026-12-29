@@ -208,14 +208,14 @@ from = [0, 0]
 deep = [5, 2]
 grade = { sat = 0.4, mul = [0.95, 1.0, 1.05], bright = 0.72, contrast = 0.8 }
 
-[mire]
+[bog_water]
 sheet = "TimeFantasy_TILES_6.24.17/TILESETS/water.png"
 box = [176, 48, 144, 48]
 scale = 2
 kind = "water"
 grade = { sat = 0.15, mul = [1.05, 1.0, 0.88], bright = 0.58, contrast = 1.0 }
 
-[mire.rim]
+[bog_water.rim]
 sheet = "tf_ashlands/1x/tf_A1_ashlands_1.png"
 box = [0, 16, 32, 32]
 from = [0, 0]
@@ -269,6 +269,34 @@ box = [80, 192, 48, 48]
 from = [0, 3]
 deep = [15, 12]
 grade = { sat = 0.5, mul = [0.98, 0.99, 1.04], bright = 0.82, contrast = 0.85 }
+
+[mire]
+sheet = "tf_jungle/tf_jungle_tileset.png"
+cells = [[17, 2]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.2, mul = [0.92, 1.0, 1.12], bright = 0.68, contrast = 0.85 }
+
+[mire.rim]
+sheet = "tf_jungle/tf_jungle_tileset.png"
+box = [256, 16, 48, 48]
+from = [5, 4]
+deep = [5, 4]
+grade = { sat = 0.2, mul = [0.92, 1.0, 1.12], bright = 0.68, contrast = 0.85 }
+
+[pale]
+sheet = "TimeFantasy_Winter/TimeFantasy_Winter/tiles/tf_winter_terrain.png"
+cells = [[10, 13]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.1, mul = [1.0, 1.0, 0.98], bright = 0.62, contrast = 1.8 }
+
+[pale.rim]
+sheet = "TimeFantasy_Winter/TimeFantasy_Winter/tiles/tf_winter_terrain.png"
+box = [144, 192, 48, 48]
+from = [6, 5]
+deep = [4, 4]
+grade = { sat = 0.1, mul = [1.0, 1.0, 0.98], bright = 0.62, contrast = 1.8 }
 
 [things.cave]
 sheet = "tf_ashlands/1x/tf_A5_ashlands_1.png"

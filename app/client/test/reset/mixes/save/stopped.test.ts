@@ -10,7 +10,7 @@ const parts = [{ kind: "card" as const, card: base.cards[1]!.card, share: 10_000
 const retired = { id: base.cards[1]!.card, name: base.cards[1]!.name, heir: { id: base.cards[2]!.card, name: base.cards[2]!.name } };
 const day = { ...base.days[0]!, active: "m", running: null, job: null, rule_on: null };
 
-const up = (mixes: Wire["View"]["mixes"], stop_lesson = false): Promise<Page> => page(["first_day"], (server) => {
+const up = (mixes: Wire["View"]["mixes"], stop_lesson: string | null = null): Promise<Page> => page(["first_day"], (server) => {
   const got = payload<Wire["Shown"]>("first_day");
   server.open = () => Promise.resolve({ ...got, view: { ...got.view, mixes, days: [day], stop_lesson } });
 });
@@ -26,8 +26,8 @@ const gone = { id: parts[0]!.card, name: retired.name, heir: { id: two[1]!.card,
 const step = (p: Page, at: string): string => p.root.querySelectorAll(`${at} .stop-lesson`).filter((n) => !n.hidden).map((n) => n.textContent).join();
 const first = (p: Page): string[] => [step(p, ".strip"), step(p, ".mix-page")];
 const inEditor = async (mix: typeof parts, lesson = true): Promise<Page> => {
-  const p = await up([{ ...main, parts: mix, retired: gone }], lesson);
-  assert.equal(step(p, ".strip"), lesson ? `${gone.name} is over, so your mix has stopped. Open Edit.` : "");
+  const p = await up([{ ...main, parts: mix, retired: gone }], lesson ? "m" : null);
+  assert.equal(step(p, ".strip"), lesson ? `${gone.name} is over, and ${retired.heir.name} takes its place. Your mix Main has stopped. Open Edit.` : "");
   press(one(p, ".th-head .th-edit"));
   return p;
 };

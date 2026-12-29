@@ -10,7 +10,7 @@ from PIL import Image, ImageChops
 from draw import kit, rim, valley
 from draw.place import LIP, canvas
 from grounds import build, lay
-from pieces.ops import halve
+from pieces.ops import halve, mul
 from pieces.recipe import States
 
 RIDGE = 22
@@ -41,11 +41,12 @@ def second_ridge(_: Sequence[Image.Image]) -> States:
 
 
 def short_drying_wall(_: Sequence[Image.Image]) -> States:
-    """The drying wall's own rail and wood (draw/parts.py's `rack` and `wood_drying`), three quarters as long."""
+    """The drying wall's own rail and wood (draw/parts.py's `rack` and `wood_drying`), three quarters as long. The wood
+    stands behind the rail, as it does there, darker, so that its cut ends don't pass for flames."""
     fort = kit.load(kit.FORT)
     img = Image.new("RGBA", (72, 56))
+    for c, r, x, y in ((10, 1, 6, 12), (10, 2, 30, 14)):
+        img.alpha_composite(mul(kit.tile(fort, c, r), 0.72, 0.74, 0.8), (x, y))
     img.alpha_composite(kit.tile(fort, 0, 10, 1, 1), (0, 20))
     img.alpha_composite(kit.tile(fort, 1.69, 10, 1.06, 1), (32, 20))
-    for c, r, x, y in ((10, 1, 4, 12), (10, 2, 30, 14)):
-        img.alpha_composite(kit.tile(fort, c, r), (x, y))
     return {"short": halve(img)}
