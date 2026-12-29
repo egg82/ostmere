@@ -7,6 +7,7 @@ import type { WordId } from "../shell/words";
 import { leads, linked } from "../talk/leads";
 import { face } from "./face";
 import { sameVoice } from "./play";
+import { opens } from "../sound/press";
 
 type Line = Wire["Line"];
 
@@ -109,6 +110,7 @@ function rowOf(text: string, tapped: () => void): HTMLElement {
   const node = el("button", "goes", text);
   node.type = "button";
   node.addEventListener("click", () => { tapFeedback(); tapped(); });
+  opens(node);
   return node;
 }
 

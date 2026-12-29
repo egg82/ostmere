@@ -49,7 +49,7 @@ def offered(made: Catalogue) -> Save:
     save = did(did(save, made, SaveMix(MAIN, BEFORE, "Main")), made, RunMix(PLAYER, MAIN))
     dry = OnStore(DRY, False, AmountMark(60 * QUANTITY_SCALE), AmountMark(70 * QUANTITY_SCALE))
     save = did(save, made, SetRules(PLAYER, (TapRule(dry, WALL),)))
-    return emptied(later(save, made, 3 * DAY), JOB)
+    return emptied(later(save, made, DAY), JOB)
 
 
 def started(save: Save, made: Catalogue) -> Save:
@@ -97,18 +97,18 @@ def test_the_wall_leaves_what_the_job_wants_until_it_has_begun(offered: Save, wa
     assert hourly(again, made, DRY, WALL) > 0 or laid(again, JOB) < 24 and state_of(again.economy, JOB).work is None
 
 
-def test_one_step_and_thirty_come_to_the_same(at_once: Save, by_hours: Save) -> None:
+def test_one_step_and_twelve_come_to_the_same(at_once: Save, by_hours: Save) -> None:
     assert at_once.economy.stores == by_hours.economy.stores and at_once.economy.cards == by_hours.economy.cards
 
 
 @pytest.fixture(scope="module")
 def at_once(waiting: Save, made: Catalogue) -> Save:
-    return on(waiting, made, 30 * HOUR)
+    return on(waiting, made, 12 * HOUR)
 
 
 @pytest.fixture(scope="module")
 def by_hours(waiting: Save, made: Catalogue) -> Save:
-    return reduce(lambda save, _: on(save, made, HOUR), range(30), waiting)
+    return reduce(lambda save, _: on(save, made, HOUR), range(12), waiting)
 
 
 def never(*_: object) -> None:

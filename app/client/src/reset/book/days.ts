@@ -1,6 +1,7 @@
 // The sheet of days: every day of the chronicle by its number, the marked one framed. It opens at its end.
 import { el, keyed, setText, tapFeedback } from "../../ui/dom";
 import type { BookPage } from "./kept";
+import { opens } from "../sound/press";
 
 export interface Days {
   readonly node: HTMLElement;
@@ -20,6 +21,7 @@ export function days(go: (page: string) => void): Days {
         const item = el("li"), button = el("button", "bf-day");
         button.type = "button";
         button.dataset["page"] = p.page;
+        opens(button);
         button.addEventListener("click", () => { tapFeedback(); go(p.page); });
         item.append(button);
         return { node: item, button };

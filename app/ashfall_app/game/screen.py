@@ -9,6 +9,7 @@ from ..economy.state import Mix, Orders
 from ..economy.steps import Forecast as Forecast
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
+from ..design.parts.presses import Press
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
 from .views.book import PartView
 from .told import Beside, CampView, ComingView, DownView, EndedView, EndView, FeltView, HomeSpoken, OpenView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
@@ -208,7 +209,9 @@ class View:
     places: tuple[PlaceView, ...]
     map: tuple[SheetView, ...]
     sounds: tuple[SoundView, ...]
-    """The latest stretch's first. The page plays the first three beds and the first music that belong where it is."""
+    """The latest stretch's first. The page plays the first four beds and the first music that belong where it is."""
+    presses: tuple[Press, ...]
+    """The sounds of the page's own buttons (SC87), each `on` once."""
     screens: tuple[ScreenView, ...]
     days: tuple[DayView, ...]
     """The player's first."""

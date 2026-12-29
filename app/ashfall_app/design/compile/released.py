@@ -2,6 +2,7 @@
 with what of each may not change (content/reset/sheets/format.md, "Changing a released stretch"). The game's own words (an enum's, a saved value's tag, a `game:` consumer) are code, and are not listed."""
 import hashlib
 import json
+import re
 from collections import Counter
 from collections.abc import Iterator, Mapping, Sequence
 from typing import Any
@@ -21,6 +22,9 @@ type Row = Mapping[str, Any]
 LATE = frozenset({Slot.CHATTER, Slot.JOURNAL, Slot.NAG, Slot.SCREEN})
 """The slots whose lines wait for whoever hasn't heard them. A goal, a return and a raid speak of now."""
 NEW = {"beats": "beat", "offers": "question", "play": "card", "lines": "line"}
+BY_STANDING = frozenset(("store", "person", "crew", "bill", "place"))
+"""An id of no stretch is released only once a released stretch has it, if it is one of these. Every skill and each of the game's
+own states is in a town's save from its first day."""
 
 
 def place(line: Line) -> str:
@@ -89,6 +93,21 @@ def ids(made: Catalogue) -> Mapping[str, StretchId]:
     return out
 
 
+def _standing(made: Catalogue, upto: frozenset[StretchId]) -> frozenset[str]:
+    """Every word that stands anywhere in the records of the stretches `upto`, in what a town has from its first day (its needs
+    and the game's own states) or in a sum that those name. Prose is read too: an id too many is only kept, and one too few
+    could be lost to a save."""
+    of = ids(made)
+    records: list[object] = [made.needs, made.opens, made.town_needs, *(s for s in made.stretches if s.id in upto)]
+    records += [s for s in made.states.values() if s.stretch in upto or not s.stretch]
+    for group in (made.beats.values(), made.questions.values(), made.cards.values(), made.crews, made.screens, made.carried,
+                  *made.lines.values()):
+        records += [r for r in group if r.stretch in upto]
+    records += [e for name, e in made.effects.items() if of[f"effect/{name}"] in upto]
+    words = {word for r in records for word in re.findall(r"[\w-]+", repr(r))}
+    return frozenset(words.union(*(re.findall(r"[\w-]+", repr(s)) for name, s in made.sums.items() if name in words)))
+
+
 def read_released(text: str) -> dict[str, Row]:
     """content/reset/released.jsonl, by id: `{"id": "<kind>/<name>"}` for each id a release had. None is ever taken out: what
     is not wanted any more has `"when": "!always"`."""
@@ -96,13 +115,16 @@ def read_released(text: str) -> dict[str, Row]:
 
 
 def added(text: str, made: Catalogue, last: StretchId) -> str:
-    """`text` with each id of `made` it lacks, of a stretch up to `last` or of none. A later stretch is still closed and may
-    change. Nothing is dropped, and the rows are in the order of their ids."""
+    """`text` with each id of `made` it lacks, of a stretch up to `last`, or of none and `_standing` in those. A later
+    stretch is still closed and may change. Nothing is dropped, and the rows are in the order of their ids."""
     order = {s.id: s.order for s in made.stretches}
     rows = read_released(text)
     marks = _marks(made)
+    upto = frozenset(i for i, at in order.items() if at <= order[last])
+    standing = _standing(made, upto)
     for name, stretch in ids(made).items():
-        if not stretch or order[stretch] <= order[last]:
+        kind, _, own = name.partition("/")
+        if stretch in upto if stretch else kind not in BY_STANDING or own in standing:
             rows.setdefault(name, {"id": name, **marks.get(name, {})})
     return "".join(json.dumps(rows[name], ensure_ascii=False) + "\n" for name in sorted(rows))
 

@@ -5,6 +5,7 @@ import { bentSaid, drawBent } from "../bent";
 import { partOpen } from "../../shell/parts";
 import { jobsSaid } from "./jobs";
 import type { ScreenContext, View } from "../../shell/screen";
+import { opens } from "../../sound/press";
 
 type Day = View["days"][number];
 type Person = View["people"][number];
@@ -39,6 +40,7 @@ function placeRow(ctx: ScreenContext, on: { pick(to: string): void; edit(to: str
   const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), does = jobsSaid(ctx), open = el("small", "tq-jobs"), bent = el("span", "bent");
   let now: Place | null = null;
   pick.type = side.type = "button";
+  opens(side);
   tick.setAttribute("aria-hidden", "true");
   words.append(name, " ", does.jobs, open, does.bar, bent);
   pick.append(tick, words);

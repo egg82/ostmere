@@ -8,6 +8,7 @@ import { DrawnMap } from "./map";
 import { placePage } from "./page";
 import { TOWN } from "./town";
 import { Ways } from "./ways";
+import { opens } from "../sound/press";
 
 export function placesTab(ctx: TabContext): Screen & { fresh(view: View): number } {
   const node = el("div", "places-tab");
@@ -38,6 +39,7 @@ export function placesTab(ctx: TabContext): Screen & { fresh(view: View): number
       const button = el("button", "place-row");
       button.type = "button";
       button.dataset["place"] = p.place;
+      opens(button);
       button.addEventListener("click", () => { tapFeedback(); ctx.goTo({ page: "place", id: p.place }); });
       return { node: button };
     });

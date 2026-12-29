@@ -10,6 +10,7 @@ import { everyDay, folding } from "./every/day";
 import { begun, going, hasHands, type Card } from "./facts";
 import type { Looked } from "./looked";
 import { Slots } from "./slots";
+import { opens } from "../sound/press";
 
 type Group = "goal" | "changed" | "projects" | "every_day";
 /** The goal's own card stands ahead of the three groups, under no heading (SC24). */
@@ -68,6 +69,7 @@ export class Deck {
   /** `again` draws the page once more, for what waits. */
   constructor(private readonly ctx: ScreenContext, private readonly page: HTMLElement, private readonly looked: Looked, private readonly again: () => void) {
     this.moreKey.type = "button";
+    opens(this.moreKey);
     this.moreKey.addEventListener("click", () => { this.folded.clear(); this.again(); });
     this.more.append(this.moreKey);
     this.lines = new GoneLines(ctx.press, ctx.last.cleared);

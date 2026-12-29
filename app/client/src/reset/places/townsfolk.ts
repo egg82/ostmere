@@ -8,6 +8,7 @@ import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { Pins } from "./pins";
 import { dayButton, fill, fillDay, TownsTile, type Day, type Person } from "./townsrow";
+import { opens } from "../sound/press";
 
 /** The groups of those in no crew, and of those on a mix of their own. No crew has either id. */
 const NONE = "", OWN = "own_mix";
@@ -65,6 +66,7 @@ class Section {
 
   constructor(private readonly redraw: () => void) {
     this.press.type = "button";
+    opens(this.press);
     this.press.addEventListener("click", () => {
       const first = Array.from(this.list.children).indexOf(this.more);
       this.whole = true;
@@ -115,6 +117,7 @@ export class Townsfolk {
   constructor(private readonly ctx: ScreenContext, private readonly town: string, storage?: () => Storage) {
     this.pins = new Pins(storage);
     this.newMix.type = "button";
+    opens(this.newMix);
     this.newMix.addEventListener("click", () => { ctx.goTo({ page: "day", id: NEW_TOWN, mix: "" }); });
     this.search.type = "search";
     this.search.addEventListener("input", () => this.say());

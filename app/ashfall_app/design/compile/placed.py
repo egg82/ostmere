@@ -1,13 +1,24 @@
 """The sounds that are placed on a scene's lines (SC62): `on_line`, `far_line` and `off_line` name lines that are there, in one
-scene and in order."""
-from collections.abc import Iterator, Mapping
+scene and in order. And the sounds of the page's presses (SC87)."""
+from collections.abc import Iterable, Iterator, Mapping
 
+from ..cards import Card
 from ..catalogue import Catalogue
+from ..parts.presses import Press
 from ..records import Line, Screen
 from ..sides import listed, parts
+from .source import Source
 
 PLACEABLE = ("once", "bed", "music")
 HOW = ("cut", "fade")
+
+
+def presses_of(src: Source, cards: Iterable[Card]) -> tuple[Press, ...]:
+    """presses.jsonl. A `skill:` that no card has is a fault."""
+    skills = {f"skill:{case.value}" for card in cards for case in card.skill if case.value is not None}
+    made = tuple(Press(r["on"], _named(r["asset"])) for _, r in src.rows.get("presses", ()))
+    src.problems += (f"presses: no card has {p.on}" for p in made if p.on.startswith("skill:") and p.on not in skills)
+    return made
 
 
 def placed(made: Catalogue) -> Iterator[str]:

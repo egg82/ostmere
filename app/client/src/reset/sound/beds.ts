@@ -3,7 +3,7 @@ import type { ContextLike, GainLike } from "../../audio/player";
 import { ramper } from "../../audio/ramp";
 
 /** The most beds that play at once. */
-export const BEDS_MOST = 3;
+export const BEDS_MOST = 4;
 /** A bed rises over this long and is gone over this long, so one that takes another's place crosses it. */
 export const BED_FADE_MS = 4000;
 /** Under a scene the beds are this much down, and take this long to get there and back. */

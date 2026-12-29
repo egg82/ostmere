@@ -2,12 +2,14 @@
 import { el, keyed, setText, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Chapter, Kept, Part } from "./kept";
+import { opens } from "../sound/press";
 
 function partButton(ctx: ScreenContext, part: Part, go: (part: Part) => void) {
   const node = el("button", "book-part");
   const name = el("span", "part-name"), count = el("span", "book-count"), heard = el("span", "heard-only");
   node.type = "button";
   node.dataset["part"] = part;
+  opens(node);
   node.addEventListener("click", () => { tapFeedback(); go(part); });
   node.append(name, " ", count, heard);
   return {

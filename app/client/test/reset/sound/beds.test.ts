@@ -1,4 +1,4 @@
-// The beds (SC62): at most three, the latest stretch's first, none in or out at once, and on under a scene. The speaker is
+// The beds (SC62): at most four, the latest stretch's first, none in or out at once, and on under a scene. The speaker is
 // run on an audio clock that only this file moves, over params whose value stays what it was set to.
 import assert from "node:assert/strict";
 import { BEDS_MOST, BED_FADE_MS, UNDER_DB, UNDER_MS } from "../../../src/reset/sound/beds";
@@ -7,14 +7,14 @@ import { webSpeaker, type SpeakerContext } from "../../../src/reset/sound/speake
 import { wait } from "../page";
 import { device, hush, MIN, sound } from "./device";
 
-assert.deepEqual([BEDS_MOST, BED_FADE_MS, UNDER_DB, UNDER_MS], [3, 4000, 6, 6000]);
+assert.deepEqual([BEDS_MOST, BED_FADE_MS, UNDER_DB, UNDER_MS], [4, 4000, 6, 6000]);
 
-const [a, b, c, d] = ["a", "b", "c", "d"].map((id) => sound(id, "bed", [id]));
+const [a, b, c, d, e] = ["a", "b", "c", "d", "e"].map((id) => sound(id, "bed", [id]));
 const ids = (list: ReturnType<typeof pick>) => list.looping.map((s) => s.sound);
-assert.deepEqual(ids(pick([a!, b!, c!, d!], "town")), ["a", "b", "c"]);
-// a silence's own recording is one of the three
-assert.deepEqual(ids(pick([{ ...hush, keeps: ["a", "b", "c"] }, a!, b!, c!], "town")), ["dust", "a", "b"]);
-assert.deepEqual(ids(pick([{ ...hush, recordings: [], keeps: ["a", "b", "c"] }, a!, b!, c!], "town")), ["dust", "a", "b", "c"]);
+assert.deepEqual(ids(pick([a!, b!, c!, d!, e!], "town")), ["a", "b", "c", "d"]);
+// a silence's own recording is one of the four
+assert.deepEqual(ids(pick([{ ...hush, keeps: ["a", "b", "c", "d"] }, a!, b!, c!, d!], "town")), ["dust", "a", "b", "c"]);
+assert.deepEqual(ids(pick([{ ...hush, recordings: [], keeps: ["a", "b", "c", "d"] }, a!, b!, c!, d!], "town")), ["dust", "a", "b", "c", "d"]);
 
 // no level picked: an earlier file of the run may have left one
 Object.assign(globalThis, { localStorage: { getItem: () => null, setItem: () => undefined, removeItem: () => undefined } });

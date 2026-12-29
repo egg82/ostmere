@@ -51,6 +51,11 @@ def town_light(catalogue: Catalogue, facts: Facts, calendar: Calendar, at: int) 
     return told or light_at(calendar, at)
 
 
+def side_of(light: Light) -> str:
+    """A drawing's side, `day` or `night` (SC58)."""
+    return "day" if light in (Light.COLD, Light.MORNING, Light.DAY) else "night"
+
+
 def _said(value: object, facts: Facts) -> str | None:
     """A word of a page, which may be a list read first match first."""
     return first(words(value), facts.holds)
@@ -100,7 +105,7 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     size = _size(record, facts)
     if record is None or size is None:
         return None
-    side = "day" if light in (Light.COLD, Light.MORNING, Light.DAY) else "night"
+    side = side_of(light)
     theirs = "night" if light is Light.NIGHT else "day"
     spots = _of(catalogue, "spots")
     hurt = read_by(catalogue, facts, now.up)

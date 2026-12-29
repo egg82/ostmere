@@ -6,6 +6,7 @@ import { Pictured } from "../scene/picture";
 import type { ScreenContext, View } from "../shell/screen";
 import { pageOf } from "../talk/leads";
 import { LAMP, mapOver, overlay } from "./mapover";
+import { opens } from "../sound/press";
 
 type Sheet = View["map"][number];
 type Mark = Sheet["marks"][number];
@@ -93,6 +94,7 @@ export class DrawnMap {
       const button = el("button", "sheet-tab");
       button.type = "button";
       button.dataset["sheet"] = s.sheet;
+      opens(button);
       button.addEventListener("click", () => { tapFeedback(); this.on = s.sheet; this.turned(); });
       return { node: button };
     });
@@ -133,6 +135,7 @@ export class DrawnMap {
     const button = el("button", "map-name");
     button.type = "button";
     button.dataset["place"] = id;
+    opens(button);
     button.addEventListener("click", () => {
       tapFeedback();
       const at = this.view?.places.some((p) => p.place === id);

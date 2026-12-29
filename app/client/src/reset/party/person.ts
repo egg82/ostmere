@@ -19,7 +19,7 @@ export interface Seen {
 /** The node and its button are kept from one party to the next, so focus stays where it is. */
 export class PersonRow {
   readonly node = el("li", "could-go");
-  private readonly tap = el("button", "candidate");
+  readonly tap = el("button", "candidate");
   private readonly box = el("span", "person-box");
   private readonly name = el("span", "person-name");
   private readonly under = el("span", "person-under");

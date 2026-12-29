@@ -18,6 +18,7 @@ from .parts.carried import Carry, Keeps
 from .parts.counted import Heap, StageSince
 from .parts.levels import Level, Measures
 from .parts.maps import MapSheet
+from .parts.presses import Press
 from .parts.town_needs import TownNeed
 from .records import Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
@@ -83,6 +84,7 @@ class Catalogue:
     edge: StretchId | None = None
     """The last stretch this build opens (EN159). The app gives it as it loads the catalogue. None: all of them."""
     heaps: Mapping[StoreId, Heap] = field(default_factory=dict[StoreId, Heap])
+    presses: tuple[Press, ...] = ()
     maps: tuple[MapSheet, ...] = ()
     """In the order they are looked through."""
     awaited: frozenset[CardId] = frozenset()

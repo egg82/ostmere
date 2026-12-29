@@ -1,6 +1,7 @@
 """The sheets under content/reset, read once a process: every condition, and what conditions are read against. A spot's
 `when` is words for a person as often as a condition (a stretch's name, "from ..."), and no reader parses it, so that
 file is left out."""
+import gc
 import json
 import re
 from collections.abc import Iterator, Mapping
@@ -40,8 +41,14 @@ def loaded() -> tuple[sheet_model.Sheet, ...]:
 
 @cache
 def compiled_found() -> tuple[Catalogue, tuple[str, ...]]:
-    """The real sheets' one compile in a process, which every suite shares, and its faults."""
-    return compile_found(files())
+    """The real sheets' one compile in a process, which every suite shares, and its faults. Nothing of it is ever garbage, and
+    the collector's walks over it are a fifth of the compile's time."""
+    gc.disable()
+    try:
+        return compile_found(files())
+    finally:
+        gc.freeze()
+        gc.enable()
 
 
 def compiled() -> Catalogue:

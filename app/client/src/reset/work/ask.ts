@@ -14,6 +14,7 @@ import { Doing } from "./doing";
 import { everyDay, keyShare, shareNow } from "./every/day";
 import { throughLines } from "./every/through";
 import type { Part } from "./parts";
+import { sounds } from "../sound/press";
 
 /** Somebody besides the player runs it, by choice or by a rule, or a mix that it is inside (773). */
 function theirs(view: View, mix: string): boolean {
@@ -53,8 +54,10 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, mark
     b.type = "button";
     b.append(share, " ", when);
     b.addEventListener("click", () => {
-      if (!shown || key === OUT && !takesOut(ctx.press)) return;
-      void doing.ask(startShare(shown.view, shown.card.card, keyShare(key))).then((got) => { if (got === "done") node.closest("dialog")?.close(); });
+      const none = !shown || key === OUT && !takesOut(ctx.press);
+      sounds(b, none ? "refused" : key === OUT ? null : shown!.card.press);
+      if (none) return;
+      void doing.ask(startShare(shown!.view, shown!.card.card, keyShare(key))).then((got) => { if (got === "done") node.closest("dialog")?.close(); });
     });
     row.append(b);
     return { key, b, when };

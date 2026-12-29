@@ -9,6 +9,7 @@ import { answersOf, type Answers } from "./answers";
 import { isChange, type Asked } from "./asking";
 import { ledTo, prose } from "../talk/leads";
 import { caseOf, costLine, since, whoAsks } from "./says";
+import { opens } from "../sound/press";
 
 type Answer = Wire["Answer"];
 
@@ -62,6 +63,7 @@ class QuestionScreen implements Screen {
     this.moved.setAttribute("role", "status");
     this.chosen.setAttribute("role", "status");
     this.text.tabIndex = -1;
+    opens(this.find);
     bar.append(this.moved, this.chosen, this.back, this.find, this.confirm);
     this.node.append(this.text, this.side, bar);
     this.back.addEventListener("click", () => ctx.asking.close());

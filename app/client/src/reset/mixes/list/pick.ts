@@ -10,6 +10,7 @@ import { nameOf, stalled } from "../facts";
 import { refOf, wholes, WHOLE } from "../shares";
 import { mixList, sayRuled, type MixList, type Ruled } from "./list";
 import { personOf, placesOf, type Place } from "./places";
+import { opens } from "../../sound/press";
 
 /** By the head's button, to the head's width. */
 function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => void {
@@ -67,6 +68,7 @@ export function mixPick(ctx: ScreenContext, drafts: Drafts, box: HTMLElement, op
   const mixSays = el("span", "th-mixsays"), mixName = el("span", "th-name"), after = el("small", "th-after");
   let owner = "", on = "";
   mix.type = edit.type = "button";
+  opens(edit);
   mixSays.append(mixName, after);
   mix.append(mixSays, el("span", "tq-chev"));
   edit.addEventListener("click", () => { open(owner, on); });

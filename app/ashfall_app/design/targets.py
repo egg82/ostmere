@@ -1,4 +1,4 @@
-"""The table of content/reset/sheets/targets-*.jsonl: what each word of an `acts` and a cost stands for. The compile step reads it
+"""The table of content/reset/sheets/vocabulary/targets-*.jsonl: what each word of an `acts` and a cost stands for. The compile step reads it
 and the running game doesn't."""
 import json
 from collections.abc import Iterable, Mapping

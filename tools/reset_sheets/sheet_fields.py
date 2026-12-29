@@ -26,8 +26,8 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     words = defaultdict[str, set[str | None]](set)
     for word in shared(root / "vocabulary", "acts-vocabulary"):
         words[word["field"]].add(word["value"])
-    targets = shared(root, "targets")
     own = shared(root / OPENING, "targets") if (root / OPENING).exists() else list[Record]()
+    targets = [*shared(root / "vocabulary", "targets"), *own]
     here = defaultdict[str, set[str | None]](set, {k: set(v) for k, v in words.items()})
     for row in own:
         here[row["field"]].add(row["phrase"])
@@ -118,6 +118,8 @@ def _sounds(sheet: Sheet) -> Iterator[str]:
     yield from (f"screen {s['id']}: a caption goes on a sound that plays, in words" for s in sheet["screen"]
                 if "caption" in s and ("sound" not in s or s.get("plays") not in ("once", "bed") or not _said(s["caption"])))
     yield from (f"screen {s['id']}: a sound can't play as {s.get('plays')}" for s in sheet["screen"] if "sound" in s and s.get("plays") not in PLAYS)
+    yield from (f"screen {s['id']}: an hour is day or night, and goes on a sound" for s in sheet["screen"]
+                if "hour" in s and (s["hour"] not in ("day", "night") or not ("sound" in s or "same_as" in s)))
 
 
 def _named(sheet: Sheet) -> Iterator[str]:

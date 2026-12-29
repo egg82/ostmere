@@ -28,7 +28,7 @@ from ...engine.core.ids import CardId, LineKey, StoreId
 from ...story.lines import TELLING, fill, versions
 from ...story.reading import Working
 from ..blanks import numbers
-from ..drawn import Picture
+from ..drawn import Light, Picture
 from ..known import FromEconomy, Seam
 from ..save import Save
 from ..town.telling import in_order
@@ -181,15 +181,19 @@ class Desk:
         return not finished(state_of(town.economy, card.id), card) and not shut(town, card) and self.facts.holds(card.when)
 
     @cached_property
+    def light(self) -> Light:
+        """The clock's, or the opening's own story's."""
+        return town_light(self.catalogue, self.facts, self.save.calendar, self.save.economy.time)
+
+    @cached_property
     def town_picture(self) -> Picture | None:
         """The roster isn't asked who is in it (ruling 521)."""
         return self.picture_of(TOWN)
 
     def picture_of(self, place: PlaceId) -> Picture | None:
         """A place's page, as it was before any scene nobody has read, in the light of the clock, or of the opening's own story."""
-        light = town_light(self.catalogue, self.facts, self.save.calendar, self.save.economy.time)
         told = replace(self.save.story, unshown=in_order(self.real.page, self.save.story.unshown))
-        return picture(self.catalogue, self.facts, place, light, now_of(self.catalogue, told, self.at))
+        return picture(self.catalogue, self.facts, place, self.light, now_of(self.catalogue, told, self.at))
 
     @cached_property
     def met(self) -> frozenset[PersonId]:

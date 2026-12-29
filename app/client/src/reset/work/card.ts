@@ -70,7 +70,7 @@ export class CardRow {
     this.bar = timeBar(ctx);
     this.who = facesOf(ctx);
     const head = el("span", "card-head");
-    head.append(this.name, " ", this.count);
+    head.append(this.name, "\u00a0", this.count);   // a count stays behind the name's last word (1116)
     const facts = el("span", "card-facts");
     facts.append(this.result, this.upside, this.needs, this.gives);
     this.foot.append(this.time);

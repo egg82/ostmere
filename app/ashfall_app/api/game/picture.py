@@ -211,7 +211,7 @@ class Placed(Wire):
 
 
 class Sound(Wire):
-    """A sound that should play while it is in the view, in the order given. The page takes the first three beds and the first
+    """A sound that should play while it is in the view, in the order given. The page takes the first four beds and the first
     music that belong where it is. One seen in the view before isn't started again."""
 
     sound: Id
@@ -226,6 +226,15 @@ class Sound(Wire):
     """Shown with it, when nothing else on screen tells the player this."""
     placed: Placed | None
     """Null: it plays by its condition. Else only with its lines."""
+
+
+class Press(Wire):
+    """The sound of one kind of press (SC87)."""
+
+    press: Id
+    """`press`, `refused`, `done` or `skill:<skill>` (presses.jsonl's `on`)."""
+    recordings: list[Id]
+    """Parts of one sound. A file that is missing: silence."""
 
 
 class Credit(Wire):

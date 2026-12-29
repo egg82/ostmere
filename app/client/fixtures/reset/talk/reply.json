@@ -426,6 +426,7 @@
     "cannot_go": [],
     "hurts": [],
     "goes_at": null,
+    "press": null,
     "mixable": true,
     "crews_job": false,
     "theirs": null,
@@ -522,6 +523,7 @@
     "cannot_go": [],
     "hurts": [],
     "goes_at": null,
+    "press": null,
     "mixable": true,
     "crews_job": false,
     "theirs": null,
@@ -618,6 +620,7 @@
     "cannot_go": [],
     "hurts": [],
     "goes_at": null,
+    "press": null,
     "mixable": true,
     "crews_job": false,
     "theirs": null,
@@ -1602,6 +1605,7 @@
    ]
   },
   "sounds": [],
+  "presses": [],
   "screens": [
    {
     "screen": "work",

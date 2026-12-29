@@ -21,6 +21,7 @@ import type { Frame } from "../frame/frame";
 import { trailBar } from "./trail";
 import { toTitle } from "./focus";
 import type { WordId } from "./words";
+import { opens } from "../sound/press";
 
 export interface TabContext extends ScreenContext {
   /** Opens the mix page on this person's day, over the tab. A mix of "" is a new one, and `made` is told what it was saved as. */
@@ -86,6 +87,7 @@ function tabButton(row: TabRow, tap: () => void) {
   const count = el("span", "tab-new");
   button.type = "button";
   button.dataset["tab"] = row.id;
+  opens(button);
   const heard = el("span", "heard-only");
   button.append(word, count, heard);
   button.addEventListener("click", tap);

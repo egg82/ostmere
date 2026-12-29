@@ -1,5 +1,5 @@
 """A page is never without a bed, except where the story takes the sound away (SC62). The real sheets are walked stretch by
-stretch: as each is entered, and as one of its beats turns the season. A bed counts only where it is sure to hold: by the
+stretch, by day and by night: as each is entered, and as one of its beats turns the season. A bed counts only where it is sure to hold: by the
 season and by what earlier stretches showed and built, with every choice as it starts and every fire lit."""
 from types import SimpleNamespace
 
@@ -11,7 +11,7 @@ from ashfall_app.design.evaluate import first, holds
 from ashfall_app.design.ids import BeatId, StateId, StretchId
 from ashfall_app.design.records import Screen
 from ashfall_app.engine.core.ids import CardId
-from ashfall_app.game.drawn import Plays, SoundView
+from ashfall_app.game.drawn import Light, Plays, SoundView
 from ashfall_app.game.show.desk import Desk
 from ashfall_app.game.show.sound import sounds as shown
 from tests.design.design_sheets import compiled_found
@@ -93,10 +93,11 @@ def lit(d: Desk, record: Screen) -> bool:
     return False
 
 
-def reading(made: Catalogue, sure: Sure) -> Desk:
+def reading(made: Catalogue, sure: Sure, light: Light) -> Desk:
     """As much of a desk as the sounds read."""
     d = object.__new__(Desk)
     object.__setattr__(d, "catalogue", made)
+    object.__setattr__(d, "light", light)
     object.__setattr__(d, "work", SimpleNamespace(facts=sure))
     return d
 
@@ -108,7 +109,7 @@ def walk() -> Walk:
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr("ashfall_app.game.show.sound.sounds._cold", lit)
         for name, sure in walked(made):
-            out.append((name, pages(made, sure), shown.sounds(reading(made, sure))))
+            out += [(name, pages(made, sure), shown.sounds(reading(made, sure, light))) for light in (Light.DAY, Light.NIGHT)]
     return out
 
 

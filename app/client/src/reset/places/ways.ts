@@ -1,6 +1,7 @@
 // From the map to the Rim screen (SC36) and to each road's page (SC35), for those that have opened.
 import { el, keyed, only, setText, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View, Where } from "../shell/screen";
+import { opens } from "../sound/press";
 
 export class Ways {
   readonly node = el("nav", "map-ways");
@@ -19,6 +20,7 @@ export class Ways {
   }
 
   private to(button: HTMLElement, where: Where): void {
+  opens(button);
     button.addEventListener("click", () => { tapFeedback(); this.ctx.goTo(where); });
   }
 

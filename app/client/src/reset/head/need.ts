@@ -8,6 +8,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { leads } from "../talk/leads";
 import { CardRow } from "../work/card";
 import { Looked } from "../work/looked";
+import { opens } from "../sound/press";
 
 type Need = View["felt"][number];
 interface RuleLine { node: HTMLLIElement; rest: Rest }
@@ -39,6 +40,7 @@ export class NeedPanel {
   constructor(private readonly ctx: ScreenContext) {
     this.looked = new Looked(ctx);
     this.line.type = this.make.type = "button";
+    opens(this.line, this.make);
     this.line.addEventListener("click", () => { tapFeedback(); this.go?.(); });
     this.make.addEventListener("click", () => {
       tapFeedback();

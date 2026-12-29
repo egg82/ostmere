@@ -1,5 +1,6 @@
 """EN77, "Changing a released stretch": what would come months late to somebody long past a released stretch says so."""
 import json
+from collections.abc import Mapping
 from dataclasses import replace
 
 import pytest
@@ -17,14 +18,7 @@ pytestmark = pytest.mark.usefixtures("made")
 FIRST = StretchId("i-0")
 
 
-EVERY = StretchId("after-the-ending")
-
-
-def _held(made: Catalogue, last: StretchId = EVERY) -> dict[str, released.Row]:
-    return released.read_released(released.added("", made, last))
-
-
-def _without(held: dict[str, released.Row], *names: str) -> dict[str, released.Row]:
+def _without(held: Mapping[str, released.Row], *names: str) -> dict[str, released.Row]:
     assert not set(names) - set(held)
     return {name: row for name, row in held.items() if name not in names}
 
@@ -48,10 +42,10 @@ def _newcomers(made: Catalogue) -> list[str]:
 
 
 @pytest.mark.parametrize("which", range(7), ids=["beat", "question", "card", "chatter", "journal", "nag", "screen"])
-def test_what_is_added_to_a_released_stretch_is_refused_unless_it_says_it_may_join(which: int) -> None:
+def test_what_is_added_to_a_released_stretch_is_refused_unless_it_says_it_may_join(which: int, whole: Mapping[str, released.Row]) -> None:
     made = compiled()
     name = _newcomers(made)[which]
-    held = _without(_held(made), name)
+    held = _without(whole, name)
     if name.startswith("line/"):
         line = next(line for group in made.lines.values() for line in group if f"line/{line.id}" == name)
         held = _unheard(held, line)
@@ -64,7 +58,7 @@ def test_what_is_added_to_a_released_stretch_is_refused_unless_it_says_it_may_jo
 
 def test_new_versions_the_lines_of_now_and_a_stretch_not_yet_released_are_free() -> None:
     made = compiled()
-    held = _held(made, StretchId("i-1"))
+    held = released.read_released(released.added("", made, StretchId("i-1")))
     line = next(line for line in made.lines[Slot.CHATTER] if line.stretch == "i-1")
     version = replace(line, id=type(line.id)("a_new_version"))
     now = tuple(replace(line, id=type(line.id)(f"new_{slot.value}"), where=slot) for slot in (Slot.GOAL, Slot.RETURN, Slot.RAID))
@@ -95,7 +89,7 @@ def test_the_guard_is_compared_as_it_is_parsed(record: Json, may: bool) -> None:
 
 
 @pytest.fixture(scope="module")
-def refused() -> tuple[tuple[str, ...], list[str]]:
+def refused(whole: Mapping[str, released.Row]) -> tuple[tuple[str, ...], list[str]]:
     """The real sheets against a released file that lacks three records: one says `late`, one has the guard, one neither."""
     found = dict(files())
     made = compiled()
@@ -107,7 +101,7 @@ def refused() -> tuple[tuple[str, ...], list[str]]:
         row = next(r for r in rows if r["id"] == name.partition("/")[2])
         row |= {"late": True} if more == "late" else {"when": f"({row['when']}) & !({ends})"}
         found[path] = "\n".join(map(json.dumps, rows))
-    held = _without(_held(made), beat, line, card)
+    held = _without(whole, beat, line, card)
     held = _unheard(held, spoken)
     try:
         compile_sheets(found, "\n".join(map(json.dumps, held.values())))

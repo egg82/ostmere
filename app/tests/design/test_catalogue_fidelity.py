@@ -329,8 +329,9 @@ def test_every_record_says_what_its_sheet_says(kind: str) -> None:
 
 
 def test_every_kind_of_file_is_compared() -> None:
-    elsewhere = {"sums", "targets", "acts-vocabulary", "effect-fields", "abilities"}
+    elsewhere = {"sums", "targets", "acts-vocabulary", "effect-fields", "abilities", "presses"}
     assert set(raw()) == set(KINDS) | elsewhere
+    assert [(p.on, p.pieces) for p in compiled().presses] == [(r["on"], (r["asset"],)) for _, r in raw()["presses"]]
 
 
 def test_an_effect_that_counts_something_says_what() -> None:

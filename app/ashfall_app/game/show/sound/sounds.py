@@ -1,12 +1,15 @@
-"""The sounds whose `when` holds (SC62, SC63). The page picks what of them is heard."""
+"""The sounds whose `when` holds, at their `hour` if they have one (SC62, SC63). The page picks what of them is heard."""
 from collections.abc import Collection, Mapping
 
+from ....design.cards import Card
 from ....design.evaluate import first
 from ....design.ids import BeatId, PlaceId
+from ....economy.skills.learning import skill_of
 from ....engine.core.ids import LineKey
 from ....design.records import Screen
 from ....design.sides import listed, parts, words
 from ...drawn import PlacedOn, Plays, SoundView
+from ...town import side_of
 from ...town.now import burnt_out
 from ...town.pieces import fire_of
 from ..desk import Desk
@@ -16,20 +19,26 @@ STOP = "stop"
 
 def sounds(d: Desk, lines: Collection[str] = ()) -> tuple[SoundView, ...]:
     """Beds, silences and music come the latest stretch's first, but the sound of a fire that burns before all of them; then the
-    once sounds in story order. The page takes the first three beds and the first music, and of the once sounds it missed plays
+    once sounds in story order. The page takes the first four beds and the first music, and of the once sounds it missed plays
     the last. One that is placed on a line (`on_line`) comes last, and only while one of those lines is among `lines`, the view's
     own: nothing tells of it before. A bed with no off_line is listed past them too, once its scene is read, with none of them."""
     records = {s.id: s for s in d.catalogue.screens if s.kind == "screen" and "plays" in s.fields}
     order = {s.id: s.order for s in d.catalogue.stretches}
-    told = sorted((s for s in records.values() if "on_line" not in s.fields and d.facts.holds(s.when)), key=lambda s: order[s.stretch])
+    told = sorted((s for s in records.values() if "on_line" not in s.fields and d.facts.holds(s.when) and _in_hour(d, s)), key=lambda s: order[s.stretch])
     ended = {name for s in told if s.fields["plays"] == STOP for name in listed(s.fields["ends"])}
     there = [s for s in told if s.fields["plays"] != STOP and s.id not in ended and not _cold(d, s)]
     once = [s for s in there if s.fields["plays"] == Plays.ONCE.value]
     going = sorted((s for s in there if s.fields["plays"] != Plays.ONCE.value), key=lambda s: (fire_of(s) is None, -order[s.stretch]))
     hung = tuple(_sound(d, s, records, placed) for s in records.values()
-                 if "on_line" in s.fields and d.facts.holds(s.when) and s.id not in ended and not _cold(d, s)
+                 if "on_line" in s.fields and d.facts.holds(s.when) and _in_hour(d, s) and s.id not in ended and not _cold(d, s)
                  and (placed := _placed(s, lines) or _past(d, s)) is not None)
     return (*(_sound(d, s, records) for s in (*going, *once)), *hung)
+
+
+def press_of(d: Desk, card: Card) -> str | None:
+    """The `on` of presses.jsonl for the skill that the card has now. None: it has the click."""
+    on = f"skill:{skill_of(card, d.facts)}"
+    return on if any(p.on == on for p in d.catalogue.presses) else None
 
 
 def _placed(record: Screen, lines: Collection[str]) -> PlacedOn | None:
@@ -61,6 +70,11 @@ def _named(named: object) -> tuple[str, ...]:
 def _there(named: object, lines: Collection[str]) -> tuple[str, ...]:
     """Of one name, or a list of them, those among `lines`."""
     return tuple(n for n in _named(named) if n in lines)
+
+
+def _in_hour(d: Desk, record: Screen) -> bool:
+    """One with no `hour` plays at both."""
+    return record.fields.get("hour", side_of(d.light)) == side_of(d.light)
 
 
 def _cold(d: Desk, record: Screen) -> bool:

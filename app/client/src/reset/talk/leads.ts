@@ -4,6 +4,7 @@ import { el, tapFeedback } from "../../ui/dom";
 import { TOWN } from "../places/town";
 import { storesShown, townOpen } from "../shell/parts";
 import type { ScreenContext, View, Where } from "../shell/screen";
+import { opens } from "../sound/press";
 
 type Link = Wire["Link"];
 /** What `links` and `leads` both say: which thing, of which kind. */
@@ -90,6 +91,7 @@ export function way(go: Go, words: string, went: (go: Go) => void): HTMLButtonEl
   const node = el("button", "way", words);
   node.type = "button";
   node.addEventListener("click", () => { tapFeedback(); went(go); });
+  opens(node);
   return node;
 }
 

@@ -632,6 +632,8 @@ export interface components {
             hurts: components["schemas"]["Hurt"][];
             /** @description When a card that goes by itself after days next does. Null: it doesn't, its days are over, or the player has stopped it. */
             goes_at: components["schemas"]["At"] | null;
+            /** @description The one of the view's `presses` that starting it, or putting it in Next, sounds. Null: it has `press`. */
+            press: components["schemas"]["Id"] | null;
             /**
              * Mixable
              * @description save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.
@@ -2224,6 +2226,19 @@ export interface components {
          */
         Plays: "once" | "bed" | "music" | "silence";
         /**
+         * Press
+         * @description The sound of one kind of press (SC87).
+         */
+        Press: {
+            /** @description `press`, `refused`, `done` or `skill:<skill>` (presses.jsonl's `on`). */
+            press: components["schemas"]["Id"];
+            /**
+             * Recordings
+             * @description Parts of one sound. A file that is missing: silence.
+             */
+            recordings: components["schemas"]["Id"][];
+        };
+        /**
          * Preview
          * @description How things would stand. The stores are those in the view, in the same order.
          */
@@ -2884,7 +2899,7 @@ export interface components {
         };
         /**
          * Sound
-         * @description A sound that should play while it is in the view, in the order given. The page takes the first three beds and the first
+         * @description A sound that should play while it is in the view, in the order given. The page takes the first four beds and the first
          *     music that belong where it is. One seen in the view before isn't started again.
          */
         Sound: {
@@ -3384,6 +3399,11 @@ export interface components {
             book: components["schemas"]["BookMarks"];
             /** Sounds */
             sounds: components["schemas"]["Sound"][];
+            /**
+             * Presses
+             * @description The sounds of the page's own buttons (SC87), each once. A card's `press` names one.
+             */
+            presses: components["schemas"]["Press"][];
             /** Screens */
             screens: components["schemas"]["Screen"][];
             /** @description Null: the opening is over, and all of it is open. */

@@ -124,7 +124,7 @@ def test_a_case_and_the_card_that_unpicks_it_are_reached_together(effects: dict[
 
 
 @pytest.mark.parametrize(("table", "row", "test"), [
-    ("targets-2.jsonl", '"iv-2/r_warm_round", "kind": "street"', test_what_acts_on_a_crossing_reaches_every_crossing_card),
+    ("vocabulary/targets-2.jsonl", '"iv-2/r_warm_round", "kind": "street"', test_what_acts_on_a_crossing_reaches_every_crossing_card),
     ("targets-9.jsonl", "", test_what_acts_on_a_crossing_reaches_every_crossing_card)])
 def test_a_wrong_crossing_list_fails(files: dict[str, str], table: str, row: str,
                                      test: Callable[[dict[str, str], dict[EffectId, Effect]], None]) -> None:
@@ -138,7 +138,7 @@ def test_a_wrong_crossing_list_fails(files: dict[str, str], table: str, row: str
 
 
 def test_a_multiplier_that_forgets_an_exception_fails(files: dict[str, str]) -> None:
-    faulty = {**files, "targets-2.jsonl": files["targets-2.jsonl"].replace('"iv-4/r_line_lamps_still", ', "")}
+    faulty = {**files, "vocabulary/targets-2.jsonl": files["vocabulary/targets-2.jsonl"].replace('"iv-4/r_line_lamps_still", ', "")}
     assert faulty != files
     made = compile_effects(faulty, parse)
     assert made.problems == []
@@ -166,7 +166,7 @@ def test_a_gift_of_an_unknown_amount_is_a_problem(files: dict[str, str]) -> None
 
 
 def test_a_state_going_up_must_be_a_state(files: dict[str, str]) -> None:
-    table = files["targets-1.jsonl"] + files["targets-2.jsonl"]
+    table = files["vocabulary/targets-1.jsonl"] + files["vocabulary/targets-2.jsonl"]
     assert "game:up:water_in" in table
     faulty = {p: t.replace("game:up:water_in", "game:up:gone") for p, t in files.items()}
     assert any("no state 'gone'" in p for p in compile_effects(faulty, parse).problems)
@@ -201,13 +201,13 @@ def test_a_planted_fault_names_its_record(files: dict[str, str], line: str, says
 
 
 def test_a_planted_fault_in_the_table_is_found(files: dict[str, str]) -> None:
-    table = files["targets-2.jsonl"]
+    table = files["vocabulary/targets-2.jsonl"]
     gone = table.replace('"field": "also"', '"field": "unused"')
     assert gone != table
-    assert unpaired(compile_effects({**files, "targets-2.jsonl": gone}, parse).effects, CASES)
+    assert unpaired(compile_effects({**files, "vocabulary/targets-2.jsonl": gone}, parse).effects, CASES)
     lost = table.replace('"iv-4/r_line_lamps_still"', '"iv-4/r_line_lamps_gone"')
     assert lost != table
-    assert any("r_line_lamps_gone" in p for p in compile_effects({**files, "targets-2.jsonl": lost}, parse).problems)
+    assert any("r_line_lamps_gone" in p for p in compile_effects({**files, "vocabulary/targets-2.jsonl": lost}, parse).problems)
 
 
 def test_a_change_of_answer_compiles_its_costs_and_gifts(files: dict[str, str], effects: dict[EffectId, Effect]) -> None:
