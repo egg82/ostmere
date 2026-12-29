@@ -81,7 +81,7 @@ def goes_to(town: Town, wants: Mapping[tuple[CardId, StoreId], int], store: Stor
 def gathers(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Collection[StoreId]) -> Mapping[StoreId, CardId]:
     """By store, the one job that what it wants gathers for (1100): the first of the plan that has started, and else the first entry of Next that
     wants it and waits for nothing but stores and the hands. Where that is a line or a load, which have no pile, it gathers for none (1102)."""
-    from ..settling.free import takes, waits_for_more  # deferred: free -> days -> ... -> here
+    from ..settling.free import next_price, waits_for_more  # deferred: free -> days -> ... -> here
     wants = {key: n for key, n in wants.items() if key[1] in stores}
     out = dict(first_started(town, wants, stores)) if wants else {}
     held = set[StoreId]()
@@ -90,7 +90,7 @@ def gathers(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Col
             its = [s for c, s in wants if c == entry.card and s not in out and s not in held]
             out |= {} if not its or waits_for_more(town, entry) else dict.fromkeys(its, entry.card)
         elif isinstance(entry, QueuedTap | QueuedRun):
-            held |= takes(town, entry).keys()
+            held |= next_price(town, entry).keys()
     return out
 
 

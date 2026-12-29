@@ -50,6 +50,16 @@ def takes(town: Town, entry: Queued) -> Mapping[StoreId, int]:
     return {} if waits_for_more(town, entry) else lacks(town, card)
 
 
+def next_price(town: Town, entry: QueuedTap | QueuedRun) -> Mapping[StoreId, int]:
+    """What the next round or load of a line's entry takes. Its room isn't asked: that asks which job gathers, which asks this."""
+    from ..hands.line_runs import has_begun, held_line, price_of  # deferred, as in `takes`
+    from ..loads.laying import price
+    card = town.plan.catalogue.cards[entry.card]
+    if isinstance(entry, QueuedTap):
+        return {} if entry.began is not None and entry.times == 1 else price(card)
+    return {} if has_begun(town, card.id) and entry.times == 1 or held_line(town, card.id) else price_of(town, card.id)
+
+
 def _ends_its_stage(town: Town, card: Card) -> bool:
     """The step under way, or the one a tap would go on with, is the stage's last: a stage is paid for once (SC23)."""
     from ..cards import work_of  # deferred, as in `lacks`
