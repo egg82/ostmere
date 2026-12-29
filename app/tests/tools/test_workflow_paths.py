@@ -9,8 +9,6 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
-# What a job writes itself and then reads.
-MADE = {"app/ashfall_app/build", "app/ashfall_app/build/changes.txt"}
 MODULE = re.compile(r"(?<![\w./-])(?:tools|ashfall_app)(?:\.[A-Za-z_]\w*)+")
 PATH = re.compile(r"(?<![\w$/{}.-])(?:\./)?(?:app|tools|tests|generated|\.github)/[\w./*-]*")
 
@@ -35,8 +33,6 @@ def exists(cwd: str, what: str, tracked: set[str]) -> bool:
         stem = here + what.replace(".", "/")
         return f"{stem}.py" in tracked or f"{stem}/__main__.py" in tracked
     path = here + what.removeprefix("./").rstrip("./")
-    if path in MADE:
-        return True
     if "*" in path:
         return any(fnmatchcase(t, path) for t in tracked)
     return path in tracked or any(t.startswith(path + "/") for t in tracked)

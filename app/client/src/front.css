@@ -9,9 +9,6 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
 #stage { position: relative; flex: 1 1 auto; min-height: 14rem; overflow: hidden; background: var(--stage); }
 .pic-in { position: absolute; inset: 0; }
 .pic-art { position: absolute; display: block; image-rendering: pixelated; }
-#ledger { position: absolute; top: .5rem; right: .75rem; z-index: 1; font-size: var(--t-meta); color: var(--ink); text-shadow: 0 1px 3px #000, 0 0 8px #000; font-variant-numeric: tabular-nums; pointer-events: none; }
-#ledger b { color: var(--ink-hi); font-weight: 400; }
-#ledger .rate { color: var(--ink-hi); font-weight: 500; margin-left: .35em; }
 
 /* the story strip: the newest line bright, the one before dimmer */
 .front-strip { flex: none; padding: .5rem .75rem .6rem; background: var(--bg); color: var(--ink-hi); border-top: 1px solid var(--rule); }
@@ -84,9 +81,6 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
 }
 #dev .tag { display: inline-block; min-width: 3.4em; }
 #dev .ok { color: #8ea67a; } #dev .wip { color: #c9a35c; } #dev .todo { color: #6f7b8c; } #dev .warn { color: #c47a5c; }
-#dev .commits { margin-top: .4rem; padding-top: .35rem; border-top: 1px solid var(--rule); }
-#dev .commits div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 520px) { #dev .commits { display: none; } }
 
 /* the list of games (ui/front/places.ts): a raised rail over the scene on a desktop, the same list in a sheet on a phone */
 #rail {
@@ -120,7 +114,9 @@ body.playing.instant #front { transition: none; }   /* a reload resumes at once:
   .front-in { grid-template-columns: 1fr; text-align: center; gap: .8rem; }
   .front-acts { width: 100%; }
   .join-panel { width: min(22rem, 100%); }
-  .front-foot { justify-content: center; margin-top: -.3rem; }
+  .front-foot { position: relative; justify-content: center; margin-top: -.3rem; }
+  #dev { position: static; }   /* the log hangs from the centred foot, so it stays on the screen */
+  #dev .dev-body { left: 0; margin: 0 auto; }
   #log { min-height: calc(2 * 1.35em + .3rem); font-size: var(--t-body); }
 }
 @media (min-width: 761px) { .phone-only { display: none; } }

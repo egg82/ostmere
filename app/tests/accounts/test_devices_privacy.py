@@ -6,43 +6,13 @@ from collections.abc import Iterator
 import psycopg
 import pytest
 
-from ashfall_app import logs
-from tests.accounts.devices import JOIN_KEY, SITE, Browser, Site, code_of, site
+from tests.accounts.devices import SITE, Browser, Site, code_of, site
 
 
 @pytest.fixture
 def s(pg_url: str, monkeypatch: pytest.MonkeyPatch) -> Iterator[Site]:
     with site(pg_url, monkeypatch) as found:
         yield found
-
-
-def test_no_log_line_holds_a_code_words_a_hash_a_token_or_the_address(s: Site, capsys: pytest.CaptureFixture[str]):
-    logs.setup()
-    capsys.readouterr()
-    a, b = Browser(s, "203.0.113.41"), Browser(s, "203.0.113.42")
-    a.play()
-    code = code_of(a.code())
-    said = a.words().json()["words"]
-    b.play()
-    assert b.join(code).status_code == 409
-    assert b.join(said).status_code == 409
-    assert Browser(s, "203.0.113.43").join(code).status_code == 200
-    assert Browser(s, "203.0.113.44").join(said.upper()).status_code == 200
-    assert Browser(s, "203.0.113.45").join(code).status_code == 404
-    assert Browser(s, "203.0.113.46").join("zebra-zebra-zebra-zebra").status_code == 404
-    out = capsys.readouterr().out
-    assert "event=join.ok" in out and "event=transfer.made" in out and "event=words.made" in out, "blind: no lines"
-    assert "reason=confirm_needed" in out and "reason=no_such_code" in out
-    with s.db.connect() as c:
-        hashes = [bytes(v) for (v,) in c.exec_driver_sql(
-            "SELECT code_hash FROM transfer_codes UNION ALL SELECT words_hash FROM accounts WHERE words_hash IS NOT"
-            " NULL UNION ALL SELECT token_hash FROM sessions UNION ALL SELECT who FROM tries")]
-    assert len([h for h in hashes if len(h) >= 32]) >= 4, "too few hashes read: the probe saw nothing"
-    planted = [code, code.replace("-", ""), said, said.upper(), "zebra", a.session() or "?", b.session() or "?",
-               "203.0.113.4", JOIN_KEY.hex()]
-    planted += [h.hex() for h in hashes if len(h) >= 32] + [h[3:].hex() for h in hashes if len(h) >= 32]
-    for i, secret in enumerate(planted):
-        assert secret not in out, f"a log line holds planted secret #{i}"
 
 
 def test_two_redeems_of_one_code_at_once_join_one_browser(s: Site):

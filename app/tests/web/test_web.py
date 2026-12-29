@@ -114,29 +114,19 @@ def test_every_route_of_the_app_is_a_server_path_or_a_file_the_web_pods_serve(pa
 def test_the_web_server_serves_the_page_its_bundle_and_the_assets(page_files: Path):
     client = TestClient(web.create_app())
     front = client.get("/")
-    assert front.status_code == 200 and '"/build/main-abc-1/game.js"' in front.text
-    for path in ["/build/main-abc-1/game.js", "/build/main-abc-1/game.css",
+    assert front.status_code == 200 and '"/build/main-abc-1/front.js"' in front.text
+    for path in ["/build/main-abc-1/front.js", "/build/main-abc-1/front.css",
                  "/icons/favicon.svg", "/favicon.ico", "/fonts/im-fell-english-sc-latin.woff2", "/fonts/fonts.css", "/privacy", "/robots.txt", "/llms.txt", "/assets/art/ruin.png"]:
         r = client.get(path)
         assert r.status_code == 200, path
         assert r.headers["x-ashfall-build"] == "main-abc-1", path
         assert r.headers.get_list("x-ashfall-server") == ["web"], path
     assert client.get("/assets/art/ruin.png").headers["content-type"] == "image/png"
-    for path in ["/api/content", "/healthz", "/page-config.json", "/changes", "/openapi.json"]:
+    for path in ["/api/content", "/healthz", "/page-config.json", "/openapi.json"]:
         r = client.get(path)
         assert r.status_code == 404, path
         assert r.headers["x-ashfall-build"] == "main-abc-1", path
         assert r.headers.get_list("x-ashfall-server") == ["web"], path
-
-
-def test_the_new_games_page_has_its_own_path_and_bundle(page_files: Path):
-    client = TestClient(web.create_app())
-    new = client.get("/new")
-    assert new.status_code == 200 and "{{build}}" not in new.text and "game.js" not in new.text
-    for name in ["new.js", "new.css"]:
-        assert f'"/build/main-abc-1/{name}"' in new.text
-        assert client.get(f"/build/main-abc-1/{name}").status_code == 200
-    assert "new.js" not in client.get("/").text
 
 
 def test_webz_is_ready_when_the_images_bundle_is_there(page_files: Path):
@@ -185,7 +175,7 @@ def test_head_answers_every_page_and_file_as_get_does_without_a_body(page_files:
     """A site that embeds the game checks its link with HEAD first (head.py)."""
     assert_head_as_get(web.create_app(), HEAD_FILES)
     game = main.create_app()   # built once: it compiles every shipped chapter's rules
-    assert_head_as_get(game, [*HEAD_FILES, "/healthz", "/changes", "/page-config.json"])
+    assert_head_as_get(game, [*HEAD_FILES, "/healthz", "/page-config.json"])
     write = TestClient(game).head("/api/saves/1/advance")
     assert write.status_code == 405 and "POST" in write.headers["allow"]
 

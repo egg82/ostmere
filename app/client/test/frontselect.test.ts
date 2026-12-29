@@ -27,7 +27,7 @@ const no = (): Promise<never> => Promise.reject(new Error("not in these tests"))
 function page(): Record<string, FakeEl> {
   document.body.replaceChildren();
   const made: Record<string, FakeEl> = {};
-  for (const id of ["stage", "ledger", "sub", "begin", "rail", "keep", "limited", "have", "framed"]) {
+  for (const id of ["stage", "sub", "begin", "rail", "keep", "limited", "have", "framed"]) {
     const node = fakeDocument.createElement(id === "begin" ? "button" : "div");
     node.setAttribute("id", id);
     fakeDocument.body.append(node);
@@ -98,15 +98,6 @@ async function rig(ids: number[], beginRefusal?: ApiFailure) {
   expect("the skip box is back", r.nodes["keep"]?.querySelector("label")?.hidden, false);
   r.nodes["begin"]?.click();
   expect("it opens the chosen game", r.started, [3]);
-}
-
-{  // the canned ledger line shows for New game (and on a first visit, which selects nothing), never over a saved game's camp
-  const r = await rig([5, 3]);
-  expect("a game is selected: the line is hidden", r.nodes["ledger"]?.hidden, true);
-  r.rows()[2]?.click();
-  expect("New game: the line is back", r.nodes["ledger"]?.hidden, false);
-  r.rows()[1]?.click();
-  expect("another game: hidden again", r.nodes["ledger"]?.hidden, true);
 }
 
 {  // the panel's Delete: it asks first, deletes on the second tap, and the newest left is selected

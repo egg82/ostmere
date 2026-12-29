@@ -6,8 +6,9 @@ from dataclasses import replace
 import pytest
 
 import ashfall_app
+from ashfall_app import logs
 from ashfall_app.saves.towns.service import PgTowns
-from tests.accounts.devices import Browser, Site, code_of, site
+from tests.accounts.devices import JOIN_KEY, Browser, Site, code_of, site
 from tests.accounts.test_devices_merge import games
 from tests.saves.towns.conftest import GAME
 
@@ -142,3 +143,32 @@ def test_no_game_is_lost_by_a_join(s: Site, there_has_a_game: bool, keep: bool):
         b.join(code, merge=merge, keep=keep and merge)
     assert counts(s) == before
     assert s.scalar("SELECT count(*) FROM town_said s LEFT JOIN towns t USING (account_id) WHERE t.account_id IS NULL") == 0
+
+
+def test_no_log_line_holds_a_code_words_a_hash_a_token_or_the_address(s: Site, capsys: pytest.CaptureFixture[str]):
+    logs.setup()
+    capsys.readouterr()
+    a, b = Browser(s, "203.0.113.41"), Browser(s, "203.0.113.42")
+    a.play()
+    code = code_of(a.code())
+    said = a.words().json()["words"]
+    game(b)
+    assert b.join(code).status_code == 409
+    assert b.join(said).status_code == 409
+    assert Browser(s, "203.0.113.43").join(code).status_code == 200
+    assert Browser(s, "203.0.113.44").join(said.upper()).status_code == 200
+    assert Browser(s, "203.0.113.45").join(code).status_code == 404
+    assert Browser(s, "203.0.113.46").join("zebra-zebra-zebra-zebra").status_code == 404
+    out = capsys.readouterr().out
+    assert "event=join.ok" in out and "event=transfer.made" in out and "event=words.made" in out, "blind: no lines"
+    assert "reason=confirm_needed" in out and "reason=no_such_code" in out
+    with s.db.connect() as c:
+        hashes = [bytes(v) for (v,) in c.exec_driver_sql(
+            "SELECT code_hash FROM transfer_codes UNION ALL SELECT words_hash FROM accounts WHERE words_hash IS NOT"
+            " NULL UNION ALL SELECT token_hash FROM sessions UNION ALL SELECT who FROM tries")]
+    assert len([h for h in hashes if len(h) >= 32]) >= 4, "too few hashes read: the probe saw nothing"
+    planted = [code, code.replace("-", ""), said, said.upper(), "zebra", a.session() or "?", b.session() or "?",
+               "203.0.113.4", JOIN_KEY.hex()]
+    planted += [h.hex() for h in hashes if len(h) >= 32] + [h[3:].hex() for h in hashes if len(h) >= 32]
+    for i, secret in enumerate(planted):
+        assert secret not in out, f"a log line holds planted secret #{i}"

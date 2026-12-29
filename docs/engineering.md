@@ -359,7 +359,7 @@ For the game on the `reset` branch (`docs/design/reset-build.md`):
   (still to make), and `app/tests/scene/pieces/` holds that every building and prop row is in exactly one of the three.
   Pictures made for the game because no pack has them are in `~/src/ostmere-made` (`OSTMERE_MADE` names another folder),
   `grounds/` and `pieces/`, with each one's source in its README; they stay out of git like the packs.
-- **The first release.** Set `RELEASED = True` in `app/ashfall_app/game/versions.py`, then from `app/` run
+- **The first release.** Set `RELEASED = True` in `app/ashfall_app/__init__.py`, then from `app/` run
   `python -m tests.game.kept_saves --write` and commit both files. From then on a change to a saved type needs a step in
   `STEPS` there, its own test, and the same command.
 

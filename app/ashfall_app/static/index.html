@@ -54,7 +54,7 @@ function bootFailed() {
 <body>
 <!-- The front page (src/front.css, src/begin.ts): the game's own scene over a strip of story lines and the panel. -->
 <main id="front">
-  <div id="stage"><span id="ledger" aria-hidden="true"></span><aside id="rail" hidden></aside></div>
+  <div id="stage"><aside id="rail" hidden></aside></div>
   <div class="front-strip"><ul id="log" aria-live="polite"></ul></div>
   <div class="front-panel">
     <div class="front-in">
@@ -121,7 +121,6 @@ function bootFailed() {
           <summary class="head">alpha · build <span id="build">…</span></summary>
           <div class="dev-body">
             <div id="status"></div>
-            <div class="commits" id="commits" hidden></div>
           </div>
         </details>
         <a id="privacy" href="/privacy" target="_blank" rel="noopener">Privacy</a>
@@ -142,13 +141,13 @@ const LINES = [
   "you sit close. your back stays cold.",
 ];
 
-// The dev log: the game is being built, and these say how far along it is. Real commits come from /changes.
+// The dev log: the game is being built, and these say how far along it is.
 const STATUS = [
   ["ok", "campfire: lit. still one (1). no known issues"],
   ["ok", "dead trees: several now. all dead, as designed"],
   ["wip", "person by the fire: up and working. personality pending"],
   ["warn", "the grey stuff falling is ash. please don't file it"],
-  ["wip", "the first weeks: playable. the rest: pending"],
+  ["wip", "part one: playable. part two: pending"],
   ["ok", "your game: kept on the server now. reload at will"],
 ];
 
@@ -184,11 +183,6 @@ function startDevLog() {
   }
   fetch("/healthz").then((r) => r.json()).then((h) => { document.getElementById("build").textContent = h.version; })
     .catch(() => { document.getElementById("build").textContent = "unknown"; });
-  fetch("/changes").then((r) => r.json()).then((list) => {
-    const box = document.getElementById("commits");
-    for (const c of list.slice(0, 4)) box.append(text("div", "", `${c.date}  ${c.subject.replace(/^ashfall[^:]*:\s*/, "")}`));
-    box.hidden = list.length === 0;
-  }).catch(() => {});
 }
 
 startLog();
