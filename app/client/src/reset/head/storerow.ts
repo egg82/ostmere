@@ -80,6 +80,7 @@ export class StoreRow {
     this.why.node.hidden = !this.open;
     this.changed.hidden = !this.open || this.decided.size === 0;
     if (this.open) this.why.draw(view, store, this.turned);
+    else this.why.shut();
   }
 
   /** Opens it, where there is something to open, on screen and with the keyboard on it. */
@@ -113,6 +114,7 @@ export class StoreRow {
       this.drains.draw(view, store);
       this.button.remove();
       this.why.node.remove();
+      this.why.jobs.remove();
       this.changed.remove();
       return;
     }
@@ -122,7 +124,7 @@ export class StoreRow {
       this.button.classList.toggle("down", rateOf(store) < 0);
       place(this.button, [this.name, this.have]);
     }
-    place(this.node, [this.button, ...(store.drains.length > 0 ? [this.drains.node] : []), this.why.node, this.changed]);
+    place(this.node, [this.button, ...(store.drains.length > 0 ? [this.drains.node] : []), this.why.node, this.why.jobs, this.changed]);
     this.drains.draw(view, store);
     this.fold(view, store);
   }
