@@ -1,9 +1,9 @@
 # What today's scene code draws (pieces/today.py). todays.toml, a folder up, says which pieces these are.
 [camp_track]
-line = { today = "day_three.daythree_world.track walls" }
+line = { today = "grounds.far_off.track walls" }
 
 [far_field]
-furrows = { today = "day_three.daythree_world.field walls" }
+furrows = { today = "grounds.far_off.field walls" }
 
 [clay_hearth]
 stage_1 = { today = "day_three.daythree_pieces.hearth 1" }
