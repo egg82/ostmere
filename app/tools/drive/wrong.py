@@ -6,8 +6,12 @@ from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
+from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.cards import paces
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.economy.loads.laying import price, seconds
+from ashfall_app.economy.loads.lying import by_load
+from ashfall_app.economy.state import Day, TapRule
+from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import value_at
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game import api
@@ -101,25 +105,36 @@ class Watch:
         if not found:
             return
         at, what, whose = rng.choice(found)
-        stop = self._advances + TOLD_STEPS
-        while at > save.economy.time + 1:
+        stop, first = self._advances + TOLD_STEPS, at
+        while save.economy.time + 1 < at <= until:
             near = self._to(save, at - 1)
             if (at, what, whose) in told(api.view(near, self.town.catalogue)):
-                if not happened(api.view(self._to(near, at), self.town.catalogue), at, what, whose):
-                    self.note("told-time", [what, whose, "not-then"], near)
+                self._then(near, at, what, whose)
                 return
             moved = self._moves(save, at, what, whose, stop)
             if moved is None:
                 self.note("told-unfinished", [what, whose, "step-limit"], save)
                 return
             before, after = moved
-            if self._feeds(before, what, whose) == self._feeds(after, what, whose) and not self._paid(before, after, at, what, whose):
-                self.note("told-time", [what, whose, "moved-before"], before)
-                return
             new = next((t for t, w, i in told(api.view(after, self.town.catalogue)) if (w, i) == (what, whose)), None)
+            if self._feeds(before, what, whose) == self._feeds(after, what, whose) and not self._paid(before, after, at, what, whose):
+                if new is None or abs(new - first) > self._load(before, what, whose)[0]:
+                    self.note("told-time", [what, whose, "moved-before"], before)
+                    return
+            elif new is not None:
+                first = new
             if new is None:
                 return
             save, at = after, new
+
+    def _then(self, near: Save, at: int, what: str, whose: str) -> None:
+        """At the second told, from `near`, a second before it."""
+        then = self._to(near, at)
+        card = then.economy.cards.get(CardId(whose))
+        if card is not None and card.held:   # it is done, and ends as the page opens (EN51)
+            return
+        if not happened(api.view(then, self.town.catalogue), at, what, whose, self._load(then, what, whose)[1]):
+            self.note("told-time", [what, whose, "not-then"], near)
 
     def _moves(self, save: Save, at: int, what: str, whose: str, stop: int) -> tuple[Save, Save] | None:
         """The town a second before the view stops telling `at`, and as it does. `save` tells it, and a second before `at` doesn't.
@@ -144,6 +159,16 @@ class Watch:
         was, is_ = (next((s.now for s in api.view(self._to(before, t), self.town.catalogue).stores if str(s.store) == whose), None)
                     for t in (end - 1, end))
         return was is not None and is_ is not None and abs(value_at(is_, end) - value_at(was, end)) > 1   # 1: whole units round
+
+    def _load(self, save: Save, what: str, whose: str) -> tuple[int, int]:
+        """How far off a store's time may be, in seconds and in the store's units: one load of the player's rules that take of it (955)."""
+        if what not in ("full", "empty"):
+            return 0, 0
+        d, store = desk(save, self.town.catalogue, Seam()), StoreId(whose)
+        rules = d.save.economy.days.get(PLAYER, Day(None)).rules
+        cards = [d.catalogue.cards[rule.card] for rule in rules if isinstance(rule, TapRule)]
+        of = [card for card in cards if by_load(card) and card.standing and store in price(card)]
+        return max((seconds(d.at.town, card) or 0 for card in of), default=0), max((price(card)[store] for card in of), default=0)
 
     def _feeds(self, save: Save, what: str, whose: str) -> object:
         """The rates that a time goes by: of a store, each line's and what loads take; of a card, the pace of its work."""
@@ -181,14 +206,14 @@ def told(view: View) -> list[Told]:
     return out
 
 
-def happened(view: View, at: int, what: str, whose: str) -> bool:
-    """Whether the view at that second no longer waits for what was told."""
+def happened(view: View, at: int, what: str, whose: str, near: int = 0) -> bool:
+    """Whether the view at that second no longer waits for what was told. `near` is what a store may still be short of it."""
     if what in ("full", "empty"):
         store = next((s for s in view.stores if str(s.store) == whose), None)
         held = None if store is None else level(view, store)
         if store is None or held is None:
             return True
-        return held <= 0 if what == "empty" else store.cap is None or held * QUANTITY_SCALE >= store.cap
+        return held * QUANTITY_SCALE <= near if what == "empty" else store.cap is None or held * QUANTITY_SCALE >= store.cap - near
     card: CardView | None = next((x for x in view.cards if str(x.card) == whose), None)
     if card is None:
         return True
