@@ -1,18 +1,19 @@
 # Effects cut from the packs; the drawn ones are in forms/effects.py.
 
 [black_ash]
-_low = "1 | ramp char"
-_tall = "2 | ramp char"
+_low = "1 | ramp char | mul 0.72 0.76 0.9"
+_tall = "2 | ramp char | mul 0.72 0.76 0.9"
+_small = "_tall | sub 4 0 17 9 | rim char0"
 hearth_mouth = "_low | speck ember1 0.03 2"
-heap = "_tall"
-drift = ["_low", "_low | flip | at 20 2"]
-against_wall = "_low | sub 0 0 27 7 | row 4 21 0"
-_round = "bedrolls.bedroll | size 12 18"
-sick_fire = ["_round | each 0,4 46,4 9,24 37,24", "_round | each 23,-6", "hearth_mouth | at 15 10"]
+heap = ["_tall | sub 0 0 25 19 | at 4 0", "_low | flip | at 0 9", "_small | at 18 14"]
+drift = ["_small | at 24 1", "_low", "_low | flip | sub 0 5 27 8 | at 18 7"]
+against_wall = ["_small | sub 0 0 17 7 | each 20,0 62,1", "_low | sub 0 0 27 7", "_low | flip | sub 0 2 27 5 | at 33 2", "_low | sub 0 1 27 6 | at 64 1"]
+_round = "bedrolls.bedroll | size 18 12"
+sick_fire = ["_round | each 0,4 40,4 5,26 35,26", "_round | each 20,-4", "hearth_mouth | at 15 10"]
 sick_fire_night = ["oval 58 30 ember1 | fade 0.35 | at 0 4", "sick_fire"]
 _grey = "drift | ramp ash"
 ash_falling = ["_grey | at 8 34", "rect 2 1 ash | each 3,4 19,11 37,2 55,14 10,22 46,27 29,19 60,36 2,39", "rect 1 1 pale | each 12,3 28,8 50,5 6,15 41,17 62,22 22,29 35,33 14,35 52,41"]
-ash_falling_night = "ash_falling | mul 0.55 0.58 0.72"
+ash_falling_night = "ash_falling | mul 0.6 0.6 0.64"
 
 [crows]
 _own = "1 | sub 3 16 13 12 | swap light soot | clear 7 1 6 4 | clear 8 5 5 1"

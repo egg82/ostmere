@@ -125,7 +125,7 @@
 {"record": "i-4/vigil_fire", "day": null, "night": "shape", "fit": "near", "wants": "burned sticks by day; the small fire beside the shape"}
 {"record": "i-4/gate_prints", "piece": "wolf_low", "day": "prints", "night": null, "fit": "near", "wants": "one line in and one out, as far as the smoking rack"}
 {"record": "i-4/bear_load", "day": "pelt", "night": "pelt", "fit": "near", "wants": "four pelts on pegs and the meat"}
-{"record": "i-4/bear_den", "day": "den", "night": null, "fit": "near", "wants": "the line of big prints going away from the den"}
+{"record": "i-4/bear_den", "foot": [88, 138], "layer": "ground", "day": "prints", "night": null, "fit": "best", "wants": null}
 {"record": "i-5/clear_sky", "layer": "cover", "foot": [480, 832], "day": null, "night": "camp_stars", "fit": "near", "wants": "a pale day sky with a sun"}
 {"record": "i-5/ruin_beams", "day": [{"when": "stage:pull_beams>=8", "state": "pull_8"}, {"when": "stage:pull_beams>=7", "state": "pull_7"}, {"when": "stage:pull_beams>=6", "state": "pull_6"}, {"when": "stage:pull_beams>=5", "state": "pull_5"}, {"when": "stage:pull_beams>=4", "state": "pull_4"}, {"when": "stage:pull_beams>=3", "state": "pull_3"}, {"when": "stage:pull_beams>=2", "state": "pull_2"}, {"when": "always", "state": "pull_1"}], "night": null, "fit": "best", "wants": null}
 {"record": "i-5/hall_floor", "day": null, "night": null, "fit": "none", "wants": "a floor marked out with pegs"}
