@@ -679,7 +679,6 @@
 {"field": "scope", "phrase": "broken stone", "kind": "none", "ids": []}
 {"field": "scope", "phrase": "brush sections, each Drift", "kind": "state", "ids": ["laid_bundles"]}
 {"field": "scope", "phrase": "building", "kind": "skill", "ids": ["building"]}
-{"field": "scope", "phrase": "cache_fail", "kind": "when", "ids": ["cache_fail=killed"]}
 {"field": "scope", "phrase": "cage_gate", "kind": "card", "ids": ["iii-2/cage_gate"]}
 {"field": "scope", "phrase": "cage_gate, unfed", "kind": "card", "ids": ["iii-2/cage_gate"]}
 {"field": "scope", "phrase": "camp", "kind": "card", "ids": ["iii-8/camp"]}
@@ -954,7 +953,6 @@
 {"field": "scope", "phrase": "oil on the cold road", "kind": "when", "ids": ["final_way=sorrel"]}
 {"field": "scope", "phrase": "old paper", "kind": "when", "ids": ["letters_key"]}
 {"field": "scope", "phrase": "old_paper", "kind": "store", "ids": ["old_paper"]}
-{"field": "scope", "phrase": "oliver if he lives there, else the guard", "kind": "when", "ids": ["lives_up=oliver"]}
 {"field": "scope", "phrase": "one cart's load", "kind": "crew", "ids": ["carters"]}
 {"field": "scope", "phrase": "one party", "kind": "when", "ids": ["shell_warm"]}
 {"field": "scope", "phrase": "one setter", "kind": "crew", "ids": ["setters"]}

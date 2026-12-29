@@ -51,6 +51,23 @@ class EffectCompiler:
                        after=None if after is None else self._after(stretch, after),
                        load=None if load is None else CartLoad(*(self.rate_id(stretch, str(load[key])) for key in ("rate", "worth"))))
 
+    def narrowed(self, at: str, record: Record) -> str | None:
+        """A phrase of a rate's that adds a condition its `when` doesn't say, unless it is itself written as one."""
+        own, acts = self._when(record, ()), record["acts"]
+        for field in ("scope", "for"):
+            if (word := acts.get(field)) is None:
+                continue
+            held = self._when({}, (self._word(field, acts, at),))
+            if not _says(own, held) and self._written(str(word)) != held:
+                return str(word)
+        return None
+
+    def _written(self, word: str) -> Condition | None:
+        try:
+            return self.parse(word)
+        except ValueError:
+            return None
+
     def _after(self, stretch: str, after: Record) -> After:
         days = int(exact(after["days"]))
         if "card" in after:
@@ -172,6 +189,17 @@ class EffectCompiler:
         """`game` and `all` are worked out by the economy, under the effect's own id."""
         amount = record["amount"]
         return Measured(at) if amount in ("game", "all") else exact(amount)
+
+
+def _says(own: Condition, added: Condition) -> bool:
+    """Whether `own` holds only where `added` does, as far as their shapes tell."""
+    if added in (ALWAYS, own):
+        return True
+    if isinstance(added, Join) and added.every:
+        return all(_says(own, part) for part in added.parts)
+    if isinstance(own, Join):
+        return (any if own.every else all)(_says(part, added) for part in own.parts)
+    return isinstance(added, Join) and own in added.parts
 
 
 def reaches_store(effect: Effect, store: str) -> bool:
