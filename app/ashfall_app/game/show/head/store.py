@@ -22,7 +22,7 @@ from ....economy.nights.weekly import on_order
 from ....economy.plan import NIGHTFALL
 from ....economy.settling.free import held
 from ....economy.settling.lumps import by_loads
-from ....economy.settling.spans import reaches
+from ....economy.settling.spans import moved, reaches
 from ....economy.shares import NONE, Line
 from ....economy.state import Day, TapRule
 from ....economy.stores import MEAT, NO_CAP, STRIPS, amount_in, cap
@@ -93,6 +93,32 @@ def next_loads(d: Desk, at: Instant, store: StoreId) -> list[tuple[str, Fraction
         pace = -at.table.rates.get(count_of(card), Fraction(0))
         out.append((str(name), pace * takes[store] / takes[card.standing.takes[0][0]]))
     return sorted(out)
+
+
+def _out_by_loads(d: Desk, store: StoreId, there: int, own: Fraction) -> int | None:
+    """When it is at nothing, where a rule's loads take of it and `own` is what else moves it. A load is laid whole or not at all (955),
+    as the one before ends, so what doesn't fall by itself never goes under nothing. One that falls goes the last of the way by itself.
+    One that stands still has less than a load left as the last one ends, and that is the time."""
+    if own > 0:
+        return None
+    now, least = d.save.economy.time, floor(d.at.town, store)
+    lays = list[tuple[int, int, int]]()   # when the next is laid, how long one lies, what it takes
+    for name in _ruled(d):
+        card = d.catalogue.cards[name]
+        if not by_load(card) or not card.standing or store not in (takes := price(card)):
+            continue
+        rate, work = d.at.table.rates.get(count_of(card), NONE), takes[card.standing.takes[0][0]]
+        end = reaches(rate, now, -lies(d.save.economy.stores, card))
+        if end is not None and (again := reaches(rate, now, -work)) is not None:
+            lays.append((end, again - now, takes[store]))
+    done = None
+    while lays:
+        at, long, n = min(lays)
+        lays.remove((at, long, n))
+        if there + moved(own, now, at) - least >= n:   # one that is short now is never paid
+            there, done = there - n, at + long
+            lays.append((done, long, n))
+    return reaches(own, now, -there) if own else done
 
 
 def _carted(taken: list[tuple[str, Fraction]], there: int, rate: Fraction) -> list[tuple[str, Fraction]]:
@@ -224,6 +250,11 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     ends = rate_ends(d, d.at, store)
     # a time goes the way of the figure beside it, and none stands beside 0 (956)
     fills, empties = before(ends, fills if summed > 0 else None), before(ends, empties if summed < 0 else None)
+    if laid and summed < 0:   # the loads' steady pace (`laid`) is not how they take it
+        if not taken:
+            empties = before(ends, _out_by_loads(d, store, there, total - laid))
+        elif total >= laid:
+            empties = None
     room = top if top is not None and there > top else 0   # what counts down from past the room is read again as it gets there
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),

@@ -12,6 +12,9 @@ from ..hands.mixes import Shares, runs, saved_shares, shares_of
 from ..shares import NONE, WHOLE, Part, alike
 from ..stores import Town
 
+HALF = Fraction(50, 10_000)
+"""Less than this that isn't set is what three thirds leave over, and none of the day (SC38). The page's own HALF
+(client/src/reset/mixes/shares.ts) says it so."""
 type Plans = tuple[Shares, ...]
 type Timed = tuple[Fraction, Plans, tuple[Part, ...]]
 """A part of one's time, what it goes to, and the claims in it."""
@@ -51,7 +54,8 @@ def _set(town: Town, mix: CrewId, able: Set[CardId]) -> tuple[Shares, Fraction]:
     """The part of the day that is set, and what those of its cards that are `able` have of it: all of it between them, in their own
     proportions. With none that is, or in a mix that has stopped, that part is idle."""
     on = runs(town, mix).mix
-    part = sum(saved_shares(town, on).values(), NONE)
+    told = sum(saved_shares(town, on).values(), NONE)
+    part = WHOLE if WHOLE - told < HALF else told
     shares = {card: n for card, n in shares_of(town, on).items() if card in able and n}
     more = part / sum(shares.values(), NONE) if shares else NONE
     return {card: n * more for card, n in shares.items()}, part

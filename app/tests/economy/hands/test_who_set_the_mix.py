@@ -95,6 +95,16 @@ def test_a_set_share_of_a_town_mix_that_cannot_run_goes_to_the_others_set_and_ne
         assert of is not None and of.idle == idles and not idle(at)
 
 
+@pytest.mark.parametrize(("shares", "unset"), [((3333, 3333, 3333), 0), ((9940, 9, 2), 0), ((9940, 8, 2), 50), ((9000, 900, 0), 100)])
+def test_what_rounding_leaves_of_a_town_mix_is_no_time_for_the_open_part(shares: tuple[int, ...], unset: int) -> None:
+    """SC38: the page says no idle time under half a percent. Whatever is left, the hands come to the whole day, and what is set keeps its proportions."""
+    jobs = tuple(line(name, {"stone": 1}) for name in ("one", "two", "three"))
+    loop = town(small(cards=(*jobs, DIG), mouths=1), mix("own", **{job.id: n for job, n in zip(jobs, shares) if n}), days={"town": "own"})
+    does, rest = on(loop)[ANN], Fraction(unset, 10_000)
+    assert sum(does.values()) == 1 and does.get(DIG.id, 0) == rest / 4
+    assert [does.get(job.id, 0) for job in jobs] == [Fraction(n, sum(shares)) * (1 - rest) + rest / 4 for n in shares]
+
+
 @pytest.mark.parametrize(("job", "moves", "seen"), [
     (FULL, rate("eaten", Acts.STORE, "roots", "-1/3"), [False]), (POT, rate("found", Acts.STORE, "roots", "1/3"), [False]),
     (POT, rate("found", Acts.STORE, "roots", 0), [False, True])], ids=["at its top", "at its bottom", "dry"])
