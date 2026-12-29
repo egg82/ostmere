@@ -10,7 +10,7 @@ from collections.abc import Callable, Sequence
 
 from PIL import Image, ImageDraw
 
-from draw import kit, parts as scenery
+from draw import kit, parts as scenery, smoke
 from pieces import today
 from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
@@ -18,7 +18,7 @@ from pieces.forms.drawn import (
     wave)
 from pieces.forms.frost import FIRE, STONE, film, rime
 from pieces.forms.land import short_drying_wall
-from pieces.ops import CLEAR, mul, swap, trim
+from pieces.ops import CLEAR, mul, remap, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
 
@@ -66,7 +66,22 @@ def wet_wood(_: Sequence[Image.Image]) -> States:
 
 
 def straight_smoke(_: Sequence[Image.Image]) -> States:
-    return loop("smoke", plume(18, 84, "lead", (2.5, 6), 16, 215, 0.4))
+    """The packs' own puffs one over another, to the left and the right, wider and thinner the higher they are. A loop
+    lifts each by four places, and every fourth is alike, so the last frame runs into the first."""
+    own, count = [mul(p, 0.66, 0.7, 0.78) for p in smoke.puffs()], 14
+
+    def frame(t: float) -> Image.Image:
+        whole = Image.new("RGBA", (18, 84), CLEAR)
+        for i in reversed(range(-4, count)):
+            up = (i + 4 * t) / count
+            puff = own[0 if up < 0.3 else 1 if up < 0.6 else 2]
+            lean, broad = ((-1, 1), (0.7, 0.8), (-0.2, 1.15), (1, 0.9))[i % 4]
+            wide = round((8 + 6 * min(max(up, 0) * 1.4, 1)) * broad)
+            puff = kit.resize(puff, (wide, round(wide * 0.7)))
+            side = lean * (1 + 2 * max(up, 0))
+            whole.alpha_composite(puff, (round(9 + side - wide / 2), max(round(78 - up * 78), 0)))
+        return remap(whole, lambda x, y, p: (p[0], p[1], p[2], round(p[3] * min(0.85, y / 50))))
+    return loop("smoke", frame)
 
 
 def clear_night_sky(_: Sequence[Image.Image]) -> States:
