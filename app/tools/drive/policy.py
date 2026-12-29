@@ -38,6 +38,8 @@ class Policy:
     """Stores the player sets a rule of their own on."""
     queue_goal: bool = True
     """A job of the goal's that is short of a store is put into Next and left there, as by its tile's button."""
+    mixes: bool = True
+    """The player keeps a mix for themselves, the town and the crews (mixes.py). Next then has only what leads to the goal or eases a need."""
     prefer: tuple[str, ...] = ("cook_pot",)
     """Makers tried first for such a rule."""
     rules_off: tuple[str, ...] = ()

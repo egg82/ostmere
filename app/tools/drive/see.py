@@ -80,14 +80,19 @@ def fullness(view: View, store: StoreView) -> float | None:
     return None if held is None or not store.cap else held / (store.cap / QUANTITY_SCALE)
 
 
-def picks(view: View) -> list[Pick]:
-    """What a player would take, best first: for a need, what brings something the page doesn't have yet, for the goal, for the
-    store emptiest against its room."""
+def leads(view: View) -> list[Pick]:
+    """For a need, what brings something the page doesn't have yet, for the goal."""
     by = {x.card: x for x in view.cards}
     out = [y for f in view.felt for i in f.helps if i in by for y in toward(view, by[i])]
     seen = {s.store for s in view.stores}
     out += [x for x in view.cards if startable(x) and any(k not in seen for k in (*x.gives, *(k for k, _ in x.makes)))]
     out += [y for x in goal_cards(view) for y in toward(view, x)]
+    return list({x.card: x for x in out}.values())
+
+
+def picks(view: View) -> list[Pick]:
+    """What a player would take, best first: what leads somewhere, then for the store emptiest against its room."""
+    out = leads(view)
     rated = [(f, s) for s in view.stores if not s.find and (f := fullness(view, s)) is not None and f < 0.999]
     out += [y for _, s in sorted(rated, key=lambda p: p[0]) for m in makers(view, [s.store]) for y in toward(view, m)]
     return list({x.card: x for x in out}.values())
