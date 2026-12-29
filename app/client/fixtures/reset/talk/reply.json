@@ -1622,7 +1622,7 @@
   ],
   "opened": null,
   "away_on": null,
-  "stop_lesson": false,
+  "stop_lesson": null,
   "own_words": [
    {
     "word": "next",
@@ -2218,7 +2218,7 @@
    },
    {
     "word": "stopped_edit",
-    "text": "{card} is over, so your mix has stopped. Open Edit."
+    "text": "{card} is over, and {new} takes its place. Your mix {mix} has stopped. Open Edit."
    },
    {
     "word": "stopped_add",

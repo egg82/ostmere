@@ -9139,9 +9139,15 @@
             "description": "The job the player is out on, which the top of Tasks says (SC86). Null: they are in town."
           },
           "stop_lesson": {
-            "description": "Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43).",
-            "title": "Stop Lesson",
-            "type": "boolean"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The mix that has stopped, while the page says what to do with one, as nobody has dealt with one yet (SC43)."
           },
           "own_words": {
             "items": {
