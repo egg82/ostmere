@@ -10,7 +10,6 @@ from ashfall_app.design.ids import PLAYER, CrewId
 from ashfall_app.design.opening.opens import PagePart
 from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.stores import DRY_WOOD, MEALS
-from ashfall_app.economy.plan import FOOD
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game import actions as a
 from ashfall_app.game.screen import CardView, View
@@ -27,6 +26,8 @@ WHOLE, STEP, TOP = 10_000, 2_000, 6_000
 """Of a day: all of it, what one change moves, and what no job gets more of."""
 LEAST = 1_500
 """Food and wood keep this much."""
+RAW = StoreId("roots"), StoreId("meat")
+"""What is eaten before there is a pot, the first first."""
 CHANGES = 2
 """The most shares moved at a visit."""
 
@@ -57,6 +58,10 @@ class Eyes:
     waits: dict[CardId, frozenset[StoreId]]
     """The jobs of anybody's mix that stand still, each with the stores that the page says it is short of."""
 
+    def makes(self, card: CardId) -> bool:
+        known = self.visit.town.catalogue.cards[card].standing
+        return known is not None and bool(known.makes)
+
     def lays(self, card: CardId) -> list[StoreId]:
         """What the job uses up."""
         known = self.visit.town.catalogue.cards[card].standing
@@ -80,7 +85,7 @@ class Eyes:
     def staples(self) -> list[CardId]:
         """Food and wood."""
         cooks = [x.card for x in makers(self.view, [MEALS]) if x.card in self.takes][:1]
-        found = [*cooks, self.job_for(MEALS) or next((job for s in sorted(FOOD) if (job := self.job_for(s))), None), self.job_for(DRY_WOOD)]
+        found = [*cooks, self.job_for(MEALS) or next((job for s in RAW if (job := self.job_for(s))), None), self.job_for(DRY_WOOD)]
         return list(dict.fromkeys(x for x in found if x is not None))
 
     def for_goal(self) -> Iterator[CardId]:
@@ -111,9 +116,11 @@ def _waits(view: View) -> dict[CardId, frozenset[StoreId]]:
 
 
 def _wanted(eyes: Eyes, has: dict[CardId, int]) -> list[CardId]:
-    """What somebody eats or burns and is low, then what a goal's job lacks and nothing in the mix brings."""
+    """What the page names for a need that is felt, what somebody eats or burns and is low, then what a goal's job lacks and nothing in
+    the mix brings."""
     used = [MEALS, *(s.store for s in eyes.view.stores if s.drains)]
-    out = [job for store in dict.fromkeys(used) if store in eyes.low and (job := eyes.job_for(store))]
+    out = [card for need in eyes.view.felt for card in need.helps if card in eyes.takes and eyes.makes(card)]   # a rest goes by Next
+    out += [job for store in dict.fromkeys(used) if store in eyes.low and (job := eyes.job_for(store))]
     out += [job for job in eyes.for_goal() if job not in has]
     return list(dict.fromkeys(out))[:CHANGES]
 
