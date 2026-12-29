@@ -9,6 +9,7 @@ import { keyOf, listedDays, refOf, shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
 import { type CardRow, rowsOf } from "../work/card";
+import type { Card } from "../work/facts";
 import { Looked } from "../work/looked";
 import { itemsStored } from "../shell/amounts";
 import type { ScreenContext, View, Where } from "../shell/screen";
@@ -87,6 +88,13 @@ function linesOf(ctx: ScreenContext, view: View, store: Store, turned: boolean):
   return lines;
 }
 
+/** The player's own jobs on the page that give it. */
+const givenBy = (view: View, store: Store): Card[] => store.made_by.flatMap((id) => view.cards.find((c) => c.card === id && !c.theirs) ?? []);
+
+/** Whether anything but its rate stands under it: a job that gives it, or a rule that names it (1107). */
+export const hasUnder = (ctx: ScreenContext, view: View, store: Store): boolean =>
+  givenBy(view, store).length > 0 || ruleLines(ctx, view, store).length > 0;
+
 /** One line of the list. What can be pressed stays the same button through every draw. */
 class WhyRow {
   readonly node: HTMLLIElement;
@@ -135,7 +143,7 @@ export class Why {
   }
 
   private drawJobs(view: View, store: Store): void {
-    const mine = store.made_by.flatMap((id) => view.cards.find((c) => c.card === id && !c.theirs) ?? []);
+    const mine = givenBy(view, store);
     this.cards = rowsOf(this.ctx, this.looked, this.cards, mine, view.opened !== null);
     only(this.jobs, mine.map((c) => this.cards.get(c.card)!.node));
     for (const c of mine) this.cards.get(c.card)!.draw(c, view);

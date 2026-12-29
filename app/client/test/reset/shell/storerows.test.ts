@@ -7,7 +7,7 @@ import { fakeDocument, FakeEvent, type FakeEl } from "../../fake-dom";
 import { changed, page, wait } from "../page";
 
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
-let moving = false;
+let moving = false, given = false;
 
 const change = (view: Wire["View"]): Wire["View"] => {
   const got = structuredClone(view);
@@ -20,7 +20,7 @@ const change = (view: Wire["View"]): Wire["View"] => {
   Object.assign(wasting!, { cap: wasting!.now!.value });
   Object.assign(wasting!.now!, { rate: 0, limit: wasting!.cap });
   fed!.sources = [{ source: null, name: "Eating", rate: -50 }, ...fed!.sources.filter((s) => s.source === "c01")];
-  Object.assign(still!, { sources: [], wants: [], fills_at: null, empties_at: null });
+  Object.assign(still!, { sources: [], wants: [], made_by: given ? still!.made_by : [], fills_at: null, empties_at: null });
   Object.assign(still!.now!, { rate: moving ? -2000 : 0 });
   return got;
 };
@@ -40,7 +40,11 @@ assert.equal(wasting.querySelector(".store-lasts")!.textContent, "");
 assert.ok(/^\u2212/.test(row("s02").querySelector(".store-rate")!.textContent), "the amount rises between carts, and the rate written is less than none");
 assert.ok(row("s02").querySelector(".store-lasts")!.classList.contains("falling"));
 
-assert.ok(!row("s03").querySelector("button"), "a still store is no button");
+assert.ok(!row("s03").querySelector("button"), "a still store with nothing under it is no button");
+given = true;
+await p.actions.open();
+await wait(20);
+assert.ok(row("s03").querySelector("button.store-turn"), "one that a job gives opens, still or not (1107)");
 moving = true;
 await p.actions.open();
 await wait(20);
