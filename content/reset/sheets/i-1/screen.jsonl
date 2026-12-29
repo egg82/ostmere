@@ -8,3 +8,5 @@
 {"id": "music", "when": "always", "sound": "faint, slow music for the Still, easy to forget", "piece": ["quiet_roe", "quiet_fruits"], "asset": ["quiet_roe", "quiet_fruits"], "why": "The Still has one mood until B7", "plays": "music"}
 {"id": "ground_picked", "when": "always", "lines": ["screen_ground"], "why": "At B4 the sheets' gathering rates take over (sizes-notes item 9)"}
 {"id": "needs_on", "when": "always", "lines": ["screen_needs"], "why": "At B4 the three needs become the whole town's"}
+{"id": "snd_night", "when": "season!=drift", "sound": "a few faint crickets, now and then, and nothing else", "piece": "crickets_faint", "asset": "crickets_faint", "why": "Night in town has something alive in it, far off", "plays": "bed", "at": "town", "hour": "night"}
+{"id": "snd_air", "when": "always", "sound": "still, open air, very low", "piece": "still_air", "asset": "still_air", "why": "What is left when the fires are out. It stands last, so it is the last to get a place", "plays": "bed", "at": "town"}

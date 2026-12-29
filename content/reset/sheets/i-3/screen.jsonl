@@ -2,7 +2,7 @@
 {"id": "woodcutting_top", "when": "seen:WA1", "lines": ["screen_woodcutting"], "beside": {"skill": "woodcutting"}, "why": "Woodcutting's top lifts"}
 {"id": "snd_drift", "when": "season=drift", "sound": "warm wind with grit in it, and crows muttering", "piece": ["crows_many", "gritty_wind"], "asset": ["crows_many", "gritty_wind"], "why": "With B8, until the season turns", "plays": "bed"}
 {"id": "snd_howls", "when": "always", "sound": "howls from three places, one at a time, well apart", "piece": "wolf_howls_three", "asset": "wolf_howls_three", "why": "With U1", "plays": "once", "on_line": "U1.1"}
-{"id": "snd_knock", "when": "seen:at_gate", "sound": "knocking on stakes", "piece": "knocking_on_stakes", "asset": "knocking_on_stakes", "why": "With at_gate", "plays": "once"}
+{"id": "snd_knock", "when": "seen:at_gate", "sound": "knocking on stakes", "piece": "knocking_on_stakes_level", "asset": "knocking_on_stakes_level", "why": "With at_gate", "plays": "once"}
 {"id": "music_drift", "when": "season=drift", "sound": "faint, slow music for the Drift", "piece": ["quiet_thrush", "quiet_bluebell"], "asset": ["quiet_thrush", "quiet_bluebell"], "why": "The first season turn", "plays": "music"}
 {"id": "music_back", "when": "season=still & seen:B8", "sound": "the Still's first mood again, as i-1's music", "why": "The second lower mood was only until the season first turned", "plays": "music", "same_as": "i-1/music"}
 {"id": "music_writing", "when": "always", "sound": "the first phrase of that tune, alone", "piece": "hand_phrase", "asset": "hand_phrase", "on_line": "B9.4", "why": "The tune of the ground and of what the player's hands know: the phrase alone, for what the player can't remember", "plays": "music"}
