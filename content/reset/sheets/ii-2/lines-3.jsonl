@@ -8,8 +8,8 @@
 {"id": "SL33.3.3", "in": "SL33", "seq": 3, "who": "john", "when": "always", "text": "It's boar. A boar has a split hoof, and it digs with its nose. I counted eight sets of tracks.", "from": "new"}
 {"id": "SL33.4", "in": "SL33", "seq": 4, "who": "richard", "when": "post_begun", "text": "Will they be back tonight for the rest?", "from": "new"}
 {"id": "SL33.4.2", "in": "SL33", "seq": 4, "who": "richard", "when": "always", "text": "Was it worms they wanted, under the wood?", "from": "new"}
-{"id": "SL33.5", "in": "SL33", "seq": 5, "who": "martin", "when": "martin_is=town & post_begun", "text": "All those stakes have to be set again.", "from": "new"}
-{"id": "SL33.5.2", "in": "SL33", "seq": 5, "who": "martin", "when": "martin_is=town", "text": "That wood was cut and stacked. Now it's a morning's work to stack it again.", "from": "new", "silent": true}
+{"id": "SL33.5", "in": "SL33", "seq": 5, "who": "martin", "when": "martin_is=town & !martin_hauls & post_begun", "text": "All those stakes have to be set again.", "from": "new"}
+{"id": "SL33.5.2", "in": "SL33", "seq": 5, "who": "martin", "when": "martin_is=town & !martin_hauls", "text": "That wood was cut and stacked. Now it's a morning's work to stack it again.", "from": "new", "silent": true}
 {"id": "SL33.6", "in": "SL33", "seq": 6, "who": "ivo", "when": "always", "text": "Can I see the footprints? Are they big?", "from": "new"}
 {"id": "SL33.7", "in": "SL33", "seq": 7, "who": "lucy", "when": "always", "text": "You can go after them now, with whoever's awake, or we can wait and do it properly. Which is it?", "from": "new"}
 {"id": "card_boar", "in": "card:o_boar", "seq": 1, "who": "telling", "when": "always", "text": "Do you go after the boar now, or wait?", "from": "new"}
@@ -209,3 +209,8 @@
 {"id": "B20_home.12.3", "in": "B20_home", "seq": 12, "who": "telling", "when": "stone_way=true & caught=elizabeth", "text": "Elizabeth's scarf came off at the gate. Later on it's on the flat stone by the hall door, folded.", "from": "new"}
 {"id": "B20_home.12.4", "in": "B20_home", "seq": 12, "who": "telling", "when": "stone_way=true & caught=edith", "text": "Edith's scarf came off at the gate. Later on it's on the flat stone by the hall door, folded.", "from": "new"}
 {"id": "B20_home.12.5", "in": "B20_home", "seq": 12, "who": "telling", "when": "stone_way", "text": "Later on you go past the flat stone by the hall door. There's nothing on it.", "from": "new", "silent": true}
+{"id": "card_post_walls.1", "in": "card:post_walls", "seq": 1, "who": "telling", "when": "always", "text": "Put walls round the Ashwood post", "from": "new"}
+{"id": "post_walls_1", "in": "post_walls@1", "seq": 1, "who": "telling", "when": "always", "text": "One wall is up at the Ashwood post, on the side the weather comes from.", "from": "new"}
+{"id": "post_walls_4", "in": "post_walls@4", "seq": 1, "who": "telling", "when": "always", "text": "The Ashwood post has four walls. There's no roof on it yet.", "from": "new"}
+{"id": "built_post_walls.ii3.1", "in": "built:post_walls", "seq": 1, "who": "lucy", "when": "always", "text": "The post in the Ashwood has four walls now.", "from": "new"}
+{"id": "card_post_walls.2.0", "in": "card:post_walls", "seq": 2, "who": "telling", "when": "!seen:B20_ash & !seen:B20_home", "text": "The poles are cut out there, so only stones and cord are carried. Nobody lives there yet, so it goes up at a walk out and a walk back.", "from": "new", "silent": true}

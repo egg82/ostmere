@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 
-from ashfall_app.design.cards import ByParty
+from ashfall_app.design.cards import ByParty, Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Fact
 from ashfall_app.design.effects import CardTarget
@@ -14,12 +14,18 @@ from ashfall_app.economy.owners import owing
 from ashfall_app.economy.stores import mouths, put
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.known import FromEconomy
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.small import Played, there, went
 from tests.economy.towns import holding
 
 SITES = {"road": "post_road", "elk": "post_elk", "patch": "post_patch"}
 KEPT = tuple(EffectId(f"ii-2/r_haul_{site}") for site in SITES)
+
+
+def priced(card: Card, loads: int = 1) -> dict[str, int]:
+    """What so many of the card's loads take of the stores."""
+    (case,) = card.inputs
+    return {str(store): int(n * loads) for store, n in case.value.items()}
 
 
 def hauling(made: Catalogue, site: str, walkers: int, rates: tuple[str, ...] = (),
@@ -36,7 +42,8 @@ def hauling(made: Catalogue, site: str, walkers: int, rates: tuple[str, ...] = (
     facts = {(Fact.OPENED, s): True for s in ("one", "ii-1", "ii-2")}
     facts |= {(Fact.STATE, "site"): site, (Fact.STATE, "player_is"): "town", (Fact.STAGE, "cook_pot"): 1}
     facts |= {(Fact.STATE, f"{p}_is"): "town" for p in people}
-    town = holding(**{"stones": 100, "poles": 100, "meals": 900, **stock})
+    assert card.stages
+    town = holding(**{**priced(card, card.stages), "meals": 900, **stock})
     return Played(send(town, card.id, people) if walkers else town, only, facts)
 
 
@@ -94,14 +101,15 @@ def test_haulers_whose_strips_run_out_are_back_at_the_pot_from_then(made: Catalo
 
 def waiting(made: Catalogue, rates: tuple[str, ...] = (), **stock: int) -> Played:
     """The road's first load carried, with nothing in the store for the second."""
-    loop = hauling(made, "road", 3, rates, ("walk_1",), stones=8, poles=10, **stock)
+    loop = hauling(made, "road", 3, rates, ("walk_1",), **priced(made.cards[CardId("post_road")]), **stock)
     went(loop, 13)
     return loop
 
 
 def restocked(loop: Played) -> Played:
     now = loop.economy.time
-    stores = {**loop.economy.stores, "stones": put(units(8), now), "poles": put(units(10), now)}
+    load = priced(loop.plan.catalogue.cards[CardId("post_road")])
+    stores = {**loop.economy.stores, **{StoreId(store): put(units(n), now) for store, n in load.items()}}
     return went(Played(replace(loop.economy, stores=stores), loop.plan.catalogue, loop.given), 0)
 
 
