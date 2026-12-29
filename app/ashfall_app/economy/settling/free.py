@@ -1,6 +1,6 @@
 """What is free of a store (SC23, SC81). Every entry of Next holds what it takes, in the list's order, and a rule counts only the rest.
 Only the list holds stores: the player's tap, a job under way, the mix, the fire and meals take what they need as ever."""
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping, Sequence, Set
 from dataclasses import replace
 
 from ...design.cards import Card
@@ -24,9 +24,9 @@ def lacks(town: Town, card: Card) -> dict[StoreId, int]:
     return {store: left for store, n in asks(town, card, goes_now(town, card)).items() if (left := n - state.pile.get(store, 0)) > 0}
 
 
-def takes(town: Town, entry: Queued) -> Mapping[StoreId, int]:
+def takes(town: Town, entry: Queued, piles: Set[StoreId] | None = None) -> Mapping[StoreId, int]:
     """What the stores must still hold for its next round, where stores are all it waits for. Nothing for a mix or an answer's hours. With one under way, what
-    the one after it takes, if there is one in Next: that one has paid."""
+    the one after it takes, if there is one in Next: that one has paid. For `piles` see `has_room`."""
     from ..cards import state_of  # deferred, as in `lacks`
     from ..hands.line_runs import has_begun, needs_of, price_of
     from ..loads.laying import price
@@ -36,9 +36,9 @@ def takes(town: Town, entry: Queued) -> Mapping[StoreId, int]:
     card = town.plan.catalogue.cards[entry.card]
     if by_load(card):
         on = begun(town.economy.orders.queue, card.id) is not None
-        return {} if on and not more or waits_for_more(town, entry) else price(card)
+        return {} if on and not more or waits_for_more(town, entry, piles) else price(card)
     if isinstance(entry, QueuedRun):
-        if waits_for_more(town, entry):
+        if waits_for_more(town, entry, piles):
             return {}
         if not has_begun(town, entry.card):
             return price_of(town, entry.card)
@@ -47,17 +47,7 @@ def takes(town: Town, entry: Queued) -> Mapping[StoreId, int]:
         if not (more and _ends_its_stage(town, card)):
             return {}
         town = _stage_done(town, card.id)
-    return {} if waits_for_more(town, entry) else lacks(town, card)
-
-
-def next_price(town: Town, entry: QueuedTap | QueuedRun) -> Mapping[StoreId, int]:
-    """What the next round or load of a line's entry takes. Its room isn't asked: that asks which job gathers, which asks this."""
-    from ..hands.line_runs import has_begun, held_line, price_of  # deferred, as in `takes`
-    from ..loads.laying import price
-    card = town.plan.catalogue.cards[entry.card]
-    if isinstance(entry, QueuedTap):
-        return {} if entry.began is not None and entry.times == 1 else price(card)
-    return {} if has_begun(town, card.id) and entry.times == 1 or held_line(town, card.id) else price_of(town, card.id)
+    return {} if waits_for_more(town, entry, piles) else lacks(town, card)
 
 
 def _ends_its_stage(town: Town, card: Card) -> bool:
@@ -75,7 +65,7 @@ def _stage_done(town: Town, card: CardId) -> Town:
     return replace(town, economy=replace(town.economy, cards={**town.economy.cards, card: done}))
 
 
-def waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:
+def waits_for_more(town: Town, entry: QueuedTap | QueuedRun, piles: Set[StoreId] | None = None) -> bool:
     """A season, a person, a level, a flag or no room for what it makes keeps it from starting, whatever is in the stores."""
     from ..cards import WAITS, Wait, is_open  # deferred, as in `lacks`
     from ..hands.heads import HANDS, away
@@ -83,7 +73,7 @@ def waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:
     from ..limits.rooms import has_room
     from ..loads.laying import stands
     card = town.plan.catalogue.cards[entry.card]
-    if away(town, card) and not by_load(card) or card.standing is not None and not has_room(town, card):
+    if away(town, card) and not by_load(card) or card.standing is not None and not has_room(town, card, piles):
         return True
     if isinstance(entry, QueuedRun):
         return held_line(town, card.id)

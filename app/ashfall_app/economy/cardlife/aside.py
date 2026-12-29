@@ -87,19 +87,29 @@ def with_an_end(town: Town, wants: Mapping[tuple[CardId, StoreId], int]) -> Mapp
 
 def gathers(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Collection[StoreId]) -> Mapping[StoreId, CardId]:
     """By store, the one job that what it wants gathers for (1100): the first of the plan that has started, and else the first entry of Next that
-    wants it and waits for nothing but stores and the hands. Where that is a line or a load, which have no pile, it gathers for none (1102)."""
-    from ..settling.free import next_price, waits_for_more  # deferred: free -> days -> ... -> here
-    wants = {key: n for key, n in wants.items() if key[1] in stores}
-    ends = with_an_end(town, wants)
+    is short of a store and waits for nothing else but the hands, with what stands above it held (1110). Where that is done over and over, as a line
+    or a load is, it has no pile, and the store gathers for none."""
+    from ..settling.free import takes  # deferred: free -> days -> ... -> here
+    ends = {key: n for key, n in with_an_end(town, wants).items() if key[1] in stores}
     out = dict(first_started(town, ends, stores)) if ends else {}
-    held = set[StoreId]()
-    for entry in town.economy.orders.queue if {store for _, store in wants} - out.keys() else ():
-        if isinstance(entry, QueuedTap) and not town.plan.catalogue.cards[entry.card].standing:
-            its = [s for c, s in wants if c == entry.card and s not in out and s not in held]
-            out |= {} if not its or waits_for_more(town, entry) else dict.fromkeys(its, entry.card)
-        elif isinstance(entry, QueuedTap | QueuedRun):
-            held |= next_price(town, entry).keys()
+    if not {store for _, store in ends} - out.keys():
+        return out
+    piles, above, held = _taking_in(town, wants), dict[StoreId, int](), set[StoreId]()
+    for entry in town.economy.orders.queue:
+        asked = takes(town, entry, piles)
+        above |= {store: above.get(store, 0) + n for store, n in asked.items()}
+        if isinstance(entry, QueuedTap | QueuedRun) and any(above[store] > spare(town, store) for store in asked):
+            out |= {store: entry.card for store in asked if (entry.card, store) in ends and store not in out and store not in held}
+            held |= asked.keys()
     return out
+
+
+def _taking_in(town: Town, wants: Mapping[tuple[CardId, StoreId], int]) -> frozenset[StoreId]:
+    """The stores whose spare some job's pile takes, whichever it is: which one asks who waits for room, and that asks this."""
+    from ..settling.free import waits_for_more  # deferred, as in `gathers`
+    ahead = {entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedTap) and not goes_on(town.plan.catalogue.cards[entry.card])
+             and not waits_for_more(town, entry)}
+    return frozenset(store for card, store in wants if card in ahead) | first_started(town, wants, {store for _, store in wants}).keys()
 
 
 def first_started(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Collection[StoreId]) -> Mapping[StoreId, CardId]:
