@@ -49,7 +49,6 @@
 {"stretch": "i-3", "from": "rate r_edward_cord", "source": "rate:i-2/r_edward_cord"}
 {"stretch": "i-3", "from": "rate r_edward_cord_spike", "source": "rate:i-2/r_edward_cord_spike"}
 {"stretch": "i-3", "from": "rate r_pack_rack", "source": "rate:i-3/r_pack_rack"}
-{"stretch": "i-3", "from": "rate r_rack_smoke_on", "source": "rate:i-3/r_rack_smoke_on"}
 {"stretch": "i-3", "from": "rate r_roof_shovel", "source": "rate:i-3/r_roof_shovel"}
 {"stretch": "i-3", "from": "roofs standing that aren't steep", "source": "stages:steep_roofs - stage:steep_roofs"}
 {"stretch": "i-3", "from": "smoke_meat's makes, smoked_strips", "source": "makes:smoke_meat.smoked_strips"}
