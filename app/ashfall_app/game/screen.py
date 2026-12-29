@@ -214,8 +214,8 @@ class View:
     """The player's first."""
     greyed_mixes: Mapping[MixId, tuple[CardId, CardId]]
     """Each that has stopped, with the job in it that is over and the one that took its place (SC43)."""
-    stop_lesson: bool = False
-    """Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43)."""
+    stop_lesson: MixId | None = None
+    """The mix that has stopped, while the page says what to do with one, as nobody has dealt with one yet (SC43)."""
     away_on: CardId | None = None
     """The job the player is out on. None: they are in town (SC86)."""
     finished_parts: frozenset[CardId] = frozenset()

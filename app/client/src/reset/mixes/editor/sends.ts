@@ -36,7 +36,7 @@ export abstract class MixSends {
 
   /** Over the rows: the next step while the player has never dealt with a stopped mix, then why this one has stopped. */
   protected tell({ view, mix, draft, stopped }: Editing): void {
-    const gone = view.stop_lesson ? mix.retired : null;
+    const gone = view.stop_lesson === mix.mix ? mix.retired : null;
     const swapped = gone && shareOf(draft.now, { kind: "card", id: gone.id }) === 0 && shareOf(draft.now, { kind: "card", id: gone.heir.id }) > 0;
     this.step.textContent = gone ? this.ctx.word(swapped ? "stopped_save" : "stopped_add", { card: gone.name, new: gone.heir.name }) : "";
     this.step.hidden = !gone;

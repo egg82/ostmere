@@ -95,6 +95,6 @@ class View(Wire):
     """Null: the opening is over, and all of it is open."""
     away_on: Id | None
     """The job the player is out on, which the top of Tasks says (SC86). Null: they are in town."""
-    stop_lesson: bool
-    """Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43)."""
+    stop_lesson: Id | None
+    """The mix that has stopped, while the page says what to do with one, as nobody has dealt with one yet (SC43)."""
     own_words: list[Word]
