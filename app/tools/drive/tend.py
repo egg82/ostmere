@@ -31,7 +31,8 @@ def send_parties(visit: Visit) -> None:
         rule = known.doer
         if not card.most or card.out or card.back_at is not None or not isinstance(rule, ByParty) or known.at_share:
             continue
-        here = tuple(p for p in could_go(rule) if not isinstance(visit.town.party(card.card, (p,)), a.Refusal))
+        boards = {p: visit.town.party(card.card, (p,)) for p in could_go(rule)}
+        here = tuple(p for p, board in boards.items() if not isinstance(board, a.Refusal) and not (board.refusal and board.refusal.people))
         parties: list[tuple[PersonId, ...]] = [tuple(card.usual), tuple(card.if_empty.people) if card.if_empty else (), here[:card.most], here[:card.least]]
         for people in dict.fromkeys(p for p in parties if p):
             if visit.act(a.Send(card.card, people)):
