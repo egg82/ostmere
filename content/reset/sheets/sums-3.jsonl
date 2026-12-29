@@ -261,3 +261,5 @@
 {"stretch": "v-6", "from": "r_lost_binding, without its sign", "source": "abs(rate:v-6/r_lost_binding)"}
 {"stretch": "iv-3", "from": "r_need_endlamps_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_endlamps_clear_lesser"}, {"when": "season=drift", "source": "rate:iv-3/r_need_endlamps_drift_lesser"}, {"when": "always", "source": "rate:iv-3/r_need_endlamps_still_lesser"}]}
 {"stretch": "iii-5", "from": "r_greens_meals", "source": "rate:iii-5/r_greens_meals"}
+{"stretch": "after-the-ending", "from": "r_rim_gift_wool", "source": "rate:after-the-ending/r_rim_gift_wool"}
+{"stretch": "after-the-ending", "from": "r_rim_gift_wool_thin", "source": "rate:after-the-ending/r_rim_gift_wool_thin"}

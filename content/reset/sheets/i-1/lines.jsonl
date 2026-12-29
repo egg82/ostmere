@@ -2,7 +2,7 @@
 {"id": "K1.2", "in": "K1", "seq": 2, "who": "telling", "when": "always", "text": "On the way back you notice the ash. It lies thinner round the warm stone by the fire than anywhere else you've walked today.", "from": "old:l_edge_2"}
 {"id": "K1.3", "in": "K1", "seq": 3, "who": "lucy", "when": "always", "text": "This is the Still. There's no wind in it and there's fog coming, so the wood won't dry unless we dry it.", "from": "path"}
 {"id": "K1.4", "in": "K1", "seq": 4, "who": "lucy", "when": "always", "text": "There's one heap of stones near enough to carry from, and it won't build everything. Somebody has to say what comes first.", "from": "new"}
-{"id": "K1.5", "in": "K1", "seq": 5, "who": "lucy", "when": "always", "text": "You kept that fire by yourself long enough. We'll take turns at it now, and at the cooking, so you can eat and sleep.", "from": "new"}
+{"id": "K1.5", "in": "K1", "seq": 5, "who": "lucy", "when": "always", "text": "If that fire goes out now, it's two of us who are cold. The same goes for the food. So one of us keeps an eye on both.", "from": "new"}
 {"id": "SL1.1", "in": "SL1", "seq": 1, "who": "telling", "when": "always", "text": "Lucy is setting stones in a ring at the gap, where the track comes in.", "from": "old:l_watch_1"}
 {"id": "SL1.2", "in": "SL1", "seq": 2, "who": "lucy", "when": "always", "text": "If there's a fire here at night, we'll see what's on that track before it gets to the larder.", "from": "new"}
 {"id": "K5.1", "in": "K5", "seq": 1, "who": "telling", "when": "always", "text": "A man has stopped at the edge of the firelight. He's carrying a spear shaft with no head on it, and he's looking at the pot.", "from": "old:l_stay_1"}
@@ -138,7 +138,7 @@
 {"id": "screen_crafting", "in": "screen", "seq": 2, "who": "telling", "when": "done:clay_hearth", "text": "Crafting can go up 3 more levels. The next thing it teaches is hafting, which is fixing a head onto a shaft.", "from": "new", "silent": true}
 {"id": "screen_reminders", "in": "screen", "seq": 9, "who": "telling", "when": "always", "text": "If you'd like a nudge to come back, there's a setting for it.", "from": "new"}
 {"id": "screen_ground", "in": "screen", "seq": 3, "who": "telling", "when": "always", "text": "The ground near the camp is picked clean. Wood and roots are a walk away now, so an hour brings in much less than it did. The snares need somebody to walk them, or they bring in nothing.", "from": "new"}
-{"id": "screen_needs", "in": "screen", "seq": 4, "who": "telling", "when": "always", "text": "There's somebody to share the fire with now, so you don't have to watch your own cold, hunger and tiredness any more.", "from": "new"}
+{"id": "screen_needs", "in": "screen", "seq": 4, "who": "telling", "when": "always", "text": "From now on everybody in the camp gets cold, hungry and tired, and works slower for it. It isn't only you any more.", "from": "new"}
 {"id": "card_o_stay.1", "in": "card:o_stay", "seq": 1, "who": "telling", "when": "always", "text": "Martin asks if he can stay. Where does he sleep?", "from": "new"}
 {"id": "card_stay_told", "in": "card:o_stay", "seq": 2, "who": "telling", "when": "always", "text": "Some of what you choose will come back to you.", "from": "path"}
 {"id": "btn_stay_room", "in": "card:o_stay.room", "seq": 1, "who": "telling", "when": "always", "text": "Room at your fire", "from": "new"}

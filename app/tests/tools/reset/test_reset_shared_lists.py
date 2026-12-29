@@ -100,6 +100,16 @@ def test_an_hour_that_is_none_or_on_no_sound_is_found(change: Record) -> None:
     assert f"{sheets[0].id}: screen {played['id']}: an hour is day or night, and goes on a sound" in fields.problems(sheets, ROOT)
 
 
+@pytest.mark.parametrize("change", [{"hour": "dusk"}, {"hour": "night", "sound": None}])
+def test_an_hour_that_is_none_or_on_no_sound_is_found(change: Record) -> None:
+    sheets = copy.deepcopy(SHEETS)
+    played: Record = next(s for s in sheets[0]["screen"] if s.get("plays") == "once")
+    played.update(change)
+    if change.get("sound", "") is None:
+        del played["sound"]
+    assert f"{sheets[0].id}: screen {played['id']}: an hour is day or night, and goes on a sound" in fields.problems(sheets, ROOT)
+
+
 def test_a_page_word_that_is_there_twice_is_found() -> None:
     ui = shared(ROOT, "ui-words")
     assert list(fields.twice(ui)) == []
