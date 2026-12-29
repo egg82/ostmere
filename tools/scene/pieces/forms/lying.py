@@ -6,19 +6,21 @@ import math
 import random
 from collections.abc import Callable, Sequence
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from draw import kit
 from draw.hoar import FROST, WASH, broken
 from grounds import lay, worn
 from pieces.forms.drawn import over, painted
-from pieces.ops import CLEAR
+from pieces.ops import CLEAR, Px, mul, remap
 from pieces.palette import RAMPS, Rgb
 from pieces.recipe import States
 
 Corners = list[tuple[int, int]]
 HAND = ("..#.#....", "#.#.#.#..", "#.#.#.#..", "#.#.#.#.#", "#######.#", "########.", ".######..", ".#####...")
 """A print in the ash, as big as the people's hands."""
+SOAK = 4
+"""How far in from its edge wet ground is thinner, at the packs' 1x."""
 
 
 def _patch(w: int, h: int, of: str, area: Corners, **more: int | bool) -> Image.Image:
@@ -60,16 +62,27 @@ def wet_ground(_: Sequence[Image.Image]) -> States:
     """`round_roof` is laid with its middle on the foot of the wall, so it is clear above that and dry in under the roof."""
     foot = [(20, 34), (78, 34), (84, 42), (156, 42), (162, 34), (220, 34), (218, 50), (196, 62), (150, 69), (90, 69), (44, 62), (22, 50)]
     warm = over((_frost(92, 34, 5), 0, 0), (_patch(60, 24, "mire", _round(60, 24, 8), built=True), 16, 5), size=(92, 34))
-    return {"patch": _patch(72, 16, "mire", _round(72, 16, 6), built=True), "round_roof": _patch(120, 40, "mire", foot), "warm_ring": warm}
+    return {"patch": _patch(72, 16, "mire", _round(72, 16, 6), built=True), "round_roof": _soaked(_patch(120, 40, "mire", foot)), "warm_ring": warm}
+
+
+def _soaked(patch: Image.Image) -> Image.Image:
+    """The ash itself gone dark with wet: thin enough to see the ground through, and thinner to its edge until it is gone."""
+    alpha, rng = patch.getchannel("A"), random.Random(9)
+    reach = kit.point(alpha, lambda a: 255 if a else 0).filter(ImageFilter.BoxBlur(SOAK)).tobytes()
+
+    def dot(x: int, y: int, p: Px) -> Px:
+        deep = (reach[y * patch.width + x] / 255 - 0.5) * 2
+        return (*p[:3], 170) if rng.random() < deep * 1.6 else CLEAR
+    return remap(patch, dot)
 
 
 def fine_ash(_: Sequence[Image.Image]) -> States:
     dust = _patch(44, 26, "pale", _round(44, 26, 7), built=True, scatter=4)
-    hand = dust.copy()
+    hand = mul(_patch(26, 18, "pale", _round(26, 18, 7), built=True, scatter=2), 0.88, 0.88, 0.9)
     for y, row in enumerate(HAND):
         for x, dot in enumerate(row):
             if dot == "#":
-                hand.putpixel((x + 8, y + 10), CLEAR)
+                hand.putpixel((x + 9, y + 5), (*RAMPS["stone"][1], 255))
     return {"dust": dust, "hand": hand, "tile": kit.resize(lay.fill((64, 64), "pale", 9), (32, 32)), "heap": _heap()}
 
 

@@ -5,7 +5,7 @@ import pytest
 
 from ashfall_app.design.conditions import Atom, Condition, Fact, Join
 from ashfall_app.design.evaluate import first
-from ashfall_app.design.sides import point, words
+from ashfall_app.design.sides import listed, point, words
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.drawn import Light
 from ashfall_app.game.town.now import Now
@@ -81,7 +81,7 @@ def test_all_of_the_openings_things_that_stand_in_its_first_view_are_drawn_there
         both = [look(made, light=light, **state) for light in (Light.DAY, Light.NIGHT)]
         assert all(seen is not None and (seen.width, seen.height) == (480, 288) for seen in both)
         drawn += 1
-        if not any(p.piece == record.fields["piece"] for seen in both if seen for p in seen.pieces):
+        if not any(p.piece in (listed(record.fields["piece"]) or (record.fields["piece"],)) for seen in both if seen for p in seen.pieces):
             missing.append(record.id)
     assert drawn > 5
     assert missing == []

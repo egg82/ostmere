@@ -37,6 +37,11 @@ def lay_out(assets: Path, builds: Sequence[Path], drawings: Path, uses: Mapping[
     return len(whose)
 
 
+def _named(said: str | list[dict[str, str]] | None) -> list[str]:
+    """The states of one drawing by day or by night: a word, or the state of each case."""
+    return [said] if isinstance(said, str) else [case["state"] for case in said or () if case["state"]]
+
+
 def asked() -> Asked:
     """Every piece and state that the tables of poses and of things name."""
     piece_of = {f"{f.parent.name}/{r['id']}": r.get("piece") for f in (build.ROOT / "content/reset/sheets").glob("*/scene.jsonl")
@@ -46,9 +51,9 @@ def asked() -> Asked:
         for side in (row["day"], row["night"], row.get("morning")):
             piece: str | list[str] = row.get("piece") or piece_of[row["record"]]
             if isinstance(piece, list):   # a list of pieces has a list of states, one each
-                out |= {(str(p), str(s)) for p, s in zip(piece, side or (), strict=False) if s}
+                out |= {(p, state) for p, said in zip(piece, side or (), strict=False) for state in _named(said)}
                 continue
-            states = [side] if isinstance(side, str) else [case["state"] for case in side or ()]
+            states = _named(side)
             out |= {(str(piece), state) for state in (*states, *(b["flames"] for b in row.get("burns", ())), *row.get("unlit", {}).values()) if state}
     return out
 
