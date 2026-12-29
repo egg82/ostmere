@@ -263,6 +263,3 @@ _door = "stone_and_iron_doors.black | at 30 -26"
 fish_halves = ["_door", "dry", "_plinth | at 18 18", "fish_things._fish | sub 0 0 17 22 | at 15 1", "fish_things._fish | sub 17 0 17 22 | turn | at 46 30"]
 ewer_halves = ["_door", "dry", "_plinth | at 18 18", "4 | sub 0 0 8 13 | ramp stone | at 16 6", "4 | sub 8 0 8 13 | turn | ramp stone | at 46 34"]
 boy_halves = ["_door", "dry", "_plinth | at 18 18", "_boy | sub 0 10 14 10 | at 18 10", "_boy | sub 0 0 14 10 | turn | at 45 34"]
-
-[wet_ground]
-warm_ring = ["ring 92 34 frost", "ring 90 32 frost | speck ice2 0.3 | at 1 1", "ring 86 29 frost | fade 0.6 | at 3 2", "patch | at 10 9"]

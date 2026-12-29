@@ -15,17 +15,18 @@ ash_falling = ["_grey | at 8 34", "rect 2 1 ash | each 3,4 19,11 37,2 55,14 10,2
 ash_falling_night = "ash_falling | mul 0.55 0.58 0.72"
 
 [crows]
-_bird = "1 | sub 3 16 13 12 | ramp char | mul 0.8 0.8 0.88 | clear 7 1 6 4 | clear 8 5 5 1 | dots char0 7,2 7,3 7,4 | dots char1 7,1 | dots ash2 5,2"
-shut = "_bird | dots blackiron2 8,2 9,2 8,3 | dots blackiron1 9,3 10,3"
-open = "_bird | dots blackiron2 8,1 9,1 10,2 8,2 | dots blackiron1 8,4 9,4 | dots red1 8,3"
+_own = "1 | sub 3 16 13 12 | swap light soot | clear 7 1 6 4 | clear 8 5 5 1"
+_bird = ["_own | sub 0 0 13 10 | swap any crow", "_own | sub 0 10 13 2 | ramp soot | at 0 10", "rect 1 4 crow0 | at 7 1", "rect 1 1 ash2 | at 5 2"]
+shut = ["_bird", "rect 3 1 blackiron2 | at 8 2", "rect 3 1 crow0 | at 8 3"]
+open = ["_bird", "line 8 2 10 1 blackiron2", "rect 1 1 red1 | at 8 3", "rect 2 1 crow0 | at 8 4"]
 row = ["shut | each 0,0 10,0 33,0", "open | each 21,0 45,0 56,0"]
-# Along a wall the bird is 5 wide at 1x, so that wall shows between every two of them.
-_wee = { rows = ".oo.. .oeob .oo.. ooo.. oooo. .oo..", o = "char0", e = "ash2", b = "blackiron2" }
-_wee_open = { rows = ".oo.b .oeor .oo.b ooo.. oooo. .oo..", o = "char0", e = "ash2", b = "blackiron2", r = "red1" }
+# Along a wall the bird is 7 wide at 1x, so that wall shows between every two of them.
+_wee = { rows = "...oo.. ..oeobb ..ooo.. .owwo.. .owwoo. owwoo.. oo.l...", o = "crow0", w = "crow3", e = "ash2", b = "blackiron1", l = "crow1" }
+_wee_open = { rows = "...oo.b ..oeob. ..oo.rb .owwo.b .owwoo. owwoo.. oo.l...", o = "crow0", w = "crow3", e = "ash2", b = "blackiron1", r = "red1", l = "crow1" }
 # Nothing, 34 under a bird's feet: the row stands on the foot of its wall and is drawn with it, up on its top.
 _up = "rect 93 1 ink | clear 0 0 93 1 | at 0 45"
-ten = ["_wee | each 4,6 13,6 31,6 58,6 76,6", "_wee_open | each 22,6 40,6 49,6 67,6 85,6", "_up"]
-nine = ["_wee | each 4,6 13,6 31,6 58,6 76,6", "_wee_open | each 40,6 49,6 67,6 85,6", "_up"]
+ten = ["_wee | each 3,5 12,5 30,5 57,5 75,5", "_wee_open | each 21,5 39,5 48,5 66,5 84,5", "_up"]
+nine = ["_wee | each 3,5 12,5 30,5 57,5 75,5", "_wee_open | each 39,5 48,5 66,5 84,5", "_up"]
 
 [burning_stick]
 _stick = "1 | sub 0 5 11 11 | swap any wood"

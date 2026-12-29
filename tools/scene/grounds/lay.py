@@ -14,6 +14,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from draw import kit, parts, rim, valley
 from draw.place import LIP, canvas
+from grounds import rims
 
 HERE = Path(__file__).resolve().parent
 T = kit.T
@@ -62,7 +63,8 @@ def _scattered(mask: Image.Image, reach: int, seed: int) -> Image.Image:
 
 def shape(size: Size, s: Shape, seed: int) -> Image.Image:
     """Where a shape is: `box`, an `oval` in a box, a `line` with its `wide`, or an area by its corners (`area`). Natural edges
-    are ragged; `built` ones are straight. Worked at the packs' 1x, and then `scatter`, how far an edge goes out in single
+    are ragged; `built` ones are straight. Its `arms` are more shapes in the same outline, with no
+    edge between: a fork. Worked at the packs' 1x, and then `scatter`, how far an edge goes out in single
     pixels, at the scene's own."""
     small = Image.new("L", (size[0] // 2, size[1] // 2))
     d = ImageDraw.Draw(small)
@@ -79,6 +81,8 @@ def shape(size: Size, s: Shape, seed: int) -> Image.Image:
     else:
         d.polygon([(x // 2, y // 2) for x, y in s["area"]], fill=255)
     mask = kit.resize(small if s.get("built") else _ragged(small, random.Random(seed)), size)
+    for n, arm in enumerate(s.get("arms", []), 1):
+        mask = ImageChops.lighter(mask, shape(size, arm, seed + 100 * n))
     return _scattered(mask, s["scatter"], seed) if "scatter" in s else mask
 
 
@@ -130,8 +134,28 @@ def _dim(img: Image.Image, where: Image.Image, k: float) -> None:
     img.paste(Image.new("RGBA", img.size, (14, 14, 18, 255)), (0, 0), kit.point(where, lambda v: v * k))
 
 
+def _edged(img: Image.Image, name: str, small: Image.Image, seed: int, wheels: Image.Image | None = None) -> None:
+    """Lay a material that has a pack's own edge (`rim`), and its worn middle inside that. `small` is its outline at the packs'
+    1x, and `wheels` where a cart has worn through the middle to what is under it."""
+    m = materials()[name]
+    rim, left = rims.edge(small, m["rim"])
+    ground = fill(img.size, name, seed)
+    img.paste(ground, (0, 0), kit.resize(left, img.size))
+    img.paste(kit.resize(rim, img.size), (0, 0), kit.resize(ImageChops.darker(left, rim.getchannel("A")), img.size))
+    if "worn" in m:
+        inner = _ragged(rims.within(small, m["worn"]["in"]), random.Random(seed + 50))
+        _edged(img, m["worn"]["of"], ImageChops.darker(inner, small), seed + 50)
+        if wheels:
+            img.paste(ground, (0, 0), kit.resize(ImageChops.darker(wheels, small), img.size))
+
+
 def put(img: Image.Image, s: Shape, seed: int) -> None:
     m, mask = materials()[s["of"]], shape(img.size, s, seed)
+    if "rim" in m:
+        small = rims.to_border(kit.resize(mask, (img.width // 2, img.height // 2)), 2)
+        line = [(x // 2, y // 2) for x, y in s.get("line", [])]
+        _edged(img, s["of"], small, seed, rims.ruts(small.size, line, s["ruts"] // 2, seed) if "ruts" in s else None)
+        return
     img.paste(fill(img.size, s["of"], seed, s.get("box")), (0, 0), mask)
     if "lip" in m:
         _dim(img, ImageChops.subtract(mask, _slid(mask, 0, m["lip"])), 0.35)
@@ -180,7 +204,13 @@ def far(img: Image.Image, foot: int, walls: bool, along: int) -> None:
 def thing(name: str) -> Image.Image:
     """A loose thing of the ground's own, from `things` in materials.toml: a stone, a dead tree."""
     t = materials()["things"][name]
-    art, k = kit.load(t["sheet"]).crop(tuple(t["box"])), t.get("scale", 1)
+    sheet, k = kit.load(t["sheet"]), t.get("scale", 1)
+    art = sheet.crop(tuple(t["box"]))
+    if "foot" in t:
+        foot, head = sheet.crop(tuple(t["foot"])), art
+        art = Image.new("RGBA", (head.width, head.height + foot.height))
+        art.paste(head, (0, 0))
+        art.paste(foot, (0, head.height))
     g = t.get("grade", {"sat": 0.35, "mul": (0.93, 1.0, 1.1), "bright": 0.85, "contrast": 0.8})
     return kit.grade(kit.resize(art, (art.width * k, art.height * k)), g["sat"], tuple(g["mul"]), g["bright"], g["contrast"])
 

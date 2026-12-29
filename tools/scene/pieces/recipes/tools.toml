@@ -8,17 +8,19 @@ shovel = "1"
 head = ["1 | swap blue+light iron", "rect 1 1 wire | each 10,7 11,8 9,6"]
 
 [ground_meat]
-meat = "1"
+meat = ["oval 14 4 ink | fade 0.5 | at 0 9", "stool_with_meat._raw | ramp meat | mul 0.86 0.9 0.92"]
 
 [near_snares]
 _stake = "1 | sub 2 0 4 12"
-knot_1 = ["_stake", "line 3 3 7 5 wire", "ring 9 8 wire | at 6 4", "rect 2 2 cord | at 2 3"]
-knot_2 = ["_stake", "line 3 3 7 5 wire", "ring 9 8 wire | at 6 4", "rect 2 1 cord | at 3 5", "rect 1 3 cord | at 2 3"]
+_loop = { rows = "...ooooo... ..olllllo.. .ollooollo. ollo...ollo olo.....olo olo.....olo olo.....olo occo...occo .occooocco. ..occccco.. ...ooooo...", o = "outline", l = "cord3", c = "cord2" }
+_set = ["_stake", "_loop | at 6 1", "line 3 4 7 6 outline", "line 3 3 7 5 cord3"]
+knot_1 = ["_set", "rect 4 2 cord3 | at 0 3", "rect 4 1 outline | at 0 5"]
+knot_2 = ["_set", "rect 4 1 cord3 | at 0 3", "rect 4 1 cord2 | at 0 5", "rect 1 4 cord3 | at 1 6"]
 _grey = "knot_1 | ramp stone"
 _down = ["rect 11 2 stone2", "rect 11 1 stone3 | at 0 2"]
 _new = ["rect 11 2 woodlight", "rect 11 1 bark | at 0 2"]
 _mud = ["oval 15 6 mud", "_new | at 2 2"]
-_wire = "rect 50 1 white"
+_wire = ["line 0 0 25 2 wire", "line 25 2 49 0 wire"]
 old_three = ["_grey | each 0,0 19,3 38,1", "_down | at 54 11"]
 new_one = ["knot_1", "_grey | each 19,3 38,1"]
 new_two = ["knot_1 | each 0,0 19,3", "_grey | at 38 1"]
