@@ -93,7 +93,7 @@
 {"record": "i-3/roof_ash", "piece": null, "day": null, "night": null, "fit": "none", "wants": "a grey cap of ash on each roof that is up and not steep, thinner after shovelling"}
 {"record": "i-3/steep_roofs_up", "day": null, "night": null, "fit": "best", "wants": null}
 {"record": "i-3/bloom", "piece": "mushrooms", "day": "caps", "night": "caps", "fit": "near", "wants": "pale mushrooms on every stump and log, fewer with each load"}
-{"record": "i-3/cap_strings", "foot": [416, 292], "day": "strings", "night": "strings", "fit": "near", "wants": "one more string each load"}
+{"record": "i-3/cap_strings", "foot": [443, 286], "day": "strings", "night": "strings", "fit": "near", "wants": "one more string each load"}
 {"record": "i-3/crows", "foot": [70, 42], "day": "row", "night": null, "fit": "best", "wants": null}
 {"record": "i-3/gap_wall", "piece": "stake_rings", "foot": [269, 150], "day": [{"when": "stage:wall_gap>=2", "state": "rising_2"}, {"when": "always", "state": "rising_1"}], "night": [{"when": "stage:wall_gap>=2", "state": "rising_2"}, {"when": "always", "state": "rising_1"}], "fit": "near", "wants": "room left for a gate in the whole side"}
 {"record": "i-3/stream_wall", "foot": [752, 440], "day": [{"when": "stage:wall_stream>=2", "state": "wall_4"}, {"when": "always", "state": "low_2"}], "night": [{"when": "stage:wall_stream>=2", "state": "wall_4"}, {"when": "always", "state": "low_2"}], "fit": "best", "wants": null}
@@ -104,7 +104,7 @@
 {"record": "i-3/road_smoke", "piece": "road_smokes", "foot": [326, 104], "day": "smokes", "night": null, "fit": "near", "wants": "the smokes nearer each day"}
 {"record": "i-3/starved_wolf", "foot": [376, 186], "day": "lying", "night": null, "fit": "near", "wants": "a dead wolf with its ribs showing"}
 {"record": "i-3/blanket_prints", "piece": "wolf_low", "day": "prints", "night": null, "fit": "near", "wants": "one line going in and coming out, from the blankets to the shelters"}
-{"record": "i-3/own_snare", "foot": [334, 150], "day": "knot_1", "night": null, "fit": "near", "wants": "a twist of wire on a stake alone"}
+{"record": "i-3/own_snare", "foot": [326, 160], "day": "knot_1", "night": null, "fit": "near", "wants": "a twist of wire on a stake alone"}
 {"record": "i-3/black_ash_heap", "day": "heap", "night": "heap", "fit": "best", "wants": null}
 {"record": "i-3/mushroom_cloth", "foot": [440, 236], "day": "cloth", "night": "cloth", "fit": "best", "wants": null}
 {"record": "i-3/five_bowls", "foot": [352, 316], "day": "five", "night": "five", "fit": "near", "wants": "the bowls stacked at night"}
