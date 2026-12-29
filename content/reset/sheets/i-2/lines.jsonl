@@ -268,7 +268,6 @@
 {"id": "card_hand_on_stone.3", "in": "card:hand_on_stone", "seq": 3, "who": "telling", "when": "always", "text": "An hour of it dries {n} damp wood.", "from": "new", "fills": {"n": "input:hand_on_stone.damp_wood"}}
 {"id": "card_fill_rack.1", "in": "card:fill_rack", "seq": 1, "who": "telling", "when": "always", "text": "Fill the smoking rack", "from": "new"}
 {"id": "card_fill_rack.2", "in": "card:fill_rack", "seq": 2, "who": "telling", "when": "always", "text": "The rack burns {w} dry wood an hour.", "from": "new", "fills": {"w": {"from": "rate r_rack_smoke", "example": "1"}}}
-{"id": "card_fill_rack.3", "in": "card:fill_rack", "seq": 3, "who": "telling", "when": "always", "text": "A row needs all its meat in the store at one time, and the pot takes from the same store.", "from": "new"}
 {"id": "card_spear.1", "in": "card:spear", "seq": 1, "who": "telling", "when": "always", "text": "Put a head on Martin's spear", "from": "new"}
 {"id": "card_spear.2", "in": "card:spear", "seq": 2, "who": "telling", "when": "spear_iron=spike", "text": "Martin makes it from Edward's iron spike.", "from": "new"}
 {"id": "card_spear.2.2", "in": "card:spear", "seq": 2, "who": "telling", "when": "always", "text": "Martin makes it from the old ploughshare.", "from": "new"}
