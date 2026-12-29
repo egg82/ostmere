@@ -10,9 +10,9 @@ A drawing's rows are parted by spaces or line ends: a letter is a pixel of the i
 Positions count from the state's own corner, clear edges and all (a layer
 placed left of it or above it moves the corner); only what is written out is trimmed.
 First what the layer starts from, then operations (ops.py), then where it goes; `at` may be left out. It starts from a
-part of the row by its number, an earlier state of the piece by name, another piece's state as `piece.state`, or a plain
-shape: `rect w h ink`, `oval w h ink`, `ring w h ink`, `line x0 y0 x1 y1 ink`. A state whose name starts with `_` is a step and is not
-written out."""
+part of the row by its number, an earlier state of the piece by name, another piece's state as `piece.state`, a picture made
+for the game as `made name` (kit.MADE/pieces/name.png), or a plain shape: `rect w h ink`, `oval w h ink`, `ring w h ink`,
+`line x0 y0 x1 y1 ink`. A state whose name starts with `_` is a step and is not written out."""
 from __future__ import annotations
 
 import inspect
@@ -20,6 +20,7 @@ from collections.abc import Callable, Mapping, Sequence
 
 from PIL import Image, ImageDraw
 
+from draw import kit
 from pieces import today
 from pieces.dress import OPS
 from pieces.ops import corner
@@ -77,7 +78,10 @@ def words_for(op: Callable[..., Image.Image], words: Sequence[str]) -> list[int 
 
 def layer(text: str, find: Callable[[str], Image.Image]) -> Placed:
     first, *steps = (s.split() for s in text.split("|"))
-    img, x, y = shape(first) if first[0] in SHAPES else (find(" ".join(first)), 0, 0)
+    if first[0] in SHAPES:
+        img, x, y = shape(first)
+    else:
+        img, x, y = kit.made(f"pieces/{first[1]}") if first[0] == "made" else find(" ".join(first)), 0, 0
     for name, *words in steps:
         if name == "at":
             x, y = x + int(words[0]), y + int(words[1])
