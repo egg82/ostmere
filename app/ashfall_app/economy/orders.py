@@ -86,7 +86,7 @@ class QueueSet:
 
 @dataclass(frozen=True)
 class TakenBack:
-    """The player no longer asks for a job of which nothing has begun. All that was set aside for it goes back into the stores."""
+    """The player no longer asks for a job of which nothing has begun, or for the party that waits to go on it. All that was set aside for it goes back into the stores."""
 
     card: CardId
 
@@ -138,7 +138,7 @@ def ordered(town: Town, order: Order) -> Economy:
             return queued(town, queue, starts)
         case TakenBack(card):
             economy = unlaid(town, card)
-            return replace(economy, cards={**economy.cards, card: replace(economy.cards[card], tapped=False)})
+            return replace(economy, cards={**economy.cards, card: replace(economy.cards[card], tapped=False, next_party=())})
         case PartyRuled(rule):
             return replace(economy, orders=replace(economy.orders, party=rule))
         case BillOrdered(lines):

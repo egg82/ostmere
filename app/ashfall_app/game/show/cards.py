@@ -31,6 +31,7 @@ from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room, laid_for
 from ...economy.needs.cures import gives
 from ...economy.placing.could import could_work
+from ...economy.placing.party_waits import lacking, ordered, waits_home
 from ...economy.settling.notch import steps_of
 from ...economy.settling.spans import reaches
 from ...economy.stages import by_level, goes, mixable, only_read, reached, takes_hands, under_way
@@ -50,7 +51,7 @@ from .tasks.everyday import everyday, unused
 from .tasks.done import by_days, progress, turn_of
 from .tasks.fill import fill
 from .tasks.loaded import load_shown
-from .kept import found_at, run_waits, waited_on
+from .kept import found_at, party_waits, run_waits, waited_on
 from .sound.sounds import press_of
 from .next.opens import may_queue, opens_at, step_ends_at
 from .head import change
@@ -109,7 +110,7 @@ def _theirs(d: Desk, card: CardView, who: tuple[Doers, ...]) -> CardView:
     Else it says who does it, a crew by its own word where it has a row and else those of it who are met, and asks for nothing."""
     theirs = replace(card, may_queue=False, opens_at=None, queue_as=None, cuts_in=False, glows=False)
     job = d.catalogue.cards[card.card]
-    if card.job_order is JobOrder.STANDS or waits_for_player(d.at.town, job):
+    if card.job_order is JobOrder.STANDS or waits_for_player(d.at.town, job) or lacking(d.at.town, job):
         going = card.usual or tuple(p for _, people in who for p in people if p in d.met and (not isinstance(job.doer, ByParty) or why_not(d.at.town, job, p) is None))
         group = CardGroup.GOAL if job.on_tasks else CardGroup.CHANGED if card.changes else CardGroup.COULD_START
         one_tap = CardTap.START if card.lacks is None and only_one(d.at.town, job) else card.one_tap
@@ -163,7 +164,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
     short = () if running or lacking is None else tuple(store for store, _ in lacking.short)
     need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
-    more, cannot_go, hurts = (None, (), ()) if need else run_waits(d, card)
+    more, cannot_go, hurts = (None, (), ()) if need else run_waits(d, card) if card.between is not None else (None, *party_waits(d, card))
     made = CardView(
         card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
         inputs=tuple((store, one_round.towards(town, state, store), n) for store, n in wants.items()), laid=laid, least=party.least if party else 0,
@@ -226,11 +227,11 @@ def _done_times(d: Desk, card: CardId) -> tuple[Fraction, ...]:
 def _one_tap(town: Town, card: Card, why: tuple[Wait, ...]) -> CardTap | None:
     if not isinstance(card.doer, ByParty) or card.at_share:
         return CardTap.START if Wait.TAP in why or lent(town, card) else None
+    if order_of(town, card) is JobOrder.STANDS:
+        return None
     if comes_off(town, card):
         return CardTap.STOP
-    if restarts(town, card):
-        return CardTap.START
-    return CardTap.START if Wait.PARTY in why and not card.doer.least and not not_built(card) else None
+    return CardTap.START if restarts(town, card) or Wait.PARTY in why and not card.doer.least and not not_built(card) else None
 
 
 def _changes(stage: int, takes: Mapping[StoreId, int], could: bool, looked: CardLook | None) -> tuple[CardChange, ...]:
@@ -265,11 +266,14 @@ def _matters(running: bool, short: bool, takes: Mapping[StoreId, int], need: boo
 
 
 def _usual(d: Desk, card: Card, party: ByParty | None, state: CardState) -> tuple[PersonId, ...]:
-    """Those the player last sent, less whoever can't go now or isn't offered any more. Where that leaves nobody, those who go when nobody is named."""
+    """Those the player last sent, less whoever can't go now or isn't offered any more. Where that leaves nobody, those who go when nobody is named.
+    Those who are named and wait to leave come first, and the player counts as home on a job that waits for them."""
     if party is None:
         return ()
-    sent = state.last_trip.people if state.last_trip else ()
-    can = (tuple(p for p in some if p in could_go(party) and p in d.met and why_not(d.at.town, card, p) is None) for some in (sent, party.if_empty))
+    if ordered(d.at.town, card):
+        return tuple(p for p in state.next_party or () if p in d.met)
+    sent, home = state.last_trip.people if state.last_trip else (), {PLAYER} if waits_home(d.at.town, card) else set[PersonId]()
+    can = (tuple(p for p in some if p in could_go(party) and p in d.met and (p in home or why_not(d.at.town, card, p) is None)) for some in (sent, party.if_empty))
     return next((together(d.at.town, card, some) for some in can if some), ())
 
 

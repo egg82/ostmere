@@ -22,6 +22,7 @@ from ..economy.limits.held import draining
 from ..economy.loads.lying import by_load
 from ..economy.settling.notch import steps_of
 from ..economy.stages import between, counts_taps, finished, takes_hands, taps
+from ..economy.placing.party_waits import goes_again_with
 from ..economy.state import QueuedMix
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
@@ -42,7 +43,7 @@ from .show.desk import desk
 from .show.head.drains import drains
 from .show.party import unnamed
 from .show.places.carts import offered
-from .show.picked import load_lacks, picked, tap_lacks
+from .show.picked import load_lacks, once_home, picked, tap_lacks
 from .work import JobOrder, order_of
 from .town.telling import read
 
@@ -189,6 +190,8 @@ def _job_ordered(catalogue: Catalogue, town: Town, action: OrderJob) -> Change |
         return Refusal(Why.GONE)
     if not action.stands:
         return orders.TakenBack(card.id)
+    if isinstance(card.doer, ByParty):
+        return _party(town, card, card.doer, goes_again_with(town, card))
     why = tap_lacks(town, card)
     return Sent(card.id) if why is None or why.why is Why.SHORT else why
 
@@ -206,7 +209,7 @@ def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) 
         return Refusal(Why.GONE)
     if got.refusal is None and not people and doer.least and state.next_party is not None:
         return Refusal(Why.PARTY_SIZE)
-    return got.refusal or Sent(card.id, people)
+    return Sent(card.id, people) if got.refusal is None or once_home(town, card, got) else got.refusal
 
 
 def _can_tap(town: Town, card: Card) -> bool:

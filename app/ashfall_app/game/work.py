@@ -3,12 +3,13 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import Enum
 
-from ..design.cards import ByCrew, Card
+from ..design.cards import ByCrew, ByParty, Card
 from ..design.conditions import Facts
 from ..design.ids import OPENING, PlaceId, StateId
 from ..economy.cardlife.theirs import waits_for_player
 from ..economy.cards import Wait, state_of, waits
 from ..economy.loads.lying import by_load
+from ..economy.placing.party_waits import goes_again_with, lacking, ordered, waits_home
 from ..economy.stages import only_takes, own_days, runs_by_tap, takes_hands, taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
@@ -64,12 +65,14 @@ class CardTap(Enum):
 
 
 class JobOrder(Enum):
-    """Where the player's order of a job stands that they have no hand in."""
+    """Where the player's order of a job stands that they have no hand in, or of a party that can't leave before they are home."""
 
     OPEN = "open"
     """It can be ordered."""
+    PICK = "pick"
+    """So can this one, once the player has picked who goes: a party that waits for them to come home (1130)."""
     STANDS = "stands"
-    """It is ordered, and waits for its stores."""
+    """It is ordered, and waits for its stores or for who goes."""
 
 
 class Queueing(Enum):
@@ -102,8 +105,21 @@ def _by_order(town: Town, card: Card) -> bool:
             and state_of(town.economy, card.id).stage == 0)
 
 
+def _party_order(town: Town, card: Card) -> JobOrder | None:
+    state = state_of(town.economy, card.id)
+    if state.next_party is None or not lacking(town, card):
+        return None
+    if ordered(town, card):
+        return JobOrder.STANDS
+    if not waits_home(town, card):
+        return None
+    return JobOrder.OPEN if goes_again_with(town, card) else JobOrder.PICK
+
+
 def order_of(town: Town, card: Card) -> JobOrder | None:
     """None too once anything of it has begun."""
+    if isinstance(card.doer, ByParty):
+        return _party_order(town, card)
     if not _by_order(town, card):
         return None
     if state_of(town.economy, card.id).tapped:

@@ -4047,9 +4047,10 @@
         "type": "string"
       },
       "JobOrder": {
-        "description": "Where the player's order of a job stands that they have no hand in.",
+        "description": "Where the player's order of a job stands that they have no hand in, or of a party that can't leave before they are home.",
         "enum": [
           "open",
+          "pick",
           "stands"
         ],
         "title": "JobOrder",
