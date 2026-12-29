@@ -42,7 +42,7 @@ class Visit:
 
     def answer(self) -> None:
         for q in self.town.view().questions:
-            if q.row_line is not None or q.told is not None and not q.again:
+            if q.row_line is not None:   # answered, and only that: one that a card tells of (`told`) stays open until it is
                 continue
             able = [str(x.answer) for x in q.answers if x.refusal is None]
             named = self.policy.answers.get(str(q.question))
