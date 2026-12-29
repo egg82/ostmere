@@ -129,17 +129,6 @@ def meat_strips(_: Sequence[Image.Image]) -> States:
     return {"line": painted(44, 13, dot)}
 
 
-def night_road(_: Sequence[Image.Image]) -> States:
-    """From wide at the door to narrow where it stops, to lay on the night's own ground."""
-    rng = random.Random(17)
-
-    def dot(x: int, y: int) -> tuple[Rgb, int] | None:
-        half = 4 + 16 * (y / 79) ** 1.4
-        off = abs(x - 24 - 5 * math.sin(y / 17) * (1 - y / 79))
-        return ((150, 160, 178), 105 if (x * 3 + y) % 7 else 80) if off < half - rng.random() * 2 else None
-    return {"road": painted(48, 80, dot)}
-
-
 def drag_marks(_: Sequence[Image.Image]) -> States:
     return {"dragged": marks(72, 14, (3, 5, 8), ("stonedark", "ash"), 0.15, 18), "wheels": marks(96, 16, (3, 11), ("stonedark", "ash"), 0.05, 19),
             "scraped": marks(56, 6, (2,), ("mud", "ash"), 0.0, 20), "worn": patch(96, 9, [RAMPS["ash"][1], RAMPS["ash"][0]], 150, 21),
@@ -265,5 +254,5 @@ def burning_stick(_: Sequence[Image.Image]) -> States:
 
 ALL: dict[str, Callable[[Sequence[Image.Image]], States]] = {f.__name__: f for f in (
     clean_ground_ring, wet_wood, wet_ground, fine_ash, straight_smoke, clear_night_sky, frost_and_rime, crop_strip, meat_strips,
-    night_road, drag_marks, ash_film, thin_smoke, fog_layers, steam, blown_ash, hot_pool, far_glows, scorch_mark, ground_crack,
+    drag_marks, ash_film, thin_smoke, fog_layers, steam, blown_ash, hot_pool, far_glows, scorch_mark, ground_crack,
     ashed_causeway, round_bare_patch, crusted_ash, red_line, ash_dunes, burning_stick)}

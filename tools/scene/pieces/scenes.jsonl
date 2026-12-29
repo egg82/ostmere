@@ -142,7 +142,7 @@
 {"record": "i-5/bed_covers", "day": "pelt", "night": "row", "fit": "near", "wants": "the blanket on its own condition"}
 {"record": "i-5/carried_stones", "day": null, "night": "warm", "fit": "best", "wants": null}
 {"record": "i-5/rime", "foot": [480, 448], "layer": "ground", "day": "stones", "night": "stones", "fit": "near", "wants": "white over every stone around the ring"}
-{"record": "i-5/herd", "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "six deer together, fewer by stage"}
+{"record": "i-5/herd", "foot": [912, 352], "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "six deer together, fewer by stage"}
 {"record": "i-5/deer_prints", "foot": [32, 330], "day": "deer", "night": null, "fit": "best", "wants": null}
 {"record": "i-5/cellar_stock", "day": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "night": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "fit": "best", "wants": null}
 {"record": "i-5/door_lamp_up", "day": "dark", "night": [{"when": "door_lamp=lit & !no_fat", "state": "lit"}, {"when": "always", "state": "dark"}], "fit": "best", "wants": null}
@@ -157,7 +157,7 @@
 {"record": "i-6/new_beds", "piece": "turned_beds", "foot": null, "day": [{"when": "stage:more_beds>=3", "state": "stage_2"}, {"when": "stage:more_beds>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": null, "fit": "near", "wants": "a bed more at each of the four stages, root tops, and white by night under frost"}
 {"record": "i-6/beds_working", "day": null, "night": null, "fit": "none", "wants": "pale ash in a hand's shape on a bed, and a bed edge with no frost"}
 {"record": "i-6/field_stone", "day": [{"when": "b15_by=stones", "state": "stone"}, {"when": "always", "state": "torn_pelt"}], "night": [{"when": "b15_by=stones", "state": "stone"}, {"when": "always", "state": "torn_pelt"}], "fit": "best", "wants": null}
-{"record": "i-6/road_robert_up", "day": "bog", "night": "bog", "fit": "near", "wants": "the road along the bog, a length a stage"}
+{"record": "i-6/road_robert_up", "foot": [190, 250], "layer": "laid", "day": "bog", "night": "bog", "fit": "near", "wants": "the road along the bog, a length a stage"}
 {"record": "i-6/road_mine_up", "piece": "camp_road", "foot": null, "day": [{"when": "stage:road_mine>=4", "state": "length_4"}, {"when": "stage:road_mine>=3", "state": "length_3"}, {"when": "stage:road_mine>=2", "state": "length_2"}, {"when": "stage:road_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "night": null, "fit": "near", "wants": "straight at the trees, with wolf prints across it"}
 {"record": "i-6/handcart", "day": "whole", "night": "whole", "fit": "near", "wants": "the cart full of stone, and tipped up"}
 {"record": "i-6/signpost", "day": [{"when": "wool_tied", "state": "wool"}, {"when": "always", "state": "bare"}], "night": null, "fit": "best", "wants": null}
@@ -172,7 +172,7 @@
 {"record": "i-7/kitchen_stew", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "the lid on at night"}
 {"record": "i-7/kitchen_fat", "day": "pan", "night": "pan", "fit": "near", "wants": "the low fire and the row of fat crocks"}
 {"record": "i-7/road_end_up", "piece": "ridge_road", "foot": null, "day": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "past the last length of the other road, ending at the first hill, and paler by night"}
-{"record": "i-7/road_pale", "day": null, "night": "road", "fit": "best", "wants": null}
+{"record": "i-7/road_pale", "foot": [240, 288], "layer": "ground", "day": null, "night": "road", "fit": "best", "wants": null}
 {"record": "i-7/bridge", "day": "bridge", "night": "bridge", "fit": "best", "wants": null}
 {"record": "i-7/marker_cloths", "day": "cloth", "night": "cloth", "fit": "near", "wants": "a different cloth on each of several stakes"}
 {"record": "i-7/food_bag", "day": "torn", "night": null, "fit": "best", "wants": null}
@@ -461,8 +461,8 @@
 {"record": "iii-5/wall_socks", "day": "line", "night": "line", "fit": "best", "wants": null}
 {"record": "iii-5/yard_lit", "piece": "lamp_rack", "day": "rack", "night": [{"when": "fed_yard=lesser", "state": "low"}, {"when": "always", "state": "rack"}], "fit": "best", "wants": null}
 {"record": "iii-5/greens_up", "day": "row", "night": "row", "fit": "near", "wants": "two rows and the board along the edge"}
-{"record": "iii-5/melt_deer", "piece": "deer_and_elk", "day": [{"when": "herd_left=some", "state": "standing_6"}, {"when": "always", "state": "standing_12"}], "night": [{"when": "herd_left=some", "state": "lying_6"}, {"when": "always", "state": "lying_12"}], "fit": "near", "wants": "long grass and frost round the green"}
-{"record": "iii-5/melt_bare", "piece": "deer_and_elk", "layer": "ground", "day": "green", "night": "green", "fit": "near", "wants": "long grass and frost round the green"}
+{"record": "iii-5/melt_deer", "piece": "deer_and_elk", "foot": [262, 154], "day": [{"when": "herd_left=some", "state": "standing_6"}, {"when": "always", "state": "standing_12"}], "night": [{"when": "herd_left=some", "state": "lying_6"}, {"when": "always", "state": "lying_12"}], "fit": "near", "wants": "long grass and frost round the green"}
+{"record": "iii-5/melt_bare", "piece": "deer_and_elk", "foot": [262, 154], "layer": "ground", "day": "green", "night": "green", "fit": "near", "wants": "long grass and frost round the green"}
 {"record": "iii-5/hanging_deer", "day": "deer", "night": "deer", "fit": "near", "wants": "several deer on one pole"}
 {"record": "iii-5/burnt_moss", "day": "mark", "night": "mark", "fit": "best", "wants": null}
 {"record": "iii-5/warm_ring", "piece": "wet_ground", "layer": "ground", "day": "warm_ring", "night": "warm_ring", "fit": "best", "wants": null}
