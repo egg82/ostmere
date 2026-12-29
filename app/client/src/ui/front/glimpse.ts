@@ -1,11 +1,10 @@
 // The front page's stage: the game's own Scene (scene/scene.ts) drawn behind the panel, cropped around the fire at a
 // whole-number scale, its light following the visitor's hour. With no save to show it is a canned moment of the game
-// working (camp-views.ts): the figure alternates between two jobs, and a ledger line ticks. A selected save's own camp
-// replaces the canned one while it is selected. The Scene does all the drawing.
-import type { Content, View } from "../../api/types";
-import { el, reducedMotion } from "../dom";
+// working (camp-views.ts): the figure alternates between two jobs. A selected save's own camp replaces the canned one while
+// it is selected. The Scene does all the drawing.
+import type { View } from "../../api/types";
+import { reducedMotion } from "../dom";
 import { hoursNow, daylight } from "../../scene/light";
-import { UI, type Text } from "../../game/page/text";
 import { cannedView } from "./camp-views";
 import type { Pictures } from "./pictures";
 
@@ -14,18 +13,13 @@ const TURN_MS = 7000;
 const LIGHT_MS = 60_000;
 const FIRE: [number, number] = [270, 222];
 const HOLD: [number, number] = [0.5, 0.58];   // the fire sits a little below the middle
-const STORE = "damp_wood";
-const PER_MIN = 11;   // canned: the line climbs this many a minute, shown as a rate
-const START = 9;
-const CAP = 12;
 
 export interface Stage {
   /** Draw this save's own camp; null goes back to the canned moment. */
   show(view: View | null): void;
 }
 
-export function glimpse(box: HTMLElement, chip: HTMLElement, pictures: Pictures | null, text: Text, content: Content): Stage {
-  ticking(chip, text, content);
+export function glimpse(box: HTMLElement, pictures: Pictures | null): Stage {
   const scene = pictures?.scene(box);
   if (!pictures || !scene) return { show: () => undefined };
   const q = pictures.quantityPerItem;
@@ -51,19 +45,4 @@ export function glimpse(box: HTMLElement, chip: HTMLElement, pictures: Pictures 
   };
   requestAnimationFrame(frame);
   return { show: (view) => { mine = view; scene.update(view ?? canned()); } };
-}
-
-/** The ledger line over the scene: a store's name, its amount climbing, its rate. */
-function ticking(chip: HTMLElement, text: Text, content: Content): void {
-  const label = content.store_infos.find((i) => i.store === STORE)?.label_key ?? "";
-  const amount = el("b", "", String(START));
-  chip.replaceChildren(`${text.get(label)} `, amount, el("span", "rate", `+${text.fill(UI.perMinute, { n: String(PER_MIN) })}`));
-  let n = START * 60;
-  const tick = (): void => {
-    if (!chip.isConnected) return;
-    n = n >= CAP * 60 ? START * 60 : n + PER_MIN;
-    amount.textContent = String(Math.floor(n / 60));
-    setTimeout(tick, 1000);
-  };
-  setTimeout(tick, 1000);
 }

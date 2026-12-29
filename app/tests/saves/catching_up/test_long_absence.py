@@ -3,8 +3,7 @@ the opening's end, advanced as a returning player's is, counted rather than time
 Live saves whose rules flip a mix and a chip every few minutes took minutes of CPU over 30 days, because each instant
 built every event of every save a handler made; an instant now builds the full schedule once (schedule.pending finds
 the rest at now alone). The events-per-day bound catches the other half of the class: content that lands an event
-every few seconds all day (a short card on a ruled lane) makes a 30-day return hundreds of thousands of instants.
-The same bound on a save from week one's fifth chapter is tests/weekone/test_weekone_long_absence.py."""
+every few seconds all day (a short card on a ruled lane) makes a 30-day return hundreds of thousands of instants."""
 from pathlib import Path
 
 import pytest

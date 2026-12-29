@@ -1,5 +1,5 @@
 // A just-accepted rule offer flies to where rules live now: a copy of the offer waits above the page until the new
-// rule shows up in a view, then flies to the Rules tab's label. Under prefers-reduced-motion, or with no
+// rule shows up in a view, then flies to the Rules tab's label. Under reduced motion, or with no
 // copy waiting, the target only pulses. The flight answers the player's own tap, so it goes at once; the target's
 // pulse is an arrival like any other and takes its turn behind a line (reveal.ts).
 import { reducedMotion } from "../dom";

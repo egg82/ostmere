@@ -112,3 +112,16 @@ one it booted with. The page's files (`app/ashfall_app/web/page.py`: the shell, 
 robots.txt, llms.txt, the fonts under `app/ashfall_app/static/fonts/`, so no visitor's address goes to a font host) are
 served by the web pods (`app/ashfall_app/web/app.py`, no database or secret), and by the app too for a run without
 them; the edge sends the server's paths, which `app/ashfall_app/web/app.py` lists, to the app.
+
+## The new game's towns are played forward while their players are away
+
+An open settles all the time since the last one, which grows with the absence. An advance to one time and then to a later
+one is the advance to the later, so a job (`app/ashfall_app/saves/towns/ahead.py`, run every ten minutes) plays each town
+that has fallen an hour behind up to its clock and writes its own row: no second copy and no new table. It only advances,
+so nobody has looked in: what a return tells is untouched. It takes no lock and moves neither the row's revision nor the
+time of its last write, so a request in flight lands as though the job had not run, and a request's write makes the job
+leave the town. A town that raises is put back as it was found. The job does nothing unless `KEEP_AHEAD` is `on`.
+
+Time the job has played stays played under the build that played it: a change of the rules reaches an absent town only
+from there on, as it does a page left open. A kept copy beside the row, as the old game has, would be thrown away instead;
+it was not taken, being a table and a second reader of the save for that one difference.

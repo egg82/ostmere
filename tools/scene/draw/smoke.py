@@ -15,6 +15,12 @@ DRIFT = (0, 3, -2, 4)
 """Each curl's sideways step from the one below, so the stack leans and wavers rather than standing in a column."""
 
 
+def puffs() -> list[Image.Image]:
+    """The sheet's third row at 1x: one round puff, from small to wide."""
+    cells = [kit.load(SHEET).crop((col * CELL, 2 * CELL, (col + 1) * CELL, 3 * CELL)) for col in (1, 2, 3)]
+    return [cell.crop(cell.getchannel("A").getbbox()) for cell in cells]
+
+
 def _curl(n: int) -> Image.Image:
     col, row = CURLS[n % len(CURLS)]
     cell = kit.load(SHEET).crop((col * CELL, row * CELL, (col + 1) * CELL, (row + 1) * CELL))

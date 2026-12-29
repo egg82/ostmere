@@ -1,7 +1,7 @@
 {
   "id": "i-1",
   "title": "From the cart's news to the glow under the hearth (B4 to B5)",
-  "opens": "always",
+  "opens": "cart_news",
   "ends": "seen:B5",
   "hands_per_visit": 24,
   "hands_source": "math/act-1.md I-1: 2.0 free hand-hours an hour, 12 h between visits",

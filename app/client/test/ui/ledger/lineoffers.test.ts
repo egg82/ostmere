@@ -77,7 +77,7 @@ const marks = (root: HTMLElement): number => root.querySelectorAll(".new-dot").l
 }
 
 // A red line is offered its card whatever draws it down, the hands' own tap included: shown.drawnDown decides only when
-// a line with no offer joins. The pacing simulator takes her first rule on this (tests/daytwo/play/policy.her_first_rule).
+// a line with no offer joins.
 {
   const tapped = (by: string | null): View => ({
     ...withLedger(base), orders: [], orders_on: [],

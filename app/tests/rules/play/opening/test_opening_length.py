@@ -26,8 +26,8 @@ def first(p: Player, line: str) -> int:
 
 @pytest.mark.parametrize("a_route", plays(), indirect=True)
 def test_a_newcomerish_player_reaches_the_end(a_route: Player):
-    """Reactions of seconds, one tap per decision: the route reaches the end moment. When it does is the readout's
-    (report.py), never a threshold."""
+    """Reactions of seconds, one tap per decision: the route reaches the end moment. When it does is taste,
+    never a threshold."""
     assert a_route.end_at is not None
 
 

@@ -8,19 +8,22 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from ashfall_app.engine import (
     QUANTITY_SCALE as Q, CardId, Rules, Save, SideId, SideStrength, StoreId, Unlock, UnlockKind, advance,
     explain_strength, rebase, segment, view,
 )
-from tests.daythree.play.content import rules3
+from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, OPENING, load_opening, to_rules
 
 CAPTURED = Path(__file__).resolve().parent / "captured" / "f9-track-side.json"
 TRACK, LAID = CardId("field_track"), StoreId("track_laid")
 DAY_S = 86_400
 
 
+@cache
 def today() -> Rules:
-    return rules3()
+    return to_rules(load_opening(OPENING, (*CHAPTERS, *IN_WRITING)))
 
 
 @cache
@@ -56,10 +59,15 @@ def test_the_track_laid_starts_empty_and_in_view():
     assert Unlock(UnlockKind.STORE, LAID) in advance(save, today(), save.time + 1).unlocked
 
 
-def test_a_day_on_the_track_laid_is_the_tracks_runs():
+@pytest.fixture(scope="module")
+def read() -> Save:
+    """The loaded save, prepared apart from the test that plays it on."""
+    return loaded()
+
+
+def test_a_day_on_the_track_laid_is_the_tracks_runs(read: Save):
     """Only the hands' card is in a mix: the people's track cards arrive with this release, unmixed."""
-    save = loaded()
-    later = advance(save, today(), save.time + DAY_S)
-    runs = completions(later) - completions(save)
+    later = advance(read, today(), read.time + DAY_S)
+    runs = completions(later) - completions(read)
     assert runs > 0
     assert abs(laid(later) / Q - runs) < 1   # paid as the work is done: the bar's progress at either end

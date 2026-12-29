@@ -62,6 +62,21 @@ export function apportion(weights: number[], total: number): number[] {
   return out;
 }
 
+/** Parts as whole percents that come to 100, by the server's rule for a day's lines: the largest remainders get what rounding down
+ *  leaves, a tie goes to the part that stands first, and no part is rounded to nothing. */
+export function percents(weights: readonly number[]): number[] {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (sum <= 0) return weights.map(() => 0);
+  const out = weights.map((w) => Math.floor((w * 100) / sum));
+  const lost = (i: number): number => weights[i]! * 100 - out[i]! * sum;
+  const left = 100 - out.reduce((a, b) => a + b, 0);
+  for (const i of weights.map((_, n) => n).sort((a, b) => lost(b) - lost(a)).slice(0, left)) out[i]! += 1;
+  weights.forEach((w, i) => {
+    if (w > 0 && out[i] === 0) { out[out.indexOf(Math.max(...out))]! -= 1; out[i] = 1; }
+  });
+  return out;
+}
+
 /** A card joins with an equal slice taken from the others: two at a half and one more become three at a third. */
 export function joinCard(mix: Mix, card: string, bp: number): Mix {
   const n = mix.components.length + 1;

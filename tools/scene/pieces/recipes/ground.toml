@@ -1,0 +1,292 @@
+[warm_stream]
+_bank = "2 | sub 0 0 32 16 | ramp clay | mul 0.82 0.8 0.82"
+_far = "_bank | sub 0 0 32 7"
+_rushes = "1 | halve | drop blue | ramp dead | mul 0.95 0.88 0.8"
+reeds = "_rushes | sub 0 0 16 15"
+_low = "_rushes | sub 0 16 16 16"
+_high = "_tall | ramp dead | mul 0.95 0.88 0.8"
+_short = "_tuft | ramp dead | mul 0.95 0.88 0.8"
+_wide = "_tufts | ramp dead | mul 0.95 0.88 0.8"
+_rock = "_stone | mul 0.72 0.78 0.9"
+_pebble = "_stonelet | mul 0.72 0.78 0.9"
+_rocks = "_stones | mul 0.72 0.78 0.9"
+_foot = "oval 18 5 tan0 | fade 0.45"
+_corners = "rect 1 1 ink | fade 0.004 | each 0,0 119,71"
+_set = ["_corners", "_foot | at 69 32", "_short | at 70 18", "_foot | at 16 39", "_high | at 17 14", "_foot | at 10 45", "_short | at 11 31", "oval 11 5 tan0 | fade 0.45 | at 70 40", "_pebble | at 67 32", "_foot | at 14 56", "_rocks | at 15 49", "oval 14 5 tan0 | fade 0.45 | at 24 53", "_rock | at 23 47", "_foot | at 102 49", "_low | at 103 37", "_foot | at 99 58", "_high | at 100 33", "oval 28 5 tan0 | fade 0.45 | at 85 64", "_wide | at 85 54", "oval 17 5 tan0 | fade 0.45 | at 80 67", "reeds | at 80 56", "_foot | at 102 64", "_rocks | at 103 57"]
+bank_1 = ["_set", "_hill_1 | fade 0.5 | at 82 12", "_hill_5 | fade 0.5 | flip | at 35 24"]
+bank_2 = ["_set", "_hill_2 | fade 0.5 | at 82 12", "_hill_6 | fade 0.5 | flip | at 35 24"]
+bank_3 = ["_set", "_hill_3 | fade 0.5 | at 82 12", "_hill_7 | fade 0.5 | flip | at 35 24"]
+bank_4 = ["_set", "_hill_4 | fade 0.5 | at 82 12", "_hill_8 | fade 0.5 | flip | at 35 24"]
+bank_5 = ["_set", "_hill_5 | fade 0.5 | at 82 12", "_hill_1 | fade 0.5 | flip | at 35 24"]
+bank_6 = ["_set", "_hill_6 | fade 0.5 | at 82 12", "_hill_2 | fade 0.5 | flip | at 35 24"]
+bank_7 = ["_set", "_hill_7 | fade 0.5 | at 82 12", "_hill_3 | fade 0.5 | flip | at 35 24"]
+bank_8 = ["_set", "_hill_8 | fade 0.5 | at 82 12", "_hill_4 | fade 0.5 | flip | at 35 24"]
+bank_still = ["_set", "_hill_still | fade 0.5 | at 82 12", "_hill_still | fade 0.5 | flip | at 35 24"]
+
+[rubble_steps]
+_lumps = "1 | halve | ramp stone"
+steps_4 = ["_lumps | sub 30 0 13 12 | at 0 0", "_lumps | sub 0 0 13 12 | at 8 5", "_lumps | sub 30 0 13 12 | at 17 10", "_lumps | sub 0 0 13 12 | at 26 15"]
+steps_3 = ["_lumps | sub 0 0 13 12 | at 8 5", "_lumps | sub 30 0 13 12 | at 17 10", "_lumps | sub 0 0 13 12 | at 26 15"]
+steps_2 = ["_lumps | sub 30 0 13 12 | at 17 10", "_lumps | sub 0 0 13 12 | at 26 15"]
+steps_1 = "_lumps | sub 0 0 13 12"
+chips = ["_lumps | sub 15 0 13 12 | size 10 6 | at 0 2", "_lumps | sub 15 6 14 6 | size 9 4 | each 12,1 22,6 6,9", "rect 2 1 stone | each 11,8 20,2 27,4 3,11 17,12"]
+
+[thorn]
+_side = ["line 0 0 0 48 cord", "rect 3 1 bark | each -1,0 -1,48", "rect 1 3 bark | each 0,-1 0,47"]
+_down = ["_tall | at 0 0", "_shoot | at 0 12", "_shoot | flip | at 0 23", "_tall | flip | at 0 32"]
+sets = ["_side", "_down | ramp dead | at 4 1", "_down | ramp dead | flip | at 16 3", "_side | at 28 0"]
+_long = "_curl | ramp dead"
+_back = "_arch | ramp dead"
+_spikes = "1 | ramp dead"
+_heap = ["_two | ramp dead | at 9 0", "_shoot | ramp dead | at 23 3", "_long | at 2 4", "_spikes | sub 64 0 32 14 | at 0 9", "_back | at 3 11", "_spikes | sub 96 0 32 16 | at 1 14"]
+_cord = ["line 0 0 2 12 cord", "line 1 0 3 12 bark"]
+bound = ["_heap", "_cord | at 7 12", "_cord | flip | at 21 11"]
+
+[bog]
+_reeds = "1 | halve | drop blue | ramp dead | mul 0.85 0.85 0.85"
+_tall = "_reeds | sub 0 0 16 15"
+_low = "_reeds | sub 0 16 16 16"
+bog = ["_wet", "_tall | each 14,0 58,-3", "_low | each 66,-1", "_tall | each 43,8 78,14", "_low | each 3,14", "_tall | each 9,21"]
+
+[bed_edges]
+_stones = "1 | sub 0 7 44 8 | ramp stone"
+short = "_stones | sub 0 0 22 8"
+long = "_stones | row 2 42"
+first = ["short", "rect 1 1 ink | fade 0.004 | each 0,0 85,7"]
+_side = "long | sub 0 0 44 8"
+_side_up = "_side | turn | sub 0 0 8 38"
+_pad = "rect 1 1 ink | fade 0.004 | each 0,0 43,37"
+foot_1 = ["_side", "_pad"]
+foot_2 = ["_side", "_side_up", "_pad"]
+foot_3 = ["_side", "_side_up", "_side_up | at 36 0", "_pad"]
+foot_4 = ["_side", "_side_up", "_side_up | at 36 0", "_side | at 0 30", "_pad"]
+
+[stone_wall_stages]
+_wall = "1 | ramp brownstone"
+_course = "_wall | sub 0 8 44 7"
+wall_1 = "_course"
+wall_2 = ["_course | sub 3 0 38 6 | at 3 -5", "_course"]
+wall_3 = ["_course | sub 3 0 38 6 | at 3 -10", "_course | at 0 -5", "_course"]
+wall_4 = ["_wall | at 0 -16", "_course | at 0 -5", "_course"]
+_halo = ["line 5 17 13 13 glow", "line 13 13 20 14 glow", "line 20 14 27 9 glow", "line 27 9 37 6 glow", "line 13 13 10 6 glow", "line 20 14 25 18 glow", "line 27 9 24 3 glow"]
+_roads = ["line 5 17 13 13 white", "line 13 13 20 14 white", "line 20 14 27 9 white", "line 27 9 37 6 white", "line 13 13 10 6 white", "line 20 14 25 18 white", "line 27 9 24 3 white"]
+_mark = ["rect 3 1 glow | at 0 1", "rect 1 3 glow | at 1 0", "rect 1 1 white | at 1 1"]
+lit_lines = ["wall_4", "_halo | fade 0.35 | each 2,1 2,3 1,2 3,2", "_roads | at 2 2", "_mark | each 6,18 11,7 26,19 25,4 38,7"]
+low_1 = ["wall_1 | at 0 16", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
+low_2 = ["wall_2 | at 0 11", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
+low_3 = ["wall_3 | at 0 6", "rect 1 1 ink | fade 0.004 | each 0,0 43,22"]
+
+[warm_stones]
+warm = "1 | ramp brownstone | mul 1.12 1.0 0.9"
+_flat = "1 | sub 3 3 12 9 | ramp brownstone | mul 0.86 0.84 0.86"
+bed_stones_sacked = ["_flat | each 0,8 16,8 32,8 48,8", "shape_under_sacking.shape | size 50 14 | at 6 0"]
+bed_stones_apart = "_flat | each 0,8 28,8 56,8 84,8"
+
+[ashed_stone]
+stone = "1 | dust ash 3 | speck ash 0.12"
+torn_pelt = "pegged_pelts._skin | clear 14 11 6 7 | clear 13 13 1 5 | clear 0 0 4 5 | rim hide0"
+
+[animal_prints]
+_deer = "rect 1 3 print | each 0,0 2,0"
+deer = "_deer | each 0,4 7,0 15,5 22,1 30,6 37,2 45,7"
+_wide = ["rect 4 3 print | at 1 3", "rect 1 1 print | each 0,1 2,0 4,0 6,1"]
+wide = ["_wide | each 0,8 13,0 27,9 40,1 54,10", "line 62 2 76 9 wooddark", "line 63 2 76 8 wood"]
+_ounce = ["rect 3 2 print | at 1 3", "rect 1 2 print | each 0,1 2,0 4,1"]
+ounce = "_ounce | each 0,5 6,0 15,5 21,0 30,6 36,1 45,6"
+
+
+[antlers]
+_side = "1 | sub 5 3 26 21 | swap any tallow"
+_front = "2 | sub 14 3 38 20 | swap any tallow"
+ground = "_side | size 26 15"
+wall = ["rect 11 6 wood | at 13 18", "rect 11 1 woodlight | at 13 18", "_front"]
+burnt_ring = ["oval 46 22 soot", "oval 34 14 print | at 6 4", "ground | at 10 2", "rect 4 1 rust | each 8,16 24,18 33,12"]
+
+[antler_with_fungus]
+_antler = "1 | sub 18 3 13 19 | swap any tallow"
+antler = ["_antler", "2 | sub 0 1 9 5 | ramp clay | at -3 12"]
+
+[road_marker]
+_stone = "1 | halve | ramp brownstone"
+marker = ["_stone | sub 0 2 16 18 | at 0 2", "rect 12 3 stone | at 2 0", "rect 12 1 ash | at 2 0", "rect 8 9 stone | at 4 4", "rect 1 3 ink | each 5,5 7,5 9,5", "line 5 7 9 5 ink", "rect 1 3 ink | each 6,9 9,9", "rect 2 1 ink | at 7 9"]
+
+[sorrel_patch]
+_leaf = "1 | size 8 7 | mul 0.75 0.7 0.8"
+patch = "_leaf | each 6,0 17,2 28,0 0,5 11,6 23,7 34,5 6,11 18,12 29,11"
+
+[doorstone]
+bare = "1 | trim | size 34 10 | ramp stone"
+
+[marks]
+scratched = ["line 0 0 3 6 white", "line 4 0 2 5 white", "line 7 1 11 5 white", "line 11 1 8 6 white"]
+chalked = ["line 0 5 5 0 white", "line 5 0 10 5 white", "rect 1 3 white | at 5 3", "ring 4 4 white | at 13 1"]
+tallied = ["rect 1 5 soot | each 0,0 2,0 4,0 6,0", "line -1 4 7 0 soot", "rect 1 5 soot | each 11,0 13,0"]
+stamped = ["ring 9 9 red", "rect 1 5 red | at 4 2", "rect 5 1 red | at 2 4"]
+strange = ["ring 5 5 soot", "line 2 4 2 9 soot", "line 9 0 7 4 soot", "line 7 4 11 8 soot", "rect 1 1 soot | each 10,4 14,1", "line 14 8 17 3 soot", "line 17 3 20 8 soot"]
+
+[rooted_ground]
+_clod = "rect 3 2 earth"
+rooted = ["oval 44 18 earth | fade 0.8", "oval 20 9 mud | at 8 4", "oval 14 6 mud | at 25 8", "rect 3 1 clay | each 6,3 15,2 27,5 35,9 12,13 24,14", "rect 2 1 mud | each 4,8 21,3 38,7 31,13 17,15", "rect 2 2 wooddark | each 2,-1 19,-1 41,3 44,12 9,17"]
+
+[long_fire]
+_sticks = "1 | sub 14 12 24 24 | swap any wood"
+_ember = "_sticks | ramp char"
+laid = "_sticks | sub 0 6 24 12 | row 3 19"
+burnt = "laid | ramp char | speck flame 0.06 2"
+hot_ash = ["oval 70 16 soot | at -4 0", "oval 62 11 ash | fade 0.5 | at 0 3", "burnt | at 0 2", "rect 2 1 ember1 | each 5,13 16,14 29,13 44,14 58,11 63,6"]
+_flame = "burning_stick.flame_still | sub 9 0 7 8 | trim"
+alight = ["oval 70 16 soot | at -4 6", "oval 62 11 ember1 | fade 0.6 | at 0 9", "burnt | at 0 8", "_flame | each 1,4 9,2 17,5 25,0 33,3 41,1 49,4 56,3", "_flame | each 5,8 21,9 37,7 53,9"]
+swept = ["oval 62 18 mud2 | fade 0.8", "oval 52 14 mud2 | fade 0.6 | at 5 2", "line 8 8 24 3 mud0", "line 14 13 34 6 mud0", "line 26 15 46 8 mud0", "line 38 15 54 9 mud0"]
+scorched = ["oval 76 20 soot | fade 0.45", "oval 66 15 soot | fade 0.8 | at 5 2", "oval 44 9 soot | at 16 5", "rect 2 1 ash | each 14,7 30,11 41,6 55,12 63,9"]
+
+[filter_bed]
+_trough = "1 | swap blue sacking"
+bed = ["_trough", "rect 1 1 stone | each 5,3 9,4 14,3 18,4 21,3", "rect 1 1 ash | each 7,4 12,3 16,3"]
+
+[burned_bones]
+ground = ["oval 70 22 soot | at -3 0", "oval 40 10 ink | at 8 6", "1 | at 0 3", "rect 1 1 ash | each 5,16 22,3 44,17 58,8 30,18"]
+scorched = ["oval 66 18 soot | fade 0.8", "oval 52 12 ink | at 7 3", "rect 1 1 ash | each 14,7 24,5 35,11 44,8 54,9"]
+
+[hair_wards]
+line = ["line 0 0 26 2 ink", "line 26 2 60 0 ink"]
+cord = ["line 0 0 10 2 ink", "line 10 2 22 0 ink", "line 22 0 30 3 ink", "line 0 1 10 3 bark", "line 10 3 22 1 bark", "line 22 1 30 4 bark"]
+tuft = ["line 0 0 5 6 ink", "line 3 0 5 6 bark", "line 6 0 5 6 ink", "line 9 1 5 6 bark", "rect 3 1 cord | at 4 6"]
+comb = ["rect 10 3 bone", "rect 1 4 bone | each 0,3 2,3 4,3 6,3 9,3", "rect 10 1 straw | at 0 2"]
+rope_hung = ["rect 2 22 bark | each 0,0 40,0", "line 1 2 20 8 cord", "line 20 8 41 2 cord", "line 1 3 20 9 wooddark", "line 20 9 41 3 wooddark", "line 8 6 8 16 cord", "line 9 6 9 16 wooddark", "rect 1 1 water | each 8,18 20,11 30,9"]
+
+[ore]
+_red = "1 | mul 0.95 0.72 0.72"
+small = "_red | sub 34 2 13 14"
+middle = "_red | sub 48 0 16 16"
+large = "middle | each 7,0 0,7 14,7"
+face = ["cellar._wall | sub 40 2 64 24 | ramp stone", "small | sub 0 0 13 11 | each 5,4 24,9 46,3", "middle | sub 0 0 16 13 | at 32 0"]
+home = ["large | mul 0.55 0.55 0.65", "small | sub 0 0 7 14 | mul 0.55 0.55 0.65 | at 8 -2"]
+
+[mud_footprints]
+prints = "1 | sub 0 4 48 20"
+
+[open_drain]
+_water = "1 | sub 0 0 72 9 | mul 1.2 1.3 1.4"
+drain = ["rect 72 15 earth", "rect 72 1 clay", "rect 72 2 mud | at 0 1", "_water | at 0 3", "rect 72 1 mud | at 0 12"]
+
+[peat]
+_turf = "1 | ramp earth"
+stack = "_turf | sub 19 3 31 21"
+tall_stack = "_turf | sub 50 0 16 28"
+bank = "2 | sub 16 56 32 24 | row 2 32 | ramp earth"
+
+[greens]
+row = "1 | sub 0 0 77 16"
+_tuft = "1 | sub 20 0 28 16 | trim"
+_water = ["warm_stream._far | row 2 32", "rect 64 10 water | at 0 7", "rect 64 1 mud | at 0 7", "rect 12 1 frost | fade 0.5 | each 8,12 40,14"]
+cress = ["_water", "_tuft | row 3 17 | at 3 -3", "_tuft | flip | row 3 17 | at 7 1"]
+sprouts = ["seed_cloth.cloth", "1 | sub 0 0 9 12 | trim | each 5,3 14,5"]
+_knees = "oval 3 3 mud | each 0,0 4,0"
+bare = ["_water", "oval 62 11 wooddark | at 1 0", "_knees | each 7,3 18,1 30,4 41,2 50,4 13,6 24,6 36,7 46,6"]
+_soil = ["oval 32 12 mud", "oval 28 9 wooddark | at 2 2"]
+small_green = ["_soil", "row | sub 0 0 14 8 | at 3 0", "row | sub 30 0 14 8 | at 16 1"]
+small_bare = ["_soil", "rect 1 1 mud | each 6,5 11,7 16,4 22,7 26,5"]
+small_white = "small_bare | dust frost 2 | speck frost 0.4"
+_cover = ["rect 20 7 hide2", "rect 20 1 hide3", "rect 1 7 hide3 | each 5,0 14,0"]
+trade = ["turned_beds._clods | trim | at 0 4", "rect 2 10 woodlight | at 1 0", "rect 1 4 ink | at 1 0"]
+trade_warm = ["oval 40 22 ember1 | fade 0.6", "trade | at 2 3"]
+small_green_covered = ["small_green", "_cover | at 6 2"]
+small_bare_covered = ["small_bare", "_cover | at 6 2"]
+small_white_covered = ["small_white", "_cover | at 6 2"]
+_cut = ["small_green", "rect 8 7 wooddark | at 22 3", "rect 1 2 green | each 23,6 26,7 28,5"]
+four = "_cut | each 0,0 36,0 0,16 36,16"
+_cut_covered = ["_cut", "_cover | at 6 2"]
+four_covered = "_cut_covered | each 0,0 36,0 0,16 36,16"
+_barley = ["_soil", "sown_beds._tall | trim | size 26 14 | at 3 -5"]
+barley_four = "_barley | each 0,0 36,0 0,20 36,20"
+_barley_covered = ["_barley", "_cover | at 6 2"]
+barley_covered = "_barley_covered | each 0,0 36,0 0,20 36,20"
+watch_bed = ["rect 66 26 bark", "rect 66 1 woodlight", "rect 60 20 wooddark | at 3 3", "row | sub 0 0 56 16 | at 5 2", "row | sub 18 0 56 16 | at 5 10"]
+
+[frost_things]
+_bucket = "2 | sub 0 0 18 17"
+_lizard = { rows = "...hhhhhh... ..hkkyykkh.. .hykkkkkkyh. .hwwkkkkwwh. .hwikkkkiwh. .hkkkkkkkkh. .hkyyyyyykh. hykh....hkyh hkkh....hkkh", h = "blackiron3", k = "blackiron0", y = "brass4", w = "white", i = "black" }
+bucket = ["_bucket", "_lizard | at 2 -5", "rect 1 1 frost | each 4,8 14,12 5,14 11,14"]
+jug = "3 | sub 0 0 16 13 | trim | ramp ice | rim frost 3"
+ring = ["ring 40 18 frost | speck ice2 0.3", "ring 36 15 frost | fade 0.5 | at 2 2"]
+shelf = ["flat_stone.stone | size 16 11 | ramp stone | at 0 5", "_lizard | at 6 2", "ground_meat.meat | at 22 10"]
+
+[frosted_post]
+post = ["1 | trim", "rect 4 1 frost", "rect 1 1 frost | each 0,1 3,1 0,2 3,3 1,5"]
+
+[causeways]
+_planks = "1 | sub 6 4 54 40"
+timber = "_planks | row 3 46"
+_paving = ["2 | row 3 32 | at 0 0", "rect 96 5 stone1 | at 0 16", "rect 96 1 stone0 | at 0 20", "rect 1 5 stone0 | row 6 16 | at 7 16"]
+stone = "_paving"
+two_heights = ["_paving | sub 0 0 48 21 | at 48 0", "rect 48 6 stone1 | at 48 21", "rect 48 1 stone0 | at 48 26", "_paving | sub 0 0 48 21 | at 0 6"]
+_bundle = "3 | sub 0 1 14 14"
+brush = ["_bundle | row 7 13", "rect 92 1 cord2 | at 0 8", "rect 92 1 cord0 | at 0 9"]
+_length = "_paving | sub 0 0 32 21"
+flats_1 = ["_length | row 1 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_2 = ["_length | row 2 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_3 = ["_length | row 3 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_4 = ["_length | row 4 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_5 = ["_length | row 5 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_6 = ["_length | row 6 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_7 = ["_length | row 7 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_8 = ["_length | row 8 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+turned = ["_length | row 1 33", "cut_stones.one | size 11 7 | at 10 7"]
+raced_one = "two_heights | sub 24 0 48 27"
+deep_1_stone = ["_length | at 0 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_1_fascines = ["brush | sub 0 0 32 16 | at 0 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_1_piles = ["timber | sub 0 0 32 40 | at 0 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_stone = ["_length | at 0 0", "_length | at 40 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_fascines = ["_length | at 0 0", "brush | sub 0 0 32 16 | at 40 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_piles = ["_length | at 0 0", "timber | sub 0 0 32 40 | at 40 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_stone = ["_length | at 0 0", "_length | at 40 0", "_length | at 80 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_fascines = ["_length | at 0 0", "_length | at 40 0", "brush | sub 0 0 32 16 | at 80 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_piles = ["_length | at 0 0", "_length | at 40 0", "timber | sub 0 0 32 40 | at 80 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+
+[pulled_stakes]
+_mud = "2 | sub 0 5 48 19"
+_stake = "1 | sub 14 0 6 16 | trim | turn"
+stakes = ["_mud", "_stake | each 3,2 20,8 32,3 9,13"]
+prints = "_mud"
+
+[worn_posts]
+_post = "1 | sub 24 0 7 16 | trim"
+_worn = ["_post | size 5 18", "rect 1 14 greywood3 | at 0 2", "rect 1 12 greywood2 | at 1 3"]
+_mud = ["oval 11 5 mud0", "oval 9 3 mud2 | at 1 1"]
+posts = ["_mud | each 0,14 15,11 31,15 45,12", "_worn | each 3,-1 18,-4 34,0 48,-3", "rect 7 1 mud2 | each 2,17 17,14 33,18 47,15"]
+_board = ["rect 20 11 wooddark", "rect 18 9 wood | at 1 1", "rect 18 1 woodlight | at 1 1", "rect 2 2 ink | each 9,4"]
+_stem = "_post | size 6 40"
+two_boards = ["_stem | at 13 0", "_board | at 6 2", "_board | at 6 15"]
+two_boards_lamp = ["oval 40 36 glow | fade 0.3 | at -4 -4", "two_boards"]
+
+[salt_pan]
+_ring = "1 | drop green+yellow"
+pan = ["_ring", "oval 40 28 white1 | at 4 5", "oval 38 25 white3 | at 5 7", "rect 3 1 white2 | each 12,12 24,16 31,11 17,22 28,25", "_ring | sub 0 0 48 5"]
+wide = "pan | trim | size 92 38"
+
+[stone_well]
+well = "1"
+
+[stone_steps]
+flight = ["rect 24 4 stone3", "rect 24 3 stone1 | at 0 4", "rect 28 4 stone3 | at -2 7", "rect 28 3 stone1 | at -2 11", "rect 32 4 stone3 | at -4 14", "rect 32 4 stone1 | at -4 18", "rect 32 1 stone0 | at -4 21", "rect 24 1 stone0 | at 0 6", "rect 28 1 stone0 | at -2 13", "rect 1 4 stone2 | each 8,0 17,7 4,14 20,14", "rect 4 1 stone2 | each 3,2 12,9 24,16"]
+
+[iron_lid]
+lid = "1"
+
+[fountains]
+_ring = "1 | drop green+yellow"
+dry = ["oval 40 30 stone1 | at 4 4", "oval 36 25 stone0 | at 6 8", "_ring"]
+full = ["oval 40 30 stone0 | at 4 4", "oval 38 26 water | at 5 7", "rect 8 1 frost | each 12,14 27,20 16,26", "_ring"]
+_plinth = ["rect 12 6 stone1", "rect 12 1 stone3", "rect 12 1 stone0 | at 0 5"]
+_heron = "2 | trim | ramp stone"
+heron = ["full", "_plinth | at 18 18", "_heron | at 15 -7"]
+ewer = ["full", "_plinth | at 18 18", "4 | sub 0 0 16 13 | ramp stone | at 16 6"]
+_boy = "5 | trim | sub 0 0 14 20 | ramp stone"
+boy = ["full", "_plinth | at 18 18", "_boy | at 18 0"]
+boy_dry = ["dry", "_plinth | at 18 18", "_boy | at 18 0"]
+heron_halves = ["dry", "_plinth | at 18 18", "_heron | sub 0 13 19 13 | at 15 6", "_heron | sub 0 0 19 13 | turn | at 44 28"]
+heron_side = "_heron | turn"
+_door = "stone_and_iron_doors.black | at 30 -26"
+fish_halves = ["_door", "dry", "_plinth | at 18 18", "fish_things._fish | sub 0 0 17 22 | at 15 1", "fish_things._fish | sub 17 0 17 22 | turn | at 46 30"]
+ewer_halves = ["_door", "dry", "_plinth | at 18 18", "4 | sub 0 0 8 13 | ramp stone | at 16 6", "4 | sub 8 0 8 13 | turn | ramp stone | at 46 34"]
+boy_halves = ["_door", "dry", "_plinth | at 18 18", "_boy | sub 0 10 14 10 | at 18 10", "_boy | sub 0 0 14 10 | turn | at 45 34"]

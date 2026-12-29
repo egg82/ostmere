@@ -1,0 +1,16 @@
+{"id": "damp_wood", "kind": "store", "when": "seen:t_first_wood", "source": "opening.toml stores damp_wood"}
+{"id": "dry_wood", "kind": "store", "when": "seen:t_wall", "source": "opening.toml stores dry_wood"}
+{"id": "stones", "kind": "store", "when": "seen:t_nail", "source": "opening.toml stores stones"}
+{"id": "nails", "kind": "store", "when": "seen:t_nail", "source": "opening.toml stores nails"}
+{"id": "flint", "kind": "store", "when": "seen:t_wall", "source": "opening.toml stores flint"}
+{"id": "roots", "kind": "store", "when": "seen:t_hungry", "source": "opening.toml stores roots"}
+{"id": "camp", "kind": "store", "when": "seen:t_wall", "source": "opening.toml stores camp"}
+{"id": "wire", "kind": "store", "when": "done:evening", "source": "days/week_one/day_one.toml stores wire"}
+{"id": "tinder_fungus", "kind": "store", "when": "done:evening", "source": "days/week_one/day_one.toml stores tinder_fungus"}
+{"id": "catch", "kind": "store", "when": "seen:t_snare_1", "source": "days/week_one/day_one.toml stores catch"}
+{"id": "smoked", "kind": "store", "when": "done:build_smoke_rack", "source": "days/week_one/day_one.toml stores smoked"}
+{"id": "wattle", "kind": "store", "when": "done:evening", "source": "days/week_one/day_one.toml stores wattle"}
+{"id": "scavenging", "kind": "skill", "when": "seen:t_nail", "source": "opening.toml skills scavenging"}
+{"id": "woodcutting", "kind": "skill", "when": "done:knap_edge", "source": "opening.toml skills woodcutting"}
+{"id": "foraging", "kind": "skill", "when": "seen:t_hungry", "source": "opening.toml skills foraging"}
+{"id": "cooking", "kind": "skill", "when": "done:build_smoke_rack", "source": "days/week_one/day_one.toml skills cooking"}

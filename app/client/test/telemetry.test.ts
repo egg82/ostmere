@@ -1,5 +1,5 @@
 // The leave beacon: one report per leave (a close fires visibilitychange then pagehide), carrying the last card actually tapped.
-import { initTelemetry, noteBegin, noteEnd, stepHeaders } from "../src/telemetry";
+import { initTelemetry, noteBegin, noteEnd, reportLeaves, stepHeaders } from "../src/telemetry";
 
 const handlers = new Map<string, Array<() => void>>();
 const on = (name: string, f: () => void): void => { handlers.set(name, [...(handlers.get(name) ?? []), f]); };
@@ -23,6 +23,10 @@ const settle = () => new Promise((r) => setTimeout(r, 5));
 
 initTelemetry();
 noteBegin();
+fire("pagehide");
+await settle();
+check(sent.length === 0, "a page that didn't ask to report its leaves sent one");
+reportLeaves();
 stepHeaders({ kind: "tap_card", card: "gather_wood" });
 stepHeaders({ kind: "tap_card", card: "scavenge" });
 stepHeaders({ kind: "switch_mix", mix_id: "m" });   // not a card: the last card stays

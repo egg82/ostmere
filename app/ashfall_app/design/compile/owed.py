@@ -1,0 +1,11 @@
+"""Fields the compile carries that nothing in the engine reads yet, by record type and field, with the item that will. It only gets
+shorter: whoever reads a field takes it off."""
+from collections.abc import Mapping
+
+from ..effects import Effect
+
+FIELDS: Mapping[tuple[type, str], str] = {(Effect, "shown_as"): "W1"}
+PASSED: Mapping[tuple[str, str], str] = {}
+"""The same for what a page's record passes through in `Screen.fields`, by kind and field: here a list by `when`."""
+COUNTED: Mapping[str, str] = {"game:short_party": "E5"}
+"""What a rate counts by a word the economy has no number for yet. The rates that wait for more than that are in economy/owners.py."""

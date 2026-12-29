@@ -83,6 +83,10 @@ class PgAccounts:
         due = found.has_progress and not found.has_words and found.created_at <= self._clock() - WORDS_DUE_AFTER
         return About(presentation=found.presentation, lessons=found.lessons, has_words=found.has_words, words_due=due)
 
+    def past_reminder_note(self, account_id: int) -> bool:
+        with unit.read(self._engine) as conn:
+            return rows.past_reminder_note(conn, account_id)
+
     def keep_presentation(self, account_id: int, sent: Json, cap: int) -> PresentationKept | None:
         with unit.begin(self._engine) as conn:
             found = rows.keep_presentation(conn, account_id, lambda stored: merge_presentation(stored, sent, cap))
@@ -131,7 +135,7 @@ class PgAccounts:
         return removed
 
     def keep_reminder(self, account_id: int, sub: Subscription,
-                      choice: reminder_rows.Choice | None) -> reminder_rows.Choice | None:
+                      choice: reminder_rows.Pick | None) -> reminder_rows.Choice | None:
         now = self._clock()
         with unit.begin(self._engine) as conn:
             if choice is None:

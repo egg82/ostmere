@@ -1,0 +1,287 @@
+"""Which mix runs, what its shares come to, and what an action does to the saved ones."""
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
+from fractions import Fraction
+
+from ...design.cards import Card
+from ...design.conditions import Atom, Fact, Facts
+from ...design.evaluate import first
+from ...design.ids import OPENING, PLAYER, CrewId, PersonId
+from ...engine.core.ids import CardId, MixId
+from ..limits.rooms import RULED
+from ..limits.rule_lines import full, lines
+from ..loads.laying import beside
+from ..loads.lying import by_load
+from ..settling.free import free
+from ..shares import NONE, WHOLE
+from ..stages import finished, under_way
+from ..state import (CardShare, CardState, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule,
+                     RuleKind, SeasonIs, TapRule)
+from ..stores import Town
+from .days import only, waits_of
+from .line_runs import can_begin
+
+type Shares = Mapping[CardId, Fraction]
+"""Parts of one's time. What they leave of the whole is idle."""
+
+
+@dataclass(frozen=True)
+class Runs:
+    mix: MixId | None
+    """What runs now: a rule's mix, or else the player's choice."""
+    passed: tuple[int, ...]
+    """The positions of the rules that hold and are passed over, because their mix or their line can't run."""
+    card: CardId | None = None
+    """The one card that has all of the hands in place of a mix: one that was tapped, or a line that a rule asks for."""
+    by: int | None = None
+    """The position of the rule that sets this, None where none does."""
+
+
+def runs(town: Town, who: PersonId | CrewId) -> Runs:
+    day = town.economy.days.get(who, Day(None))
+    passed = list[int]()
+    if (tap := in_hand(town, day)) is not None:
+        return Runs(None, (), tap)
+    for n, rule in enumerate(day.rules):
+        if isinstance(rule, TapRule):
+            if rule_holds(town, day, n) and (card := town.plan.catalogue.cards[rule.card]).standing and not by_load(card):
+                if town.facts.holds(town.plan.catalogue.cards[rule.card].when) and not retired(town, rule.card) and can_begin(town, rule.card):
+                    return Runs(None, tuple(passed), rule.card, n)
+                passed.append(n)
+        elif rule_holds(town, day, n):
+            if _can_run(town, rule.mix):
+                if isinstance(rule.when, Otherwise) and who == PLAYER and queued_mix(town):
+                    break
+                return Runs(rule.mix, tuple(passed), by=n)
+            passed.append(n)
+    head = queued_mix(town) if who == PLAYER else None
+    return Runs(head.mix if head else day.active, tuple(passed))
+
+
+def in_hand(town: Town, day: Day) -> CardId | None:
+    """The tapped card, while it can be worked. One that has the whole day stays in hand, though it couldn't begin now."""
+    tap = day.tap
+    held = tap is not None and (state := town.economy.cards.get(tap)) is not None and state.whole_day
+    return tap if tap is not None and (held or town.facts.holds(town.plan.catalogue.cards[tap].when)) else None
+
+
+def before_next(town: Town, day: Day) -> Day:
+    """The day as Next sees it: an entry goes after every rule with a condition and before an Otherwise rule (679)."""
+    end = next((n for n, rule in enumerate(day.rules)
+                if isinstance(rule, MixRule) and isinstance(rule.when, Otherwise) and _can_run(town, rule.mix)), len(day.rules))
+    return only(day, range(end))
+
+
+def controlling(town: Town) -> Queued | None:
+    """The entry of the queue whose card is tapped or line run next, or whose mix runs: the first that can start. No rate is asked, since
+    the rates come of it. What wants no hands is none of these: it starts beside whatever else goes on."""
+    return next((entry for entry in town.economy.orders.queue if not beside(town, entry) and not town.cant_start(town, entry)), None)
+
+
+def queued_mix(town: Town) -> QueuedMix | None:
+    """The queue's own mix, while no entry before it can start."""
+    head = controlling(town)
+    return head if isinstance(head, QueuedMix) else None
+
+
+def rule_holds(town: Town, day: Day, n: int) -> bool:
+    """Whether the rule at that position of the day holds now, whatever it runs and whether or not that can run."""
+    return not any(waiting(town, day, n))
+
+
+def waiting(town: Town, day: Day, n: int) -> tuple[bool, ...]:
+    """Of each thing that the rule at that position waits on, whether it doesn't hold now."""
+    return tuple(not _holds(when, on, town.facts) for when, on in zip(waits_of(day.rules[n]), (n in day.on, n in day.and_on)))
+
+
+def _holds(when: RuleKind, on: bool, facts: Facts) -> bool:
+    match when:
+        case OnStore():
+            return on
+        case SeasonIs(season):
+            return facts.value((Fact.STATE, "season")) == season
+        case NeedIs(state):
+            return facts.holds(Atom(Fact.STATE, state))
+        case Otherwise():
+            return True
+
+
+def retired_in(town: Town, mix: MixId) -> tuple[CardId, ...]:
+    """The cards in it whose place another took by what the player did: the mix stops, and runs again once it is saved without them (SC43).
+    One that only waits, or whose store ran out, or that is finished, stops nothing."""
+    return tuple(card for card in saved_shares(town, mix) if _stops(town, card))
+
+
+def _stops(town: Town, card: CardId) -> bool:
+    return retired(town, card) and not ran_out(town, card) and share_to(town, card) is not None
+
+
+def ran_out(town: Town, card: CardId) -> bool:
+    """It has used up what it lived on, and is gone for good."""
+    work = town.plan.catalogue.cards[card].standing
+    return work is not None and work.out_of is not None and retired(town, card)
+
+
+def _can_run(town: Town, mix: MixId) -> bool:
+    """A rule's mix runs: it hasn't stopped, and one of them has something to do. One that has been emptied runs too, and the
+    day is idle under it (802)."""
+    shares = shares_of(town, mix)
+    return not retired_in(town, mix) and (not shares or any(_to_do(town, card) for card in shares))
+
+
+def _to_do(town: Town, card: CardId) -> bool:
+    """One that only waits for its store still counts."""
+    job = town.plan.catalogue.cards[card]
+    return town.facts.holds(job.when) and not finished(town.economy.cards.get(card, CardState()), job)
+
+
+def retired(town: Town, card: CardId) -> bool:
+    if card in town.plan.catalogue.heirs:
+        return town.facts.holds(town.plan.catalogue.heirs[card][0])
+    work = town.plan.catalogue.cards[card].standing
+    return work is not None and work.retired_by is not None and town.facts.holds(work.retired_by)
+
+
+def share_to(town: Town, card: CardId) -> CardId | None:
+    """The card that takes the place of one that is retired, None where none does."""
+    if card in town.plan.catalogue.heirs:
+        return town.plan.catalogue.heirs[card][1]
+    work = town.plan.catalogue.cards[card].standing
+    return first(work.share_to, town.facts.holds) if work else None
+
+
+def places_taken(town: Town) -> Mapping[CardId, tuple[CardId, ...]]:
+    """Of each card that took another's place: all whose place it has, through others too (SC24)."""
+    to = {old: new for old in town.plan.catalogue.can_give_way if retired(town, old) and (new := share_to(town, old))}
+    out = dict[CardId, tuple[CardId, ...]]()
+    for old in to:
+        at, passed = old, {old}
+        while (at := to.get(at, at)) not in passed:
+            passed.add(at)
+            out[at] = (*out.get(at, ()), old)
+    return out
+
+
+def shares_of(town: Town, mix: MixId | None) -> Shares:
+    """Each card's in a mix that can run, and nothing in one that has stopped."""
+    return {} if mix is not None and retired_in(town, mix) else saved_shares(town, mix)
+
+
+def saved_shares(town: Town, mix: MixId | None) -> Shares:
+    """Each card's, with those of the mixes inside it scaled by their own. A mix inside itself adds nothing."""
+    out: dict[CardId, Fraction] = {}
+    for card, share in parts_in({m.id: m.parts for m in town.economy.mixes}, mix, WHOLE, ()):
+        at = goes_by(town, card)
+        out[at] = out.get(at, NONE) + share
+    return out
+
+
+def goes_by(town: Town, card: CardId) -> CardId:
+    """The card that a part of a mix is now: another only where the story gave its place away."""
+    return share_to(town, card) or card if card in town.plan.catalogue.told_over and retired(town, card) else card
+
+
+def shares_now(town: Town, who: PersonId | CrewId) -> Shares:
+    """What they do with their time by their own tap, rules and mix."""
+    now = runs(town, who)
+    return {now.card: WHOLE} if now.card is not None else shares_of(town, now.mix)
+
+
+def parts_in(mixes: Mapping[MixId, tuple[CardShare | MixShare, ...]], mix: MixId | None, of: Fraction,
+             inside: tuple[MixId, ...]) -> list[tuple[CardId, Fraction]]:
+    if mix is None or mix in inside:
+        return []
+    out = list[tuple[CardId, Fraction]]()
+    for part in mixes.get(mix, ()):
+        share = of * Fraction(part.share_bp, 10_000)
+        out += [(part.card, share)] if isinstance(part, CardShare) else parts_in(mixes, part.mix, share, (*inside, mix))
+    return out
+
+
+def has_share(town: Town, who: PersonId | CrewId, card: CardId) -> bool:
+    return shares_now(town, who).get(card, NONE) > 0
+
+
+def idle_by_choice(town: Town, who: PersonId, crew: CrewId | None) -> bool:
+    """The mix that is on their day has nothing in it (789), or they have no share of their own and their crew's has: idle time,
+    which no other job takes."""
+    def emptied(whose: PersonId | CrewId) -> bool:
+        mix = runs(town, whose).mix
+        return mix is not None and not saved_shares(town, mix)
+
+    return emptied(who) or crew is not None and not shares_now(town, who) and emptied(crew)
+
+
+def set_by_player(town: Town, whose: PersonId | CrewId) -> bool:
+    """The mix that is on for them is one that the player set (EN81): their rule's, or the day's own unless the story gave it. It does only
+    what is in it."""
+    now, day = runs(town, whose), town.economy.days.get(whose, Day(None))
+    return now.mix is not None and not (day.given and now.by is None)
+
+
+def keeps_to_mix(town: Town, who: PersonId, crew: CrewId | None) -> bool:
+    """The mix on their day, or on their crew's, is the player's: nothing outside it takes their time."""
+    return any(whose and set_by_player(town, whose) for whose in (who, crew))
+
+
+def order_now(town: Town) -> tuple[Card, ...]:
+    """Which card pays first where two want one store: the one higher in the player's running mix (ruling 336). Those that aren't in it
+    come after, in the order of the story."""
+    place = {card: n for n, card in enumerate(shares_now(town, PLAYER))}
+    return tuple(sorted(town.plan.jobs, key=lambda card: place.get(card.id, len(place))))
+
+
+def latched(town: Town) -> Mapping[PersonId | CrewId, Day]:
+    """Each day with the rules on that a store's level has set off and not yet let go, and with the tap whose bar is
+    still filling, or whose line a rule or an entry of the queue still runs."""
+    economy = town.economy
+    runs_out = {entry.card for entry in economy.orders.queue if isinstance(entry, QueuedRun)}
+    return {who: replace(day, tap=day.tap if day.tap is not None and (day.tap in runs_out or day.tap in day.bars or day.tap in economy.cards and under_way(economy.cards[day.tap])) else None,
+                         on=tuple(n for n, rule in enumerate(day.rules) if _on(town, rule, rule.when, n in day.on)),
+                         and_on=tuple(n for n, rule in enumerate(day.rules) if _on(town, rule, rule.and_when, n in day.and_on)))
+            for who, day in economy.days.items()}
+
+
+def ruled(town: Town) -> dict[str, int]:
+    """The tally of the line that a rule has the player's hands on, if one does: 1 once they have put something in, and 0 until then. The
+    opening's are tapped, and `Day.tap` has them."""
+    if not any(isinstance(rule, TapRule) for rule in town.economy.days.get(PLAYER, Day(None)).rules):
+        return {}
+    now = runs(town, PLAYER)
+    late = now.by is not None and now.card is not None and town.plan.catalogue.cards[now.card].stretch != OPENING
+    return {(name := f"{RULED}{now.card}"): town.economy.tallies.get(name, 0)} if late else {}
+
+
+def _on(town: Town, rule: Rule, when: RuleKind | None, was: bool) -> bool:
+    if not isinstance(when, OnStore):
+        return False
+    if not when.over and full(town, when.store):
+        return False
+    there, line = free(town, when.store), lines(town, rule, when)[was]
+    return there > line if when.over else there < line
+
+
+def in_use(economy: Economy) -> set[MixId | None]:
+    """What a day has as its mix, a rule runs or Next holds."""
+    return ({day.active for day in economy.days.values()} | {entry.mix for entry in economy.orders.queue if isinstance(entry, QueuedMix)}
+            | {rule.mix for day in economy.days.values() for rule in day.rules if isinstance(rule, MixRule)})
+
+
+def spare(economy: Economy, mix: MixId) -> bool:
+    """It has nothing in it, and no day, rule, entry of Next or other mix names it: the game may delete it (803). One with a job never is."""
+    named = in_use(economy) | {part.mix for m in economy.mixes for part in m.parts if isinstance(part, MixShare)}
+    return mix not in named and any(m.id == mix and not m.parts for m in economy.mixes)
+
+
+def delete_mix(economy: Economy, mix: MixId) -> Economy:
+    """The rules that run it and its entries in the queue go with it, and it leaves every mix that holds it, whose share of it is then idle."""
+    mixes = tuple(replace(m, parts=tuple(p for p in m.parts if not (isinstance(p, MixShare) and p.mix == mix)))
+                  for m in economy.mixes if m.id != mix)
+    queue = tuple(entry for entry in economy.orders.queue if not (isinstance(entry, QueuedMix) and entry.mix == mix))
+    return replace(economy, mixes=mixes, orders=replace(economy.orders, queue=queue), days={who: after for who, day in economy.days.items()
+                                                                            if (after := _without(day, mix)) != Day(None) or day.own is None})
+
+
+def _without(day: Day, mix: MixId) -> Day:
+    kept = [i for i, rule in enumerate(day.rules) if isinstance(rule, TapRule) or rule.mix != mix]
+    return replace(only(day, kept), active=None if day.active == mix else day.active, own=None if day.own == mix else day.own)

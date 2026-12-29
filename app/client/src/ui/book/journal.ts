@@ -15,7 +15,7 @@ import { reportError } from "../../telemetry";
 import type { BookPage } from "./book";
 import { el, tapFeedback } from "../dom";
 import { JournalNav } from "./journalnav";
-import { PageMarks } from "./pagemarks";
+import { PageMarks } from "../../marks/layer";
 import type { PartContext } from "../part";
 
 const SKETCHES = "/assets/journal/";
@@ -35,7 +35,10 @@ export class Journal implements BookPage {
   private readonly numbers = el("div", "journal-numbers");
   private readonly spread = el("div", "journal-spread");
   private readonly left = el("div", "journal-page journal-left");
-  private readonly pageMarks = new PageMarks(this.spread);
+  private readonly pageMarks = new PageMarks(this.spread, {
+    words: ".journal-words",
+    blocks: ".journal-day, .journal-sketch, .journal-note-sketch, .journal-numbers:not([hidden])",
+  });
   private readonly nav: JournalNav;
   private view: View | null = null;
   /** Every written day served so far, oldest first. */

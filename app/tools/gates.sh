@@ -21,7 +21,6 @@ PYTEST_GATES=(
   app/tests/rules/checks/test_pool_checks.py
   app/tests/gates/test_boundaries.py
   app/tests/gates/test_doc_citations.py
-  app/tests/tools/test_saves_plan.py
   app/tests/engine/core/test_design_index.py
   app/tests/gates/test_decision_citations.py
   app/tests/gates/test_canon_ids.py
@@ -35,6 +34,7 @@ PYTEST_GATES=(
   app/tests/scene/test_scene_day.py
   app/tests/scene/test_scene_player_away.py
   app/tests/scene/test_scene_lodging.py
+  app/tests/scene/pieces/test_pieces_build.py
   app/tests/tools/test_ci_budget.py
 )
 CLIENT_GATES=(

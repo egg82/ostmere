@@ -1,6 +1,7 @@
 // A looping bed over the player's context: silent until `setLevel`, and begun only once its buffer is decoded.
 import type { Loop } from "./locator";
 import type { ContextLike, GainLike } from "./player";
+import { ramper } from "./ramp";
 import type { BedName, Slot } from "./slots";
 
 export interface LoopHost {
@@ -13,15 +14,11 @@ export interface LoopHost {
 function makeLoop(host: LoopHost, slot: Slot, name: BedName): { loop: Loop; attach: () => void } {
   let want = { level: 0, ms: 0 };
   let node: GainLike | null = null;
+  const ramp = ramper(0);
   const apply = () => {
     const ctx = host.context();
     if (!node || !ctx) return;
-    const g = node.gain;
-    const t = ctx.currentTime;
-    const from = g.value;
-    g.cancelScheduledValues(t);
-    g.setValueAtTime(from, t);
-    g.linearRampToValueAtTime(want.level * slot.gain, t + want.ms / 1000);
+    ramp(node.gain, want.level * slot.gain, ctx.currentTime, want.ms / 1000);
   };
   const attach = () => {
     try {

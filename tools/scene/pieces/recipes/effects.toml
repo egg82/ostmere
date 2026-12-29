@@ -1,0 +1,76 @@
+# Effects cut from the packs; the drawn ones are in forms/effects.py.
+
+[black_ash]
+_low = "1 | ramp char | mul 0.72 0.76 0.9"
+_tall = "2 | ramp char | mul 0.72 0.76 0.9"
+_small = "_tall | sub 4 0 17 9 | rim char0"
+hearth_mouth = "_low | speck ember1 0.03 2"
+heap = ["_low | sub 3 0 21 9 | at 6 0", "_low | flip | at 0 4", "_low | sub 0 3 24 10 | at 14 7 | speck char2 0.05"]
+drift = ["_small | at 24 1", "_low", "_low | flip | sub 0 5 27 8 | at 18 7"]
+against_wall = ["_small | sub 0 0 17 7 | each 20,0 62,1", "_low | sub 0 0 27 7", "_low | flip | sub 0 2 27 5 | at 33 2", "_low | sub 0 1 27 6 | at 64 1"]
+_round = "bedrolls.bedroll | size 18 12"
+sick_fire = ["_round | each 0,4 40,4 5,26 35,26", "_round | each 20,-4", "hearth_mouth | at 15 10"]
+sick_fire_night = ["oval 58 30 ember1 | fade 0.35 | at 0 4", "sick_fire"]
+_grey = "drift | ramp ash"
+ash_falling = ["_grey | at 8 34", "rect 2 1 ash | each 3,4 19,11 37,2 55,14 10,22 46,27 29,19 60,36 2,39", "rect 1 1 pale | each 12,3 28,8 50,5 6,15 41,17 62,22 22,29 35,33 14,35 52,41"]
+ash_falling_night = "ash_falling | mul 0.6 0.6 0.64"
+
+[crows]
+_own = "1 | sub 3 16 13 12 | swap light soot | clear 7 1 6 4 | clear 8 5 5 1"
+_bird = ["_own | sub 0 0 13 10 | swap any crow", "_own | sub 0 10 13 2 | ramp soot | at 0 10", "rect 1 4 crow0 | at 7 1", "rect 1 1 ash2 | at 5 2"]
+shut = ["_bird", "rect 3 1 blackiron2 | at 8 2", "rect 3 1 crow0 | at 8 3"]
+open = ["_bird", "line 8 2 10 1 blackiron2", "rect 1 1 red1 | at 8 3", "rect 2 1 crow0 | at 8 4"]
+row = ["shut | each 0,0 10,0 33,0", "open | each 21,0 45,0 56,0"]
+# Along a wall the bird is 7 wide at 1x, so that wall shows between every two of them.
+_wee = { rows = "...oo.. ..oeobb ..ooo.. .owwo.. .owwoo. owwoo.. oo.l...", o = "crow0", w = "crow3", e = "ash2", b = "blackiron1", l = "crow1" }
+_wee_open = { rows = "...oo.b ..oeob. ..oo.rb .owwo.b .owwoo. owwoo.. oo.l...", o = "crow0", w = "crow3", e = "ash2", b = "blackiron1", r = "red1", l = "crow1" }
+# Nothing, 34 under a bird's feet: the row stands on the foot of its wall and is drawn with it, up on its top.
+_up = "rect 93 1 ink | clear 0 0 93 1 | at 0 45"
+ten = ["_wee | each 3,5 12,5 30,5 57,5 75,5", "_wee_open | each 21,5 39,5 48,5 66,5 84,5", "_up"]
+nine = ["_wee | each 3,5 12,5 30,5 57,5 75,5", "_wee_open | each 39,5 48,5 66,5 84,5", "_up"]
+
+[burning_stick]
+_stick = "1 | sub 0 5 11 11 | swap any wood"
+unlit = "_stick"
+flame_1 = ["_stick | at 0 6", "_flame_1 | at 9 0"]
+flame_2 = ["_stick | at 0 6", "_flame_2 | at 9 0"]
+flame_3 = ["_stick | at 0 6", "_flame_3 | at 9 0"]
+flame_4 = ["_stick | at 0 6", "_flame_4 | at 9 0"]
+flame_5 = ["_stick | at 0 6", "_flame_5 | at 9 0"]
+flame_6 = ["_stick | at 0 6", "_flame_6 | at 9 0"]
+flame_7 = ["_stick | at 0 6", "_flame_7 | at 9 0"]
+flame_8 = ["_stick | at 0 6", "_flame_8 | at 9 0"]
+flame_still = ["_stick | at 0 6", "_flame_still | at 9 0"]
+
+[row_from_behind]
+# Each narrows at the neck, so that at this size a flat shape still reads as somebody standing.
+_tall = { rows = "....ooo.... ...ooooo... ...ooooo... ...ooooo... ....ooo.... ..ooooooo.. .ooooooooo. .ooooooooo. .ooooooooo. .ooooooooo. ..ooooooo.. ..ooooooo.. ..ooooooo.. ..ooooooo..", o = "iron1" }
+_broad = { rows = ".....ooo..... ....ooooo.... ....ooooo.... ....ooooo.... .....ooo..... ..ooooooooo.. .ooooooooooo. .ooooooooooo. .ooooooooooo. .ooooooooooo. ..ooooooooo.. ..ooooooooo.. ..ooooooooo..", o = "iron1" }
+_small = { rows = "...oo... ..oooo.. ..oooo.. ...oo... ..oooo.. .oooooo. .oooooo. ..oooo.. ..oooo..", o = "iron1" }
+row = ["_tall | at 0 1", "_broad | at 13 2", "_small | at 28 6", "_tall | flip | at 37 1", "_tall | at 52 1", "_broad | flip | at 64 2", "_small | at 80 6", "_small | flip | at 90 6", "_tall | at 99 1", "_broad | at 114 2"]
+
+[thin_smoke]
+leaning = "thin_still | lean 14"
+leaning_red = ["leaning", "oval 8 6 red | fade 0.8 | at 2 47", "oval 4 3 glow | fade 0.7 | at 4 49"]
+clamp = ["charcoal_clamp.clamp | size 26 16 | at 0 40", "thin_still | size 12 44 | at 7 0"]
+clamp_night = ["clamp", "rect 16 2 red | at 5 53", "rect 6 1 flame | at 10 53"]
+small_light = ["ring 7 7 ember1 | fade 0.6 | at 3 46", "rect 3 3 flame | at 5 48", "rect 1 1 glow | at 6 49"]
+
+[steam]
+over_wet = ["oval 72 16 soot | fade 0.55", "oval 58 11 mud | speck soot 0.4 | at 7 3", "column_still | sub 0 24 16 56 | each 14,-48 34,-42 52,-50"]
+_mound = ["turned_beds._clods | trim | sub 0 0 22 18 | at 0 9", "column_still | sub 0 48 16 32 | size 6 11 | at 8 0"]
+warm_1 = ["_mound", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
+warm_2 = ["_mound | each 0,0 24,0", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
+warm_3 = ["_mound | each 0,0 24,0 48,0", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
+warm_4 = ["_mound | each 0,0 24,0 48,0 12,14", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
+warm_5 = ["_mound | each 0,0 24,0 48,0 12,14 36,14", "rect 1 1 ink | fade 0.004 | each 0,0 69,40"]
+
+[fog_layers]
+_low = "thin_still | sub 0 24 96 16"
+knee_sun = ["_low | at 0 8", "oval 16 10 white | fade 0.5 | at 68 0", "oval 8 6 white | at 72 2"]
+knee_night = "_low | at 0 8"
+
+[wet_wood]
+film = { today = "pieces.forms.effects.wet_rail bare" }
+film_drying = { today = "pieces.forms.effects.wet_rail drying" }
+film_short = { today = "pieces.forms.effects.wet_short_wall" }

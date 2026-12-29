@@ -8,7 +8,7 @@ KNOWN GAPS, "READY solves only StoreValue and SkillLevel").
    requires turns true, whichever kind that is and whatever turned it: a trigger, a capped card's completion in the
    mix, an uncapped card's count, a lane tap's landing. The gap the engine/design/ entry names is a discrete subject turning
    true at an instant that does not evaluate; every outcome lands at one that does (a COMPLETION, a TAP_DONE, a
-   TRIGGER), and CardCount is solved off the work segment, so READY sees it. Planted mutants: tests/dayone/MUTANTS.txt."""
+   TRIGGER), and CardCount is solved off the work segment, so READY sees it."""
 import pytest
 
 from ashfall_app.engine import (

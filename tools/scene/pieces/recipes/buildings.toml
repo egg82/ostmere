@@ -1,0 +1,184 @@
+[steep_roofs]
+_gable = "2 | sub 0 0 111 96 | clear 96 0 15 17"
+_thatched = "_gable | swap grey+blue+green thatch"
+_plank = "2 | sub 40 78 32 16"
+_wall = "_plank | row 4 32 | sub 0 0 103 16 | each 0,0 0,14"
+_door = "1 | sub 92 48 24 30"
+_house = ["_wall | at 4 90", "_door | at 44 90", "1 | sub 2 80 10 28 | each 2,92 99,92"]
+# Where the hall stands the roof is 12 rows lower than it is drawn, to keep its ridge in the town picture: whole rows of
+# shingles out of the slope, and under the frame a flatter pair of rafters.
+_cut_thatch = ["_thatched | sub 0 0 111 42 | at 0 12", "_thatched | sub 0 54 111 42 | at 0 54"]
+camp_whole = ["_house", "_cut_thatch"]
+plank_whole = ["_house", "_gable | swap grey+blue+green greywood"]
+_pole = "1 | sub 52 10 6 68"
+posts = ["_pole | at 52 0", "_pole | each 4,52 100,52", "_pole | at 52 52"]
+_log = "_pole | turn | sub 4 0 53 6"
+_beam = "_log | row 2 50"
+_rafters = ["_log | slope -53 | at 3 -1", "_log | slope 53 | at 54 -1"]
+frame = ["_rafters", "posts", "_log | sub 0 0 45 6 | each 9,56 57,56", "_beam | at 4 92"]
+walls = ["frame", "_house"]
+_cut_rafters = ["_log | slope -40 | at 3 12", "_log | slope 40 | at 54 12"]
+_cut_posts = ["_pole | sub 0 0 6 30 | at 52 12", "_pole | sub 0 42 6 26 | at 52 42", "_pole | each 4,52 100,52", "_pole | at 52 52"]
+_cut_frame = ["_cut_rafters", "_cut_posts", "_log | sub 0 0 45 6 | each 9,56 57,56", "_beam | at 4 92"]
+_cut_walls = ["_cut_frame", "_house"]
+half_thatch = ["_cut_walls", "_cut_thatch | sub 0 0 56 96"]
+half_plank = ["walls", "_gable | swap grey+blue+green greywood | sub 0 0 56 96"]
+_low_top = ["1 | sub 2 14 22 16 | at 0 55", "1 | sub 8 14 34 16 | row 2 34 | at 22 55", "1 | sub 24 14 22 16 | at 89 55"]
+_low_eave = ["1 | sub 2 54 22 25 | at 0 71", "1 | sub 8 54 34 25 | row 2 34 | at 22 71", "1 | sub 24 54 22 25 | at 89 71"]
+_low_roof = ["_low_top", "_low_eave"]
+low_whole = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.74 0.62"]
+under_earth = "clay_heap.heap"
+loft_timber = ["pole_bridge.planks", "roof_props.prop | turn | ramp wetwood | each 2,-7 6,-3"]
+hall_posts = ["_cut_posts", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
+hall_frame = ["_cut_frame", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
+hall_walls = ["_cut_walls", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
+hall_half_thatch = ["half_thatch", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
+hall_low = ["low_whole", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
+thatch_walls = ["_cut_walls", "rect 1 1 ink | fade 0.004 | each 0,12 108,119"]
+
+[cellar]
+_earth = "1 | sub 48 40 32 24 | ramp earth"
+_wall = "1 | sub 0 146 128 26 | ramp earth"
+_lid = ["rect 18 9 stone0 | at 0 1", "rect 16 11 stone0 | at 1 0", "rect 16 7 stone1 | at 1 1", "rect 15 6 stonedark | at 1 1", "rect 13 1 stone2 | at 2 1", "rect 1 4 stone2 | at 1 2", "line 10 2 8 7 stone0"]
+_pole = "2"
+slab = ["_steps_left | ramp stone | mul 0.8 0.82 0.88", "_steps_right | ramp stone | mul 0.8 0.82 0.88 | at 15 0",
+        "rect 6 1 stonedark | fade 0.45 | at 12 15", "rect 8 1 stonedark | fade 0.7 | at 11 17", "rect 8 1 stonedark | at 11 19", "rect 9 1 stone | fade 0.8 | at 11 22"]
+slab_pole = ["slab", "_lid | at 24 15", "_pole | turn | mul 0.72 0.72 0.74 | at 21 13"]
+_scores = ["rect 1 5 ink | each 3,4 5,4 7,4 9,4", "line 2 8 10 4 ink", "rect 1 5 ink | each 14,4 16,4 18,4 20,4", "line 13 8 21 4 ink", "rect 1 5 ink | each 25,4 27,4 29,4 31,4", "ring 5 5 ink | at 34 4"]
+board = ["_plank | ramp wood", "_scores | at 2 1"]
+stool = "_seat | clear 0 10 4 1"
+room = ["board", "stool | at 49 22"]
+
+[hall_inside]
+_boards = "_floor"
+table = "_long | mul 0.68 0.68 0.72"
+bench = "_low | mul 0.68 0.68 0.72"
+bench_tilted = "bench | slope 2"
+hearth = "2 | halve | sub 0 30 43 28 | mul 0.8 0.74 0.74"
+pegs = ["rect 60 1 wooddark", "rect 1 2 woodlight | row 6 11 | at 2 0", "pegged_pelts._hide | row 2 22 | at 4 3", "pegged_pelts._hide | ramp bear | at 45 3"]
+_pegs = ["rect 50 1 wooddark", "rect 1 2 woodlight | row 5 11 | at 2 0", "pegged_pelts._hide | at 4 3", "pegged_pelts._hide | ramp bear | at 28 3"]
+hall = ["_boards | at 0 26", "_wall", "hearth | at 59 12", "_pegs | each 5,5 106,5", "bench | row 2 51 | at 29 54", "table | at 32 67", "bench | row 2 51 | at 29 96"]
+
+[stake_rings]
+_stake = "1 | sub 2 0 4 12"
+_back = "_stake | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8"
+_front = "_stake | each 3,13 9,16 16,17 23,16 30,13"
+ring = ["_back", "_front"]
+ring_sack = ["_back", "2 | at 12 -1", "_front"]
+_pales = ["3 | sub 13 0 47 26", "3 | sub 13 54 47 12 | at 0 26"]
+wall_1 = "_pales | sub 0 0 16 38"
+wall_2 = "_pales"
+wall_3 = "_pales | row 2 46"
+_dome = "4 | sub 4 0 88 55 | clear 0 0 3 24 | clear 81 0 7 24"
+roof = "_dome"
+store = ["wall_3 | sub 2 8 72 30 | at 8 44", "4 | sub 21 55 18 29 | at 35 45", "_dome"]
+holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23,16 30,13"
+_side = "wall_1 | each 0,10 0,34"
+_run = "wall_3 | row 2 56"
+stockade_side = ["_run", "rect 1 1 ink | fade 0.004 | each 0,0 218,37"]
+stockade_round = ["_run", "_run | at 70 0", "_side | each 0,14 203,14", "wall_2 | at 0 72", "wall_2 | at 102 72", "wall_2 | at 149 72", "wall_2 | at 172 72", "wall_gate.shut | trim | size 55 36 | at 47 72"]
+rising_1 = ["wall_1", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
+rising_2 = ["wall_2", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
+staked = ["holes | at 0 9", "rect 1 1 ink | fade 0.004 | each 0,1 39,28"]
+raised_roof = ["roof", "rect 1 1 ink | fade 0.004 | each 0,0 86,73"]
+
+[charcoal_clamp]
+clamp = "1 | sub 0 0 80 44 | size 40 24 | ramp mud"
+opened = ["clamp", "oval 12 8 ink | at 14 15", "rect 2 1 flame | each 17,20 21,19"]
+burnt = "clamp | ramp char | clear 22 0 18 4 | clear 24 4 16 3 | clear 25 7 15 3 | clear 27 10 13 2 | clear 28 12 12 3 | clear 31 15 9 2 | clear 34 17 6 2"
+frosted = "clamp | ramp char | dust frost 6 | speck frost 0.04"
+
+[roofless_hall]
+_back = "1 | sub 0 0 126 30"
+_front = "1 | sub 0 64 126 28 | clear 30 0 36 28"
+_planks = "1 | sub 1 64 30 28"
+_beam = "ruin_beams._beam"
+hall = ["hall_inside._boards | sub 0 0 120 44 | at 3 28", "_back", "_beam | turn | sub 0 0 6 33 | size 6 50 | each 24,18 58,18 104,18", "_front | at 0 66", "_planks | at 31 66", "_planks | sub 0 0 12 28 | at 60 66"]
+
+[larder_doors]
+wide_gate = ["wall_gate.shut | trim | size 56 44", "rect 5 44 woodlight | at 51 0", "rect 1 44 wood1 | at 51 0"]
+latched = "1"
+_plain = "1 | swap grey+blue+green wood"
+barred = ["_plain", "rect 30 4 wood | at -1 12", "rect 30 1 woodlight | at -1 12", "rect 30 1 bark | at -1 16", "rect 2 6 stonedark | each 2,11 24,11"]
+warded = ["1", "line 0 31 27 31 ink"]
+burned = ["rect 24 26 ink | at 2 2", "1 | ramp char | clear 9 4 5 17 | clear 18 13 5 13 | speck stonedark 0.05"]
+half_rebuilt = "2 | sub 13 10 26 16"
+cellar_open = ["latched", "rect 18 24 ink | at 5 3", "rect 5 24 wooddark | at 1 3"]
+_boards = ["rect 66 36 wood0", "rect 66 1 wood2", "rect 1 36 wood1 | grid 8 1 8 1 | at 6 0"]
+_shelf = ["rect 18 2 woodlight | at 40 14", "oval 7 6 linen | at 45 9", "rect 7 3 wood0 | at 45 12", "rect 3 2 green | at 47 7"]
+end_bay_open = ["_boards", "cellar_open | at 6 6", "_shelf"]
+end_bay_shut = ["_boards", "latched | at 6 6", "_shelf"]
+
+[small_huts]
+_roof = "1 | sub 0 0 92 54 | clear 0 0 8 24 | clear 85 0 7 24 | clear 0 47 92 7"
+_right = "1 | sub 38 55 31 29"
+_door = "1 | sub 21 55 18 29"
+_left = "_right | flip"
+_straw = "_roof | sub 0 0 92 47"
+_wide = ["_left | sub 0 0 24 29", "_door | at 24 0", "_right | sub 7 0 24 29 | at 42 0"]
+larger = ["_wide | at 7 27", "_straw | size 80 36"]
+fresh = ["_wide | at 7 27", "_straw | size 80 36 | mul 1.12 1.1 0.95"]
+lane = ["_wide | sub 3 0 60 29 | at 5 25", "_straw | size 70 33"]
+_long_wall = ["_left", "_right | sub 0 0 16 27 | row 2 16 | at 31 0", "_door | at 63 0", "_right | sub 0 0 16 27 | row 4 16 | at 81 0", "_right | at 145 0"]
+_long_roof = ["_straw | sub 0 0 45 47", "_straw | sub 36 0 20 47 | row 5 20 | at 45 0", "_straw | sub 47 0 45 47 | at 143 0"]
+long = ["_long_wall | at 6 45", "_long_roof"]
+long_cut = ["rect 172 26 wood0 | at 8 22", "rect 172 1 wood1 | grid 1 5 1 5 | at 8 24", "_long_wall | sub 0 0 176 16 | at 6 8", "_long_wall | sub 0 14 176 15 | at 6 45"]
+# The camp is 240 x 58 of the picture's 1x, one row: a hut more at stages 3 and 5, the cut and the cart at 8.
+_camp_hut = ["_wide | sub 9 0 48 29 | at 4 22", "_straw | size 56 30"]
+_one = ["_camp_hut | at 2 7"]
+_two = ["_one", "_camp_hut | at 62 7"]
+_three = ["_two", "_camp_hut | at 122 7"]
+_cut_narrow = "oval 16 20 ink | at 213 10"
+_cut_wide = "oval 34 20 ink | at 199 10"
+narrow_1 = ["_one", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+narrow_3 = ["_two", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+narrow_5 = ["_three", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+narrow_8 = ["_cut_narrow", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+wide_1 = ["_one", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+wide_3 = ["_two", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+wide_5 = ["_three", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+wide_8 = ["_cut_wide", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+camp_fire = "opened_fire._from_above | trim | size 22 20"
+camp_flames = "opened_fire._from_above | trim | size 22 20"
+
+[reeds_and_frame]
+_stack = "1 | swap any dead"
+bundle = ["_stack | turn", "rect 2 20 cord0 | at 11 3", "rect 1 20 cord2 | at 11 3"]
+bundles = ["bundle | each 0,0 22,2 10,12"]
+_wall = "2 | sub 0 64 126 32 | clear 30 0 33 32"
+_plain = "2 | sub 0 64 30 28"
+_pole = "steep_roofs._pole"
+frame = ["_pole | each 2,-36 60,-52 118,-36", "line 5 -34 63 -50 wood", "line 5 -33 63 -49 wooddark", "line 63 -50 121 -34 wood", "line 63 -49 121 -33 wooddark", "_plain | sub 4 0 26 28 | each 28,0 40,0", "_wall"]
+
+[cage_and_drum]
+cage = "1 | sub 11 0 43 76"
+_mine = "2 | swap yellow+blue wood"
+post = "_mine | sub 0 0 6 56"
+beam = "_mine | sub 4 16 34 6"
+frame = "_mine | sub 0 0 63 56 | clear 20 22 8 26"
+shaft = ["rect 52 30 ink | at 6 26", "rect 52 6 earth0 | at 6 26", "frame", "line 32 4 32 40 cord"]
+drum = ["rect 4 20 bark | each 0,3 38,3", "rect 1 20 wood | each 0,3 38,3", "rect 38 10 wood1 | at 2 2", "rect 38 7 wood2 | at 2 2", "rect 38 2 wood3 | at 2 3", "rect 2 12 cord1 | row 8 2 | at 13 1", "rect 1 10 cord3 | row 8 2 | at 13 1", "rect 1 12 cord0 | each 12,1 29,1", "rect 6 2 stonedark | at 42 6", "rect 2 7 stonedark | at 46 6"]
+
+[timber_house]
+_wall = "steep_roofs._wall"
+footing = ["_wall | sub 0 0 103 8 | at 0 22 | at 4 90", "steep_roofs._pole | sub 0 0 6 14 | each 0,16 49,16 97,16 | at 4 90", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+half_walls = ["_wall | sub 0 0 44 16 | at 0 14 | at 4 90", "_wall | sub 0 0 38 16 | at 65 14 | at 4 90", "steep_roofs._pole | sub 0 38 6 30 | each 0,0 97,0 40,0 63,0 | at 4 90", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+walls = ["steep_roofs._house", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+whole = ["steep_roofs._house", "steep_roofs._thatched", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+
+[gallery_board]
+_board = "1"
+across = ["cage_and_drum.frame", "_board | sub 0 0 30 12 | row 2 30 | at 2 34"]
+
+[daubed_post]
+_daub = "stake_rings.wall_3 | ramp ash"
+walls = ["_daub", "_daub | speck ash2 1.0 | fade 0.72 | clear 0 0 100 3", "rect 92 1 ash1 | at 0 35"]
+whole = ["walls | sub 2 8 72 30 | at 8 44", "stake_rings.store | sub 35 45 18 29 | at 35 45", "stake_rings.roof | sub 0 0 88 49"]
+_ash_hut = "whole | dust ash 14 | speck ash 0.25"
+ashed = ["_ash_hut", "charcoal_clamp.clamp | dust ash 5 | speck ash 0.2 | at 92 50"]
+swept = ["_ash_hut", "ring 52 18 mud | at 86 62", "charcoal_clamp.clamp | at 92 50", "line 131 44 123 66 wooddark", "line 132 44 124 66 wood", "rect 5 2 straw | at 121 66", "rect 7 6 thatch2 | at 120 68", "rect 1 5 thatch0 | each 122,69 124,69"]
+elk = ["whole", "deer_and_elk.elk_standing | at -26 22", "deer_and_elk.elk_standing | flip | at 66 26", "deer_and_elk.elk_standing | at 98 20", "oval 7 5 white | fade 0.6 | each -12,26 -8,19 -11,12 98,24 102,17 99,10 124,28 128,21 125,14"]
+elk_lying = ["whole", "deer_and_elk.elk_lying | at -30 24", "deer_and_elk.elk_lying | flip | at 69 26", "deer_and_elk.elk_lying | at 96 22", "oval 7 5 white | fade 0.6 | each -12,26 -8,19 -11,12 98,24 102,17 99,10 124,28 128,21 125,14"]
+_rimed = "whole | dust frost 3 | speck frost 0.12"
+tied = ["_rimed", "rect 13 28 wood | at 37 46", "rect 1 28 wooddark | each 41,46 45,46", "line 35 56 51 62 linen", "line 35 62 51 56 linen"]
+open_frost = ["_rimed", "rect 13 6 frost | at 37 68", "rect 1 1 frost | each 39,64 46,62 42,58 48,66"]

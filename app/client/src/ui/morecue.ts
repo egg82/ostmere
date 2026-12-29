@@ -9,6 +9,7 @@ export class MoreCue implements Part {
   /** `root` is the panel; `sized` is what changes its content's height. */
   constructor(readonly root: HTMLElement, sized: HTMLElement) {
     root.addEventListener("scroll", () => this.update(), { passive: true });
+    if (typeof ResizeObserver === "undefined") return;
     const watch = new ResizeObserver(() => this.update());
     watch.observe(root);
     watch.observe(sized);

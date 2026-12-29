@@ -9,6 +9,7 @@ from fastapi import Request
 
 from .accounts.interface import Accounts, NullAccounts
 from .saves.interface import NullSaves, Saves
+from .saves.towns.interface import NullTowns, Towns
 from .writer.service import Writer
 
 
@@ -16,6 +17,7 @@ from .writer.service import Writer
 class Services:
     accounts: Accounts = field(default_factory=NullAccounts)
     saves: Saves = field(default_factory=NullSaves)
+    towns: Towns = field(default_factory=NullTowns)
     writer: Writer = field(default_factory=Writer)
 
 

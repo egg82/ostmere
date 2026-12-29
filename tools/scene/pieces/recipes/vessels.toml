@@ -1,0 +1,227 @@
+[cord_basket]
+_body = ["tubs.empty | sub 0 0 14 13 | ramp cord", "rect 1 1 cord0 | grid 4 3 3 2 1 | at 2 7"]
+_woven = ["_body | clear 0 12 1 1 | clear 13 12 1 1", "rect 1 3 cord1 | each -1,4 14,4", "rect 1 1 cord3 | each -1,3 14,3"]
+_front = "_woven | clear 1 0 14 5 | clear 4 5 8 1"
+_coil = "cords.coiled | size 12 9"
+fill_1 = ["_woven", "_coil | sub 0 0 12 5 | at 2 4", "_front"]
+fill_2 = ["_woven", "_coil | at 2 2", "_front"]
+fill_3 = ["_woven", "_coil | at 2 -1", "_front"]
+fill_4 = ["_woven", "_coil | at 2 -1", "_coil | flip | size 10 8 | at 3 -5", "_front"]
+
+[wooden_bowls]
+one = "1"
+five = ["1 | each 6,0 18,0", "1 | each 0,6 12,6 24,6"]
+full = "2 | swap blue broth"
+upturned = "1 | sub 0 3 12 8 | upend | swap any wood"
+floor = ["1 | each 0,0 17,4", "upturned | at 9 11", "1 | at 27 13"]
+down = "upturned | each 0,0 15,0 30,0 7,8 22,8"
+spoon = ["oval 6 4 wood", "oval 4 2 wooddark | at 1 1", "line 5 2 13 4 woodlight", "line 5 3 13 5 bark"]
+down_stamped = ["down", "rect 2 2 red | each 5,2 20,2 35,2 12,10 27,10"]
+two = ["full", "one | at 15 0"]
+
+[mushrooms]
+_cap = ["_one | trim | ramp bone | sub 0 0 9 6", "_one | trim | ramp bone | sub 0 9 9 2 | at 0 6"]
+_pair = ["_tuft | trim | ramp bone | sub 0 0 13 6", "_tuft | trim | ramp bone | sub 0 9 13 4 | at 0 6"]
+_low = "_cap | flip"
+caps = ["_pair", "_cap | at 14 4", "_low | at 6 9"]
+_strung = ["line 0 0 18 3 cord", "line 18 3 36 0 cord", "_cap | each 1,1 19,3", "_low | each 10,3 28,1"]
+strings = ["_strung", "_strung | at 0 13"]
+cloth = ["seed_cloth.cloth | size 38 21", "_cap | at 7 1", "_pair | at 3 6", "_low | at 25 2", "_pair | flip | at 21 7"]
+basket = ["cord_basket._woven | at 0 5", "_low | at 4 -2", "_cap | each 0,1 7,1", "_low | at 3 4", "cord_basket._front | at 0 5"]
+_lattice = "rect 1 1 white | each 0,0 2,0 4,0 1,1 3,1 0,2 2,2 4,2"
+over_fire = ["_flame | each 0,-6 10,-7", "_pair | at 1 3", "_cap | at 14 6", "_low | at 7 9", "_lattice | each 4,4 16,7 9,10"]
+
+[tubs]
+_side = "1 | sub 0 9 14 4 | swap any wood"
+_tub = ["1 | swap blue broth", "_side | at 0 9", "_side | at 0 12"]
+_empty = ["1 | sub 0 0 14 9 | swap any wood", "oval 10 6 wooddark | at 2 2", "oval 9 4 ink | at 3 2", "_side | each 0,9 0,12"]
+empty = "_empty"
+fat_1 = ["_empty", "rect 6 1 bone | at 4 5"]
+fat_2 = ["_empty", "oval 8 3 bone | at 3 4"]
+fat_3 = ["_empty", "oval 10 6 bone | at 2 2", "rect 4 1 white | at 4 4"]
+tan_1 = ["_empty", "rect 6 1 rust | at 4 5"]
+tan_2 = ["_empty", "oval 8 3 rust | at 3 4"]
+tan_3 = ["_empty", "oval 10 6 rust | at 2 2", "rect 3 1 clay | at 4 4"]
+upturned = ["_side | each 0,4 0,7", "oval 14 7 wood", "oval 12 5 woodlight | at 1 1", "line 3 3 10 3 wood"]
+cask = "2 | halve | sub 0 0 16 20"
+cask_open = "2 | halve | sub 16 0 16 20"
+cask_banded = "2 | halve | sub 32 0 16 20 | swap grey+blue blackiron"
+wide = "_empty | size 26 16"
+leaking = ["wide", "oval 14 4 water | at 17 14", "rect 1 5 water | at 22 10"]
+sacked = "3 | swap yellow+light sacking"
+cask_row = "cask | each 0,0 17,0 34,0 51,0"
+_netting = ["line 0 0 14 17 cord", "line 7 0 16 11 cord", "line 0 7 9 17 cord", "line 16 0 2 17 cord", "line 9 0 0 11 cord", "line 16 7 7 17 cord"]
+eel_netted = ["cask | at 4 8", "_netting | at 4 9", "line 0 6 26 2 woodlight", "line 0 7 26 3 wooddark"]
+eel_turned = ["cask | upend | at 4 8", "_netting | at 4 9", "line 0 26 26 22 woodlight", "line 0 27 26 23 wooddark"]
+basin_water = ["oval 26 14 stone0", "oval 24 12 stone2 | at 1 1", "oval 20 8 stone0 | at 3 2", "oval 18 7 water | at 4 3", "rect 6 1 frost | at 8 5"]
+basin_turned = ["oval 26 9 stone0 | at 0 6", "oval 24 12 stone1 | at 1 0", "oval 18 8 stone2 | at 4 1", "oval 10 3 stone3 | at 7 2"]
+basin_ice = ["basin_water", "rect 5 3 ice2 | each 6,6 15,8", "rect 3 2 white | each 13,5 8,9", "rect 2 1 white | at 16 8"]
+basin_frozen = ["basin_water", "oval 18 7 ice2 | at 4 3", "line 7 5 13 8 white", "line 13 8 19 5 white", "rect 2 1 white | each 6,8 17,8"]
+
+[crocks_and_pots]
+crock = "1"
+stoneware = "2 | swap green+blue stone"
+lid = "3 | sub 0 0 14 8 | ramp clay"
+big_pot = "4 | size 26 24 | ramp blackiron"
+pan = "4 | sub 0 0 13 7 | ramp blackiron"
+plated = ["crock | at 0 3", "oval 14 6 stone2 | at 1 1", "oval 10 3 stone3 | at 3 2"]
+_pebble = "bed_edges.first | sub 0 0 7 7"
+_far = "_pebble | each 6,8 12,5 19,4 26,5 32,8"
+_near = "_pebble | each 3,13 9,17 19,19 29,17 35,13"
+kettle = ["_far", "big_pot | size 18 16 | at 13 4", "_near"]
+kettle_fire = ["_far", "big_pot | size 18 16 | at 13 0", "opened_fire._from_above | trim | size 14 9 | at 15 12", "_near"]
+kettle_hung = ["rect 36 2 wooddark | at 0 8", "rect 2 34 wooddark | each 0,8 34,8", "line 17 10 17 17 ink", "line 17 17 11 24 ink", "line 17 17 24 24 ink", "big_pot | size 18 16 | at 9 22", "oval 10 3 water | at 12 24"]
+kettle_hung_steam = ["thin_smoke.leaning | mul 1.6 1.6 1.6 | size 20 30 | at 8 -6", "kettle_hung"]
+late = ["big_pot", "rect 6 3 ember1 | at 26 21", "rect 2 2 flame | at 28 20"]
+late_lidded = ["late", "oval 22 7 iron1 | at 2 3", "oval 18 4 iron2 | at 4 3", "rect 4 3 iron0 | at 11 1"]
+
+[cellar_stores]
+_sack = "1 | ramp sacking"
+_crock = "2 | mul 0.62 0.66 0.7"
+_meat = "_string | swap red dried"
+_shelf = "_board | mul 0.7 0.66 0.66"
+_turnip = "5 | sub 0 5 16 11 | drop green | swap any bone | mul 0.8 0.76 0.72"
+_turnips = "_turnip | each 6,0 0,5 11,5"
+_carrot = "4 | sub 4 5 12 9 | drop green+blue | swap any rust"
+_carrots = "_carrot | each 6,0 0,3 9,4 3,7"
+kind_1 = ["smoking_rack._poles | sub 5 8 32 6 | row 2 30", "_meat | row 7 8 | at 3 3", "_sack | row 2 14 | at 0 19", "_crock | row 2 15 | at 30 26"]
+kind_2 = ["_shelf | at 0 12", "_crock | row 4 15 | at 1 -2", "_carrots | at 0 24", "_turnips | at 21 24", "_sack | at 47 19"]
+
+[road_lamps]
+dark = "1 | ramp lead"
+lit = "2 | swap blue+purple+green lead"
+_frame = "rect 2 24 ink | each 0,2 14,2"
+framed = ["_frame", "rect 16 2 ink", "rect 14 1 stonedark | at 1 0", "rect 1 3 stonedark | at 7 2", "lit | at 4 4"]
+caked = ["dark", "dark | sub 0 0 4 10 | ramp ash"]
+_pole_dark = ["marker_stakes._bare | at 1 4", "dark"]
+_pole_lit = ["marker_stakes._bare | at 1 4", "lit", "woodlice.still | size 16 8 | at 0 24"]
+camp_unlit = "_pole_dark | each 0,0 30,0 60,0 90,0"
+camp_lit = "_pole_lit | each 0,0 30,0 60,0 90,0"
+post_dark = "_pole_dark"
+post_lit = ["marker_stakes._bare | at 1 4", "lit"]
+_rail = ["rect 52 3 wooddark", "rect 52 1 wood", "rect 1 3 ink | each 7,3 25,3 43,3", "rect 2 30 wooddark | each 58,0", "rect 8 1 wooddark | at 60 9"]
+sorting_dark = ["_rail", "dark | each 3,5 21,5 39,5", "dark | at 64 10"]
+sorting_lit = ["_rail", "lit | mul 1.12 1.02 0.65 | each 3,5 21,5 39,5", "lit | mul 1.12 1.02 0.65 | at 64 10"]
+ashore_dark = "post_dark | each 0,0 22,5 44,10 66,15"
+ashore_lit = "post_lit | each 0,0 22,5 44,10 66,15"
+_blue = "post_lit | swap red+brown+yellow blue"
+blue_row = "_blue | each 0,0 24,0 48,0 72,0"
+blue_row_night = ["oval 24 24 frost1 | fade 0.25 | each -8,-6 16,-6 40,-6 64,-6", "blue_row"]
+_glows = "oval 24 24 glow | fade 0.25 | each 0,0 30,0"
+two = "post_lit | each 0,0 30,0"
+two_night = ["_glows | at -8 -6", "two"]
+four = "post_lit | each 0,0 30,0 60,0 90,0"
+four_night = ["_glows | at -8 -6", "_glows | at 52 -6", "four"]
+four_far = ["two", "post_dark | each 60,0 90,0"]
+four_far_night = ["_glows | at -8 -6", "four_far"]
+two_unlit = "post_dark | each 0,0 30,0"
+one_unlit = "post_dark"
+one_night = ["oval 24 24 glow | fade 0.25 | at -8 -6", "post_lit"]
+three = "post_lit | each 0,0 30,0 60,0"
+three_night = ["_glows | at -8 -6", "oval 24 24 glow | fade 0.25 | at 52 -6", "three"]
+far_night = ["oval 40 40 glow | fade 0.3 | at -16 -14", "post_lit"]
+on_ash = ["oval 30 9 ash | at -7 14", "oval 20 5 stone3 | fade 0.6 | at -2 15", "lit | at 0 6"]
+wrapped = ["dark | size 18 22", "bedrolls._end | ramp sacking | size 30 13 | at -6 14"]
+frosted = "caked | dust frost 6 | speck frost 0.3"
+twelve = "post_lit | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0 160,0 176,0"
+twelve_unlit = "post_dark | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0 160,0 176,0"
+twelve_far = ["post_lit | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0", "post_dark | each 160,0 176,0"]
+_low = ["marker_stakes._bare | at 1 4", "lit | mul 0.75 0.65 0.5"]
+low_0 = "_low | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0 160,0 176,0"
+low_2 = ["_low | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0 144,0", "post_dark | each 160,0 176,0"]
+low_3 = ["_low | each 0,0 16,0 32,0 48,0 64,0 80,0 96,0 112,0 128,0", "post_dark | each 144,0 160,0 176,0"]
+
+[water_butt]
+butt = "1"
+
+[glaziers_crate]
+whole = "1"
+broken = ["2 | at -6 12", "1 | sub 0 0 16 9 | lean -3 | at 0 0", "1 | sub 0 9 16 11 | at 20 6", "2 | sub 0 0 14 14 | at 34 12"]
+_straw = ["line 0 4 5 0 straw", "line 2 4 8 2 straw", "line 0 2 9 3 woodlight"]
+_one = ["whole | size 24 28", "rect 22 1 ink | each 1,9 1,19", "_straw | each 2,7 13,8 6,17 12,18"]
+straw_stack = ["_one | each 0,6 26,6 52,6", "_straw | each 4,3 30,2 57,3"]
+
+[lidded_bin]
+shut = ["1", "2 | sub 0 0 9 12 | trim | at -1 -2", "2 | trim | flip | sub 0 0 10 12 | flip | at 8 -2"]
+
+[box_of_books]
+_book = "2 | sub 0 0 10 16 | trim"
+box = ["1", "_book | sub 0 0 8 8 | swap brown dullteal | at 1 0", "_book | sub 0 0 7 8 | at 7 -1", "1 | sub 0 9 16 7 | at 0 9"]
+
+[stool_with_meat]
+_raw = "2 | trim"
+stool = ["1", "_raw | size 9 3 | ramp meat | at 4 3"]
+
+[cradle]
+_weave = { a = "wood3", b = "wood2", c = "wood1", d = "wood0", rows = "abbcabbc abbdabbd cccdcccd bcabbcab bdabbdab cdcccdcc" }
+_box = ["rect 34 14 outline | at 0 0", "_weave | grid 4 2 8 6 | at 1 1", "rect 34 2 wood3", "rect 34 1 wood1 | at 0 2"]
+_bed = ["rect 32 5 outline | at 1 -4", "rect 30 5 linen3 | at 2 -3", "rect 30 1 linen1 | at 2 1", "rect 7 3 white | at 21 -4"]
+_hood = { o = "outline", a = "wood3", b = "wood2", c = "wood1", d = "wood0", rows = """
+....oooooo....
+..ooabcabcoo..
+.oabbcabbcabo.
+.occdcccdcccoo
+obcabbcabbcabo
+obdabbdabbdabo
+ocdcccdcccdcco
+odddddddddcabo
+odddddddddabbo
+oddddddddddbco""" }
+plain = ["_bed", "_hood | at 20 -9", "_box"]
+_low = ["rect 34 8 outline", "_weave | row 4 8 | at 1 1", "rect 32 1 wood3 | at 1 0"]
+half_done = ["1 | at -6 13", "rect 1 9 wood2 | row 8 4 | at 2 -3", "ring 14 22 wood2 | sub 0 0 14 11 | at 20 -7", "_low | at 0 6"]
+planed = ["plain", "rect 20 8 wood1 | at 4 13", "rect 18 6 tallow2 | at 5 14", "rect 18 1 tallow3 | at 5 14"]
+_rocker = { a = "wood1", b = "wood2", rows = "bb..............................bb abbb..........................bbba .aabbbbbb................bbbbbbaa. ...aaaabbbbbbbbbbbbbbbbbbbbaaaa... ........aaaaaaaaaaaaaaaaaa........" }
+rockers = ["plain", "_rocker | at 1 22"]
+wedged = ["rockers", "rect 6 4 wood1 | at -3 24", "rect 6 1 wood2 | at -3 24"]
+
+[jar_and_spoon]
+jar = ["line 9 -5 7 3 tallow3", "line 10 -5 8 3 tallow1", "1 | sub 0 0 16 13"]
+
+[small_still]
+_pot = "1"
+still = ["_pot", "rect 11 2 iron1 | at 13 7", "rect 11 1 iron3 | at 13 7", "line 23 6 32 3 clay2", "line 23 7 32 4 clay0", "line 32 3 41 13 clay2", "line 32 4 41 14 clay0", "2 | sub 0 0 16 13 | at 34 9"]
+
+[leaded_lamp]
+_half = { o = "lead0", l = "lead1", h = "lead3", g = "tallow3", y = "glow", f = "flame", rows = ".....ooo .....ohl ......ol ....oooo ..oohhll .ohhllll oooooooo .olgygol .olgyyoy .ooooyyo .olgyyyo .olyyffo .olyyofo .oyyoyfo .ooyyyof .olgyyyo .olggygo oooooooo ohhhllll oooooooo" }
+lamp = ["_half", "_half | flip | at 8 0"]
+_green = { o = "lead0", l = "lead1", h = "lead3", g = "green2", y = "green3", f = "bone4", rows = ".....ooo .....ohl ......ol ....oooo ..oohhll .ohhllll oooooooo .olgygol .olgyyoy .ooooyyo .olgyyyo .olyyffo .olyyofo .oyyoyfo .ooyyyof .olgyyyo .olggygo oooooooo ohhhllll oooooooo" }
+lamp_green = ["_green", "_green | flip | at 8 0"]
+_table = "hall_inside.table | trim | size 46 16"
+table_unlit = ["_table | at 0 14", "lamp | mul 0.5 0.5 0.55 | at 15 0"]
+table_lit = ["_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 0", "lamp | at 15 0"]
+pair = "lamp | each 0,0 28,0"
+one_out = ["lamp", "lamp | mul 0.45 0.45 0.55 | at 28 0"]
+_page = ["rect 14 10 wooddark", "rect 12 8 bone | at 1 1", "rect 8 1 ink | each 3,3 3,5 3,7"]
+table_roll = ["_table | at 0 14", "_page | at 6 13"]
+table_roll_lamp = ["table_roll", "lamp | at 27 0"]
+roll_open = ["_table | at 0 14", "_page | each 4,13 17,13", "door_bench.bench | at 50 16"]
+roll_shut = ["_table | at 0 14", "sealed_book.shut | at 6 10", "lamp | mul 0.5 0.5 0.55 | at 27 0", "door_bench.bench | at 50 16"]
+
+[lidded_tub]
+tub = ["1 | sub 0 12 16 16 | swap light wood", "oval 16 9 wood0 | at 0 -4", "oval 14 6 wood1 | at 1 -3", "oval 12 4 wood2 | at 2 -3", "rect 4 2 wood0 | at 6 -3"]
+
+[string_and_crock]
+_peg = "1 | trim | size 4 14"
+string = ["_peg | each 0,0 36,0", "line 3 3 20 5 cord3", "line 20 5 36 3 cord3"]
+crock = ["3 | trim | ramp stone | size 20 13 | at -2 8", "2 | sub 0 0 16 13"]
+
+[small_boat]
+boat = "1"
+
+[round_lens]
+lens = ["oval 18 18 iron0", "oval 16 16 iron2 | at 1 1", "oval 12 12 iron0 | at 3 3", "oval 10 10 ice2 | at 4 4", "line 6 9 9 6 ice3", "line 6 10 10 6 ice3", "rect 2 1 ice1 | at 9 12", "rect 3 1 iron3 | at 5 1"]
+
+[stoppered_jar]
+jar = "1 | swap yellow+red+brown wood | swap blue+grey+green brownstone"
+shelf_seed = ["rect 40 3 wood | at 0 22", "rect 40 1 woodlight | at 0 22", "rect 2 5 wooddark | each 4,25 34,25", "jar | at 12 0", "rect 10 4 linen | at 17 3", "rect 10 1 cord | at 17 7"]
+
+[tanning_tub]
+tub = ["1 | sub 4 0 32 28", "2 | swap blue iron | at 33 5"]
+
+[spirit_lamp]
+lamp = { rows = "...f... ..fgf.. ...f... ..ooo.. ..sso.. .owcco. oweeeco oeeeedo .odddo. ooooooo", o = "iron0", s = "iron2", w = "white", c = "ice3", e = "ice2", d = "ice1", f = "flame", g = "white" }
+
+[pail_and_ladle]
+_ladle = ["line 0 0 5 14 wooddark", "line 1 0 6 14 woodlight", "rect 4 3 outline | at 4 13", "rect 2 2 wood | at 5 13"]
+pail = ["1 | sub 0 0 18 16", "_ladle | flip | at 17 0"]

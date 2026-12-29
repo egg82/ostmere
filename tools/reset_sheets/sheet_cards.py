@@ -13,12 +13,13 @@ Wrong = Callable[[str], Iterator[str]]
 """What is wrong with a condition."""
 
 
-def problems(card: Record, wrong: Wrong, cards: set[str], crews: set[str]) -> Iterator[str]:
-    """`cards` is every card so far, and `crews` every crew a card may name."""
+def problems(card: Record, wrong: Wrong, cards: set[str], crews: set[str], opening: bool = False) -> Iterator[str]:
+    """`cards` is every card so far, and `crews` every crew a card may name. Only the opening has cards that start again at a `tap`, or with no `who`."""
     for field, allowed in (("lands", ("light",)), ("heat", ("full",)), ("crosses", (True,)), ("street", STREETS)):
         if field in card and card[field] not in allowed:
             yield f"{field} can't be {card[field]!r}"
-    yield from _again(card.get("again", "night"), wrong)
+    if not (opening and card.get("again") == "tap"):
+        yield from _again(card.get("again", "night"), wrong)
     for taken in card.get("takes_over", []):
         yield from wrong(taken["when"])
         if taken["card"] not in cards:
@@ -27,7 +28,7 @@ def problems(card: Record, wrong: Wrong, cards: set[str], crews: set[str]) -> It
         yield from wrong(paid.get("when", "always"))
         if "stage" in paid and not 1 <= paid["stage"] <= (card["stages"] or 0):
             yield f"pays at stage {paid['stage']}, which it hasn't got"
-    party: Record = Record() if isinstance(card["who"], str) else card["who"]
+    party: Record = Record() if isinstance(card.get("who", ""), str) else card["who"]
     yield from (f"goes on from no card: {c}" for c in party.get("party_of", []) if c not in cards)
     yield from wrong(party.get("held", "always"))
     if "held" in party and not party.get("party_of"):

@@ -116,13 +116,13 @@ export function createPlayer(deps: PlayerDeps): Player {
     },
     loop: loops.loop,
     piece: pieces.piece,
-    play(name, pitch = 1, delayMs = 0) {
+    play(name, pitch = 1, delayMs = 0, level = 1) {
       try {
         const buffer = buffers.get(name);
         if (silent || !ctx || !master || buffer === undefined) return () => undefined;
         const slot = slots[name];
         const gain = ctx.createGain();
-        gain.gain.value = slot.gain;
+        gain.gain.value = slot.gain * level;
         gain.connect(master);
         const src = ctx.createBufferSource();
         src.buffer = buffer;

@@ -43,6 +43,11 @@ def page_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     client.mkdir()
     (client / "game.js").write_text("// js")
     (client / "game.css").write_text("/* css */")
+    (client / "new.js").write_text("// js")
+    (client / "new.css").write_text("/* css */")
+    (client / "front.js").write_text("// js")
+    (client / "front.css").write_text("/* css */")
+    (client / "first.js").write_text("// js")
     assets = tmp_path / "assets" / "art"
     assets.mkdir(parents=True)
     (assets / "ruin.png").write_bytes(b"\x89PNG")
@@ -109,15 +114,15 @@ def test_every_route_of_the_app_is_a_server_path_or_a_file_the_web_pods_serve(pa
 def test_the_web_server_serves_the_page_its_bundle_and_the_assets(page_files: Path):
     client = TestClient(web.create_app())
     front = client.get("/")
-    assert front.status_code == 200 and '"/build/main-abc-1/game.js"' in front.text
-    for path in ["/build/main-abc-1/game.js", "/build/main-abc-1/game.css",
+    assert front.status_code == 200 and '"/build/main-abc-1/front.js"' in front.text
+    for path in ["/build/main-abc-1/front.js", "/build/main-abc-1/front.css",
                  "/icons/favicon.svg", "/favicon.ico", "/fonts/im-fell-english-sc-latin.woff2", "/fonts/fonts.css", "/privacy", "/robots.txt", "/llms.txt", "/assets/art/ruin.png"]:
         r = client.get(path)
         assert r.status_code == 200, path
         assert r.headers["x-ashfall-build"] == "main-abc-1", path
         assert r.headers.get_list("x-ashfall-server") == ["web"], path
     assert client.get("/assets/art/ruin.png").headers["content-type"] == "image/png"
-    for path in ["/api/content", "/healthz", "/page-config.json", "/changes", "/openapi.json"]:
+    for path in ["/api/content", "/healthz", "/page-config.json", "/openapi.json"]:
         r = client.get(path)
         assert r.status_code == 404, path
         assert r.headers["x-ashfall-build"] == "main-abc-1", path
@@ -130,7 +135,7 @@ def test_webz_is_ready_when_the_images_bundle_is_there(page_files: Path):
     assert r.headers["x-ashfall-build"] == "main-abc-1"
 
 
-@pytest.mark.parametrize("name", ["game.js", "game.css"])
+@pytest.mark.parametrize("name", ["game.js", "game.css", "new.js", "new.css", "front.js", "front.css", "first.js"])
 def test_webz_fails_when_a_bundle_file_is_missing_or_empty(page_files: Path, name: str):
     client = TestClient(web.create_app())
     (page_files / "client" / name).write_text("")
@@ -170,7 +175,7 @@ def test_head_answers_every_page_and_file_as_get_does_without_a_body(page_files:
     """A site that embeds the game checks its link with HEAD first (head.py)."""
     assert_head_as_get(web.create_app(), HEAD_FILES)
     game = main.create_app()   # built once: it compiles every shipped chapter's rules
-    assert_head_as_get(game, [*HEAD_FILES, "/healthz", "/changes", "/page-config.json"])
+    assert_head_as_get(game, [*HEAD_FILES, "/healthz", "/page-config.json"])
     write = TestClient(game).head("/api/saves/1/advance")
     assert write.status_code == 405 and "POST" in write.headers["allow"]
 

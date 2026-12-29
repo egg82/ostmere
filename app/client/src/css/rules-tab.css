@@ -7,9 +7,6 @@
 .rules-row.greyed .rule-slot, .rules-row.greyed .rule-slot-name, .rules-row.greyed .rule-when { opacity: .55; }
 .rules-row .selector-dot { flex: none; width: .8rem; }
 .rules-row .selector-dot:empty { display: none; }   /* only the rule on now carries it */
-.rule-handle { flex: none; width: 1.8rem; height: 2.75rem; padding: 0; font: inherit; font-size: var(--t-display); line-height: 1; color: var(--ink); background: transparent; border: 0; cursor: grab; touch-action: none; }
-.rule-handle:hover, .rule-handle:focus-visible, .rule-handle[aria-expanded="true"] { color: var(--ink-hi); background: var(--press); }
-.rule-handle-gap { flex: none; width: 1.8rem; }
 .rule-cond { flex: 1 1 auto; min-width: 0; min-height: 2.4rem; display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .65rem; font: inherit; font-size: var(--t-meta); text-align: left; overflow-wrap: anywhere; color: var(--ink-hi); background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); cursor: pointer; }   /* the condition: tap to edit */
 .rule-cond-text { flex: 1 1 auto; min-width: 0; }
 .rule-cond:hover { background: var(--press); }
@@ -33,8 +30,6 @@
 .rules-row.lifted { opacity: .35; }
 .rules-row.slide, .rule-why.slide, .rule-menu.slide { transition: transform var(--settle-ms) var(--settle-ease); }   /* a reordered rule slides home (ui/rules/ruleslide.ts) */
 .rules.dragging, .rules.dragging * { user-select: none; cursor: grabbing; }
-.drag-ghost { position: fixed; z-index: 50; margin: 0; pointer-events: none; font: 400 var(--t-body)/1.35 "Alegreya Sans", system-ui, sans-serif; color: var(--ink); opacity: .92; box-shadow: 0 .6rem 2rem rgba(0, 0, 0, .6); }
-.rule-menu { display: flex; flex-wrap: wrap; gap: .5rem; padding: .3rem .4rem .3rem 2.1rem; }
 .rules-row:has(+ .rule-why) { border-bottom: 0; box-shadow: none; }   /* the row and why it is off read as one line */
 .rule-why { padding: 0 .4rem .4rem 2.1rem; font-size: var(--t-meta); color: var(--ink-dim); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--rule); }
 /* Lately (ui/rules/rulelately.ts): the rule in plain ink, its facts quiet under it, as a rule's why line */

@@ -1,0 +1,195 @@
+[logs_on_end]
+_a = "1 | sub 0 3 10 15"
+_b = "1 | sub 18 0 8 13"
+_c = "1 | sub 48 17 10 9"
+_d = "1 | sub 37 16 8 10"
+_ring = ["_b | at 24 0", "_d | at 12 5", "_c | at 38 4", "_a | sub 0 0 9 14 | at 1 8", "_b | at 50 8"]
+dry = ["1 | sub 19 0 7 13 | at 24 0", "1 | sub 49 16 10 10 | each 11,4 36,4", "1 | sub 19 0 7 13 | each 2,8 49,8"]
+wet = "dry | ramp wetwood"
+
+[single_logs]
+dry = "1 | row 3 25"
+wet = "dry | ramp wetwood"
+laid_out = ["dry", "wet | at 0 9", "dry | at 0 18"]
+_long = "dry | sub 0 0 48 6"
+_post = "1 | sub 0 0 21 6 | turn"
+pyre = ["_post | each 7,-5 41,-5", "_long | each 3,0", "_long | each 1,5", "_long | each 4,10", "_long | each 0,15", "_post | size 6 26 | each 3,-1 45,-1"]
+
+[ruin_beams]
+_post = "2 | sub 0 0 6 64 | ramp greywood"
+_beam = "2 | sub 5 8 33 6 | ramp greywood"
+_log = "1 | ramp greywood"
+_short = "_post | sub 0 0 6 34"
+beams_1 = ["_beam | row 2 30 | at 3 9", "_post | sub 0 0 6 48 | each 0,0 30,0 60,0"]
+beams_2 = ["_beam | at 3 9", "_beam | slope 26 | at 34 12", "_post | sub 0 0 6 48 | each 0,0 30,0 60,0"]
+beams_3 = ["_beam | slope 26 | at 34 12", "_post | sub 0 0 6 48 | each 0,0 30,0", "_short | at 60 14"]
+beams_4 = ["_post | sub 0 0 6 48 | each 0,0 30,0", "_beam | row 2 30 | at 34 43"]
+beams_5 = ["_post | sub 0 0 6 48 | lean 14 | at 0 0", "_post | sub 0 0 6 48 | at 34 0", "_beam | at 42 43"]
+beams_6 = ["_short | at 0 14", "_post | sub 0 0 6 48 | lean -16 | at 24 0", "_log | at 44 36"]
+beams_7 = ["_short | sub 0 14 6 20 | at 0 28", "_beam | row 2 30 | at 8 41", "_log | at 34 33"]
+beams_8 = ["_log | at 0 0", "_log | flip | at 24 6", "_beam | at 8 14"]
+old_poles = "_beam | row 2 28 | each 2,10 0,15 5,5 9,0"
+pull_1 = ["beams_1", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_2 = ["beams_2", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_3 = ["beams_3", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_4 = ["beams_4", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_5 = ["beams_5", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_6 = ["beams_6", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_7 = ["beams_7", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_8 = ["beams_8 | at 5 30", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+
+[smoking_rack]
+_poles = "1 | drop blue | clear 18 28 10 26 | swap any wood"
+# As high as a person reaches, and as wide as its spot. Three rails, for the three rows that it is filled in.
+_rail = "_poles | sub 5 8 28 6"
+_leg = "_poles | sub 0 0 5 34"
+_strips = { today = "pieces.forms.camp.strips" }
+_row = "_strips | mul 0.74 0.72 0.76 | row 2 12"
+plain = ["_rail | each 4,2 4,11 4,20", "_leg | each 0,0 31,0"]
+row_1 = ["plain", "_row | at 7 3"]
+row_2 = ["row_1", "_row | at 7 12"]
+row_3 = ["row_2", "_row | at 7 21"]
+# These two are laid over whichever rack stands there: its rows show between the legs.
+greased = ["_leg | each 0,0 31,0", "_leg | sub 0 20 5 8 | mul 0.42 0.4 0.44 | dots wetwood3 1,2 1,3 2,5 | each 0,23 31,23"]
+thorned = ["_leg | each 0,0 31,0", "2 | ramp dead | sub 0 0 12 14 | each -4,16 27,16", "2 | ramp dead | sub 0 0 12 14 | flip | each -3,20 27,20"]
+
+[meat_strips]
+line = ["line 0 0 43 0 cord", "cellar_stores._meat | row 6 7 | at 1 0"]
+
+[indoor_rack]
+eight = ["smoking_rack._poles | sub 5 8 32 6 | each 0,0 20,0", "cellar_stores._meat | row 8 6 | at 2 3"]
+
+bare = ["smoking_rack._poles | sub 5 8 22 6 | at 4 4", "smoking_rack._poles | sub 0 0 6 30 | each 0,0 24,0"]
+hung = ["bare", "cellar_stores._meat | row 3 5 | at 6 7"]
+
+[pole_bridge]
+_poles = "1 | halve | ramp wetwood | mul 0.82 0.8 0.8"
+planks = "_poles | sub 4 9 45 25"
+_narrow = ["_poles | sub 0 0 53 14", "_poles | sub 0 28 53 12 | at 0 14"]
+bridge = ["_narrow | sub 0 0 44 26", "_narrow | sub 12 0 41 26 | at 44 0"]
+over_bog = ["_way", "bridge | at 52 110"]
+over_bog_pale = ["_pale_way", "bridge | at 52 110"]
+
+[signpost]
+bare = ["1", "rect 12 4 wood | at 2 3", "rect 12 1 woodlight | at 2 3", "rect 8 1 wooddark | at 4 5"]
+wool = ["bare", "rect 2 1 wool | at 11 7", "rect 1 2 wool | at 12 8"]
+
+[gate_lanterns]
+lantern = "1 | swap blue blackiron"
+stakes = "2"
+
+[marker_stakes]
+_bare = "3 | sub 1 0 6 17"
+_long = ["_bare | sub 0 9 6 8 | at 0 14", "_bare | at 0 0"]
+roped = "1"
+cloth = ["_long", "2 | sub 5 5 8 13 | ramp linen | at 3 2"]
+sawn = "_bare | sub 0 5 6 12"
+iron_bound = ["_long", "rect 5 2 stone | each 0,4 0,14", "rect 5 1 stonedark | each 0,6 0,16"]
+_stiff = ["_bare", "2 | sub 5 5 8 13 | ramp linen | turn | at 4 2"]
+stiff = "_stiff | each 0,0 30,0 60,0 90,0"
+
+[stumps]
+axe = "1"
+bare = "_grey"
+
+[bracket_fungus]
+_shelf = ["1 | sub 0 1 9 7 | ramp tallow | sub 0 0 9 4 | size 18 8 | ramp clay", "rect 14 1 bone | at 2 7"]
+_trunk = "trunk_line._bole | size 16 40"
+fungus = ["_trunk", "_shelf | at 8 14"]
+
+[trunk_line]
+_trees = "1 | ramp greywood"
+_small = "_trees | sub 0 4 12 28"
+_tall = "_trees | sub 15 0 17 32"
+_fork = "_trees | sub 34 2 32 61"
+_bole = "_trees | sub 44 24 11 28"
+_shelf = "2 | sub 0 1 9 4 | ramp clay"
+_stump = "_trees | sub 0 38 16 21"
+_snag = "_trees | sub 16 34 17 25"
+trunks = ["_fork | at 0 0", "_fork | flip | at 58 2", "_tall | at 34 28", "_small | at 98 33", "_snag | at 116 38", "_shelf | each 18,30 72,34 43,44"]
+
+[leaning_trees]
+trees = ["trunk_line._fork | lean 12 | at 0 0", "trunk_line._tall | lean 9 | at 40 28", "trunk_line._fork | lean 14 | at 62 1", "trunk_line._small | lean 6 | at 104 33"]
+stumps = ["trunk_line._fork | sub 0 50 32 11 | at 0 50", "trunk_line._stump | at 40 41", "trunk_line._fork | sub 0 50 32 11 | flip | at 62 51", "trunk_line._snag | sub 0 12 17 13 | at 104 48"]
+
+[notched_pole]
+pole = ["marker_stakes._bare | sub 0 8 6 9 | at 0 32", "marker_stakes._bare | sub 0 2 6 12 | each 0,10 0,21", "marker_stakes._bare", "rect 2 1 ink | each 1,6 1,11 1,16 1,21 1,26 1,31 1,36"]
+two_top = ["pole", "rect 2 2 ink | each 0,3 4,3"]
+
+[ladder]
+ladder = ["1 | at 0 32", "rect 1 1 ink | fade 0.004 | each 0,0 14,67"]
+long = ["1 | at 0 32", "1"]
+
+[barrel_stave]
+_bow = "rect 5 4 wood | each 0,0 1,4 2,8 2,12 1,16 0,20"
+stave = ["_bow", "rect 1 4 woodlight | each 0,0 1,4 2,8 2,12 1,16 0,20", "rect 1 4 wooddark | each 4,0 5,4 6,8 6,12 5,16 4,20", "rect 5 3 soot", "rect 2 2 soot | each 1,3 4,4"]
+
+[roof_props]
+prop = ["1 | sub 0 4 8 18 | at 0 32", "1 | sub 0 4 8 14 | each 0,18", "1 | sub 0 0 8 18"]
+props = "prop | row 3 26"
+
+[lifted_thatch]
+_tuft = ["line 0 5 7 0 straw", "line 1 6 9 2 woodlight", "line 3 7 11 4 straw", "line 0 7 9 6 bark"]
+left = ["_tuft | flip", "_tuft | flip | at -3 6"]
+right = ["_tuft", "_tuft | at 3 6"]
+
+[logs_and_buckets]
+_bucket = "1 | swap blue+light+grey wood | upend"
+_log = "2"
+ring = ["_log | each 10,0 32,1 0,9 42,10 10,20 33,20", "_bucket | each 20,5 32,8"]
+bucket = "_bucket"
+_tail = ["rect 1 3 stone2 | at 2 2", "rect 5 1 stone2 | at 0 0", "rect 3 1 stone2 | at 1 1"]
+fish_tails = ["bucket", "_tail | each 1,-3 8,-4"]
+water_full = ["bucket", "oval 10 4 water | at 2 1", "rect 1 2 frost | each 5,-2 9,-4"]
+
+[chopping_block]
+block = "1"
+
+[wooden_box]
+box = "1"
+
+[fallen_palisade]
+_whole = ["1 | sub 0 0 48 26", "1 | sub 0 50 48 16 | at 0 26"]
+fallen = "_whole | turn"
+
+[pit_props]
+props = "1"
+
+[lamp_rack]
+rack = "1 | sub 46 16 52 16"
+lamp = "1 | sub 3 10 11 11"
+stairs_1 = ["lamp", "rect 1 1 ink | fade 0.004 | each 1,2 25,32"]
+stairs_2 = ["lamp | each 0,0 9,12", "rect 1 1 ink | fade 0.004 | each 1,2 25,32"]
+stairs_3 = ["lamp | each 0,0 9,12 18,24", "rect 1 1 ink | fade 0.004 | each 1,2 25,32"]
+low = "rack | mul 0.6 0.55 0.55"
+_glass = ["ring 9 10 frost | fade 0.8", "rect 1 3 white | at 2 3"]
+glassed = ["rack", "_glass | each 4,3 20,3 36,3"]
+six = "lamp | each 0,0 17,0 34,0 51,0 68,0 85,0"
+six_low = "six | mul 0.6 0.55 0.55"
+six_out = "six | mul 0.3 0.3 0.36"
+held_line = ["line 10 8 60 24 cord", "rect 3 5 hide2 | at 0 7", "lamp | at 1 0"]
+
+[lamp_post]
+post = ["2 | sub 0 4 16 12 | ramp stone | each -6,33 6,33 0,36", "1 | swap blue+green blackiron"]
+
+[flooded_gallery]
+_frame = "1 | drop blue | clear 18 28 10 26"
+_water = "2 | sub 0 0 80 20 | mul 0.8 0.9 1.1"
+gallery = ["_frame", "_water | at 0 38", "rect 9 1 stonedark | each 3,40 38,44 60,41 20,50"]
+
+[wooden_wedge]
+wedge = { rows = ".............oo .........ooollo .....ooollllllo ..oollllllmmmmo ollmmmmmmmmmmdo .oddddddddddddo ..ooooooooooooo", o = "outline", l = "wood3", m = "wood2", d = "wood1" }
+
+[walking_stick]
+stick = "1 | sub 5 9 5 23 | ramp wood"
+
+[sticks_and_label]
+sticks = ["1 | sub 0 0 14 16", "line 9 8 13 11 cord", "rect 5 4 outline | at 12 9", "rect 4 3 pale | at 12 10"]
+
+[door_bench]
+_door = "1 | halve | sub 2 8 12 21 | turn | swap grey+blue+green+light wood"
+bench = ["rect 3 7 wooddark | each 3,6 24,6", "rect 1 7 bark | each 5,6 26,6", "_door | size 30 8"]
+turned_round = "bench | flip | row 3 34"
+_ash = ["oval 44 18 stonedark", "oval 36 13 ash | at 4 2", "rect 2 2 ink | each 10,6 17,9 24,5 31,10 14,12"]
+ash_grey = ["_ash | at 0 22", "bench | at 36 0"]
+ash_red = ["_ash | at 0 22", "oval 22 8 ember1 | at 11 27", "rect 2 2 flame | each 16,28 22,31 27,29", "bench | at 36 0"]

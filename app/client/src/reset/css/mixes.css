@@ -1,0 +1,248 @@
+/* The mix page (mixes/). On a phone it has the whole screen, and on a wide page a column under the head. Its top line and what an edit
+   does are always in view, and the rows take what is left and scroll between them. With text so large that this can't fit, the page
+   scrolls: first the top line gives way and goes with it, then the list of jobs to add is made shorter. */
+.mix-page { display: flex; flex-direction: column; height: calc(100dvh - var(--head-h, 0px)); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; margin-bottom: calc(-1 * var(--bar-h)); padding-bottom: env(safe-area-inset-bottom); background: var(--bg); font-size: var(--t-meta); line-height: 1.3; }
+@media (max-width: 47.99rem) {
+  .page-head:has(~ * .mix-page) { display: none; }
+  .mix-page { height: calc(100dvh - env(safe-area-inset-top)); }
+}
+/* a phone's editor has the whole screen (SC37): what stands over and under the page is away while it is open */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .game:has(.mix-page) :is(.goal-bar, .coming-line, .felt, .camp-bar, .strip, .low-line, .head-tiles, .head-panel, .tabs, .foot, .th-foot, .trail-bar) { display: none; }
+  .game .home-screen:has(> .mix-page) { padding-block: 0; }   /* no room for the bars that are away: the window would scroll into it */
+  .game .mix-page { height: 100dvh; margin-bottom: 0; padding-top: env(safe-area-inset-top); padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+}
+.mix-page > * { flex: none; }
+.mix-page p { margin: 0; }
+.mix-page :is(button, select, input):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.mix-page button:disabled { color: var(--ink-dim); background: none; box-shadow: none; cursor: default; }
+
+.mix-head { position: sticky; top: min(0px, 100dvh - 40rem); z-index: 3; display: flex; flex-wrap: wrap; gap: 2px; padding: 0 .25rem; background: var(--bg); }
+.mix-head > .head-sign { width: 2.75rem; padding: 0; font-size: var(--t-display); line-height: 1; }
+.mix-head > .main-button { padding: 0 .8rem; font-size: var(--t-body); }
+.head-pick { flex: 1 1 4rem; min-height: 2.75rem; padding: 0 .65rem 0 .5rem; border: 0; border-radius: 2px; font: inherit; font-size: var(--t-body); color: var(--ink-hi); background: var(--raise); }
+
+.mix-day { padding: 5px .5rem 3px; overflow-x: clip; }
+.day-tracks { position: relative; cursor: pointer; }
+.day-tracks::before { content: ""; position: absolute; inset: -8px 0; }
+.claim-track { display: flex; height: 8px; margin-bottom: 2px; }
+.claim { box-sizing: border-box; border-right: 1px solid var(--bg); background: repeating-linear-gradient(135deg, var(--ink-dim) 0 2px, var(--track) 2px 5px); }
+.claim.fails { background: var(--alarm); }
+.mix-track { position: relative; height: 16px; background: var(--track); box-shadow: inset 0 0 0 1px var(--rule); }
+.mix-seg { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-right: 1px solid var(--bg); background: var(--hue); }
+/* A part that can't run keeps its job's colour, faded, on every bar; so does each part of a stopped mix (919). The track's own colour is idle time's. */
+.faded, .th-head.greyed .th-split > *, .tq-row.stopped .tq-bar > *, .person-mix.stopped .mix-split > *, .cannot-run .mix-seg { opacity: .35; }
+.mix-seg.chosen { top: -2px; bottom: -2px; box-shadow: 0 0 0 2px var(--ink-hi); z-index: 1; }
+.mix-grips { display: none; }
+.day-end { position: absolute; top: -3px; bottom: -3px; border-left: 2px solid var(--ink-hi); }
+.day-words { padding-top: 2px; color: var(--ink-dim); line-height: 1.25; }
+.day-over { color: var(--ink-hi); }
+.day-over::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; background: var(--alarm); }
+
+.mix-page > .mix-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 9rem; overflow-y: auto; padding: 0; font-variant-numeric: tabular-nums; }
+.mix-body > * { flex: none; }
+.cannot-run .mt:not(.gone) { color: var(--ink-dim); }
+.mt-mix { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-width: 5.5rem; max-width: 100%; min-height: 2.75rem; padding: 0 .65rem; font-size: var(--t-body); text-align: left; overflow-wrap: anywhere; }
+.mt-on { align-self: center; margin-left: auto; padding: 0 0.6rem; color: var(--ink); font-size: var(--t-meta); }
+.mt-list { list-style: none; margin: 0; padding: 0; }
+.mt { position: relative; box-sizing: border-box; min-height: 52px; padding: 0.35rem 0.5rem 0.35rem 0.9rem; border-bottom: 1px solid var(--rule); background: linear-gradient(var(--hue), var(--hue)) 0 0 / 5px 100% no-repeat; }
+.mt:not(.open) { display: grid; grid-template-columns: minmax(45%, 1fr) minmax(0, auto) 0.7rem; column-gap: 0.5rem; align-items: center; }
+.mt.plain { grid-template-columns: minmax(0, 1fr) auto; background: none; }
+.mt small > span { white-space: nowrap; }
+.mt .tile-mark { margin-left: 0.35em; white-space: nowrap; }
+.mt.finished .tile-mark { white-space: normal; }   /* a sentence, not a word */
+.mt .tile-mark:first-child { margin-left: 0; }   /* it starts a line, under the name */
+.mt-top > .tile-mark { flex: 0 0 100%; margin-left: 0; }   /* on the open row it has a line under the name and the buttons */
+.mt-goal { display: flex; justify-content: space-between; padding: 0.3rem 0.5rem 0.4rem 0.9rem; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.mt-goal b { color: var(--ink-hi); }
+.mt-goal { flex-wrap: wrap; align-items: center; column-gap: 0.5rem; }
+.mt-goal > :last-child { margin-left: auto; }
+.mt-goal > .mt-short { min-height: 44px; padding: 0 0.6rem; font: inherit; }
+.mt-short[aria-expanded="true"] { background: var(--press); box-shadow: inset 0 0 0 1px var(--ink-dim); }
+.mt-short[hidden] { display: none; }
+.mt-goal i { font-style: normal; color: var(--ink-dim); }
+.mix-page .mt-tap { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-hi); font: inherit; font-size: var(--t-body); line-height: 1.25; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.mt-tap::after { content: ""; position: absolute; inset: 0; }
+.mix-page .mt-tap:focus-visible { outline: none; }
+.mt-tap:focus-visible::after { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.mt small { display: block; font-size: var(--t-meta); font-weight: 400; line-height: 1.3; color: var(--ink); }
+.mt-r { text-align: right; font-size: var(--t-body); line-height: 1.25; color: var(--ink-dim); }
+.mt-r b { font-size: 1rem; color: var(--ink-hi); }
+.mt i { font-style: normal; color: var(--ink-dim); }
+.mt-chev { width: 0.45em; height: 0.45em; margin-top: -0.2em; box-sizing: border-box; border: solid var(--ink); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.mt.open { padding-block: 0.5rem; }
+.mt-top { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 2px; }
+.mt-top > .mt-name { flex: 1 1 6rem; min-width: 0; font-size: var(--t-body); line-height: 1.25; color: var(--ink-hi); overflow-wrap: anywhere; }
+.mt-set { flex: none; display: flex; max-width: 100%; align-items: center; gap: 2px; }
+.mt-set > * { min-width: 44px; }   /* at the largest text they give way, clear of the handle */
+.mt-set > .row-field { background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
+.mt-does { display: grid; gap: 2px; margin: 0.5rem 0 0; padding: 0; list-style: none; line-height: 1.35; color: var(--ink); }
+.mt-does > li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 0.75rem; }
+.mt-does b, .mt.plain b { color: var(--ink-hi); }
+.mt.idle { min-height: 44px; }
+.mt-more { padding: 0.5rem; }
+.mt-more > .quiet-button { font-size: var(--t-body); }
+.mt-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0.4rem 0.5rem; border-top: 1px solid var(--rule); background: var(--bg); }
+.mt-sheet { display: grid; gap: 6px; }
+.mt-sheet > .quiet-button { text-align: left; font-size: var(--t-body); }
+.mt-sheet .ask-field { font-weight: 400; margin-bottom: 0.3rem; }
+.mt-sheet .ask-name { min-height: 44px; box-sizing: border-box; width: 100%; padding: 0 0.7rem; border: 0; background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); color: var(--ink-hi); font: inherit; font-size: 1rem; }
+.mt-shade[hidden] { display: none; }
+.mt-shade { position: fixed; z-index: 20; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 7, 8, 0.62); }
+@media (max-width: 47.99rem) { .mt-shade { align-items: flex-end; } .mt-shade > .sheet { max-width: none; border-radius: 6px 6px 0 0; } }
+@media (min-width: 48rem) { .mix-page > .mix-body { flex: 0 1 auto; } .mt-foot { border-top: 0; } }
+.mt-keys { display: flex; flex-wrap: wrap; row-gap: 0.4rem; margin-top: 0.4rem; }
+.mt-keys > button { flex: 1 1 0; min-width: min(2.9rem, 18%); white-space: nowrap; min-height: 44px; padding: 0; border: 0; border-left: 1px solid var(--rule); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
+.mt-keys > button:first-child { border-left: 0; }
+.mt-keys > .key-out { flex: none; padding: 0 0.6rem; border-left: 0; font-size: var(--t-body); }
+.mt-keys:has(> .key-out:not([hidden])) > button:nth-last-child(2) { margin-right: .75rem; }
+.mt-keys > [aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
+.mt-foot > button { white-space: nowrap; padding-inline: 0.7rem; font-size: var(--t-body); }
+.mt-foot > .mt-undo { width: 2.75rem; margin-left: auto; padding: 0; font-size: var(--t-display); line-height: 1; }
+.mt-foot > .mt-undo + .main-button { min-width: 4rem; }
+.mt-foot { container-type: inline-size; }
+/* with the largest text on a phone, Rules, More and Add job still stand in one row */
+@container (max-width: 12rem) { .mt-foot > button { padding-inline: 0.5rem; } .mt-foot > .mt-undo + .main-button { flex: 1 1 40%; } }
+/* on a phone the two Saves have a line to themselves, side by side */
+@media (max-width: 47.99rem) { .mt-foot > .main-button:has(+ .mt-copy:not([hidden])), .mt-foot > .mt-copy { flex: 1 1 40%; } }
+.mt-foot > [aria-expanded="true"] { background: var(--press); box-shadow: inset 0 0 0 1px var(--ink-dim); }
+/* jobs to add: over the foot, and the rows scroll behind it */
+.mt-offer { max-height: min(45dvh, max(4.5rem, 100dvh - 22rem)); overflow-y: auto; padding: 0 0.5rem 0.5rem; border-top: 1px solid var(--rule); }
+.mt-offer > .group-title { padding: 0.5rem 0 0.3rem; }
+.group-note { margin-left: 0.5em; font: 400 var(--t-meta)/1.2 "Alegreya Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--ink); }
+.mt-offer > .mix-tiles { padding: 0; font-size: var(--t-body); }
+.mt [hidden], .mt-foot > [hidden], .mt-sheet > [hidden], .mt-offer[hidden], .mt-offer > [hidden], .mt-goal[hidden], .mt-stores[hidden] { display: none; }
+.mt.none .mt-tap, .mt.none .mt-name { color: var(--ink-dim); }
+.mt.gone :is(.mt-tap, .mt-name) > span:first-child { text-decoration: line-through; }
+.mt:is(.finished, .waits), .cannot-run .mt:not(.plain) { background-image: linear-gradient(color-mix(in srgb, var(--hue) 35%, var(--bg)), color-mix(in srgb, var(--hue) 35%, var(--bg))); }
+.mt:is(.finished, .waits) :is(.mt-tap, .mt-name, .mt-job-name, .row-field, .tile-mark) { color: var(--ink-dim); }
+.mt .change > .was { color: var(--ink-dim); }
+.mix-page[aria-busy="true"] .change > b { opacity: .6; }
+.mt.plain > .mt-tap { min-height: 0; cursor: default; }   /* only read: its words stand level with what is at the right, and it lights up under no mouse */
+.mt.plain > .mt-tap::after { content: none; }
+.mt > .mt-waits { grid-column: 1 / -1; }
+.mt-waits:empty { display: none; }
+.mt-waits > .why-not { margin: 0; }
+/* what stays on the foot of the screen */
+.mt-under { position: sticky; bottom: 0; z-index: 2; background: var(--bg); }
+.mt-under > .refused:not(:empty) { margin: 0; padding: 0 .5rem; }
+.mt-shade > .sheet { box-sizing: border-box; width: 100%; max-width: 30rem; max-height: calc(100dvh - 2.75rem); overflow-y: auto; padding: 1rem 1.1rem 0; background: var(--raise); }
+.mt-stores { margin: .5rem; font-size: var(--t-body); }
+.mt-on:empty { display: none; }
+.mt-has { align-self: center; }
+.mt-crew { align-self: center; margin-left: auto; }
+.mt-crew + .mt-on { margin-left: 0; }
+.mt-claim .mt-r { grid-area: 1 / 2; }
+.mt-job { box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; flex: 1 0 100%; padding: .25rem .65rem; color: var(--ink-hi); font-size: var(--t-meta); }
+.mt-job[hidden] { display: none; }
+.mt-job .mt-job-name { margin-right: auto; }
+.mt-job .mt-r { margin-left: .75rem; }
+.mt-job .card-track { order: 1; }
+.mt-part { align-content: center; column-gap: .65rem; }
+.mt-part .mt-job-name { grid-area: 1 / 1; color: var(--ink-hi); font-size: var(--t-body); line-height: 1.25; }
+.mt-part .mt-job-when { grid-area: 2 / 1; font-size: var(--t-meta); line-height: 1.3; }
+.mt-part .mt-r { grid-area: 1 / 2 / 3; }
+.mt-part .mt-store { grid-column: 1; }
+.mt-part .mt-store:empty { display: none; }
+.mt-part .card-track { grid-column: 1 / -1; }
+/* a job of somebody else's: its bar is grey, since orange says the player's hands (1006) */
+:is(.mt-job, .mt-part) .card-track { position: relative; flex: 1 0 100%; height: 3px; margin-top: 3px; background: var(--track); }
+:is(.mt-job, .mt-part) .card-fill { display: block; height: 100%; width: calc(var(--done) * 100%); transform: none; background: var(--ink-dim); animation: card-fill var(--left) linear both paused; }
+:is(.mt-job, .mt-part) .card-fill.still { animation: none; }
+:is(.mt-job, .mt-part) .card-fill.whole { width: 100%; animation: none; }
+:where([data-motion="off"]) :is(.mt-job, .mt-part) .card-fill { animation: none; }
+.mt-faces { display: flex; flex: 1 0 100%; box-sizing: border-box; align-items: center; gap: 2px; margin: 0; padding: 0 .65rem .25rem; font-size: var(--t-meta); color: var(--ink-hi); }
+.mt-faces[hidden] { display: none; }
+.mt-faces > .face { --side: calc(1.15rem / var(--ts, 1)); --face-text: var(--t-meta); }
+.mt-who > .part-title { padding: 0 .65rem; }
+.mt-users { flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: 0 .65rem .25rem; color: var(--ink-dim); font-size: var(--t-meta); overflow-wrap: anywhere; }
+.mt-who > .refused { margin: 0; padding: 0 .65rem; }
+.mt-idle { flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: 0 .65rem .25rem; color: var(--ink); font-size: var(--t-meta); }
+/* whose day it is is read whole; a long name of a mix takes a second line in what is left */
+.mix-head > .head-pick { flex: 0 1 auto; max-width: 45%; }
+.mix-head > .th-slot { display: flex; flex: 1 1 10rem; min-width: 0; }
+.mix-head .mt-mix { flex: 1; }
+.mix-head .th-slot:has(> [aria-expanded="true"]) > .tq-shade { display: block; }
+.mix-head > .refused:empty { display: none; }
+.mix-head > .refused { flex: 1 0 100%; }
+.mt-mixlist .tq-close { display: inline-block; }
+@media (min-width: 48rem) { .mt-mixlist { border-radius: 2px; box-shadow: 0 0 0 1px var(--ink-dim), 0 1rem 2rem var(--track); } .mt-mixlist .tq-close { display: none; } }
+@media (min-width: 1024px) { .mt-foot > .to-rules { display: none; } }
+.row-nudge { flex: 0 1 auto; width: 3rem; min-height: 2.75rem; padding: 0; font-size: var(--t-display); line-height: 1; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.row-nudge[aria-disabled="true"] { color: var(--ink-dim); background: var(--track); box-shadow: none; }
+.row-field { flex: none; display: flex; align-items: center; justify-content: center; width: 3.9rem; min-height: 2.75rem; box-sizing: border-box; font-size: 1rem; color: var(--ink-hi); cursor: text; }
+.row-share { width: 2.6rem; height: 2.75rem; box-sizing: border-box; padding: 0; border: 0; border-radius: 2px; text-align: right; font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; color: inherit; background: none; text-decoration: underline dotted var(--ink-dim); text-underline-offset: .25em; }
+.mix-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 2px; padding-top: 4px; }
+.mix-tiles:empty { display: none; }
+.mix-page .mix-tile > [hidden] { display: none; }
+.mix-tile { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .2rem .5rem; box-sizing: border-box; border: 0; border-radius: 2px; cursor: pointer; text-align: left; font: inherit; line-height: 1.12; color: var(--ink); background: var(--raise); }
+@media (hover: hover) { .mix-tile:hover { background-color: var(--press); } }
+.tile-plus { font-size: var(--t-body); color: var(--ink-hi); }
+.mix-tile > .tile-name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.mix-tile { flex-wrap: wrap; align-content: center; row-gap: .1rem; }
+.tile-hour { display: flex; flex-wrap: wrap; flex: 0 0 100%; gap: 0 .7em; font-size: var(--t-meta); }
+.tile-hour:empty { display: none; }
+.tile-hour b { font-weight: 700; color: var(--ink-hi); }
+.tile-hour > .short::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .35em; box-sizing: border-box; border: 2px solid var(--alarm); border-radius: 50%; }
+.tile-mark { font-weight: 700; color: var(--ink-hi); }
+.tile-mark.full::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .3em; background: var(--alarm); }
+.mix-notice { padding: .4rem .6rem; margin-bottom: 4px; border-left: 3px solid var(--alarm); color: var(--ink-hi); background: var(--press); }
+.th-foot .th-mix[aria-expanded="true"]::after { display: none; }   /* a stopped mix: once its list is open, Edit there has the light */
+.stop-lesson { flex: none; margin: 0 0 4px; padding: .4rem .6rem; border-left: 3px solid var(--alarm); color: var(--ink-hi); }
+.strip:has(> .stop-lesson:not([hidden])) { display: flex; flex-direction: column; }
+.strip:has(> .stop-lesson:not([hidden])) > .lines { flex: 1 1 0; min-height: 0; height: auto; }
+/* the slot is kept until the tab opens */
+.tabs > .tab[data-tab="rules"][hidden] { display: flex; visibility: hidden; }
+@media (min-width: 1024px) { .rail .tab[data-tab="rules"] { grid-row: 4; } }
+.ask-field { display: flex; flex-direction: column; gap: 4px; color: var(--ink-hi); }
+.mix-twice { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-bottom: 4px; }
+.twice-title { grid-column: 1 / -1; color: var(--ink-hi); font-weight: 700; }
+.twice-one { font-size: var(--t-body); text-align: left; padding: .4rem .6rem; }
+.twice-strip { display: flex; height: calc(16px * var(--ts, 1)); margin-top: 4px; background: var(--track); overflow: hidden; }
+.twice-seg { box-sizing: border-box; border-right: 1px solid var(--bg); background: var(--hue); color: var(--on-ember); font-size: calc(12px * var(--ts, 1)); line-height: calc(16px * var(--ts, 1)); text-align: center; }
+
+
+
+/* the wide head of the work column (mixes/entry.ts): the split, the mix's name, which is the list of mixes, and Edit */
+.th-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: .8rem 1rem; background: var(--raise); border-bottom: 1px solid var(--rule); font-size: var(--t-body); line-height: 1.2; }
+.th-head[hidden], .th-head [hidden] { display: none; }
+.th-says, .th-head > .refused, .th-head > .first { grid-column: 1 / -1; }
+.th-split { display: flex; gap: 1px; height: 6px; background: var(--track); }
+.th-split > span { background: var(--hue); }
+.th-head.waits .th-split { opacity: .4; }
+.th-parts { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin: 0 0 .3rem; padding: 0; list-style: none; font-size: var(--t-meta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.th-parts > li::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; background: var(--hue); }
+.th-parts b { font-weight: 500; color: var(--ink-hi); }
+.th-head .quiet-button { min-height: 44px; padding: 0 .8rem; background: var(--press); font-size: var(--t-body); }
+.th-head .th-mix { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.th-head > .first { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; }
+.th-head > .first > .offer-both { font-weight: 500; }
+.hands-draft { color: var(--ink-dim); }
+.th-says { display: flex; flex-wrap: wrap; gap: 0 .75rem; margin: 0; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
+.hands-wasted::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }   /* a full store's mark, as on Stores and in the strip */
+/* one job has the hands: its row, with the ground of the tile in hand, lies over the split and its legend. The row is in the place
+   while unseen too, so the place is one height in both states */
+.th-what { display: grid; grid-column: 1 / -1; }
+.th-what > * { grid-area: 1 / 1; min-width: 0; }
+.th-mixed { display: grid; gap: 6px; align-content: start; }
+.th-what.one > .th-mixed, .th-what:not(.one) > .th-one { visibility: hidden; }
+.th-head .th-one { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; justify-content: space-between; align-content: center; align-items: center; gap: 0 .6rem; box-sizing: border-box; min-height: 48px; padding: .3rem .7rem calc(.3rem + 6px); overflow: hidden; border-radius: 2px; color: var(--ink-hi); }
+.th-one > .mt-job-name { min-width: 0; margin-right: auto; overflow-wrap: anywhere; }
+.th-one > .mt-job-when { font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
+.th-head .th-one .card-fill::after { height: 6px; }   /* as thick as the split */
+.th-mixsays { display: grid; min-width: 0; }
+.th-after { font-size: var(--t-meta); color: var(--ink); }
+.th-head > .refused:empty { display: none; }
+.th-head > .refused { margin: 0; }
+
+@media (min-width: 1024px) {
+  .panel-lead .th-head { margin: 0 -1.2rem; padding: .8rem 1.2rem; }
+}
+
+@media (min-width: 48rem) {
+  .mix-page { width: 100%; max-width: 36rem; margin: 0 auto calc(-1 * var(--bar-h)); }
+  .mix-track { height: 24px; }
+  .mix-grips { display: block; }
+  .mix-grip { position: absolute; z-index: 2; top: -4px; bottom: -4px; width: 24px; margin-left: -12px; cursor: ew-resize; touch-action: none; }
+  .mix-grip::after { content: ""; position: absolute; top: 8px; bottom: 8px; left: 10px; width: 4px; border-radius: 2px; background: var(--ink-hi); box-shadow: 0 0 0 1px var(--bg); }
+}

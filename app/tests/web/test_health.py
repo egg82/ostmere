@@ -3,7 +3,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from ashfall_app.web import page as page_files
-from ashfall_app.main import create_app, read_changes
+from ashfall_app.main import create_app
 from pytest import MonkeyPatch
 
 
@@ -12,23 +12,6 @@ def test_healthz_reports_the_build(monkeypatch: MonkeyPatch):
     response = TestClient(create_app()).get("/healthz")
     assert response.status_code == 200
     assert response.json() == {"status": "ok", "version": "abc123"}
-
-
-def test_index_serves_the_page():
-    response = TestClient(create_app()).get("/")
-    assert response.status_code == 200
-    assert "<title>The Breaking of Ostmere</title>" in response.text
-
-
-def test_changes_read_from_the_file_ci_writes(tmp_path: Path):
-    f = tmp_path / "changes.txt"
-    f.write_text("2026-10-11 ashfall: a thing\n2026-10-10 ashfall: an older thing\n\n")
-    assert [c.subject for c in read_changes(f)] == ["ashfall: a thing", "ashfall: an older thing"]
-    assert read_changes(f)[0].date == "2026-10-11"
-
-
-def test_changes_empty_without_the_file(tmp_path: Path):
-    assert read_changes(tmp_path / "missing.txt") == []
 
 
 def test_assets_served_from_the_volume_with_types_and_long_cache(tmp_path: Path, monkeypatch: MonkeyPatch):
@@ -70,28 +53,17 @@ def test_assets_404_and_app_starts_without_the_volume(tmp_path: Path, monkeypatc
     assert client.get("/healthz").status_code == 200
 
 
-def test_favicon_set_is_served() -> None:
-    client = TestClient(create_app())
-    for path, kind in [("/favicon.ico", "image/x-icon"), ("/icons/favicon.svg", "image/svg+xml"),
-                       ("/icons/apple-touch-icon.png", "image/png")]:
-        response = client.get(path)
-        assert response.status_code == 200, path
-        assert response.headers["content-type"].startswith(kind), path
-    page = client.get("/").text
-    assert 'href="/favicon.ico"' in page and "/icons/favicon.svg" in page and "/icons/apple-touch-icon.png" in page
-
-
 def test_the_page_loads_the_bundle_of_its_own_build(tmp_path: Path, monkeypatch: MonkeyPatch):
     """Mid-deploy a page and its bundle can come from two builds: the page names its build in the bundle's path, so the
     other build answers 404 there (and the page reloads once, static/index.html) instead of running a foreign bundle."""
-    (tmp_path / "game.js").write_text("// js")
-    (tmp_path / "game.css").write_text("/* css */")
+    (tmp_path / "front.js").write_text("// js")
+    (tmp_path / "front.css").write_text("/* css */")
     monkeypatch.setattr(page_files, "CLIENT", tmp_path)
     monkeypatch.setenv("BUILD_VERSION", "main-abc-1")
     client = TestClient(create_app())
     page = client.get("/").text
     assert "{{build}}" not in page
-    for name in ["game.js", "game.css"]:
+    for name in ["front.js", "front.css"]:
         assert f'"/build/main-abc-1/{name}" onerror="bootFailed()"' in page
         assert client.get(f"/build/main-abc-1/{name}").status_code == 200
         assert client.get(f"/build/main-abc-0/{name}").status_code == 404   # another build's path

@@ -5,7 +5,8 @@ from collections import defaultdict
 from collections.abc import Iterator
 from pathlib import Path
 
-from sheet_model import Record, Sheet, change_of, shared
+from opening.check import problems as opening
+from sheet_model import OPENING, Record, Sheet, change_of, shared
 from sheet_pieces import problems as pieces
 from sheet_places import problems as places
 from sheet_sources import problems as sources
@@ -14,6 +15,8 @@ from sheet_standing import problems as standing
 
 OPEN: dict[str, set[None]] = {"per": {None}, "scope": {None}}
 """What may be left as null."""
+OPENING_KINDS = ("need", "need_cost", "wait", "clock_end", "upside")
+"""Kinds of word that only the opening's screens ask for, each by its kind and its id."""
 PLAYS = ("once", "bed", "music", "silence", "stop")
 TILE = 40
 """The characters that fit under a card's name on its tile, on two lines."""
@@ -23,33 +26,44 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     words = defaultdict[str, set[str | None]](set)
     for word in shared(root / "vocabulary", "acts-vocabulary"):
         words[word["field"]].add(word["value"])
+    own = shared(root / OPENING, "targets") if (root / OPENING).exists() else list[Record]()
+    targets = [*shared(root / "vocabulary", "targets"), *own]
+    here = defaultdict[str, set[str | None]](set, {k: set(v) for k, v in words.items()})
+    for row in own:
+        here[row["field"]].add(row["phrase"])
+    here["per"].add("hand_hour")
+    stores = frozenset[str](i for t in own if t["field"] == "of" and t["kind"] == "store" for i in t["ids"])
     out, rates, drawn = list[str](), set[str](), set[str]()
     for sheet in sheets:
         rates |= {f"{sheet.id}/{r['id']}" for r in sheet["rates"]}
         drawn |= {i for s in sheet["scene"] for i in (s["id"], f"{sheet.id}/{s['id']}")}
         out += [f"{sheet.id}: scene {s['id']} draws the fire of {r}, which is no rate" for s in sheet["scene"] for r in s.get("fire_of", []) if r not in rates]
         out += [f"{sheet.id}: scene {s['id']} takes over {r}, which isn't an earlier one" for s in sheet["scene"] for r in s.get("takes_over", []) if r not in drawn]
-        out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, words, rates), *_named(sheet))]
+        out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, here if sheet.id == OPENING else words, rates), *_named(sheet))]
     out += _before(sheets)
     out += [f"{sheet.id}: sound {s['id']} is of the fire of {r}, which is no rate" for sheet in sheets for s in sheet["screen"] for r in s.get("fire_of", []) if r not in rates]
     out += [f"{sheet.id}: rate {r['id']} cuts {x}, which {'is no rate' if x not in rates else 'only a times can'}" for sheet in sheets for r in sheet["rates"] for x in r.get("cuts", []) if x not in rates or r["acts"]["op"] != "times"]
     ui = shared(root, "ui-words")
     out += [*twice(ui), *crews(sheets, ui), *closed(sheets, ui), *abilities(sheets, shared(root, "abilities")), *claims(sheets, ui), *upsides(sheets, ui), *needs(sheets, shared(root, "needs"), ui)]
-    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui)
+    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}, stores) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui, stores) + opening(sheets, ui, targets, root)
 
 
 def twice(ui: list[Record]) -> Iterator[str]:
-    """Screens get a word by its id, so only a line of the bill and the setting it is named for may share one. An upside goes by its card."""
-    kinds = defaultdict[str, list[str]](list)
+    """Screens get a word by its id, so only a line of the bill and the setting it is named for may share one, and the
+    words a cause has one after another."""
+    rows = defaultdict[str, list[Record]](list)
     for word in ui:
-        if word["kind"] != "upside":
-            kinds[word["id"]].append(word["kind"])
-    yield from (f"ui-words: {i} is there more than once, as {', '.join(k)}" for i, k in kinds.items() if len(k) > 1 and sorted(k) != ["bill", "setting"])
+        rows[f"{word['kind']}:{word['id']}" if word["kind"] in OPENING_KINDS else word["id"]].append(word)
+    for i, there in rows.items():
+        kinds = [w["kind"] for w in there]
+        later = set(kinds) == {"cause"} and all("when" in w for w in there[1:])
+        if len(there) > 1 and sorted(kinds) != ["bill", "setting"] and not later:
+            yield f"ui-words: {i} is there more than once, as {', '.join(kinds)}"
 
 
 def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
-    """Every crew with a day of its own has a name for its row, and no name is left over."""
-    want = {f"crew:{c['crew']}" for s in sheets for c in s["crews"]} - {"crew:party", "crew:water_office_clerks"}
+    """Every crew with a day of its own has a name for its row, and no name is left over. The opening's crews have no row."""
+    want = {f"crew:{c['crew']}" for s in sheets if s.id != OPENING for c in s["crews"]} - {"crew:party", "crew:water_office_clerks"}
     have = {w["id"] for w in ui if w["kind"] == "crew"}
     cards = {c["id"] for s in sheets for c in s["play"]}
     yield from (f"{s.id}: crew {c['crew']} works {i}, which is no card" for s in sheets for c in s["crews"] for i in c.get("works", []) if i not in cards)
@@ -57,8 +71,8 @@ def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
 
 
 def closed(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
-    """Every crew whose people the player can't move says why, and no other does."""
-    named = [c for s in sheets for c in s["crews"] if c["crew"] not in ("party", "water_office_clerks")]
+    """Every crew whose people the player can't move says why, and no other does. The opening's crews have no row."""
+    named = [c for s in sheets if s.id != OPENING for c in s["crews"] if c["crew"] not in ("party", "water_office_clerks")]
     opened = {c["crew"] for c in named if c.get("open")}
     yield from (f"crews: {c} is open in one row and not in another" for c in sorted({c["crew"] for c in named if not c.get("open")} & opened))
     want = {f"stays:{c['crew']}" for c in named} - {f"stays:{c}" for c in opened}
@@ -69,7 +83,7 @@ def closed(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
 def abilities(sheets: list[Sheet], rows: list[Record]) -> Iterator[str]:
     """What people can do names people there are and skills that a job in a mix has, each once in a row."""
     people = {p["person"] for s in sheets for p in s["people"]}
-    skills = {c["skill"] for s in sheets for c in s["play"] if not isinstance(c["who"], dict) and isinstance(c["skill"], str)}
+    skills = {c["skill"] for s in sheets for c in s["play"] if isinstance(c.get("skill"), str) and not isinstance(c.get("who"), dict)}
     for row in rows:
         listed = [*row["cant"], *row["slow"], *row["good"]]
         if row["person"] not in people:
@@ -86,7 +100,8 @@ def upsides(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
     opens = ("setting", "passes", "lands", "at_once")
     want = {c["id"] for s in sheets if s.id != "i-0" for c in s["play"]
             if c.get("inputs") and c.get("kind") != "standing" and not isinstance(c["who"], dict) and not any(c.get(k) for k in opens)}
-    rows = [w for w in ui if w["kind"] == "upside"]
+    openings = {c["id"] for s in sheets if s.id == OPENING for c in s["play"]}
+    rows = [w for w in ui if w["kind"] == "upside" and w["id"] not in openings]
     have = [w["id"] for w in rows]
     yield from (f"ui-words: the upside of {i} is {'missing' if i in want else 'for no card that has one'}" for i in sorted(want ^ set(have)))
     yield from (f"ui-words: {i} has more than one upside" for i in sorted({i for i in have if have.count(i) > 1}))

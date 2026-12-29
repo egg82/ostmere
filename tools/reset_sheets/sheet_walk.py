@@ -3,6 +3,8 @@
 An act is walked from where the players ended the act before it, so a check costs what its own acts cost. Walked acts are
 kept in a cache named by the content of their sheets and of this reader: an act is walked again only when it, an earlier
 act or the reader has changed.
+
+No load is laid on drying_wall here: no wood is counted, so dry wood never runs out.
 """
 from __future__ import annotations
 

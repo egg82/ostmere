@@ -11,6 +11,8 @@ from sheet_model import Record, Sheet, load, shared
 from sheets import ROOT
 
 SHEETS = load(ROOT)
+AT = [s.id for s in SHEETS].index("i-1")
+"""The stretch that the faults are planted in."""
 LINES = shared(ROOT, "bill")
 WORDS = {line["id"] for line in LINES}
 
@@ -32,7 +34,7 @@ PLANTS: list[tuple[Callable[[Sheet], object], str]] = [
 
 @pytest.mark.parametrize(("plant", "says"), PLANTS)
 def test_a_planted_fault_in_a_crew_is_found(plant: Callable[[Sheet], object], says: str) -> None:
-    sheet = copy.deepcopy(SHEETS[0])
+    sheet = copy.deepcopy(SHEETS[AT])
     plant(sheet)
     found = check.problems([sheet])
     assert any(says in p for p in found), found

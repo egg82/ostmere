@@ -37,7 +37,7 @@ SLOPE_TOP, SLOPE_CREST = 0.55, 0.2
 """How much of the haze colour the far slope takes at the art's top and at the crest."""
 
 
-def _crest_y(x: float) -> float:
+def crest_y(x: float) -> float:
     """The crest's height at x: a long low line, a little uneven."""
     return CREST + 5 * math.sin(x / 41) + 3 * math.sin(x / 17 + 1)
 
@@ -102,7 +102,7 @@ def lowland(rng: random.Random, rim_y: list[int]) -> Image.Image:
     cut = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(cut)
     for x in range(W):
-        d.line(((x, 0), (x, int(_crest_y(x)))), fill=255)
+        d.line(((x, 0), (x, int(crest_y(x)))), fill=255)
     out = Image.composite(above, below, cut)
     for x, y in enumerate(rim_y):
         out.paste((0, 0, 0, 0), (x, y, x + 1, H))

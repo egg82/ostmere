@@ -3,16 +3,17 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
-from sheet_model import Record, Sheet
+from sheet_model import OPENING, Record, Sheet
 
 RUNS = {"hour", "day", "night", "week"}
 
 
-def problems(sheets: list[Sheet], ui: list[Record]) -> list[str]:
+def problems(sheets: list[Sheet], ui: list[Record], opening: frozenset[str] = frozenset()) -> list[str]:
+    """`opening` is the stores that only the opening has. A rate of one may say what it is shown as, and need not."""
     stores = {w["id"] for w in ui if w["kind"] == "item" and w.get("comes_by") != "claim"}
     named = {"card": {c["id"] for s in sheets for c in s["play"]}, "person": {p["person"] for s in sheets for p in s["people"]},
              "word": {w["id"] for w in ui if w["kind"] == "cause"}}
-    out = [f"{s.id}: rate {r['id']}: {w}" for s in sheets for r in s["rates"] for w in _wrong(r, stores, named)]
+    out = [f"{s.id}: rate {r['id']}: {w}" for s in sheets for r in s["rates"] for w in _wrong(r, stores | (opening if s.id == OPENING and "shown_as" in r else frozenset()), named)]
     finds = {w["id"] for w in ui if w.get("comes_by") == "find"}
     out += [f"{s.id}: rate {r['id']}: {r['acts']['of']} is a find, and nothing runs on it" for s in sheets for r in s["rates"] if r.get("acts", {}).get("of") in finds and (r["acts"]["on"] == "cap" or r["acts"].get("per") in RUNS)]
     used = {r["shown_as"].get("word") for s in sheets for r in s["rates"] if "shown_as" in r}

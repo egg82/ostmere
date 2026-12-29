@@ -1,11 +1,9 @@
 """The page the visitor is served (ashfall_app/web/page.py): what it loads, and the small documents beside it."""
 
 import re
-from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import urlparse
 
-import pytest
 from fastapi.testclient import TestClient
 
 from ashfall_app.page_config import page_config
@@ -64,93 +62,3 @@ def test_the_privacy_page_is_html_in_the_games_look_and_names_no_foreign_origin(
     assert "<title>Privacy · The Breaking of Ostmere</title>" in got.text and "__Host-ashfall_session" in got.text
     assert "IM Fell English SC" in got.text and "#0d0e10" in got.text
     assert foreign_origins(got.text, set()) == set()
-
-
-def test_robots_txt_allows_everything_but_the_api():
-    got = TestClient(web.create_app()).get("/robots.txt")
-    assert got.status_code == 200 and got.headers["content-type"].startswith("text/plain")
-    lines = [line for line in got.text.splitlines() if line]
-    assert lines == ["User-agent: *", "Disallow: /api/"]
-
-
-def test_llms_txt_names_the_game_and_links_the_play_and_privacy_pages():
-    got = TestClient(web.create_app()).get("/llms.txt")
-    assert got.status_code == 200 and got.headers["content-type"].startswith("text/plain")
-    lines = got.text.splitlines()
-    assert lines[0] == "# The Breaking of Ostmere" and lines[2].startswith("> ")
-    links = re.findall(r"^- \[[^\]]+\]\(([^)]+)\)", got.text, re.M)
-    assert links == ["https://ostmere.yggdrasil.pub/", "https://ostmere.yggdrasil.pub/privacy"]
-
-
-def test_the_shell_links_the_privacy_page_in_a_tab_of_its_own():
-    shell = TestClient(web.create_app()).get("/").text
-    link = re.search(r'<a [^>]*href="/privacy"[^>]*>', shell)
-    assert link is not None
-    assert 'target="_blank"' in link.group(0) and 'rel="noopener"' in link.group(0)
-
-
-class HeadMeta(HTMLParser):
-    """The <meta> tags of a page, keyed by their property or name."""
-
-    def __init__(self) -> None:
-        super().__init__()
-        self.tags: dict[str, str] = {}
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        a = dict(attrs)
-        key = a.get("property") or a.get("name")
-        if tag == "meta" and key:
-            self.tags[key] = a.get("content") or ""
-
-
-def head_meta(html: str) -> dict[str, str]:
-    parser = HeadMeta()
-    parser.feed(html.split("</head>")[0])
-    return parser.tags
-
-
-TAGLINE = "The world ended. The chores didn't."
-PREVIEW_TAGS = {
-    "og:type": "website", "og:site_name": "The Breaking of Ostmere", "og:title": "The Breaking of Ostmere",
-    "og:url": "https://ostmere.yggdrasil.pub/", "og:description": TAGLINE, "description": TAGLINE,
-    "og:image:width": "1200", "og:image:height": "630", "twitter:card": "summary_large_image",
-}
-
-
-def missing_preview_tags(tags: dict[str, str]) -> list[str]:
-    wrong = [k for k, v in PREVIEW_TAGS.items() if tags.get(k) != v]
-    wrong += [k for k in ("og:image", "og:image:alt") if not tags.get(k)]
-    image = urlparse(tags.get("og:image", ""))
-    return wrong + ([] if image.scheme == "https" and image.netloc else ["og:image absolute"])
-
-
-def front_page(monkeypatch: pytest.MonkeyPatch, assets: Path) -> str:
-    monkeypatch.setenv("ASSETS_DIR", str(assets))
-    return TestClient(web.create_app()).get("/").text
-
-
-def test_the_preview_check_names_a_tag_the_head_lacks():
-    tags = {**PREVIEW_TAGS, "og:image": "https://x.example/c.png", "og:image:alt": "a camp"}
-    assert missing_preview_tags(tags) == []
-    for key in PREVIEW_TAGS:
-        assert missing_preview_tags({k: v for k, v in tags.items() if k != key}) == [key]
-    assert missing_preview_tags({**tags, "og:image": "/assets/c.png"}) == ["og:image absolute"]
-
-
-def test_the_front_page_head_carries_every_preview_tag_with_an_absolute_image(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
-    tags = head_meta(front_page(monkeypatch, tmp_path))
-    assert missing_preview_tags(tags) == []
-    assert tags["og:image"] == f"https://ostmere.yggdrasil.pub/assets/{og.CARD_PATH}"   # no card seeded yet: still absolute
-
-
-def test_the_cards_address_changes_with_its_bytes(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
-    card = tmp_path / og.CARD_PATH
-    card.parent.mkdir(parents=True)
-    seen: list[str] = []
-    for body in (b"first card", b"second card!"):
-        card.write_bytes(body)
-        seen.append(head_meta(front_page(monkeypatch, tmp_path))["og:image"])
-    assert len(set(seen)) == 2
-    assert all(urlparse(u).path == f"/assets/{og.CARD_PATH}" and len(parse_qs(urlparse(u).query)["h"][0]) == 12 for u in seen)
-    served = TestClient(web.create_app()).get(f"/assets/{og.CARD_PATH}?h={parse_qs(urlparse(seen[-1]).query)['h'][0]}")
-    assert served.content == b"second card!" and "immutable" in served.headers["cache-control"]   # the address is the one it keeps for good

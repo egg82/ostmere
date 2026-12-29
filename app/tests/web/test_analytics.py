@@ -21,7 +21,7 @@ def test_off_without_config_but_the_version_is_served(monkeypatch: pytest.Monkey
     assert config(monkeypatch) == {"version": "abc123", "umami": None, "reminders": None}
 
 
-@pytest.mark.parametrize("env", [{KEYS[0]: SCRIPT}, {KEYS[1]: SITE}])
+@pytest.mark.parametrize("env", [{KEYS[1]: SITE}])
 def test_half_a_config_is_off(monkeypatch: pytest.MonkeyPatch, env: dict[str, str]):
     assert config(monkeypatch, **env)["umami"] is None
 

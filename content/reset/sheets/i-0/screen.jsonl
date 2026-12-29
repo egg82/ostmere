@@ -1,0 +1,32 @@
+{"id": "book", "when": "done:search_coat", "lines": [], "why": "opening.toml features"}
+{"id": "mix", "when": "done:clear_spot", "lines": ["note_mix"], "beside": {"part": "mix"}, "why": "opening.toml features"}
+{"id": "ring", "when": "done:ring_it", "lines": [], "why": "opening.toml features"}
+{"id": "ledger", "when": "done:strike_fire", "lines": [], "why": "opening.toml features"}
+{"id": "craft", "when": "done:knap_edge", "lines": [], "why": "opening.toml features"}
+{"id": "stool", "when": "done:make_stool", "lines": [], "why": "opening.toml features"}
+{"id": "fireback", "when": "done:build_fireback", "lines": [], "why": "opening.toml features"}
+{"id": "keeps_going", "when": "done:evening", "lines": ["note_rules"], "beside": {"part": "rules"}, "why": "opening.toml features"}
+{"id": "rule_mark", "when": "done:evening", "lines": ["note_rule_mark"], "beside": {"part": "rule_mark"}, "why": "The choice in a mark isn't seen unless looked for"}
+{"id": "night", "when": "seen:t_nightfall", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "morning", "when": "seen:t_morning", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "lean_to", "when": "done:build_lean_to", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "larder", "when": "done:build_larder", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "smoke_rack", "when": "done:build_smoke_rack", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "prints", "when": "seen:t_prints", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "n1", "when": "done:take_stock", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "roots_to_stock", "when": "seen:t_stock_ready", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "screen", "when": "done:screen_fire", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "n1_named", "when": "done:give_stool", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "dusk_2", "when": "seen:t_dusk_2", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "night_2", "when": "seen:t_night_2", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "night_2_sound", "when": "seen:t_night_2", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "morning_3", "when": "seen:t_morning_3", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "n1_shelter", "when": "done:build_shelter", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "woodstack", "when": "done:build_woodstack", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "cart_news", "when": "seen:t_b4_went | seen:t_b4_she_went", "lines": [], "why": "days/week_one/day_two.toml features"}
+{"id": "coming", "when": "seen:t_first_wood", "lines": ["note_coming"], "beside": {"part": "coming"}, "why": "567: what the countdown means"}
+{"id": "snd_fire", "when": "done:strike_fire", "fire_of": ["i-0/need_fire", "i-1/r_camp_fire", "i-1/r_hearth"], "sound": "a small wood fire, close", "piece": "small_fire", "asset": "small_fire", "why": "The first sound in the game is the fire that the player made", "plays": "bed", "at": "town"}
+{"id": "music", "when": "seen:t_evening", "sound": "faint, slow music for the Still, easy to forget", "piece": ["quiet_roe", "quiet_fruits"], "asset": ["quiet_roe", "quiet_fruits"], "why": "i-1's music goes on from here", "plays": "music"}
+{"id": "music_first_glow", "when": "always", "sound": "a slow, strange tune", "piece": "hand_tune", "asset": "hand_tune", "on_line": "l_dusk_1", "why": "The first music in the game, with the first thing that can't be explained", "plays": "music"}
+{"id": "music_second_person", "when": "always", "sound": "the opening of a plain, warm tune", "piece": "company_tune", "asset": "company_tune", "on_line": "l_b3_2", "off_line": {"line": "l_b3_4", "how": "fade"}, "why": "Somebody comes in to the fire", "plays": "music"}
+{"id": "snd_howl_first", "when": "seen:t_h1", "sound": "one wolf, far off, then nothing", "piece": "wolf_howl", "asset": "wolf_howl", "why": "With l_night_2, which says it in words. The second wolf answers in i-1's K3", "plays": "once"}

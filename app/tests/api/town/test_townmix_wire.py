@@ -62,12 +62,14 @@ def decide(g: Game, save: e.Save, rules: e.Rules, decision: w.Decision) -> e.Sav
     return e.decide(save, rules, save.time, g.verb(decision))
 
 
-def test_the_view_serves_the_town_mix_before_and_after_the_join(game: Callable[[e.Rules], Game]):
-    before_rules, rules = old_rules(), new_rules()
-    before = game(before_rules).view(saved_before_the_join())
+def test_the_view_serves_no_town_mix_before_the_join(game: Callable[[e.Rules], Game]):
+    before = game(old_rules()).view(saved_before_the_join())
     assert (before.running_town_mix_id, before.town_mix_order) == (None, None)
     assert not [u for u in before.unlocked if u.category is w.UnlockKind.JOINED]
-    save = joined_save()
+
+
+def test_the_view_serves_the_town_mix_after_the_join(game: Callable[[e.Rules], Game]):
+    rules, save = new_rules(), joined_save()
     wire = game(rules).view(save)
     assert w.View.model_validate(wire.model_dump()) == wire
     assert wire.running_town_mix_id == str(TOWN)

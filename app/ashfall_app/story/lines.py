@@ -1,0 +1,160 @@
+"""Which version of a line plays (EN71), and a line as the player sees it (EN73)."""
+import re
+from collections.abc import Callable, Mapping, Sequence
+from fractions import Fraction
+from functools import partial
+from itertools import groupby
+from math import ceil
+from typing import Protocol
+
+from ..design.catalogue import Catalogue
+from ..design.conditions import Condition, Fact, Facts, Value
+from ..design.evaluate import first
+from ..design.facts import KeptFacts
+from ..design.ids import BUILT, PLAYER, BeatId, PersonId, StateId
+from ..design.records import Blank, Line, Screen, Slot
+from ..design.saying.sums import Answer, NeverOut, NoNumber, comes_to
+from ..design.saying.words import digits, said, words
+from ..design.sets import applied
+from ..design.sum_language import Ref
+from ..engine.core.ids import CardId, OfferId, StoreId
+from ..engine.core.units import QUANTITY_SCALE
+from .reading import Working
+
+CARD, TELLING = "card:", "telling"
+"""What a card's own lines play in, and the game's own voice."""
+FIGURED = (Slot.GOAL, Slot.SCREEN)
+"""With cards and their buttons, where a plain number that voice says is in digits. Everywhere else it is in words (EN74)."""
+BY_ANSWER = frozenset({"game:last_lamp_reach"})
+"""Names that differ from one of a card's answers to the next, so that an answer's own words ask them as though it were given."""
+
+
+class Holds(Protocol):
+    def holds(self, when: Condition) -> bool: ...
+
+
+def speaks(line: Line, facts: Holds) -> bool:
+    """Its `when` holds, and nothing hushes it (EN12)."""
+    return facts.holds(line.hush) and facts.holds(line.when)
+
+
+def versions(catalogue: Catalogue, where: Slot | str, facts: Facts, fits: Callable[[Line], bool] = lambda _: True) -> tuple[Line, ...]:
+    """For each `seq`, the first version that holds, of those that `fits` lets in."""
+    by_seq = groupby(filter(fits, catalogue.lines.get(where, ())), key=lambda line: line.seq)
+    held = (next((line for line in group if speaks(line, facts)), None) for _, group in by_seq)
+    return tuple(line for line in held if line is not None)
+
+
+BLANK = re.compile(r"\{([^{}]*)\}")
+UNKNOWN = "[?]"
+"""What a player sees where a run has no number for a blank: a mark, never a made-up number (EN73)."""
+
+
+def fill(work: Working, line: Line, moved: Mapping[StoreId, int] | None = None, built: tuple[CardId, ...] = ()) -> str:
+    """The line as somebody says it now. `moved` is what its scene's gives and takes come to, in engine units, and `built` what
+    coming home names."""
+    if not line.blanks:
+        return line.text
+
+    def put(found: re.Match[str]) -> str:
+        if (blank := line.blanks.get(found[1])) is None:
+            return found[0]
+        return _said(work, line, blank, moved or {}, built, found.string[:found.start()])
+    return " ".join(BLANK.sub(put, line.text).split())
+
+
+def _said(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...],
+          before: str) -> str:
+    try:
+        return worth(work, line, blank, moved, built, before)
+    except NoNumber:
+        return UNKNOWN
+
+
+def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...],
+          before: str) -> str:
+    """`before` is the line up to the blank. Raises NoNumber, also where daily talk would count nothing and has no `zero` words (ruling 615)."""
+    shown = line.where in FIGURED or str(line.where).startswith(CARD)
+    plain = digits if shown and line.who == TELLING else words
+    if blank.people:
+        there = sum(work.facts.holds(when) and work.facts.busy(person) is None for person, when in blank.people)
+        return said(_counted(line, blank, Fraction(there)), blank.style, plain, before, blank.zero)
+    which = first(blank.sum, work.facts.holds)
+    if which is None:
+        raise NoNumber(f"{line.id}: none of its cases holds")
+    if which == BUILT:
+        return " ".join(fill(work, told) for card in built for told in versions(work.catalogue, f"built:{card}", work.facts) if told.text)
+
+    def numbers(facts: KeptFacts) -> Callable[[Ref], Answer]:
+        rest = work.numbers(facts)
+
+        def ask(ref: Ref) -> Answer:
+            if ref.kind in ("gives", "takes"):
+                return _moves(work, line, ref, moved)
+            return work.numbers(_as_answered(work.catalogue, line, facts))(ref) if ref.text in BY_ANSWER else rest(ref)
+        return ask
+    body = work.catalogue.sums[which].body
+    try:
+        answer = comes_to(body, work.facts, numbers, partial(word, work.catalogue, work.facts))
+    except NeverOut:
+        if not blank.never:
+            raise
+        return said(blank.never, "", plain, before)
+    if isinstance(body, Ref) and body.kind == "store" and body.parts[0] in work.catalogue.rounded_up and isinstance(answer, Fraction):
+        answer = Fraction(ceil(answer))   # Only as it is said: a sum that reckons with the store has what is there.
+    return said(_counted(line, blank, answer), blank.style, plain, before, blank.zero)
+
+
+def _as_answered(catalogue: Catalogue, line: Line, facts: KeptFacts) -> KeptFacts:
+    """With the states its answer sets, where the line is one of an answer's own words in any version."""
+    question = catalogue.questions.get(OfferId(str(line.where).removeprefix(CARD)))
+    words = {other.id for other in catalogue.lines.get(line.where, ()) if other.seq == line.seq}
+    given = next((a for a in (question.answers if question else ()) if words.intersection(a.card)), None)
+    if given is None:
+        return facts
+
+    def now(name: StateId) -> Value:
+        value = facts.value((Fact.STATE, name))
+        assert not isinstance(value, frozenset)
+        return value
+    return facts.supposing({(Fact.STATE, str(name)): value for name, value in applied(given.sets, now).items()})
+
+
+def _counted(line: Line, blank: Blank, answer: Answer) -> Answer:
+    if answer == 0 and not blank.zero and line.where in (Slot.CHATTER, Slot.NAG):
+        raise NoNumber(f"{line.id}: there is nothing to count")
+    return answer
+
+
+def _moves(work: Working, line: Line, ref: Ref, moved: Mapping[StoreId, int]) -> Answer:
+    """In that scene's own lines what it really moved, and anywhere else what the scene says it moves."""
+    beat, item = work.catalogue.beats[BeatId(ref.parts[0])], StoreId(ref.parts[1])
+    if line.where in (beat.id, beat.says):
+        return Fraction(abs(moved.get(item, 0)), QUANTITY_SCALE)
+    found = [m for m in beat.moves if m.store == item and m.takes == (ref.kind == "takes")]
+    if not found or found[0].part or found[0].each is not None:
+        raise NoNumber(ref.text)
+    return found[0].amount
+
+
+def called(rows: Sequence[Screen], person: str, facts: Facts) -> str:
+    """The sheets' `name` while one holds. Nobody else's id is a word to hide (sheet_page.py says so too)."""
+    return next((str(s.fields["name"]) for s in rows if facts.holds(s.when)), person.capitalize())
+
+
+def word(catalogue: Catalogue, facts: Facts, state: str, value: Value) -> Answer:
+    """A state's value as the first of EN154's words that exists. Raises NoNumber."""
+    name = str(value).lower() if isinstance(value, bool) else str(value)
+    rows = catalogue.called
+    for row in (f"value:{state}={name}", f"value:{state.rpartition('_')[0]}={name}", f"value:*={name}"):
+        if row in rows:
+            return rows[row]
+    if name == PLAYER and f"person:{name}" in rows:
+        return rows[f"person:{name}"]
+    if PersonId(name) in catalogue.people:
+        return called(catalogue.named.get(name, ()), name, facts)
+    if f"skill:{name}" in rows:
+        return rows[f"skill:{name}"]
+    if name.isdecimal():
+        return Fraction(name)
+    raise NoNumber(f"no word for {state}={name}")

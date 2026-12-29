@@ -35,6 +35,11 @@ export class Layer {
   }
 }
 
+/** Something the player opened is still up. */
+export function layerOpen(): boolean {
+  return stack.length > 0;
+}
+
 /** At boot: the entries a reload's last run left, with no layer to close, are walked off, so back is the player's. */
 export function walkOffStale(): void {
   catchUp();

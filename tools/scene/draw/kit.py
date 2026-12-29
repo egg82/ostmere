@@ -13,6 +13,9 @@ from typing import Protocol, TypedDict
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 TF = Path(os.environ.get("TIME_FANTASY", os.path.expanduser("~/src/time-fantasy")))
+MADE = Path(os.environ.get("OSTMERE_MADE", os.path.expanduser("~/src/ostmere-made")))
+"""Pictures made for this game that no pack has, at the packs' 1x and clear round their edge: `grounds/` and `pieces/`, with
+what each came from in its README.md. They are never in the repo either."""
 T = 32
 """Tile size on the 2x (RPG Maker VX) sheets, which is the scene's working scale."""
 ASH_B = "tf_ashlands/2x_RMVX/tf_B_ashlands_2.png"
@@ -21,6 +24,11 @@ FORT = "tf_farmandfort/rpgmaker_VXa/tileB_fortA.png"
 
 def load(rel: str) -> Image.Image:
     return Image.open(TF / rel).convert("RGBA")
+
+
+def made(name: str) -> Image.Image:
+    """`grounds/road` is MADE/grounds/road.png."""
+    return Image.open(MADE / f"{name}.png").convert("RGBA")
 
 
 def tile(sheet: Image.Image, c: float, r: float, w: float = 1, h: float = 1) -> Image.Image:

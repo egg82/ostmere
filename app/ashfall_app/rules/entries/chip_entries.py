@@ -18,8 +18,7 @@ class ChipEntry(Entry):
     """A season's chore whose store a beat's standing makes, not the turn's (chores.py reads the turn's without it):
     served as a chore, so it comes with the hint dot, and no order card answers it (choice-not-protection row 43)."""
     no_cure: bool = False
-    """Shown with nothing the player can do about it, on purpose: the day-one gate that every chip shown has a cure
-    (tests/dayone/fights/cures.py) passes it over."""
+    """Shown with nothing the player can do about it, on purpose: a rule that every chip shown has a cure passes it over."""
     offered_after: UnlockEntry | None = None
     """Drawn on the page only once this is unlocked, as an order card's is offered: the chip's cure is on screen. The
     engine's latch is the same either way, so a chip with effects has none (its cost would run unseen); unlock such a

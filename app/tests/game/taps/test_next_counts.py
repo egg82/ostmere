@@ -1,0 +1,59 @@
+"""The same job asked for several times in a row is one entry of Next with its times: each step or round takes one off (SC75)."""
+from dataclasses import replace
+from functools import reduce
+
+import pytest
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.ids import PLAYER
+from ashfall_app.economy.state import Queued, QueuedRun, QueuedTap, TapRule
+from ashfall_app.engine.core.ids import CardId
+from ashfall_app.game.actions import Send, SetQueue, SetRules
+from ashfall_app.game.save import Save
+from tests.game.taps.test_a_step import FLOOR, TRACK, done, others
+from tests.game.taps.test_next_takes_all import HOLDS
+from tests.game.taps.test_tap_a_build import WOOD, did, hands, on
+from tests.game.taps.test_tap_a_build import made as made
+from tests.game.taps.test_tap_a_build import town as town
+from tests.story.conftest import made as whole
+
+__all__ = ["made", "town", "whole"]
+
+
+def counts(save: Save) -> list[tuple[str, int]]:
+    return [(entry.card, entry.times) for entry in save.economy.orders.queue if isinstance(entry, QueuedTap | QueuedRun)]
+
+
+def tap(save: Save, made: Catalogue, card: CardId) -> Save:
+    """As the page does it: a build is sent, a line goes in front of the list."""
+    if made.cards[card].standing is None:
+        return did(save, made, Send(card, ()))
+    return did(save, made, SetQueue((QueuedRun(card), *save.economy.orders.queue), True))
+
+
+def test_a_sent_list_cannot_move_or_drop_what_runs_and_an_old_count_is_taken(town: Save, made: Catalogue) -> None:
+    save = tap(tap(town, made, FLOOR), made, WOOD)
+    assert counts(did(save, made, SetQueue((QueuedRun(WOOD), QueuedTap(FLOOR, times=5))))) == [(FLOOR, 5), (WOOD, 1)]
+    assert counts(did(save, made, SetQueue(()))) == [(FLOOR, 1)] and hands(did(save, made, SetQueue(()))) == FLOOR
+
+
+def test_what_an_answer_picked_stays_where_it_is(town: Save, made: Catalogue) -> None:
+    picked: tuple[Queued, ...] = (QueuedTap(FLOOR, answered=True), QueuedRun(WOOD))
+    save = did(replace(town, economy=replace(town.economy, orders=replace(town.economy.orders, queue=picked))), made, SetRules(PLAYER, ()))
+    for sent in ((), (QueuedRun(WOOD), QueuedTap(FLOOR)), (QueuedRun(WOOD),)):
+        got = did(save, made, SetQueue(sent)).economy.orders.queue
+        assert isinstance(got[0], QueuedTap) and (got[0].card, got[0].answered) == (FLOOR, True)
+
+
+@pytest.fixture(scope="module")
+def lined(town: Save, made: Catalogue) -> list[tuple[Save, Save]]:
+    """Three entries behind a floor that somebody else is on, with no rule and under one: each as it is and after one long absence."""
+    save = did(others(town, made, FLOOR), made, SetQueue((QueuedTap(TRACK, times=2), QueuedRun(WOOD, times=4), QueuedTap(FLOOR, times=3))))
+    return [(at, on(at, made, 30 * 1200)) for at in (save, did(save, made, SetRules(PLAYER, (TapRule(HOLDS, FLOOR),))))]
+
+
+@pytest.mark.parametrize("ruled", (False, True))
+def test_one_long_absence_and_thirty_short_ones_give_one_town(lined: list[tuple[Save, Save]], made: Catalogue, ruled: bool) -> None:
+    save, once = lined[ruled]
+    often = reduce(lambda s, _: on(s, made, 1200), range(30), save)
+    assert once.economy == often.economy and done(once, FLOOR) + once.economy.cards[FLOOR].stage > 0 and counts(once) != counts(save)

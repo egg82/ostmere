@@ -13,16 +13,18 @@ from ashfall_app.rules.expand.phase_pays import (
     check_phase_pays, expanded, expanded_id, find_id, find_items, find_line, staying_stores,
 )
 from ashfall_app.rules.prestige import NodeEntry
-from ashfall_app.rules.schema import Opening, to_rules
-from tests.rules.play.readouts.blank_levels import blank_lines, level_pays, phase_blanks
-from tests.rules.play.readouts.report import samey_lines
-from tests.rules.play.readouts.speed_reach import reach_lines
+from ashfall_app.rules.schema import Opening
 
 PREFIXES = ("t_pp_", "t_pf_")
 
 
 def curve_last(o: Opening) -> int:
     return len(o.curve_items) + 1
+
+
+def level_pays(o: Opening, skill: str) -> set[int]:
+    """The counted levels a skill's triggers wait for."""
+    return {t.when.value for t in o.triggers if t.when.subject_kind == "skill_level" and t.when.id == skill}
 
 
 def stripped(o: Opening) -> Opening:
@@ -36,20 +38,6 @@ def stripped(o: Opening) -> Opening:
 def with_table(o: Opening, skill: str, **update: object) -> Opening:
     return o.model_copy(update={"phase_pays": [pp.model_copy(update=update) if pp.skill == skill else pp
                                                for pp in o.phase_pays]})
-
-
-def test_the_levels_a_track_reaches_that_pay_nothing_are_reported_never_refused(shipped_opening: Opening):
-    """Which levels pay is the opening readout's figure (blank_levels.py), taste and not a check."""
-    o = shipped_opening
-    assert o.prestige is not None and o.phase_pays
-    skill = o.phase_pays[0].skill
-    last = o.prestige.top_level + 1
-    assert last in level_pays(o, skill)
-    bare = o.model_copy(update={"triggers": [t for t in o.triggers if not (t.when.id == skill and t.when.value == last)]})
-    check_phase_pays(bare)
-    assert phase_blanks(bare)[skill] == [last]
-    line = next(ln for ln in blank_lines(bare, to_rules(bare)) if ln.split()[0] == skill)
-    assert f"later phases [{last}]" in line
 
 
 def test_no_track_reaches_a_pay_past_its_last_phase(shipped_opening: Opening):
@@ -142,34 +130,14 @@ def test_a_hand_written_later_phase_trigger_that_multiplies_work_is_refused(ship
     check_phase_pays(planted(curve_last(o), "mul_bp"))   # the curve's own levels keep their authored pays
 
 
-def test_a_table_speeding_another_skills_work_loads_and_is_reported(shipped_opening: Opening):
-    """Whose card a pay speeds is the opening readout's figure (speed_reach.py), not a check; a card that is not one is refused."""
+def test_a_table_speeding_another_skills_work_loads_and_a_card_that_is_not_one_is_refused(shipped_opening: Opening):
     pp = next(p for p in shipped_opening.phase_pays if p.skill == "woodcutting")
     other = next(c for c in shipped_opening.cards if c.skill not in (None, "woodcutting"))
     planted = with_table(shipped_opening, "woodcutting", speed=[s.model_copy(update={"id": other.id}) for s in pp.speed])
     check_phase_pays(planted)
-    line = next(ln for ln in reach_lines(planted) if ln.split()[0] == "woodcutting")
-    assert f"also speeds {other.id} ({other.skill})" in line
-    assert "only its own" in next(ln for ln in reach_lines(shipped_opening) if ln.split()[0] == "woodcutting")
     nothing = [s.model_copy(update={"id": "no_such_card"}) for s in pp.speed]
     with pytest.raises(ValueError, match="work no_such_card is not a card"):
         check_phase_pays(with_table(shipped_opening, "woodcutting", speed=nothing))
-
-
-def test_finds_leaving_speed_only_stretches_are_reported_never_refused(shipped_opening: Opening):
-    """How samey a phase reads is the opening readout's figure (report.samey_lines), not a check."""
-    pp = next(p for p in shipped_opening.phase_pays if p.skill == "woodcutting")
-
-    def levels(*at: int) -> Opening:
-        return with_table(shipped_opening, "woodcutting", find=pp.find.model_copy(update={"levels": list(at)}))
-
-    def woodcutting(o: Opening) -> str:
-        return next(ln for ln in samey_lines(o) if ln.split()[0] == "woodcutting")
-
-    for at, longest in (((2, 6, 9, 12, 15, 18, 21), 3), ((4, 7, 10, 13, 16, 19), 5), ((4, 7, 10, 13, 16, 19, 22), 2)):
-        o = levels(*at)
-        check_phase_pays(o)
-        assert f" {longest} levels in a row" in woodcutting(o), at
 
 
 def test_the_load_runs_the_check(shipped_opening: Opening):

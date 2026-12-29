@@ -17,15 +17,20 @@ import os
 import re
 import threading
 from collections.abc import Generator, Iterator
+from pathlib import Path
 
 import pytest
 
 from ashfall_app import main
+from ashfall_app.api.player import save_routes
 from ashfall_app.rules.schema import IN_WRITING, Opening, merge_chapters
 from tests import pg
 from tests.game_client import GameClient, game_client
 from tests.shipped_ruleset import ShippedRuleset
 from tests import content_cache, time_gate
+
+TESTS = Path(__file__).parent
+NEW_GAME = ("game", "economy", "design", "story", "api/reset", "tools/reset")
 
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -82,11 +87,16 @@ def closes_its_pools() -> Iterator[None]:
 
 
 @pytest.fixture(autouse=True)
-def app_reuses_the_shipped_opening(shipped_opening: Opening, shipped_ruleset: ShippedRuleset,
-                                   monkeypatch: pytest.MonkeyPatch) -> None:
+def app_reuses_the_shipped_opening(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Not for the suites of the new game, which never make that app: a run of one of their tests would load it for nothing."""
+    if any(request.path.is_relative_to(TESTS / suite) for suite in NEW_GAME):
+        return
+    shipped_opening: Opening = request.getfixturevalue("shipped_opening")
+    shipped_ruleset: ShippedRuleset = request.getfixturevalue("shipped_ruleset")
     monkeypatch.setattr(main, "load_opening", lambda: shipped_opening)
     monkeypatch.setattr(main, "ruleset", shipped_ruleset.ruleset)
     monkeypatch.setattr(main, "Game", shipped_ruleset.make_game)
+    monkeypatch.setattr(save_routes, "RELEASED", False)   # the old game's suites play it
 
 
 @pytest.fixture(scope="session")

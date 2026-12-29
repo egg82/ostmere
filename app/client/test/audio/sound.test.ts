@@ -158,7 +158,7 @@ async function rig(over: Partial<Record<SlotName, Slot>>) {
   resetSound();
 }
 
-// The mute accessor: on by default, keeps an off, and survives a throwing localStorage
+// The mute accessor: on by default, keeps an off, with a throwing localStorage too
 {
   const data = new Map<string, string>();
   const store = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => { data.set(k, v); }, removeItem: (k: string) => { data.delete(k); } } as Storage;
@@ -169,6 +169,7 @@ async function rig(over: Partial<Record<SlotName, Slot>>) {
   sw.set(true);
   assert.equal(sw.get(), true);
   const broken = browserSoundSwitch(() => { throw new Error("blocked"); });
-  broken.set(false);
   assert.equal(broken.get(), true);
+  broken.set(false);
+  assert.equal(broken.get(), false);   // kept until the page closes (SC79)
 }

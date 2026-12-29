@@ -92,15 +92,13 @@
   .low[hidden] { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .game, .game *, .game *::before, .game *::after { animation: none !important; transition: none !important; }
-  .game .card.tap-failed { animation: tap-failed var(--fail-ms) ease-out !important; }   /* colour, not motion */
-  .game .card.pressed { transform: none; }   /* held down still reads a step lighter */
-  .game .fail-mark, .game .fail-mark .need-have { animation: fail-flash var(--fail-ms) ease-out !important; }
-  .game .landed { animation: ring-still .7s ease-out !important; }   /* the ladder's calm forms ("+1" stays, held still) */
-  .game .burst { animation: burst-still .9s ease-out !important; }
-  .game .rules-row.fired { animation: fired 1.2s ease-out !important; }   /* colour, not motion */
-  .game .link-mark { animation: link-lit var(--link-ms) ease-out forwards !important; }   /* a fade, not motion */
-  body.reconnecting .game, body.catching-up .game { transition: none !important; }   /* a fade is an instant change */
-}
+:where([data-motion="off"]) .game, :where([data-motion="off"]) .game *, :where([data-motion="off"]) .game *::before, :where([data-motion="off"]) .game *::after { animation: none !important; transition: none !important; }
+:where([data-motion="off"]) .game .card.tap-failed { animation: tap-failed var(--fail-ms) ease-out !important; }   /* colour, not motion */
+:where([data-motion="off"]) .game .card.pressed { transform: none; }   /* held down still reads a step lighter */
+:where([data-motion="off"]) .game .fail-mark, :where([data-motion="off"]) .game .fail-mark .need-have { animation: fail-flash var(--fail-ms) ease-out !important; }
+:where([data-motion="off"]) .game .landed { animation: ring-still .7s ease-out !important; }   /* the ladder's calm forms ("+1" stays, held still) */
+:where([data-motion="off"]) .game .burst { animation: burst-still .9s ease-out !important; }
+:where([data-motion="off"]) .game .rules-row.fired { animation: fired 1.2s ease-out !important; }   /* colour, not motion */
+:where([data-motion="off"]) .game .link-mark { animation: link-lit var(--link-ms) ease-out forwards !important; }   /* a fade, not motion */
+:where([data-motion="off"]) body.reconnecting .game, :where([data-motion="off"]) body.catching-up .game { transition: none !important; }   /* a fade is an instant change */
 

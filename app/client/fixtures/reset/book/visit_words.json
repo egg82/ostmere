@@ -1,0 +1,454 @@
+{
+ "kind": "book",
+ "revision": "1b27385a2a6c1684",
+ "chapters": [
+  {
+   "part": "happened",
+   "title": "Chronicle",
+   "pages": [
+    {
+     "page": "said_0",
+     "title": "Day 2",
+     "lines": [],
+     "person": null,
+     "sketch": null,
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": 2,
+     "stains": []
+    },
+    {
+     "page": "said_1",
+     "title": "Day 3",
+     "lines": [],
+     "person": null,
+     "sketch": null,
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": 3,
+     "stains": []
+    }
+   ]
+  },
+  {
+   "part": "journal",
+   "title": "Journal",
+   "pages": [
+    {
+     "page": "j1",
+     "title": "The first coat",
+     "lines": [
+      {
+       "line": "xj1_0",
+       "text": "We opened the red and it had gone thick on top.",
+       "voice": "journal",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      },
+      {
+       "line": "xj1_1",
+       "text": "It stirred out in the end.",
+       "voice": "journal",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      }
+     ],
+     "person": null,
+     "sketch": null,
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": null,
+     "stains": []
+    },
+    {
+     "page": "j2",
+     "title": "Rain all morning",
+     "lines": [
+      {
+       "line": "xj2_0",
+       "text": "Nothing dried. We counted brushes instead.",
+       "voice": "journal",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      }
+     ],
+     "person": null,
+     "sketch": null,
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": null,
+     "stains": []
+    },
+    {
+     "page": "j3",
+     "title": "The green door",
+     "lines": [
+      {
+       "line": "xj3_0",
+       "text": "Orla Attercliffe walked down to The mill at Farthing Bottom with the last tin of red.",
+       "voice": "journal",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [
+        {
+         "to": "person",
+         "id": "p00",
+         "words": "Orla Attercliffe"
+        },
+        {
+         "to": "place",
+         "id": "l1",
+         "words": "The mill at Farthing Bottom"
+        }
+       ],
+       "leads": null
+      },
+      {
+       "line": "xj3_1",
+       "text": "The door is still green.",
+       "voice": "journal",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      }
+     ],
+     "person": null,
+     "sketch": "sketch_door",
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": null,
+     "stains": []
+    },
+    {
+     "page": "j4",
+     "title": "What the kettle said",
+     "lines": [
+      {
+       "line": "xj4_0",
+       "text": "The kettle has been on since before anybody was up, and the painter is still explaining why the green door has to be red. He says a green door looks shut even when it's open. She says it looked open enough to him on Tuesday, when he walked through it with both hands full of her best biscuits and said nothing about the paint at all. Somebody at the back asks whether there are any biscuits left. There aren't, and nobody will say who had the last one, though two people look at the floor.",
+       "voice": "journal",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      },
+      {
+       "line": "xj4_1",
+       "text": "Nobody argued with that.",
+       "voice": "journal",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      }
+     ],
+     "person": null,
+     "sketch": null,
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": null,
+     "stains": []
+    }
+   ]
+  },
+  {
+   "part": "done",
+   "title": "Done",
+   "pages": [
+    {
+     "page": "done_c1",
+     "title": "Paint the mill door",
+     "lines": [],
+     "person": null,
+     "sketch": null,
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": null,
+     "stains": []
+    }
+   ]
+  },
+  {
+   "part": "people",
+   "title": "People",
+   "pages": [
+    {
+     "page": "f_p00",
+     "title": "Orla Attercliffe",
+     "lines": [
+      {
+       "line": "xf_p00_0",
+       "text": "Paints doors. Won't use a small brush.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      },
+      {
+       "line": "xf_p00_1",
+       "text": "Orla Attercliffe walked down to The mill at Farthing Bottom with the last tin of red.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [
+        {
+         "to": "person",
+         "id": "p00",
+         "words": "Orla Attercliffe"
+        },
+        {
+         "to": "place",
+         "id": "l1",
+         "words": "The mill at Farthing Bottom"
+        }
+       ],
+       "leads": null
+      },
+      {
+       "line": "xf_p00_2",
+       "text": "Has started keeping the lids.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      }
+     ],
+     "person": "p00",
+     "sketch": null,
+     "gone": [],
+     "decided": [
+      {
+       "question": "q8",
+       "row_line": "The small brush",
+       "paragraphs": [
+        "Orla wants the small brush gone."
+       ],
+       "button": "Keep it",
+       "change": false
+      }
+     ],
+     "day_ids": [
+      "said_0",
+      "said_1"
+     ],
+     "day_number": null,
+     "stains": []
+    },
+    {
+     "page": "f_p01",
+     "title": "Bertrand Attercliffe",
+     "lines": [
+      {
+       "line": "xf_p01_0",
+       "text": "Mends the ladder, and then mends it again.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      }
+     ],
+     "person": "p01",
+     "sketch": null,
+     "gone": [
+      "Something you knew about Bertrand Attercliffe is gone from this page."
+     ],
+     "decided": [],
+     "day_ids": [],
+     "day_number": null,
+     "stains": []
+    },
+    {
+     "page": "f_p02",
+     "title": "Sunniva Attercliffe",
+     "lines": [
+      {
+       "line": "xf_p02_0",
+       "text": "Keeps the biscuits.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      },
+      {
+       "line": "xf_p02_1",
+       "text": "Says there are none.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      }
+     ],
+     "person": "p02",
+     "sketch": null,
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": null,
+     "stains": []
+    },
+    {
+     "page": "f_p03",
+     "title": "Pim Attercliffe",
+     "lines": [
+      {
+       "line": "xf_p03_0",
+       "text": "Asks about the brush.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      }
+     ],
+     "person": "p03",
+     "sketch": null,
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": null,
+     "stains": []
+    }
+   ]
+  },
+  {
+   "part": "notes",
+   "title": "Notes",
+   "pages": [
+    {
+     "page": "notes_2",
+     "title": "Notes",
+     "lines": [
+      {
+       "line": "xnotes_2_0",
+       "text": "The second coat goes on when the first is dry.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      },
+      {
+       "line": "xnotes_2_1",
+       "text": "Tap a tin to open it.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      }
+     ],
+     "person": null,
+     "sketch": null,
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": null,
+     "stains": []
+    }
+   ]
+  },
+  {
+   "part": "waiting",
+   "title": "Waiting on you",
+   "pages": []
+  },
+  {
+   "part": "long_work",
+   "title": "The town's long work",
+   "pages": [
+    {
+     "page": "long_work",
+     "title": "The town's long work",
+     "lines": [
+      {
+       "line": "xlong_work_0",
+       "text": "Forty boards done. Nobody has counted what's left.",
+       "voice": "telling",
+       "person": null,
+       "name": null,
+       "face": null,
+       "struck": false,
+       "tap": null,
+       "links": [],
+       "leads": null
+      }
+     ],
+     "person": null,
+     "sketch": null,
+     "gone": [],
+     "decided": [],
+     "day_ids": [],
+     "day_number": null,
+     "stains": []
+    }
+   ]
+  }
+ ]
+}

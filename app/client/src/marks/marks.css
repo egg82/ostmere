@@ -1,0 +1,7 @@
+/* the page's marks (marks/layer.ts; docs/design/journal.md, "Marks on the page"): over the page's words but placed
+   clear of them, multiplied into the parchment like a stain; the phone's page is the spread, the desktop's the right page,
+   and the Book's is each leaf's paper */
+.journal-spread, .leaf-paper { position: relative; }
+.journal-spread { overflow: hidden; }
+.journal-marks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.journal-mark { position: absolute; max-width: none; mix-blend-mode: multiply; user-select: none; }

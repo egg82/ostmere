@@ -1,0 +1,90 @@
+/* A phone's page (SC78): one column held upright, where the room goes to the work. Over the cards stand the goal, the camp's level as a
+   thin bar and the strip, about 130 px in all; the strip is pinned as the rest goes by (frame/frame.ts, frame/scroll.ts). */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .goal-bar { position: static; padding-right: 0; }
+  .camp-bar { position: relative; padding: 0 1rem .3rem; border-bottom: 0; }
+  .camp-bar .camp-head { flex-wrap: nowrap; }
+  .camp-title { font-size: var(--t-meta); line-height: 1.3; letter-spacing: .04em; }
+  .camp-said { flex: 0 1 auto; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .camp-bar .camp-track { margin-top: .1rem; }
+  .goal-bar { border-bottom: 0; }
+
+  /* three rows, always */
+  .left > .strip { position: sticky; z-index: 4; top: 0; width: 100%; max-width: 46rem; height: calc(3 * 1.35 * var(--t-body) + .5rem + 1px + env(safe-area-inset-top)); margin: 0 auto; padding: calc(.25rem + env(safe-area-inset-top)) 1rem .25rem; background: var(--bg); border-bottom: 1px solid var(--rule); }
+  .strip, .strip .words, .strip .who > .name { font-size: var(--t-body); line-height: 1.35; }
+  .strip .said + .said { margin-top: 0; }
+  .strip .who > .face { --side: calc(1.35 * var(--t-body) / var(--ts, 1)); margin: 0 .4rem 0 0; --face-text: var(--t-body); }
+  .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
+
+
+  /* the season is on Tasks and on Town */
+  .game[data-over]:not([data-over=""], [data-over="work"], [data-over="town"]) .head-tiles:not(.unfolded) { display: none; }
+  .game[data-over="town"] .head-tiles:not(.unfolded) { border-bottom: 0; }
+  .game[data-over]:not([data-over="work"]) .coming-line { display: none; }
+  .game[data-over]:not([data-over="work"]) .low-line { display: none; }
+  .coming-line { border-bottom: 0; }
+
+  /* the newest question is one row of a card's height: who asks, and the start of what */
+  .newest { padding: .4rem 1rem; }
+  .newest-question > .question-row { grid-template-columns: auto minmax(0, 1fr) auto; align-content: center; gap: 0 .5rem; min-height: 3.25rem; padding: .2rem .6rem; }
+  .newest-question :is(.asks, .asker) { display: contents; }
+  .newest-question .face { float: none; grid-area: 1 / 1 / 3; align-self: center; --side: calc(2.25rem / var(--ts, 1)); margin: 0; }
+  .newest-question .face ~ .face, .newest-question :is(.since-when, .row-holds) { display: none; }
+  .newest-question .asker > span:not(.face) { grid-area: 1 / 2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--t-meta); }
+  .newest-question .since { grid-area: 1 / 3; }
+  .newest-question .row-text { display: block; grid-area: 2 / 2 / auto / -1; white-space: nowrap; text-overflow: ellipsis; font-size: var(--t-body); }
+
+  .work-page { padding-top: 0; }
+  .work-group + .work-group { margin-top: 0; }
+  .work-group:not([hidden]) ~ .work-group { margin-top: 1.25rem; }
+
+  /* the strip by the thumb (mixes/hands.ts). What it opens stands on it, so the same place shuts it */
+  .th-foot { position: fixed; z-index: 5; left: 0; right: 0; bottom: var(--bar-h); display: flex; min-height: 52px; box-sizing: border-box; background: var(--raise); border-top: 1px solid var(--rule); font-size: var(--t-body); line-height: 1.15; }
+  .th-foot:has([aria-expanded="true"]) { z-index: 12; }
+  .th-now { position: relative; z-index: 2; flex: 1 1 0; min-width: 0; display: flex; align-items: center; padding: .2rem .6rem calc(.2rem + 3px) min(1rem, 4vw); color: var(--ink-hi); background: var(--raise); }
+  .th-now { flex-wrap: wrap; align-content: center; column-gap: .4rem; }
+  .th-full { flex-basis: 100%; font-size: var(--t-meta); overflow-wrap: anywhere; }
+  .th-full::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }
+  .th-full[hidden], .th-time[hidden] { display: none; }
+  .th-now > .th-job { flex: 1 1 4em; }
+  .th-time { margin-left: auto; text-align: right; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }   /* whole: a line of its own, and two where one is too narrow */
+  .th-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--track); }
+  .th-bar > i { display: block; height: 100%; background: var(--hue, var(--ember)); }
+  .th-now .card-fill::after { display: none; }   /* the strip has its bar: the ground of the job in hand brings none */
+  .th-open { position: relative; z-index: 2; flex: 0 1 auto; min-width: 84px; max-width: 34%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: min(.5rem, 2vw); padding: .2rem min(.8rem, 4vw); border: 0; border-left: 1px solid var(--rule); background: var(--press); color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
+  .th-open[aria-expanded="true"] { box-shadow: inset 0 3px 0 var(--ink-hi); }
+  .th-next { flex: none; max-width: none; white-space: nowrap; }
+  .th-open.first { justify-content: center; font-weight: 500; color: var(--on-ember); background: var(--ember); }
+  .th-open:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+  .th-open:active { background: var(--rule); }
+  .th-now > .th-job, .th-open > .th-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; overflow-wrap: anywhere; }
+  .th-word { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+  .th-now > .th-job.hurt-until { display: block; }   /* its time is said whole, on as many lines as it takes */
+  .th-foot > .refused:empty { display: none; }
+  .th-foot > .refused { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0; padding: .5rem 1rem; background: var(--raise); }
+  .th-foot [hidden] { display: none; }
+  .th-foot .th-slot:has(> [aria-expanded="true"]) > .tq-shade { display: block; }
+  .home-screen:has(.th-foot:not([hidden])) { padding-bottom: calc(var(--bar-h) + var(--foot-h, 52px) + 4px); }
+  .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: calc(var(--bar-h) + var(--foot-h, 52px)); }
+  /* what has the keyboard, or is brought on screen, stops over the bars at the foot: the tabs (work.css, --bar-h), this strip, and Back where a link led */
+  html:has(.home-screen) { scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+  html:has(.home-screen .th-foot:not([hidden])) { scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom) + var(--foot-h, 52px)); }
+  html:has(.home-screen > .trail-bar:not([hidden])) { scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom) + var(--foot-h, 52px) + 4rem); }
+}
+.th-next > .th-name { display: block; font-variant-numeric: tabular-nums; }
+.th-next > .th-name::after { content: attr(data-room); display: block; height: 0; overflow: hidden; visibility: hidden; }
+.th-next:disabled > .tq-chev { visibility: hidden; }
+.th-open.stopped > .th-name { color: var(--ink-dim); }
+@media (hover: hover) {
+  .th-open:hover { background: var(--rule); }
+  .th-open.first:hover { background: var(--ember-hot); }
+}
+.th-next:disabled { cursor: default; background: var(--press); }
+
+/* where the tabs are at the top */
+@media (min-width: 48rem) and (max-width: 1023px) and (orientation: portrait) {
+  .th-foot { bottom: 0; }
+  .home-screen:has(.th-foot:not([hidden])) { padding-bottom: calc(var(--foot-h, 52px) + .75rem); }
+  .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: var(--foot-h, 52px); }
+  html:has(.home-screen .th-foot:not([hidden])) { scroll-padding-bottom: var(--foot-h, 52px); }
+}

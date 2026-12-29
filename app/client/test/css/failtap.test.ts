@@ -135,7 +135,7 @@ for (const name of ["tap-failed", "fail-mark", "fail-flash"]) {
   const used = new Set(props(frames(name).replace(/^@keyframes [^{]*\{/, "")));
   for (const p of used) expect(`${name} animates only transform, colour or shadow (${p})`, ["transform", "color", "box-shadow"].includes(p), true);
 }
-const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce) {"));
+const reduced = css.slice(css.indexOf(':where([data-motion="off"]) '));
 expect("reduced motion keeps the colour flash", /\.fail-mark[^{]*\{[^}]*animation: fail-flash var\(--fail-ms\)[^}]*!important/.test(reduced), true);
 expect("reduced motion keeps the card's red", /\.tap-failed[^{]*\{[^}]*animation: tap-failed var\(--fail-ms\)[^}]*!important/.test(reduced), true);
 expect("the colour flash has no scale", /transform/.test(frames("fail-flash")), false);

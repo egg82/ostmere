@@ -1,0 +1,17 @@
+"""What a later item brings to a view, in one list, and the neutral answer it has until then. None of it is a sample."""
+from collections.abc import Mapping
+
+OWED: Mapping[str, tuple[str, ...]] = {
+    "E3": ("day.hands",),
+    "E4": ("cards.count", "cards.if_tapped"),
+    "E5": ("days of a crew by its people",),
+    "E9": ("season.next", "a line's blanks", "home's lost part"),
+    "S": ("stores.place", "stores.split", "needs", "orders.chain", "orders.carts", "rim_top", "rim_under"),
+    "P9c": ("scene.picture", "faces", "town"),
+    "the close": ("end",),
+    "a field or words the sheets lack": ("sources that are effects", "a stage's waits", "links",
+                                         "a setting's effect", "settings.at_place",
+                                         "settings.counts_from", "sections' headings", "screens but the first ones and the map",
+                                         "a crew's name, so its row"),
+}
+"""By item, the fields that are empty or None whatever the save says."""

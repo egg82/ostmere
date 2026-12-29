@@ -5,11 +5,11 @@ import sys
 from collections.abc import Callable
 
 from .. import logs
-from . import reminders
+from . import keep_ahead, reminders
 
 log = logging.getLogger("ashfall.jobs")
 
-JOBS: dict[str, Callable[[], int]] = {"reminders": reminders.main}
+JOBS: dict[str, Callable[[], int]] = {"keep_ahead": keep_ahead.main, "reminders": reminders.main}
 
 
 def main(argv: list[str]) -> int:

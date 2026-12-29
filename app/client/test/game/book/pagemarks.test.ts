@@ -3,7 +3,8 @@
 import type { JournalDay } from "../../../src/api/types";
 import { seeded } from "../../../src/game/ledger/fights";
 import type { Page } from "../../../src/game/book/journal";
-import { crosses, PAGE_EVENT_MARKS, placeMarks, REPEAT_APART, REPEAT_TURN, SOFT_EDGE, wantedOf, type Box, type MarkManifest } from "../../../src/game/book/pagemarks";
+import { PAGE_EVENT_MARKS, wantedOf } from "../../../src/game/book/pagemarks";
+import { crosses, placeMarks, REPEAT_APART, REPEAT_TURN, SOFT_EDGE, type Box, type MarkManifest } from "../../../src/marks/place";
 
 function expect(label: string, got: unknown, want: unknown): void {
   if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${label}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
@@ -89,4 +90,13 @@ const page = (days: number[]): Page => ({ id: `days:${days[0]}`, section: "days"
     expect(`pair ${s}: far apart`, gap >= REPEAT_APART * Math.hypot(PAGE.w, PAGE.h), true);
   }
   expect("repeats were placed", pairs > 20, true);
+}
+
+{  // of an open pair, no mark goes over the fold, and one may still run off the other side
+  for (const fold of ["left", "right"] as const) {
+    const placed = Array.from({ length: 300 }, (_, i) => placeMarks(wantedOf(i, page([i]), [day(i, ["soot"])]), ART, PAGE, [], fold)).flat();
+    const [left, right] = [placed.filter((p) => p.box.x < 0).length, placed.filter((p) => p.box.x + p.box.w > PAGE.w).length];
+    expect(`none over the fold at the ${fold}`, fold === "left" ? left : right, 0);
+    expect("some off the page's other side", (fold === "left" ? right : left) > 0, true);
+  }
 }

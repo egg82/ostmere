@@ -1,7 +1,7 @@
 """The opening's drip (docs/decisions.md, "The opening is fun first"): either craft first reaches the end, and tapping
 extra early never reaches the end sooner than its steps. The one check on gates and repeated taps is test_tap_gates.py.
-How the opening moves (effort between new things, runs of taps, what a day away opens, how the crafts show) is its
-readout (report.py), never a threshold."""
+How the opening moves (effort between new things, runs of taps, what a day away opens, how the crafts show) is taste,
+never a threshold."""
 import pytest
 
 from ashfall_app.engine import CardId, TapCard, UnlockKind, advance_logged, decide_logged

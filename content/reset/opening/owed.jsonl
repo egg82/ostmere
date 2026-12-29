@@ -1,0 +1,199 @@
+{"kind": "stores", "id": "flint", "field": "one_time", "value": false, "part": "F1g"}
+{"kind": "stores", "id": "settled", "field": "label_key", "value": "store_settled", "part": "F1d"}
+{"kind": "stores", "id": "settled", "field": "cap_items", "value": 3, "part": "F1d"}
+{"kind": "stores", "id": "evening", "field": "label_key", "value": "store_evening", "part": "F1d"}
+{"kind": "stores", "id": "evening", "field": "cap_items", "value": 1, "part": "F1d"}
+{"kind": "stores", "id": "warmth", "field": "label_key", "value": "store_warmth", "part": "F1e"}
+{"kind": "stores", "id": "fullness", "field": "label_key", "value": "store_fullness", "part": "F1e"}
+{"kind": "stores", "id": "energy", "field": "label_key", "value": "store_energy", "part": "F1e"}
+{"kind": "stores", "id": "wire", "field": "one_time", "value": false, "part": "F1g"}
+{"kind": "stores", "id": "tinder_fungus", "field": "one_time", "value": true, "part": "F1g"}
+{"kind": "stores", "id": "stock_ready", "field": "label_key", "value": "store_stock_ready", "part": "F1d"}
+{"kind": "stores", "id": "stock_ready", "field": "cap_items", "value": 2, "part": "F1d"}
+{"kind": "stores", "id": "night", "field": "label_key", "value": "store_night", "part": "F1d"}
+{"kind": "stores", "id": "night", "field": "cap_items", "value": 20, "part": "F1d"}
+{"kind": "stores", "id": "h7_clock", "field": "label_key", "value": "store_h7_clock", "part": "F1d"}
+{"kind": "stores", "id": "h7_clock", "field": "cap_items", "value": 3, "part": "F1d"}
+{"kind": "stores", "id": "h7_clock", "field": "initial_items", "value": 3, "part": "F1d"}
+{"kind": "stores", "id": "evening_2", "field": "label_key", "value": "store_evening_2", "part": "F1d"}
+{"kind": "stores", "id": "evening_2", "field": "cap_items", "value": 5, "part": "F1d"}
+{"kind": "stores", "id": "night_2", "field": "label_key", "value": "store_night_2", "part": "F1d"}
+{"kind": "stores", "id": "night_2", "field": "cap_items", "value": 20, "part": "F1d"}
+{"kind": "stores", "id": "walk", "field": "label_key", "value": "store_walk", "part": "F1d"}
+{"kind": "stores", "id": "walk", "field": "cap_items", "value": 1, "part": "F1d"}
+{"kind": "stores", "id": "walk_out", "field": "label_key", "value": "store_walk_out", "part": "F1d"}
+{"kind": "stores", "id": "walk_out", "field": "cap_items", "value": 75, "part": "F1d"}
+{"kind": "cards", "id": "stand_up", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
+{"kind": "cards", "id": "stand_up", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "look_around", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
+{"kind": "cards", "id": "look_around", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "search_coat", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
+{"kind": "cards", "id": "search_coat", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "gather_wood", "field": "site", "value": {"no_site": "dead wood is picked up all over the ruin and beyond the wall, no one place in the scene"}, "part": "F1h"}
+{"kind": "cards", "id": "gather_wood", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "scavenge", "field": "site", "value": {"no_site": "stones are picked from the rubble under the far wall stub, part of the ruin's backdrop and not a layer of its own"}, "part": "F1h"}
+{"kind": "cards", "id": "scavenge", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "woodcutting", "field": "site", "value": {"layer": "birch_log"}, "part": "F1h"}
+{"kind": "cards", "id": "woodcutting", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "forage", "field": "site", "value": {"no_site": "foraged out in the ruin and past its walls, no one place in the scene"}, "part": "F1h"}
+{"kind": "cards", "id": "forage", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "rest", "field": "site", "value": {"no_site": "rested against the wall of the ruin, which is backdrop and not a layer of its own"}, "part": "F1h"}
+{"kind": "cards", "id": "rest", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "lay_to_dry", "field": "site", "value": {"layer": "rack"}, "part": "F1h"}
+{"kind": "cards", "id": "lay_to_dry", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "lay_to_dry", "field": "lane", "value": "rack", "part": "F1c"}
+{"kind": "cards", "id": "clear_spot", "field": "site", "value": {"layer": "cleared"}, "part": "F1h"}
+{"kind": "cards", "id": "clear_spot", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "ring_it", "field": "site", "value": {"layer": "ring"}, "part": "F1h"}
+{"kind": "cards", "id": "ring_it", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "strike_fire", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
+{"kind": "cards", "id": "strike_fire", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "knap_edge", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
+{"kind": "cards", "id": "knap_edge", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "roast_roots", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
+{"kind": "cards", "id": "roast_roots", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "make_stool", "field": "site", "value": {"layer": "stool"}, "part": "F1h"}
+{"kind": "cards", "id": "make_stool", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "cards", "id": "build_fireback", "field": "site", "value": {"layer": "fireback"}, "part": "F1h"}
+{"kind": "cards", "id": "build_fireback", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "cards", "id": "read_by_fire", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
+{"kind": "cards", "id": "read_by_fire", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "sit_up", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
+{"kind": "cards", "id": "sit_up", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "look_out", "field": "site", "value": {"no_site": "looked out through the gap in the ruin's wall, which is backdrop at this point and not a layer of its own"}, "part": "F1h"}
+{"kind": "cards", "id": "look_out", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "set_snare", "field": "site", "value": {"layer": "snare_3"}, "part": "F1h"}
+{"kind": "cards", "id": "set_snare", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "look_over_camp", "field": "site", "value": {"no_site": "a walk round the whole camp, no one place"}, "part": "F1h"}
+{"kind": "cards", "id": "look_over_camp", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "build_lean_to", "field": "site", "value": {"layer": "lean_to"}, "part": "F1h"}
+{"kind": "cards", "id": "build_lean_to", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "cards", "id": "build_larder", "field": "site", "value": {"layer": "larder"}, "part": "F1h"}
+{"kind": "cards", "id": "build_larder", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "cards", "id": "build_smoke_rack", "field": "site", "value": {"layer": "smoke_rack"}, "part": "F1h"}
+{"kind": "cards", "id": "build_smoke_rack", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "cards", "id": "smoke_catch", "field": "site", "value": {"layer": "smoke_rack"}, "part": "F1h"}
+{"kind": "cards", "id": "smoke_catch", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "smoke_catch", "field": "lane", "value": "smoke", "part": "F1c"}
+{"kind": "cards", "id": "smoke_roots", "field": "site", "value": {"layer": "smoke_rack"}, "part": "F1h"}
+{"kind": "cards", "id": "smoke_roots", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "smoke_roots", "field": "lane", "value": "smoke", "part": "F1c"}
+{"kind": "cards", "id": "cook_roots", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
+{"kind": "cards", "id": "cook_roots", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "take_stock", "field": "site", "value": {"no_site": "the camp's stores are counted where they lie, no one place in the scene"}, "part": "F1h"}
+{"kind": "cards", "id": "take_stock", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "weave_wattle", "field": "site", "value": {"no_site": "wattle is woven seated, from damp wood anywhere in the camp; no layer shows it"}, "part": "F1h"}
+{"kind": "cards", "id": "weave_wattle", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "screen_fire", "field": "site", "value": {"no_site": "the screen is built beside the fire, and the scene draws none for it"}, "part": "F1h"}
+{"kind": "cards", "id": "screen_fire", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "cards", "id": "n1_forage", "field": "site", "value": {"no_site": "foraged out in the ruin and past its walls, no one place in the scene"}, "part": "F1h"}
+{"kind": "cards", "id": "n1_forage", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "n1_forage", "field": "twin_of", "value": "forage", "part": "F1g"}
+{"kind": "cards", "id": "n1_gather", "field": "site", "value": {"no_site": "dead wood is picked up all over the ruin and beyond the wall, no one place in the scene"}, "part": "F1h"}
+{"kind": "cards", "id": "n1_gather", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "n1_gather", "field": "twin_of", "value": "gather_wood", "part": "F1g"}
+{"kind": "cards", "id": "n1_cut", "field": "site", "value": {"layer": "birch_log"}, "part": "F1h"}
+{"kind": "cards", "id": "n1_cut", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "n1_cut", "field": "twin_of", "value": "woodcutting", "part": "F1g"}
+{"kind": "cards", "id": "n1_scavenge", "field": "site", "value": {"no_site": "stones are picked from the rubble under the far wall stub, part of the ruin's backdrop and not a layer of its own"}, "part": "F1h"}
+{"kind": "cards", "id": "n1_scavenge", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "n1_scavenge", "field": "twin_of", "value": "scavenge", "part": "F1g"}
+{"kind": "cards", "id": "n1_walk_ridge", "field": "site", "value": {"no_site": "a walk out to the ridge, which is far backdrop and past the camp; nothing in the scene stands there"}, "part": "F1h"}
+{"kind": "cards", "id": "n1_walk_ridge", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "n1_walk_ridge", "field": "twin_of", "value": "walk_ridge", "part": "F1g"}
+{"kind": "cards", "id": "give_stool", "field": "site", "value": {"layer": "stool"}, "part": "F1h"}
+{"kind": "cards", "id": "give_stool", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "make_room", "field": "site", "value": {"layer": "fire_lit"}, "part": "F1h"}
+{"kind": "cards", "id": "make_room", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "build_shelter", "field": "site", "value": {"layer": "n1_shelter"}, "part": "F1h"}
+{"kind": "cards", "id": "build_shelter", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "cards", "id": "build_woodstack", "field": "site", "value": {"layer": "woodstack"}, "part": "F1h"}
+{"kind": "cards", "id": "build_woodstack", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "cards", "id": "raised_bed", "field": "site", "value": {"layer": "raised_bed_3"}, "part": "F1h"}
+{"kind": "cards", "id": "raised_bed", "field": "presentation", "value": "craft", "part": "F1h"}
+{"kind": "camp", "id": "walk_ridge", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
+{"kind": "cards", "id": "walk_ridge", "field": "site", "value": {"no_site": "a walk out to the ridge, which is far backdrop and past the camp; nothing in the scene stands there"}, "part": "F1h"}
+{"kind": "cards", "id": "walk_ridge", "field": "presentation", "value": "narrative", "part": "F1h"}
+{"kind": "cards", "id": "n1_weave_wattle", "field": "site", "value": {"no_site": "wattle is woven seated, from damp wood anywhere in the camp; no layer shows it"}, "part": "F1h"}
+{"kind": "cards", "id": "n1_weave_wattle", "field": "presentation", "value": "action", "part": "F1h"}
+{"kind": "cards", "id": "n1_weave_wattle", "field": "twin_of", "value": "weave_wattle", "part": "F1g"}
+{"kind": "standing", "id": "evening", "field": "label_key", "value": "action_evening", "part": "F1h"}
+{"kind": "standing", "id": "night", "field": "label_key", "value": "action_night", "part": "F1h"}
+{"kind": "standing", "id": "evening_2", "field": "label_key", "value": "action_evening_2", "part": "F1h"}
+{"kind": "standing", "id": "night_2", "field": "label_key", "value": "action_night_2", "part": "F1h"}
+{"kind": "standing", "id": "walk_out", "field": "label_key", "value": "action_walk_out", "part": "F1h"}
+{"kind": "triggers", "id": "t_n1_works", "field": "orders", "value": [{"tap_card": "n1_forage"}], "part": "F1t"}
+{"kind": "places", "id": "p_ridge", "field": "whole", "value": {"id": "p_ridge", "stamp": "mountain", "at": [0, 2], "reveal": {"unlock_kind": "card", "id": "walk_ridge"}, "label_key": "place_ridge", "walks": ["walk_ridge"]}, "part": "F1h"}
+{"kind": "skills", "id": "scavenging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_find"}, {"level": 3, "pays_key": "pays_find"}, {"level": 4, "pays_key": "pays_unknown"}], "part": "F1d"}
+{"kind": "skills", "id": "woodcutting", "field": "levels", "value": [{"level": 2, "pays_key": "pays_crafts"}, {"level": 3, "pays_key": "pays_unknown"}], "part": "F1d"}
+{"kind": "skills", "id": "foraging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_unknown"}], "part": "F1d"}
+{"kind": "skills", "id": "cooking", "field": "levels", "value": [{"level": 2, "pays_key": "pays_smoke_batch"}, {"level": 3, "pays_key": "pays_cook_faster"}, {"level": 4, "pays_key": "pays_cook_faster"}, {"level": 5, "pays_key": "pays_cook_faster"}, {"level": 6, "pays_key": "pays_cook_faster"}], "part": "F1d"}
+{"kind": "skill_levels", "id": "scavenging", "field": "levels", "value": [{"level": 4, "pays_key": "pays_find"}, {"level": 5, "pays_key": "pays_find"}, {"level": 6, "pays_key": "pays_find"}, {"level": 7, "pays_key": "pays_scav_faster"}, {"level": 8, "pays_key": "pays_scav_faster"}, {"level": 9, "pays_key": "pays_roof_beam"}, {"level": 10, "pays_key": "pays_scav_faster"}, {"level": 11, "pays_key": "pays_lintel"}, {"level": 12, "pays_key": "pays_doorway"}, {"level": 13, "pays_key": "pays_scav_faster"}, {"level": 14, "pays_key": "pays_cut_stones"}, {"level": 15, "pays_key": "pays_chimney"}, {"level": 16, "pays_key": "pays_scav_faster"}, {"level": 17, "pays_key": "pays_scav_faster"}, {"level": 18, "pays_key": "pays_scav_faster"}, {"level": 19, "pays_key": "pays_scav_faster"}, {"level": 20, "pays_key": "pays_scav_faster"}], "part": "F1d"}
+{"kind": "skill_levels", "id": "woodcutting", "field": "levels", "value": [{"level": 3, "pays_key": "pays_builds"}, {"level": 4, "pays_key": "pays_wc_faster"}, {"level": 5, "pays_key": "pays_wc_faster"}, {"level": 6, "pays_key": "pays_deadfall"}, {"level": 7, "pays_key": "pays_wc_faster"}, {"level": 8, "pays_key": "pays_wc_faster"}, {"level": 9, "pays_key": "pays_tipped_birch"}, {"level": 10, "pays_key": "pays_wc_faster"}, {"level": 11, "pays_key": "pays_wc_faster"}, {"level": 12, "pays_key": "pays_green_birch"}, {"level": 13, "pays_key": "pays_hung_birch"}, {"level": 14, "pays_key": "pays_wc_faster"}, {"level": 15, "pays_key": "pays_clear_view"}, {"level": 16, "pays_key": "pays_wc_faster"}, {"level": 17, "pays_key": "pays_split_birch"}, {"level": 18, "pays_key": "pays_thick_birch"}, {"level": 19, "pays_key": "pays_wc_faster"}, {"level": 20, "pays_key": "pays_wc_faster"}], "part": "F1d"}
+{"kind": "skill_levels", "id": "foraging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_find"}, {"level": 3, "pays_key": "pays_for_faster"}, {"level": 4, "pays_key": "pays_for_faster"}, {"level": 5, "pays_key": "pays_root_hollow"}, {"level": 6, "pays_key": "pays_furrow"}, {"level": 7, "pays_key": "pays_for_faster"}, {"level": 8, "pays_key": "pays_for_faster"}, {"level": 9, "pays_key": "pays_for_faster"}, {"level": 10, "pays_key": "pays_for_faster"}, {"level": 11, "pays_key": "pays_for_faster"}, {"level": 12, "pays_key": "pays_for_faster"}, {"level": 13, "pays_key": "pays_for_faster"}, {"level": 14, "pays_key": "pays_for_faster"}, {"level": 15, "pays_key": "pays_for_faster"}, {"level": 16, "pays_key": "pays_for_faster"}, {"level": 17, "pays_key": "pays_for_faster"}, {"level": 18, "pays_key": "pays_for_faster"}, {"level": 19, "pays_key": "pays_for_faster"}, {"level": 20, "pays_key": "pays_for_faster"}], "part": "F1d"}
+{"kind": "skill_levels", "id": "foraging", "field": "levels", "value": [{"level": 9, "pays_key": "pays_seed_stand"}, {"level": 12, "pays_key": "pays_lichen"}, {"level": 15, "pays_key": "pays_clay_bank"}, {"level": 18, "pays_key": "pays_old_bed"}, {"level": 21, "pays_key": "pays_wet_hollow"}, {"level": 22, "pays_key": "pays_for_faster"}, {"level": 23, "pays_key": "pays_for_faster"}, {"level": 24, "pays_key": "pays_root_mat"}, {"level": 25, "pays_key": "pays_for_faster"}], "part": "F1d"}
+{"kind": "skill_levels", "id": "scavenging", "field": "levels", "value": [{"level": 18, "pays_key": "pays_flagged_floor"}, {"level": 21, "pays_key": "pays_fallen_gable"}, {"level": 22, "pays_key": "pays_scav_faster"}, {"level": 23, "pays_key": "pays_scav_faster"}, {"level": 24, "pays_key": "pays_dressed_kerb"}, {"level": 25, "pays_key": "pays_scav_faster"}], "part": "F1d"}
+{"kind": "skill_levels", "id": "woodcutting", "field": "levels", "value": [{"level": 21, "pays_key": "pays_straight_poles"}, {"level": 22, "pays_key": "pays_wc_faster"}, {"level": 23, "pays_key": "pays_wc_faster"}, {"level": 24, "pays_key": "pays_root_plate"}, {"level": 25, "pays_key": "pays_wc_faster"}], "part": "F1d"}
+{"kind": "skill_levels", "id": "cooking", "field": "levels", "value": [{"level": 7, "pays_key": "pays_cook_faster"}, {"level": 8, "pays_key": "pays_tighter_rack"}, {"level": 9, "pays_key": "pays_cook_faster"}, {"level": 10, "pays_key": "pays_cook_faster"}], "part": "F1d"}
+{"kind": "subjects", "id": "s_b2", "field": "kind", "value": "beat", "part": "F1h"}
+{"kind": "subjects", "id": "s_b2", "field": "mark", "value": "soot", "part": "F1h"}
+{"kind": "subjects", "id": "s_b2", "field": "catchup", "value": {"keys": ["j_b2_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_b2", "field": "late", "value": {"keys": ["j_b2_late"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_coat", "field": "kind", "value": "routine", "part": "F1h"}
+{"kind": "subjects", "id": "s_coat", "field": "catchup", "value": {"keys": ["j_coat_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_coat", "field": "late", "value": {"keys": ["j_coat_late"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_knap", "field": "kind", "value": "routine", "part": "F1h"}
+{"kind": "subjects", "id": "s_knap", "field": "mark", "value": "blood", "part": "F1h"}
+{"kind": "subjects", "id": "s_knap", "field": "catchup", "value": {"keys": ["j_knap_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_knap", "field": "late", "value": {"keys": ["j_knap_late"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_b3", "field": "kind", "value": "beat", "part": "F1h"}
+{"kind": "subjects", "id": "s_b3", "field": "catchup", "value": {"keys": ["j_b3_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_b3", "field": "late", "value": {"keys": ["j_b3_late"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_prints", "field": "kind", "value": "worry", "part": "F1h"}
+{"kind": "subjects", "id": "s_prints", "field": "mark", "value": "mud", "part": "F1h"}
+{"kind": "subjects", "id": "s_snares", "field": "kind", "value": "routine", "part": "F1h"}
+{"kind": "subjects", "id": "s_snares", "field": "catchup", "value": {"keys": ["j_snares_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_snares", "field": "misremember", "value": {"keys": ["j_snares_wrong"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_snares", "field": "correction", "value": {"keys": ["j_snares_right"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_thick_birch", "field": "kind", "value": "routine", "part": "F1h"}
+{"kind": "subjects", "id": "s_thick_birch", "field": "catchup", "value": {"keys": ["j_thick_birch_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_screen", "field": "kind", "value": "routine", "part": "F1h"}
+{"kind": "subjects", "id": "s_screen", "field": "catchup", "value": {"keys": ["j_screen_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_screen", "field": "misremember", "value": {"keys": ["j_screen_wrong"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_screen", "field": "correction", "value": {"keys": ["j_screen_right"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_screen", "field": "repeat", "value": {"keys": ["j_screen_again_1", "j_screen_again_2"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_b4_went", "field": "kind", "value": "beat", "part": "F1h"}
+{"kind": "subjects", "id": "s_b4_went", "field": "catchup", "value": {"keys": ["j_b4_went_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_b4_went", "field": "late", "value": {"keys": ["j_b4_went_late"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_b4_she_went", "field": "kind", "value": "beat", "part": "F1h"}
+{"kind": "subjects", "id": "s_b4_she_went", "field": "catchup", "value": {"keys": ["j_b4_she_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_give_stool", "field": "kind", "value": "beat", "part": "F1h"}
+{"kind": "subjects", "id": "s_give_stool", "field": "catchup", "value": {"keys": ["j_give_stool_catchup"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_give_stool", "field": "late", "value": {"keys": ["j_give_stool_late"]}, "part": "F1h"}
+{"kind": "subjects", "id": "s_flagged_floor", "field": "kind", "value": "routine", "part": "F1h"}
+{"kind": "subjects", "id": "s_flagged_floor", "field": "catchup", "value": {"keys": ["j_flagged_floor_catchup"]}, "part": "F1h"}
+{"kind": "first_mix", "id": "first_mix", "field": "whole", "value": {"feature": "mix", "cards": ["gather_wood", "scavenge"]}, "part": "F1h"}
+{"kind": "repeat_offers", "id": "repeat_offers", "field": "whole", "value": {"hand_taps": 5, "hand_taps_within_s": 900, "switches": 3, "switches_within_s": 86400, "visit_taps": 4, "visits": 5, "visit_gap_s": 1800}, "part": "F1h"}
+{"kind": "journal_habits", "id": "journal_habits", "field": "whole", "value": {"routine": {"base": 0.8, "fade": 0.5}, "worry": {"base": 0.8, "press": 0.3}, "crowd": {"base": 0.5, "fade": 0.7}, "floor": 0.15, "halflife": 12, "beat_refresh": 3, "lines_start": 5, "lines_floor": 1, "lines_halflife": 10, "busy_ratio": 2, "late_rate": 0.15, "misremember_rate": 0.05, "correct_after_days": 2, "marks_most": 2, "marks": {"blood": 0.6, "soot": 0.35, "water": 0.4, "mud": 0.3, "smudge": 0.5}}, "part": "F1h"}
+{"kind": "hands_label_key", "id": "hands_label_key", "field": "whole", "value": "lane_hands", "part": "F1h"}
+{"kind": "end_card", "id": "end_card", "field": "whole", "value": {"title_key": "end_title", "line_keys": ["end_1", "end_2"], "button_key": "end_button"}, "part": "F1h"}
+{"kind": "order_cards", "id": "lay_to_dry", "field": "whole", "value": {"store": "dry_wood", "tap_card": "lay_to_dry", "when": {"test": "at_most", "subject_kind": "store", "id": "dry_wood", "value": 2, "release": 6}}, "part": "F1h"}
+{"kind": "order_cards", "id": "forage", "field": "whole", "value": {"store": "roots", "tap_card": "forage", "when": {"test": "at_most", "subject_kind": "store", "id": "roots", "value": 3, "release": 6}, "offered_after": {"unlock_kind": "action", "id": "eating"}}, "part": "F1h"}
+{"kind": "order_cards", "id": "rest", "field": "whole", "value": {"store": "energy", "tap_card": "rest", "chip": "tired", "after_end": true, "when": {"test": "at_most", "subject_kind": "store", "id": "energy", "value": 3, "release": 6}}, "part": "F1h"}
+{"kind": "lanes", "id": "rack", "field": "label_key", "value": "lane_rack", "part": "F1h"}
+{"kind": "line_kinds", "id": "line_kinds", "field": "whole", "value": {"l_up_1": "story", "l_up_2": "story", "l_up_3": "story", "l_look": "story", "l_coat": "story", "l_wood": "story", "l_nail": "find", "l_clear_1": "story", "l_flint": "find", "l_fire_takes": "story", "l_fire_lit": "story", "l_knap_2": "story", "l_roots": "story", "l_roast": "story", "l_stool": "story", "l_fireback": "story", "l_wall": "story", "l_clear_2": "story", "l_ring": "story", "l_flint_2": "find", "l_camp_1": "level", "l_camp_2": "level", "l_hungry": "body", "l_tired": "body", "l_knap_1": "story", "l_retire": "story", "l_wc_2": "story", "l_stack": "story", "l_read": "story", "l_settled": "story", "l_stool_first": "story", "l_fireback_first": "story", "l_dusk_1": "story", "l_dusk_2": "story"}, "part": "F1h"}
+{"kind": "order_cards", "id": "smoke_catch", "field": "whole", "value": {"store": "catch", "tap_card": "smoke_catch", "when": {"test": "at_least", "subject_kind": "store", "id": "catch", "value": 4, "release": 4}, "offered_after": {"unlock_kind": "card", "id": "smoke_catch"}}, "part": "F1h"}
+{"kind": "order_cards", "id": "screen_fire", "field": "whole", "value": {"store": "wattle", "tap_card": "screen_fire", "when": {"test": "at_least", "subject_kind": "store", "id": "wattle", "value": 24, "release": 24}, "offered_after": {"unlock_kind": "card", "id": "screen_fire"}}, "part": "F1h"}
+{"kind": "order_cards", "id": "forage", "field": "whole", "value": {"store": "roots", "tap_card": "forage", "when": {"test": "at_most", "subject_kind": "store", "id": "roots", "value": 12, "release": 15}, "offered_after": {"unlock_kind": "feature", "id": "roots_to_stock"}}, "part": "F1h"}
+{"kind": "order_cards", "id": "cook_roots", "field": "whole", "value": {"store": "fullness", "tap_card": "cook_roots", "chip": "hungry", "after_end": true, "when": {"test": "at_most", "subject_kind": "store", "id": "fullness", "value": 3, "release": 6}, "offered_after": {"unlock_kind": "card", "id": "cook_roots"}}, "part": "F1h"}
+{"kind": "lanes", "id": "smoke", "field": "label_key", "value": "lane_smoke", "part": "F1h"}
+{"kind": "line_kinds", "id": "line_kinds", "field": "whole", "value": {"l_wc_faster": "level", "l_scav_faster": "level", "l_for_faster": "level", "l_cook_faster": "level", "l_deadfall": "find", "l_tipped_birch": "find", "l_green_birch": "find", "l_clear_view": "find", "l_thick_birch": "find", "l_roof_beam": "find", "l_doorway": "find", "l_chimney": "find", "l_split_birch": "find", "l_cut_stones": "find", "l_furrow": "find", "l_hung_birch": "find", "l_lintel": "find", "l_root_hollow": "find", "l_night_1": "story", "l_night_2": "story", "l_sit_up": "story", "l_morning": "story", "l_look_out_1": "story", "l_look_out_2": "story", "l_wire_1": "find", "l_wire_2": "find", "l_wire_3": "find", "l_tinder": "find", "l_snare_1": "story", "l_snare_2": "story", "l_snare_3": "story", "l_first_catch": "story", "l_camp_daylight": "story", "l_lean_to": "story", "l_larder": "story", "l_rack_shown": "story", "l_rack": "story", "l_cooking_open": "story", "l_smoke_1": "story", "l_cooking_2": "level", "l_prints_1": "story", "l_prints_2": "story", "l_smoke_roots": "story", "l_b3_1": "story", "l_b3_2": "story", "l_b3_3": "story", "l_b3_4": "story", "l_camp_3": "level", "l_camp_4": "level", "l_camp_5": "level", "l_camp_6": "level", "l_screen_1": "story", "l_screen_2": "story", "l_screen_3": "story", "l_screen_4": "story"}, "part": "F1h"}
+{"kind": "beat_lines", "id": "beat_lines", "field": "whole", "value": {"H1": ["l_night_1"], "H2": ["l_morning"], "H3": ["l_look_out_1"], "H4": ["l_snare_1"], "H5": ["l_camp_daylight"], "H6": ["l_smoke_1"], "H7": ["l_prints_1"], "B3": ["l_b3_1"]}, "part": "F1h"}
+{"kind": "order_cards", "id": "n1_cut", "field": "whole", "value": {"store": "damp_wood", "tap_card": "n1_cut", "when": {"test": "at_most", "subject_kind": "store", "id": "damp_wood", "value": 5, "release": 11}, "offered_after": {"unlock_kind": "feature", "id": "n1"}}, "part": "F1h"}
+{"kind": "lanes", "id": "n1", "field": "label_key", "value": "lane_n1", "part": "F1h"}
+{"kind": "lanes", "id": "n1", "field": "ruled", "value": true, "part": "F1h"}
+{"kind": "lanes", "id": "n1", "field": "told", "value": "line", "part": "F1h"}
+{"kind": "lanes", "id": "n1", "field": "later_labels", "value": [{"after": {"unlock_kind": "feature", "id": "n1_named"}, "label_key": "lane_n1_named"}], "part": "F1h"}
+{"kind": "lanes", "id": "n1", "field": "name_key", "value": "name_n1", "part": "F1h"}
+{"kind": "line_kinds", "id": "line_kinds", "field": "whole", "value": {"l_her_row": "story", "l_her_first": "story", "l_her_rule": "story", "l_stool_1": "story", "l_stool_2": "story", "l_name": "story", "l_evening_2": "story", "l_night_2a": "story", "l_night_2b": "story", "l_morning_3": "story", "l_room_1": "story", "l_room_2": "story", "l_shelter": "story", "l_woodstack": "story", "l_bed_1": "story", "l_bed_2": "story", "l_bed_3": "story", "l_offer_1": "story", "l_offer_2": "story", "l_yes": "story", "l_walk_go": "story", "l_she_goes": "story", "l_walk_out": "story", "l_walk_out_2": "story", "l_walk_out_3": "story", "l_walk_out_4": "story", "l_b4_1": "story", "l_b4_2": "story", "l_b4_3": "story", "l_b4_4": "story", "l_b4_h1": "story", "l_b4_h2": "story", "l_b4_h3": "story", "l_camp_7": "level", "l_camp_8": "level", "l_seed_stand": "find", "l_lichen": "find", "l_clay_bank": "find", "l_old_bed": "find", "l_wet_hollow": "find", "l_root_mat": "find", "l_flagged_floor": "find", "l_fallen_gable": "find", "l_dressed_kerb": "find", "l_straight_poles": "find", "l_root_plate": "find", "l_tighter_rack": "level"}, "part": "F1h"}
+{"kind": "beat_lines", "id": "beat_lines", "field": "whole", "value": {"B4": ["l_b4_1", "l_b4_h1"]}, "part": "F1h"}

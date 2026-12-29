@@ -16,9 +16,9 @@ REMINDERS
                    the notification times, one window for every kind: local hours 0-23, from up to until, past
                    midnight when from is later, any hour when they are equal. Both or neither. Sent whichever kinds are
                    on; the last sent stands, so the hours are kept while a kind goes off.
-    hands_free     the hands-free notice on or off; null is off.
-    story          the story notice on or off; null is off. Turning nothing on (no after_hours, hands_free or story) is
-                   422 (DELETE turns the browser off), as is one hour without the other. All five null refreshes a
+    hands_free     the hands-free notice on or off; null leaves it as this browser has it (off for one not on).
+    story          the story notice on or off; null as for hands_free. Naming nothing to turn on (no after_hours, hands_free
+                   or story) is 422 (DELETE turns the browser off), as is one hour without the other. All five null refreshes a
                    browser already on (its keys and zone) and answers what it has on; 404 not_found when it is not on,
                    so the page shows the setting off.
   PUT /api/reminders -> Reminder {after_hours: int | null, send_from_hour, send_until_hour, hands_free, story}: the browser's
@@ -26,7 +26,9 @@ REMINDERS
     the absence reminder is off.
   DELETE /api/reminders, ReminderOff {endpoint} -> 204, whether or not it was on; another account's row is untouched.
   POST /api/saves/{id}/open and /advance mark the account's browsers visited (at most once per ten minutes); a
-  reminder is due from the latest visit.
+  reminder is due from the latest visit. So do POST /api/town, /api/town/open and an /api/town/act that is done, in the new game.
+  Once the new game is released the job sends the absence reminder alone: a browser with only the other kinds on stays as it is, and
+    is sent nothing.
   The hands-free notice: one notification to each of the account's browsers with it on, when a long task the player
   gave the hands of the account's latest save (the most recently written, not deleted) is done and nothing they
   planned comes next (engine design/, "Forecast", Hands free), at a local hour inside the browser's notification

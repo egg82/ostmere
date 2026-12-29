@@ -41,7 +41,7 @@
 .quick-part { position: relative; display: inline-block; line-height: 1.4; white-space: nowrap; }
 .quick-word { color: var(--ink-hi); font-weight: 500; text-decoration: underline 1px var(--ink-dim); text-underline-offset: .25em; }
 .quick-mark { margin-left: .15rem; font-size: var(--t-meta); color: var(--ink-dim); }
-.quick-select { position: absolute; top: -.5rem; bottom: -.5rem; left: -.2rem; right: -.2rem; width: calc(100% + .4rem); opacity: 0; cursor: pointer; font-size: 16px; }
+.quick-select { position: absolute; top: -.5rem; bottom: -.5rem; left: -.2rem; right: -.2rem; width: calc(100% + .4rem); opacity: 0; cursor: pointer; font-size: calc(16px * var(--ts, 1)); }
 .quick-part:hover .quick-word, .quick-part:focus-within .quick-word { text-decoration-color: var(--ink-hi); }
 .quick-part:has(.quick-select:focus-visible) { outline: 1px solid var(--ink-hi); outline-offset: 3px; }
 .cond-more { align-self: flex-start; min-height: 2.75rem; padding: 0 .8rem; }   /* the way to the full editor */

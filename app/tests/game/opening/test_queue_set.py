@@ -1,0 +1,81 @@
+"""The player sets the opening's queue, and it goes on with the page closed (ruling 463)."""
+from dataclasses import replace
+from fractions import Fraction
+
+import pytest
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Case
+from ashfall_app.design.ids import OPENING, PLAYER
+from ashfall_app.economy.state import AmountMark, MixRule, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, StoreAt, StoreShare, TapRule, Until
+from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
+from ashfall_app.game.actions import Action, DeleteMix, Refusal, SaveMix, SetQueue, SetRules, Why
+from ashfall_app.game.api import Done, act, advance
+from ashfall_app.game.save import Save, decode, encode
+from tests.economy.small import HOUR
+from tests.economy.small import line as line_of
+from tests.game.opening.test_refused_taps import LONG, RACK, made, there
+
+
+def test_a_queued_card_that_is_short_starts_once_the_store_is_there_with_the_page_closed() -> None:
+    catalogue = made(True)
+    save = there(catalogue, ore=60)
+    got = act(save, catalogue, HOUR, SetQueue((QueuedTap(RACK), QueuedTap(RACK))), save.actions)
+    assert isinstance(got, Done) and decode(encode(got.save)) == got.save
+    later = advance(got.save, catalogue, LONG).save
+    assert later.economy.cards[RACK].stage >= 1 and len(later.economy.orders.queue) < 2
+
+
+@pytest.mark.parametrize(("queue", "why"), [
+    ((QueuedTap(CardId("nothing")),), Why.UNKNOWN_CARD), ((QueuedMix(MixId("nothing"), StoreAt(StoreId("ore"), 1)),), Why.GONE),
+    (tuple(QueuedTap(RACK) for _ in range(1, 66)), Why.QUEUE_FULL)])
+def test_what_the_queue_does_not_take_is_refused(queue: tuple[Queued, ...], why: Why) -> None:
+    catalogue = made(True)
+    save = there(catalogue, ore=60)
+    assert act(save, catalogue, HOUR, SetQueue(queue), save.actions) == Refusal(why)
+
+
+def played(save: Save, catalogue: Catalogue, *actions: Action) -> Save:
+    for action in actions:
+        got = act(save, catalogue, HOUR, action, save.actions)
+        assert isinstance(got, Done), got
+        save = got.save
+    return save
+
+
+def test_a_rule_that_taps_is_refused_for_the_same_reasons() -> None:
+    low = OnStore(StoreId("ore"), False, AmountMark(1), AmountMark(2))
+    catalogue = made(True)
+    save = there(catalogue, ore=60)
+    assert act(save, catalogue, HOUR, SetRules(PLAYER, (TapRule(low, CardId("nothing")),)), save.actions) == Refusal(Why.UNKNOWN_CARD)
+
+
+def test_a_mix_that_an_entry_names_is_not_deleted_and_one_that_only_a_rule_names_is() -> None:
+    catalogue, mine = made(True), MixId("mine")
+    until = QueuedMix(mine, StoreAt(StoreId("ore"), 90 * 10**9))
+    save = played(there(catalogue, ore=60), catalogue, SaveMix(mine, (), "mine"), SetRules(PLAYER, (MixRule(Otherwise(), mine),)), SetQueue((QueuedTap(RACK), until)))
+    assert act(save, catalogue, HOUR, DeleteMix(mine), save.actions) == Refusal(Why.QUEUED)
+    freed = played(save, catalogue, SetQueue(()), DeleteMix(mine))
+    assert freed.economy.mixes == () and freed.economy.days[PLAYER].rules == ()
+
+
+def test_a_line_is_queued_as_a_run_and_a_card_with_a_bar_as_a_tap() -> None:
+    catalogue, line = made(True), CardId("dig")
+    whole = replace(catalogue, cards={**catalogue.cards, line: replace(line_of("dig", {"stone": 1}), stretch=OPENING, work_hh=(Case(ALWAYS, Fraction(2)),))})
+    save = there(whole, ore=60)
+    for wrong in (QueuedTap(line), QueuedRun(RACK)):
+        assert act(save, whole, HOUR, SetQueue((wrong,)), save.actions) == Refusal(Why.BAD_SHAPE)
+    lined = played(save, whole, SetQueue((QueuedRun(line, 9),)))
+    assert lined.economy.orders.queue == (QueuedRun(line),) and decode(encode(lined)) == lined
+    half, done = (advance(lined, whole, at * HOUR).save.economy for at in (2, 3))
+    assert half.orders.queue == (QueuedRun(line, HOUR * 1000),) and done.orders.queue == ()
+
+
+@pytest.mark.parametrize(("until", "fits"), [
+    (StoreShare(StoreId("ore"), 10_000), True), (StoreShare(StoreId("ore"), 0), False), (StoreShare(StoreId("ore"), 10_001), False),
+    (StoreShare(StoreId("nothing"), 5000), False), (StoreAt(StoreId("ore"), -1), False), (SkillAt(SkillId("nothing"), 1), False)])
+def test_what_a_mix_runs_until_has_to_be_there_to_reach(until: Until, fits: bool) -> None:
+    catalogue, mine = made(True), MixId("mine")
+    save = played(there(catalogue, ore=60), catalogue, SaveMix(mine, (), "mine"))
+    got = act(save, catalogue, HOUR, SetQueue((QueuedMix(mine, until),)), save.actions)
+    assert isinstance(got, Done) and decode(encode(got.save)) == got.save if fits else got == Refusal(Why.BAD_SHAPE)

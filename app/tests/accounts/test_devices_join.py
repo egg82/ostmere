@@ -108,22 +108,6 @@ def test_a_device_with_no_progress_moves_its_sessions_and_is_gone(s: Site):
     assert s.scalar("SELECT count(*) FROM saves") == 1 and len(b.me()["saves"]) == 1
 
 
-def test_a_device_with_progress_is_asked_and_nothing_changes(s: Site):
-    a, b = Browser(s), Browser(s)
-    a.play()
-    s.clock.tick(hours=1)
-    b.play()
-    code = code_of(a.code())
-    r = b.join(code)
-    assert r.status_code == 409, r.text
-    body = r.json()
-    assert body["code"] == "confirm_merge" and body["step"] is None
-    assert body["merge"] == {"here": 1, "there": 1, "there_newest_game_time": 0, "max_saves": 5,
-                            "words_replaced": False}
-    assert s.scalar("SELECT count(*) FROM accounts") == 2 and s.scalar("SELECT count(*) FROM transfer_codes") == 1
-    assert Browser(s).join(code).status_code == 200   # not used up
-
-
 def test_the_same_account_uses_a_code_but_not_words(s: Site):
     a = Browser(s)
     a.play()

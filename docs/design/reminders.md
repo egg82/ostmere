@@ -198,6 +198,13 @@ second it lands. The displayed countdown time is not used to schedule: it holds 
 saying it names nothing and that none follows until the player is back. The notification's words say that something new has
 happened, never what or where; title "Ostmere"; tapping opens `/`.
 
+## Once the new game is released
+
+The first kind goes on as it is, over the same rows. A town's open and act stamp the visit in the statement that stores the town
+(`db/reminders.py` `visit`); a preview, a look, the Book and a refused act don't. The other two kinds read the old game's saves,
+so the job neither runs nor loads them (`jobs/old_game.py`): a device with only those on keeps its row and is sent nothing, and
+picking the first kind on it leaves them as stored.
+
 ## Rejected, and why
 
 - **Email.** Accounts hold none, and asking for one breaks "a plain browser game" (`decisions.md`).

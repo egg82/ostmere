@@ -19,6 +19,11 @@ from tests.reminders.fakepush import vapid_config
 from tests.shipped_ruleset import ShippedRuleset
 
 
+@pytest.fixture(autouse=True)
+def unreleased(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(job, "RELEASED", False)
+
+
 def test_with_no_vapid_config_the_job_logs_a_skip_and_exits_zero(capsys: pytest.CaptureFixture[str]):
     logs.setup()
     assert job.main({}) == 0
@@ -39,7 +44,9 @@ def test_keys_without_a_subject_are_no_config(capsys: pytest.CaptureFixture[str]
     assert "event=reminders.skip" in capsys.readouterr().out
 
 
-def test_keys_but_no_database_is_a_usage_error():
+@pytest.mark.parametrize("released", [False, True])
+def test_keys_but_no_database_is_a_usage_error(released: bool, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(job, "RELEASED", released)
     cfg = vapid_config()
     env = {"VAPID_PUBLIC_KEY": cfg.public_key, "VAPID_PRIVATE_KEY": cfg.private_key, "VAPID_SUBJECT": cfg.subject}
     assert job.main(env) == 2
@@ -59,8 +66,11 @@ def test_a_job_that_raises_is_logged_with_its_type_and_fails(monkeypatch: pytest
     assert "event=job.failed" in out and "exc=RuntimeError" in out and "secret-endpoint" not in out
 
 
-def test_with_a_database_and_no_vapid_config_the_job_still_keeps_saves_ahead(
-        pg_url: str, shipped_ruleset: ShippedRuleset, capsys: pytest.CaptureFixture[str]):
+@pytest.mark.parametrize("released", [False, True])
+def test_with_a_database_and_no_vapid_config_the_job_keeps_saves_ahead_until_the_release(
+        released: bool, monkeypatch: pytest.MonkeyPatch, pg_url: str, shipped_ruleset: ShippedRuleset,
+        capsys: pytest.CaptureFixture[str]):
+    monkeypatch.setattr(job, "RELEASED", released)
     rs, now = shipped_ruleset.rs, datetime.now(UTC)
     database = open_database(pg_url)
     try:
@@ -75,5 +85,9 @@ def test_with_a_database_and_no_vapid_config_the_job_still_keeps_saves_ahead(
     finally:
         database.close()
     out = capsys.readouterr().out
-    assert "event=reminders.skip" in out and "event=ahead.run saves=1" in out
-    assert kept is not None and kept.game_time >= 2 * 3600
+    assert "event=reminders.skip" in out
+    if released:
+        assert kept is None and "event=ahead.run" not in out
+    else:
+        assert "event=ahead.run saves=1" in out
+        assert kept is not None and kept.game_time >= 2 * 3600

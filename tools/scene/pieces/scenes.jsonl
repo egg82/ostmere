@@ -1,0 +1,901 @@
+{"record": "after-the-ending/roofs_clean", "day": null, "night": null, "fit": "none", "wants": "no drawing of this piece was made"}
+{"record": "after-the-ending/rim_dunes", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
+{"record": "after-the-ending/ground_still", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the whole ground bare of ash, with frost in the ruts"}
+{"record": "after-the-ending/ground_drift", "day": "drift", "night": "drift", "fit": "best", "wants": null}
+{"record": "after-the-ending/ground_clear", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the whole ground clear of ash, green in the beds and mud on the track"}
+{"record": "after-the-ending/roll_table_after", "piece": "leaded_lamp", "day": "roll_open", "night": "roll_shut", "fit": "best", "wants": null}
+{"record": "after-the-ending/next_pages_blank", "day": "wrapped", "night": "wrapped", "fit": "near", "wants": "the one written line showing"}
+{"record": "after-the-ending/next_pages_written", "day": "wrapped", "night": "wrapped", "fit": "near", "wants": "the cord round the parcel"}
+{"record": "after-the-ending/sorrel_at_stone", "day": "cushion", "night": "cushion", "fit": "best", "wants": null}
+{"record": "after-the-ending/cockerel", "day": "cockerel_left_1", "night": "box", "fit": "near", "wants": "the cockerel asleep on the box"}
+{"record": "after-the-ending/chicks", "day": "chick_left_1", "night": "hen_left_1", "fit": "near", "wants": "nine chicks together, and all under the hen"}
+{"record": "after-the-ending/young_hens", "day": "young_left", "night": "box", "fit": "near", "wants": "nine young birds, and a row of them along the box"}
+{"record": "after-the-ending/cart_mended", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "best", "wants": null}
+{"record": "after-the-ending/small_house_upper", "foot": [95, 557], "day": "lane", "night": "lane", "fit": "near", "wants": "the window lit and dark"}
+{"record": "after-the-ending/small_house_middle", "foot": [95, 623], "day": "lane", "night": "lane", "fit": "near", "wants": "the window lit and dark"}
+{"record": "after-the-ending/shut_places_after", "piece": null, "day": null, "night": null, "fit": "none", "wants": "each place nobody lives at on the map, with no smoke and no lamp"}
+{"record": "after-the-ending/road_buried_post", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "after-the-ending/road_buried_camp", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "after-the-ending/road_buried_watch", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "after-the-ending/road_buried_house", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "after-the-ending/wards_swept", "piece": "long_fire", "layer": "ground", "day": "swept", "night": "swept", "fit": "near", "wants": "a gateway's swept ground, and the bare peg inside it"}
+{"record": "i-0/cleared_ground", "piece": "opened_ground", "foot": [271, 265], "layer": "ground", "day": "bare", "night": "bare", "fit": "best", "wants": null}
+{"record": "i-0/set_stone", "layer": "ground", "day": "stone", "night": "stone", "fit": "best", "wants": null}
+{"record": "i-0/camp_fire", "piece": "opened_fire", "foot": [272, 261], "burns": [{"state": "lit", "flames": "flames"}], "day": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "night": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "fit": "near", "wants": "burning as a loop, and its light on the ground"}
+{"record": "i-0/fireback", "piece": "opened_fireback", "foot": [274, 190], "day": "stones", "night": "stones", "fit": "best", "wants": null}
+{"record": "i-0/lean_to", "piece": ["opened_lean_to", "opened_lean_to"], "foot": [38, 246], "layer": ["standing", "ground"], "day": [[{"when": "stage:steep_roofs>=2", "state": "steep"}, {"when": "always", "state": "built"}], [{"when": "stage:steep_roofs>=2", "state": "steep_back"}, {"when": "always", "state": "built_back"}]], "night": [[{"when": "stage:steep_roofs>=2", "state": "steep"}, {"when": "always", "state": "built"}], [{"when": "stage:steep_roofs>=2", "state": "steep_back"}, {"when": "always", "state": "built_back"}]], "fit": "best", "wants": null}
+{"record": "i-0/larder", "piece": "opened_larder", "foot": [114, 197], "day": "built", "night": "built", "fit": "best", "wants": null}
+{"record": "i-0/smoke_rack", "piece": "opened_rack", "foot": [112, 288], "day": "poles", "night": "poles", "fit": "near", "wants": "the strips that hang on it"}
+{"record": "i-0/shelter", "piece": ["opened_shelter", "opened_shelter"], "foot": null, "layer": ["standing", "ground"], "day": [[{"when": "stage:steep_roofs>=3", "state": "steep"}, {"when": "always", "state": "built"}], [{"when": "stage:steep_roofs>=3", "state": "steep_back"}, {"when": "always", "state": "built_back"}]], "night": [[{"when": "stage:steep_roofs>=3", "state": "steep"}, {"when": "always", "state": "built"}], [{"when": "stage:steep_roofs>=3", "state": "steep_back"}, {"when": "always", "state": "built_back"}]], "fit": "best", "wants": null}
+{"record": "i-0/woodstack", "piece": "opened_woodstack", "foot": [368, 150], "day": "built", "night": "built", "fit": "best", "wants": null}
+{"record": "i-0/stones", "piece": "opened_stones", "foot": null, "layer": "ground", "day": [{"when": "stones_3", "state": "two"}, {"when": "always", "state": "one"}], "night": [{"when": "stones_3", "state": "two"}, {"when": "always", "state": "one"}], "fit": "best", "wants": null}
+{"record": "i-0/stones_more", "piece": "opened_stones", "foot": null, "day": "third", "night": "third", "fit": "best", "wants": null}
+{"record": "i-0/damp_wood", "piece": "opened_damp", "foot": null, "day": [{"when": "damp_wood_8", "state": "three"}, {"when": "damp_wood_4", "state": "two"}, {"when": "always", "state": "one"}], "night": [{"when": "damp_wood_8", "state": "three"}, {"when": "damp_wood_4", "state": "two"}, {"when": "always", "state": "one"}], "fit": "best", "wants": null}
+{"record": "i-0/dry_wood", "piece": "opened_dry", "foot": null, "day": [{"when": "dry_wood_4", "state": "two"}, {"when": "always", "state": "one"}], "night": [{"when": "dry_wood_4", "state": "two"}, {"when": "always", "state": "one"}], "fit": "best", "wants": null}
+{"record": "i-0/drying_rail", "piece": "opened_drying", "foot": null, "day": [{"when": "lay_to_dry_running", "state": "drying"}, {"when": "always", "state": "bare"}], "night": [{"when": "lay_to_dry_running", "state": "drying"}, {"when": "always", "state": "bare"}], "fit": "best", "wants": null}
+{"record": "i-0/birch", "piece": "opened_birch", "foot": null, "day": "felled", "night": "felled", "fit": "best", "wants": null}
+{"record": "i-0/snares", "piece": "opened_snares", "foot": null, "day": [{"when": "stage:set_snare>=3", "state": "three"}, {"when": "stage:set_snare>=2", "state": "two"}, {"when": "always", "state": "one"}], "night": [{"when": "stage:set_snare>=3", "state": "three"}, {"when": "stage:set_snare>=2", "state": "two"}, {"when": "always", "state": "one"}], "fit": "best", "wants": null}
+{"record": "i-0/stool", "piece": "opened_stool", "foot": null, "day": "stands", "night": "stands", "fit": "best", "wants": null}
+{"record": "i-0/ground_glow", "piece": "crack_glow", "foot": [266, 276], "layer": "ground_light", "day": null, "night": "red", "fit": "best", "wants": null}
+{"record": "i-0/ridge_light", "piece": "ridge_light", "foot": [291, 124], "layer": "ground_light", "day": null, "night": "lit", "fit": "best", "wants": null}
+{"record": "i-0/fire_light", "piece": "fire_light", "foot": [272, 349], "layer": "light", "day": [{"when": "done:build_fireback", "state": "backed"}, {"when": "always", "state": "fire"}], "night": [{"when": "done:evening & done:build_fireback", "state": "evening_backed"}, {"when": "done:evening", "state": "evening"}, {"when": "done:build_fireback", "state": "backed"}, {"when": "always", "state": "fire"}], "fit": "best", "wants": null}
+{"record": "i-0/worn_ground", "piece": "worn_ground", "foot": [442, 721], "layer": "ground", "day": "paths", "night": "paths", "fit": "best", "wants": null}
+{"record": "i-0/strips", "piece": "opened_strips", "foot": null, "day": "hung", "night": "hung", "fit": "best", "wants": null}
+{"record": "i-0/prints", "piece": "opened_prints", "foot": null, "layer": "ground", "day": "line", "night": "line", "fit": "best", "wants": null}
+{"record": "i-1/camp_fire", "piece": "opened_fire", "foot": [272, 261], "burns": [{"state": "lit", "flames": "flames"}], "day": "lit", "night": "lit", "unlit": {"lit": "laid"}, "fit": "near", "wants": "burning as a loop"}
+{"record": "i-1/hearth_light", "piece": "fire_light", "foot": [272, 349], "layer": "light", "day": [{"when": "done:build_fireback", "state": "backed"}, {"when": "always", "state": "fire"}], "night": [{"when": "done:build_fireback", "state": "evening_backed"}, {"when": "always", "state": "evening"}], "fit": "best", "wants": null}
+{"record": "i-1/warm_stone", "layer": ["standing", "laid"], "day": ["stone", "patch"], "night": ["stone", "patch"], "fit": "best", "wants": null}
+{"record": "i-1/track", "piece": "camp_track", "foot": [299, 158], "layer": "ground", "day": "line", "night": null, "fit": "best", "wants": null}
+{"record": "i-1/stream_picture", "foot": [120, 144], "layer": "ground", "day": "bank", "night": null, "fit": "best", "wants": null}
+{"record": "i-1/dead_field", "piece": "far_field", "foot": [291, 114], "layer": "ground", "day": "furrows", "night": null, "fit": "best", "wants": null}
+{"record": "i-1/clay_hearth", "piece": "clay_hearth", "foot": [274, 261], "burns": [{"state": "stage_1", "flames": "flames_1"}, {"state": "stage_2", "flames": "flames_2"}, {"state": "stage_3", "flames": "flames_3"}], "day": [{"when": "stage:clay_hearth>=3", "state": "stage_3"}, {"when": "stage:clay_hearth>=2", "state": "stage_2"}, {"when": "stage:clay_hearth>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:clay_hearth>=3", "state": "stage_3"}, {"when": "stage:clay_hearth>=2", "state": "stage_2"}, {"when": "stage:clay_hearth>=1", "state": "stage_1"}, {"when": "always", "state": null}], "unlit": {"stage_1": "cold_1", "stage_2": "cold_2", "stage_3": "cold_3"}, "fit": "near", "wants": "low and red once it is banked, and burning as a loop"}
+{"record": "i-1/bank_ash", "foot": [278, 292], "day": "heap", "night": "heap", "unlit": {"heap": "heap"}, "fit": "near", "wants": "the shovel beside the heap, and the dull red line at night"}
+{"record": "i-1/bank_stones", "piece": null, "day": null, "night": null, "fit": "none", "wants": "twelve stones in a ring, two cracked, and red between them by night"}
+{"record": "i-1/larder_floor", "piece": "larder_flags", "foot": [189, 200], "layer": "ground", "day": [{"when": "stage:larder_floor>=3", "state": "stage_3"}, {"when": "stage:larder_floor>=2", "state": "stage_2"}, {"when": "stage:larder_floor>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:larder_floor>=3", "state": "stage_3"}, {"when": "stage:larder_floor>=2", "state": "stage_2"}, {"when": "stage:larder_floor>=1", "state": "stage_1"}, {"when": "always", "state": null}], "fit": "best", "wants": null}
+{"record": "i-1/wood_roof", "piece": "pole_roof", "foot": null, "day": [{"when": "stage:rack_roof>=2 & stage:steep_roofs>=1", "state": "steep"}, {"when": "stage:rack_roof>=2", "state": "stage_2"}, {"when": "stage:rack_roof>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:rack_roof>=2 & stage:steep_roofs>=1", "state": "steep"}, {"when": "stage:rack_roof>=2", "state": "stage_2"}, {"when": "stage:rack_roof>=1", "state": "stage_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "the size of the drying wall: today's stands over the smoking rack"}
+{"record": "i-1/stone_heap", "day": "steps_4", "night": "steps_4", "fit": "near", "wants": "the count of stone at which each of the four steps shows"}
+{"record": "i-1/stone_heap_gone", "day": "chips", "night": "chips", "fit": "best", "wants": null}
+{"record": "i-1/watch_fire", "piece": "ridge_watch", "foot": [572, 219], "day": [{"when": "done:watch_fire", "state": "laid"}, {"when": "always", "state": "ring"}], "night": [{"when": "done:watch_fire", "state": "lit"}, {"when": "always", "state": "ring"}], "unlit": {"laid": "laid", "lit": "laid", "ring": "ring"}, "fit": "best", "wants": null}
+{"record": "i-1/bay", "piece": ["pole_bay", "pole_bay"], "foot": null, "layer": ["standing", "ground"], "day": [[{"when": "stage:steep_roofs>=4", "state": "steep"}, {"when": "always", "state": "open"}], [{"when": "stage:steep_roofs>=4", "state": "steep_back"}, {"when": "always", "state": "open_back"}]], "night": [[{"when": "stage:steep_roofs>=4", "state": "steep"}, {"when": "always", "state": "open"}], [{"when": "stage:steep_roofs>=4", "state": "steep_back"}, {"when": "always", "state": "open_back"}]], "fit": "best", "wants": null}
+{"record": "i-1/ploughshare", "day": "blade", "night": null, "fit": "near", "wants": "the wire and nails round the blade"}
+{"record": "i-1/frost", "piece": "ground_frost", "foot": [480, 832], "layer": "ground", "day": "white", "night": "white", "fit": "near", "wants": "thin by day"}
+{"record": "i-1/ground_glow", "piece": "crack_glow", "foot": [266, 276], "layer": "ground_light", "day": null, "night": "red", "fit": "best", "wants": null}
+{"record": "i-2/fog", "piece": "fog_layers", "layer": "cover", "foot": [480, 832], "day": [{"when": "seen:CO2", "state": "camp_thin"}, {"when": "always", "state": "camp_thick"}], "night": [{"when": "seen:CO2", "state": "camp_thin_night"}, {"when": "always", "state": "camp_thick_night"}], "fit": "near", "wants": "thickest towards the gap, and the firelight stopping a few steps out at night"}
+{"record": "i-2/wet_wood", "over": true, "day": [{"when": "mary_digs=stone", "state": "film_short"}, {"when": "lay_to_dry_running", "state": "film_drying"}, {"when": "stage:lay_to_dry>=1", "state": "film"}, {"when": "always", "state": null}], "night": [{"when": "mary_digs=stone", "state": "film_short"}, {"when": "lay_to_dry_running", "state": "film_drying"}, {"when": "stage:lay_to_dry>=1", "state": "film"}, {"when": "always", "state": null}], "fit": "near", "wants": "the sticks under the wet film"}
+{"record": "i-2/dry_wood_row", "layer": "laid", "day": "round_roof", "night": "round_roof", "fit": "near", "wants": "the pale dry row of wood under the roof"}
+{"record": "i-2/wood_cover", "piece": "pegged_pelts", "day": "pelt", "night": "pelt", "fit": "near", "wants": "two pelts laid over the wood, with stones on the corners"}
+{"record": "i-2/soft_wood", "foot": [362, 300], "day": "wet", "night": "wet", "fit": "near", "wants": "steam at night"}
+{"record": "i-2/deer_kill", "piece": "track_kill", "foot": [296, 112], "layer": "ground", "day": "kill", "night": null, "fit": "best", "wants": null}
+{"record": "i-2/ring_prints", "piece": "print_ring", "foot": [446, 230], "layer": "ground", "day": "ring", "night": null, "fit": "near", "wants": "the ring widened to go right round the camp"}
+{"record": "i-2/wet_stick", "day": null, "night": "unlit", "fit": "near", "wants": "the steam and then the small flame in turn"}
+{"record": "i-2/pale_ash", "layer": "laid", "over": true, "day": "hand", "night": "hand", "fit": "near", "wants": "the small heap beside the hand shape"}
+{"record": "i-2/log_row", "foot": [246, 352], "day": "wet", "night": "wet", "fit": "near", "wants": "the pale dry logs by the stone among the dark ones"}
+{"record": "i-2/lucys_shovel", "foot": [350, 276], "day": "shovel", "night": "shovel", "fit": "best", "wants": null}
+{"record": "i-2/short_stool", "piece": "office_furniture", "day": "stool", "night": "stool", "fit": "best", "wants": null}
+{"record": "i-2/cot", "foot": [366, 238], "layer": "laid", "lies": {"spot": "hearth_right", "at": [366, 249], "past": 21}, "day": "bare", "night": "bare", "fit": "near", "wants": "the pelt only at its condition, and the sleeper on it"}
+{"record": "i-2/cord_basket", "day": "fill_1", "night": "fill_1", "fit": "near", "wants": "the amount of cord at which each fill shows"}
+{"record": "i-2/short_wall", "day": "short", "night": "short", "fit": "near", "wants": "the whole wall, for after a move"}
+{"record": "i-2/seed_cloth", "day": "seeded", "night": "cloth_night", "fit": "best", "wants": null}
+{"record": "i-2/beds_stone", "piece": "turned_beds", "foot": null, "layer": "ground", "day": [{"when": "stage:seed_ground>=2 | stage:seed_ground_again>=2", "state": "stage_2"}, {"when": "stage:seed_ground>=1 | stage:seed_ground_again>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:seed_ground>=2 | stage:seed_ground_again>=2", "state": "stage_2"}, {"when": "stage:seed_ground>=1 | stage:seed_ground_again>=1", "state": "stage_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "stones edging the beds, two or three beds a stage"}
+{"record": "i-2/beds_stream", "piece": "turned_beds", "foot": null, "layer": "ground", "day": [{"when": "stage:seed_ground>=2 | stage:seed_ground_again>=2", "state": "stage_2"}, {"when": "stage:seed_ground>=1 | stage:seed_ground_again>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:seed_ground>=2 | stage:seed_ground_again>=2", "state": "stage_2"}, {"when": "stage:seed_ground>=1 | stage:seed_ground_again>=1", "state": "stage_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "stones edging the beds, two or three beds a stage"}
+{"record": "i-2/bed_pelt", "piece": "pegged_pelts", "day": "pelt", "night": "pelt", "fit": "near", "wants": "the stones weighting it"}
+{"record": "i-2/pegged_pelt", "piece": "pegged_pelts", "day": "pelt", "night": "pelt", "fit": "best", "wants": null}
+{"record": "i-2/ridge_row", "piece": "ridge_shapes", "foot": [292, 110], "day": "row", "night": null, "fit": "near", "wants": "all but one of the shapes going while it is watched"}
+{"record": "i-2/ridge_wolf", "piece": "wolf_low", "foot": [292, 112], "day": "far", "night": null, "fit": "best", "wants": null}
+{"record": "i-2/smoking_rack", "piece": "smoking_rack", "day": [{"when": "stage:fill_rack>=3", "state": "row_3"}, {"when": "stage:fill_rack>=2", "state": "row_2"}, {"when": "stage:fill_rack>=1", "state": "row_1"}, {"when": "always", "state": "plain"}], "night": [{"when": "stage:fill_rack>=3", "state": "row_3"}, {"when": "stage:fill_rack>=2", "state": "row_2"}, {"when": "stage:fill_rack>=1", "state": "row_1"}, {"when": "always", "state": "plain"}], "unlit": {"plain": "plain", "row_1": "row_1", "row_2": "row_2", "row_3": "row_3"}, "fit": "near", "wants": "smoke under the rows, lit from under at night"}
+{"record": "i-2/bare_rack", "piece": "smoking_rack", "day": "plain", "night": "plain", "fit": "near", "wants": "one pole down, and prints behind it"}
+{"record": "i-2/spear_up", "day": "head", "night": "head", "fit": "near", "wants": "a whole spear leaning, with the broad head as well as the thin one"}
+{"record": "i-2/eyes", "piece": "night_eyes", "foot": [448, 288], "day": null, "night": "eyes", "fit": "near", "wants": "one pair fewer on hunt_went=won"}
+{"record": "i-2/sick_bowl", "day": "one", "night": "one", "fit": "best", "wants": null}
+{"record": "i-3/scored_line", "piece": "scored_line", "foot": [368, 162], "layer": "ground", "day": "line", "night": null, "fit": "near", "wants": "the line carried right round the camp"}
+{"record": "i-3/near_snares", "day": "knot_1", "night": null, "fit": "near", "wants": "bitten empty loops"}
+{"record": "i-3/drift_sky", "piece": "blown_ash", "layer": "cover", "foot": [480, 832], "day": "camp_blown", "night": "camp_blown", "fit": "near", "wants": "the brown dusk at noon, and the ash showing in the firelight at night"}
+{"record": "i-3/roof_ash", "piece": null, "day": null, "night": null, "fit": "none", "wants": "a grey cap of ash on each roof that is up and not steep, thinner after shovelling"}
+{"record": "i-3/steep_roofs_up", "day": null, "night": null, "fit": "best", "wants": null}
+{"record": "i-3/bloom", "piece": "mushrooms", "day": "caps", "night": "caps", "fit": "near", "wants": "pale mushrooms on every stump and log, fewer with each load"}
+{"record": "i-3/cap_strings", "foot": [443, 286], "day": "strings", "night": "strings", "fit": "near", "wants": "one more string each load"}
+{"record": "i-3/crows", "foot": [70, 42], "day": "row", "night": null, "fit": "best", "wants": null}
+{"record": "i-3/gap_wall", "piece": "stake_rings", "foot": [269, 150], "day": [{"when": "stage:wall_gap>=2", "state": "rising_2"}, {"when": "always", "state": "rising_1"}], "night": [{"when": "stage:wall_gap>=2", "state": "rising_2"}, {"when": "always", "state": "rising_1"}], "fit": "near", "wants": "room left for a gate in the whole side"}
+{"record": "i-3/stream_wall", "foot": [752, 440], "day": [{"when": "stage:wall_stream>=2", "state": "wall_4"}, {"when": "always", "state": "low_2"}], "night": [{"when": "stage:wall_stream>=2", "state": "wall_4"}, {"when": "always", "state": "low_2"}], "fit": "best", "wants": null}
+{"record": "i-3/ridge_wall", "foot": [32, 330], "day": "bound", "night": "bound", "fit": "near", "wants": "which stage shows half the side and which all of it"}
+{"record": "i-3/gate", "piece": "wall_gate", "foot": [291, 149], "day": "shut", "night": "shut", "fit": "near", "wants": "the gate open by day once B10 has played"}
+{"record": "i-3/bait", "foot": [322, 164], "day": null, "night": "meat", "fit": "near", "wants": "a trodden patch with paw marks by day; a wolf at the meat"}
+{"record": "i-3/rack_again", "piece": "smoking_rack", "day": [{"when": "stage:refill_rack>=3", "state": "row_3"}, {"when": "stage:refill_rack>=2", "state": "row_2"}, {"when": "stage:refill_rack>=1", "state": "row_1"}, {"when": "always", "state": "plain"}], "night": [{"when": "stage:refill_rack>=3", "state": "row_3"}, {"when": "stage:refill_rack>=2", "state": "row_2"}, {"when": "stage:refill_rack>=1", "state": "row_1"}, {"when": "always", "state": "plain"}], "unlit": {"plain": "plain", "row_1": "row_1", "row_2": "row_2", "row_3": "row_3"}, "fit": "near", "wants": "smoke under the rows, lit from under at night"}
+{"record": "i-3/road_smoke", "piece": "road_smokes", "foot": [326, 104], "day": "smokes", "night": null, "fit": "near", "wants": "the smokes nearer each day"}
+{"record": "i-3/starved_wolf", "foot": [376, 186], "day": "lying", "night": null, "fit": "near", "wants": "a dead wolf with its ribs showing"}
+{"record": "i-3/blanket_prints", "piece": "wolf_low", "day": "prints", "night": null, "fit": "near", "wants": "one line going in and coming out, from the blankets to the shelters"}
+{"record": "i-3/own_snare", "foot": [326, 160], "day": "knot_1", "night": null, "fit": "near", "wants": "a twist of wire on a stake alone"}
+{"record": "i-3/black_ash_heap", "day": "heap", "night": "heap", "fit": "best", "wants": null}
+{"record": "i-3/mushroom_cloth", "foot": [440, 236], "day": "cloth", "night": "cloth", "fit": "best", "wants": null}
+{"record": "i-3/five_bowls", "foot": [352, 316], "day": "five", "night": "five", "fit": "near", "wants": "the bowls stacked at night"}
+{"record": "i-4/hut", "piece": "stake_hut", "foot": [452, 167], "day": "hut", "night": "hut", "fit": "near", "wants": "gaps between the stakes, and the pelts inside"}
+{"record": "i-4/crow_row", "foot": [196, 156], "over": true, "day": [{"when": "seen:Z3", "state": "nine"}, {"when": "always", "state": "ten"}], "night": null, "fit": "best", "wants": null}
+{"record": "i-4/full_bowl", "day": null, "night": "full", "fit": "best", "wants": null}
+{"record": "i-4/torn_birch", "piece": null, "day": null, "night": null, "fit": "none", "wants": "four long scores high in the bark of the dead birch, with no mushrooms left on it"}
+{"record": "i-4/gate_spear", "piece": "leaning_spear", "foot": [268, 152], "day": "leaning", "night": "leaning", "fit": "best", "wants": null}
+{"record": "i-4/pyre", "day": "smoke", "night": null, "fit": "near", "wants": "the burned patch and the fire under the smoke"}
+{"record": "i-4/tally_board", "piece": "tally_stump", "foot": [352, 356], "day": "one_cut", "night": "one_cut", "fit": "near", "wants": "a clean board with bare wood beside the cut, not a stump"}
+{"record": "i-4/cellar_hole", "day": "slab", "night": "slab", "fit": "near", "wants": "a staked hole deepening by stages with the earth heap beside it"}
+{"record": "i-4/cellar_room", "foot": [100, 96], "day": "room", "night": "room", "fit": "near", "wants": "the food standing inside the room"}
+{"record": "i-4/sitting_wolf", "piece": "wolf_low", "day": null, "night": "sitting", "fit": "best", "wants": null}
+{"record": "i-4/fat_tub", "foot": [336, 222], "day": "fat_3", "night": "fat_3", "fit": "near", "wants": "the amount of fat at which each level shows"}
+{"record": "i-4/gate_lamps", "foot": [291, 152], "day": "stakes", "night": "stakes", "fit": "near", "wants": "two split stakes, unlit and lit"}
+{"record": "i-4/sick_bed", "day": "bedroll", "night": "bedroll", "fit": "near", "wants": "the cup beside the bedroll"}
+{"record": "i-4/sick_cup", "piece": null, "day": null, "night": null, "fit": "none", "wants": "a small cup unlike the town's, at the end of the row of cups"}
+{"record": "i-4/vigil_fire", "day": null, "night": "shape", "fit": "near", "wants": "burned sticks by day; the small fire beside the shape"}
+{"record": "i-4/gate_prints", "piece": "wolf_low", "foot": [178, 232], "layer": "ground", "day": "prints", "night": null, "fit": "near", "wants": "one line in and one out, as far as the smoking rack"}
+{"record": "i-4/bear_load", "day": "pelt", "night": "pelt", "fit": "near", "wants": "four pelts on pegs and the meat"}
+{"record": "i-4/bear_den", "foot": [88, 138], "layer": "ground", "day": "prints", "night": null, "fit": "best", "wants": null}
+{"record": "i-5/clear_sky", "layer": "cover", "foot": [480, 832], "day": null, "night": "camp_stars", "fit": "near", "wants": "a pale day sky with a sun"}
+{"record": "i-5/ruin_beams", "day": [{"when": "stage:pull_beams>=8", "state": "pull_8"}, {"when": "stage:pull_beams>=7", "state": "pull_7"}, {"when": "stage:pull_beams>=6", "state": "pull_6"}, {"when": "stage:pull_beams>=5", "state": "pull_5"}, {"when": "stage:pull_beams>=4", "state": "pull_4"}, {"when": "stage:pull_beams>=3", "state": "pull_3"}, {"when": "stage:pull_beams>=2", "state": "pull_2"}, {"when": "always", "state": "pull_1"}], "night": null, "fit": "best", "wants": null}
+{"record": "i-5/hall_floor", "day": null, "night": null, "fit": "none", "wants": "a floor marked out with pegs"}
+{"record": "i-5/hall_up", "day": [{"when": "stage:hall>=8 & roof_way=steep", "state": "camp_whole"}, {"when": "stage:hall>=8", "state": "hall_low"}, {"when": "stage:hall>=7 & roof_way=steep", "state": "hall_half_thatch"}, {"when": "stage:hall>=5", "state": "hall_walls"}, {"when": "stage:hall>=3", "state": "hall_frame"}, {"when": "always", "state": "hall_posts"}], "night": [{"when": "stage:hall>=8 & roof_way=steep", "state": "camp_whole"}, {"when": "stage:hall>=8", "state": "hall_low"}, {"when": "stage:hall>=7 & roof_way=steep", "state": "hall_half_thatch"}, {"when": "stage:hall>=5", "state": "hall_walls"}, {"when": "stage:hall>=3", "state": "hall_frame"}, {"when": "always", "state": "hall_posts"}], "fit": "near", "wants": "the lit door at night"}
+{"record": "i-5/hall_door_up", "day": "pegs", "night": "pegs", "fit": "near", "wants": "hides hung in a doorway, with light round the edges"}
+{"record": "i-5/long_table", "day": "table", "night": "table", "fit": "near", "wants": "benches, the twelve places and the lit table"}
+{"record": "i-5/road_lengths", "piece": "camp_road", "foot": [417, 112], "layer": "ground", "day": [{"when": "stage:road_start>=3", "state": "far_4"}, {"when": "stage:road_start>=2", "state": "far_2"}, {"when": "stage:road_start>=1", "state": "far_1"}, {"when": "always", "state": null}], "night": null, "fit": "near", "wants": "the stone edge"}
+{"record": "i-5/beds_sown", "piece": "sown_beds", "foot": null, "layer": "ground", "day": "sown", "night": "sown", "fit": "best", "wants": null}
+{"record": "i-5/beds_green", "piece": "sown_beds", "foot": null, "layer": "ground", "day": [{"when": "seen:T4 & frost_took=row", "state": "green_but_row"}, {"when": "seen:T4 & frost_took=bed", "state": "green_but_bed"}, {"when": "seen:T4 & frost_took=two_beds", "state": "green_but_two_beds"}, {"when": "always", "state": "green"}], "night": [{"when": "seen:T4 & frost_took=row", "state": "green_but_row"}, {"when": "seen:T4 & frost_took=bed", "state": "green_but_bed"}, {"when": "seen:T4 & frost_took=two_beds", "state": "green_but_two_beds"}, {"when": "always", "state": "green"}], "fit": "best", "wants": null}
+{"record": "i-5/beds_black", "piece": "sown_beds", "foot": null, "layer": "ground", "day": [{"when": "frost_took=row", "state": "black_row"}, {"when": "frost_took=bed", "state": "black_bed"}, {"when": "frost_took=two_beds", "state": "black_two_beds"}, {"when": "always", "state": null}], "night": [{"when": "frost_took=row", "state": "black_row"}, {"when": "frost_took=bed", "state": "black_bed"}, {"when": "frost_took=two_beds", "state": "black_two_beds"}, {"when": "always", "state": null}], "fit": "best", "wants": null}
+{"record": "i-5/beds_pulled", "piece": "sown_beds", "foot": null, "layer": "ground", "day": [{"when": "frost_took=row", "state": "bare_row"}, {"when": "frost_took=bed", "state": "bare_bed"}, {"when": "frost_took=two_beds", "state": "bare_two_beds"}, {"when": "always", "state": null}], "night": [{"when": "frost_took=row", "state": "bare_row"}, {"when": "frost_took=bed", "state": "bare_bed"}, {"when": "frost_took=two_beds", "state": "bare_two_beds"}, {"when": "always", "state": null}], "fit": "best", "wants": null}
+{"record": "i-5/beds_white", "piece": "sown_beds", "foot": null, "layer": "ground", "day": null, "night": "white", "fit": "near", "wants": "the frost in front of the beds too"}
+{"record": "i-5/bed_edges", "day": [{"when": "stage:bed_stones>=2", "state": "long"}, {"when": "always", "state": "first"}], "night": [{"when": "stage:bed_stones>=2", "state": "long"}, {"when": "always", "state": "first"}], "fit": "near", "wants": "stones all the way round a bed"}
+{"record": "i-5/bed_covers", "day": "pelt", "night": "row", "fit": "near", "wants": "the blanket on its own condition"}
+{"record": "i-5/carried_stones", "day": null, "night": "warm", "fit": "best", "wants": null}
+{"record": "i-5/rime", "foot": [480, 448], "layer": "ground", "day": "stones", "night": "stones", "fit": "near", "wants": "white over every stone around the ring"}
+{"record": "i-5/herd", "foot": [923, 250], "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "six deer together, fewer by stage"}
+{"record": "i-5/deer_prints", "foot": [60, 440], "layer": "ground", "day": "deer", "night": null, "fit": "best", "wants": null}
+{"record": "i-5/cellar_stock", "foot": [120, 84], "day": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "night": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "fit": "best", "wants": null}
+{"record": "i-5/door_lamp_up", "day": "dark", "night": [{"when": "door_lamp=lit & !no_fat", "state": "lit"}, {"when": "always", "state": "dark"}], "fit": "best", "wants": null}
+{"record": "i-5/night_frost", "foot": [480, 448], "layer": "ground", "day": null, "morning": [{"when": "seen:T5", "state": "ring"}, {"when": "always", "state": "ground"}], "night": [{"when": "seen:T5", "state": "ring"}, {"when": "always", "state": "ground"}], "fit": "near", "wants": "frost on the roofs"}
+{"record": "i-5/ridge_row", "day": "row", "night": null, "fit": "best", "wants": null}
+{"record": "i-5/melt_strip", "foot": [922, 398], "layer": "laid", "day": [{"when": "done:hunt_deer", "state": "cut"}, {"when": "always", "state": "green"}], "night": [{"when": "done:hunt_deer", "state": "cut"}, {"when": "always", "state": "green"}], "fit": "best", "wants": null}
+{"record": "i-5/wood_store", "piece": "wood_shed", "foot": [602, 340], "day": [{"when": "stage:hall>=1", "state": "built"}, {"when": "always", "state": null}], "night": null, "fit": "best", "wants": null}
+{"record": "i-6/day_strips", "day": "line", "night": "line", "fit": "near", "wants": "the stool beside the strips on the raid night"}
+{"record": "i-6/rack_grease", "over": true, "day": "greased", "night": null, "fit": "near", "wants": "thorn round the legs on its own condition"}
+{"record": "i-6/hall_hearth_up", "piece": "opened_fire", "foot": [436, 150], "burns": [{"state": "lit", "flames": "flames"}], "day": [{"when": "hall_down", "state": "laid"}, {"when": "always", "state": "lit"}], "night": [{"when": "hall_down", "state": "laid"}, {"when": "always", "state": "lit"}], "unlit": {"lit": "laid", "laid": "laid"}, "fit": "near", "wants": "flat stones"}
+{"record": "i-6/hall_hearth_light", "piece": "fire_light", "foot": [436, 238], "layer": "light", "day": [{"when": "hall_down", "state": null}, {"when": "always", "state": "fire"}], "night": [{"when": "hall_down", "state": null}, {"when": "always", "state": "evening"}], "fit": "near", "wants": "stopping two thirds of the way to the door"}
+{"record": "i-6/new_beds", "piece": "turned_beds", "foot": null, "day": [{"when": "stage:more_beds>=3", "state": "stage_2"}, {"when": "stage:more_beds>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": null, "fit": "near", "wants": "a bed more at each of the four stages, root tops, and white by night under frost"}
+{"record": "i-6/beds_working", "day": null, "night": null, "fit": "none", "wants": "pale ash in a hand's shape on a bed, and a bed edge with no frost"}
+{"record": "i-6/field_stone", "day": [{"when": "b15_by=stones", "state": "stone"}, {"when": "always", "state": "torn_pelt"}], "night": [{"when": "b15_by=stones", "state": "stone"}, {"when": "always", "state": "torn_pelt"}], "fit": "best", "wants": null}
+{"record": "i-6/road_robert_up", "foot": [190, 250], "layer": "laid", "day": "bog", "night": "bog", "fit": "near", "wants": "the road along the bog, a length a stage"}
+{"record": "i-6/road_mine_up", "piece": "camp_road", "foot": [62, 240], "layer": "ground", "day": [{"when": "stage:road_mine>=4", "state": "length_4"}, {"when": "stage:road_mine>=3", "state": "length_3"}, {"when": "stage:road_mine>=2", "state": "length_2"}, {"when": "stage:road_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "night": null, "fit": "near", "wants": "straight at the trees, with wolf prints across it"}
+{"record": "i-6/handcart", "foot": [552, 150], "day": "whole", "night": "whole", "fit": "near", "wants": "the cart full of stone, and tipped up"}
+{"record": "i-6/signpost", "day": [{"when": "wool_tied", "state": "wool"}, {"when": "always", "state": "bare"}], "night": null, "fit": "best", "wants": null}
+{"record": "i-6/gate_lamp", "day": "dark", "night": "lit", "fit": "best", "wants": null}
+{"record": "i-6/bench", "day": "bench", "night": "bench", "fit": "near", "wants": "the low bench and the one with a corner off the floor"}
+{"record": "i-6/stranger_bowl", "day": "one", "night": "one", "fit": "near", "wants": "the bowl unwashed"}
+{"record": "i-6/near_snares_knot", "day": "knot_1", "night": "knot_1", "fit": "near", "wants": "which knot is the player's own"}
+{"record": "i-7/second_hills", "foot": [240, 22], "layer": "ground", "day": "ridge", "night": null, "fit": "best", "wants": null}
+{"record": "i-7/barley_bags", "day": "small", "night": "small", "fit": "near", "wants": "three tied bags, or two"}
+{"record": "i-7/quern", "day": "quern", "night": "quern", "fit": "near", "wants": "flour round the quern"}
+{"record": "i-7/kitchen_smoke", "day": "hung", "night": "hung", "fit": "near", "wants": "the low smoky fire under the strips"}
+{"record": "i-7/kitchen_stew", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "the lid on at night"}
+{"record": "i-7/kitchen_fat", "day": "pan", "night": "pan", "fit": "near", "wants": "the low fire and the row of fat crocks"}
+{"record": "i-7/road_end_up", "piece": "ridge_road", "foot": null, "layer": "ground", "day": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:road_end_robert>=2 | stage:road_end_mine>=2", "state": "length_2"}, {"when": "stage:road_end_robert>=1 | stage:road_end_mine>=1", "state": "length_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "past the last length of the other road, ending at the first hill, and paler by night"}
+{"record": "i-7/road_pale", "foot": [240, 288], "layer": "ground", "day": null, "night": "road", "fit": "best", "wants": null}
+{"record": "i-7/bridge", "foot": [218, 241], "day": "over_bog", "night": [{"when": "seen:T11 & season=clear", "state": "over_bog_pale"}, {"when": "always", "state": "over_bog"}], "fit": "best", "wants": null}
+{"record": "i-7/marker_cloths", "day": "cloth", "night": "cloth", "fit": "near", "wants": "a different cloth on each of several stakes"}
+{"record": "i-7/food_bag", "foot": [366, 184], "day": "torn", "night": null, "fit": "best", "wants": null}
+{"record": "i-7/last_stump", "foot": [446, 142], "day": "bare", "night": "bare", "fit": "near", "wants": "the prints on both sides of the stump"}
+{"record": "i-7/road_end_lamp", "foot": [420, 166], "day": [{"when": "no_fat", "state": null}, {"when": "always", "state": "dark"}], "night": [{"when": "no_fat", "state": null}, {"when": "always", "state": "lit"}], "fit": "near", "wants": "the ring of burned sticks when there is no fat"}
+{"record": "i-7/robert_axe", "day": "axe", "night": "axe", "fit": "best", "wants": null}
+{"record": "i-7/second_mark", "day": "second_mark", "night": "second_mark", "fit": "near", "wants": "two marks in wood, one bare, with letters cut"}
+{"record": "i-7/map_first", "day": "line_alive", "night": "line_alive", "fit": "near", "wants": "the one hill on the hide"}
+{"record": "ii-1/still_fog", "piece": "fog_layers", "layer": "cover", "foot": [480, 832], "day": "camp_thin", "night": "camp_thin_night", "fit": "near", "wants": "ash specks that hang without falling, and lit a little round each fire at night"}
+{"record": "ii-1/door_cord", "day": "strung", "night": "strung", "fit": "best", "wants": null}
+{"record": "ii-1/shelf_fungus", "day": "fungus", "night": "fungus", "fit": "near", "wants": "one piece as wide as a table with smaller pieces stacked beside it, off the trunk"}
+{"record": "ii-1/trunk_line", "day": "trunks", "night": null, "fit": "near", "wants": "the dragged line in the ash"}
+{"record": "ii-1/elk_walking", "day": "elk_walk_1", "night": null, "fit": "near", "wants": "shelf fungus on the elk and dragging back feet"}
+{"record": "ii-1/elk_lying", "day": "elk_lying", "night": "elk_lying", "fit": "near", "wants": "the fungus, and the handcart beside it"}
+{"record": "ii-1/elk_ring", "day": "burnt_ring", "night": "burnt_ring", "fit": "near", "wants": "the glow on the first night"}
+{"record": "ii-1/elk_line", "day": "dragged", "night": "dragged", "fit": "best", "wants": null}
+{"record": "ii-1/far_rack", "day": "plain", "night": "plain", "fit": "near", "wants": "a rough rack over a low fire with black strips, and its glow"}
+{"record": "ii-1/walked_sack", "day": "marked", "night": "marked", "fit": "near", "wants": "the red string round the neck"}
+{"record": "ii-1/film", "day": "film", "night": "film", "fit": "best", "wants": null}
+{"record": "ii-1/fish_pool", "day": [{"when": "done:fish_all", "state": null}, {"when": "always", "state": "pool_1"}], "night": null, "fit": "near", "wants": "still water with no rings"}
+{"record": "ii-1/fish_line", "day": "rod", "night": "rod", "fit": "best", "wants": null}
+{"record": "ii-1/still_beds", "piece": "turned_beds", "foot": null, "day": [{"when": "stage:warm_ground>=2", "state": "stage_2"}, {"when": "stage:warm_ground>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": null, "fit": "near", "wants": "two beds a stage and two more on bag_way=sow, steaming, and green from the fourth day"}
+{"record": "ii-1/rinsed_bowl", "day": "upturned", "night": "upturned", "fit": "near", "wants": "the bowl full and steaming"}
+{"record": "ii-1/torn_sack", "piece": "torn_sack", "day": "torn", "night": null, "fit": "best", "wants": null}
+{"record": "ii-1/road_marker", "day": "marker", "night": "marker", "fit": "best", "wants": null}
+{"record": "ii-1/walter_bundle", "day": "wrapped", "night": "wrapped", "fit": "best", "wants": null}
+{"record": "ii-1/sour_leaf", "day": "patch", "night": "patch", "fit": "best", "wants": null}
+{"record": "ii-1/folded_blanket", "day": "folded", "night": "folded", "fit": "near", "wants": "the blanket spread over a sleeper"}
+{"record": "ii-2/map_pebble", "day": "pebble", "night": "pebble", "fit": "best", "wants": null}
+{"record": "ii-2/flat_stone", "day": "bare", "night": "bare", "fit": "near", "wants": "the things laid on the stone"}
+{"record": "ii-2/gate_rope", "day": "strung", "night": "strung", "fit": "near", "wants": "a rope hanging down from a gate bar"}
+{"record": "ii-2/sorrel_bucket", "piece": "pail_and_ladle", "day": "pail", "night": null, "fit": "near", "wants": "no ladle, and gone by noon"}
+{"record": "ii-2/bark_book", "day": "book", "night": "book", "fit": "near", "wants": "a book of bark leaves sewn with cord"}
+{"record": "ii-2/door_scratches", "day": "scratched", "night": "scratched", "fit": "near", "wants": "one more line of writing a day"}
+{"record": "ii-2/post_stacks", "piece": "cut_stones", "day": "small_heap", "night": "small_heap", "fit": "near", "wants": "a stack of stakes beside the stones, both shorter with each load"}
+{"record": "ii-2/load_marks", "day": "chalked", "night": "chalked", "fit": "near", "wants": "one short line for each load"}
+{"record": "ii-2/site_road_stakes", "day": "ring", "night": "ring", "fit": "near", "wants": "a sixth of the ring a load, the stone and the light"}
+{"record": "ii-2/site_elk_stakes", "piece": "stake_rings", "day": [{"when": "stage:post_elk>=4", "state": "ring"}, {"when": "stage:post_elk>=1", "state": "staked"}, {"when": "always", "state": null}], "night": [{"when": "stage:post_elk>=4", "state": "ring"}, {"when": "stage:post_elk>=1", "state": "staked"}, {"when": "always", "state": null}], "fit": "near", "wants": "a quarter of the ring a load, with pale fungus all round it"}
+{"record": "ii-2/site_patch_stakes", "piece": "stake_rings", "day": [{"when": "stage:post_patch>=10", "state": "ring"}, {"when": "stage:post_patch>=1", "state": "staked"}, {"when": "always", "state": null}], "night": [{"when": "stage:post_patch>=10", "state": "ring"}, {"when": "stage:post_patch>=1", "state": "staked"}, {"when": "always", "state": null}], "fit": "near", "wants": "a tenth of the ring a load, a fence once left_patch, and lit a little by night"}
+{"record": "ii-2/clamp", "day": "clamp", "night": "opened", "fit": "best", "wants": null}
+{"record": "ii-2/far_smoke", "day": "far", "night": null, "fit": "best", "wants": null}
+{"record": "ii-2/warm_patch", "day": "flat_place", "night": null, "fit": "near", "wants": "steam off the bare ground with lines running to it"}
+{"record": "ii-2/cache_ring", "day": "ring_sack", "night": null, "fit": "best", "wants": null}
+{"record": "ii-2/fungus_antler", "day": "antler", "night": "antler", "fit": "best", "wants": null}
+{"record": "ii-2/dug_ground", "day": "rooted", "night": null, "fit": "best", "wants": null}
+{"record": "ii-2/fog_boar", "layer": "cover", "foot": [240, 288], "day": "trunks_shapes", "night": "trunks_shapes", "fit": "best", "wants": null}
+{"record": "ii-2/ash_cloak", "day": "bundle", "night": "bundle", "fit": "near", "wants": "a cloak tied by its corners with grey ash in it"}
+{"record": "ii-2/torn_coat", "day": "folded", "night": "folded", "fit": "near", "wants": "the other things that may lie there"}
+{"record": "ii-3/supper_bowl", "piece": "wooden_bowls", "day": null, "night": "full", "fit": "near", "wants": "steam off the bowl"}
+{"record": "ii-3/hurt_bed", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "a stool beside it, and a lamp by night"}
+{"record": "ii-3/day_pole_yard", "day": "pole", "night": "pole", "fit": "best", "wants": null}
+{"record": "ii-3/day_pole_post", "piece": "notched_pole", "day": "pole", "night": "pole", "fit": "best", "wants": null}
+{"record": "ii-3/roof_ladder", "day": "ladder", "night": "ladder", "fit": "best", "wants": null}
+{"record": "ii-3/thatch_lift", "day": "left", "night": "left", "fit": "best", "wants": null}
+{"record": "ii-3/caps_fire", "day": null, "night": null, "fit": "none", "wants": "a burning heap of pale caps, and its ash"}
+{"record": "ii-3/seed_sack", "day": "full", "night": "full", "fit": "near", "wants": "the half sack tied with red cord, and at which point it shows"}
+{"record": "ii-3/new_rows", "piece": "turned_beds", "foot": null, "day": [{"when": "stage:beds_all>=4 | stage:beds_six>=3 | stage:beds_half>=2 | stage:beds_two>=1", "state": "stage_2"}, {"when": "stage:beds_all>=1 | stage:beds_six>=1 | stage:beds_half>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:beds_all>=4 | stage:beds_six>=3 | stage:beds_half>=2 | stage:beds_two>=1", "state": "stage_2"}, {"when": "stage:beds_all>=1 | stage:beds_six>=1 | stage:beds_half>=1", "state": "stage_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "green from the fourth day, and steam off the rows"}
+{"record": "ii-3/far_rack_strips", "piece": "meat_strips", "day": "line", "night": "line", "fit": "best", "wants": null}
+{"record": "ii-3/stave_fire", "day": "stave", "night": "stave", "fit": "near", "wants": "the stave charred by day and burning at night"}
+{"record": "ii-3/cooper_tools", "day": "tools", "night": null, "fit": "best", "wants": null}
+{"record": "ii-3/job_list", "day": "chalked", "night": null, "fit": "near", "wants": "a list with names and blanks"}
+{"record": "ii-3/walls_post", "day": [{"when": "stage:post_walls>=4", "state": "wall_3"}, {"when": "stage:post_walls>=2", "state": "rising_2"}, {"when": "always", "state": "rising_1"}], "night": [{"when": "stage:post_walls>=4", "state": "wall_3"}, {"when": "stage:post_walls>=2", "state": "rising_2"}, {"when": "always", "state": "rising_1"}], "fit": "near", "wants": "the fire behind at night"}
+{"record": "ii-3/bier_fire", "day": "burnt", "night": "laid", "fit": "near", "wants": "a bed of ash by day and the long fire burning at night"}
+{"record": "ii-3/tally_board_names", "piece": "tally_boards", "day": "tally", "night": "tally", "fit": "near", "wants": "wider, with planks either side, names cut and a gap one name wide"}
+{"record": "ii-3/steam_hill", "day": "hill", "night": null, "fit": "best", "wants": null}
+{"record": "ii-3/near_stand", "day": "trees", "night": "trees", "fit": "near", "wants": "the six long poles beside the stumps, and at which point the trees are felled"}
+{"record": "ii-3/larger_hut", "day": "larger", "night": "larger", "fit": "near", "wants": "the hut dark at night"}
+{"record": "ii-4/new_props", "day": "props", "night": "props", "fit": "near", "wants": "six poles with wedges under them"}
+{"record": "ii-4/hall_stores_out", "day": "covered", "night": "covered", "fit": "best", "wants": null}
+{"record": "ii-4/hall_ruin", "day": "hall", "night": "hall", "fit": "best", "wants": null}
+{"record": "ii-4/hall_frame", "day": [{"when": "stage:hall_steep>=3", "state": "half_thatch"}, {"when": "always", "state": "thatch_walls"}], "night": [{"when": "stage:hall_steep>=3", "state": "half_thatch"}, {"when": "always", "state": "thatch_walls"}], "fit": "near", "wants": "stages of the two flat roofs"}
+{"record": "ii-4/hall_new", "day": [{"when": "hall_kind=steep", "state": "camp_whole"}, {"when": "always", "state": "low_whole"}], "night": [{"when": "hall_kind=steep", "state": "camp_whole"}, {"when": "always", "state": "low_whole"}], "fit": "near", "wants": "the floor hatch, the row of small windows, and the door lit at night"}
+{"record": "ii-4/salvage_heap", "day": "old_poles", "night": "old_poles", "fit": "best", "wants": null}
+{"record": "ii-4/hall_door_off", "piece": "larder_doors", "day": "latched", "night": "latched", "fit": "near", "wants": "a hall door with no iron latches, leaning on the wall, with the chalked list on it"}
+{"record": "ii-4/board_out", "piece": "tally_boards", "day": "tally", "night": "tally", "fit": "near", "wants": "the names cut in it when names_way=cut"}
+{"record": "ii-4/supper_logs", "day": "ring", "night": "ring", "fit": "best", "wants": null}
+{"record": "ii-4/roof_beds", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "a second bed, a stool, and a lamp by night"}
+{"record": "ii-4/moved_bed", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "a second bed beside it when martin_is=hurt & elizabeth_is=hurt"}
+{"record": "ii-4/drift_ash", "day": "drift", "night": "drift", "fit": "best", "wants": null}
+{"record": "ii-4/drift_wind", "layer": "cover", "foot": [480, 832], "day": "camp_blown", "night": "camp_blown", "fit": "best", "wants": null}
+{"record": "ii-4/sick_fire", "day": "blankets", "night": "blankets", "fit": "best", "wants": null}
+{"record": "ii-4/boil_pot", "piece": "crocks_and_pots", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "steam off the pot"}
+{"record": "ii-4/hand_pot", "piece": "crocks_and_pots", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "water in the pot, and steam by day"}
+{"record": "ii-4/filter_up", "day": "bed", "night": "bed", "fit": "near", "wants": "the frame part built, for the first stage"}
+{"record": "ii-4/post_roofed", "day": [{"when": "stage:post_roof>=4", "state": "store"}, {"when": "always", "state": "raised_roof"}], "night": [{"when": "stage:post_roof>=4", "state": "store"}, {"when": "always", "state": "raised_roof"}], "fit": "best", "wants": null}
+{"record": "ii-4/marian_clamp", "piece": "charcoal_clamp", "day": "clamp", "night": "opened", "fit": "near", "wants": "smoke off the mound"}
+{"record": "ii-5/gate_moth", "day": null, "night": "large", "fit": "near", "wants": "the large moth opening and shutting its wings"}
+{"record": "ii-5/trunk_moths", "day": "swarm", "night": "swarm", "fit": "near", "wants": "several moths all flat on the bark"}
+{"record": "ii-5/dust_crock", "piece": "lidded_tub", "day": "tub", "night": "tub", "fit": "near", "wants": "three more crocks when dust_full"}
+{"record": "ii-5/larder_bar", "day": "barred", "night": "barred", "fit": "best", "wants": null}
+{"record": "ii-5/larder_bar_off", "piece": "larder_doors", "day": null, "night": "barred", "fit": "near", "wants": "the bar leaning upright beside the door by day"}
+{"record": "ii-5/caps_basket", "day": "basket", "night": "basket", "fit": "best", "wants": null}
+{"record": "ii-5/reed_bundles", "day": "frame", "night": "frame", "fit": "near", "wants": "the cut reed bundles beside the frame"}
+{"record": "ii-5/edith_small_house", "day": "fresh", "night": "fresh", "fit": "near", "wants": "the stone step, and the door lit at night"}
+{"record": "ii-5/robbed_cart", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "the cart set square along the road"}
+{"record": "ii-5/cart_lamps", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "a second lamp, one at each end of a cart"}
+{"record": "ii-5/cart_people", "piece": "camp_hand", "day": "standing_front", "night": "standing_front", "fit": "near", "wants": "a person on the other side too, and two on each side in the Drift"}
+{"record": "ii-5/bend_stick", "day": "wide", "night": "wide", "fit": "near", "wants": "the stick standing alone, before the tracks"}
+{"record": "ii-5/wolves_five", "day": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "night": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "fit": "near", "wants": "five in a half ring, and frost on a sitting wolf"}
+{"record": "ii-5/wolves_seven", "day": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "night": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "fit": "near", "wants": "seven in a half ring, and frost on a sitting wolf"}
+{"record": "ii-5/wolves_nine", "day": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "night": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "fit": "near", "wants": "nine in a half ring, and frost on a sitting wolf"}
+{"record": "ii-5/wolves_eleven", "day": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "night": [{"when": "season=clear", "state": "sitting"}, {"when": "always", "state": "sitting_ash"}], "fit": "near", "wants": "eleven in a half ring, and frost on a sitting wolf"}
+{"record": "ii-5/wolf_path", "day": "path", "night": "path", "fit": "best", "wants": null}
+{"record": "ii-5/wolf_places", "day": "pressed_ash", "night": "pressed_ash", "fit": "best", "wants": null}
+{"record": "ii-5/cart_outside", "piece": "carts_and_sleds", "day": "whole", "night": null, "fit": "near", "wants": "the load on the cart, and people carrying it in"}
+{"record": "ii-5/hair_tuft", "day": "tuft", "night": "tuft", "fit": "near", "wants": "the comb beside the tuft"}
+{"record": "ii-5/burned_elk", "day": "ground", "night": "ground", "fit": "best", "wants": null}
+{"record": "ii-5/coats_singed", "day": "singed", "night": "singed", "fit": "near", "wants": "a row of singed coats"}
+{"record": "ii-5/clear_white", "piece": "frost_and_rime", "day": "edge", "night": "edge", "fit": "near", "wants": "ice on the trough, stars by night, and no white on the new buildings"}
+{"record": "ii-5/plain_hall", "day": "low_whole", "night": "low_whole", "fit": "near", "wants": "the door lit at night"}
+{"record": "ii-5/covered_food", "piece": "covered_stores", "day": "covered", "night": "covered", "fit": "best", "wants": null}
+{"record": "ii-5/book_bench", "piece": "sewn_book", "day": "book", "night": "book", "fit": "best", "wants": null}
+{"record": "ii-5/chopping_block", "day": "block", "night": "block", "fit": "best", "wants": null}
+{"record": "ii-5/ash_line", "day": "scraped", "night": "scraped", "fit": "best", "wants": null}
+{"record": "ii-5/coat_pegs", "day": "row", "night": "row", "fit": "best", "wants": null}
+{"record": "ii-6/bar_cord", "piece": "larder_doors", "day": "barred", "night": "barred", "fit": "near", "wants": "cord wound round the bar, and a line of light under the door by night"}
+{"record": "ii-6/larder_black", "day": "burned", "night": "burned", "fit": "near", "wants": "the door nailed up"}
+{"record": "ii-6/larder_smoke", "day": "inside_walls", "night": "inside_walls", "fit": "near", "wants": "the low flame at one end, and the red glow at night"}
+{"record": "ii-6/all_covered", "piece": "covered_stores", "day": "covered", "night": "covered", "fit": "near", "wants": "a much longer row"}
+{"record": "ii-6/larder_poles", "day": "half_rebuilt", "night": "half_rebuilt", "fit": "near", "wants": "four black walls with new poles across the top"}
+{"record": "ii-6/larder_iron", "day": "latched", "night": "latched", "fit": "near", "wants": "the black walls and new roof round the latched door"}
+{"record": "ii-6/larder_warded", "day": "warded", "night": "warded", "fit": "near", "wants": "the black walls and new roof round the door"}
+{"record": "ii-6/dug_hole", "day": [{"when": "stage:dig_store>=2", "state": "dig_walled"}, {"when": "always", "state": "dig_hole"}], "night": [{"when": "stage:dig_store>=2", "state": "dig_walled"}, {"when": "always", "state": "dig_hole"}], "fit": "best", "wants": null}
+{"record": "ii-6/dug_store", "day": "slab", "night": "slab", "fit": "near", "wants": "the pole beside the slab"}
+{"record": "ii-6/ridge_cat", "day": "big", "night": null, "fit": "best", "wants": null}
+{"record": "ii-6/cat_pelt", "day": "pelt", "night": "pelt", "fit": "best", "wants": null}
+{"record": "ii-6/pelts_grey", "piece": "pegged_pelts", "day": "row", "night": "row", "fit": "near", "wants": "grey pelts, and six when hair_two"}
+{"record": "ii-6/ward_line_gate", "day": "line", "night": "line", "fit": "near", "wants": "pale ash with grey hairs lying along it"}
+{"record": "ii-6/ward_cord", "day": "cord", "night": "cord", "fit": "near", "wants": "the long cord lying in a loop"}
+{"record": "ii-6/ward_line_post", "piece": "hair_wards", "day": "line", "night": "line", "fit": "near", "wants": "a line of pale ash right round the post, with grey hairs along it"}
+{"record": "ii-6/beds_ashed", "piece": "turned_beds", "foot": null, "day": "stage_2", "night": "stage_2", "fit": "near", "wants": "the earth dark and wet, with frost all round the edge"}
+{"record": "ii-6/steam_far", "day": "column", "night": "column", "fit": "best", "wants": null}
+{"record": "ii-6/herd_back", "piece": "deer_and_elk", "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "twelve deer together, or twice what was left when herd_left=some"}
+{"record": "ii-6/bend_stump", "day": "bare", "night": "bare", "fit": "best", "wants": null}
+{"record": "ii-6/bend_stake", "piece": "marker_stakes", "day": "cloth", "night": "cloth", "fit": "best", "wants": null}
+{"record": "ii-6/bend_lamp", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "best", "wants": null}
+{"record": "ii-6/bend_cloth", "piece": "marker_stakes", "day": "cloth", "night": "cloth", "fit": "near", "wants": "the second cloth alone, tied low, with no stake of its own"}
+{"record": "ii-6/stone_house", "day": "whole", "night": "whole", "fit": "near", "wants": "steam behind the house"}
+{"record": "ii-6/house_room", "day": "hearth", "night": "hearth", "fit": "near", "wants": "the lines cut above the hearth and the stairs in the corner"}
+{"record": "ii-6/house_loads", "day": null, "night": null, "fit": "none", "wants": "charwood stacked higher with each load, and bedding at the last"}
+{"record": "ii-6/house_map", "day": "lit_lines", "night": "lit_lines", "fit": "best", "wants": null}
+{"record": "ii-6/post_rime", "day": "edge", "night": "edge", "fit": "near", "wants": "rime along every log of the walls"}
+{"record": "ii-6/post_daubed", "day": "walls", "night": "walls", "fit": "best", "wants": null}
+{"record": "ii-6/cellar_moths", "day": "swarm", "night": "swarm", "fit": "near", "wants": "moths so close that the ceiling looks furred"}
+{"record": "ii-6/antlers_hall", "day": "wall", "night": "wall", "fit": "best", "wants": null}
+{"record": "ii-6/antlers_store", "piece": "antlers", "day": "ground", "night": "ground", "fit": "near", "wants": "a hide over them, with only the points showing"}
+{"record": "ii-6/iron_heap", "day": null, "night": null, "fit": "none", "wants": "a heap of brown iron bars and straps"}
+{"record": "ii-6/post_bulls", "day": null, "night": "elk_lying", "fit": "near", "wants": "pressed places along the wall by day"}
+{"record": "ii-6/rut_ring", "day": "locked", "night": "locked", "fit": "near", "wants": "the trampled ring of ash"}
+{"record": "ii-7/black_door", "day": "black", "night": "black", "fit": "near", "wants": "frost all round the door and none on it"}
+{"record": "ii-7/black_door_wedged", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the black door jammed open with a bent bar, and the rock round it scorched brown"}
+{"record": "ii-7/black_door_dead", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the black door standing open with frost on it, the bent bar and brown rock when done:wedge, and a lamp inside by night"}
+{"record": "ii-7/bent_bar", "day": null, "night": null, "fit": "none", "wants": "a bent iron bar on the ground"}
+{"record": "ii-7/door_steam", "piece": "steam", "day": "column", "night": "column", "fit": "near", "wants": "the crack in the rock that it comes from"}
+{"record": "ii-7/room_sound", "day": "bare", "night": "bare", "fit": "near", "wants": "sacks along one wall"}
+{"record": "ii-7/room_scorched", "piece": "stone_rooms", "day": "bare", "night": "bare", "fit": "near", "wants": "the walls scorched brown, with frost in the corners"}
+{"record": "ii-7/room_lined", "piece": "stone_rooms", "day": "bare", "night": "bare", "fit": "near", "wants": "new planks round the room, and sacks"}
+{"record": "ii-7/drum_bare", "day": "cage", "night": "cage", "fit": "near", "wants": "the bare drum and shaft mouth with the cage, and grey dust"}
+{"record": "ii-7/shaft_timber", "day": "frame", "night": "frame", "fit": "near", "wants": "the worn beams or sharpened ends by where the wood came from"}
+{"record": "ii-7/cord_heap", "day": [{"when": "cord_enough", "state": "large"}, {"when": "always", "state": "middle"}], "night": [{"when": "cord_enough", "state": "large"}, {"when": "always", "state": "middle"}], "fit": "near", "wants": "a heap that grows as cord comes in"}
+{"record": "ii-7/pole_heap", "piece": "ruin_beams", "day": "old_poles", "night": "old_poles", "fit": "near", "wants": "longer new poles, a heap that grows as they come in, very big when poles_enough"}
+{"record": "ii-7/rope_road", "day": "laid_out", "night": "laid_out", "fit": "near", "wants": "a thick pale rope"}
+{"record": "ii-7/lift_done", "piece": "cage_and_drum", "day": "cage", "night": "cage", "fit": "near", "wants": "the cage hanging over the shaft on a thick pale rope"}
+{"record": "ii-7/lift_used", "piece": "cage_and_drum", "day": "cage", "night": "cage", "fit": "near", "wants": "the cage wound up to the top, a loose strand when rope_parted, and a lamp on a hook by night"}
+{"record": "ii-7/the_dog", "day": "sitting", "night": "lying", "fit": "best", "wants": null}
+{"record": "ii-7/dog_ribs", "day": "ribs", "night": "ribs", "fit": "best", "wants": null}
+{"record": "ii-7/warm_stone_small", "day": "fist", "night": "fist", "fit": "best", "wants": null}
+{"record": "ii-7/palisade_down", "foot": [32, 330], "day": "fallen", "night": "fallen", "fit": "best", "wants": null}
+{"record": "ii-7/wall_up", "foot": [32, 330], "day": [{"when": "stage:wall_stone>=4", "state": "wall_4"}, {"when": "stage:wall_stone>=3", "state": "low_3"}, {"when": "stage:wall_stone>=2", "state": "low_2"}, {"when": "always", "state": "low_1"}], "night": [{"when": "stage:wall_stone>=4", "state": "wall_4"}, {"when": "stage:wall_stone>=3", "state": "low_3"}, {"when": "stage:wall_stone>=2", "state": "low_2"}, {"when": "always", "state": "low_1"}], "fit": "best", "wants": null}
+{"record": "ii-7/hedge_in", "foot": [32, 330], "day": "sets", "night": "sets", "fit": "best", "wants": null}
+{"record": "ii-7/stakes_new", "piece": "stake_rings", "foot": [32, 330], "day": "wall_3", "night": "wall_3", "fit": "near", "wants": "pale new stakes, with a line of grey hair along the foot"}
+{"record": "ii-7/floor_up", "day": null, "night": null, "fit": "none", "wants": "bare joist holes with the hearth room below"}
+{"record": "ii-7/post_bare", "day": "holes", "night": "holes", "fit": "best", "wants": null}
+{"record": "ii-7/carts_idle", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "half the carts, parked in a row"}
+{"record": "ii-7/beds_bare", "piece": "bedrolls", "day": "folded", "night": "folded", "fit": "near", "wants": "the bed covers rolled up at one end, with stones on them"}
+{"record": "ii-7/loft_empty", "day": "bare", "night": "bare", "fit": "near", "wants": "bedding rolled against the wall, and bare poles"}
+{"record": "ii-7/ulric_box", "day": "box", "night": "box", "fit": "best", "wants": null}
+{"record": "ii-7/long_beam", "piece": "cage_and_drum", "day": "beam", "night": "beam", "fit": "best", "wants": null}
+{"record": "ii-7/gate_lamp_anne", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "the hook it hangs on"}
+{"record": "iii-1/rope_spliced", "piece": "cage_and_drum", "day": "shaft", "night": "shaft", "fit": "near", "wants": "the thick new place in the rope"}
+{"record": "iii-1/floor_back", "piece": "stone_rooms", "day": "cot", "night": "cot", "fit": "near", "wants": "the pale new boards of the floor round the bed"}
+{"record": "iii-1/yard_posts", "day": "post", "night": "post", "fit": "near", "wants": "two posts together, lit and unlit"}
+{"record": "iii-1/ore_shed", "piece": "pole_roof", "foot": null, "day": "stage_2", "night": "stage_2", "fit": "near", "wants": "four poles, and a size smaller than the rack roof"}
+{"record": "iii-1/gallery_props", "day": "props", "night": "props", "fit": "best", "wants": null}
+{"record": "iii-1/lamp_rack", "day": "rack", "night": "rack", "fit": "best", "wants": null}
+{"record": "iii-1/bedrolls", "day": "folded", "night": "floor", "fit": "near", "wants": "a row of rolled bedrolls along the wall"}
+{"record": "iii-1/woodlice_yard", "day": null, "night": "yard", "fit": "best", "wants": null}
+{"record": "iii-1/marian_cart", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "best", "wants": null}
+{"record": "iii-1/town_cart", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "a woodlouse asleep in the cart at night"}
+{"record": "iii-1/lamps_out", "piece": "shut_road_lamps", "day": "unlit", "night": "unlit", "fit": "near", "wants": "several unlit lamps in a row inside the door"}
+{"record": "iii-1/shells", "day": "shells", "night": "shells", "fit": "best", "wants": null}
+{"record": "iii-1/face_one", "day": "face", "night": "face", "fit": "near", "wants": "four lamps hung high"}
+{"record": "iii-1/ore_heap", "day": "middle", "night": "middle", "fit": "near", "wants": "a heap that grows, and the lean-to over it"}
+{"record": "iii-1/forge_board", "day": "board", "night": "board", "fit": "best", "wants": null}
+{"record": "iii-1/ore_cart_gate", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "the ore that fills the cart"}
+{"record": "iii-1/warm_prints", "day": "prints", "night": "prints", "fit": "best", "wants": null}
+{"record": "iii-1/hot_spring", "day": "pool", "night": "pool", "fit": "near", "wants": "the crack in the rock, the people round it and the fish"}
+{"record": "iii-1/half_sticks", "day": "half", "night": "half", "fit": "near", "wants": "more than one half stick"}
+{"record": "iii-1/salt_flat", "piece": "sacks", "day": "half", "night": "half", "fit": "near", "wants": "a salt sack nearly flat, flatter than half full"}
+{"record": "iii-1/spring_crock", "piece": "crocks_and_pots", "day": "crock", "night": "crock", "fit": "near", "wants": "the cloudy water in it"}
+{"record": "iii-1/peat_stacks", "day": "tall_stack", "night": "tall_stack", "fit": "near", "wants": "rows of stacks"}
+{"record": "iii-1/peat_bank", "day": "bank", "night": "bank", "fit": "best", "wants": null}
+{"record": "iii-1/peat_smoke_post", "piece": "thin_smoke", "day": "thin", "night": "thin", "fit": "near", "wants": "the smoke yellow, and lower than the charcoal's"}
+{"record": "iii-1/cold_room", "day": [{"when": "done:cold_store", "state": "iron"}, {"when": "always", "state": null}], "night": [{"when": "done:cold_store", "state": "iron"}, {"when": "always", "state": null}], "fit": "near", "wants": "the hole in the wall before the door, and shelves"}
+{"record": "iii-1/sump_wet", "day": "gallery", "night": "gallery", "fit": "best", "wants": null}
+{"record": "iii-1/sump_dry", "piece": "ore", "day": "face", "night": "face", "fit": "near", "wants": "the channel along the foot of the wall"}
+{"record": "iii-1/flats_cut", "day": "drain", "night": "drain", "fit": "near", "wants": "the line of pegs, and a longer drain for each stage"}
+{"record": "iii-1/second_lamp_hung", "piece": "lamp_rack", "day": "lamp", "night": "lamp", "fit": "near", "wants": "a second lamp beside the first once done:second_lamp"}
+{"record": "iii-1/keeper_one", "day": "lantern_head", "night": "lantern_head", "fit": "best", "wants": null}
+{"record": "iii-1/keepers_three", "piece": "stone_keepers", "day": "standing", "night": "standing", "fit": "near", "wants": "three keepers together, one with a slate"}
+{"record": "iii-1/bed_john", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "the foot of the bed toward the door, and a lamp beside it at night"}
+{"record": "iii-1/bed_next", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "a blanket folded at the foot of the bed"}
+{"record": "iii-1/ruddle_paper", "day": "ruddle", "night": "ruddle", "fit": "near", "wants": "the scrap of paper and the stone with the ruddle"}
+{"record": "iii-2/forge_trench", "day": "trench", "night": "trench", "fit": "best", "wants": null}
+{"record": "iii-2/forge_line", "day": "line", "night": "line", "fit": "best", "wants": null}
+{"record": "iii-2/hearthstone_bare", "day": "stone_cold", "night": "stone_cold", "fit": "best", "wants": null}
+{"record": "iii-2/forge_bellows", "day": [{"when": "o_stay=bay", "state": "bellows_old"}, {"when": "always", "state": "bellows"}], "night": [{"when": "o_stay=bay", "state": "bellows_old"}, {"when": "always", "state": "bellows"}], "fit": "best", "wants": null}
+{"record": "iii-2/forge_lit", "day": "stone_hot", "night": "stone_hot", "fit": "near", "wants": "red fog above at night, and the dimmer banked stone"}
+{"record": "iii-2/forge_blanket", "piece": "bedrolls", "day": "folded", "night": "bedroll", "fit": "near", "wants": "the blanket with Martin under it at night"}
+{"record": "iii-2/clay_heap", "day": "heap", "night": "heap", "fit": "near", "wants": "the cover over the clay"}
+{"record": "iii-2/house_two", "day": [{"when": "done:second_house", "state": "whole"}, {"when": "stage:second_house>=3", "state": "walls"}, {"when": "stage:second_house>=2", "state": "half_walls"}, {"when": "always", "state": "footing"}], "night": [{"when": "done:second_house", "state": "whole"}, {"when": "stage:second_house>=3", "state": "walls"}, {"when": "stage:second_house>=2", "state": "half_walls"}, {"when": "always", "state": "footing"}], "fit": "near", "wants": "the hung covers, the half thatch and the lit window"}
+{"record": "iii-2/bundles", "piece": "bedrolls", "day": "folded", "night": "floor", "fit": "near", "wants": "bedding rolled against the benches by day, and beds over all the floor at night"}
+{"record": "iii-2/road_fire_far", "day": null, "night": "red", "fit": "best", "wants": null}
+{"record": "iii-2/road_fire_near", "day": null, "night": "fire", "fit": "near", "wants": "the thread of smoke by day, and three shadows"}
+{"record": "iii-2/gate_lamp_high", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "the lamp at the top of its post, higher than before"}
+{"record": "iii-2/pot_stone", "piece": "crocks_and_pots", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "the lid on the pot, and the flat stone under it"}
+{"record": "iii-2/crate", "day": [{"when": "met", "state": "whole"}, {"when": "always", "state": "broken"}], "night": [{"when": "met", "state": "whole"}, {"when": "always", "state": "broken"}], "fit": "best", "wants": null}
+{"record": "iii-2/ploughshare", "day": "blade", "night": "blade", "fit": "best", "wants": null}
+{"record": "iii-2/iron_foot", "piece": "office_furniture", "day": "stool", "night": "stool", "fit": "near", "wants": "the short leg ending in iron"}
+{"record": "iii-2/carts_pinned", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "iron pins through the latches"}
+{"record": "iii-2/cage_pen", "day": "pen", "night": "pen", "fit": "best", "wants": null}
+{"record": "iii-2/iron_tools", "day": [{"when": "done:iron_axes & done:iron_picks", "state": "tool_board"}, {"when": "done:iron_axes", "state": "axe"}, {"when": "done:iron_picks", "state": "pick"}, {"when": "always", "state": "nails"}], "night": [{"when": "done:iron_axes & done:iron_picks", "state": "tool_board"}, {"when": "done:iron_axes", "state": "axe"}, {"when": "done:iron_picks", "state": "pick"}, {"when": "always", "state": "nails"}], "fit": "near", "wants": "the nails beside the tools when more than one is done"}
+{"record": "iii-2/thompson_tub", "day": "upturned", "night": "upturned", "fit": "best", "wants": null}
+{"record": "iii-2/water_butt", "day": "butt", "night": "butt", "fit": "near", "wants": "a lid on the butt"}
+{"record": "iii-2/bed_stool", "day": "stool", "night": "stool", "fit": "best", "wants": null}
+{"record": "iii-2/pot_gatepost", "day": null, "night": null, "fit": "none", "wants": "a scrubbed metal pot with a word in soot underneath"}
+{"record": "iii-2/spear_iron_head", "day": "head", "night": "head", "fit": "near", "wants": "the old ploughshare beside it"}
+{"record": "iii-3/smoke_leaning", "piece": "thin_smoke", "day": "leaning", "night": "leaning_red", "fit": "near", "wants": "the slanting smoke moving, as the upright smoke does"}
+{"record": "iii-3/steam_lid", "day": "flat", "night": "flat", "fit": "best", "wants": null}
+{"record": "iii-3/low_board", "day": "across", "night": "across", "fit": "best", "wants": null}
+{"record": "iii-3/draught_furnace", "day": "furnace", "night": "furnace", "fit": "near", "wants": "smoke from the chimney and the red mouth at night"}
+{"record": "iii-3/hall_work", "piece": "steep_roofs", "day": [{"when": "hall_next=steep", "state": "frame"}, {"when": "hall_next=under", "state": "under_earth"}, {"when": "always", "state": "loft_timber"}], "night": [{"when": "hall_next=steep", "state": "frame"}, {"when": "hall_next=under", "state": "under_earth"}, {"when": "always", "state": "loft_timber"}], "fit": "near", "wants": "the plain roof under the steep poles, a smaller heap once it is lined, and the planks and poles inside a door"}
+{"record": "iii-3/count_wall", "day": "chalked", "night": "chalked", "fit": "near", "wants": "rows of chalk marks"}
+{"record": "iii-3/three_pins", "day": "pins", "night": "pins", "fit": "best", "wants": null}
+{"record": "iii-3/half_anvil", "day": "broken", "night": "broken", "fit": "best", "wants": null}
+{"record": "iii-3/anvil_two", "day": "anvil", "night": "anvil", "fit": "near", "wants": "the cloth over the second anvil"}
+{"record": "iii-3/panes_door", "day": "panes_lit", "night": "panes_dark", "fit": "best", "wants": null}
+{"record": "iii-3/pane_one", "day": "panes_lit", "night": "panes_dark", "fit": "near", "wants": "one small pane alone"}
+{"record": "iii-3/stair_lamps", "piece": "lamp_rack", "day": [{"when": "stage:lampway>=3", "state": "stairs_3"}, {"when": "stage:lampway>=2", "state": "stairs_2"}, {"when": "always", "state": "stairs_1"}], "night": [{"when": "stage:lampway>=3", "state": "stairs_3"}, {"when": "stage:lampway>=2", "state": "stairs_2"}, {"when": "always", "state": "stairs_1"}], "fit": "best", "wants": null}
+{"record": "iii-3/stair_rope", "day": "strung", "night": "strung", "fit": "near", "wants": "the iron pin, and the rope running down"}
+{"record": "iii-3/last_lamp", "piece": "lamp_rack", "day": "lamp", "night": "lamp", "fit": "best", "wants": null}
+{"record": "iii-3/low_dog", "piece": "brass_dog", "day": "lying", "night": "lying", "fit": "best", "wants": null}
+{"record": "iii-3/low_door_first", "day": "stone_carved", "night": "stone_carved", "fit": "near", "wants": "keepers standing on both sides"}
+{"record": "iii-3/low_keepers", "piece": "stone_keepers", "day": "rows", "night": "rows", "fit": "best", "wants": null}
+{"record": "iii-3/low_room", "day": "cot", "night": "cot", "fit": "near", "wants": "the stone under the cot, the cup and slate, the empty peg and the cuts"}
+{"record": "iii-3/low_door_shut", "day": "stone_shut", "night": "stone_shut", "fit": "best", "wants": null}
+{"record": "iii-4/red_ore", "day": "middle", "night": "middle", "fit": "best", "wants": null}
+{"record": "iii-4/cradle_frame", "day": [{"when": "cradle_kind=wedged", "state": "wedged"}, {"when": "always", "state": "half_done"}], "night": [{"when": "cradle_kind=wedged", "state": "wedged"}, {"when": "always", "state": "half_done"}], "fit": "best", "wants": null}
+{"record": "iii-4/cradle", "day": [{"when": "cradle_kind=rocks", "state": "rockers"}, {"when": "always", "state": "wedged"}], "night": [{"when": "cradle_kind=rocks", "state": "rockers"}, {"when": "always", "state": "wedged"}], "fit": "near", "wants": "the planed left side on the finished cradle"}
+{"record": "iii-4/cress_bank", "day": "cress", "night": "cress", "fit": "best", "wants": null}
+{"record": "iii-4/cress_bare", "piece": "greens", "layer": "ground", "day": "bare", "night": "bare", "fit": "best", "wants": null}
+{"record": "iii-4/barley_cloth", "day": "sprouts", "night": "sprouts", "fit": "best", "wants": null}
+{"record": "iii-4/newt_bucket_hall", "day": "bucket", "night": "bucket", "fit": "best", "wants": null}
+{"record": "iii-4/newt_jug", "day": "jug", "night": "jug", "fit": "best", "wants": null}
+{"record": "iii-4/newt_ring", "day": "ring", "night": "ring", "fit": "near", "wants": "the empty bucket with the ring"}
+{"record": "iii-4/newt_shelf", "piece": "frost_things", "day": "shelf", "night": "shelf", "fit": "near", "wants": "the salamander curled with its eyes shut"}
+{"record": "iii-4/post_moths", "day": null, "night": "swarm", "fit": "near", "wants": "pale dust on the hut, clamp and stakes by day"}
+{"record": "iii-4/post_ash", "piece": "daubed_post", "day": "ashed", "night": "ashed", "fit": "best", "wants": null}
+{"record": "iii-4/post_swept", "piece": "daubed_post", "day": "swept", "night": "swept", "fit": "near", "wants": "a broom of its own drawing, leaning on the clamp"}
+{"record": "iii-4/post_cord", "day": "coiled", "night": "strung", "fit": "best", "wants": null}
+{"record": "iii-4/clamp_burnt", "piece": "charcoal_clamp", "day": "burnt", "night": "burnt", "fit": "best", "wants": null}
+{"record": "iii-4/bar_wall", "day": "chalked", "night": "chalked", "fit": "near", "wants": "a row for each bar, in two hands"}
+{"record": "iii-4/bar_warm", "day": "half_glowing", "night": "glowing", "fit": "best", "wants": null}
+{"record": "iii-4/bar_collar", "day": "collar", "night": "collar", "fit": "near", "wants": "a thick collar with a crack that reads at this size"}
+{"record": "iii-4/anchor_stone", "day": [{"when": "brought=stone", "state": "carved"}, {"when": "always", "state": "in_floor"}], "night": [{"when": "brought=stone", "state": "carved"}, {"when": "always", "state": "in_floor"}], "fit": "near", "wants": "the iron collar round the stone, and the faint light at night"}
+{"record": "iii-4/house_ash", "piece": "stone_house", "day": [{"when": "days:nest_roof>=4", "state": "ashed_stained"}, {"when": "always", "state": "ashed"}], "night": [{"when": "days:nest_roof>=4", "state": "ashed_stained"}, {"when": "always", "state": "ashed"}], "fit": "best", "wants": null}
+{"record": "iii-4/house_swept", "piece": "stone_house", "day": "banked", "night": "banked", "fit": "best", "wants": null}
+{"record": "iii-4/low_door_struck", "day": null, "night": null, "fit": "none", "wants": "the low door with the row of shapes and the line cut through them"}
+{"record": "iii-4/ash_bin", "day": "shut", "night": "shut", "fit": "best", "wants": null}
+{"record": "iii-4/bowls_down", "piece": "wooden_bowls", "day": "down", "night": "down", "fit": "best", "wants": null}
+{"record": "iii-4/paper_heap", "day": "heap", "night": "heap", "fit": "best", "wants": null}
+{"record": "iii-5/spare_forge", "piece": "steam", "day": "over_wet", "night": "over_wet", "fit": "near", "wants": "the steam moving"}
+{"record": "iii-5/spare_gallery", "piece": "stone_rooms", "day": "lit", "night": "lit", "fit": "near", "wants": "the gallery's own rock face, and what lights it"}
+{"record": "iii-5/spare_beds", "piece": "ashed_causeway", "layer": "ground", "day": "way_round", "night": "way_round", "fit": "near", "wants": "a straight swept path, its edges clean"}
+{"record": "iii-5/wall_steam", "day": "logs", "night": "logs", "fit": "best", "wants": null}
+{"record": "iii-5/wall_socks", "day": "line", "night": "line", "fit": "best", "wants": null}
+{"record": "iii-5/yard_lit", "piece": "lamp_rack", "day": "rack", "night": [{"when": "fed_yard=lesser", "state": "low"}, {"when": "always", "state": "rack"}], "fit": "best", "wants": null}
+{"record": "iii-5/greens_up", "day": "row", "night": "row", "fit": "near", "wants": "two rows and the board along the edge"}
+{"record": "iii-5/melt_deer", "piece": "deer_and_elk", "foot": [262, 138], "day": [{"when": "herd_left=some", "state": "standing_6"}, {"when": "always", "state": "standing_12"}], "night": [{"when": "herd_left=some", "state": "lying_6"}, {"when": "always", "state": "lying_12"}], "fit": "near", "wants": "long grass and frost round the green"}
+{"record": "iii-5/melt_bare", "piece": "deer_and_elk", "foot": [262, 138], "layer": "ground", "day": "green", "night": "green", "fit": "near", "wants": "long grass and frost round the green"}
+{"record": "iii-5/hanging_deer", "day": "deer", "night": "deer", "fit": "near", "wants": "several deer on one pole"}
+{"record": "iii-5/burnt_moss", "day": "mark", "night": "mark", "fit": "best", "wants": null}
+{"record": "iii-5/warm_ring", "piece": "wet_ground", "layer": "laid", "day": "warm_ring", "night": "warm_ring", "fit": "best", "wants": null}
+{"record": "iii-5/crack_open", "day": "lit", "night": "lit", "fit": "near", "wants": "the walls lit from below at night"}
+{"record": "iii-5/crack_shut", "day": "shut", "night": "shut", "fit": "best", "wants": null}
+{"record": "iii-5/crack_burst", "day": "burst", "night": [{"when": "days:burst>=3 | days:burst_left>=3", "state": "burst"}, {"when": "always", "state": "burst_dull"}], "fit": "best", "wants": null}
+{"record": "iii-5/seam_line", "day": "line_alive", "night": "line_alive", "fit": "near", "wants": "a bright line on the ground itself, not on a sheet"}
+{"record": "iii-5/seam_line_dead", "day": "line_dead", "night": "line_dead", "fit": "near", "wants": "a grey line on the ground itself, not on a sheet"}
+{"record": "iii-5/forge_down", "day": "fallen", "night": "fallen", "fit": "near", "wants": "the bellows with the wall and anvil"}
+{"record": "iii-5/forge_rising", "day": [{"when": "stage:forge_again>=5", "state": "stage_3"}, {"when": "stage:forge_again>=3", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "night": [{"when": "stage:forge_again>=5", "state": "stage_3"}, {"when": "stage:forge_again>=3", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "fit": "near", "wants": "the open fire beside it, and its light at night"}
+{"record": "iii-5/forge_new", "day": [{"when": "forge_kind=deep", "state": "deep"}, {"when": "forge_kind=wide", "state": "wide"}, {"when": "always", "state": "stage_3"}], "night": [{"when": "forge_kind=deep", "state": "deep"}, {"when": "forge_kind=wide", "state": "wide"}, {"when": "always", "state": "stage_3"}], "fit": "near", "wants": "the old forge lit at night"}
+{"record": "iii-5/cold_hole", "piece": "holes_and_pits", "layer": "ground", "day": "boarded", "night": "boarded", "fit": "best", "wants": null}
+{"record": "iii-5/elk_post", "piece": "daubed_post", "day": "elk", "night": "elk_lying", "fit": "near", "wants": "the steam moving, and the stakes round the hut"}
+{"record": "iii-5/antlers", "day": "wall", "night": "wall", "fit": "best", "wants": null}
+{"record": "iii-5/far_stone", "piece": "cut_stones", "layer": "ground", "day": "dry", "night": "dry", "fit": "best", "wants": null}
+{"record": "iii-5/post_cold", "day": "post", "night": "post", "fit": "near", "wants": "the hut and stakes in rime, the smoke and the night light"}
+{"record": "iii-5/post_empty", "piece": "daubed_post", "day": "tied", "night": "tied", "fit": "near", "wants": "the hut dark at night, its stakes in rime"}
+{"record": "iii-5/post_empty_broken", "piece": "daubed_post", "day": "open_frost", "night": "open_frost", "fit": "near", "wants": "the floor inside seen, and the hut dark at night"}
+{"record": "iii-5/clamp_cold", "piece": "charcoal_clamp", "day": "frosted", "night": "frosted", "fit": "best", "wants": null}
+{"record": "iii-5/sacks", "day": "stack", "night": "stack", "fit": "near", "wants": "forty sacks under sacking"}
+{"record": "iii-5/home_clamp", "piece": "thin_smoke", "day": "clamp", "night": "clamp_night", "fit": "near", "wants": "the smoke moving"}
+{"record": "iii-5/fuel_cart", "piece": "carts_and_sleds", "day": "loading", "night": "whole", "fit": "near", "wants": "a person loading it"}
+{"record": "iii-5/covered_cart", "piece": "carts_and_sleds", "day": "covered", "night": "covered", "fit": "near", "wants": "the cloth hanging over the sides"}
+{"record": "iii-6/his_fire", "piece": "long_fire", "layer": "ground", "day": "hot_ash", "night": "alight", "fit": "near", "wants": "the fire moving, and its light on the ground"}
+{"record": "iii-6/his_ash", "piece": "burned_bones", "layer": "ground", "day": "scorched", "night": "scorched", "fit": "best", "wants": null}
+{"record": "iii-6/kin_box", "day": "box", "night": "box", "fit": "near", "wants": "a second box, and a cover at night"}
+{"record": "iii-6/hens", "day": "hen_left_1", "night": "box", "fit": "near", "wants": "three hens, and hens under the upturned basket"}
+{"record": "iii-6/winifred_bed", "piece": "stone_rooms", "day": "sickbed", "night": "sickbed_lamp", "fit": "near", "wants": "the hall's own bed, and the lamp's light"}
+{"record": "iii-6/kin_beds_up", "piece": "steam", "layer": "ground", "day": [{"when": "stage:kin_beds>=5", "state": "warm_5"}, {"when": "stage:kin_beds>=4", "state": "warm_4"}, {"when": "stage:kin_beds>=3", "state": "warm_3"}, {"when": "stage:kin_beds>=2", "state": "warm_2"}, {"when": "always", "state": "warm_1"}], "night": [{"when": "stage:kin_beds>=5", "state": "warm_5"}, {"when": "stage:kin_beds>=4", "state": "warm_4"}, {"when": "stage:kin_beds>=3", "state": "warm_3"}, {"when": "stage:kin_beds>=2", "state": "warm_2"}, {"when": "always", "state": "warm_1"}], "fit": "near", "wants": "the steam moving, and the older warm beds' look matched"}
+{"record": "iii-6/wet_nets", "day": "net", "night": "net", "fit": "near", "wants": "three nets dripping"}
+{"record": "iii-6/eel_traps", "day": "eel_trap", "night": "eel_trap", "fit": "near", "wants": "four traps in the water"}
+{"record": "iii-6/flats_nets", "day": "net", "night": "net", "fit": "near", "wants": "a line of poles with nets between"}
+{"record": "iii-6/nets_spare", "day": "eel_trap", "night": "eel_trap", "fit": "near", "wants": "traps in a stack"}
+{"record": "iii-6/nets_dry", "day": "net", "night": "net", "fit": "near", "wants": "three nets dry and folded"}
+{"record": "iii-6/post_smoke", "piece": "thin_smoke", "day": "thin", "night": "small_light", "fit": "near", "wants": "the smoke moving"}
+{"record": "iii-6/load_post", "piece": "carts_and_sleds", "day": "tailboard_down", "night": "tailboard_down", "fit": "near", "wants": "the charcoal in the cart, and a tailboard drawn for it"}
+{"record": "iii-6/reading_room_up", "day": [{"when": "stage:reading_room>=4", "state": "frame"}, {"when": "stage:reading_room>=3", "state": "posts"}, {"when": "stage:reading_room>=2", "state": "courses"}, {"when": "always", "state": "footing"}], "night": [{"when": "stage:reading_room>=4", "state": "frame"}, {"when": "stage:reading_room>=3", "state": "posts"}, {"when": "stage:reading_room>=2", "state": "courses"}, {"when": "always", "state": "footing"}], "fit": "near", "wants": "the cover over the books at night"}
+{"record": "iii-6/reading_room_done", "day": "whole", "night": "whole", "fit": "near", "wants": "the window lit or dark at night"}
+{"record": "iii-6/books_in", "day": "box", "night": "box", "fit": "near", "wants": "a second box, and the box up on a shelf"}
+{"record": "iii-6/pit_well_dig", "day": "hole", "night": "hole", "fit": "near", "wants": "two holes deeper at each stage, and ropes at night"}
+{"record": "iii-6/the_well", "day": "well", "night": "well", "fit": "near", "wants": "a bucket on a rope"}
+{"record": "iii-6/the_pit", "day": "hole", "night": "hole", "fit": "near", "wants": "boards over the pit"}
+{"record": "iii-6/kates_lens", "day": null, "night": null, "fit": "none", "wants": "the lens alone, on a nail: the piece's drawings are of a person wearing it"}
+{"record": "iii-6/glass_lamps", "piece": "lamp_rack", "day": "glassed", "night": "glassed", "fit": "near", "wants": "a glass chimney drawn for each lamp"}
+{"record": "iii-6/floor_warm", "piece": "cut_stones", "layer": "ground", "day": [{"when": "fed_floor=cold", "state": "frosted_floor"}, {"when": "always", "state": "in_floor"}], "night": [{"when": "fed_floor=cold", "state": "frosted_floor"}, {"when": "always", "state": "in_floor"}], "fit": "near", "wants": "a floor the width of the room"}
+{"record": "iii-6/room_lamps", "piece": "lamp_rack", "day": "six", "night": [{"when": "fed_reading=cold", "state": "six_out"}, {"when": "fed_reading=lesser", "state": "six_low"}, {"when": "always", "state": "six"}], "fit": "near", "wants": "brackets on the walls, and the lamps' light"}
+{"record": "iii-6/small_bed_up", "piece": "greens", "layer": "ground", "day": [{"when": "fed_small=cold", "state": "small_white"}, {"when": "fed_small=lesser", "state": "small_bare"}, {"when": "always", "state": "small_green"}], "night": [{"when": "fed_small=cold", "state": "small_white_covered"}, {"when": "fed_small=lesser", "state": "small_bare_covered"}, {"when": "always", "state": "small_green_covered"}], "fit": "near", "wants": "a cover with folds"}
+{"record": "iii-6/thin_fog", "piece": "fog_layers", "day": "knee_sun", "night": "knee_night", "fit": "near", "wants": "fog across the whole yard, and a ring round every lamp"}
+{"record": "iii-7/old_near_runs", "piece": "near_snares", "day": "old_three", "night": "old_three", "fit": "near", "wants": "the near slope's own lean"}
+{"record": "iii-7/new_near_runs_1", "piece": "near_snares", "day": [{"when": "seen:torn_snares & snare_way=wire", "state": "new_one_torn_wire"}, {"when": "seen:torn_snares", "state": "new_one_torn"}, {"when": "snare_way=wire", "state": "new_one_wire"}, {"when": "always", "state": "new_one"}], "night": [{"when": "seen:torn_snares & snare_way=wire", "state": "new_one_torn_wire"}, {"when": "seen:torn_snares", "state": "new_one_torn"}, {"when": "snare_way=wire", "state": "new_one_wire"}, {"when": "always", "state": "new_one"}], "fit": "near", "wants": "the near slope's own lean"}
+{"record": "iii-7/new_near_runs_2", "piece": "near_snares", "day": [{"when": "seen:torn_snares & snare_way=wire", "state": "new_two_torn_wire"}, {"when": "seen:torn_snares", "state": "new_two_torn"}, {"when": "snare_way=wire", "state": "new_two_wire"}, {"when": "always", "state": "new_two"}], "night": [{"when": "seen:torn_snares & snare_way=wire", "state": "new_two_torn_wire"}, {"when": "seen:torn_snares", "state": "new_two_torn"}, {"when": "snare_way=wire", "state": "new_two_wire"}, {"when": "always", "state": "new_two"}], "fit": "near", "wants": "the near slope's own lean"}
+{"record": "iii-7/new_near_runs_3", "piece": "near_snares", "day": [{"when": "snare_way=wire", "state": "new_three_wire"}, {"when": "always", "state": "new_three"}], "night": [{"when": "snare_way=wire", "state": "new_three_wire"}, {"when": "always", "state": "new_three"}], "fit": "near", "wants": "the near slope's own lean"}
+{"record": "iii-7/sick_fire", "piece": "black_ash", "day": "sick_fire", "night": "sick_fire_night", "fit": "near", "wants": "the fire's light in the fog"}
+{"record": "iii-7/sick_beds_hall", "piece": "stone_rooms", "day": "sick_row", "night": "sick_row_asleep", "fit": "near", "wants": "the hall's own beds, and people drawn in them"}
+{"record": "iii-7/sick_beds_house", "piece": "stone_rooms", "day": "sick_row", "night": "sick_row_asleep", "fit": "near", "wants": "the hall's own beds, and people drawn in them"}
+{"record": "iii-7/sick_greens_up", "piece": "greens", "layer": "ground", "day": "four", "night": "four_covered", "fit": "near", "wants": "a cover with folds"}
+{"record": "iii-7/sick_barley_up", "piece": "greens", "layer": "ground", "day": "barley_four", "night": "barley_covered", "fit": "near", "wants": "a short barley of its own, and a cover with folds"}
+{"record": "iii-7/sick_stones_up", "piece": "cut_stones", "layer": "ground", "day": "blanketed", "night": [{"when": "fed_sick=whole", "state": "blanketed_red"}, {"when": "always", "state": "blanketed"}], "fit": "near", "wants": "blankets with folds, and grey stones"}
+{"record": "iii-7/sick_lamps_up", "piece": "lamp_rack", "day": [{"when": "fed_sick=cold", "state": "six_out"}, {"when": "fed_sick=lesser", "state": "six_low"}, {"when": "always", "state": "six"}], "night": [{"when": "fed_sick=cold", "state": "six_out"}, {"when": "fed_sick=lesser", "state": "six_low"}, {"when": "always", "state": "six"}], "fit": "near", "wants": "the lamps' light"}
+{"record": "iii-7/sick_bed_up", "piece": "greens", "layer": "ground", "day": [{"when": "fed_sick=cold", "state": "small_white"}, {"when": "fed_sick=lesser", "state": "small_bare"}, {"when": "always", "state": "small_green"}], "night": [{"when": "fed_sick=cold", "state": "small_white_covered"}, {"when": "fed_sick=lesser", "state": "small_bare_covered"}, {"when": "always", "state": "small_green_covered"}], "fit": "near", "wants": "a cover with folds"}
+{"record": "iii-7/bank_peg", "day": "strung", "night": "strung", "fit": "near", "wants": "the peg the string starts from"}
+{"record": "iii-7/bank_1", "day": "stone", "night": "stone", "fit": "best", "wants": null}
+{"record": "iii-7/bank_2", "day": "stone", "night": "stone", "fit": "near", "wants": "two sections end to end"}
+{"record": "iii-7/bank_barrow", "piece": "carts_and_sleds", "day": "barrow", "night": "barrow", "fit": "near", "wants": "a barrow with two handles"}
+{"record": "iii-7/letters_row", "day": "sheet", "night": "sheet", "fit": "best", "wants": null}
+{"record": "iii-7/pale_line", "day": "three", "night": "three", "fit": "near", "wants": "a line with as many stones as the count"}
+{"record": "iii-7/pale_lines_two", "day": "three", "night": "three", "fit": "near", "wants": "two lines, the second shorter"}
+{"record": "iii-7/pool_bucket", "piece": "logs_and_buckets", "day": [{"when": "fish_way=all & done:fish_all", "state": "water_full"}, {"when": "always", "state": "fish_tails"}], "night": "bucket", "fit": "near", "wants": "fish drawn as fish, and the steam moving"}
+{"record": "iii-7/oil_jar", "day": "jar", "night": "jar", "fit": "near", "wants": "the jar without its spoon"}
+{"record": "iii-7/far_bench", "piece": "door_bench", "day": "bench", "night": "bench", "fit": "near", "wants": "the bench's back to the room"}
+{"record": "iii-7/cellar_shut", "piece": "larder_doors", "day": [{"when": "hoard_now=draw", "state": "cellar_open"}, {"when": "always", "state": "latched"}], "night": "latched", "fit": "near", "wants": "a cellar hatch, and a person beside it when open"}
+{"record": "iii-7/maud_bed_far", "piece": "stone_rooms", "day": "child_bed", "night": "child_bed_taken", "fit": "near", "wants": "a child's bed of its own, and the child in it"}
+{"record": "iii-7/toby_bowl", "piece": "wooden_bowls", "day": "one", "night": "one", "fit": "best", "wants": null}
+{"record": "iii-7/near_bank_lamp", "piece": "lamp_rack", "day": "held_line", "night": "held_line", "fit": "near", "wants": "a person holding the lamp, and the line lost in the fog"}
+{"record": "iii-7/toby_rope", "piece": "hair_wards", "day": "rope_hung", "night": "rope_hung", "fit": "near", "wants": "a heavier rope, coiled"}
+{"record": "iii-7/strips_shelf", "piece": "indoor_rack", "day": "eight", "night": null, "fit": "near", "wants": "the shelf under them"}
+{"record": "iii-7/six_sacks_shelf", "piece": "sacks", "day": [{"when": "hoard_now=draw & days:six_sacks>=5", "state": "n1"}, {"when": "hoard_now=draw & days:six_sacks>=4", "state": "n2"}, {"when": "hoard_now=draw & days:six_sacks>=3", "state": "n3"}, {"when": "hoard_now=draw & days:six_sacks>=2", "state": "n4"}, {"when": "hoard_now=draw & days:six_sacks>=1", "state": "n5"}, {"when": "always", "state": "n6"}], "night": [{"when": "hoard_now=draw & days:six_sacks>=5", "state": "n1"}, {"when": "hoard_now=draw & days:six_sacks>=4", "state": "n2"}, {"when": "hoard_now=draw & days:six_sacks>=3", "state": "n3"}, {"when": "hoard_now=draw & days:six_sacks>=2", "state": "n4"}, {"when": "hoard_now=draw & days:six_sacks>=1", "state": "n5"}, {"when": "always", "state": "n6"}], "fit": "near", "wants": "the shelf under them"}
+{"record": "iii-7/ivo_spoon_bank", "piece": "wooden_bowls", "layer": "ground", "day": "spoon", "night": "spoon", "fit": "best", "wants": null}
+{"record": "iii-7/snares_torn", "day": "stakes", "night": "stakes", "fit": "near", "wants": "loops, prints and holes, and one snare still up by a thread"}
+{"record": "iii-7/snare_tied", "piece": "near_snares", "day": "knot_2", "night": "knot_2", "fit": "near", "wants": "a new stake and a grey one told apart"}
+{"record": "iii-8/crock_starter", "piece": "crocks_and_pots", "day": "plated", "night": "plated", "fit": "near", "wants": "a plate that reads as a plate"}
+{"record": "iii-8/william_pack", "day": "pack", "night": "pack", "fit": "best", "wants": null}
+{"record": "iii-8/drift_roofs", "piece": null, "day": null, "night": null, "fit": "none", "wants": "a grey cap of ash on every roof, and more coming down"}
+{"record": "iii-8/flats_stone", "piece": "causeways", "layer": "ground", "day": [{"when": "laid_stone>=8", "state": "flats_8"}, {"when": "laid_stone>=7", "state": "flats_7"}, {"when": "laid_stone>=6", "state": "flats_6"}, {"when": "laid_stone>=5", "state": "flats_5"}, {"when": "laid_stone>=4", "state": "flats_4"}, {"when": "laid_stone>=3", "state": "flats_3"}, {"when": "laid_stone>=2", "state": "flats_2"}, {"when": "always", "state": "flats_1"}], "night": [{"when": "laid_stone>=8", "state": "flats_8"}, {"when": "laid_stone>=7", "state": "flats_7"}, {"when": "laid_stone>=6", "state": "flats_6"}, {"when": "laid_stone>=5", "state": "flats_5"}, {"when": "laid_stone>=4", "state": "flats_4"}, {"when": "laid_stone>=3", "state": "flats_3"}, {"when": "laid_stone>=2", "state": "flats_2"}, {"when": "always", "state": "flats_1"}], "fit": "near", "wants": "slurry level with the road"}
+{"record": "iii-8/flats_bundles", "day": "brush", "night": "brush", "fit": "near", "wants": "as many lengths as have been laid"}
+{"record": "iii-8/flats_piles", "day": "timber", "night": "timber", "fit": "near", "wants": "as many lengths as have been laid"}
+{"record": "iii-8/old_posts", "day": "posts", "night": "posts", "fit": "best", "wants": null}
+{"record": "iii-8/end_bay_wall", "piece": "larder_doors", "day": "end_bay_open", "night": "end_bay_shut", "fit": "near", "wants": "the hall's own boards, and a turnip cut in half"}
+{"record": "iii-8/pushed_beds", "piece": "stone_rooms", "day": "pushed", "night": "pushed", "fit": "near", "wants": "the hall's own beds"}
+{"record": "iii-8/camp_near", "piece": "small_huts", "foot": [240, 116], "day": [{"when": "stage:camp>=8", "state": "narrow_8"}, {"when": "stage:camp>=5", "state": "narrow_5"}, {"when": "stage:camp>=3", "state": "narrow_3"}, {"when": "always", "state": "narrow_1"}], "night": [{"when": "stage:camp>=8", "state": "narrow_8"}, {"when": "stage:camp>=5", "state": "narrow_5"}, {"when": "stage:camp>=3", "state": "narrow_3"}, {"when": "always", "state": "narrow_1"}], "fit": "near", "wants": "a cut in the rock drawn as one"}
+{"record": "iii-8/camp_far", "piece": "small_huts", "foot": [240, 116], "day": [{"when": "stage:camp>=8", "state": "wide_8"}, {"when": "stage:camp>=5", "state": "wide_5"}, {"when": "stage:camp>=3", "state": "wide_3"}, {"when": "always", "state": "wide_1"}], "night": [{"when": "stage:camp>=8", "state": "wide_8"}, {"when": "stage:camp>=5", "state": "wide_5"}, {"when": "stage:camp>=3", "state": "wide_3"}, {"when": "always", "state": "wide_1"}], "fit": "near", "wants": "a cut in the rock drawn as one"}
+{"record": "iii-8/camp_night_fire", "piece": "small_huts", "foot": [250, 165], "burns": [{"state": "camp_fire", "flames": "camp_flames"}], "day": null, "night": "camp_fire", "fit": "near", "wants": "a fire with its stones"}
+{"record": "iii-8/camp_lamps", "piece": "road_lamps", "day": "camp_unlit", "night": "camp_lit", "fit": "near", "wants": "lamps hung on poles of their own"}
+{"record": "iii-8/camp_stockade", "piece": "stake_rings", "layer": "ground", "foot": [170, 250], "day": [{"when": "done:stockade", "state": "stockade_round"}, {"when": "always", "state": "stockade_side"}], "night": [{"when": "done:stockade", "state": "stockade_round"}, {"when": "always", "state": "stockade_side"}], "fit": "near", "wants": "the sides of the ring drawn edge on"}
+{"record": "iii-8/camp_fire_theirs", "day": "shelter", "night": "shelter", "fit": "near", "wants": "the fire with a pan on it, lit at night"}
+{"record": "iii-8/gate_blanket", "piece": "bedrolls", "day": "folded_bowl", "night": "round_two", "fit": "near", "wants": "the two people under the blanket drawn as people"}
+{"record": "iii-8/salt_pans", "day": "wide", "night": "wide", "fit": "near", "wants": "two pans over stones, steaming, and the low fire"}
+{"record": "iii-8/isabella_still", "day": "still", "night": "still", "fit": "best", "wants": null}
+{"record": "iii-8/camp_ore", "piece": "ore", "day": "home", "night": "home", "fit": "near", "wants": "dark ore of its own, and the split face of the lump"}
+{"record": "iii-8/name_on_rock", "day": "scratched", "night": "scratched", "fit": "best", "wants": null}
+{"record": "iii-8/trade_roots", "piece": "greens", "layer": "ground", "day": "trade", "night": [{"when": "fed_trade=whole & fifth_is=bed", "state": "trade_warm"}, {"when": "always", "state": "trade"}], "fit": "near", "wants": "root tops in the bed"}
+{"record": "iii-8/second_anchor", "piece": "cut_stones", "day": "one", "night": "one", "fit": "best", "wants": null}
+{"record": "iii-8/two_notches_pole", "piece": "notched_pole", "day": "two_top", "night": "two_top", "fit": "best", "wants": null}
+{"record": "iii-9/stiff_cloths", "piece": "marker_stakes", "day": "stiff", "night": "stiff", "fit": "best", "wants": null}
+{"record": "iii-9/raced_road", "day": "two_heights", "night": "two_heights", "fit": "best", "wants": null}
+{"record": "iii-9/raced_piece", "piece": "causeways", "layer": "ground", "day": "raced_one", "night": "raced_one", "fit": "best", "wants": null}
+{"record": "iii-9/raced_heaps", "day": "heap", "night": "heap", "fit": "near", "wants": "two heaps side by side, one higher"}
+{"record": "iii-9/end_lamp", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "best", "wants": null}
+{"record": "iii-9/under_sacking", "day": "shape", "night": "shape", "fit": "best", "wants": null}
+{"record": "iii-9/great_cart_yard", "day": "long", "night": "long", "fit": "near", "wants": "iron tyres, and the coats and blanket"}
+{"record": "iii-9/great_cart_out", "piece": "carts_and_sleds", "day": "loaded", "night": "loaded", "fit": "near", "wants": "iron tyres, and a load that sits in the cart"}
+{"record": "iii-9/two_new_carts", "piece": "carts_and_sleds", "day": "two_tyred", "night": "two_tyred", "fit": "near", "wants": "new iron tyres and clean oak sides"}
+{"record": "iii-9/rope_gate", "day": "gate_roped", "night": "gate_roped", "fit": "near", "wants": "the gap where one post is gone, and the lamp by night"}
+{"record": "iii-9/wide_gate", "piece": "larder_doors", "day": "wide_gate", "night": "wide_gate", "fit": "near", "wants": "a wider gate drawn as one, with its longer bar by night"}
+{"record": "iii-9/kates_row", "day": "table", "night": "table", "fit": "best", "wants": null}
+{"record": "iii-9/dig_hole", "day": [{"when": "stage:dig>=3", "state": "ladder_3"}, {"when": "stage:dig>=2", "state": "ladder_2"}, {"when": "always", "state": "ladder_1"}], "night": [{"when": "stage:dig>=3", "state": "ladder_3"}, {"when": "stage:dig>=2", "state": "ladder_2"}, {"when": "always", "state": "ladder_1"}], "fit": "near", "wants": "the props, and the ladder lying on the grass"}
+{"record": "iii-9/fallen_bank", "day": "bank", "night": "bank", "fit": "best", "wants": null}
+{"record": "iii-9/dig_stools", "day": "stool", "night": "stool", "fit": "near", "wants": "a leaning stool, and more of them as they come"}
+{"record": "iii-9/dig_quarry", "day": "heap", "night": "heap", "fit": "near", "wants": "the barrow"}
+{"record": "iii-9/dig_tools", "day": "tool_board", "night": "tool_board", "fit": "best", "wants": null}
+{"record": "iii-9/key_nail", "day": "key", "night": "key", "fit": "near", "wants": "the chalked count beside the key"}
+{"record": "iii-9/far_door", "piece": "larder_doors", "day": "latched", "night": "latched", "fit": "near", "wants": "the man standing beside the door by day"}
+{"record": "iii-9/green_lamp_hung", "day": "lamp", "night": "lamp_green", "fit": "near", "wants": "the lamp unlit, blue outside, and lit only on those evenings"}
+{"record": "iii-9/lidded_tub", "day": "tub", "night": "tub", "fit": "best", "wants": null}
+{"record": "iii-9/wedding_benches", "piece": "door_bench", "day": "turned_round", "night": "turned_round", "fit": "near", "wants": "benches seen turned about"}
+{"record": "iii-9/fiddle_case", "day": "case", "night": "case", "fit": "best", "wants": null}
+{"record": "iii-9/deep_road", "piece": "causeways", "layer": "ground", "day": [{"when": "deep_n>=3 & deep_new=stone", "state": "deep_3_stone"}, {"when": "deep_n>=3 & deep_new=fascines", "state": "deep_3_fascines"}, {"when": "deep_n>=3 & deep_new=piles", "state": "deep_3_piles"}, {"when": "deep_n>=2 & deep_new=stone", "state": "deep_2_stone"}, {"when": "deep_n>=2 & deep_new=fascines", "state": "deep_2_fascines"}, {"when": "deep_n>=2 & deep_new=piles", "state": "deep_2_piles"}, {"when": "deep_n>=1 & deep_new=stone", "state": "deep_1_stone"}, {"when": "deep_n>=1 & deep_new=fascines", "state": "deep_1_fascines"}, {"when": "deep_n>=1 & deep_new=piles", "state": "deep_1_piles"}, {"when": "always", "state": "deep_1_stone"}], "night": [{"when": "deep_n>=3 & deep_new=stone", "state": "deep_3_stone"}, {"when": "deep_n>=3 & deep_new=fascines", "state": "deep_3_fascines"}, {"when": "deep_n>=3 & deep_new=piles", "state": "deep_3_piles"}, {"when": "deep_n>=2 & deep_new=stone", "state": "deep_2_stone"}, {"when": "deep_n>=2 & deep_new=fascines", "state": "deep_2_fascines"}, {"when": "deep_n>=2 & deep_new=piles", "state": "deep_2_piles"}, {"when": "deep_n>=1 & deep_new=stone", "state": "deep_1_stone"}, {"when": "deep_n>=1 & deep_new=fascines", "state": "deep_1_fascines"}, {"when": "deep_n>=1 & deep_new=piles", "state": "deep_1_piles"}, {"when": "always", "state": "deep_1_stone"}], "fit": "near", "wants": "the older lengths each as they were laid, legs under the timber, and wide slurry at both sides"}
+{"record": "iii-9/turned_stone", "piece": "causeways", "layer": "ground", "day": "turned", "night": "turned", "fit": "near", "wants": "a round-backed stone of its own"}
+{"record": "iii-9/far_windows", "day": "tower", "night": "tower", "fit": "near", "wants": "several towers close together, and the board over one window"}
+{"record": "iii-9/far_lights", "day": null, "night": "tower_lit", "fit": "near", "wants": "a row of small far lights"}
+{"record": "iii-9/loaf_end", "day": "thing", "night": "thing", "fit": "best", "wants": null}
+{"record": "iii-9/wasp_scrap", "day": "scrap", "night": "scrap", "fit": "best", "wants": null}
+{"record": "iii-9/fiddle_strung", "day": "bare", "night": "bare", "fit": "near", "wants": "the case under the fiddle"}
+{"record": "iii-9/toll_string", "day": "string", "night": "crock", "fit": "near", "wants": "the crock beside the string by day"}
+{"record": "iv-1/bells_steam", "day": "tower_lit", "night": "tower", "fit": "near", "wants": "steam up the towers' sides and two bells in an open wall"}
+{"record": "iv-1/city_list", "piece": "tally_boards", "day": "city_list", "night": "city_list", "fit": "near", "wants": "the job board's own face with words on it"}
+{"record": "iv-1/road_lamp_post", "piece": "road_lamps", "day": "post_dark", "night": "post_lit", "fit": "near", "wants": "a lamp on a hook"}
+{"record": "iv-1/dead_fountains", "day": "dry", "night": "dry", "fit": "near", "wants": "six dry basins in three pairs"}
+{"record": "iv-1/ledge_cat", "day": "thin", "night": "thin", "fit": "best", "wants": null}
+{"record": "iv-1/two_desks", "day": "desk", "night": "desk", "fit": "near", "wants": "two desks against the side walls and the window with nails between them"}
+{"record": "iv-1/blank_piles", "day": "desk", "night": "desk", "fit": "near", "wants": "a pile of blank paper on each side of the desk"}
+{"record": "iv-1/paper_nest", "day": [{"when": "wasps_late", "state": "over_doorway"}, {"when": "always", "state": "cart_size"}], "night": [{"when": "wasps_late", "state": "over_doorway"}, {"when": "always", "state": "cart_size"}], "fit": "near", "wants": "the lines of writing round the nest"}
+{"record": "iv-1/wooden_boat", "day": "boat", "night": "boat", "fit": "best", "wants": null}
+{"record": "iv-1/road_pile_camp", "piece": "cut_stones", "day": [{"when": "sinking=0", "state": "long_pile_stock"}, {"when": "always", "state": "long_pile"}], "night": [{"when": "sinking=0", "state": "long_pile_stock_frost"}, {"when": "always", "state": "long_pile_frost"}], "fit": "near", "wants": "the iron drawn as shoes"}
+{"record": "iv-1/road_pile_camp_robbed", "piece": "cut_stones", "day": "robbed_pile", "night": "robbed_pile_frost", "fit": "near", "wants": "a clearer bare patch"}
+{"record": "iv-1/road_pile_camp_moved", "piece": "cut_stones", "layer": "ground", "day": "clean_square", "night": "clean_square_frost", "fit": "near", "wants": "footprints drawn as prints"}
+{"record": "iv-1/road_pile_town", "piece": "cut_stones", "day": [{"when": "sinking=0", "state": "long_pile_stock"}, {"when": "always", "state": "long_pile"}], "night": [{"when": "sinking=0", "state": "long_pile_stock_frost"}, {"when": "always", "state": "long_pile_frost"}], "fit": "near", "wants": "the iron drawn as shoes"}
+{"record": "iv-1/road_pile_town_robbed", "piece": "cut_stones", "day": "robbed_pile", "night": "robbed_pile_frost", "fit": "near", "wants": "a clearer bare patch"}
+{"record": "iv-1/road_pile_town_moved", "piece": "cut_stones", "layer": "ground", "day": "clean_square", "night": "clean_square_frost", "fit": "near", "wants": "footprints drawn as prints"}
+{"record": "iv-1/road_pile_new", "piece": "cut_stones", "day": [{"when": "sinking=0", "state": "long_pile_stock"}, {"when": "always", "state": "long_pile"}], "night": [{"when": "sinking=0", "state": "long_pile_stock_frost"}, {"when": "always", "state": "long_pile_frost"}], "fit": "near", "wants": "the iron drawn as shoes"}
+{"record": "iv-1/clerk_stool", "piece": "office_furniture", "day": [{"when": "oliver_is=town", "state": "high_stool"}, {"when": "always", "state": "bench_end"}], "night": [{"when": "oliver_is=town", "state": "high_stool"}, {"when": "always", "state": "bench_end"}], "fit": "near", "wants": "the town's own stool with longer legs"}
+{"record": "iv-1/stamped_table", "day": "stamped", "night": "stamped", "fit": "near", "wants": "two stamp marks, scrubbed pale"}
+{"record": "iv-1/bowls_down_4", "piece": "wooden_bowls", "day": [{"when": "clerk_is=home", "state": "down_stamped"}, {"when": "always", "state": "down"}], "night": [{"when": "clerk_is=home", "state": "down_stamped"}, {"when": "always", "state": "down"}], "fit": "near", "wants": "a stamp mark that reads as one"}
+{"record": "iv-1/city_names", "piece": "tally_boards", "day": "city_names", "night": "city_names", "fit": "near", "wants": "the job board's own face, with names in pencil"}
+{"record": "iv-1/warm_cobbles", "day": "offices", "night": "offices", "fit": "near", "wants": "wet steaming cobbles, eleven windows, frost on the roofs, and the windows without lamps at night"}
+{"record": "iv-1/archive_door_shut", "day": "stone_carved", "night": "stone_carved", "fit": "near", "wants": "the door half open with shelves of files behind it"}
+{"record": "iv-1/archive_door_cut", "day": "stone_shut", "night": "stone_shut", "fit": "near", "wants": "a square hole where the stone was"}
+{"record": "iv-1/street_figure", "day": "down_stand", "night": "down_stand", "fit": "near", "wants": "the air shaking round the figure"}
+{"record": "iv-1/mouth_steps", "day": "flight", "night": "flight", "fit": "near", "wants": "packs on the steps, and the lamp at night"}
+{"record": "iv-1/stone_by_gate", "day": "carved", "night": "carved", "fit": "near", "wants": "the papers tied in red tape on top of the stone"}
+{"record": "iv-1/mark_half", "piece": "tally_boards", "day": "mark_half", "night": "mark_half", "fit": "near", "wants": "the hearth board's own marks"}
+{"record": "iv-1/mark_whole", "piece": "tally_boards", "day": "mark_whole", "night": "mark_whole", "fit": "near", "wants": "the hearth board's own marks"}
+{"record": "iv-2/his_bed_kin", "piece": "pole_cot", "day": "blanket", "night": "blanket_lamp", "fit": "near", "wants": "him asleep in it"}
+{"record": "iv-2/his_bed_fire", "piece": "pole_cot", "day": "blanket_stool", "night": "blanket_stool", "fit": "near", "wants": "him asleep in it, and the bedesman on the stool"}
+{"record": "iv-2/gate_job", "piece": "tally_boards", "day": [{"when": "seen:gate_waits", "state": "city_names"}, {"when": "always", "state": "city_list"}], "night": [{"when": "seen:gate_waits", "state": "city_names"}, {"when": "always", "state": "city_list"}], "fit": "near", "wants": "one more line, with a name beside it"}
+{"record": "iv-2/square_nails", "piece": "iron_tools", "day": "nails", "night": "nails", "fit": "near", "wants": "the shanks seen to be square"}
+{"record": "iv-2/big_lens", "day": "lens", "night": "lens", "fit": "best", "wants": null}
+{"record": "iv-2/oil_lamps_sorting", "piece": "road_lamps", "day": "sorting_dark", "night": "sorting_lit", "fit": "near", "wants": "a yellower flame than the town's others"}
+{"record": "iv-2/far_stones_kettle", "piece": "crocks_and_pots", "day": "kettle", "night": "kettle_fire", "fit": "near", "wants": "the camp's own kettle, with its handle"}
+{"record": "iv-2/gatehouse", "day": "gatehouse", "night": "gatehouse", "fit": "best", "wants": null}
+{"record": "iv-2/iron_door", "day": "black", "night": "black", "fit": "near", "wants": "a thin line of light under the door at night"}
+{"record": "iv-2/paper_counter", "day": "counter", "night": "counter", "fit": "near", "wants": "a turnip on the sill"}
+{"record": "iv-2/door_tray_prop", "day": "tray", "night": "tray", "fit": "best", "wants": null}
+{"record": "iv-2/stamp_street_warm", "piece": "warm_street", "day": "offices", "night": "offices", "fit": "near", "wants": "wet cobbles and steam up both walls"}
+{"record": "iv-2/stamp_street_cold", "piece": "warm_street", "day": "offices_cold", "night": "offices_cold_dark", "fit": "near", "wants": "white cobbles all the way, not only frost on the road"}
+{"record": "iv-2/case_heaps", "day": "heap", "night": "heap", "fit": "near", "wants": "two heaps with a clean sheet between them, one going when read, and a lamp over them"}
+{"record": "iv-2/anchor_lid", "day": "lid", "night": "lid", "fit": "near", "wants": "paper slips round the lid"}
+{"record": "iv-2/gate_well_prop", "piece": "stone_well", "day": "well", "night": "well", "fit": "near", "wants": "a bucket"}
+{"record": "iv-2/gate_casks_prop", "piece": "tubs", "day": "cask_row", "night": "cask_row", "fit": "best", "wants": null}
+{"record": "iv-2/watch_footings_prop", "piece": "bed_edges", "layer": "ground", "day": [{"when": "stage:watch_footings>=4", "state": "foot_4"}, {"when": "stage:watch_footings>=3", "state": "foot_3"}, {"when": "stage:watch_footings>=2", "state": "foot_2"}, {"when": "always", "state": "foot_1"}], "night": [{"when": "stage:watch_footings>=4", "state": "foot_4"}, {"when": "stage:watch_footings>=3", "state": "foot_3"}, {"when": "stage:watch_footings>=2", "state": "foot_2"}, {"when": "always", "state": "foot_1"}], "fit": "best", "wants": null}
+{"record": "iv-2/daybook_table", "day": "shut", "night": "shut", "fit": "near", "wants": "a lamp over the book at night"}
+{"record": "iv-2/daybook_shelf", "piece": "sealed_book", "day": "shut", "night": "shut", "fit": "near", "wants": "tied up with a loose page"}
+{"record": "iv-2/dead_book", "day": "book", "night": "book", "fit": "near", "wants": "the pen beside the book, and the book shut"}
+{"record": "iv-2/daybook_bed", "piece": "sealed_book", "day": "shut", "night": "shut", "fit": "best", "wants": null}
+{"record": "iv-3/ward_tag", "piece": "maps", "day": "ward_tag", "night": "ward_tag_lamp", "fit": "near", "wants": "four drawings of things round the tag, and a brass tag of its own"}
+{"record": "iv-3/fount_heron", "day": "heron", "night": "heron", "fit": "near", "wants": "the basin dry, and a faint warmth over it at night"}
+{"record": "iv-3/fount_ewer", "day": "ewer", "night": "ewer", "fit": "near", "wants": "the basin dry, and a faint warmth over it at night"}
+{"record": "iv-3/fount_fish", "day": "dry", "night": "dry", "fit": "near", "wants": "a stone fish in the basin, and a faint warmth over it at night"}
+{"record": "iv-3/fount_boy", "day": "boy_dry", "night": "boy_dry", "fit": "near", "wants": "a faint warmth over it at night"}
+{"record": "iv-3/fount_cold_one", "day": "dry", "night": "dry", "fit": "near", "wants": "a plain stone white with frost, its basin spilling into the next"}
+{"record": "iv-3/fount_cold_two", "day": "dry", "night": "dry", "fit": "near", "wants": "a plain stone white with frost, its basin spilling into the next"}
+{"record": "iv-3/fountain_cat", "piece": "grey_cats", "day": "cat", "night": "cat", "fit": "near", "wants": "the cat curled up asleep"}
+{"record": "iv-3/fish_cracked", "piece": "fountains", "layer": "ground", "day": "fish_halves", "night": "fish_halves", "fit": "near", "wants": "a fish stone of its own, and the seed store's door"}
+{"record": "iv-3/ewer_cracked", "piece": "fountains", "layer": "ground", "day": "ewer_halves", "night": "ewer_halves", "fit": "near", "wants": "a ewer broken along a crack"}
+{"record": "iv-3/boy_cracked", "piece": "fountains", "layer": "ground", "day": "boy_halves", "night": "boy_halves", "fit": "near", "wants": "a boy broken along a crack"}
+{"record": "iv-3/sleep_roof", "piece": "stone_house", "day": "post_sleep", "night": "post_sleep_smoke", "fit": "near", "wants": "the gatehouse's own wall, and a roof of round poles"}
+{"record": "iv-3/read_roof", "piece": "stone_house", "day": "post_read", "night": "post_read_lamp", "fit": "near", "wants": "the gatehouse's own wall, and the table seen under the roof"}
+{"record": "iv-3/watch_greens", "piece": "greens", "layer": "ground", "day": "watch_bed", "night": "watch_bed", "fit": "near", "wants": "a frame of squared timber, by a trough"}
+{"record": "iv-3/watch_bedstones", "piece": "warm_stones", "layer": "ground", "day": "bed_stones_sacked", "night": "bed_stones_apart", "fit": "near", "wants": "flat stones of their own, and the beds they lie at the foot of"}
+{"record": "iv-3/watch_readlamp", "piece": "leaded_lamp", "day": "table_unlit", "night": "table_lit", "fit": "near", "wants": "the walkway's own glass lamp"}
+{"record": "iv-3/city_end_lamps", "piece": "road_lamps", "day": "ashore_dark", "night": "ashore_lit", "fit": "near", "wants": "the walkway's own lamps"}
+{"record": "iv-3/seed_shelf", "piece": "stoppered_jar", "day": "shelf_seed", "night": "shelf_seed", "fit": "near", "wants": "a jar that looks old, seed seen in it"}
+{"record": "iv-3/two_bowls", "piece": "wooden_bowls", "day": "two", "night": null, "fit": "best", "wants": null}
+{"record": "iv-3/eel_cask", "piece": "tubs", "day": "eel_netted", "night": "eel_turned", "fit": "near", "wants": "a net that wraps the cask's round side"}
+{"record": "iv-3/steam_map", "piece": "maps", "day": "city_steam", "night": "city_steam", "fit": "near", "wants": "the city map's own streets, and chalk that looks like chalk"}
+{"record": "iv-3/heron_boards", "piece": "worn_posts", "day": "two_boards", "night": "two_boards_lamp", "fit": "near", "wants": "two boards of the post's fence"}
+{"record": "iv-3/kate_cart", "piece": "carts_and_sleds", "day": "papered", "night": "papered", "fit": "near", "wants": "a two-wheeled handcart, pulled by hand"}
+{"record": "iv-3/heron_split", "day": "heron_halves", "night": "heron_halves", "fit": "best", "wants": null}
+{"record": "iv-3/heron_spout", "day": "full", "night": "full", "fit": "near", "wants": "a spout running from the basin under a skin of ice"}
+{"record": "iv-3/water_dark", "piece": "warm_street", "day": "offices_empty", "night": "offices_empty_dark", "fit": "near", "wants": "the windows seen as the water office's own"}
+{"record": "iv-3/water_sitting", "piece": "warm_street", "day": "offices", "night": "offices", "fit": "near", "wants": "their hands laid flat on the desks"}
+{"record": "iv-3/ward_stone_heron", "day": "heron_side", "night": "heron_side", "fit": "near", "wants": "a small cat cut on the underneath"}
+{"record": "iv-3/hall_kettle", "piece": "crocks_and_pots", "day": "kettle_hung", "night": "kettle_hung_steam", "fit": "near", "wants": "a kettle with a spout and a handle"}
+{"record": "iv-3/registry_presses", "day": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "night": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "fit": "near", "wants": "frost on the handles, and only the nearest shelves burned through"}
+{"record": "iv-3/hollow_forms", "piece": "old_papers", "day": "forms_round", "night": "forms_round_lit", "fit": "near", "wants": "forms with ruled boxes, in squared piles"}
+{"record": "iv-3/chronicle_gap", "piece": "sealed_book", "day": "ruled_gap", "night": "closed", "fit": "near", "wants": "the chronicle's own binding"}
+{"record": "iv-3/board_top", "piece": "tally_boards", "day": "top_wiped", "night": "top_wiped", "fit": "near", "wants": "names written beside the jobs"}
+{"record": "iv-3/snare_lamp", "piece": "near_snares", "day": null, "night": "lamp_walk", "fit": "near", "wants": "the lamp seen to go from stake to stake"}
+{"record": "iv-4/ambrose_bed", "piece": "pole_cot", "day": "heaped", "night": "heaped_lamp", "fit": "near", "wants": "the hall's own beds, and the lamp on the floor"}
+{"record": "iv-4/ambrose_bed_rack", "piece": "pole_cot", "day": "racked", "night": "racked_lit", "fit": "near", "wants": "the racks' own drawing over the bed"}
+{"record": "iv-4/ambrose_stick", "piece": "walking_stick", "day": "stick", "night": "stick", "fit": "near", "wants": "the stick seen to lean on a bench"}
+{"record": "iv-4/ambrose_pyre", "piece": "single_logs", "day": "pyre", "night": "pyre", "fit": "near", "wants": "logs cut and crossed as a stack"}
+{"record": "iv-4/bench_at_ring", "piece": "door_bench", "day": "ash_grey", "night": "ash_red", "fit": "near", "wants": "the bench as it stands in the hall"}
+{"record": "iv-4/board_two_names", "piece": "tally_boards", "day": "two_new", "night": "two_new", "fit": "near", "wants": "the hearth board's own face, with names on it"}
+{"record": "iv-4/watch_line", "piece": "tally_boards", "day": "jobs_line", "night": "jobs_line", "fit": "near", "wants": "the job board's own face, with words on it"}
+{"record": "iv-4/keepers_slate", "piece": "drawing_board", "day": "slate", "night": "slate", "fit": "near", "wants": "the slate with its words written"}
+{"record": "iv-4/keepers_yard", "piece": "stone_keepers", "day": "yard", "night": "yard_lit", "fit": "best", "wants": null}
+{"record": "iv-4/keepers_causeway", "piece": "stone_keepers", "day": "blocks", "night": "blocks_lit", "fit": "near", "wants": "the block held in the keepers' hands"}
+{"record": "iv-4/keepers_paper", "piece": "stone_keepers", "day": "bundles", "night": "bundles_lit", "fit": "near", "wants": "the bundles held in the keepers' hands"}
+{"record": "iv-4/keepers_gatehouse", "piece": "stone_keepers", "day": "door_pair", "night": "door_pair_lit", "fit": "best", "wants": null}
+{"record": "iv-4/keepers_sat", "day": "sitting", "night": "sitting", "fit": "near", "wants": "a slate on the floor by each keeper"}
+{"record": "iv-4/cat_hall", "piece": "grey_cats", "day": "cat", "night": "cat", "fit": "near", "wants": "the cat curled up asleep"}
+{"record": "iv-4/register_book", "piece": "sealed_book", "day": "register_open", "night": "register_shut", "fit": "near", "wants": "a larger book with its columns ruled"}
+{"record": "iv-4/poles_stumps", "foot": [140, 204], "day": "sawn", "night": "sawn", "fit": "near", "wants": "poles up to the first stretch and then a line of stumps"}
+{"record": "iv-4/poles_iron", "foot": [140, 204], "day": "iron_bound", "night": "iron_bound", "fit": "near", "wants": "a lamp on every passing cart at night"}
+{"record": "iv-4/lens_office_warm", "day": "workshop", "night": "workshop", "fit": "near", "wants": "a tall piece of steam standing in the street at night"}
+{"record": "iv-4/lens_keeper_sat", "day": "sitting", "night": "sitting", "fit": "best", "wants": null}
+{"record": "iv-4/lens_office_cold", "day": "workshop_cold", "night": "workshop_cold", "fit": "best", "wants": null}
+{"record": "iv-4/lens_office_slow", "day": "workshop_idle", "night": "workshop_idle", "fit": "near", "wants": "frost as far as the step, and one lamp at night"}
+{"record": "iv-4/lens_crates", "piece": "glaziers_crate", "day": "straw_stack", "night": "straw_stack", "fit": "near", "wants": "slatted crates of their own"}
+{"record": "iv-4/hearth_building", "piece": "cut_stones", "day": "laid_out", "night": "laid_out", "fit": "near", "wants": "a cloth over wet clay, drawn as cloth"}
+{"record": "iv-4/reading_hearth", "piece": "round_hearth", "day": "reading", "night": "reading_lamp", "fit": "near", "wants": "a low stone hearth of the pack's own"}
+{"record": "iv-5/still_fog_flats", "layer": "cover", "foot": [240, 288], "day": "flats", "night": "flats", "fit": "near", "wants": "two lamps showing in the fog, and two small blue lights at night"}
+{"record": "iv-5/lamps_blue", "piece": "road_lamps", "day": "blue_row", "night": "blue_row_night", "fit": "near", "wants": "the town's own lamps with a small flame of their own"}
+{"record": "iv-5/bells_still", "piece": "towers_and_gatehouse", "day": "bells_hung", "night": "bells_hung", "fit": "near", "wants": "the bells in the towers' own walls, one swinging under a cart"}
+{"record": "iv-5/fog_sacks_watch", "piece": "sacks", "day": "boarded_two", "night": "boarded_two", "fit": "best", "wants": null}
+{"record": "iv-5/bed_warm_end", "piece": "pole_cot", "day": "warm_day", "night": "warm_night", "fit": "near", "wants": "the hall's own bed, and a kettle on a hearthstone"}
+{"record": "iv-5/old_oil_shed", "day": "jar", "night": "jar", "fit": "near", "wants": "a row of jars, as many as there are"}
+{"record": "iv-5/page_at_watch", "piece": "written_sheet", "day": "weighted", "night": "weighted", "fit": "best", "wants": null}
+{"record": "iv-5/page_on_shelf", "piece": "sealed_book", "day": "folder_shelf", "night": "folder_shelf", "fit": "near", "wants": "the reading room's own shelf"}
+{"record": "iv-5/sorrel_fire_still", "day": "round_thin", "night": "round_thin", "fit": "near", "wants": "the ring of stones, the wood box and straw, and the small fire at night"}
+{"record": "iv-5/grace_cradle_prop", "piece": "cradle", "day": [{"when": "cradle_kind=rocks", "state": "rockers"}, {"when": "!seen:grace_cradle", "state": "wedged"}, {"when": "always", "state": "plain"}], "night": [{"when": "cradle_kind=rocks", "state": "rockers"}, {"when": "!seen:grace_cradle", "state": "wedged"}, {"when": "always", "state": "plain"}], "fit": "best", "wants": null}
+{"record": "iv-5/naming_bench", "piece": "door_bench", "day": "bench", "night": "bench", "fit": "best", "wants": null}
+{"record": "iv-5/row_warm", "day": "stores", "night": "stores", "fit": "near", "wants": "fog stopping short of the walls, and clerks sitting behind the upstairs window at night"}
+{"record": "iv-5/row_warm_after", "day": "stores", "night": "stores", "fit": "near", "wants": "ash stopping short of the walls, and clerks sitting behind the upstairs window at night"}
+{"record": "iv-5/row_glow", "day": null, "night": "wide", "fit": "near", "wants": "grey smoke by day, and faces lit on the near bank"}
+{"record": "iv-5/row_glow_after", "day": null, "night": "wide", "fit": "near", "wants": "grey smoke a long way off by day and above the glow at night"}
+{"record": "iv-5/row_cold", "day": "stores_burned", "night": "stores_burned", "fit": "best", "wants": null}
+{"record": "iv-5/row_slow", "day": "stores_idle", "night": "stores_idle", "fit": "near", "wants": "no light in the stores at night"}
+{"record": "iv-6/kate_stone", "piece": "old_papers", "day": "stone_on_forms", "night": "stone_on_forms", "fit": "near", "wants": "the stone's own squared cut"}
+{"record": "iv-6/drift_ash", "piece": "black_ash", "day": "ash_falling", "night": "ash_falling_night", "fit": "near", "wants": "the lamps clear and yellow at night"}
+{"record": "iv-6/sunk_stretches", "day": "way_round", "night": "way_round", "fit": "near", "wants": "a lamp at each end of the way round at night"}
+{"record": "iv-6/nest_over_door", "day": "over_doorway", "night": "over_doorway", "fit": "near", "wants": "lines of writing, the gap at the floor, and wasps out by day"}
+{"record": "iv-6/nest_back_smoked", "day": "burnt", "night": "burnt", "fit": "near", "wants": "the nest small, with lines of writing and wasps out by day"}
+{"record": "iv-6/nest_back_cut", "day": "cut", "night": "cut", "fit": "near", "wants": "the nest small, with lines of writing and wasps out by day"}
+{"record": "iv-6/tallyhouse_map", "piece": "maps", "day": "floors", "night": "floors", "fit": "near", "wants": "the floors drawn as rooms"}
+{"record": "iv-6/planks_out", "foot": [246, 198], "layer": "laid", "day": "bridge", "night": "bridge", "fit": "best", "wants": null}
+{"record": "iv-6/deep_clerks_sit", "piece": "warm_street", "day": "deep_sit", "night": "deep_sit", "fit": "near", "wants": "the clerks seen writing, and fewer as they are walked home"}
+{"record": "iv-6/deep_stacks_cold", "day": "robe", "night": "robe", "fit": "near", "wants": "the fallen clerks and the four bare shelves"}
+{"record": "iv-6/copied_shelves", "piece": "old_papers", "day": [{"when": "shelves_n>=4", "state": "pages_4"}, {"when": "shelves_n>=3", "state": "pages_3"}, {"when": "shelves_n>=2", "state": "pages_2"}, {"when": "always", "state": "pages_1"}], "night": [{"when": "shelves_n>=4", "state": "pages_4"}, {"when": "shelves_n>=3", "state": "pages_3"}, {"when": "shelves_n>=2", "state": "pages_2"}, {"when": "always", "state": "pages_1"}], "fit": "best", "wants": null}
+{"record": "iv-6/water_clerks_dead", "piece": "warm_street", "day": "offices_dead", "night": "offices_dead_dark", "fit": "near", "wants": "the clerks' hands and the pens put down seen close"}
+{"record": "iv-6/water_door_wedged", "day": "wedge", "night": "wedge", "fit": "near", "wants": "the shut door over the wedge"}
+{"record": "iv-6/water_fire_place", "piece": "burned_bones", "layer": "ground", "day": "scorched", "night": "scorched", "fit": "best", "wants": null}
+{"record": "iv-6/lead_basin", "piece": "tubs", "day": "basin_water", "night": "basin_turned", "fit": "near", "wants": "a basin of its own"}
+{"record": "iv-6/stamped_rota", "day": "stamped", "night": "stamped", "fit": "near", "wants": "a written rota with the stamp in one corner"}
+{"record": "iv-6/map_north", "piece": "maps", "day": "north", "night": "north_rolled", "fit": "best", "wants": null}
+{"record": "iv-6/hoe_handle", "day": "stick", "night": "stick", "fit": "best", "wants": null}
+{"record": "iv-7/drift_iv7", "piece": "black_ash", "day": "ash_falling", "night": "ash_falling_night", "fit": "near", "wants": "the lamps clear and yellow at night"}
+{"record": "iv-7/housing_moulds", "day": "dark", "night": "dark", "fit": "near", "wants": "the box mould, the basin and a row of grey housings"}
+{"record": "iv-7/old_cairns", "day": "whole", "night": "whole", "fit": "near", "wants": "falling ash, and lamps on some cairns at night"}
+{"record": "iv-7/lamp_first", "day": "lit", "night": "lit", "fit": "near", "wants": "a bigger light at night"}
+{"record": "iv-7/lamps_first_stretch", "piece": "road_lamps", "day": [{"when": "lamps_1>=4", "state": "four"}, {"when": "always", "state": "two"}], "night": [{"when": "lamps_1>=4", "state": "four_night"}, {"when": "always", "state": "two_night"}], "fit": "near", "wants": "the cairns under the lamps"}
+{"record": "iv-7/glass_caked", "day": "caked", "night": "caked", "fit": "best", "wants": null}
+{"record": "iv-7/black_ring", "day": "patch", "night": "patch", "fit": "best", "wants": null}
+{"record": "iv-7/stray_path", "day": "worn", "night": "worn", "fit": "near", "wants": "the path as a ring round the cairn, with the mallet"}
+{"record": "iv-7/lamp_page", "piece": "written_sheet", "day": "lamp_page", "night": "lamp_page", "fit": "best", "wants": null}
+{"record": "iv-7/road_sled", "day": "sled", "night": "sled", "fit": "near", "wants": "housings and oil cans roped on, and a cover at night"}
+{"record": "iv-7/ash_crust", "day": "tile", "night": "shine", "fit": "best", "wants": null}
+{"record": "iv-7/boots_row", "day": "row", "night": "row", "fit": "best", "wants": null}
+{"record": "iv-7/keepers_slow", "piece": "stone_keepers", "day": [{"when": "keepers_lost=5", "state": "loaded_one"}, {"when": "always", "state": "loaded_two"}], "night": [{"when": "keepers_lost=5", "state": "loaded_one"}, {"when": "always", "state": "loaded_two"}], "fit": "near", "wants": "keepers seen stepping, with the housings strapped to their backs"}
+{"record": "iv-7/keepers_seated", "day": "sitting", "night": "sitting", "fit": "near", "wants": "two keepers facing north"}
+{"record": "iv-7/lamps_second_stretch", "piece": "road_lamps", "day": [{"when": "lamps_2>=4 & far_lamps=dark", "state": "four_far"}, {"when": "lamps_2>=4", "state": "four"}, {"when": "lamps_2>=2 & far_lamps=dark", "state": "two_unlit"}, {"when": "lamps_2>=2", "state": "two"}, {"when": "far_lamps=dark", "state": "one_unlit"}, {"when": "always", "state": "post_lit"}], "night": [{"when": "lamps_2>=4 & far_lamps=dark", "state": "four_far_night"}, {"when": "lamps_2>=4", "state": "four_night"}, {"when": "lamps_2>=2 & far_lamps=dark", "state": "two_unlit"}, {"when": "lamps_2>=2", "state": "two_night"}, {"when": "far_lamps=dark", "state": "one_unlit"}, {"when": "always", "state": "one_night"}], "fit": "near", "wants": "the cairns under the lamps"}
+{"record": "iv-7/seat_stone", "day": "seat", "night": "seat", "fit": "best", "wants": null}
+{"record": "iv-7/party_board", "piece": "tally_boards", "day": "last_stretch", "night": "last_stretch", "fit": "near", "wants": "the leader's name readable at the top"}
+{"record": "iv-7/lamps_third_stretch", "piece": "road_lamps", "day": [{"when": "lamps_3>=4", "state": "three"}, {"when": "always", "state": "post_lit"}], "night": [{"when": "lamps_3>=4", "state": "three_night"}, {"when": "always", "state": "one_night"}], "fit": "near", "wants": "the cairns under the lamps"}
+{"record": "iv-7/last_housing", "piece": "road_lamps", "day": "wrapped", "night": "wrapped", "fit": "near", "wants": "a hand on it, or a full bowl by it, at night"}
+{"record": "iv-7/last_lamp_up", "piece": "road_lamps", "day": "post_lit", "night": "far_night", "fit": "best", "wants": null}
+{"record": "iv-7/last_lamp_down", "piece": "road_lamps", "day": "on_ash", "night": "on_ash", "fit": "best", "wants": null}
+{"record": "iv-7/keeper_hands", "piece": "stone_keepers", "day": "sitting", "night": "sitting", "fit": "near", "wants": "the hands lying open on the knees"}
+{"record": "iv-7/bowl_left", "piece": "wooden_bowls", "day": "one", "night": "one", "fit": "best", "wants": null}
+{"record": "iv-7/washing_bowl", "piece": "tubs", "day": "basin_ice", "night": "basin_frozen", "fit": "near", "wants": "a basin of its own"}
+{"record": "v-1/lamp_glass", "piece": "road_lamps", "day": "frosted", "night": "frosted", "fit": "near", "wants": "the sill under it"}
+{"record": "v-1/ring_swept", "piece": "long_fire", "layer": "ground", "day": "swept", "night": "swept", "fit": "near", "wants": "the ring's own stones round it"}
+{"record": "v-1/ring_lamp", "piece": "road_lamps", "day": "lit", "night": "lit", "fit": "best", "wants": null}
+{"record": "v-1/lamp_board", "day": "pegs", "night": "pegs", "fit": "near", "wants": "a small peg for each walker, and a lamp under the board at night"}
+{"record": "v-1/two_sticks", "day": "sticks", "night": null, "fit": "best", "wants": null}
+{"record": "v-1/packs_row", "day": "packs", "night": "packs", "fit": "best", "wants": null}
+{"record": "v-1/hare", "day": "leap", "night": "leap", "fit": "best", "wants": null}
+{"record": "v-1/clear_frost", "piece": "ground_frost", "foot": [480, 832], "layer": "ground", "day": "white", "night": "white", "fit": "near", "wants": "white roofs, blue sky and breath; stars and frosted windows at night"}
+{"record": "v-1/seed_bags", "day": null, "night": "small", "fit": "near", "wants": "the empty basket by the pot by day, and cloth bags on the beds"}
+{"record": "v-1/coats_row", "day": "hooks", "night": "hooks", "fit": "near", "wants": "a new coat on a hook for each one sewn"}
+{"record": "v-1/tan_tub", "day": "tub", "night": "tub", "fit": "near", "wants": "the tub covered at night"}
+{"record": "v-1/bed_pelts", "piece": "pole_cot", "day": [{"when": "stage:clear_beds>=4", "state": "quarters_4"}, {"when": "stage:clear_beds>=3", "state": "quarters_3"}, {"when": "stage:clear_beds>=2", "state": "quarters_2"}, {"when": "always", "state": "quarters_1"}], "night": [{"when": "stage:clear_beds>=4", "state": "quarters_4"}, {"when": "stage:clear_beds>=3", "state": "quarters_3"}, {"when": "stage:clear_beds>=2", "state": "quarters_2"}, {"when": "always", "state": "quarters_1"}], "fit": "best", "wants": null}
+{"record": "v-1/spirit_lamps", "day": "lamp", "night": "lamp", "fit": "near", "wants": "the blue light at night"}
+{"record": "v-1/road_gaps_filled", "piece": "road_lamps", "day": "twelve_unlit", "night": [{"when": "far_lamps=dark", "state": "twelve_far"}, {"when": "always", "state": "twelve"}], "fit": "near", "wants": "the cairns under the lamps"}
+{"record": "v-1/bed_cart", "day": "roofed", "night": "roofed", "fit": "near", "wants": "the bed inside, and the door shut at night"}
+{"record": "v-1/bed_cart_up", "day": "roofed", "night": "roofed", "fit": "near", "wants": "the bed inside, and the door shut at night"}
+{"record": "v-1/bed_cart_half", "day": "roofed", "night": "roofed", "fit": "near", "wants": "the bed with half a load round it, and the door shut at night"}
+{"record": "v-1/door_bench", "day": "bench", "night": "bench", "fit": "best", "wants": null}
+{"record": "v-1/pencil_names", "piece": "tally_boards", "day": [{"when": "sybil_is=dead", "state": "pencil"}, {"when": "always", "state": "pencil_blot"}], "night": [{"when": "sybil_is=dead", "state": "pencil"}, {"when": "always", "state": "pencil_blot"}], "fit": "near", "wants": "letters that read as writing"}
+{"record": "v-1/grace_blanket", "piece": "bedrolls", "day": "on_line", "night": "on_line", "fit": "near", "wants": "a blanket wider than a bedroll"}
+{"record": "v-1/sick_beds_out", "piece": "bedrolls", "day": "floor", "night": "floor", "fit": "near", "wants": "people sitting up on them, and the low fire at night"}
+{"record": "v-1/thick_cord", "piece": "cords", "day": "thick", "night": "thick", "fit": "near", "wants": "the loose end of a half-made cord"}
+{"record": "v-1/late_pot", "piece": "crocks_and_pots", "day": "late", "night": "late_lidded", "fit": "near", "wants": "more of the fire at its side"}
+{"record": "v-1/grey_glow", "day": "day", "night": "night", "fit": "best", "wants": null}
+{"record": "v-1/grey_horse", "day": "mid_step", "night": "mid_step", "fit": "near", "wants": "the heap of ash behind the horse"}
+{"record": "v-1/scarp_goats", "day": "standing", "night": "standing", "fit": "near", "wants": "a row of goats, dark against the sky at night"}
+{"record": "v-1/cairn_hut", "day": "lane", "night": "lane", "fit": "best", "wants": null}
+{"record": "v-2/wed_cask", "day": "cask", "night": "cask", "fit": "best", "wants": null}
+{"record": "v-2/sent_casks", "day": "cask", "night": "cask", "fit": "near", "wants": "two casks side by side"}
+{"record": "v-2/gate_slide", "day": "strip", "night": "strip", "fit": "best", "wants": null}
+{"record": "v-2/racks_slide", "piece": "polished_ice", "layer": "ground", "day": "half", "night": "half", "fit": "near", "wants": "the ice worn into the slope behind the racks"}
+{"record": "v-2/ditch_cart", "piece": "carts_and_sleds", "day": "on_side", "night": "on_side", "fit": "near", "wants": "the cart lying on its side, in the ditch"}
+{"record": "v-2/footing_1", "day": "one", "night": "one", "fit": "near", "wants": "the stone set flat in the ground"}
+{"record": "v-2/footing_2", "day": "one", "night": "one", "fit": "near", "wants": "the stone set flat in the ground"}
+{"record": "v-2/footing_3", "day": "one", "night": "one", "fit": "near", "wants": "the stone set flat in the ground"}
+{"record": "v-2/footing_4", "day": "one", "night": "one", "fit": "near", "wants": "the stone set flat in the ground"}
+{"record": "v-2/edward_cord_floor", "day": "coiled", "night": "coiled", "fit": "best", "wants": null}
+{"record": "v-2/edward_cord_gate", "piece": "cords", "day": "hooked", "night": "hooked", "fit": "near", "wants": "the hook tied into the coil's end"}
+{"record": "v-2/edward_cord_west", "piece": "cords", "day": "sacked", "night": "sacked", "fit": "near", "wants": "the sacking folded round the coil, on its peg"}
+{"record": "v-2/edward_cord_bed", "piece": "pole_cot", "day": "over_coil", "night": "over_coil", "fit": "near", "wants": "the bed raised on the coil, beside lower beds"}
+{"record": "v-2/nest_own_hut", "day": "fresh", "night": "fresh", "fit": "best", "wants": null}
+{"record": "v-2/herd_ewe_lamp", "day": null, "night": "broken_horn", "fit": "near", "wants": "prints round the lamp by day"}
+{"record": "v-2/tahr_far", "day": "very_small", "night": null, "fit": "near", "wants": "a string of several, one behind another"}
+{"record": "v-2/cauk_heap", "day": [{"when": "stage:loose_cauk>=6", "state": "heap"}, {"when": "always", "state": "heap_left"}], "night": [{"when": "stage:loose_cauk>=6", "state": "heap"}, {"when": "always", "state": "heap_left"}], "fit": "best", "wants": null}
+{"record": "v-2/cross_gully", "piece": "maps", "day": "cross_gully", "night": "cross_gully", "fit": "near", "wants": "the map's own roads and scarps under the way"}
+{"record": "v-2/cross_ring", "piece": "maps", "day": "cross_ring", "night": "cross_ring", "fit": "near", "wants": "the map's own roads and scarps under the way"}
+{"record": "v-2/cross_rocks", "piece": "maps", "day": "cross_rocks", "night": "cross_rocks", "fit": "near", "wants": "the map's own roads and scarps under the way"}
+{"record": "v-2/hall_lamp_out", "piece": "leaded_lamp", "day": "pair", "night": "one_out", "fit": "near", "wants": "the hall's own two lamps where they hang"}
+{"record": "v-2/cairn_north", "day": "blanket", "night": "blanket", "fit": "best", "wants": null}
+{"record": "v-2/cairn_stones", "piece": "cut_stones", "day": "against", "night": "against_lit", "fit": "near", "wants": "the stones leaning on the cairn, the light falling from its lamp"}
+{"record": "v-2/home_sled", "piece": "carts_and_sleds", "day": "sled_blanket", "night": "sled_blanket", "fit": "near", "wants": "a blanket that falls over the sides of the sled"}
+{"record": "v-2/home_fire", "piece": "long_fire", "day": "hot_ash", "night": "alight", "fit": "best", "wants": null}
+{"record": "v-2/home_ash", "piece": "long_fire", "layer": "ground", "day": "scorched", "night": "scorched", "fit": "near", "wants": "the ground's own grass burnt off at the edge"}
+{"record": "v-2/smoke_up", "piece": "thin_smoke", "day": "thin_still", "night": "thin_still", "fit": "best", "wants": null}
+{"record": "v-2/last_peg", "piece": "tally_boards", "day": [{"when": "lamp_peg=blank", "state": "pegs"}, {"when": "always", "state": "named"}], "night": [{"when": "lamp_peg=blank", "state": "pegs"}, {"when": "always", "state": "named"}], "fit": "near", "wants": "letters that read as a word"}
+{"record": "v-2/road_low", "piece": "road_lamps", "day": [{"when": "lamps_gone>=12", "state": "twelve_unlit"}, {"when": "lamps_gone>=3", "state": "low_3"}, {"when": "lamps_gone>=2", "state": "low_2"}, {"when": "always", "state": "low_0"}], "night": [{"when": "lamps_gone>=12", "state": "twelve_unlit"}, {"when": "lamps_gone>=3", "state": "low_3"}, {"when": "lamps_gone>=2", "state": "low_2"}, {"when": "always", "state": "low_0"}], "fit": "near", "wants": "lamps with a small flame in the glass"}
+{"record": "v-2/town_low", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the town's own lights drawn at a third of their light"}
+{"record": "v-3/lamp_house_walls", "day": [{"when": "walls_up>=4", "state": "stage_3"}, {"when": "walls_up>=2", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "night": [{"when": "walls_up>=4", "state": "stage_3"}, {"when": "walls_up>=2", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "fit": "best", "wants": null}
+{"record": "v-3/lamp_house", "day": "small_dark", "night": [{"when": "seen:B48", "state": "small_lit"}, {"when": "always", "state": "small_dark"}], "fit": "best", "wants": null}
+{"record": "v-3/great_shell", "day": "ash_hill", "night": null, "fit": "best", "wants": null}
+{"record": "v-3/great_shell_open", "day": "broken", "night": "broken", "fit": "near", "wants": "the near side lit from the window at night"}
+{"record": "v-3/great_shell_piece", "day": "one", "night": "one", "fit": "best", "wants": null}
+{"record": "v-3/small_town_chips", "day": "town", "night": "town", "fit": "best", "wants": null}
+{"record": "v-3/small_house_gate", "day": "stone", "night": "stone", "fit": "best", "wants": null}
+{"record": "v-3/small_house_fire", "day": "stone", "night": "stone", "fit": "near", "wants": "the thread on the stone"}
+{"record": "v-3/small_house_sorrel", "day": "stone", "night": "stone", "fit": "best", "wants": null}
+{"record": "v-3/small_house_ridge", "day": "stone", "night": "stone", "fit": "best", "wants": null}
+{"record": "v-3/small_house_cart", "day": "stone", "night": "stone", "fit": "near", "wants": "the boot with pebbles round the stone"}
+{"record": "v-3/tub_sacking", "day": "sacked", "night": "sacked", "fit": "best", "wants": null}
+{"record": "v-3/lamps_out_far", "foot": [100, 80], "day": "unlit", "night": "unlit", "fit": "near", "wants": "three dark lamps in a line"}
+{"record": "v-3/lamps_out_two", "foot": [100, 80], "day": "unlit", "night": "unlit", "fit": "near", "wants": "two dark lamps in a line"}
+{"record": "v-3/lamps_out_all", "foot": [100, 80], "day": "unlit", "night": "unlit", "fit": "near", "wants": "twelve dark lamps along the road"}
+{"record": "v-3/ounce_tracks", "day": "ounce", "night": "ounce", "fit": "near", "wants": "the tracks going round the foot of the lamps"}
+{"record": "v-3/chalk_goat", "day": "chalk", "night": "chalk", "fit": "best", "wants": null}
+{"record": "v-3/lamp_goat", "day": "whittled", "night": "whittled", "fit": "near", "wants": "the folded label under it, and its shadow on the lamp glass at night"}
+{"record": "v-3/board_gap", "day": "pegs", "night": "pegs", "fit": "near", "wants": "one clear gap in the row of pegs"}
+{"record": "v-4/olivers_tub", "day": [{"when": "seen:tub_holds", "state": "wide"}, {"when": "always", "state": "leaking"}], "night": [{"when": "seen:tub_holds", "state": "wide"}, {"when": "always", "state": "leaking"}], "fit": "best", "wants": null}
+{"record": "v-4/sorrels_coat", "day": null, "night": "small_coat", "fit": "best", "wants": null}
+{"record": "v-4/shell_way_in", "day": [{"when": "trips_home>=3", "state": "way_in_3"}, {"when": "trips_home>=2", "state": "way_in_2"}, {"when": "always", "state": "way_in_1"}], "night": [{"when": "trips_home>=3", "state": "way_in_3"}, {"when": "trips_home>=2", "state": "way_in_2"}, {"when": "always", "state": "way_in_1"}], "fit": "near", "wants": "a light in the way in at night while trip_out"}
+{"record": "v-4/house_window", "day": null, "night": "night", "fit": "best", "wants": null}
+{"record": "v-4/sheets_table", "day": "drying", "night": "drying", "fit": "near", "wants": "a spoon on every corner, one more sheet each day, and a lamp at night"}
+{"record": "v-4/names_open", "day": "book", "night": "book", "fit": "near", "wants": "the open sheet beside the book with two halves of a seal"}
+{"record": "v-4/wax_sheet_shut", "day": "sealed", "night": "sealed", "fit": "best", "wants": null}
+{"record": "v-4/unpaid_at_house", "day": null, "night": "walk_1", "fit": "near", "wants": "the tracks going round and round by day"}
+{"record": "v-4/lamps_shuttered", "day": "shuttered", "night": "shuttered", "fit": "near", "wants": "lines of light round the shutters and small flames outside at night"}
+{"record": "v-4/lamps_cinder", "day": "shut_in", "night": "shut_in", "fit": "near", "wants": "a brighter flame at night"}
+{"record": "v-4/shell_parcel", "day": "parcel", "night": "parcel", "fit": "best", "wants": null}
+{"record": "v-5/hearth_string", "day": "strung", "night": "strung", "fit": "near", "wants": "the pegs in the ground"}
+{"record": "v-5/hearth_stone_heap", "day": "small_heap", "night": "small_heap", "fit": "near", "wants": "a heap that grows with the loads waiting"}
+{"record": "v-5/old_clay_hearth", "day": "heap", "night": "heap", "fit": "near", "wants": "the old stones in a pile, and where they went after clay_way"}
+{"record": "v-5/door_hearth", "piece": "clay_hearth", "foot": null, "burns": [{"state": "stage_3", "flames": "flames_3"}], "day": "stage_3", "night": "stage_3", "fit": "best", "wants": null}
+{"record": "v-5/door_hearth_cold", "piece": "clay_hearth", "foot": null, "day": "cold_3", "night": "cold_3", "fit": "best", "wants": null}
+{"record": "v-5/hearth_wall", "day": [{"when": "stage:hearth>=15", "state": "stage_5"}, {"when": "stage:hearth>=12", "state": "stage_4"}, {"when": "stage:hearth>=8", "state": "stage_3"}, {"when": "stage:hearth>=4", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "night": [{"when": "stage:hearth>=15", "state": "stage_5"}, {"when": "stage:hearth>=12", "state": "stage_4"}, {"when": "stage:hearth>=8", "state": "stage_3"}, {"when": "stage:hearth>=4", "state": "stage_2"}, {"when": "always", "state": "stage_1"}], "fit": "best", "wants": null}
+{"record": "v-5/hearth_ladders", "day": [{"when": "stage:hearth>=12", "state": "long"}, {"when": "always", "state": "ladder"}], "night": [{"when": "stage:hearth>=12", "state": "long"}, {"when": "always", "state": "ladder"}], "fit": "best", "wants": null}
+{"record": "v-5/shut_places", "piece": null, "day": null, "night": null, "fit": "none", "wants": "each shut place on the map, with no smoke and no lamp"}
+{"record": "v-5/carts_night", "day": "whole", "night": "whole", "fit": "near", "wants": "as many carts as carts_in, with lamps on them at night"}
+{"record": "v-5/wheel_marks", "day": "wheels", "night": "wheels", "fit": "near", "wants": "a pair of marks for each cart, up to the trench"}
+{"record": "v-5/hen_course", "piece": "hens", "day": "on_straw", "night": "on_straw", "fit": "near", "wants": "the hen asleep at night"}
+{"record": "v-5/hen_box", "day": "box_hen", "night": "box_hen", "fit": "near", "wants": "the hen asleep"}
+{"record": "v-5/crock_cellar", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "the lid a little up, and cord round it when crock_way=keep"}
+{"record": "v-5/crock_roof", "day": "lid", "night": "lid", "fit": "best", "wants": null}
+{"record": "v-5/watson_pail", "day": "pail", "night": "pail", "fit": "best", "wants": null}
+{"record": "v-5/fiddle_wall", "day": "no_strings", "night": "no_strings", "fit": "best", "wants": null}
+{"record": "v-5/rim_line", "day": "line_alive", "night": "line_alive", "fit": "near", "wants": "a line closed round the places that are inside"}
+{"record": "v-5/way_in_gap", "day": "open", "night": "open", "fit": "best", "wants": null}
+{"record": "v-5/roll_string", "day": "sheets", "night": "sheets", "fit": "near", "wants": "the pages hung on a string"}
+{"record": "v-5/stand_board_prop", "day": "tally", "night": "tally", "fit": "near", "wants": "three places chalked and the names that are up"}
+{"record": "v-5/last_course_stack", "day": "small_heap", "night": "small_heap", "fit": "near", "wants": "a rope over the stack"}
+{"record": "v-5/hearth_smoke", "day": "thin", "night": "thin", "fit": "near", "wants": "a thinner thread at night"}
+{"record": "v-5/hearth_washing", "day": "washing", "night": "washing", "fit": "near", "wants": "two loaves on the ledge"}
+{"record": "v-5/hen_back", "piece": "hens", "day": "on_straw", "night": "on_straw", "fit": "near", "wants": "the hen asleep at night"}
+{"record": "v-5/road_lamps_out", "piece": null, "day": null, "night": null, "fit": "none", "wants": "somebody holding a hand lamp beside each named road"}
+{"record": "v-6/lamp_board_night", "day": "threads", "night": "threads", "fit": "near", "wants": "a lamp of its own beside the board at night"}
+{"record": "v-6/lamp_board_after", "piece": "tally_boards", "day": "turned", "night": "turned", "fit": "near", "wants": "pegs that read as turned face out"}
+{"record": "v-6/hearth_fire_half", "day": "half", "night": "half", "fit": "near", "wants": "the light reaching halfway across the yard at night"}
+{"record": "v-6/hearth_fire", "day": "alight", "night": "alight", "fit": "near", "wants": "light on every wall at night"}
+{"record": "v-6/lamps_half", "piece": "road_lamps", "day": "low_3", "night": "low_3", "fit": "near", "wants": "a line as long as the light has got"}
+{"record": "v-6/lamps_up", "piece": "road_lamps", "day": "twelve", "night": "twelve", "fit": "near", "wants": "the lamps lit one after another the first time"}
+{"record": "v-6/dunes_water", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
+{"record": "v-6/dunes_near", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
+{"record": "v-6/dunes_far", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
+{"record": "v-6/dunes_bend", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
+{"record": "v-6/dunes_shut", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
+{"record": "v-6/dunes_short", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
+{"record": "v-6/dunes_house", "day": "horizon", "night": "horizon_night", "fit": "best", "wants": null}
+{"record": "v-6/dune_post", "day": "road", "night": "road_night", "fit": "near", "wants": "one set of footprints down the dune on dune_by=post"}
+{"record": "v-6/dune_camp", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "v-6/dune_watch", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
+{"record": "v-6/clean_sky", "day": null, "night": "stars", "fit": "near", "wants": "a pale day sky, and only a few stars at first"}
+{"record": "v-6/still_roofs", "piece": null, "day": null, "night": null, "fit": "none", "wants": "yesterday's ash lying on each roof, or under the eaves of a steep one"}
+{"record": "v-6/crock_out", "day": "crock", "night": "crock", "fit": "near", "wants": "the cloth off, and lower at night"}
+{"record": "v-6/roll_table", "piece": "leaded_lamp", "day": "table_roll", "night": "table_roll_lamp", "fit": "best", "wants": null}
+{"record": "v-6/seal_back", "day": "seal", "night": "seal", "fit": "best", "wants": null}
+{"record": "v-6/lamp_board_easy", "piece": "tally_boards", "day": "pegs", "night": "pegs_lamp", "fit": "near", "wants": "pegs turned up one by one as their lamps answer"}
+{"record": "v-6/night_map", "day": "road", "night": "road", "fit": "near", "wants": "the lamp where a road has stopped marked"}

@@ -1,0 +1,3338 @@
+{
+ "kind": "refused",
+ "why": "stale",
+ "blocked": null,
+ "cannot_go": [],
+ "view": {
+  "at": 17280000,
+  "actions": 312,
+  "town": "Lower Example",
+  "goal": {
+   "text": "Paint the mill door before the rain comes.",
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
+   "tallies": [
+    {
+     "have": 1,
+     "of": 3
+    }
+   ]
+  },
+  "season": {
+   "season_id": "dry",
+   "name": "The dry weeks",
+   "effects": [
+    "Paint dries in half the time."
+   ],
+   "next": null,
+   "next_id": null,
+   "days_left": null
+  },
+  "home": [],
+  "scene": null,
+  "end": null,
+  "ended": [],
+  "top_line": null,
+  "stood": [],
+  "talk": [],
+  "notes": [],
+  "questions": [
+   {
+    "question": "q1",
+    "asks": [
+     {
+      "id": "p00",
+      "name": "Orla Attercliffe"
+     }
+    ],
+    "place": "town",
+    "paragraphs": [
+     "What colour?"
+    ],
+    "answers": [
+     {
+      "answer": "a1",
+      "button": "Red",
+      "sections": [
+       {
+        "heading": null,
+        "text": "Two coats."
+       }
+      ],
+      "cost": [
+       {
+        "store": "s00",
+        "name": "buttons",
+        "one": "button",
+        "need_units": 14400000,
+        "have_units": 10656000,
+        "laid_units": 0
+       }
+      ],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": {
+       "reason": null,
+       "unmet": [],
+       "halves": [],
+       "short": [
+        {
+         "store": "s00",
+         "name": "buttons",
+         "one": "button",
+         "units": 3744000
+        }
+       ],
+       "waits_for": [],
+       "unfelt": null
+      },
+      "stands": false,
+      "picks_job": false,
+      "hours_next": false
+     },
+     {
+      "answer": "a2",
+      "button": "Green",
+      "sections": [
+       {
+        "heading": null,
+        "text": "As it was."
+       }
+      ],
+      "cost": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "one": null,
+        "need_units": 57600000,
+        "have_units": 32400000,
+        "laid_units": 0
+       }
+      ],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": {
+       "reason": null,
+       "unmet": [],
+       "halves": [],
+       "short": [
+        {
+         "store": "s01",
+         "name": "red paint",
+         "one": null,
+         "units": 25200000
+        }
+       ],
+       "waits_for": [],
+       "unfelt": null
+      },
+      "stands": false,
+      "picks_job": false,
+      "hours_next": false
+     },
+     {
+      "answer": "a3",
+      "button": "Ask at the quay",
+      "sections": [
+       {
+        "heading": null,
+        "text": "They have a man for it."
+       }
+      ],
+      "cost": [],
+      "cost_work": 21600,
+      "work_name": "hours of work",
+      "work_one": "hour of work",
+      "blocked": {
+       "reason": "Not while the ladder's at the quay.",
+       "unmet": [],
+       "halves": [],
+       "short": [],
+       "waits_for": [],
+       "unfelt": null
+      },
+      "stands": false,
+      "picks_job": false,
+      "hours_next": false
+     }
+    ],
+    "told": "Somebody will remember what you say.",
+    "asked_days": 3,
+    "new": false,
+    "again": false,
+    "holds": null,
+    "soon": false,
+    "links": []
+   },
+   {
+    "question": "q2",
+    "asks": [
+     {
+      "id": "p01",
+      "name": "Bertrand Attercliffe"
+     }
+    ],
+    "place": "town",
+    "paragraphs": [
+     "What colour, then?",
+     "The kettle has been on since before anybody was up, and the painter is still explaining why the green door has to be red. He says a green door looks shut even when it's open. She says it looked open enough to him on Tuesday, when he walked through it with both hands full of her best biscuits and said nothing about the paint at all. Somebody at the back asks whether there are any biscuits left. There aren't, and nobody will say who had the last one, though two people look at the floor."
+    ],
+    "answers": [
+     {
+      "answer": "a4",
+      "button": "Plan 4",
+      "sections": [
+       {
+        "heading": "Who holds the brush",
+        "text": "You do."
+       },
+       {
+        "heading": "What it costs you",
+        "text": "The kettle has been on since before anybody was up, and the painter is still explaining why the green door has to be red. He says a green door looks shut even when it's open. She says it looked open enough to him on Tuesday, when he walked through it with both hands full of her best biscuits and said nothing about the paint at all. Somebody at the back asks whether there are any biscuits left. There aren't, and nobody will say who had the last one, though two people look at the floor."
+       },
+       {
+        "heading": "What it costs the town",
+        "text": "The kettle, most mornings."
+       }
+      ],
+      "cost": [],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": null,
+      "stands": false,
+      "picks_job": false,
+      "hours_next": false
+     },
+     {
+      "answer": "a5",
+      "button": "Plan 5",
+      "sections": [
+       {
+        "heading": "Who holds the brush",
+        "text": "You do."
+       },
+       {
+        "heading": "What it costs you",
+        "text": "The kettle has been on since before anybody was up, and the painter is still explaining why the green door has to be red. He says a green door looks shut even when it's open. She says it looked open enough to him on Tuesday, when he walked through it with both hands full of her best biscuits and said nothing about the paint at all. Somebody at the back asks whether there are any biscuits left. There aren't, and nobody will say who had the last one, though two people look at the floor."
+       },
+       {
+        "heading": "What it costs the town",
+        "text": "The kettle, most mornings."
+       }
+      ],
+      "cost": [],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": null,
+      "stands": false,
+      "picks_job": false,
+      "hours_next": false
+     },
+     {
+      "answer": "a6",
+      "button": "Plan 6",
+      "sections": [
+       {
+        "heading": "Who holds the brush",
+        "text": "You do."
+       },
+       {
+        "heading": "What it costs you",
+        "text": "The kettle has been on since before anybody was up, and the painter is still explaining why the green door has to be red. He says a green door looks shut even when it's open. She says it looked open enough to him on Tuesday, when he walked through it with both hands full of her best biscuits and said nothing about the paint at all. Somebody at the back asks whether there are any biscuits left. There aren't, and nobody will say who had the last one, though two people look at the floor."
+       },
+       {
+        "heading": "What it costs the town",
+        "text": "The kettle, most mornings."
+       }
+      ],
+      "cost": [],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": null,
+      "stands": false,
+      "picks_job": false,
+      "hours_next": false
+     }
+    ],
+    "told": "Somebody will remember what you say.",
+    "asked_days": 2,
+    "new": false,
+    "again": false,
+    "holds": "The mill can't open until this is settled.",
+    "soon": false,
+    "links": [
+     {
+      "to": "place",
+      "id": "l1",
+      "words": "the mill"
+     }
+    ]
+   },
+   {
+    "question": "q3",
+    "asks": [
+     {
+      "id": "p02",
+      "name": "Sunniva Attercliffe"
+     }
+    ],
+    "place": "town",
+    "paragraphs": [
+     "What colour, then?",
+     "The kettle has been on since before anybody was up, and the painter is still explaining why the green door has to be red. He says a green door looks shut even when it's open. She says it looked open enough to him on Tuesday, when he walked through it with both hands full of her best biscuits and said nothing about the paint at all. Somebody at the back asks whether there are any biscuits left. There aren't, and nobody will say who had the last one, though two people look at the floor."
+    ],
+    "answers": [
+     {
+      "answer": "a7",
+      "button": "Yes",
+      "sections": [
+       {
+        "heading": null,
+        "text": "She can have the biscuits."
+       }
+      ],
+      "cost": [],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": null,
+      "stands": true,
+      "picks_job": false,
+      "hours_next": false
+     },
+     {
+      "answer": "a8",
+      "button": "No",
+      "sections": [
+       {
+        "heading": null,
+        "text": "They're for the painters."
+       }
+      ],
+      "cost": [],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": null,
+      "stands": false,
+      "picks_job": false,
+      "hours_next": false
+     }
+    ],
+    "told": "Somebody will remember what you say.",
+    "asked_days": 1,
+    "new": true,
+    "again": true,
+    "holds": null,
+    "soon": false,
+    "links": [
+     {
+      "to": "place",
+      "id": "l1",
+      "words": "the mill"
+     }
+    ]
+   }
+  ],
+  "changeable": [
+   {
+    "question": "q4",
+    "place": "l1",
+    "beside": {
+     "to": "place",
+     "id": "l1"
+    },
+    "asks": [],
+    "paragraphs": [
+     "Who keeps the key to the paint shed?"
+    ],
+    "answers": [
+     {
+      "answer": "a9",
+      "button": "Orla",
+      "sections": [
+       {
+        "heading": null,
+        "text": "She has it now."
+       }
+      ],
+      "cost": [],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": null,
+      "stands": true,
+      "picks_job": false,
+      "hours_next": false
+     },
+     {
+      "answer": "a10",
+      "button": "Nobody",
+      "sections": [
+       {
+        "heading": null,
+        "text": "Leave it on the hook."
+       }
+      ],
+      "cost": [
+       {
+        "store": "s00",
+        "name": "buttons",
+        "one": "button",
+        "need_units": 7200000,
+        "have_units": 144000000,
+        "laid_units": 0
+       }
+      ],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": null,
+      "stands": false,
+      "picks_job": false,
+      "hours_next": false
+     }
+    ],
+    "told": "She'll notice.",
+    "row_line": "The paint shed key",
+    "in_full": [
+     "Who keeps the key to the paint shed?"
+    ]
+   },
+   {
+    "question": "q4",
+    "place": "l1",
+    "beside": {
+     "to": "person",
+     "id": "p00"
+    },
+    "asks": [],
+    "paragraphs": [
+     "Who keeps the key to the paint shed?"
+    ],
+    "answers": [
+     {
+      "answer": "a9",
+      "button": "Orla",
+      "sections": [
+       {
+        "heading": null,
+        "text": "She has it now."
+       }
+      ],
+      "cost": [],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": null,
+      "stands": true,
+      "picks_job": false,
+      "hours_next": false
+     },
+     {
+      "answer": "a10",
+      "button": "Nobody",
+      "sections": [
+       {
+        "heading": null,
+        "text": "Leave it on the hook."
+       }
+      ],
+      "cost": [
+       {
+        "store": "s00",
+        "name": "buttons",
+        "one": "button",
+        "need_units": 7200000,
+        "have_units": 144000000,
+        "laid_units": 0
+       }
+      ],
+      "cost_work": 0,
+      "work_name": null,
+      "work_one": null,
+      "blocked": null,
+      "stands": false,
+      "picks_job": false,
+      "hours_next": false
+     }
+    ],
+    "told": "She'll notice.",
+    "row_line": "The paint shed key",
+    "in_full": [
+     "Who keeps the key to the paint shed?"
+    ]
+   }
+  ],
+  "cards": [
+   {
+    "card": "c00",
+    "name": "Repaint the green door (1)",
+    "paragraphs": [
+     "Two coats, and a day to dry between them."
+    ],
+    "upside": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "group": "could_start",
+    "changes": [],
+    "matters": "price",
+    "stage": 1,
+    "stages": [
+     {
+      "stage": 1,
+      "done": false,
+      "takes": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "one": null,
+        "units": 21600000
+       }
+      ],
+      "waits": []
+     }
+    ],
+    "price": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "one": null,
+      "need_units": 21600000,
+      "have_units": 32400000,
+      "laid_units": 0
+     }
+    ],
+    "price_if_tapped": null,
+    "ready_at": null,
+    "back_at": null,
+    "out": [],
+    "least": 0,
+    "most": 0,
+    "if_empty": null,
+    "usual": [],
+    "settings": [],
+    "count": null,
+    "links": [],
+    "work": 21600,
+    "unfilled": null,
+    "needs_home": false,
+    "all_day": false,
+    "nobody_on": false,
+    "no_room": false,
+    "laid_for": null,
+    "share_ask": false,
+    "tap_takes": null,
+    "rest_takes": null,
+    "steps": null,
+    "step_ends_at": null,
+    "one_tap": null,
+    "blocked": null,
+    "unmet_need": null,
+    "unmet_link": null,
+    "unmet_halves": null,
+    "cannot_go": [],
+    "hurts": [],
+    "goes_at": null,
+    "press": null,
+    "mixable": true,
+    "crews_job": false,
+    "theirs": null,
+    "in_next": 0,
+    "queue_as": null,
+    "cuts_in": false,
+    "glows": false,
+    "in_sight": false,
+    "may_queue": false,
+    "opens_at": null,
+    "times": null,
+    "progress": null,
+    "work_a_day": null,
+    "gives": [
+     {
+      "id": "s00",
+      "name": "buttons"
+     }
+    ],
+    "makes": [],
+    "makes_whole": [],
+    "hour": null,
+    "fill": null,
+    "round_hour": null
+   },
+   {
+    "card": "c01",
+    "name": "Repaint the north shed (2)",
+    "paragraphs": [
+     "Two coats, and a day to dry between them."
+    ],
+    "upside": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "group": "could_start",
+    "changes": [],
+    "matters": "price",
+    "stage": 1,
+    "stages": [
+     {
+      "stage": 1,
+      "done": false,
+      "takes": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "one": null,
+        "units": 21600000
+       }
+      ],
+      "waits": []
+     }
+    ],
+    "price": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "one": null,
+      "need_units": 21600000,
+      "have_units": 32400000,
+      "laid_units": 0
+     }
+    ],
+    "price_if_tapped": null,
+    "ready_at": null,
+    "back_at": null,
+    "out": [],
+    "least": 0,
+    "most": 0,
+    "if_empty": null,
+    "usual": [],
+    "settings": [],
+    "count": null,
+    "links": [],
+    "work": 21600,
+    "unfilled": null,
+    "needs_home": false,
+    "all_day": false,
+    "nobody_on": false,
+    "no_room": false,
+    "laid_for": null,
+    "share_ask": false,
+    "tap_takes": null,
+    "rest_takes": null,
+    "steps": null,
+    "step_ends_at": null,
+    "one_tap": null,
+    "blocked": null,
+    "unmet_need": null,
+    "unmet_link": null,
+    "unmet_halves": null,
+    "cannot_go": [],
+    "hurts": [],
+    "goes_at": null,
+    "press": null,
+    "mixable": true,
+    "crews_job": false,
+    "theirs": null,
+    "in_next": 0,
+    "queue_as": null,
+    "cuts_in": false,
+    "glows": false,
+    "in_sight": false,
+    "may_queue": false,
+    "opens_at": null,
+    "times": null,
+    "progress": null,
+    "work_a_day": null,
+    "gives": [
+     {
+      "id": "s01",
+      "name": "red paint"
+     }
+    ],
+    "makes": [],
+    "makes_whole": [],
+    "hour": null,
+    "fill": null,
+    "round_hour": null
+   },
+   {
+    "card": "c02",
+    "name": "Repaint the long fence behind the bakery (3)",
+    "paragraphs": [
+     "Two coats, and a day to dry between them."
+    ],
+    "upside": null,
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "group": "could_start",
+    "changes": [],
+    "matters": "price",
+    "stage": 1,
+    "stages": [
+     {
+      "stage": 1,
+      "done": false,
+      "takes": [
+       {
+        "store": "s01",
+        "name": "red paint",
+        "one": null,
+        "units": 21600000
+       }
+      ],
+      "waits": []
+     }
+    ],
+    "price": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "one": null,
+      "need_units": 21600000,
+      "have_units": 32400000,
+      "laid_units": 0
+     }
+    ],
+    "price_if_tapped": null,
+    "ready_at": null,
+    "back_at": null,
+    "out": [],
+    "least": 0,
+    "most": 0,
+    "if_empty": null,
+    "usual": [],
+    "settings": [],
+    "count": null,
+    "links": [],
+    "work": 21600,
+    "unfilled": null,
+    "needs_home": false,
+    "all_day": false,
+    "nobody_on": false,
+    "no_room": false,
+    "laid_for": null,
+    "share_ask": false,
+    "tap_takes": null,
+    "rest_takes": null,
+    "steps": null,
+    "step_ends_at": null,
+    "one_tap": null,
+    "blocked": null,
+    "unmet_need": null,
+    "unmet_link": null,
+    "unmet_halves": null,
+    "cannot_go": [],
+    "hurts": [],
+    "goes_at": null,
+    "press": null,
+    "mixable": true,
+    "crews_job": false,
+    "theirs": null,
+    "in_next": 0,
+    "queue_as": null,
+    "cuts_in": false,
+    "glows": false,
+    "in_sight": false,
+    "may_queue": false,
+    "opens_at": null,
+    "times": null,
+    "progress": null,
+    "work_a_day": null,
+    "gives": [
+     {
+      "id": "s02",
+      "name": "tin kettles"
+     }
+    ],
+    "makes": [],
+    "makes_whole": [],
+    "hour": null,
+    "fill": null,
+    "round_hour": null
+   }
+  ],
+  "others_jobs": [],
+  "stores": [
+   {
+    "store": "s00",
+    "name": "buttons",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 144000000,
+     "rate": 1250,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17740800,
+    "empties_at": null,
+    "rate_until": null,
+    "sources": [
+     {
+      "source": "c00",
+      "name": "Sorting, row 1",
+      "rate": 1250
+     }
+    ],
+    "carted": 0,
+    "wants": [],
+    "made_by": [
+     "c00"
+    ],
+    "split": [],
+    "held_by": [],
+    "rated": true,
+    "rounded_up": false,
+    "find": false,
+    "drains": [],
+    "wolves": null
+   },
+   {
+    "store": "s01",
+    "name": "red paint",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 147600000,
+     "rate": 600,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 18234000,
+    "empties_at": null,
+    "rate_until": null,
+    "sources": [
+     {
+      "source": "c01",
+      "name": "Sorting, row 2",
+      "rate": 1350
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -750
+     }
+    ],
+    "carted": 0,
+    "wants": [],
+    "made_by": [
+     "c01"
+    ],
+    "split": [],
+    "held_by": [],
+    "rated": true,
+    "rounded_up": false,
+    "find": false,
+    "drains": [],
+    "wolves": null
+   },
+   {
+    "store": "s02",
+    "name": "tin kettles",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 151200000,
+     "rate": -50,
+     "limit": 0
+    },
+    "cap": 720000000,
+    "fills_at": null,
+    "empties_at": 20304000,
+    "rate_until": null,
+    "sources": [
+     {
+      "source": "c02",
+      "name": "Sorting, row 3",
+      "rate": 1450
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -1500
+     }
+    ],
+    "carted": 0,
+    "wants": [],
+    "made_by": [
+     "c02"
+    ],
+    "split": [],
+    "held_by": [],
+    "rated": true,
+    "rounded_up": false,
+    "find": false,
+    "drains": [],
+    "wolves": null
+   },
+   {
+    "store": "s03",
+    "name": "sheets of hand-pressed blotting paper",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 154800000,
+     "rate": 1550,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17644645,
+    "empties_at": null,
+    "rate_until": null,
+    "sources": [
+     {
+      "source": "c03",
+      "name": "Sorting, row 4",
+      "rate": 1550
+     }
+    ],
+    "carted": 0,
+    "wants": [],
+    "made_by": [
+     "c03"
+    ],
+    "split": [],
+    "held_by": [],
+    "rated": true,
+    "rounded_up": false,
+    "find": false,
+    "drains": [],
+    "wolves": null
+   },
+   {
+    "store": "s04",
+    "name": "marbles",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 158400000,
+     "rate": 900,
+     "limit": 158400000
+    },
+    "cap": 158400000,
+    "fills_at": null,
+    "empties_at": null,
+    "rate_until": null,
+    "sources": [
+     {
+      "source": "c04",
+      "name": "Sorting, row 5",
+      "rate": 1650
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -750
+     }
+    ],
+    "carted": 0,
+    "wants": [],
+    "made_by": [
+     "c04"
+    ],
+    "split": [],
+    "held_by": [],
+    "rated": true,
+    "rounded_up": false,
+    "find": false,
+    "drains": [],
+    "wolves": null
+   },
+   {
+    "store": "s05",
+    "name": "rope",
+    "at_place": null,
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 162000000,
+     "rate": 250,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 19512000,
+    "empties_at": null,
+    "rate_until": null,
+    "sources": [
+     {
+      "source": "c05",
+      "name": "Sorting, row 6",
+      "rate": 1750
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -1500
+     }
+    ],
+    "carted": 0,
+    "wants": [],
+    "made_by": [
+     "c05"
+    ],
+    "split": [],
+    "held_by": [],
+    "rated": true,
+    "rounded_up": false,
+    "find": false,
+    "drains": [],
+    "wolves": null
+   },
+   {
+    "store": "s06",
+    "name": "candles",
+    "at_place": {
+     "id": "l1",
+     "name": "The mill at Farthing Bottom"
+    },
+    "new": false,
+    "now": {
+     "since": 17280000,
+     "value": 165600000,
+     "rate": 1850,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17579675,
+    "empties_at": null,
+    "rate_until": null,
+    "sources": [
+     {
+      "source": "c06",
+      "name": "Sorting, row 7",
+      "rate": 1850
+     }
+    ],
+    "carted": 0,
+    "wants": [],
+    "made_by": [
+     "c06"
+    ],
+    "split": [
+     {
+      "consumer": "u1",
+      "name": "The front shed",
+      "share": 6000
+     },
+     {
+      "consumer": "u2",
+      "name": "The back shed",
+      "share": 4000
+     }
+    ],
+    "held_by": [],
+    "rated": true,
+    "rounded_up": false,
+    "find": false,
+    "drains": [],
+    "wolves": null
+   },
+   {
+    "store": "s07",
+    "name": "biscuits",
+    "at_place": {
+     "id": "l1",
+     "name": "The mill at Farthing Bottom"
+    },
+    "new": true,
+    "now": {
+     "since": 17280000,
+     "value": 169200000,
+     "rate": 1200,
+     "limit": 720000000
+    },
+    "cap": 720000000,
+    "fills_at": 17739000,
+    "empties_at": null,
+    "rate_until": null,
+    "sources": [
+     {
+      "source": "c07",
+      "name": "Sorting, row 8",
+      "rate": 1950
+     },
+     {
+      "source": "e1",
+      "name": "The damp in the back shed",
+      "rate": -750
+     }
+    ],
+    "carted": 0,
+    "wants": [],
+    "made_by": [
+     "c07"
+    ],
+    "split": [],
+    "held_by": [],
+    "rated": true,
+    "rounded_up": false,
+    "find": false,
+    "drains": [],
+    "wolves": null
+   }
+  ],
+  "skills": [
+   {
+    "skill": "k1",
+    "name": "Painting",
+    "level": 4,
+    "top": 10,
+    "now": {
+     "since": 17280000,
+     "value": 144000000,
+     "rate": 1250,
+     "limit": 720000000
+    },
+    "level_from": 108000000,
+    "level_to": 720000000,
+    "brings": "Level 5: work 10% faster",
+    "raised_by": []
+   }
+  ],
+  "bar": {
+   "claims": [],
+   "hands": null,
+   "idle": 0,
+   "empty": []
+  },
+  "days": [
+   {
+    "owner": "player",
+    "name": "You",
+    "kind": "person",
+    "person_ids": [],
+    "person": null,
+    "active": "m1",
+    "own_mix": null,
+    "running": "m1",
+    "job": null,
+    "job_parts": [],
+    "line_waits": [],
+    "claims": [],
+    "idle": null,
+    "stands_idle": false,
+    "day_off": false,
+    "crew_has": null,
+    "mix_has": null,
+    "job_has": null,
+    "rules": [],
+    "jobs_over": [],
+    "passed": [],
+    "rule_on": null,
+    "holding": [],
+    "background_on": [],
+    "and_waits": [],
+    "full": [],
+    "may_add": []
+   }
+  ],
+  "mixes": [
+   {
+    "mix": "m1",
+    "name": "Weekdays, with the long fence",
+    "parts": [
+     {
+      "kind": "card",
+      "card": "c00",
+      "share": 3333,
+      "name": "Repaint the green door (1)",
+      "finished": false
+     },
+     {
+      "kind": "card",
+      "card": "c01",
+      "share": 3333,
+      "name": "Repaint the north shed (2)",
+      "finished": false
+     },
+     {
+      "kind": "card",
+      "card": "c02",
+      "share": 3333,
+      "name": "Repaint the long fence behind the bakery (3)",
+      "finished": false
+     }
+    ],
+    "retired": null
+   }
+  ],
+  "spare_mixes": [],
+  "queued": [],
+  "queued_on": null,
+  "queued_can": false,
+  "orders": [],
+  "party_order": null,
+  "bill": null,
+  "roads": [],
+  "camp": null,
+  "coming": null,
+  "felt": [],
+  "rule_needs": [],
+  "needs": [],
+  "picture": {
+   "drawing": "town",
+   "shows": "A yard with three sheds and a painted door",
+   "width": 960,
+   "height": 832,
+   "light": "day",
+   "pieces": [
+    {
+     "piece": "shed_0",
+     "state": "whole",
+     "x": 90,
+     "y": 300,
+     "layer": "standing",
+     "loop": null
+    },
+    {
+     "piece": "shed_1",
+     "state": "whole",
+     "x": 300,
+     "y": 360,
+     "layer": "standing",
+     "loop": null
+    },
+    {
+     "piece": "shed_2",
+     "state": "whole",
+     "x": 510,
+     "y": 420,
+     "layer": "standing",
+     "loop": null
+    },
+    {
+     "piece": "shed_3",
+     "state": "whole",
+     "x": 720,
+     "y": 480,
+     "layer": "standing",
+     "loop": {
+      "frames": 8,
+      "ms": 160
+     }
+    }
+   ],
+   "figures": [
+    {
+     "person": "p00",
+     "name": "Orla Attercliffe",
+     "sprite": "sprite_p00",
+     "pose": "standing",
+     "x": 100,
+     "y": 340,
+     "face": "face_p00"
+    },
+    {
+     "person": "p01",
+     "name": "Bertrand Attercliffe",
+     "sprite": "sprite_p01",
+     "pose": "standing",
+     "x": 122,
+     "y": 340,
+     "face": "face_p01"
+    },
+    {
+     "person": "p02",
+     "name": "Sunniva Attercliffe",
+     "sprite": "sprite_p02",
+     "pose": "standing",
+     "x": 144,
+     "y": 340,
+     "face": "face_p02"
+    },
+    {
+     "person": "p03",
+     "name": "Pim Attercliffe",
+     "sprite": "sprite_p03",
+     "pose": "standing",
+     "x": 166,
+     "y": 340,
+     "face": "face_p03"
+    },
+    {
+     "person": "p04",
+     "name": "Ghislaine Attercliffe",
+     "sprite": "sprite_p04",
+     "pose": "standing",
+     "x": 188,
+     "y": 340,
+     "face": "face_p04"
+    },
+    {
+     "person": "p05",
+     "name": "Tobiah Attercliffe",
+     "sprite": "sprite_p05",
+     "pose": "standing",
+     "x": 210,
+     "y": 340,
+     "face": "face_p05"
+    },
+    {
+     "person": "p06",
+     "name": "Wen Attercliffe",
+     "sprite": "sprite_p06",
+     "pose": "standing",
+     "x": 232,
+     "y": 340,
+     "face": "face_p06"
+    },
+    {
+     "person": "p07",
+     "name": "Maximilienne Attercliffe",
+     "sprite": "sprite_p07",
+     "pose": "standing",
+     "x": 254,
+     "y": 340,
+     "face": "face_p07"
+    }
+   ],
+   "focus": {
+    "x": 320,
+    "y": 360
+   },
+   "ash": [
+    {
+     "x0": 0,
+     "y0": 0,
+     "x1": 960,
+     "y1": 832
+    }
+   ],
+   "ash_amount": 1
+  },
+  "people": [
+   {
+    "person": "p00",
+    "name": "Orla Attercliffe",
+    "face": "face_p00",
+    "in_crew": {
+     "id": "g0",
+     "name": "Painters, table 1"
+    },
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": null,
+    "job_name": null,
+    "kept": null,
+    "card": null,
+    "stands_idle": false,
+    "day_off": false,
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null,
+    "bent": []
+   },
+   {
+    "person": "p01",
+    "name": "Bertrand Attercliffe",
+    "face": "face_p01",
+    "in_crew": {
+     "id": "g1",
+     "name": "Painters, table 2"
+    },
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
+    "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
+    "card": null,
+    "stands_idle": false,
+    "day_off": false,
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null,
+    "bent": []
+   },
+   {
+    "person": "p02",
+    "name": "Sunniva Attercliffe",
+    "face": "face_p02",
+    "in_crew": {
+     "id": "g2",
+     "name": "Painters, table 3"
+    },
+    "at_place": {
+     "id": "l2",
+     "name": "The quay"
+    },
+    "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
+    "kept": "Out at the quay until tomorrow.",
+    "card": null,
+    "stands_idle": false,
+    "day_off": false,
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null,
+    "bent": []
+   },
+   {
+    "person": "p03",
+    "name": "Pim Attercliffe",
+    "face": "face_p03",
+    "in_crew": {
+     "id": "g3",
+     "name": "Painters, table 4"
+    },
+    "at_place": {
+     "id": "town",
+     "name": "Lower Example"
+    },
+    "doing": null,
+    "job_name": null,
+    "kept": null,
+    "card": null,
+    "stands_idle": false,
+    "day_off": false,
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null,
+    "bent": []
+   }
+  ],
+  "down": [],
+  "places": [
+   {
+    "place": "town",
+    "name": "Lower Example",
+    "new": false,
+    "picture": {
+     "drawing": "town",
+     "shows": "A yard with three sheds and a painted door",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "shed_0",
+       "state": "whole",
+       "x": 90,
+       "y": 300,
+       "layer": "standing",
+       "loop": null
+      },
+      {
+       "piece": "shed_1",
+       "state": "whole",
+       "x": 300,
+       "y": 360,
+       "layer": "standing",
+       "loop": null
+      },
+      {
+       "piece": "shed_2",
+       "state": "whole",
+       "x": 510,
+       "y": 420,
+       "layer": "standing",
+       "loop": null
+      },
+      {
+       "piece": "shed_3",
+       "state": "whole",
+       "x": 720,
+       "y": 480,
+       "layer": "standing",
+       "loop": {
+        "frames": 8,
+        "ms": 160
+       }
+      }
+     ],
+     "figures": [
+      {
+       "person": "p00",
+       "name": "Orla Attercliffe",
+       "sprite": "sprite_p00",
+       "pose": "standing",
+       "x": 100,
+       "y": 340,
+       "face": "face_p00"
+      },
+      {
+       "person": "p01",
+       "name": "Bertrand Attercliffe",
+       "sprite": "sprite_p01",
+       "pose": "standing",
+       "x": 122,
+       "y": 340,
+       "face": "face_p01"
+      },
+      {
+       "person": "p02",
+       "name": "Sunniva Attercliffe",
+       "sprite": "sprite_p02",
+       "pose": "standing",
+       "x": 144,
+       "y": 340,
+       "face": "face_p02"
+      },
+      {
+       "person": "p03",
+       "name": "Pim Attercliffe",
+       "sprite": "sprite_p03",
+       "pose": "standing",
+       "x": 166,
+       "y": 340,
+       "face": "face_p03"
+      },
+      {
+       "person": "p04",
+       "name": "Ghislaine Attercliffe",
+       "sprite": "sprite_p04",
+       "pose": "standing",
+       "x": 188,
+       "y": 340,
+       "face": "face_p04"
+      },
+      {
+       "person": "p05",
+       "name": "Tobiah Attercliffe",
+       "sprite": "sprite_p05",
+       "pose": "standing",
+       "x": 210,
+       "y": 340,
+       "face": "face_p05"
+      },
+      {
+       "person": "p06",
+       "name": "Wen Attercliffe",
+       "sprite": "sprite_p06",
+       "pose": "standing",
+       "x": 232,
+       "y": 340,
+       "face": "face_p06"
+      },
+      {
+       "person": "p07",
+       "name": "Maximilienne Attercliffe",
+       "sprite": "sprite_p07",
+       "pose": "standing",
+       "x": 254,
+       "y": 340,
+       "face": "face_p07"
+      }
+     ],
+     "focus": {
+      "x": 320,
+      "y": 360
+     },
+     "ash": [
+      {
+       "x0": 0,
+       "y0": 0,
+       "x1": 960,
+       "y1": 832
+      }
+     ],
+     "ash_amount": 1
+    },
+    "reached": null,
+    "counts": [],
+    "became": null,
+    "past": []
+   },
+   {
+    "place": "l1",
+    "name": "The mill at Farthing Bottom",
+    "new": false,
+    "picture": {
+     "drawing": "l1",
+     "shows": "A yard with three sheds and a painted door",
+     "width": 960,
+     "height": 832,
+     "light": "day",
+     "pieces": [
+      {
+       "piece": "shed_0",
+       "state": "whole",
+       "x": 90,
+       "y": 300,
+       "layer": "standing",
+       "loop": null
+      },
+      {
+       "piece": "shed_1",
+       "state": "whole",
+       "x": 300,
+       "y": 360,
+       "layer": "standing",
+       "loop": null
+      },
+      {
+       "piece": "shed_2",
+       "state": "whole",
+       "x": 510,
+       "y": 420,
+       "layer": "standing",
+       "loop": null
+      },
+      {
+       "piece": "shed_3",
+       "state": "whole",
+       "x": 720,
+       "y": 480,
+       "layer": "standing",
+       "loop": {
+        "frames": 8,
+        "ms": 160
+       }
+      }
+     ],
+     "figures": [
+      {
+       "person": "p00",
+       "name": "Orla Attercliffe",
+       "sprite": "sprite_p00",
+       "pose": "standing",
+       "x": 100,
+       "y": 340,
+       "face": "face_p00"
+      },
+      {
+       "person": "p01",
+       "name": "Bertrand Attercliffe",
+       "sprite": "sprite_p01",
+       "pose": "standing",
+       "x": 122,
+       "y": 340,
+       "face": "face_p01"
+      },
+      {
+       "person": "p02",
+       "name": "Sunniva Attercliffe",
+       "sprite": "sprite_p02",
+       "pose": "standing",
+       "x": 144,
+       "y": 340,
+       "face": "face_p02"
+      },
+      {
+       "person": "p03",
+       "name": "Pim Attercliffe",
+       "sprite": "sprite_p03",
+       "pose": "standing",
+       "x": 166,
+       "y": 340,
+       "face": "face_p03"
+      },
+      {
+       "person": "p04",
+       "name": "Ghislaine Attercliffe",
+       "sprite": "sprite_p04",
+       "pose": "standing",
+       "x": 188,
+       "y": 340,
+       "face": "face_p04"
+      },
+      {
+       "person": "p05",
+       "name": "Tobiah Attercliffe",
+       "sprite": "sprite_p05",
+       "pose": "standing",
+       "x": 210,
+       "y": 340,
+       "face": "face_p05"
+      },
+      {
+       "person": "p06",
+       "name": "Wen Attercliffe",
+       "sprite": "sprite_p06",
+       "pose": "standing",
+       "x": 232,
+       "y": 340,
+       "face": "face_p06"
+      },
+      {
+       "person": "p07",
+       "name": "Maximilienne Attercliffe",
+       "sprite": "sprite_p07",
+       "pose": "standing",
+       "x": 254,
+       "y": 340,
+       "face": "face_p07"
+      }
+     ],
+     "focus": {
+      "x": 320,
+      "y": 360
+     },
+     "ash": [
+      {
+       "x0": 0,
+       "y0": 0,
+       "x1": 960,
+       "y1": 832
+      }
+     ],
+     "ash_amount": 1
+    },
+    "reached": null,
+    "counts": [],
+    "became": null,
+    "past": []
+   }
+  ],
+  "map": [],
+  "rim_top": [],
+  "rim_under": [],
+  "book": {
+   "revision": "1b27385a2a6c1684",
+   "new_page_ids": [
+    "j3",
+    "j4",
+    "f_p00",
+    "f_p01"
+   ],
+   "person_ids": [
+    "p00",
+    "p01",
+    "p02",
+    "p03"
+   ]
+  },
+  "sounds": [],
+  "presses": [],
+  "screens": [
+   {
+    "screen": "work",
+    "new": false
+   },
+   {
+    "screen": "town",
+    "new": false
+   },
+   {
+    "screen": "rules",
+    "new": false
+   },
+   {
+    "screen": "book",
+    "new": false
+   }
+  ],
+  "opened": null,
+  "away_on": null,
+  "stop_lesson": null,
+  "own_words": [
+   {
+    "word": "next",
+    "text": "Next"
+   },
+   {
+    "word": "show_rest",
+    "text": "Show the rest"
+   },
+   {
+    "word": "scene_close",
+    "text": "Close"
+   },
+   {
+    "word": "struck",
+    "text": "crossed out: {text}"
+   },
+   {
+    "word": "gained",
+    "text": "Into the stores: {n} {item}"
+   },
+   {
+    "word": "spent",
+    "text": "Out of the stores: {n} {item}"
+   },
+   {
+    "word": "telling",
+    "text": "The story"
+   },
+   {
+    "word": "journal",
+    "text": "Your journal"
+   },
+   {
+    "word": "night",
+    "text": "night"
+   },
+   {
+    "word": "morning",
+    "text": "morning"
+   },
+   {
+    "word": "day",
+    "text": "day"
+   },
+   {
+    "word": "dusk",
+    "text": "dusk"
+   },
+   {
+    "word": "heading/waiting",
+    "text": "Waiting on you"
+   },
+   {
+    "word": "asked_by",
+    "text": "{person} asks"
+   },
+   {
+    "word": "answer",
+    "text": "Answer"
+   },
+   {
+    "word": "confirm",
+    "text": "Confirm"
+   },
+   {
+    "word": "back",
+    "text": "Back"
+   },
+   {
+    "word": "change_answer",
+    "text": "Change"
+   },
+   {
+    "word": "can_leave",
+    "text": "If you leave this for more than a day, it's settled without you."
+   },
+   {
+    "word": "can_leave_soon",
+    "text": "Answer before you go, or it's settled without you."
+   },
+   {
+    "word": "have",
+    "text": "You have {n}"
+   },
+   {
+    "word": "short_of",
+    "text": "Not enough {item}: {n} more needed"
+   },
+   {
+    "word": "waiting_empty",
+    "text": "Nobody is waiting on you."
+   },
+   {
+    "word": "changed",
+    "text": "Changed"
+   },
+   {
+    "word": "dismiss",
+    "text": "Dismiss"
+   },
+   {
+    "word": "new_entry",
+    "text": "New"
+   },
+   {
+    "word": "tab_work",
+    "text": "Tasks"
+   },
+   {
+    "word": "tab_stores",
+    "text": "Stores"
+   },
+   {
+    "word": "tab_town",
+    "text": "Town"
+   },
+   {
+    "word": "tab_map",
+    "text": "Map"
+   },
+   {
+    "word": "tab_book",
+    "text": "Book"
+   },
+   {
+    "word": "heading/here",
+    "text": "Who's here"
+   },
+   {
+    "word": "heading/stores_here",
+    "text": "Stores"
+   },
+   {
+    "word": "heading/work_here",
+    "text": "Work here"
+   },
+   {
+    "word": "heading/others_jobs",
+    "text": "Jobs for others"
+   },
+   {
+    "word": "heading/decided_here",
+    "text": "What you've decided"
+   },
+   {
+    "word": "heading/way_there",
+    "text": "The way there"
+   },
+   {
+    "word": "heading/past_here",
+    "text": "What happened here"
+   },
+   {
+    "word": "nobody_here",
+    "text": "Nobody is here."
+   },
+   {
+    "word": "heading/new",
+    "text": "New or changed"
+   },
+   {
+    "word": "heading/under_way",
+    "text": "Under way"
+   },
+   {
+    "word": "heading/projects",
+    "text": "Projects"
+   },
+   {
+    "word": "ready_in",
+    "text": "About {t} left"
+   },
+   {
+    "word": "enough_in",
+    "text": "enough in {d}"
+   },
+   {
+    "word": "goes_in",
+    "text": "Goes again in {t}"
+   },
+   {
+    "word": "out_until",
+    "text": "Back in {t}"
+   },
+   {
+    "word": "waiting_for",
+    "text": "Waiting for {n} more {what}"
+   },
+   {
+    "word": "wait/store",
+    "text": "{store} {n}"
+   },
+   {
+    "word": "wait/have",
+    "text": " · have {have}"
+   },
+   {
+    "word": "stage_of",
+    "text": "Stage {n} of {all}"
+   },
+   {
+    "word": "stage_done",
+    "text": "Built"
+   },
+   {
+    "word": "stage_next",
+    "text": "Next"
+   },
+   {
+    "word": "price_now",
+    "text": "Now {n}"
+   },
+   {
+    "word": "price_after",
+    "text": "Then {n}"
+   },
+   {
+    "word": "amount",
+    "text": "{n} / {cap}"
+   },
+   {
+    "word": "store_full",
+    "text": "Full: {item}"
+   },
+   {
+    "word": "wasted",
+    "text": "{n} {item} an hour wasted"
+   },
+   {
+    "word": "hands_wasted",
+    "text": "There's no room for more {item}, and somebody is still working on it."
+   },
+   {
+    "word": "goal_in",
+    "text": "in {d}"
+   },
+   {
+    "word": "goal_never",
+    "text": "never"
+   },
+   {
+    "word": "goal_beyond",
+    "text": "over {d}"
+   },
+   {
+    "word": "goal_about",
+    "text": "about {d}"
+   },
+   {
+    "word": "work_empty",
+    "text": "Nothing to do here right now."
+   },
+   {
+    "word": "start",
+    "text": "Start"
+   },
+   {
+    "word": "stop",
+    "text": "Stop"
+   },
+   {
+    "word": "hours",
+    "text": "hour of work"
+   },
+   {
+    "word": "many/hours",
+    "text": "hours of work"
+   },
+   {
+    "word": "need_met",
+    "text": "Can go on now"
+   },
+   {
+    "word": "stage_new",
+    "text": "New stage"
+   },
+   {
+    "word": "moved_on",
+    "text": "Something changed before that went through, so nothing was done. Here's how things stand now."
+   },
+   {
+    "word": "ask_gone",
+    "text": "That question isn't open any more."
+   },
+   {
+    "word": "cant_now",
+    "text": "That can't be done now."
+   },
+   {
+    "word": "hands_busy",
+    "text": "Your hands are busy until this bar is full: {card}"
+   },
+   {
+    "word": "hands_left",
+    "text": "{t} left"
+   },
+   {
+    "word": "no_answer",
+    "text": "The game didn't answer. What you did may not have been saved."
+   },
+   {
+    "word": "try_again",
+    "text": "Try again"
+   },
+   {
+    "word": "goes_on_here",
+    "text": "Work that goes on here: {n}"
+   },
+   {
+    "word": "asked_by_many",
+    "text": "{people} ask"
+   },
+   {
+    "word": "heading/who_can_go",
+    "text": "Who can go"
+   },
+   {
+    "word": "send",
+    "text": "Send them"
+   },
+   {
+    "word": "send_one",
+    "text": "Send {person}"
+   },
+   {
+    "word": "go",
+    "text": "Go yourself"
+   },
+   {
+    "word": "least_most",
+    "text": "At least {n}, at most {m}"
+   },
+   {
+    "word": "need_more_people",
+    "text": "{n} more needed"
+   },
+   {
+    "word": "party_full",
+    "text": "No room for more"
+   },
+   {
+    "word": "nobody_going",
+    "text": "Nobody picked yet"
+   },
+   {
+    "word": "if_nobody",
+    "text": "If you send nobody, {people} will go."
+   },
+   {
+    "word": "and_others",
+    "text": "{people} and {n} others"
+   },
+   {
+    "word": "and_others_one",
+    "text": "{people} and 1 other"
+   },
+   {
+    "word": "only_others",
+    "text": "{n} people"
+   },
+   {
+    "word": "only_others_one",
+    "text": "1 person"
+   },
+   {
+    "word": "waits_sent",
+    "text": "Nobody goes unless you send them."
+   },
+   {
+    "word": "odds",
+    "text": "{p}%"
+   },
+   {
+    "word": "odds_unknown",
+    "text": "Nobody knows the chances."
+   },
+   {
+    "word": "odds_none",
+    "text": "can't happen"
+   },
+   {
+    "word": "odds_sure",
+    "text": "certain"
+   },
+   {
+    "word": "party_cold",
+    "text": "These people haven't enough to keep the cold off, so the walk takes a day longer."
+   },
+   {
+    "word": "result",
+    "text": "What happened"
+   },
+   {
+    "word": "hurt",
+    "text": "Hurt, up in {t}"
+   },
+   {
+    "word": "hurt_open",
+    "text": "Hurt"
+   },
+   {
+    "word": "hurt_short",
+    "text": "hurt"
+   },
+   {
+    "word": "full_day",
+    "text": "Can work a full day in {t}"
+   },
+   {
+    "word": "meals",
+    "text": "meal"
+   },
+   {
+    "word": "many/meals",
+    "text": "meals"
+   },
+   {
+    "word": "save",
+    "text": "Save"
+   },
+   {
+    "word": "save_new",
+    "text": "Save as new"
+   },
+   {
+    "word": "copy_use",
+    "text": "Copy and use"
+   },
+   {
+    "word": "copy_use_tip",
+    "text": "Make a copy and use it"
+   },
+   {
+    "word": "add",
+    "text": "Add"
+   },
+   {
+    "word": "undo",
+    "text": "Undo"
+   },
+   {
+    "word": "share_evenly",
+    "text": "Share evenly"
+   },
+   {
+    "word": "less_share",
+    "text": "Less {card}"
+   },
+   {
+    "word": "more_share",
+    "text": "More {card}"
+   },
+   {
+    "word": "type_share",
+    "text": "Share of {card}"
+   },
+   {
+    "word": "draft",
+    "text": "Unsaved changes"
+   },
+   {
+    "word": "idle",
+    "text": "idle"
+   },
+   {
+    "word": "off_short",
+    "text": "day off"
+   },
+   {
+    "word": "now",
+    "text": "now"
+   },
+   {
+    "word": "after",
+    "text": "after"
+   },
+   {
+    "word": "makes",
+    "text": "Cards that make {store}"
+   },
+   {
+    "word": "makes_none",
+    "text": "No card you have makes {store}."
+   },
+   {
+    "word": "your_day",
+    "text": "Your day"
+   },
+   {
+    "word": "day_of",
+    "text": "{person}'s day"
+   },
+   {
+    "word": "day_of_crew",
+    "text": "{crew}: a day's work"
+   },
+   {
+    "word": "claims",
+    "text": "Already spoken for: {n}% of your day"
+   },
+   {
+    "word": "over",
+    "text": "{n}% over. {what} won't get done."
+   },
+   {
+    "word": "free_people",
+    "text": "People free: {n}"
+   },
+   {
+    "word": "jobs_waiting",
+    "text": "Jobs that need somebody: {n}"
+   },
+   {
+    "word": "per_hour",
+    "text": "{n} an hour"
+   },
+   {
+    "word": "fills",
+    "text": "full in {d}"
+   },
+   {
+    "word": "empties",
+    "text": "empty in {d}"
+   },
+   {
+    "word": "steady",
+    "text": "steady"
+   },
+   {
+    "word": "store_empty",
+    "text": "empty"
+   },
+   {
+    "word": "drain_fed",
+    "text": "fed"
+   },
+   {
+    "word": "drain_low",
+    "text": "low"
+   },
+   {
+    "word": "drain_out",
+    "text": "out"
+   },
+   {
+    "word": "drain_eating",
+    "text": "eating"
+   },
+   {
+    "word": "full",
+    "text": "full"
+   },
+   {
+    "word": "laid_by",
+    "text": "Goes into: {card}"
+   },
+   {
+    "word": "retired",
+    "text": "No longer done"
+   },
+   {
+    "word": "retired_heir",
+    "text": "{card} is over, so this mix has stopped. {new} takes its place."
+   },
+   {
+    "word": "ran_out",
+    "text": "Nothing left for: {card}. The rest of your mix has its time."
+   },
+   {
+    "word": "ran_out_all",
+    "text": "Nothing left for: {card}. Your mix has nothing to do now."
+   },
+   {
+    "word": "job_over",
+    "text": "{card} is over, and what it took is back in your stores."
+   },
+   {
+    "word": "away_home",
+    "text": "{where}, home in {t}"
+   },
+   {
+    "word": "picked_next",
+    "text": "It goes to the top of Next, and starts as soon as you have what it takes."
+   },
+   {
+    "word": "picked_hours",
+    "text": "It goes to the top of Next."
+   },
+   {
+    "word": "picked_row",
+    "text": "You said you'd do this, so it stays here until it starts."
+   },
+   {
+    "word": "picked_gone",
+    "text": "Off the list, because it can't be done any more: {card}"
+   },
+   {
+    "word": "stopped_edit",
+    "text": "{card} is over, and {new} takes its place. Your mix {mix} has stopped. Open Edit."
+   },
+   {
+    "word": "stopped_add",
+    "text": "Add {new}, and take {card} out."
+   },
+   {
+    "word": "stopped_save",
+    "text": "Save, and the mix runs again."
+   },
+   {
+    "word": "heading/stores",
+    "text": "Stores"
+   },
+   {
+    "word": "heading/people",
+    "text": "People"
+   },
+   {
+    "word": "more",
+    "text": "Show more"
+   },
+   {
+    "word": "less",
+    "text": "Show less"
+   },
+   {
+    "word": "mix_moved",
+    "text": "This mix was changed somewhere else while you were editing it."
+   },
+   {
+    "word": "keep_mine",
+    "text": "Keep mine"
+   },
+   {
+    "word": "use_saved",
+    "text": "Use the saved one"
+   },
+   {
+    "word": "mix_users",
+    "text": "Also used by {people}"
+   },
+   {
+    "word": "mix_finished",
+    "text": "Finished. Its share goes to the others."
+   },
+   {
+    "word": "mix_finished_idle",
+    "text": "Finished. Its share is idle until you give it to another job."
+   },
+   {
+    "word": "time_rests",
+    "text": "at {h} of work a day"
+   },
+   {
+    "word": "heading/an_hour",
+    "text": "an hour"
+   },
+   {
+    "word": "heading/which_mix",
+    "text": "Mix"
+   },
+   {
+    "word": "heading/name_mix",
+    "text": "Name this mix"
+   },
+   {
+    "word": "delete_mix",
+    "text": "Delete mix"
+   },
+   {
+    "word": "delete_mix_sure",
+    "text": "Delete {mix}? You can't get it back."
+   },
+   {
+    "word": "delete_town_mix",
+    "text": "Delete {mix}? Whoever is on it goes to {to}."
+   },
+   {
+    "word": "heading/who_is_on",
+    "text": "Who's on it"
+   },
+   {
+    "word": "heading/day_now",
+    "text": "Now"
+   },
+   {
+    "word": "new_mix",
+    "text": "New mix"
+   },
+   {
+    "word": "town_mix",
+    "text": "The town"
+   },
+   {
+    "word": "town_open",
+    "text": "Whatever is open, in equal parts"
+   },
+   {
+    "word": "first_mix",
+    "text": "Main"
+   },
+   {
+    "word": "mix_after",
+    "text": "then {mix}"
+   },
+   {
+    "word": "delete_mix_ruled",
+    "text": "A rule runs {mix}. If you delete the mix, the rule goes too."
+   },
+   {
+    "word": "delete_yes",
+    "text": "Delete"
+   },
+   {
+    "word": "delete_no",
+    "text": "Keep it"
+   },
+   {
+    "word": "heading/finished",
+    "text": "Finished while you were away"
+   },
+   {
+    "word": "heading/still_waiting",
+    "text": "Waiting for you"
+   },
+   {
+    "word": "heading/lost",
+    "text": "Lost while you were away"
+   },
+   {
+    "word": "heading/book",
+    "text": "Book"
+   },
+   {
+    "word": "heading/happened",
+    "text": "Chronicle"
+   },
+   {
+    "word": "heading/done_cards",
+    "text": "Done"
+   },
+   {
+    "word": "heading/done_finished",
+    "text": "Finished"
+   },
+   {
+    "word": "heading/long_work",
+    "text": "The town's long work"
+   },
+   {
+    "word": "heading/talked",
+    "text": "Days you talked"
+   },
+   {
+    "word": "heading/notes",
+    "text": "Notes"
+   },
+   {
+    "word": "notes_empty",
+    "text": "No notes yet."
+   },
+   {
+    "word": "journal_empty",
+    "text": "You haven't written anything yet."
+   },
+   {
+    "word": "people_empty",
+    "text": "You haven't met anybody yet."
+   },
+   {
+    "word": "happened_empty",
+    "text": "Nothing has happened yet."
+   },
+   {
+    "word": "book_next_new",
+    "text": "Next new"
+   },
+   {
+    "word": "book_days",
+    "text": "Days"
+   },
+   {
+    "word": "heading/asked",
+    "text": "Asked"
+   },
+   {
+    "word": "day_all",
+    "text": "All of day {n}"
+   },
+   {
+    "word": "heading/journal_pages",
+    "text": "Journal"
+   },
+   {
+    "word": "heading/waiting_part",
+    "text": "Waiting"
+   },
+   {
+    "word": "heading/next_raid",
+    "text": "The next raid"
+   },
+   {
+    "word": "raid_where",
+    "text": "It would go for {place}."
+   },
+   {
+    "word": "raid_takes",
+    "text": "It would take {n} {item}."
+   },
+   {
+    "word": "raid_guard",
+    "text": "Guarded by {who}"
+   },
+   {
+    "word": "raid_unguarded",
+    "text": "Nobody is guarding it."
+   },
+   {
+    "word": "raid_cost",
+    "text": "Guarding costs {cost}"
+   },
+   {
+    "word": "heading/rim",
+    "text": "The Rim"
+   },
+   {
+    "word": "arrived",
+    "text": "Arrived: {n}"
+   },
+   {
+    "word": "on_road",
+    "text": "On the road: {n}"
+   },
+   {
+    "word": "bar_need",
+    "text": "{n} of {all}"
+   },
+   {
+    "word": "first_short",
+    "text": "{place} goes short first."
+   },
+   {
+    "word": "none_short",
+    "text": "No place goes short."
+   },
+   {
+    "word": "rules",
+    "text": "Rules"
+   },
+   {
+    "word": "rule_under",
+    "text": "under {n} until {m}"
+   },
+   {
+    "word": "rule_over",
+    "text": "at or over {n} until {m}"
+   },
+   {
+    "word": "rule_else",
+    "text": "Otherwise"
+   },
+   {
+    "word": "rule_passed",
+    "text": "can't run"
+   },
+   {
+    "word": "rule_lacks",
+    "text": "short of {item}"
+   },
+   {
+    "word": "rule_job_over",
+    "text": "This job is over."
+   },
+   {
+    "word": "rule_on",
+    "text": "on now"
+   },
+   {
+    "word": "rule_on_at",
+    "text": "on now, {n} → {until}"
+   },
+   {
+    "word": "with_crew",
+    "text": "with {crew}"
+   },
+   {
+    "word": "mix_by_rule",
+    "text": "rule {n}"
+   },
+   {
+    "word": "run_by_rule",
+    "text": "{name} · rule {n}"
+   },
+   {
+    "word": "rule_behind",
+    "text": "rule {n} first"
+   },
+   {
+    "word": "rule_after",
+    "text": "after {job}"
+   },
+   {
+    "word": "rule_after_n",
+    "text": "after rule {n}"
+   },
+   {
+    "word": "rule_not",
+    "text": "not {what}"
+   },
+   {
+    "word": "rule_now",
+    "text": "now {n}"
+   },
+   {
+    "word": "rule_now_of",
+    "text": "now {n} of {cap}"
+   },
+   {
+    "word": "heading/rule_needs",
+    "text": "Needs"
+   },
+   {
+    "word": "heading/need_why",
+    "text": "Why"
+   },
+   {
+    "word": "need_ends",
+    "text": "Gone in about {t} at this rate."
+   },
+   {
+    "word": "heading/need_helps",
+    "text": "What helps"
+   },
+   {
+    "word": "heading/need_rule",
+    "text": "Rule"
+   },
+   {
+    "word": "heading/rule_seasons",
+    "text": "Seasons"
+   },
+   {
+    "word": "heading/rule_fit",
+    "text": "Recommended"
+   },
+   {
+    "word": "heading/rule_mixes",
+    "text": "Mixes"
+   },
+   {
+    "word": "heading/rule_jobs",
+    "text": "Jobs"
+   },
+   {
+    "word": "delete_rule",
+    "text": "Delete"
+   },
+   {
+    "word": "rule_reaches",
+    "text": "At or over"
+   },
+   {
+    "word": "rule_falls",
+    "text": "Under"
+   },
+   {
+    "word": "heading/rule_when",
+    "text": "When"
+   },
+   {
+    "word": "heading/rule_until",
+    "text": "Until"
+   },
+   {
+    "word": "heading/rule_and",
+    "text": "And"
+   },
+   {
+    "word": "rule_and_none",
+    "text": "Nothing else"
+   },
+   {
+    "word": "new_rule",
+    "text": "New rule"
+   },
+   {
+    "word": "rules_full",
+    "text": "There's no room for another rule."
+   },
+   {
+    "word": "heading/rule_run",
+    "text": "Use"
+   },
+   {
+    "word": "coming_new",
+    "text": "something new"
+   },
+   {
+    "word": "coming_later",
+    "text": "further on"
+   },
+   {
+    "word": "heading/goal",
+    "text": "Goal"
+   },
+   {
+    "word": "heading/season",
+    "text": "Season"
+   },
+   {
+    "word": "heading/rate_of",
+    "text": "What changes {store}"
+   },
+   {
+    "word": "season_next",
+    "text": "{season} comes next, in {n} days at most."
+   },
+   {
+    "word": "season_next_one",
+    "text": "{season} comes next, in a day at most."
+   },
+   {
+    "word": "season_open",
+    "text": "Nothing is counting down to the next season."
+   },
+   {
+    "word": "rate_none",
+    "text": "Nothing is changing it."
+   },
+   {
+    "word": "wasted_here",
+    "text": "{n} an hour wasted"
+   },
+   {
+    "word": "stores_more",
+    "text": "{n} more stores"
+   },
+   {
+    "word": "not_counted",
+    "text": "Not counted yet"
+   },
+   {
+    "word": "catching_up",
+    "text": "Catching up on the time away… {percent}%"
+   },
+   {
+    "word": "sound_on",
+    "text": "Sound on"
+   },
+   {
+    "word": "sound_off",
+    "text": "Sound off"
+   },
+   {
+    "word": "nobody_on",
+    "text": "Nobody is working on this."
+   },
+   {
+    "word": "edit",
+    "text": "Edit"
+   },
+   {
+    "word": "heading/queue",
+    "text": "Next"
+   },
+   {
+    "word": "queue_until",
+    "text": "{mix} until {goal}"
+   },
+   {
+    "word": "queue_store",
+    "text": "{store} {n}"
+   },
+   {
+    "word": "queue_share",
+    "text": "{store} {n}% full"
+   },
+   {
+    "word": "queue_skill",
+    "text": "{skill} {n}"
+   },
+   {
+    "word": "kept_for",
+    "text": "{store} kept for: {card}"
+   },
+   {
+    "word": "held_for",
+    "text": "{n} kept for: {card}"
+   },
+   {
+    "word": "queue_out",
+    "text": "Remove"
+   },
+   {
+    "word": "queue_place",
+    "text": "Next ×{n}"
+   },
+   {
+    "word": "queue_times",
+    "text": "{card} ×{n}"
+   },
+   {
+    "word": "rule_up",
+    "text": "Move up"
+   },
+   {
+    "word": "rule_down",
+    "text": "Move down"
+   },
+   {
+    "word": "row_handle",
+    "text": "Move"
+   },
+   {
+    "word": "when_ready",
+    "text": "Add to Next"
+   },
+   {
+    "word": "times_done",
+    "text": "done {n}×"
+   },
+   {
+    "word": "close",
+    "text": "Close"
+   },
+   {
+    "word": "level",
+    "text": "level {n}"
+   },
+   {
+    "word": "skill_from",
+    "text": "from {cards}"
+   },
+   {
+    "word": "pin",
+    "text": "Pin"
+   },
+   {
+    "word": "unpin",
+    "text": "Unpin"
+   },
+   {
+    "word": "new_town_mix",
+    "text": "New town mix"
+   },
+   {
+    "word": "town_nobody",
+    "text": "Nobody is on it yet."
+   },
+   {
+    "word": "heading/own_mixes",
+    "text": "Not on the town's mix"
+   },
+   {
+    "word": "people_find",
+    "text": "Search"
+   },
+   {
+    "word": "does_not",
+    "text": "Can't do: {jobs}"
+   },
+   {
+    "word": "does_slower",
+    "text": "{n}% slower: {jobs}"
+   },
+   {
+    "word": "does_faster",
+    "text": "{n}% faster: {jobs}"
+   },
+   {
+    "word": "somebody_idle",
+    "text": "somebody is idle"
+   },
+   {
+    "word": "hands_idle",
+    "text": "your hands are idle"
+   },
+   {
+    "word": "feedback_open",
+    "text": "Feedback"
+   },
+   {
+    "word": "feedback_prompt",
+    "text": "What's working, what isn't, what confused you"
+   },
+   {
+    "word": "feedback_note",
+    "text": "Sent with this build's number and your account's, and no name. If it's about one place in the game, say which."
+   },
+   {
+    "word": "feedback_send",
+    "text": "Send"
+   },
+   {
+    "word": "feedback_thanks",
+    "text": "Sent. Thank you."
+   },
+   {
+    "word": "feedback_later",
+    "text": "That didn't go through. Try again later."
+   },
+   {
+    "word": "devices_open",
+    "text": "Another device"
+   },
+   {
+    "word": "code_gone",
+    "text": "This code has expired."
+   },
+   {
+    "word": "code_new",
+    "text": "New code"
+   },
+   {
+    "word": "make_limited",
+    "text": "No more can be made just now. Try again later."
+   },
+   {
+    "word": "heading/words_heading",
+    "text": "Recovery words"
+   },
+   {
+    "word": "heading/credits",
+    "text": "Credits"
+   },
+   {
+    "word": "credits_art",
+    "text": "The art is Time Fantasy, by Jason Perry."
+   },
+   {
+    "word": "link_words/credits_art",
+    "text": "Jason Perry"
+   },
+   {
+    "word": "link/credits_art",
+    "text": "https://finalbossblues.com"
+   },
+   {
+    "word": "credits_stains",
+    "text": "The stains in the journal are by Starshine Scribbles (CC BY 4.0)."
+   },
+   {
+    "word": "credits_lead",
+    "text": "Some of the sounds and music are by these people."
+   },
+   {
+    "word": "words_save",
+    "text": "Save"
+   },
+   {
+    "word": "words_copy",
+    "text": "Copy"
+   },
+   {
+    "word": "words_copied",
+    "text": "Copied"
+   },
+   {
+    "word": "words_copy_failed",
+    "text": "Couldn't copy. Write them down instead."
+   },
+   {
+    "word": "heading/devices_list_heading",
+    "text": "Your devices"
+   },
+   {
+    "word": "devices_list_this",
+    "text": "This device"
+   },
+   {
+    "word": "devices_list_seen",
+    "text": "Last used {seen}"
+   },
+   {
+    "word": "devices_list_remove",
+    "text": "Remove"
+   },
+   {
+    "word": "heading/reminders_heading",
+    "text": "Notifications"
+   },
+   {
+    "word": "reminders_away",
+    "text": "After you've been away"
+   },
+   {
+    "word": "reminders_h12",
+    "text": "{n} hours"
+   },
+   {
+    "word": "reminders_h24",
+    "text": "A day"
+   },
+   {
+    "word": "reminders_h72",
+    "text": "{n} days"
+   },
+   {
+    "word": "reminders_h168",
+    "text": "A week"
+   },
+   {
+    "word": "heading/reminders_window",
+    "text": "Notification times"
+   },
+   {
+    "word": "reminders_from",
+    "text": "From"
+   },
+   {
+    "word": "reminders_until",
+    "text": "Until"
+   },
+   {
+    "word": "reminders_any_time",
+    "text": "Any time"
+   },
+   {
+    "word": "reminders_install",
+    "text": "Add Ostmere to your Home Screen first, then this works."
+   },
+   {
+    "word": "reminders_denied",
+    "text": "Notifications are blocked for this site. Allow them in your browser's settings to use them here."
+   },
+   {
+    "word": "reminders_failed",
+    "text": "That didn't go through. Try again."
+   },
+   {
+    "word": "settings",
+    "text": "Settings"
+   },
+   {
+    "word": "heading/reading",
+    "text": "Reading"
+   },
+   {
+    "word": "text_size",
+    "text": "Text size"
+   },
+   {
+    "word": "size_normal",
+    "text": "Normal"
+   },
+   {
+    "word": "size_large",
+    "text": "Large"
+   },
+   {
+    "word": "size_larger",
+    "text": "Larger"
+   },
+   {
+    "word": "by_hand",
+    "text": "By hand"
+   },
+   {
+    "word": "by_type",
+    "text": "Plain"
+   },
+   {
+    "word": "motion",
+    "text": "Motion"
+   },
+   {
+    "word": "share_out",
+    "text": "Take out"
+   },
+   {
+    "word": "share_ask",
+    "text": "How much of your day goes into it?"
+   },
+   {
+    "word": "nobody_row",
+    "text": "Nobody is working on this"
+   },
+   {
+    "word": "add_job",
+    "text": "Add job"
+   },
+   {
+    "word": "jobs_hour",
+    "text": "for an hour of work"
+   },
+   {
+    "word": "mix_more",
+    "text": "More"
+   },
+   {
+    "word": "share_was",
+    "text": "was {n}%"
+   },
+   {
+    "word": "mix_on_now",
+    "text": "{mix} on now"
+   },
+   {
+    "word": "mix_draft",
+    "text": "draft"
+   },
+   {
+    "word": "other_stores",
+    "text": "Stores ({n})"
+   },
+   {
+    "word": "turn_on",
+    "text": "On"
+   },
+   {
+    "word": "turn_off",
+    "text": "Off"
+   },
+   {
+    "word": "level_music",
+    "text": "Music"
+   },
+   {
+    "word": "level_others",
+    "text": "Other sounds"
+   },
+   {
+    "word": "level_now",
+    "text": "{n}%"
+   },
+   {
+    "word": "music_plays",
+    "text": "Music plays"
+   },
+   {
+    "word": "music_seldom",
+    "text": "Seldom"
+   },
+   {
+    "word": "music_sometimes",
+    "text": "Sometimes"
+   },
+   {
+    "word": "music_often",
+    "text": "Often"
+   },
+   {
+    "word": "sound",
+    "text": "Sound"
+   },
+   {
+    "word": "sound_muted",
+    "text": "Muted"
+   },
+   {
+    "word": "unsent",
+    "text": "Draft"
+   },
+   {
+    "word": "not_here",
+    "text": "Not here"
+   },
+   {
+    "word": "reminders_set_hours",
+    "text": "Hours"
+   },
+   {
+    "word": "reminders_to",
+    "text": "to"
+   },
+   {
+    "word": "code_how",
+    "text": "Scan it, or open this site there and enter"
+   },
+   {
+    "word": "code_once",
+    "text": "Works once"
+   },
+   {
+    "word": "code_left",
+    "text": "{d} left"
+   },
+   {
+    "word": "words_why",
+    "text": "If you lose this device"
+   },
+   {
+    "word": "words_make_short",
+    "text": "Make"
+   },
+   {
+    "word": "words_replace",
+    "text": "Replace"
+   },
+   {
+    "word": "words_replace_costs",
+    "text": "The old ones will stop working"
+   },
+   {
+    "word": "heading/order_all",
+    "text": "Jobs with one place"
+   },
+   {
+    "word": "order_who",
+    "text": "Who goes"
+   },
+   {
+    "word": "order_who=hand",
+    "text": "You pick each time"
+   },
+   {
+    "word": "order_who=rested",
+    "text": "The most rested"
+   },
+   {
+    "word": "order_who=best",
+    "text": "The best at it"
+   },
+   {
+    "word": "order_twice",
+    "text": "The same person twice running"
+   },
+   {
+    "word": "order_twice=off",
+    "text": "Can go"
+   },
+   {
+    "word": "order_twice=on",
+    "text": "Never"
+   },
+   {
+    "word": "order_me",
+    "text": "You"
+   },
+   {
+    "word": "order_me=never",
+    "text": "Never go"
+   },
+   {
+    "word": "order_me=dark",
+    "text": "Not after dark"
+   },
+   {
+    "word": "order_me=any",
+    "text": "Can go"
+   },
+   {
+    "word": "order_nobody",
+    "text": "Waiting: nobody who can go is free."
+   },
+   {
+    "word": "order_last",
+    "text": "Waiting: the only one free went last time."
+   },
+   {
+    "word": "order_you",
+    "text": "Waiting: you're the only one free, and the rule leaves you out."
+   },
+   {
+    "word": "words_once",
+    "text": "Shown only once. Save them."
+   },
+   {
+    "word": "ask_keep",
+    "text": "Keep"
+   },
+   {
+    "word": "devices_signs_out",
+    "text": "Signs it out"
+   },
+   {
+    "word": "devices_signs_out_this",
+    "text": "Only a code or recovery words get you back in"
+   },
+   {
+    "word": "heading/every_day",
+    "text": "Every day"
+   },
+   {
+    "word": "share_through",
+    "text": "{n}% comes through {mix}"
+   },
+   {
+    "word": "mix_change",
+    "text": "Change {mix}"
+   },
+   {
+    "word": "jobs_more",
+    "text": "{n} more job"
+   },
+   {
+    "word": "many/jobs_more",
+    "text": "{n} more jobs"
+   }
+  ]
+ }
+}

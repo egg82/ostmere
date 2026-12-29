@@ -1,4 +1,5 @@
 // Small DOM helpers. Text only ever goes in through textContent.
+import { deviceStill } from "../prefs/page";
 
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text = ""): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -78,6 +79,12 @@ export function place(parent: Element, nodes: HTMLElement[]): void {
   }
 }
 
+/** `parent` holds `nodes` and nothing else. What goes is taken out first, so that nothing that stays is moved and loses its focus. */
+export function only(parent: Element, nodes: HTMLElement[]): void {
+  for (const n of Array.from(parent.children)) if (!nodes.includes(n as HTMLElement)) n.remove();
+  place(parent, nodes);
+}
+
 /** The event a control sends when it did what it is for, however it was pressed: one that acts on pointerup is redrawn
  * before a click could follow. The lesson runner (ui/lessons/lessons.ts) hears it as it hears a click. */
 export const ACTED = "acted";
@@ -87,9 +94,10 @@ export function acted(node: HTMLElement): void {
   node.dispatchEvent(new Event(ACTED, { bubbles: true }));
 }
 
-/** The OS asks for less motion: a fade is an instant change, an effect shows its still form. There is no in-game toggle. */
+/** Less motion, as the root says (prefs/page.ts): a fade is an instant change, an effect shows its still form. */
 export function reducedMotion(): boolean {
-  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const said = typeof document !== "undefined" ? document.documentElement?.dataset?.["motion"] : undefined;
+  return said === undefined ? deviceStill() : said === "off";
 }
 
 export function tapFeedback(): void {

@@ -1,0 +1,57 @@
+{"id": "nails", "kind": "item", "text": "nail", "plural": "nails", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_nails"}
+{"id": "flint", "kind": "item", "text": "flint", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_flint"}
+{"id": "camp", "kind": "item", "text": "Camp", "comes_by": "job", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#store_camp"}
+{"id": "wire", "kind": "item", "text": "wire", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_wire"}
+{"id": "tinder_fungus", "kind": "item", "text": "tinder fungus", "comes_by": "scene", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_tinder_fungus"}
+{"id": "catch", "kind": "item", "text": "catch", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_catch", "comes_by": "job"}
+{"id": "smoked", "kind": "item", "text": "smoked", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_smoked", "comes_by": "job"}
+{"id": "wattle", "kind": "item", "text": "wattle", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#store_wattle"}
+{"id": "n1_worked", "kind": "item", "text": "work", "where": "stores, card needs, costs", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#store_n1_worked"}
+{"id": "action_fire", "kind": "cause", "text": "The fire", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_fire"}
+{"id": "action_eating", "kind": "cause", "text": "Eating", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_eating"}
+{"id": "action_visitor", "kind": "cause", "text": "Losses", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#action_visitor"}
+{"id": "action_n1_eating", "kind": "cause", "text": "The woman's share", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#action_n1_eating"}
+{"id": "action_chill", "kind": "cause", "text": "The cold", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_chill"}
+{"id": "action_weariness", "kind": "cause", "text": "Weariness", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_weariness"}
+{"id": "action_hunger", "kind": "cause", "text": "Hunger", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#action_hunger"}
+{"id": "action_snare", "kind": "cause", "text": "Snare", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#action_snare"}
+{"id": "action_n1_eating", "kind": "cause", "text": "{n1}'s share", "when": "done:give_stool", "where": "stores", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#action_n1_eating_named"}
+{"id": "cold", "kind": "need", "text": "cold", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_cold"}
+{"id": "cold", "kind": "need_cost", "text": "{pct} hands speed", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_cold_cost"}
+{"id": "cold", "kind": "need_out", "text": "the fire's out: it takes {n} dry wood to light", "where": "needs, under the cost, while the fire has nothing to burn", "serves": "F1", "from": "new"}
+{"id": "hungry", "kind": "need", "text": "hungry", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_hungry"}
+{"id": "hungry", "kind": "need_cost", "text": "{pct} energy drain", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_hungry_cost"}
+{"id": "tired", "kind": "need", "text": "tired", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_tired"}
+{"id": "tired", "kind": "need_cost", "text": "{pct} hands speed", "where": "needs", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#chip_tired_cost"}
+{"id": "card", "kind": "wait", "text": "{card} ×{n}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.needs_step"}
+{"id": "skill", "kind": "wait", "text": "{skill} level {n}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.needs_skill"}
+{"id": "store", "kind": "wait", "text": "{store} {n}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.needs"}
+{"id": "clock", "kind": "wait", "text": "Opens {when}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.opens"}
+{"id": "have", "kind": "wait", "text": " · have {have}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.have"}
+{"id": "night", "kind": "clock_end", "text": "at first light", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.when.night_end"}
+{"id": "night_2", "kind": "clock_end", "text": "at first light", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.when.night_end"}
+{"id": "make_stool", "kind": "upside", "text": "{pct} rest recovery", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#up_stool"}
+{"id": "build_fireback", "kind": "upside", "text": "{pct} wood burned by the fire", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#up_fireback"}
+{"id": "build_lean_to", "kind": "upside", "text": "{pct} energy drain", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_lean_to"}
+{"id": "build_larder", "kind": "upside", "text": "{pct} root capacity, {pct_b} smoked capacity", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_larder"}
+{"id": "screen_fire", "kind": "upside", "text": "{pct} warmth lost to the cold", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#up_screen_fire"}
+{"id": "build_shelter", "kind": "upside", "text": "{pct} Lucy's work speed", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#up_shelter"}
+{"id": "build_woodstack", "kind": "upside", "text": "{pct} dry wood capacity", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#up_woodstack"}
+{"id": "raised_bed", "kind": "upside", "text": "Rest {pct}", "where": "cards", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_two.toml#up_raised_bed"}
+{"id": "camp_level_1", "kind": "camp_pays", "text": "the wall dries {to} wood at a time instead of {from}", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#camp_pays_1"}
+{"id": "camp_level_2", "kind": "camp_pays", "text": "{pct} capacity for wood, stones and roots", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#camp_pays_2"}
+{"id": "camp_level_3", "kind": "camp_pays", "text": "the wall dries {to} wood at a time instead of {from}", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#camp_pays_1"}
+{"id": "camp_level_4", "kind": "camp_pays", "text": "the catch holds {to} instead of {from}", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#camp_pays_4"}
+{"id": "camp_level_5", "kind": "camp_pays", "text": "the rack smokes {to} at a time instead of {from}", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/days/week_one/day_one.toml#camp_pays_5"}
+{"id": "camp_level_6", "kind": "camp_pays", "text": "something new", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#pays_unknown"}
+{"id": "camp_level_7", "kind": "camp_pays", "text": "the wall dries {to} wood at a time instead of {from}", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#camp_pays_1"}
+{"id": "camp_level_8", "kind": "camp_pays", "text": "something new", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#pays_unknown"}
+{"id": "camp_reached", "kind": "camp", "text": "level {n}", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.skill.level"}
+{"id": "camp_next", "kind": "camp", "text": "level {level}: {pays}", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.camp.pays"}
+{"id": "camp_unnamed", "kind": "camp", "text": "something new", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.next.unnamed"}
+{"id": "camp_held", "kind": "camp", "text": "level {level}: opens later on", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.camp.held"}
+{"id": "camp_lifted", "kind": "camp", "text": "level {level}: finish {card}", "where": "the camp's bar", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.camp.lifted"}
+{"id": "coming_new", "kind": "state", "text": "something new", "where": "the head of the page", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.next.unnamed"}
+{"id": "coming_later", "kind": "state", "text": "further on", "where": "the head of the page", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.next.later"}
+{"id": "first_mix", "kind": "state", "text": "Main", "where": "mix editor", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.default"}
+{"id": "mix_after", "kind": "state", "text": "then {mix}", "where": "mix editor", "serves": "F1", "from": "today:app/ashfall_app/rules/opening.toml#ui.hands.then"}

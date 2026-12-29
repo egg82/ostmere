@@ -1,6 +1,6 @@
-// What the page tells the server and Umami about itself, and nothing else: pageviews, five kinds of event, client
-// errors, and where the player left. Ids, counts and durations only; never the state string or any text the player
-// sees. Every call is a silent no-op when the config is missing, the tracker is blocked, or a report fails to send.
+// What the page tells the server and Umami about itself, and nothing else: pageviews, events (a screen, a beginning,
+// orders and rules, a game, a step, an end, a changed setting), client errors, and where the player left. Ids, counts and
+// durations only; never the state string or any text the player sees. Every call is a silent no-op when the config is missing, the tracker is blocked, or a report fails to send.
 // Server side: ashfall_app/page_config.py (the config) and client_errors.py (the reports).
 
 import type { Decision } from "./api/types";
@@ -87,7 +87,16 @@ function loadTracker(cfg: UmamiConfig | null): void {
   document.head.appendChild(script);
 }
 
-/** Once, from main.ts: handlers first (they need no config), then the config for the version and the tracker. */
+/** The old game's page alone reports a leave; the new game's says nothing of it (static/privacy.html). */
+export function reportLeaves(): void {
+  window.addEventListener("pagehide", sendLeave);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") sendLeave();
+    else leftSent = false;
+  });
+}
+
+/** Once, from the page's entry: handlers first (they need no config), then the config for the version and the tracker. */
 export function initTelemetry(): void {
   window.addEventListener("error", (ev) => {
     reportError("error", ev.message, ev.filename ? `${ev.filename.split("/").pop()}:${ev.lineno}` : topFrame(ev.error));
@@ -95,11 +104,6 @@ export function initTelemetry(): void {
   window.addEventListener("unhandledrejection", (ev) => {
     const reason: unknown = ev.reason;
     reportError("rejection", reason instanceof Error ? reason.message : String(reason), topFrame(reason));
-  });
-  window.addEventListener("pagehide", sendLeave);
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") sendLeave();
-    else leftSent = false;
   });
   void fetch("/page-config.json").then((r) => (r.ok ? (r.json() as Promise<PageConfig>) : null)).then((cfg) => {
     if (!cfg) return;
@@ -112,6 +116,15 @@ function event(name: string, data?: Record<string, unknown>): void {
   try {
     umami()?.track(name, data);
   } catch { /* tracking never breaks the page */ }
+}
+
+let screenAt: string | null = null;
+
+/** A screen that has come up and the one it came from, as ids. Answers the one it came from. */
+export function noteScreen(screen: string): string | null {
+  const from = screenAt;
+  if (screen !== from) { screenAt = screen; event("screen", { screen, from }); }
+  return from;
 }
 
 export function noteBegin(): void {
@@ -150,6 +163,18 @@ export function noteGame(action: "new" | "switch" | "delete" | "restore", saveId
 export function noteEnd(): void {
   reachedEnd = 1;
   event("preview_end");
+}
+
+let playing: string | null = null;
+
+/** The piece of music that is playing, by its id, or none: a changed setting is reported with it. */
+export function notePiece(piece: string | null): void {
+  playing = piece;
+}
+
+/** A setting of the page that has been changed and let go (SC79): its id and its new value. */
+export function noteSetting(setting: string, value: string | number): void {
+  event("setting", { setting, value, piece: playing });
 }
 
 /** Called when a decision is about to be sent; the headers carry the timing the server logs. */

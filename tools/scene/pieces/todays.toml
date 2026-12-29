@@ -1,0 +1,63 @@
+# The people who keep the figure they have in today's game. The design gives them no row in
+# content/reset/sheets/pieces-*.jsonl, so their piece rows come from today's figures, listed here and nowhere else.
+
+# The sheet in timefantasy_characters and the character on it (four across, two down), as today's game draws each.
+[figures]
+mary = ["npc4", 0]
+edward = ["npc3", 1]
+richard = ["npc1", 5]
+john = ["npc3", 2]
+lucy = ["npc2", 1]
+martin = ["npc1", 3]
+player = ["chara2", 2]
+
+# What today's scene code draws, by the kind of piece it is. recipes/todays.toml has their states.
+[scene]
+camp_track = "prop"
+far_field = "prop"
+clay_hearth = "building"
+larder_flags = "building"
+pole_roof = "building"
+ridge_watch = "building"
+pole_bay = "building"
+ground_frost = "effect"
+crack_glow = "effect"
+track_kill = "prop"
+print_ring = "effect"
+turned_beds = "building"
+ridge_shapes = "effect"
+ridge_light = "effect"
+night_eyes = "effect"
+opened_ground = "effect"
+worn_ground = "effect"
+fire_light = "effect"
+opened_fire = "prop"
+opened_fireback = "building"
+opened_lean_to = "building"
+opened_larder = "building"
+opened_rack = "building"
+opened_shelter = "building"
+opened_woodstack = "building"
+opened_stones = "prop"
+opened_damp = "prop"
+opened_dry = "prop"
+opened_drying = "prop"
+opened_birch = "prop"
+opened_snares = "prop"
+opened_stool = "prop"
+opened_strips = "prop"
+opened_prints = "effect"
+scored_line = "effect"
+wall_gate = "building"
+road_smokes = "effect"
+stake_hut = "building"
+tally_stump = "prop"
+leaning_spear = "prop"
+camp_road = "building"
+ridge_road = "building"
+wood_shed = "building"
+sown_beds = "building"
+
+# Who has no figure of their own and is another piece: the design says which.
+[uses]
+grace = "baby"

@@ -1,0 +1,203 @@
+/* The tabs (shell/home.ts), the work page and its cards (work/). Everything sits on hairlines; an open card lifts onto --raise. */
+.home-screen { --bar-h: calc(3.75rem + env(safe-area-inset-bottom)); min-height: calc(100dvh - var(--head-h, 0px)); box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) var(--bar-h) env(safe-area-inset-left); }
+.tabs { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; height: var(--bar-h); box-sizing: border-box; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--bg); border-top: 1px solid var(--rule); }
+.trail-bar { position: sticky; z-index: 4; bottom: var(--bar-h, 0px); display: flex; padding: .6rem 1rem; background: var(--bg); border-top: 1px solid var(--rule); }
+.tab { position: relative; flex: 1 1 0; display: flex; flex-wrap: wrap-reverse; align-content: center; align-items: center; justify-content: center; gap: 0 .4rem; min-width: 0; min-height: 2.75rem; padding: 0 .5rem; border: 0; cursor: pointer; font: inherit; font-size: min(var(--t-body), 6vw); color: var(--ink-dim); background: transparent; }
+.tab[aria-current] { color: var(--ink-hi); box-shadow: inset 0 3px 0 var(--ink-hi); }
+.tab-new, .news { flex: none; padding: 0 .4em; font-size: var(--t-meta); font-weight: 700; line-height: 1.35; border-radius: 2px; color: var(--bg); background: var(--ink-hi); }
+.tab-new { min-width: .7em; text-align: center; }
+/* a tab's name never breaks: large text stops growing at what fits across, and the mark goes above the name */
+.tab-word, .tab-new { white-space: nowrap; }
+.tab > .tab-new { font-size: min(var(--t-meta), 4.5vw); }
+
+.work-page { padding: .25rem 0 1rem; overflow-anchor: none; }   /* work.ts holds the card in hand still by itself */
+.work-group + .work-group:has(> .group-title:not([hidden])), .work-goal:not([hidden]) + .work-group:has(> .group-title:not([hidden])) { margin-top: 1.25rem; }
+.work-goal { padding-top: .75rem; }
+.group-title { margin: 0; padding: .75rem 1rem .4rem; font: 400 var(--t-story)/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .02em; color: var(--ink-hi); }
+.group-n { font: 400 var(--t-meta)/1.2 "Alegreya Sans", system-ui, sans-serif; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.price, .stage-list, .on-it { list-style: none; margin: 0; padding: 0; }
+/* A card is a row (SC23), the same on a phone and on a wide page, in the opening and after it. */
+.card-list { display: block; margin: 0; padding: 0 .5rem; list-style: none; container-type: inline-size; }
+.card-list:empty { display: none; }
+.work-card { --edge: color-mix(in srgb, var(--ink-dim) 42%, transparent); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 48px 48px; align-items: stretch; margin-bottom: 4px; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.work-card > .card-tap { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 1rem; box-sizing: border-box; min-width: 0; min-height: 49px; padding: .3rem .7rem; overflow: hidden; border: 0; border-radius: 2px; color: inherit; font: inherit; text-align: left; }
+.card-tap > .card-head { grid-column: 1; display: block; position: relative; z-index: 1; min-width: 0; padding: 0; }
+.card-title { overflow-wrap: anywhere; }
+.work-card > .new-dot { left: .2rem; top: .2rem; }
+.card-count { margin-left: .4rem; white-space: nowrap; }
+.card-tap > .card-facts { grid-column: 1; display: block; position: relative; z-index: 1; min-width: 0; font-size: var(--t-meta); overflow-wrap: anywhere; }
+.card-facts > .card-result { display: block; }
+.card-needs, .card-gives { display: inline; }
+.card-need, .card-give, .card-full, .card-upside { display: inline-block; margin-right: .7em; color: var(--ink); }
+.card-facts :is(.unbroken, .change, .need-have) { white-space: nowrap; }
+.card-give:has(+ .card-full) { margin-right: .35em; }
+.card-need b, .card-give b { font-weight: 700; color: var(--ink-hi); }
+.card-need.short:has(> .need-have)::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .35em; box-sizing: border-box; border: 2px solid var(--alarm); border-radius: 50%; }
+.card-full:not(.no-room)::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }
+.card-tap > .card-foot { grid-column: 2; grid-row: 1 / span 2; position: relative; z-index: 1; min-height: 0; justify-content: flex-end; color: var(--ink-hi); white-space: nowrap; }
+/* who else is on a build, under its time, in room that is kept */
+.work-card.build > .card-tap > .card-foot { grid-row: 1; }
+.card-tap > .card-who { grid-area: 2 / 2; position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center; gap: 2px; min-width: 5.5rem; min-height: calc(1.15rem / var(--ts, 1)); font-size: var(--t-meta); color: var(--ink-hi); }
+.card-who > .face { --side: calc(1.15rem / var(--ts, 1)); --face-text: var(--t-meta); }
+:is(.card-tap, .in-hand) > .card-track { position: absolute; inset: 0; height: auto; margin: 0; background: none; }
+.in-hand > .card-track { z-index: -1; }   /* over its ground and under its words */
+/* a cell of its own, 44 px wide: a hairline before it, and the dots as dark as the row's words whether or not it can start */
+.card-more { grid-area: 1 / 3; position: relative; margin-left: 4px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; color: inherit; background: transparent; }
+.card-more::before { content: "\22EF"; }
+.card-more::after { content: ""; position: absolute; left: 0; top: .45rem; bottom: .45rem; width: 1px; background: var(--edge); }
+.card-said, .card-why, .card-place, .card-whose { grid-column: 1 / -1; min-width: 0; }
+.card-why { padding: 0 .7rem .5rem; }
+.card-why > p { margin: 0; }
+.card-why > p + p { margin-top: .4rem; }
+/* every row is a button on the same tile; one that can't start has it dimmed, and its words are not */
+.work-card > .card-tap { --own: var(--drop), inset 0 0 0 1px var(--edge); background: var(--press); box-shadow: var(--own); cursor: pointer; }
+.work-card:is(.unready, .busy) > .card-tap { --edge: color-mix(in srgb, var(--ink-dim) 22%, transparent); --own: inset 0 0 0 1px var(--edge); background: var(--raise); }
+.work-card > .card-queue { background: var(--press); box-shadow: var(--drop), inset 0 0 0 1px var(--edge); cursor: pointer; }
+.work-card > .card-tap:active, .work-card.pressed > .card-tap { --own: inset 0 0 0 1px var(--edge); transform: translateY(2px); }
+/* the job in hand: its bar's colour faint over the whole ground from the first second, never darker than another tile (SC23) */
+:is(.work-card.hands > .card-tap, .in-hand) { background: color-mix(in srgb, var(--hue, var(--ember)) 8%, var(--press)); }
+.work-card.running :is(.card-need, .card-give, .card-full) { color: var(--ink-hi); }
+.card-tap > .card-foot { padding-left: 1em; }   /* the running mark's place, kept always: no tile wraps anew as the mark comes (SC23) */
+.work-card.running .card-foot::before { content: ""; display: inline-block; width: .55em; height: .6em; margin: 0 .45em 0 -1em; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.work-card.running .card-foot:has(> .foot-time[hidden])::before { display: none; }
+/* a cross of the running mark's size and gap before the time, taking no width, so that nothing moves as it comes and goes; the mark of
+   a running job stands clear of it (SC23) */
+.foot-next { display: inline-block; width: .55em; height: .6em; margin: 0 .45em 0 -1em; background: currentcolor; clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+.work-card.running .card-foot.to-next::before { transform: translateX(-1em); }
+.work-card > .card-tap [hidden] { display: none; }
+.work-card > .card-queue { grid-area: 1 / 2; position: static; display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: center; box-sizing: border-box; width: 44px; min-width: 44px; min-height: 44px; margin: 0 0 0 4px; padding: 0; font-size: var(--t-meta); line-height: 1.1; }
+.work-card > .card-queue::before { content: "+"; font-size: 1.35rem; line-height: 1; }
+.work-card > .card-queue[aria-pressed="true"] { background: none; box-shadow: inset 0 0 0 1px var(--edge); color: var(--ink-hi); }
+.work-card > .card-queue[hidden] { display: none; }
+.work-card :is(.card-tap, .card-more, .card-queue):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+@media (hover: hover) {
+  .work-card > .card-tap:hover { --edge: var(--ink-dim); }
+  .work-card > .card-queue:hover { box-shadow: var(--drop), inset 0 0 0 1px var(--ink-dim); }
+}
+/* large text: too few letters to a line for the time beside them */
+@container (max-width: 17em) {
+  .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
+  .work-card > .card-tap > .card-foot, .work-card.build > .card-tap > .card-foot { grid-area: 3 / 1; justify-content: flex-start; padding-left: 0; }   /* a row of its own */
+  .card-tap > .card-who { grid-area: 3 / 1; justify-self: end; }
+  .work-card .foot-next, .work-card.running .card-foot::before { margin-left: 0; }   /* at the row's start there is no room left of them */
+  .work-card.running .card-foot.to-next::before { transform: none; }
+}
+/* dimmed as a card that waits, with its reason, which is what it is there for */
+.work-card.goal :is(.card-track, .card-foot) { display: none; }   /* it has no time to show */
+.work-card.goal > .card-why { color: var(--ink-hi); }
+.work-card > :is(.card-place, .card-whose) { padding: 0 .7rem; font-size: var(--t-meta); color: var(--ink-dim); }
+:is(.card-place, .card-whose, .sheet-at):empty { display: none; }
+/* a box of its own and no reach past it: talk.css's would take taps from the row above */
+:is(.card-place, .sheet-at) > .way { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+:is(.card-place, .sheet-at) > .way::after { content: none; }
+.part-new::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: .35em; vertical-align: middle; background: var(--ink-hi); }
+/* after a name: no break before it, which an inline-block would allow (the content is a word joiner) */
+.card-title > .part-new::before { content: "\2060"; display: inline; width: auto; height: auto; margin: 0; padding-left: calc(6px + .35em); background: linear-gradient(var(--ink-hi), var(--ink-hi)) right center / 6px 6px no-repeat; }
+.sheet-name { margin: 0 0 .3rem; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; color: var(--ink-hi); }
+.sheet-at { margin: 0 0 .6rem; font-size: var(--t-meta); }
+html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen still itself */
+/* over, and standing until no finger is near; and one that waits for the player at home. Faded by the colour of its words, which
+   stay at 4.5:1 or more (SC23): an opacity took them under it */
+.work-page .work-card:is(.over, .needs-home), .work-page .work-card:is(.over, .needs-home) * { color: var(--ink-dim); }
+.away-home { margin: 0; padding: .75rem 1rem .4rem; }   /* as a group's title stands */
+
+/* the bar, and on the one tile that the player's hands are on (SC23), and on that job at the head and in the strip, the fill over it: a tint that fades over its last stretch */
+:is(.card-tap, .in-hand) .card-fill { display: block; position: relative; height: 100%; width: calc(var(--done) * 100%); transform: none; background: none; animation: card-fill var(--left) linear both paused; }
+:is(.work-card.hands, .in-hand) .card-fill { background: linear-gradient(90deg, color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent) calc(100% - 2.5rem), transparent); }
+:is(.card-tap, .in-hand) .card-fill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--hue, var(--ember)); }
+.work-card.aside .card-fill::after { background: var(--ink-dim); }   /* neither in the hands nor the mix's: the running mark says which move */
+@keyframes card-fill { from { width: calc(var(--from) * 100%); } to { width: 100%; } }
+:is(.card-tap, .in-hand) .card-fill.turns { animation-iteration-count: infinite; }   /* an everyday job's, once for each fill */
+:where([data-motion="off"]) :is(.card-tap, .in-hand) .card-fill { animation: none; }
+:is(.card-tap, .in-hand) .card-fill.still { background: none; animation: none; }   /* nobody is on it: the bar alone */
+.card-track > .card-notches { position: absolute; left: 0; right: 0; bottom: 0; height: min(6px, 100%); background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--steps) - clamp(1px, 100% / var(--steps) / 6, 2px)), var(--ink-dim) 0 calc(100% / var(--steps))); }
+:is(.card-tap, .in-hand) .card-fill.whole { width: 100%; animation: none; }   /* a line with no bar, being done */
+:is(.work-card.hands, .in-hand) .card-fill.whole { background: color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent); }
+/* The top of the opening's work page: three rows of the story, never more, a face beside them. What doesn't fit is cut at the end
+   of the third with a mark. A block of its own would stop the clamp. */
+.strip { height: calc(3 * 1.4 * var(--t-story)); overflow: hidden; margin: .9rem 1rem .5rem; }
+.strip[hidden] { display: none; }
+.strip { position: relative; }
+.strip .said { display: block; animation: none; margin: 0; }
+.strip .said + .said { margin-top: .45rem; }
+.strip .who:not(.heard-only) { display: contents; }
+.strip .who > .face { float: left; margin: .15rem .5rem 0 0; }
+.strip .who > .name { float: none; margin-right: .5rem; font-weight: 500; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); }
+.strip .person > .words { display: inline; padding-left: 0; }
+
+.card-body > :not([hidden]) ~ :not([hidden]) { margin-top: .9rem; }
+.card-body p { margin: 0; }
+.card-words { color: var(--ink); }
+.card-words > p + p { margin-top: .5rem; }
+.part-title { margin: 0 0 .35rem; font: inherit; font-size: var(--t-meta); color: var(--ink-dim); }
+.job-stage { position: relative; min-height: 1.45rem; padding: .3rem 0 .3rem 2rem; font-size: var(--t-body); }
+.job-stage + .job-stage::after { content: ""; position: absolute; left: .7rem; top: -.45rem; height: .7rem; border-left: 1px solid var(--ink-dim); }
+.stage-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; }
+.stage-n { position: absolute; left: 0; top: .3rem; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; box-sizing: border-box; border: 1px solid var(--ink-dim); border-radius: 2px; font-size: var(--t-meta); line-height: 1; font-variant-numeric: tabular-nums; }
+.job-stage.done > .stage-top > .stage-n { color: var(--bg); background: var(--ink-dim); }
+.job-stage.now > .stage-top > .stage-n { border: 2px solid var(--ink-hi); color: var(--ink-hi); }
+.job-stage.now > .stage-top { color: var(--ink-hi); font-weight: 500; }
+.job-stage:is(.done, .later) { display: flex; flex-wrap: wrap; column-gap: .75rem; color: var(--ink-dim); }
+.job-stage.now > * + * { margin-top: .4rem; }
+.waits { padding-left: .7rem; border-left: 2px solid var(--ink-dim); color: var(--ink-hi); }
+.price-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; font-size: var(--t-meta); color: var(--ink-dim); }
+.price-row { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; padding: .2rem 0; font-variant-numeric: tabular-nums; }
+.price-row.short > .price-n { font-weight: 700; color: var(--ink-hi); }
+.price-row.short > .price-n::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; box-sizing: border-box; border: 2px solid var(--alarm); border-radius: 50%; }   /* as on the closed card */
+.pile { flex: 1 0 100%; height: 4px; background: var(--track); position: relative; }
+.pile::before { content: ""; position: absolute; inset: 0; background: var(--ink-dim); transform: scaleX(var(--full)); transform-origin: 0 0; }
+.price-goes { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; font-size: var(--t-meta); color: var(--ink-dim); }
+.price-goes b { font-weight: inherit; }
+.price-row.short > .pile::before { background: var(--ink-hi); }
+.price-both.then { color: var(--ink-hi); font-weight: 500; }
+.on-it { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.one-on-it { display: flex; align-items: center; gap: .5rem; color: var(--ink-hi); }
+.on-it + .when { margin-top: .4rem; }
+.when { font-variant-numeric: tabular-nums; }
+.card-start > button { width: 100%; }
+.card-ask > p { margin: 0; }
+.card-ask > .mt-keys > button:not(.key-out) { padding: .3rem .1rem; font-size: 1rem; }
+.card-ask > .mt-keys > button > span:not([hidden]) { display: block; min-height: 1lh; white-space: normal; line-height: 1.2; color: var(--ink-dim); font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+@media (max-width: 47.99rem) { .card-ask > .mt-keys > button > span:not([hidden]) { min-height: 2lh; } }   /* "about 2 days" takes two lines there */
+.card-through { display: grid; gap: .4rem; }
+.card-through > p { margin: 0; }
+.refused:not(:empty) { margin-top: .6rem; padding: .5rem .7rem; border-left: 3px solid var(--alarm); color: var(--ink-hi); background: var(--press); }
+.work-empty { margin: 0; padding: 1rem; color: var(--ink-dim); }
+.standing { margin-top: 1.25rem; }
+.to-place { display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; width: 100%; min-height: 2.75rem; padding: .6rem 1rem; box-sizing: border-box; border: 0; cursor: pointer; text-align: left; font: inherit; color: var(--ink-dim); background: transparent; }
+.to-place > .place-name { flex: 1 0 calc(100% - 2rem); color: var(--ink-hi); }
+.to-place > .goes-on { font-size: var(--t-meta); }
+.to-place::after { content: "\203A"; margin-left: auto; font-size: var(--t-story); line-height: 1; }
+@media (hover: hover) { .to-place:hover { color: var(--ink-hi); } }
+:is(.tab, .to-place):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+
+/* the bar at the foot of a phone, as today's (css/phone-frame.css): six places that are each a tab's own, its sign (css/shared/tab-signs.css) over
+   its name, and the mark at the sign's shoulder */
+@media (max-width: 47.99rem) {
+  .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tab { flex-flow: column nowrap; gap: .2rem; padding: 0; font-size: min(var(--t-meta), 4.2vw); }
+  .tab::before { content: ""; width: calc(1.25rem / var(--ts, 1)); height: calc(1.25rem / var(--ts, 1)); background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+  .tab[data-tab="stores"] { grid-column: 2; }
+  .tab[data-tab="town"] { grid-column: 3; }
+  .tab[data-tab="rules"] { grid-column: 4; }
+  .tab[data-tab="map"] { grid-column: 5; }
+  .tab[data-tab="book"] { grid-column: 6; }
+  .tab > .tab-new { position: absolute; top: calc(.3rem / var(--ts, 1)); left: calc(50% + .55rem / var(--ts, 1)); font-size: min(.75rem, 3.4vw); }
+  .tab > .tab-new:not(:has(.heard-only)) { top: calc(.5rem / var(--ts, 1)); width: calc(.4rem / var(--ts, 1)); min-width: 0; height: calc(.4rem / var(--ts, 1)); padding: 0; overflow: hidden; border-radius: 0; font-size: 0; }   /* New, and no count: today's mark, as the word has no room */
+}
+
+@media (min-width: 48rem) {
+  .trail-bar { bottom: 0; }
+  .home-screen { padding-bottom: 1rem; }
+  .home-screen { display: flex; flex-direction: column; }
+  .tabs { position: sticky; top: var(--goal-h, 0px); bottom: auto; order: -1; height: 3rem; border-top: 0; border-bottom: 1px solid var(--rule); }
+  .tab { flex: 0 1 8rem; }
+  .tab[aria-current] { box-shadow: inset 0 -3px 0 var(--ink-hi); }
+  .card-start > button { width: auto; min-width: 9rem; }
+}
+
+:is(.sheet-upside, .sheet-tally) { margin: 0 0 .6rem; }
+/* a phone held upright has no room for a place's name in its row: the sheet has it */
+@media (max-width: 63.99rem) and (orientation: portrait) {
+  .work-card > .card-place { display: none; }
+}

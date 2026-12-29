@@ -1,5 +1,5 @@
 Wrong implementations of the code behind the tests that waited on the wall clock (a connect timeout, a pool budget, a
-lock race, a push service's answers, the served forecast's work), each planted alone in a scratch copy and run against
+lock race, a push service's answers), each planted alone in a scratch copy and run against
 tools/mutate_suite.py's `clocks` suite. Each must go red, before and after a test is moved off the wall clock.
 
  1 no connect      db/engine.py: no connect_timeout is added, so a host that takes the connection and never answers holds
@@ -12,6 +12,4 @@ tools/mutate_suite.py's `clocks` suite. Each must go red, before and after a tes
  7 claim twice     db/reminders.py: a claim ignores an earlier send, so two jobs both win
  8 redirect        reminders/sender.py: the sender follows redirects
  9 410 not gone    reminders/sender.py: a 410 is an error, not a gone subscription
-10 every minute    engine/lookahead/forecast.py: the forecast resolves an instant every minute even when nothing happens
-11 cap of 4        engine/lookahead/forecast.py: MAX_INSTANTS is 4, so a forecast stops long before its horizon
 12 free twice     db/handsfree.py: a hands-free claim ignores an earlier send, so two jobs both win

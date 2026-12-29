@@ -27,7 +27,7 @@ connect timeout, cut to a one-second smoke test; every other phase over 1 s is a
 names scan at 2.17 s, session fixtures at 1.0-1.4 s). 4 s leaves headroom for a slower runner and sits under pytest.ini's
 `timeout = 6`, which stays: that is the hang guard (a thread dump and the worker killed), this is the budget (an
 ordinary failure naming the test), so a slow test meets this one first. 10 s is over four times the slowest shared
-fixture measured. Raise neither: speed the test or fixture up, or split it. HELD and HELD_FIXTURES start empty and may
+fixture measured. Raise neither: ask whether the test should exist, then speed it up. HELD and HELD_FIXTURES start empty and may
 only shrink. A deliberately slow run (the nightly deep run, tools/silent_vanish.sh) sets TEST_CEILING_S, and with it
 the fixture ceiling unless FIXTURE_CEILING_S is set too."""
 import gc
@@ -166,7 +166,7 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) ->
         report.outcome = "failed"
         report.longrepr = (f"{item.nodeid} took {spent:.2f}s of wall clock with its setup and teardown (shared "
                            f"fixtures timed on their own), over the {CEILING_S}s per-test ceiling (tests/time_gate.py): "
-                           f"speed it up or split it")
+                           f"delete it if nothing would break unnoticed without it, else make it faster; splitting it saves nothing")
 
 
 def rearm_hang_guard(item: pytest.Item, seconds: float | None = None) -> None:

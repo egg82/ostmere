@@ -4,7 +4,7 @@ carry finds the card unready at every return."""
 import pytest
 
 from ashfall_app.rules.checks.cards.keep_checks import check_kept_needs, kept_levels
-from ashfall_app.rules.schema import load_opening
+from ashfall_app.rules.schema import Opening, load_opening
 from tests.rules.play.variants.edited import edited
 
 STOCK_NEED = 'id = "roots", value = 12 },'
@@ -23,6 +23,11 @@ def test_a_planted_need_at_the_let_go_fails_the_loader():
         edited(data=lambda part: part.replace(STOCK_NEED, 'id = "roots", value = 15 },'))
 
 
-def test_the_plant_changes_the_card_it_names():
+@pytest.fixture(scope="module")
+def unedited() -> Opening:
+    return edited()
+
+
+def test_the_plant_changes_the_card_it_names(unedited: Opening):
     lower = edited(data=lambda part: part.replace(STOCK_NEED, 'id = "roots", value = 11 },'))
-    assert edited().cards != lower.cards
+    assert unedited.cards != lower.cards

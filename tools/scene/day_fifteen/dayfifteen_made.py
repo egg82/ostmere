@@ -9,6 +9,7 @@ Story spoilers (content/team/designs/week-three.md, Art): never shown to the own
 from __future__ import annotations
 
 import random
+from collections.abc import Collection
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
@@ -169,12 +170,15 @@ def beds_frost(state: int) -> Image.Image:
     return out
 
 
-def beds(state: int) -> Image.Image:
-    """Her turned ground sown (`state` 1), green (2) and ripe (3): two plants on the crown of each mound, far rows first."""
+def beds(state: int, mounds: Collection[tuple[int, int]] | None = None) -> Image.Image:
+    """Her turned ground sown (`state` 1), green (2) and ripe (3): two plants on the crown of each mound, far rows first.
+    `mounds` are those with plants, by row from 1 and place from 0; None is all of them."""
     plant = kit.up(kit.load(WHEAT).crop(SOWN[state - 1]))
     out = canvas()
     for row in range(1, ROWS + 1):
         for i in range(MOUNDS_ROW):
+            if mounds is not None and (row, i) not in mounds:
+                continue
             x, y = TURNED[0] + i * 21 + (row % 2) * 6, TURNED[1] + (row - 1) * 11
             for dx in (4, 12):
                 put(out, plant, x + dx, y + 12 - plant.height)

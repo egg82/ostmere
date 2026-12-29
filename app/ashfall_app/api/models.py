@@ -11,7 +11,7 @@ convert.py (stage 2) maps between them. Conventions binding here:
   integers, scaled by Scales (served once in Content), never floats.
 - Text is never here: every `*_key` is a key into Content.text.
 - A collection key names its item type: View.cards holds Card, Content.card_infos CardInfo;
-  a condition's subject is `watched` (`subject` is a commit subject in main.py's Change).
+  a condition's subject is `watched`.
 - extra="forbid" on requests: a request is the page's own code, so an unknown field is a bug to see at once.
 """
 from enum import StrEnum

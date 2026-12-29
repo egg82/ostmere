@@ -1,0 +1,172 @@
+"""The town picture: what is in each picture and who stands where, from the catalogue, the facts and the clock. Pure.
+`picture` is the way in."""
+import re
+from collections.abc import Collection
+from dataclasses import replace
+from ...design.catalogue import Catalogue
+from ...design.conditions import ALWAYS, Case, Facts
+from ...design.facts import KeptFacts
+from ...design.evaluate import first
+from ...design.ids import PLAYER, PersonId, PlaceId
+from ...design.records import Screen, Stretch
+from ...design.sides import TOWN, cases, point, words
+from ...economy.plan import NIGHTFALL
+from ...economy.settling.by_facts import read_by
+from ...engine.core.ids import CardId
+from ..calendar import DAY, Calendar, next_dawn
+from ..drawn import Light, Picture
+from .ash import ash_in
+from .company import Placed
+from .figures import (Seated, Stand, abed_of, beds_of, burns_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of,
+                      whereabouts)
+from .files import files_of
+from .guests import Staged, anchor, at_table, guests
+from .now import Now, focus
+from .pieces import drawn_as, fire_of, lit_as, shown
+
+_SIZE = re.compile(r"(\d+) x (\d+)(;.*)?")
+"""`size` in pictures.jsonl. The map's says it has none of its own."""
+
+
+_HALF = 28
+"""Half of somebody standing. Whose foot is no further than this below the part that shows is seen, cut by its edge."""
+
+
+def light_at(calendar: Calendar, at: int) -> Light:
+    """The light between scenes (screen.md, ruling 6): day from a dawn to nightfall, night from then to the next."""
+    return Light.DAY if (at - next_dawn(calendar)) % DAY < NIGHTFALL else Light.NIGHT
+
+
+def story_light(stretch: Stretch, facts: Facts) -> Light | None:
+    """How the story lights the town in a stretch that says so itself (ruling 547a)."""
+    told = first(stretch.light, facts.holds)
+    return None if told is None else Light(told)
+
+
+def town_light(catalogue: Catalogue, facts: Facts, calendar: Calendar, at: int) -> Light:
+    """The story's until the hand-over, then that same light until the clock's next dawn or nightfall, and then the clock's."""
+    if calendar.kept is not None:
+        return calendar.kept.light if at < calendar.kept.until else light_at(calendar, at)
+    told = next((story_light(s, facts) for s in catalogue.stretches if s.light and not facts.holds(s.ends)), None)
+    return told or light_at(calendar, at)
+
+
+def side_of(light: Light) -> str:
+    """A drawing's side, `day` or `night` (SC58)."""
+    return "day" if light in (Light.COLD, Light.MORNING, Light.DAY) else "night"
+
+
+def _said(value: object, facts: Facts) -> str | None:
+    """A word of a page, which may be a list read first match first."""
+    return first(words(value), facts.holds)
+
+
+def _of(catalogue: Catalogue, kind: str) -> list[Screen]:
+    return [s for s in catalogue.screens if s.kind == kind]
+
+
+def town_name(catalogue: Catalogue, facts: Facts) -> str:
+    """What the story calls the town by now (SC71): the `name` of the town's page."""
+    name = next((_said(p.fields["name"], facts) for p in _of(catalogue, "pages") if p.id == "town"), None)
+    if name is None:
+        raise ValueError("the town's page has no name")
+    return name
+
+
+def work_spot(catalogue: Catalogue, facts: Facts, running: Collection[CardId]) -> str | None:
+    """The spot of the newest of these cards that has one. The catalogue holds the cards oldest first."""
+    spots = (first(card.spot, facts.holds) for ident, card in reversed([*catalogue.cards.items()]) if ident in running)
+    return next((spot for spot in spots if spot is not None), None)
+
+
+def _size(record: Screen | None, facts: Facts) -> tuple[int, int] | None:
+    """How much of it shows, from its top left corner: the first of its `views` that holds, or all of it."""
+    size = _SIZE.fullmatch(str(record.fields["size"])) if record else None
+    if record is None or size is None:
+        return None
+    views = cases(record.fields.get("views"))
+    return (int(size[1]), int(size[2])) if not views else point(first(views, facts.holds))
+
+
+def _shows(catalogue: Catalogue, facts: Facts, record: Screen, page: Screen | None) -> str:
+    """Words for what a picture shows (ruling 523): the name of the page that has it now, or else its own, or else, for a record with none, that
+    of a page that has it at another time."""
+    listing = (p for p in _of(catalogue, "pages") if "picture" in p.fields and record.id in (c.value for c in words(p.fields["picture"])))
+    named = page or (record if "name" in record.fields else next(listing, record))
+    return _said(named.fields.get("name"), facts) or ""
+
+
+def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: Now = Now(), told: Facts | None = None,
+          staged: Staged | None = None) -> Picture | None:
+    """One picture by its own name, such as a scene's backdrop. Things are on their night side in the dark and at dusk too, and people
+    only by night (ruling 547a). `told` is what its words go by, `facts` with none. None: the sheets give it no size in pixels, or
+    don't have it. `staged` is the playing scene, whose people are all in it."""
+    record = next((p for p in _of(catalogue, "pictures") if p.id == name), None)
+    size = _size(record, facts)
+    if record is None or size is None:
+        return None
+    side = side_of(light)
+    theirs = "night" if light is Light.NIGHT else "day"
+    spots = _of(catalogue, "spots")
+    hurt = read_by(catalogue, facts, now.up)
+    here = whereabouts(catalogue) | {person: (Case(ALWAYS, True),) for person in hurt}
+    spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
+    work = {person: spot for person, spot in spot_by.items() if spot is not None}
+    heard = staged.heard if staged else ()
+    table = at_table(catalogue, facts, staged, spots)
+    sitting = {f.person for f in table}
+    gone = set(now.away).difference(now.scene) if name in TOWN else set[PersonId]()
+    everyone = {p: got for p, got in standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work, hurt).items()
+                if p not in heard and p not in sitting and p not in gone}
+    if theirs == "day":   # a day off is drawn at rest (SC72): their piece's plain standing
+        everyone |= {p: replace(got, pose="standing") for p in now.off if isinstance(got := everyone.get(p), Stand)}
+    page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)
+    anybodys = work_spot(catalogue, facts, {card for cards in now.running.values() for card in cards})
+    at = {spot.id: point(spot.fields["at"]) for spot in spots if spot.fields["picture"] == name}
+    instead = {spot.id: spot.instead for spot in spots}
+    rows = lit_as(_of(catalogue, "scenes"), light)
+    things = shown(facts, side, drawn_as(_of(catalogue, "scene"), rows))
+    cold = {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, catalogue.effects, now.out)}
+
+    def place(there: Seated, beside: dict[PersonId, Stand]) -> Placed:
+        return Placed(facts, name, at, instead, catalogue.cards, things,
+                      {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded, **beside},
+                      here | {p: (Case(ALWAYS, True),) for p in beside}, {f.person: (f.x, f.y) for f in there.figures},
+                      states_of(rows), feet_of(rows), grounds_of(spots),
+                      layers_of(rows), burns_of(rows), side, anybodys, cold,
+                      unlit_of(rows), over_of(rows))
+
+    beds, abed = beds_of(rows, things), abed_of(_of(catalogue, "poses"))
+    there, beside = seated(everyone, name, now.scene, spots, table=table, beds=beds, abed=abed), dict[PersonId, Stand]()
+    if staged is not None and not isinstance(staged.seats, tuple):
+        first_look = place(there, {})
+        placed_now = {p for p in (PLAYER, *staged.who) if first_look.person(p) is not None}
+        missing = [p for p in staged.who if p not in placed_now and p not in heard]
+        spot = staged.seats or _said(record.fields.get("seats"), facts)
+        if spot is not None:
+            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None, hurt), beds=beds, abed=abed)
+        elif (next_to := anchor(staged.who, placed_now)) is not None:
+            beside = guests(catalogue, facts, missing, "", next_to, hurt)
+    seats, placed = there.figures, place(there, beside)
+    files = files_of(_of(catalogue, "files"))
+
+    def inside(x: int, y: int) -> bool:
+        return 0 <= x <= size[0] and 0 <= y <= size[1] + _HALF
+
+    pieces = tuple(files.piece(p) for p in placed.pieces(inside))
+    looks, posed = looks_of(catalogue.screens)
+    figures = tuple(replace(files.figure(f), face=face_of(f.person, looks.get(f.person, ()), posed, facts))
+                    for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
+    built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
+    return Picture(name, _shows(catalogue, told or facts, record, page), *size, light,
+                   pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), *ash_in(record, facts, size, catalogue.states.values()))
+
+
+def picture(catalogue: Catalogue, facts: KeptFacts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:
+    """The picture of a place's page. None: there is no such page, or it hasn't opened. `light` is the playing scene's, or
+    else `town_light`'s; `now` is `now_of` the save."""
+    record = next((p for p in _of(catalogue, "pages") if p.id == page), None)
+    if record is None or not facts.holds(record.when):
+        return None
+    name = _said(record.fields.get("picture"), facts)
+    return None if name is None else drawn(catalogue, facts, name, light, now)

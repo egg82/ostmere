@@ -4,14 +4,13 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 from sheet_check import Names
-from sheet_model import Record, Sheet
+from sheet_model import OPENING, Record, Sheet
 
 COMES_BY = ("job", "scene", "find", "claim")
-OPENING = ("cook_roots",)
-"""Jobs of the first two days that go on after them. Their own sheet stands on another branch."""
 
 
-def problems(sheets: list[Sheet], words: list[Record], skills: set[str]) -> list[str]:
+def problems(sheets: list[Sheet], words: list[Record], skills: set[str], opening: frozenset[str] = frozenset()) -> list[str]:
+    """`opening` is the stores that only the opening has."""
     names, items, out = Names(), {w["id"]: w for w in words if w["kind"] == "item"}, list[str]()
     for sheet in sheets:
         names.add(sheet)
@@ -19,7 +18,7 @@ def problems(sheets: list[Sheet], words: list[Record], skills: set[str]) -> list
     says = {w["id"] for w in words if w["kind"] == "state"}
     cards = [(s.id, c) for s in sheets for c in s["play"]]
     for stretch, card in cards:
-        out += [f"{stretch}: card {card['id']}: {x}" for x in (*_card(card, set(items), skills, rates, names), *_left(card, says, names))]
+        out += [f"{stretch}: card {card['id']}: {x}" for x in (*_card(card, set(items) | (opening if stretch == OPENING else frozenset()), skills | ({None} if stretch == OPENING else set()), rates, names), *_left(card, says, names))]
     counts = {s["id"] for sheet in sheets for s in sheet["states"] if s["kind"] == "count"}
     out += [f"{s}: card {c['id']}: no count called {c['out_of']}" for s, c in cards if "out_of" in c and c["out_of"] not in counts]
     out += _heirs([c for _, c in cards], names)
@@ -27,7 +26,7 @@ def problems(sheets: list[Sheet], words: list[Record], skills: set[str]) -> list
     return out + list(_stores(items, made))
 
 
-def _card(card: Record, items: set[str], skills: set[str], rates: set[str], names: Names) -> Iterator[str]:
+def _card(card: Record, items: set[str], skills: set[str | None], rates: set[str], names: Names) -> Iterator[str]:
     if "kind" not in card:
         yield from (f"{key} is only for a standing card" for key in ("takes", "makes", "meets", "retired_by", "share_to", "by_itself", "pool", "out_of") if key in card)
         return
@@ -75,6 +74,8 @@ def _heirs(cards: list[Record], names: Names) -> Iterator[str]:
 def _stores(items: dict[str, Record], made: set[str]) -> Iterator[str]:
     for name, item in items.items():
         by = item.get("comes_by")
+        if item.get("rounds", "up") != "up":
+            yield f"item {name}: rounds {item['rounds']}, and up is the only way there is"
         if by is None and name not in made:
             yield f"item {name}: no standing card makes it, and it doesn't say what does"
         elif by is not None and by not in COMES_BY:
@@ -84,13 +85,13 @@ def _stores(items: dict[str, Record], made: set[str]) -> Iterator[str]:
 
 
 def needs(sheets: list[Sheet], rows: list[Record], words: list[Record]) -> Iterator[str]:
-    """A need comes on by fires, stores and jobs that there are, and a job that meets one is in its list."""
+    """A need of the town's comes on by fires, stores and jobs that there are, and a job that meets one is in its list."""
     rates = {f"{s.id}/{r['id']}" for s in sheets for r in s["rates"]}
     items = {w["id"] for w in words if w["kind"] == "item"}
     cards = {c["id"]: c for s in sheets for c in s["play"]}
     for row in rows:
         named = [(r, rates) for on in row["on"] for r in on.get("of", [])] + [(on["empty"], items) for on in row["on"] if "empty" in on]
         yield from (f"need {row['id']}: there is no {name}" for name, known in named if name not in known)
-        yield from (f"need {row['id']}: no card called {c}" for c in row["met_by"] if c not in cards and c not in OPENING)
+        yield from (f"need {row['id']}: no card called {c}" for c in row["met_by"] if c not in cards)
     met = {(row["id"], c) for row in rows for c in row["met_by"]}
     yield from (f"card {i}: it isn't in the list of what meets {c['meets']['need']}" for i, c in cards.items() if "meets" in c and (c["meets"]["need"], i) not in met)

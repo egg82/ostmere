@@ -3,6 +3,8 @@
 // classes, [attr] and [attr="v"], descendant and child combinators, selector lists). Layout is whatever a test sets
 // with `rect`. Installed on globalThis by `install()`.
 
+import { compile, hasClass, matches, textWalk } from "./fake-dom-select";
+
 type Listener = (e: FakeEvent) => void;
 
 export class FakeEvent {
@@ -49,7 +51,7 @@ export class FakeEl {
     return {
       add: (...c: string[]) => { const s = names(); for (const x of c) s.add(x); set(s); },
       remove: (...c: string[]) => { const s = names(); for (const x of c) s.delete(x); set(s); },
-      contains: (c: string) => names().has(c),
+      contains: (c: string) => hasClass(this.className, c),
       toggle: (c: string, force?: boolean) => {
         const s = names();
         const on = force ?? !s.has(c);
@@ -60,6 +62,7 @@ export class FakeEl {
     };
   }
 
+  get parentNode(): FakeEl | null { return this.parent ?? null; }
   get isConnected(): boolean {
     let n: FakeEl | null = this;
     while (n.parent) n = n.parent;
@@ -79,6 +82,14 @@ export class FakeEl {
     const sibs = this.parent?.children ?? [];
     return sibs[sibs.indexOf(this) + 1] ?? null;
   }
+  inert = false;
+  get childNodes(): (FakeEl | string)[] { return [...this.kids]; }
+  private tall: number | null = null;
+  private room: number | null = null;
+  get scrollHeight(): number { return this.tall ?? 0; }
+  set scrollHeight(v: number) { this.tall = v; }
+  get clientHeight(): number { return this.room ?? this.rect.height; }
+  set clientHeight(v: number) { this.room = v; }
   get offsetWidth(): number { return this.rect.width; }
   get offsetHeight(): number { return this.rect.height; }
   get offsetParent(): FakeEl | null { return this.hidden ? null : this.parent; }
@@ -91,7 +102,7 @@ export class FakeEl {
   append(...k: (FakeEl | string)[]): void { for (const x of k) { const a = this.adopt(x); this.kids.push(a); } }
   prepend(...k: (FakeEl | string)[]): void { const a = k.map((x) => this.adopt(x)); this.kids.unshift(...a); }
   replaceChildren(...k: (FakeEl | string)[]): void {
-    for (const c of this.kids) if (typeof c !== "string") c.parent = null;
+    for (const c of this.kids) if (typeof c !== "string") { c.letGo(); c.parent = null; }
     this.kids = [];
     this.append(...k);
   }
@@ -103,6 +114,11 @@ export class FakeEl {
   before(...k: FakeEl[]): void {
     for (const x of k) this.parent?.insertBefore(x, this);
   }
+  replaceWith(...k: FakeEl[]): void {
+    if (!this.parent) return;
+    this.before(...k);
+    this.remove();
+  }
   after(...k: FakeEl[]): void {
     const parent = this.parent;
     if (!parent) return;
@@ -111,8 +127,14 @@ export class FakeEl {
   }
   remove(): void {
     if (!this.parent) return;
+    for (const n of [this, ...this.querySelectorAll("dialog")]) n.modal = false;   // as in a browser: still open, and no close event
+    this.letGo();
     this.parent.kids = this.parent.kids.filter((k) => k !== this);
     this.parent = null;
+  }
+  /** As in a browser: what is taken out, or moved, loses the focus. */
+  private letGo(): void {
+    if (this.contains(fakeDocument.activeElement)) fakeDocument.activeElement = null;
   }
   contains(n: FakeEl | null): boolean {
     for (let x = n; x; x = x.parent) if (x === this) return true;
@@ -129,6 +151,7 @@ export class FakeEl {
   setAttribute(k: string, v: string): void { this.attrs.set(k, String(v)); }
   getAttribute(k: string): string | null { return this.attrs.get(k) ?? null; }
   removeAttribute(k: string): void { this.attrs.delete(k); }
+  attrValues(): string[] { return [...this.attrs.values()]; }
   attr(k: string): string | undefined {
     if (k.startsWith("data-")) return this.dataset[k.slice(5).replace(/-(\w)/g, (_, c: string) => c.toUpperCase())];
     return this.attrs.get(k);
@@ -160,6 +183,7 @@ export class FakeEl {
   /** A click, as a press would make one: nothing on a disabled control. */
   click(): void { if (!this.disabled) this.dispatchEvent(new FakeEvent("click")); }
   focus(): void { fakeDocument.activeElement = this; }
+  select(): void { /* nothing is selected here: a test sets the value whole */ }
   setPointerCapture(): void { /* moves arrive on this node anyway: tests dispatch them here */ }
   getBoundingClientRect(): Rect { return this.rect; }
   /** Every scrollIntoView asked of this node, with its options: nothing lays out here, so a test reads what was asked. */
@@ -167,19 +191,25 @@ export class FakeEl {
   /** The node's scroll-margin-top at each of those calls. */
   readonly scrollMargins: string[] = [];
   scrollIntoView(options?: unknown): void { this.scrolls.push(options ?? null); this.scrollMargins.push(this.style["scrollMarginTop"] ?? ""); }
-  showModal(): void { this.open = true; }
-  close(): void { if (!this.open) return; this.open = false; this.dispatchEvent(new FakeEvent("close")); }
+  /** In the top layer, over everything and cut off by nothing. */
+  onTop = false;
+  showPopover(): void { this.onTop = true; }
+  hidePopover(): void { this.onTop = false; }
+  modal = false;
+  showModal(): void { if (this.open && !this.modal) throw new Error("InvalidStateError: the dialog is open and not modal"); this.open = this.modal = true; }
+  close(): void { if (!this.open) return; this.open = this.modal = false; this.dispatchEvent(new FakeEvent("close")); }
 
-  matches(selector: string): boolean { return selector.split(",").some((s) => matchComplex(this, s.trim())); }
+  matches(selector: string): boolean { return matches(this, compile(selector)); }
   closest(selector: string): FakeEl | null {
     for (let n: FakeEl | null = this; n; n = n.parent) if (n.matches(selector)) return n;
     return null;
   }
   querySelectorAll<T = FakeEl>(selector: string): T[] {
-    const out: FakeEl[] = [];
+    const out: FakeEl[] = [], chains = compile(selector);
     const walk = (n: FakeEl): void => {
-      for (const k of n.children) {
-        if (selector.split(",").some((s) => matchComplex(k, s.trim(), this))) out.push(k);
+      for (const k of n.kids) {
+        if (typeof k === "string") continue;
+        if (matches(k, chains, this)) out.push(k);
         walk(k);
       }
     };
@@ -195,43 +225,18 @@ export class FakeEl {
   }
 }
 
-/** One compound selector: tag, .classes, [attr] / [attr="v"], :scope, :checked. */
-function matchCompound(n: FakeEl, sel: string, scope?: FakeEl): boolean {
-  if (sel === ":scope") return n === scope;
-  const m = /^([a-z][\w-]*)?((?:\.[\w-]+|\[[^\]]+\]|:scope|:checked)*)$/i.exec(sel);
-  if (!m) throw new Error(`fake-dom: selector not understood: ${sel}`);
-  if (m[1] && n.tagName !== m[1]) return false;
-  for (const part of m[2]!.match(/\.[\w-]+|\[[^\]]+\]|:scope|:checked/g) ?? []) {
-    if (part === ":scope") { if (n !== scope) return false; continue; }
-    if (part === ":checked") { if (!n.checked) return false; continue; }
-    if (part.startsWith(".")) { if (!n.classList.contains(part.slice(1))) return false; continue; }
-    const a = /^\[([\w-]+)(?:="([^"]*)")?\]$/.exec(part);
-    if (!a) throw new Error(`fake-dom: attribute selector not understood: ${part}`);
-    const v = n.attr(a[1]!);
-    if (v === undefined || (a[2] !== undefined && v !== a[2])) return false;
-  }
-  return true;
-}
-
-function matchComplex(n: FakeEl, sel: string, scope?: FakeEl): boolean {
-  const parts = sel.match(/>|(?:[^\s>[\]]+|\[[^\]]*\])+/g) ?? [];   // whitespace inside [attr="a b"] stays
-  const test = (node: FakeEl | null, i: number): boolean => {
-    if (!node || !matchCompound(node, parts[i]!, scope)) return false;
-    if (i === 0) return true;
-    if (parts[i - 1] === ">") return test(node.parent, i - 2);
-    for (let a = node.parent; a; a = a.parent) if (test(a, i - 1)) return true;
-    return false;
-  };
-  return test(n, parts.length - 1);
-}
-
 class FakeDocument {
   body = new FakeEl("body");
+  documentElement = ((root: FakeEl) => ({ clientWidth: 360, dataset: root.dataset, style: root.style }))(new FakeEl("html"));
   activeElement: FakeEl | null = null;
   /** What elementFromPoint answers: a test points it at the node under the pointer. */
   under: FakeEl | null = null;
   private readonly on = new Map<string, { f: Listener; capture: boolean }[]>();
+  /** A page of a test gone by must not answer this one's events. */
+  forget(): void { this.on.clear(); }
   createElement(tag: string): FakeEl { return new FakeEl(tag); }
+  createTreeWalker(root: FakeEl): { nextNode(): unknown } { return textWalk(root); }
+  createElementNS(_ns: string, tag: string): FakeEl { return new FakeEl(tag); }
   addEventListener(type: string, f: Listener, opts?: boolean | { capture?: boolean }): void {
     const capture = typeof opts === "object" ? opts.capture === true : opts === true;
     this.on.set(type, [...(this.on.get(type) ?? []), { f, capture }]);
@@ -252,6 +257,7 @@ class FakeDocument {
 export const fakeDocument = new FakeDocument();
 
 export function install(): void {
+  if (typeof ResizeObserver === "undefined") Object.assign(globalThis, { ResizeObserver: class { observe(): void { /* no layout here */ } disconnect(): void { /* nor kept */ } } });
   const store = new Map<string, string>();
   const sessionStorage = {
     getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); },
@@ -275,9 +281,11 @@ export function install(): void {
     },
   };
   // getComputedStyle answers a node's own inline overflow-y: nothing cascades here
-  const win = { addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
+  const win = { innerWidth: 360, innerHeight: 740, requestAnimationFrame: (f: () => void) => setTimeout(f, 0), addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, removeEventListener: () => {}, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
+    setInterval: () => 0, clearInterval: () => undefined,   // nothing ticks unless a test says so
+    scrollY: 0, scrollTo: (_x: number, y: number) => { win.scrollY = y; },
     getComputedStyle: (n: FakeEl) => ({ overflowY: n.style["overflowY"] ?? "" }) };
-  Object.assign(globalThis, { document: fakeDocument, sessionStorage, location, history, window: win, Event: FakeEvent });   // a part's own events (dom.acted) go through the fake tree
+  Object.assign(globalThis, { document: fakeDocument, sessionStorage, location, history, window: win, Event: FakeEvent, NodeFilter: { SHOW_TEXT: 4 } });   // a part's own events (dom.acted) go through the fake tree
 }
 
 /** A pointer event of `type` at (x, y), from pointer 1. */

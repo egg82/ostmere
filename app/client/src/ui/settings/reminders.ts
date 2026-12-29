@@ -4,7 +4,8 @@
 // (the slider and "Any time"), shown once any kind is on and applying to all of them. Turning the first kind on
 // asks the browser's permission with the purpose already on screen. A server from before reminders offers no row; one without a VAPID key, or a
 // browser that cannot push, says so and offers nothing. On open the row checks the browser's subscription against
-// the server's, so it never shows on when either side has let go.
+// the server's, so it never shows on when either side has let go. The new game's settings list the absence reminder
+// alone ("absence"): what a device has on of the other two is sent back as it is stored.
 import { httpReminders, type Reminder, type RemindersApi } from "../../api/reminders";
 import { remindersConfig, type RemindersConfig } from "../../app/pageconfig";
 import { browserEnv, current, pushCap, subscribe, zone, type PushCap, type Subscribed } from "../../app/push";
@@ -31,6 +32,10 @@ export function rowState(cfg: RemindersConfig | null | undefined, cap: PushCap):
   if (cfg === undefined) return "hidden";
   return cfg === null ? "unavailable" : cap;
 }
+
+export type RowText = Pick<Text, "get" | "fill">;
+/** The kinds a row lists. */
+export type Kinds = "all" | "absence";
 
 export interface ReminderDeps {
   api: RemindersApi;
@@ -69,7 +74,7 @@ export class ReminderRow {
   private key = "";
   private timer: ReturnType<typeof setTimeout> | null = null;
 
-  constructor(private readonly text: Text, private readonly deps: ReminderDeps = BROWSER) {
+  constructor(private readonly text: RowText, private readonly deps: ReminderDeps = BROWSER, private readonly kinds: Kinds = "all") {
     this.said.setAttribute("aria-live", "polite");
     this.slider = new HourSlider({ from: text.get(K.remindersFrom), until: text.get(K.remindersUntil) }, START,
       () => { this.sayWindow(); this.changed(true); });
@@ -84,11 +89,13 @@ export class ReminderRow {
     this.handsBox.addEventListener("change", () => void this.keep(this.absence, this.handsBox.checked, this.story));
     this.storyBox.type = "checkbox";
     this.storyBox.addEventListener("change", () => void this.keep(this.absence, this.handsFree, this.storyBox.checked));
-    this.controls.append(
-      kind(this.awayBox, text.get(K.remindersAwayKind), text.get(K.remindersAwayKindSaid), "reminders-away-kind", this.choices),
-      kind(this.handsBox, text.get(K.remindersHandsFree), text.get(K.remindersHandsFreeSaid), "reminders-hands"),
-      kind(this.storyBox, text.get(K.remindersStory), text.get(K.remindersStorySaid), "reminders-story"),
-      this.windowBox);
+    this.controls.append(kind(this.awayBox, text.get(K.remindersAwayKind), text.get(K.remindersAwayKindSaid), "reminders-away-kind", this.choices));
+    if (kinds === "all") {
+      this.controls.append(
+        kind(this.handsBox, text.get(K.remindersHandsFree), text.get(K.remindersHandsFreeSaid), "reminders-hands"),
+        kind(this.storyBox, text.get(K.remindersStory), text.get(K.remindersStorySaid), "reminders-story"));
+    }
+    this.controls.append(this.windowBox);
     this.root.append(el("h3", "part-heading", text.get(K.remindersHeading)), this.said, this.controls);
     this.root.hidden = true;
     this.sayWindow();
@@ -163,7 +170,7 @@ export class ReminderRow {
   }
 
   private drawState(changedNow: boolean): void {
-    const some = this.absence || this.handsFree || this.story;
+    const some = this.absence || (this.kinds === "all" && (this.handsFree || this.story));
     this.awayBox.checked = this.absence;
     this.handsBox.checked = this.handsFree;
     this.storyBox.checked = this.story;
