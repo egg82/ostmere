@@ -144,8 +144,8 @@ def unsent(conn: Connection) -> list[DeviceRecord]:
 
 def claim(conn: Connection, device_id: int, visited_at: datetime, now: datetime, apart: timedelta = timedelta(0)) -> bool:
     """Marks the device's reminder sent for the visit `visited_at`; True only for the caller that did. Another job's
-    claim, a visit since `visited_at`, or one of the five kinds gone within `apart`, leaves nothing to mark. Commit before sending, so a crash loses a reminder
-    and never doubles one."""
+    claim, a visit since `visited_at`, or one of the five kinds gone within `apart`, leaves nothing to mark. Commit
+    before sending, so a crash loses a reminder and never doubles one."""
     won = conn.execute(update(rd).where(and_(
         or_(rd.c.told_at.is_(None), rd.c.told_at <= now - apart),
         rd.c.id == device_id, rd.c.visited_at == visited_at,

@@ -41,8 +41,7 @@ def spaced(now: datetime, *sent: datetime | None) -> bool:
 def due(visited_at: datetime, after: timedelta, last_sent_at: datetime | None, now: datetime, tz: str,
         from_hour: int, until_hour: int, told_at: datetime | None = None) -> bool:
     """True when the player has been away `after`, no reminder has gone since that visit, the last notice of another kind
-    (`told_at`) is APART ago, and the device's local hour
-    is inside the player's window. A visit after the last send re-arms it; nothing else does, so one absence sends at
+    (`told_at`) is APART ago, and the device's local hour is inside the player's window. A visit after the last send re-arms it; nothing else does, so one absence sends at
     most one reminder."""
     if last_sent_at is not None and last_sent_at >= visited_at:
         return False

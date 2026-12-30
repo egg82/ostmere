@@ -1,6 +1,6 @@
 """What a notification says: never how long the player has been away, what finished, or anything else about the game.
-Each kind has a small pool (`lines.json` for the absence reminder, `hands_free_lines.json` for the hands-free notice, `story_lines.json` for the old game's story notice, `five_lines.json` for the five); a
-line is picked by a hash of the account and the moment it is for, so the job needs no counter and a device is sent the
+Each kind has a small pool (`lines.json` for the absence reminder, `five_lines.json` for the five, and for the old game's two notices
+`hands_free_lines.json` and `story_lines.json`); a line is picked by a hash of the account and the moment it is for, so the job needs no counter and a device is sent the
 same line however often it is asked."""
 
 import hashlib

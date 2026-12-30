@@ -51,5 +51,6 @@ only (`app/client/src/telemetry.ts`; config `app/ashfall_app/page_config.py`).
 Reminders: `app/ashfall_app/reminders/`, run as `app/ashfall_app/jobs/`; the table is `reminder_devices`
 (`app/ashfall_app/db/reminders.py`). Only the job asks its question: the api and page config read its offered absences
 and push-host check, and accounts and saves touch the table, not the module. That fails the many-callers test, so it is
-not a system; it becomes a locator row when a second caller of `due` (the story digest) exists. Off is no row. Design:
-`docs/design/reminders.md`.
+not a system; it becomes a locator row when a second caller of `due` (the story digest) exists. Off is no row. The five kinds
+of the new game are sent from `town_news` (`app/ashfall_app/db/stored/town_news.py`), which the keep-ahead job fills and a visit
+empties. Design: `docs/design/reminders.md`.
