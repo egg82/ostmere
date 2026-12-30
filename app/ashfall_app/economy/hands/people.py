@@ -12,8 +12,7 @@ from ...engine.core.ids import CardId
 from ..cardlife.hurts import off_work
 from ..cardlife.own_jobs import firsts, makers, rounds
 from ..cards import all_day, is_open, state_of
-from .claims import parts_of
-from ..needs.food_first import food_first, parted, rests
+from .claims import after_claims, parts_of
 from ..placing import split, town_mixes
 from ..placing.on_crew import Crews
 from .line_runs import held_line
@@ -143,27 +142,11 @@ class Folk(Crews):
             work = self.work_of(crew, also, cant)
         unset = who != PLAYER and not idle and not keeps_to_mix(self.town, who, crew)
         made = alike(self._makers(who, (*open_, *theirs))) if unset else ()
-        food = food_first(self.town, (*open_, *theirs)) if self.mix_unset(who) else ()
         now = (*own, *work) if crew and crew == self.town_mix_of.get(who) else (*work, *own)
-        return (*alike(firsts(self.town, who, self.own(who))), *made, *food, *now, *(alike(open_) if unset else ()))
+        return (*alike(firsts(self.town, who, self.own(who))), *made, *now, *(alike(open_) if unset else ()))
 
     def _makers(self, who: PersonId, could: tuple[CardId, ...]) -> tuple[CardId, ...]:
         return makers(self.town, who, lambda named: self._is(named, who), could)
-
-    def mix_unset(self, who: PersonId) -> bool:
-        """The mix they are on isn't one that the player set, as EN81 has it, and no job has their whole day."""
-        crew = self.crew_of.get(who)
-        if who == PLAYER or who in self.away or any(card.hours_out is not None for card in self.for_crew.get(crew or CrewId(""), ())):
-            return False
-        return not keeps_to_mix(self.town, who, crew) and all(runs(self.town, whose).card is None for whose in (who, crew) if whose)
-
-    def rest_of(self, who: PersonId, day: tuple[Shares, ...]) -> Shares:
-        """While the town is tired, half of a mix that nobody has set rests, however many jobs it has (942). A job of their own, and a store it waits for, go before it."""
-        cant = self.cant_of(who)
-        could = tuple(card.id for card in self.open if card.id not in cant)
-        if not self.mix_unset(who) or not (rest := rests(self.town, (c for c in self.for_all if c not in cant))) or firsts(self.town, who, self.own(who)) or self._makers(who, could):
-            return {}
-        return {card: Fraction(1, 2 * len(rest)) for card in rest if any(card in plan for plan in day)}
 
     def times_of(self, who: PersonId, off: Set[CardId]) -> Iterable[split.Timed]:
         """Their time in parts. `off`: what a hurt keeps them from."""
@@ -172,7 +155,7 @@ class Folk(Crews):
         if mix and mix == self.town_mix_of.get(who) and not self._that_can(shares_now(self.town, who), {*open_}):
             return split.split(self.town, mix, without(alike(firsts(self.town, who, self.own(who))), off), open_, off, claims)
         day = without(self.day_of(who), off)
-        return parted(self.rest_of(who, day), day, claims, self.in_order(who))
+        return ((WHOLE, after_claims(day, claims, self.in_order(who)) if claims else day, claims),)
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""

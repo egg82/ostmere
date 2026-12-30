@@ -10,7 +10,7 @@ from ....design.opening.needs import Need, Tone
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ....economy.limits.held import gone_out
 from ....economy.needs.cures import opened
-from ....economy.needs.food_first import helping
+from ....economy.needs.helps import helping
 from ....economy.needs.town import RESTED, has_left, on as town_needs_on
 from ....economy.hands.days import waits_of
 from ....economy.state import NeedIs, OnStore, Rule, TapRule
