@@ -655,7 +655,7 @@ export interface components {
             queue_as: components["schemas"]["Queueing"] | null;
             /**
              * Cuts In
-             * @description A tap of it now takes the hands from the job that has them: the page says nothing of Next for it.
+             * @description A tap of it now takes the hands from the job that has them, or would from one tapped just before it: the page says nothing of Next for it.
              */
             cuts_in: boolean;
             /**

@@ -11,6 +11,8 @@ export interface Answers {
   readonly node: HTMLElement;
   /** Marks the one that is picked. */
   mark(answer: string | null): void;
+  /** This one has been given and nothing has come back yet: no other can be picked. Null: they can again. */
+  given(answer: string | null): void;
   /** The same answers with what they cost and lack as it is now, their buttons kept. False: what stands here can't show these. */
   update(answers: Answer[], view: View): boolean;
 }
@@ -36,12 +38,18 @@ function sameShown(was: readonly Answer[], answers: readonly Answer[]): Answer[]
   return now.map((a) => a.answer).join() === was.map((a) => a.answer).join() ? now : null;
 }
 
-function button(first: Answer, p: Picking, seen: () => void = () => undefined): { node: HTMLButtonElement; set(a: Answer, told: HTMLElement[]): void } {
+interface Button { node: HTMLButtonElement; set(a: Answer, told: HTMLElement[]): void; shut(on: boolean): void }
+
+function button(first: Answer, p: Picking, seen: () => void = () => undefined): Button {
   const node = el("button", "pick", first.button);
   let a = first, can = false, told: HTMLElement[] = [];
   node.type = "button";
   node.dataset.answer = a.answer;
   node.setAttribute("aria-pressed", String(a.stands));
+  const grey = (on: boolean): void => {
+    if (on) node.setAttribute("aria-disabled", "true");
+    else node.removeAttribute("aria-disabled");
+  };
   node.addEventListener("click", () => {
     seen();
     if (can) p.pick(a);
@@ -53,11 +61,11 @@ function button(first: Answer, p: Picking, seen: () => void = () => undefined): 
       a = now;
       told = says;
       can = caseOf(a) === "open" && !(p.change && a.stands);
-      if (can) node.removeAttribute("aria-disabled");
-      else node.setAttribute("aria-disabled", "true");
+      grey(!can);
       told.forEach((t, i) => { t.id ||= `${a.answer}-${i}`; });
       node.setAttribute("aria-describedby", told.map((t) => t.id).join(" "));
     },
+    shut: (on) => { grey(on || !can); },
   };
 }
 
@@ -94,9 +102,12 @@ const unsaid = (a: Answer): Answer =>
   (a.blocked ? { ...a, blocked: { ...a.blocked, short: a.blocked.short.filter((s) => !a.cost.some((p) => p.store === s.store)) } } : a);
 
 /** With none picked, the one that stands is marked. */
-function marker(buttons: HTMLButtonElement[], answers: readonly Answer[]): Answers["mark"] {
+function marks(buttons: Button[], answers: readonly Answer[]): Pick<Answers, "mark" | "given"> {
   const stands = answers.find((a) => a.stands)?.answer;
-  return (answer) => { for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.answer === (answer ?? stands))); };
+  return {
+    mark: (answer) => { for (const { node } of buttons) node.setAttribute("aria-pressed", String(node.dataset.answer === (answer ?? stands))); },
+    given: (answer) => { for (const b of buttons) b.shut(answer !== null && b.node.dataset.answer !== answer); },
+  };
 }
 
 function listed(p: Picking, terms: Terms): Answers {
@@ -123,7 +134,7 @@ function listed(p: Picking, terms: Terms): Answers {
     });
     return now !== null;
   };
-  return { node, mark: marker(rows.map((r) => r.b.node), p.answers), update };
+  return { node, ...marks(rows.map((r) => r.b), p.answers), update };
 }
 
 /** A row for each heading and a column for each answer. A phone shows one column, and the answers' buttons above it turn to theirs. */
@@ -179,5 +190,5 @@ function sideBySide(p: Picking, terms: Terms): Answers {
     });
     return true;
   };
-  return { node, mark: marker(buttons.map((b) => b.node), p.answers), update };
+  return { node, ...marks(buttons, p.answers), update };
 }

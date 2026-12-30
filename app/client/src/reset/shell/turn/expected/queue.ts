@@ -3,7 +3,7 @@ import { type Entry, entryOf, type Row, setQueue, stays, withCard } from "../../
 import { type Card, hasHands } from "../../../work/facts";
 import type { Action } from "../../actions";
 import type { View } from "../../screen";
-import { counted, handsTo, taken } from "./hands";
+import { atOnce, byHand, byItself, counted, handsTo, taken } from "./hands";
 
 type SetQueue = Extract<Action, { kind: "set_queue" }>;
 
@@ -38,11 +38,12 @@ function listed(view: View, queue: readonly Entry[]): View | null {
 
 /** One more of it by a tap: at once where the hands are free or it cuts in, or else last, or in the one place before the rules (914). */
 export function tapped(view: View, card: Card, now: number): View {
+  if (!byHand(card)) return { ...view, cards: view.cards.map((c) => (c === card ? byItself(c, now) : c)) };
   const day = view.days[0], kind = card.queue_as === "run" ? "run" : "tap", rows = view.queued.map(entryOf);
   const entry = { kind, card: card.card, times: 1, before_rules: false } as const;
   if (!hasHands(view) || card.cuts_in) {
     const first = made(view, entry), joins = view.queued[0];
-    if (!first) return view;
+    if (!first || atOnce(card)) return view;
     const with1 = joins?.kind === kind && joins.card === card.card && !joins.before_rules && view.queued_on === null
       ? [{ ...joins, times: joins.times + 1 }, ...view.queued.slice(1)] : [first, ...view.queued];
     return handsTo({ ...view, queued: with1 }, card.card, now);

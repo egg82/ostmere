@@ -1,5 +1,6 @@
 // A tap on a card's row (SC23): one more of it, started or put in Next, or it opens what the card asks first.
 import { tapFeedback } from "../../ui/dom";
+import { atOnce } from "../shell/turn/expected/hands";
 import { wishes } from "../shell/turn/wishes";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
@@ -21,7 +22,7 @@ export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement,
   let shown: { card: Card; view: View } | null = null;
   let down = false;
   // what isn't known before the answer (turn/expected) stays pressed till it comes
-  const press = (): void => { node.classList.toggle("pressed", down || doing.busy && shown?.card.queue_as === null); };
+  const press = (): void => { node.classList.toggle("pressed", down || doing.busy && !!shown && (shown.card.queue_as === null || atOnce(shown.card))); };
   const doing = new Doing(ctx, () => { tap.setAttribute("aria-busy", String(doing.busy)); press(); });
   const wish = wishes(ctx.actions, doing);
   tap.addEventListener("click", () => {
