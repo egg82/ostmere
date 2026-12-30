@@ -13,7 +13,7 @@ from ..shares import NONE, WHOLE, Table, Worker
 from ..stores import Town
 from .mixes import runs, saved_shares, set_by_player, shares_of
 from .pace import fit
-from .people import Folk
+from .people import folk_of
 from ..placing import turns
 from ..placing.on_crew import in_town
 
@@ -98,7 +98,7 @@ def day_off(town: Town) -> frozenset[PersonId]:
 def stands_idle(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId) -> bool:
     """A mix that the player set for them, or for their crew, has jobs, and nothing on their day can run (SC72). It is read off the hours that
     the table gives, so a store at its edge holds it as it holds its makers (Economy.parted)."""
-    crew = None if who == PLAYER else Folk(town).crew_of.get(who)
+    crew = None if who == PLAYER else folk_of(town).crew_of.get(who)
     if who in turns.resting(town) or not any(whose and set_by_player(town, whose) and saved_shares(town, runs(town, whose).mix) for whose in (who, crew)):
         return False
     of = bar_of(town, workers, table, who)

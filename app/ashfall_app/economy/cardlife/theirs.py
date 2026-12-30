@@ -11,7 +11,7 @@ from ...design.ids import PLAYER, CrewId, PersonId, StateId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cards import Wait, state_of, waits
-from ..hands.people import Folk
+from ..hands.people import Folk, folk_of
 from ..skills.pupils import pupil
 from ..stores import Town
 from .parties import why_not
@@ -39,7 +39,7 @@ def _named_by(card: Card, states: frozenset[StateId]) -> bool:
 
 
 def _of(town: Town, cards: Iterable[Card]) -> Mapping[CardId, tuple[Named, ...]]:
-    folk = Folk(town)
+    folk = folk_of(town)
     return {card.id: who for card in cards if (who := _doers(folk, card))}
 
 
