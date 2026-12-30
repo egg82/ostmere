@@ -5,7 +5,8 @@ from dataclasses import replace
 from typing import Any
 
 import pytest
-from sqlalchemy import Connection, event, select, update
+from sqlalchemy import Connection, event, select, text, update
+from sqlalchemy.exc import IntegrityError
 
 from ashfall_app.db import towns as rows
 from ashfall_app.db.tables import town_said, towns
@@ -136,20 +137,18 @@ def test_a_finished_cards_words_go_in_once_they_have_been_on_screen(town: Town):
     assert lines(town) == ["gives", "then", "chat", "walked"]
 
 
-def test_a_write_that_fails_keeps_nothing_and_the_next_one_keeps_it(town: Town, monkeypatch: pytest.MonkeyPatch):
+def test_a_write_that_fails_keeps_nothing_and_the_next_one_keeps_it(town: Town):
     read(town)
     town.game.clock.tick(3 * DAY)
     answer = town.open()
     before, there = town.row(), lines(town)
-    real = rows.keep
-
-    def broken(*a: Any) -> None:
-        raise RuntimeError("no room")
-    monkeypatch.setattr(rows, "keep", broken)
-    with pytest.raises(RuntimeError):
+    with town.engine.begin() as conn:
+        conn.execute(text("ALTER TABLE town_said ADD CONSTRAINT no_room CHECK (false) NOT VALID"))
+    with pytest.raises(IntegrityError):
         town.reads(answer)
     assert (lines(town), town.row()) == (there, before)
-    monkeypatch.setattr(rows, "keep", real)
+    with town.engine.begin() as conn:
+        conn.execute(text("ALTER TABLE town_said DROP CONSTRAINT no_room"))
     town.reads(answer)
     assert lines(town) == [*there, "home_first", "walked"]
 
@@ -158,12 +157,13 @@ def test_a_report_that_loses_to_another_devices_write_is_kept_once(town: Town, m
     read(town)
     town.game.clock.tick(3 * DAY)
     answer = town.open()
-    real, tries = rows.replace, list[int]()
+    real, tries = rows.land, list[int]()
 
-    def beaten(*a: Any) -> bool:
+    def beaten(conn: Connection, account_id: int, rev: int, *a: Any, **k: Any) -> rows.Landed:
+        """The first write goes over a row that has moved on."""
         tries.append(1)
-        return len(tries) > 1 and real(*a)
-    monkeypatch.setattr(rows, "replace", beaten)
+        return real(conn, account_id, rev - 1 if len(tries) == 1 else rev, *a, **k)
+    monkeypatch.setattr(rows, "land", beaten)
     town.reads(answer)
     assert len(tries) == 2
     assert lines(town) == ["gives", "then", "chat", "home_first", "walked"]

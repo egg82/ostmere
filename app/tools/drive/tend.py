@@ -1,27 +1,26 @@
-"""The town set up for the time away: parties sent, the player's own rules, Next filled up to the next visit, the mixes."""
+"""The town set up for the time away: parties sent, the player's own rules, Next filled up to the next visit."""
 from __future__ import annotations
 
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ashfall_app.design.cards import ByParty
-from ashfall_app.design.ids import PLAYER, CrewId, PersonId
+from ashfall_app.design.ids import PLAYER, PersonId
 from ashfall_app.economy.state import AmountMark, CardShare, MixRule, OnStore, Queued, QueuedRun, QueuedTap, ShareMark, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game import actions as a
 from ashfall_app.game.screen import CardView, View
 from ashfall_app.game.show.picked import could_go
-from ashfall_app.game.work import Queueing
+from ashfall_app.game.work import JobOrder, Queueing
 
-from .see import goal_cards, level, makers, picks, press, rows, short, toward
+from .see import goal_cards, leads, makers, picks, press, rows, short, toward
 
 if TYPE_CHECKING:
     from .policy import Policy
     from .visit import Visit
 
 NEXT_ROWS = 6
-MIX_PARTS = 6
 MOST_TIMES = 500
 
 
@@ -31,14 +30,22 @@ def send_parties(visit: Visit) -> None:
         rule = known.doer
         if not card.most or card.out or card.back_at is not None or not isinstance(rule, ByParty) or known.at_share:
             continue
-        parties: list[tuple[PersonId, ...]] = [tuple(card.usual), tuple(card.if_empty.people) if card.if_empty else (),
-                                               could_go(rule)[:card.most], could_go(rule)[:card.least]]
+        boards = {p: visit.town.party(card.card, (p,)) for p in could_go(rule)}
+        here = tuple(p for p, board in boards.items() if not isinstance(board, a.Refusal) and not (board.refusal and board.refusal.people))
+        parties: list[tuple[PersonId, ...]] = [tuple(card.usual), tuple(card.if_empty.people) if card.if_empty else (), here[:card.most], here[:card.least]]
         for people in dict.fromkeys(p for p in parties if p):
             if visit.act(a.Send(card.card, people)):
                 visit.pause(2)
                 break
         else:
             visit.refused.append(card.card)
+
+
+def order_jobs(visit: Visit) -> None:
+    """The plus of a goal's job that Next doesn't take, a crew's."""
+    for card in goal_cards(visit.town.view()):
+        if card.job_order is JobOrder.OPEN and visit.act(a.OrderJob(card.card, True)):
+            visit.pause(2)
 
 
 def set_rules(visit: Visit) -> None:
@@ -95,10 +102,15 @@ def _add_waiting(visit: Visit) -> None:
             visit.act(a.SetQueue((*have, _queued(card))))
 
 
-def _picks(view: View, refused: list[CardId]) -> list[CardView]:
-    """What leads to a job whose send was refused, then the rest."""
+def mixed(visit: Visit) -> bool:
+    """The player's hands go by a mix whenever Next is through."""
+    return visit.policy.mixes and visit.town.view().days[0].active is not None
+
+
+def _picks(view: View, refused: list[CardId], mixed: bool) -> list[CardView]:
+    """What leads to a job whose send was refused, then the rest, which a mix sees to where there is one."""
     first = [y for x in view.cards if x.card in refused for y in toward(view, x)]
-    return list({x.card: x for x in (*first, *picks(view))}.values())
+    return list({x.card: x for x in (*first, *(leads(view) if mixed else picks(view)))}.values())
 
 
 def fill_next(visit: Visit, clear_only: bool = False) -> None:
@@ -112,7 +124,7 @@ def fill_next(visit: Visit, clear_only: bool = False) -> None:
     if clear_only:
         return
     _add_waiting(visit)
-    for pick in [x.card for x in _picks(visit.town.view(), visit.refused)]:
+    for pick in [x.card for x in _picks(visit.town.view(), visit.refused, mixed(visit))]:
         view = visit.town.view()
         card = next((x for x in view.cards if x.card == pick), None)
         have = rows(view)
@@ -131,8 +143,9 @@ def _repeat_next(visit: Visit) -> None:
     view = visit.town.view()
     goal = {x.card for x in goal_cards(view)}
     waits = {x.card for x in waiting_goals(visit.policy, view)}
+    builds = {x.card for x in view.cards if x.stages is not None}
     runs = [(r.entry, r.left_s) for r in view.queue.rows
-            if isinstance(r.entry, QueuedRun) and r.left_s and not r.lacks]
+            if isinstance(r.entry, QueuedRun) and r.left_s and not r.lacks and (not mixed(visit) or r.entry.card in builds)]
     if not runs:
         share = 0.0
     else:
@@ -147,46 +160,3 @@ def _repeat_next(visit: Visit) -> None:
         for e in queued)
     if want != queued:
         visit.act(a.SetQueue(want))
-
-
-def _mix_of(visit: Visit, takes: list[CardView]) -> tuple[CardShare, ...]:
-    """The goal's jobs that a mix takes and what makes what they lack; with none, what makes what is empty."""
-    view = visit.town.view()
-    goal = goal_cards(view)
-    lacked = [k for x in goal for k in short(x)]
-    picked = [x for x in goal if x in takes] + [x for x in makers(view, lacked) if x in takes]
-    if not picked:
-        empty = [s.store for s in view.stores if s.wants or (h := level(view, s)) is not None and h < 1]
-        picked = [x for x in makers(view, empty) if x in takes] or takes
-    cards = list({x.card: x for x in picked}.values())[:MIX_PARTS]
-    return tuple(CardShare(x.card, 10_000 // len(cards)) for x in cards)
-
-
-def _run_mix(visit: Visit, mix: MixId, parts: tuple[CardShare, ...]) -> None:
-    if all(x.id != mix or x.parts != parts for x in visit.town.view().mixes):
-        visit.act(a.SaveMix(mix, parts, str(mix)))
-
-
-def set_mix(visit: Visit) -> None:
-    view = visit.town.view()
-    if all(s.screen.value != "mixes" for s in view.screens):
-        return
-    parts = _mix_of(visit, [x for x in view.cards if x.mixable and x.theirs is None])
-    if parts:
-        mix = MixId("m")
-        _run_mix(visit, mix, parts)
-        view = visit.town.view()
-        if view.days[0].active != mix and any(x.id == mix for x in view.mixes):
-            visit.act(a.RunMix(PLAYER, mix))
-    view = visit.town.view()
-    crew = next((d for d in view.days[1:] if d.kind.value in ("crew", "town_mix")), None)
-    if crew is None:
-        return
-    takes = [x for x in view.cards
-             if x.mixable and (x.card in crew.may_add or crew.kind.value == "town_mix" and not x.crews_job and x.theirs is None)]
-    parts = _mix_of(visit, takes)
-    if parts:
-        mix = MixId("k")
-        _run_mix(visit, mix, parts)
-        if crew.active != mix and any(x.id == mix for x in visit.town.view().mixes):
-            visit.act(a.RunMix(CrewId(crew.who), mix))

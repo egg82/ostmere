@@ -114,6 +114,7 @@
     "crews_job": false,
     "theirs": null,
     "in_next": 0,
+    "job_order": null,
     "queue_as": null,
     "cuts_in": false,
     "glows": true,
@@ -225,6 +226,7 @@
     "crews_job": false,
     "theirs": null,
     "in_next": 0,
+    "job_order": null,
     "queue_as": null,
     "cuts_in": false,
     "glows": false,
@@ -343,6 +345,7 @@
     "crews_job": false,
     "theirs": null,
     "in_next": 0,
+    "job_order": null,
     "queue_as": null,
     "cuts_in": false,
     "glows": false,
@@ -440,6 +443,7 @@
     "crews_job": false,
     "theirs": null,
     "in_next": 0,
+    "job_order": null,
     "queue_as": null,
     "cuts_in": false,
     "glows": false,
@@ -2083,6 +2087,10 @@
    {
     "word": "away_home",
     "text": "{where}, home in {t}"
+   },
+   {
+    "word": "home_in",
+    "text": "home in {t}"
    },
    {
     "word": "picked_next",

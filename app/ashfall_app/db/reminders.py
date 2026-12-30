@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any
 
-from sqlalchemy import CTE, Connection, Row, and_, delete, insert, or_, select, update
+from sqlalchemy import CTE, ColumnElement, Connection, Row, and_, delete, insert, or_, select, true, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from .tables import reminder_devices as rd
@@ -78,10 +78,10 @@ VISIT_EVERY = timedelta(minutes=10)
 """A visit is stamped at most this often: the stamp rides a statement the request runs anyway, but each one is a write."""
 
 
-def visit(account_id: int, now: datetime) -> CTE:
-    """Stamps the account's devices visited at `now`, those last stamped over VISIT_EVERY ago: a data-modifying CTE
+def visit(account_id: int, now: datetime, only: ColumnElement[bool] = true()) -> CTE:
+    """Stamps the account's devices visited at `now`, if `only` holds, those last stamped over VISIT_EVERY ago: a data-modifying CTE
     for a statement the open and advance requests already run, so a visit costs no round trip of its own."""
-    return update(rd).where(rd.c.account_id == account_id, rd.c.visited_at < now - VISIT_EVERY
+    return update(rd).where(rd.c.account_id == account_id, rd.c.visited_at < now - VISIT_EVERY, only
                             ).values(visited_at=now).returning(rd.c.id).cte("visited")
 
 

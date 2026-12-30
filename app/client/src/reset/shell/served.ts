@@ -1,5 +1,5 @@
 // The Server over HTTP: the new game's routes under /api/town (app/ashfall_app/api/game/routes.py).
-import { ApiFailure, request } from "../../api/api";
+import { ApiFailure, request, retryable } from "../../api/api";
 import type { Wire } from "../../api/reset";
 import type { Reply, Server } from "./server";
 
@@ -10,6 +10,9 @@ async function post(path: string, body: unknown): Promise<Response> {
 async function ask<T>(path: string, body: unknown): Promise<T> {
   return (await post(path, body)).json() as Promise<T>;
 }
+
+/** How long an act that got no answer waits before it is sent again, where the server doesn't say (Retry-After). */
+const AGAIN_MS = 1000;
 
 export class Served implements Server {
   /** What has() or begin() was answered, which is the page's first open. */
@@ -39,8 +42,15 @@ export class Served implements Server {
     return first ?? this.arrive();
   }
 
-  act(sent: Wire["ActRequest"]): Promise<Reply> {
-    return ask("/act", sent);
+  /** With no answer it is sent once more, the same: the server answers what it has done already as done (game/counts.py). */
+  async act(sent: Wire["ActRequest"]): Promise<Reply> {
+    try {
+      return await ask<Reply>("/act", sent);
+    } catch (lost) {
+      if (!retryable(lost)) throw lost;
+      await new Promise((go) => { setTimeout(go, lost.retryAfterS === null ? AGAIN_MS : lost.retryAfterS * 1000); });
+      return ask("/act", sent);
+    }
   }
 
   party(sent: Wire["PartyRequest"]): ReturnType<Server["party"]> {

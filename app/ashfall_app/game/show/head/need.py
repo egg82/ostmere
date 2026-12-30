@@ -10,6 +10,7 @@ from ....design.opening.needs import Need, Tone
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ....economy.limits.held import gone_out
 from ....economy.needs.cures import opened
+from ....economy.needs.food_first import helping
 from ....economy.needs.town import RESTED, has_left, on as town_needs_on
 from ....economy.hands.days import waits_of
 from ....economy.state import NeedIs, OnStore, Rule, TapRule
@@ -32,7 +33,7 @@ def opened_up(d: Desk, felt: tuple[FeltView, ...], jobs: tuple[RuleNeedView, ...
         behind = _behind(d, need, entry)
         why = _why(d, one.state, need, entry) if entry else _why_opening(d, one, behind)
         new = TapRule(NeedIs(one.state), cards[0]) if ruled and cards else None
-        out.append(replace(one, brought=why, ends_at=_ends_at(d, need, entry), helps=cards, waiting=_waiting(rules, one.state, behind), new_rule=new))
+        out.append(replace(one, brought=why, ends_at=_ends_at(d, need, entry), helps=helping(d.at.town, cards, d.at.full), waiting=_waiting(rules, one.state, behind), new_rule=new))
     return tuple(out)
 
 

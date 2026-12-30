@@ -1,5 +1,6 @@
 // A tap on a card's row (SC23): one more of it, started or put in Next, or it opens what the card asks first.
 import { tapFeedback } from "../../ui/dom";
+import { atOnce } from "../shell/turn/expected/hands";
 import { wishes } from "../shell/turn/wishes";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
@@ -20,7 +21,8 @@ export const canTap = (view: View, card: Card): boolean =>
 export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement, does: { open(): void; started(card: string): void }): { said: HTMLElement; draw(card: Card, view: View): void } {
   let shown: { card: Card; view: View } | null = null;
   let down = false;
-  const press = (): void => { node.classList.toggle("pressed", down || doing.busy); };
+  // what isn't known before the answer (turn/expected) stays pressed till it comes
+  const press = (): void => { node.classList.toggle("pressed", down || doing.busy && !!shown && (shown.card.queue_as === null || atOnce(shown.card))); };
   const doing = new Doing(ctx, () => { tap.setAttribute("aria-busy", String(doing.busy)); press(); });
   const wish = wishes(ctx.actions, doing);
   tap.addEventListener("click", () => {
@@ -42,7 +44,7 @@ export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement,
     said: doing.said,
     draw: (card, view) => {
       shown = { card, view };
-      doing.draw(view);
+      doing.draw();
       // a greyed tile says nothing of opening, so that it still sounds refused
       if (oneMore(view, card) || (tap as HTMLButtonElement).disabled) tap.removeAttribute("aria-haspopup");
       else tap.setAttribute("aria-haspopup", "dialog");

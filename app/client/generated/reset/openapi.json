@@ -792,6 +792,7 @@
             "feed_store": "#/components/schemas/FeedStore",
             "name_town_mix": "#/components/schemas/NameTownMix",
             "new_town_mix": "#/components/schemas/NewTownMix",
+            "order_job": "#/components/schemas/OrderJob",
             "pay_bill": "#/components/schemas/PayBill",
             "place_people": "#/components/schemas/PlacePeople",
             "run_mix": "#/components/schemas/RunMix",
@@ -815,6 +816,9 @@
           },
           {
             "$ref": "#/components/schemas/Send"
+          },
+          {
+            "$ref": "#/components/schemas/OrderJob"
           },
           {
             "$ref": "#/components/schemas/ChangeSetting"
@@ -2000,6 +2004,16 @@
             "title": "In Next",
             "type": "integer"
           },
+          "job_order": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobOrder"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -2011,7 +2025,7 @@
             ]
           },
           "cuts_in": {
-            "description": "A tap of it now takes the hands from the job that has them: the page says nothing of Next for it.",
+            "description": "A tap of it now takes the hands from the job that has them, or would from one tapped just before it: the page says nothing of Next for it.",
             "title": "Cuts In",
             "type": "boolean"
           },
@@ -2181,6 +2195,7 @@
           "crews_job",
           "theirs",
           "in_next",
+          "job_order",
           "queue_as",
           "cuts_in",
           "glows",
@@ -3486,7 +3501,7 @@
             "description": "Under \"Why\" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said."
           },
           "helps": {
-            "description": "The cards of \"What helps\", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.",
+            "description": "The cards of \"What helps\", in order: those of the need's `met_by` in `rule_needs` that can help now. Their tiles are in `cards`.",
             "items": {
               "$ref": "#/components/schemas/Id"
             },
@@ -4029,6 +4044,16 @@
         "description": "An id of something on screen. Never shown to the player.",
         "maxLength": 120,
         "minLength": 1,
+        "type": "string"
+      },
+      "JobOrder": {
+        "description": "Where the player's order of a job stands that they have no hand in, or of a party that can't leave before they are home.",
+        "enum": [
+          "open",
+          "pick",
+          "stands"
+        ],
+        "title": "JobOrder",
         "type": "string"
       },
       "JobPart": {
@@ -5365,6 +5390,31 @@
         "title": "Option",
         "type": "object"
       },
+      "OrderJob": {
+        "additionalProperties": false,
+        "description": "Orders a job by its `job_order`, which starts by itself once its stores are there. `stands` false takes the order back, while\nnothing of the job has begun.",
+        "properties": {
+          "kind": {
+            "const": "order_job",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "stands": {
+            "title": "Stands",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "card",
+          "stands"
+        ],
+        "title": "OrderJob",
+        "type": "object"
+      },
       "OrderList": {
         "enum": [
           "chain",
@@ -6173,7 +6223,7 @@
         "properties": {
           "press": {
             "$ref": "#/components/schemas/Id",
-            "description": "`press`, `refused`, `done` or `skill:<skill>` (presses.jsonl's `on`)."
+            "description": "`press`, `refused` or `skill:<skill>` (presses.jsonl's `on`)."
           },
           "recordings": {
             "description": "Parts of one sound. A file that is missing: silence.",

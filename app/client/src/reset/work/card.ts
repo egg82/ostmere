@@ -67,7 +67,7 @@ export class CardRow {
     this.top.dataset["card"] = this.more.dataset["card"] = id;
     this.more.setAttribute("aria-expanded", "false");
     this.more.setAttribute("aria-haspopup", "dialog");
-    this.way = queueWay(ctx);
+    this.way = queueWay(ctx, () => { this.show(); });
     this.bar = timeBar(ctx);
     this.who = facesOf(ctx);
     const head = el("span", "card-head");

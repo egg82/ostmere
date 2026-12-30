@@ -1,9 +1,10 @@
 """What a mix that nobody has set does by itself for the town's needs (SC41; format.md, "Standing cards"): a tired town's rest is one of its
 jobs, and while the town is hungry the hands left after that get food in before anything else."""
 import math
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping, Set
 from dataclasses import replace
 from fractions import Fraction
+from itertools import chain
 
 from ...design.cards import Standing
 from ...design.parts.town_needs import StoreEmpty
@@ -28,11 +29,21 @@ def rests(town: Town, cards: Iterable[CardId]) -> tuple[CardId, ...]:
 
 def food_first(town: Town, cards: tuple[CardId, ...]) -> Plans:
     """What those of `cards` that get food in are shared out as: first to what the next meal lacks, then to the food itself."""
-    foods = _short_of(town)
-    if not foods:
+    return tuple(plan for makers in _in_turn(town, cards) for plan in alike(makers))
+
+
+def helping(town: Town, cards: tuple[CardId, ...], full: Set[StoreId]) -> tuple[CardId, ...]:
+    """Those of a need's `cards` that help now, in the same order: not one whose own store is full."""
+    can = tuple(card for card in cards if not ((work := town.plan.catalogue.cards[card].standing) and _makes(work) in full))
+    return tuple(dict.fromkeys((*chain.from_iterable(_in_turn(town, can)), *can)))
+
+
+def _in_turn(town: Town, cards: tuple[CardId, ...]) -> tuple[tuple[CardId, ...], ...]:
+    """Those that make what the next meal lacks, then those that make the food itself."""
+    if not (foods := _short_of(town)):
         return ()
     lacks = {StoreId(name.removeprefix(LACKS)) for name in town.economy.tallies if name.startswith(LACKS)}
-    return (*alike(_makers(town, cards, lacks)), *alike(_makers(town, cards, foods)))
+    return _makers(town, cards, lacks), _makers(town, cards, foods)
 
 
 def parted(rest: Mapping[CardId, Fraction], day: Plans, claims: tuple[Part, ...], in_order: bool) -> Iterator[tuple[Fraction, Plans, tuple[Part, ...]]]:

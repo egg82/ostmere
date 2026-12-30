@@ -31,7 +31,7 @@ p.server.act = async (asked) => {
 };
 
 // three presses before an answer, on a row with two waiting: two are taken, and the running one stays
-for (let i = 0; i < 3; i++) rows()[0]!.querySelector("button.tq-side")!.click();
+for (let i = 0; i < 3; i++) rows()[0]!.querySelector("button.tq-side")?.click();
 await wait();
 assert.deepEqual(sent(), ["x0*2 x1*2 x2*1 x3*1", "x0*1 x1*2 x2*1 x3*1"]);
 assert.deepEqual([names()[0], can()[0]], ["x0", [false, false]]);

@@ -338,6 +338,8 @@ For the game on the `reset` branch (`docs/design/reset-build.md`):
 
 - **The catalogue.** From `app/`, `python -m tools.compile_sheets` writes the file the game loads, which git ignores. Run
   it again after any change to a sheet or to a catalogue type.
+- **The front page's picture.** After that, `python -m tools.front_picture` plays a new game to its first fire and writes the
+  picture the front page holds; the image's build runs it. Without the file the page has no picture.
 - **The sums in the sheets.** `python tools/reset_sheets/sheets.py sums` checks the sums behind the lines' blanks alone,
   in seconds.
 - **The playtest driver.** From `app/`, after compiling the catalogue: `python -m tools.drive run OUT --until i-3`

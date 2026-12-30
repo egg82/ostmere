@@ -23,7 +23,7 @@ from ..state import Day, Economy, QueuedRun
 from ..stores import Town
 from .line_runs import Each, bar_now, by_sheet, left, length, put_in, rate_of, rest_of, running, whole
 from .pace import fit, skill_pace
-from .people import Folk
+from .people import folk_of
 
 WORKED = "worked:"
 """A tally by line that has a bar: thousandths of a hand-second that the player has put in, at the pace of its skill. For a line of a later
@@ -130,7 +130,7 @@ def _by_tap(town: Town) -> Callable[[Card], Fraction]:
     """What a tap would give a card now, in hand-seconds a second. Nothing while the player can't work."""
     day = town.economy.days.get(PLAYER, Day(None))
     free = replace(town, economy=replace(town.economy, days={**town.economy.days, PLAYER: replace(day, tap=None, slowed=None, step=None)}))
-    folk = Folk(free)
+    folk = folk_of(free)
     able, claims = fit(free, PLAYER) * folk.quick(PLAYER), folk.claims_of(PLAYER)
 
     def pace(card: Card) -> Fraction:
@@ -158,7 +158,7 @@ def tap_takes(town: Town, cards: Iterable[Card]) -> Mapping[CardId, Takes]:
     day = town.economy.days.get(PLAYER, Day(None))
     at_pace, out = _by_tap(town), dict[CardId, Takes]()
     for card in cards:
-        if card.stretch == OPENING or not (runs_by_tap(card) or takes_hands(card, town.facts)):
+        if not (runs_by_tap(card) or takes_hands(card, town.facts)):
             continue
         state, notch, done = state_of(town.economy, card.id), None, 0
         if card.standing:

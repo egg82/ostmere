@@ -2,6 +2,12 @@
 // 120 times a second on a fast one, whatever its picture does. So the stylesheet holds each `paused`, and this moves it on.
 import { join } from "./beat";
 
+const drawn = new WeakMap<Element, number>();
+
+/** `node` was drawn now. What moves it goes on from here, however often its page is put away and shown: a node that is shown again has
+ *  new animations. */
+export function drawnNow(node: Element): void { drawn.set(node, performance.now()); }
+
 /** How long a bar takes over one pixel of the screen, or null for what has a new picture at each beat. */
 function pixelMs(animation: Animation, effect: KeyframeEffect): number | null {
   if ((animation as CSSAnimation).animationName !== "card-fill" || !effect.target) return null;
@@ -18,7 +24,7 @@ export function mover(all: () => Animation[]): (now: number) => number | null {
     for (const animation of all()) {
       const { effect } = animation;
       if (animation.playState !== "paused" || !(effect instanceof KeyframeEffect)) continue;
-      const mine = known.get(animation) ?? { from: now, due: 0 };
+      const mine = known.get(animation) ?? { from: effect.target && drawn.get(effect.target) || now, due: 0 };
       known.set(animation, mine);
       if (mine.due <= now) {
         const at = now - mine.from, ms = pixelMs(animation, effect);
@@ -33,5 +39,5 @@ export function mover(all: () => Animation[]): (now: number) => number | null {
 
 export function moveEndless(page: Document): void {
   const move = mover(() => page.getAnimations());
-  page.addEventListener("animationstart", () => { join(move); });
+  page.addEventListener("animationstart", () => { move(performance.now()); join(move); });   // at once: a page shown again would have its bars at their start until the next beat
 }

@@ -14,6 +14,7 @@ from ashfall_app.game import actions as a
 from ashfall_app.game.screen import CardView, View
 from ashfall_app.game.work import DayKind, DayView, ScreenKind
 
+from .mixes import takes_of
 from .see import rows
 
 if TYPE_CHECKING:
@@ -77,14 +78,6 @@ def _town_mix(visit: Visit, rng: random.Random) -> None:
         visit.act(a.DeleteTownMix(rng.choice(towns[1:])))
 
 
-def _takes(view: View, day: DayView) -> list[CardView]:
-    """The jobs that a mix of this day can take, as CardView.crews_job and DayView.may_add say."""
-    if day.who == PLAYER:
-        return [x for x in view.cards if x.mixable and x.theirs is None]
-    return [x for x in view.cards
-            if x.mixable and (x.card in day.may_add or day.kind is DayKind.TOWN_MIX and not x.crews_job and x.theirs is None)]
-
-
 def _new_id(visit: Visit, head: str) -> MixId:
     have = {str(x.id) for x in visit.town.view().mixes}
     return MixId(next(x for n in range(len(have) + 1) if (x := f"{head}{n}") not in have))
@@ -99,7 +92,7 @@ def _write_mix(visit: Visit, rng: random.Random) -> None:
     if not _has(view, ScreenKind.MIXES, ScreenKind.RULES, ScreenKind.TOWN):
         return
     day = rng.choice(view.days)
-    cards = _takes(view, day)
+    cards = takes_of(view, day)
     if not cards:
         return
     mix = _new_id(visit, "w")
@@ -116,7 +109,7 @@ def _edit_mix(visit: Visit, rng: random.Random) -> None:
     mix = rng.choice(view.mixes)
     user = next((d for d in view.days if d.active == mix.id), view.days[0])
     have = list(mix.parts)
-    spare = [x for x in _takes(view, user) if all(getattr(p, "card", None) != x.card for p in have)]
+    spare = [x for x in takes_of(view, user) if all(getattr(p, "card", None) != x.card for p in have)]
     if have and (not spare or rng.random() < 0.5):
         del have[rng.randrange(len(have))]
     elif spare:
@@ -149,7 +142,7 @@ def _write_rule(visit: Visit, rng: random.Random) -> None:
         return
     day = rng.choice(view.days)
     stores = [x for x in view.stores if x.rated and not x.find]
-    cards = _takes(view, day)
+    cards = takes_of(view, day)
     if not stores or not cards:
         return
     store, card = rng.choice(stores), rng.choice(cards)

@@ -4,12 +4,18 @@ import { el, keyed, only, rekey, setText } from "../../ui/dom";
 import { face } from "../scene/face";
 import { hoursOf, lasting } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
+import { keptNow } from "../party/hurt";
 import { fill } from "../places/townsrow";
+import { reasons } from "../shell/refusal";
 import { ledTo, named } from "../talk/leads";
 import { barEnds, fullOf, wastedText, whenText, workersOf, type Card } from "./facts";
 import type { Part } from "./parts";
 import { everyDay } from "./every/day";
 
+
+/** Those who are to go, in a party that is ordered and waits (1130). Null: none is. */
+const ordered = (view: View, card: Card): { id: string; name: string }[] | null =>
+  card.job_order === "stands" && card.most > 0 ? view.people.filter((p) => card.usual.includes(p.person)).map((p) => ({ id: p.person, name: p.name })) : null;
 
 export function whoPart(ctx: ScreenContext): Part {
   const node = el("section", "who-when");
@@ -19,7 +25,7 @@ export function whoPart(ctx: ScreenContext): Part {
   return {
     node,
     draw: ({ card, view, here }) => {
-      const on = card.out.length > 0 ? card.out : workersOf(view, card.card);
+      const on = card.out.length > 0 ? card.out : ordered(view, card) ?? workersOf(view, card.card);
       rows = keyed(people, on, (t) => t.id, rows, () => ({ node: el("li", "one-on-it") }));
       for (const t of on) {
         const drawn = view.people.find((p) => p.person === t.id)?.face ?? null;
@@ -29,7 +35,7 @@ export function whoPart(ctx: ScreenContext): Part {
           return [face(ctx.art, t.id, drawn, t.name), name];
         });
       }
-      const facts = [restsText(ctx, card), wholeText(ctx, card), ...fullOf(view, card.card).flatMap((f) => [
+      const facts = [...(ordered(view, card) ? reasons(ctx, { blocked: null, cannot_go: keptNow(ctx, view, card) }) : []), restsText(ctx, card), wholeText(ctx, card), ...fullOf(view, card.card).flatMap((f) => [
         ctx.word("store_full", { item: f.name }), wastedText(ctx, f)])].filter((f) => f !== null);
       whens = rekey(facts.map((text, at) => ({ text, at })), (f) => String(f.at), whens, () => ({ node: el("p", "when") }));
       for (const [i, text] of facts.entries()) setText(whens.get(String(i))!.node, text);
@@ -70,9 +76,9 @@ export function facesOf(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
   return {
     node,
     draw: (card, view) => {
-      // on a job for others that waits: who would go (SC72)
-      const would = view.others_jobs.includes(card.card)
-        ? (card.theirs ?? []).map((t) => ({ person: t.id, name: t.name, face: view.people.find((p) => p.person === t.id)?.face ?? null })) : null;
+      // on a job for others that waits: who would go (SC72), and on a party that is ordered
+      const would = view.others_jobs.includes(card.card) || ordered(view, card)
+        ? (ordered(view, card) ?? card.theirs ?? []).map((t) => ({ person: t.id, name: t.name, face: view.people.find((p) => p.person === t.id)?.face ?? null })) : null;
       node.hidden = would === null && (everyDay(card) || card.stages.length === 0);
       const on: Pick<View["people"][number], "person" | "name" | "face">[] = would ?? (node.hidden ? [] : othersOn(view, card));
       fill(node, on.map((p) => [p.person, p.face, p.name]), () => {

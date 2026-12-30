@@ -2,7 +2,8 @@
 import { el } from "../../ui/dom";
 import type { DayLeft, Screen, ScreenContext, View } from "../shell/screen";
 import { noAnswer, whyNot } from "../shell/refusal";
-import { addTiles, byItself } from "./editor/add";
+import { wide } from "../frame/scroll";
+import { addTiles } from "./editor/add";
 import { goalLine } from "./editor/after";
 import { askSheet, type Asking } from "./editor/ask";
 import { CrewBack } from "./editor/crewback";
@@ -47,7 +48,7 @@ export class MixPage extends MixSends implements Screen {
   private wanted: string | null = null;
   /** `wanted` is what a link out of this page left. */
   private resumed = false;
-  /** Null: until the next draw has the mix, as `byItself` says. */
+  /** Whether the jobs to add are up where they stand behind "Add job", as they do but on a wide page. Null: until the next draw has the mix. */
   private adding: boolean | null = false;
   /** The store whose makers the tiles show, in place of all that could be added. */
   private short: string | null = null;
@@ -88,7 +89,7 @@ export class MixPage extends MixSends implements Screen {
       // a maker that the mix has already is only opened
       if (this.short !== null && this.now && shareOf(this.now.draft.now, r) > 0) { this.short = null; this.openRow(r); return; }
       this.share(r, (parts) => this.now?.joins(parts, r) ?? [...parts], false);
-    }, () => this.foot.add);
+    }, () => (wide() ? this.tiles.node.querySelector<HTMLElement>(".mix-tile") ?? this.foot.more : this.foot.add));
     this.foot = mixFoot(ctx, {
       rules: () => { ctx.goTo({ page: "rules", id: this.owner }); }, more: () => { this.ask("more"); },
       add: () => { this.adding = !this.adding; this.short = null; this.redraw(); },
@@ -122,7 +123,7 @@ export class MixPage extends MixSends implements Screen {
     this.recalled = "";
     this.now?.picked.delete(owner); this.who.arrive();
     if (this.now) { this.now.townPeople = []; this.now.owner = owner; this.restart(); }
-    this.adding = byItself(mix);   // after the restart, which still has the mix of before
+    this.adding = null;   // after the restart, which still has the mix of before
   }
 
   /** As a link out of it left the page: a new mix keeps what is in it. */
@@ -136,7 +137,7 @@ export class MixPage extends MixSends implements Screen {
 
   private turn(owner: string): void {
     this.owner = owner;
-    this.adding = byItself();
+    this.adding = null;
     if (this.now) { this.now.owner = owner; this.restart(); }
   }
 
@@ -144,7 +145,7 @@ export class MixPage extends MixSends implements Screen {
   private pick(mix: string): void {
     if (!this.now) return;
     if (mix === "") { this.from = this.now.mix.mix; this.empty(); }
-    this.adding = byItself(mix);
+    this.adding = null;
     this.now.picked.set(this.owner, mix);
     this.restart();
   }
@@ -276,10 +277,9 @@ export class MixPage extends MixSends implements Screen {
     this.more.setAttribute("aria-expanded", String(this.allStores));
     this.more.textContent = ctx.word("other_stores", { n: String(s.other.length) });
     const offers = offered(view, mix, draft.now, day).map((ref) => {
-      const card = view.cards.find((c) => ref.kind === "card" && c.card === ref.id);
-      return { ref, name: nameOf(view, mix, ref), hour: card?.hour ?? card?.round_hour };
+      const card = view.cards.find((c) => ref.kind === "card" && c.card === ref.id); return { ref, name: nameOf(view, mix, ref), hour: card?.hour ?? card?.round_hour };
     });
-    const adding = this.adding ??= now.unsaved && kept(draft.now).length === 0 && (now.town === null || now.picked.get(this.owner) === "");
+    const empty = kept(draft.now).length === 0, adding = wide() || (this.adding = empty || (this.adding ?? false));   // an empty mix has them up, and they stay for a second pick
     const shows = this.short === null ? adding ? offers : null : makersOf(view, this.short, day).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
     this.tiles.draw(view, shows);
     this.who.draw(view, now.town, { day, parts: draft.now });
@@ -288,8 +288,8 @@ export class MixPage extends MixSends implements Screen {
     // a copy that got no answer is asked again by the button that sent it
     const copying = unanswered && this.unanswered?.kind === "save_own", copy = save && (copying || !unanswered && now.shared);
     this.foot.draw({
-      rules: rulesOpen(view) && day.owner !== NEW_TOWN, more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
-      undo: draft.steps.length > 0 || this.who.moved(day.owner), save: save && !copying || now.nobody, nobody: now.nobody, copy, saving: this.saving, retrying: unanswered,
+      rules: rulesOpen(view) && day.owner !== NEW_TOWN, more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: !wide() && !empty && (offers.length > 0 || adding), adding,
+      undo: draft.steps.length > 0 || this.who.moved(day.owner), save: save && !copying && !(this.saving && this.drafts.onItsWay(mix.mix)) || now.nobody, nobody: now.nobody, copy, saving: this.saving, retrying: unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
     if (this.node.isConnected) ctx.visited.day = { owner: this.owner, mix: mix.mix, from: this.from, made: this.made };

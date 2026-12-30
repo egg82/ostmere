@@ -69,8 +69,6 @@ def excused(made: Catalogue, blank: Blank, facts: KeptFacts) -> bool:
                 return True
             case Ref() if node.kind in READ and facts.value((READ[node.kind], node.parts[0])) is None:
                 return True
-            case Ref() if node.text == "game:days_to_clear_end" and facts.value((Fact.STATE, "season")) != "clear":
-                return True
             case _:
                 pass
     return False

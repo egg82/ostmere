@@ -1,4 +1,4 @@
-// The press sounds (SC87), on the page's own buttons: what each press sounds, and when a job's end does. No test hears, so
+// The press sounds (SC87), on the page's own buttons: what each press sounds. No test hears, so
 // a wrong one would go unnoticed.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
@@ -7,7 +7,7 @@ import { FakeEvent, fakeDocument } from "../../fake-dom";
 import { changed, page, payload, wait } from "../page";
 import { at, row, send, tap, type Card } from "../work/tiles";
 
-const PRESSES: Wire["Press"][] = ["press", "refused", "done", "skill:cooking"].map((press) => ({ press, recordings: [press] }));
+const PRESSES: Wire["Press"][] = ["press", "refused", "skill:cooking"].map((press) => ({ press, recordings: [press] }));
 const base = payload<Wire["Shown"]>("thirty_cards").view;
 const LINE: Partial<Card> = { group: "every_day", one_tap: null, queue_as: "run", work: 300, mixable: true, press: "skill:cooking" };
 const made = at([LINE, { ...LINE, press: null }], { days: [{ ...base.days[0]!, owner: "player", job: null, rule_on: null }], presses: PRESSES });
@@ -68,20 +68,5 @@ assert.equal(await sounds(() => other.click()), "", "one that opens, by what it 
 other.setAttribute("aria-disabled", "true");
 assert.equal(await sounds(() => other.click()), "refused", "a greyed one");
 
-const inHand = (card: string, more: Partial<Wire["View"]["days"][number]> = {}): Wire["View"] => ({ ...view, days: [{ ...view.days[0]!, job: card, ...more }] });
-const over: Wire["View"] = { ...view, cards: view.cards.map((c) => ({ ...c, times: 1 })) };
-await draw(inHand("x0"));
-assert.equal(await sounds(() => draw(over)), "done", "a job of the player's own, once for two cards counted at once");
-await draw(view);
-assert.equal(await sounds(() => draw(over)), "", "a round of a mix");
-await draw(inHand("x0", { rule_on: 0 }));
-assert.equal(await sounds(() => draw(over)), "", "a rule's job");
-await draw(inHand("x0"));
-const hide = (hidden: boolean) => { Object.assign(fakeDocument, { hidden }); fakeDocument.fire(new FakeEvent("visibilitychange"), false); };
-hide(true);
-await draw(over);
-hide(false);
-assert.equal(await sounds(() => draw(over)), "", "ended while the page was hidden");
 stored.set("ashfall.sound", "0");
 assert.equal(await sounds(() => other.click()), "", "Sound off");
-Object.assign(fakeDocument, { hidden: undefined });

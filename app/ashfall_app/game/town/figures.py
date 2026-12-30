@@ -1,5 +1,5 @@
 """Who stands where in a picture (SC59): each person's first record that holds, one side of it, and a seat at its spot."""
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
 from enum import Enum
 from ...design.catalogue import Catalogue
@@ -15,6 +15,10 @@ from ..drawn import FigureView, Layer
 type States = Mapping[tuple[str, str], Cases[str]]
 ASLEEP = "asleep"
 """The state of every figure that lies asleep on the ground."""
+SLEEPS = frozenset({ASLEEP, "asleep_side", "asleep_sitting", "bound_arm_asleep", "bound_foot_asleep"})
+"""The pose table's drawings of somebody asleep. `covered` is left out: it also lies over somebody ill."""
+LIES = SLEEPS | {"first_lying"}
+"""Those of somebody whose hands have nothing to do by night: asleep, or where the player first lay."""
 
 
 class Lost(Enum):
@@ -227,6 +231,14 @@ def standing(here: dict[PersonId, Cases[bool]], facts: Facts, side: str, people:
     return out
 
 
+def up_at_work(by_night: dict[PersonId, Stand | Lost], person: PersonId, by_day: Callable[[], dict[PersonId, Stand | Lost]]) -> dict[PersonId, Stand | Lost]:
+    """With somebody whose hands have work by night, and whom their record lays down, where they are by day."""
+    lying = by_night.get(person)
+    if not isinstance(lying, Stand) or lying.pose not in LIES:
+        return by_night
+    return {p: got for p, got in by_night.items() if p != person} | {p: got for p, got in by_day().items() if p == person}
+
+
 def across(there: Mapping[PersonId, Stand], first_row: Screen, second_row: Screen) -> tuple[FigureView, ...]:
     """Two rows sitting face to face (ruling 614): the first half from the first place of the one, the rest along the other so
     that the last is across from the first. They take every other place where both rows have room for that. The row nearer to us
@@ -258,7 +270,7 @@ def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Colle
     for person, got in (*sorted(there, key=lambda one: (one[0] not in scene, one[1].at_work)), *(after or {}).items()):
         seat = next((s for s in places[got.spot] if s not in taken), None)
         if seat is None:
-            if got.at_work:
+            if got.at_work or person in (after or {}):
                 crowded[person] = got
             else:
                 unseated.append((person, got.spot))

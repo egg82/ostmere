@@ -14,6 +14,7 @@ from ..limits.floors import spare
 from ..limits.rooms import has_begun, has_room, room_turns
 from ..loads.lying import count_of
 from ..needs.cures import idle_need
+from ..settling.once import once
 from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
@@ -188,6 +189,7 @@ def held_line(town: Town, card: CardId) -> bool:
     return not on_it and held_word(town.plan.catalogue, town.facts, card) is not None
 
 
+@once
 def can_begin(town: Town, card: CardId) -> bool:
     """The stores hold all that the rest of the bar takes, as they must for a card's price, and one that it makes has room.
     The line that a rule has the hands on has begun."""

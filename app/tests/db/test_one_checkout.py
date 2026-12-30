@@ -1,5 +1,5 @@
 """Every request takes one pool checkout at most, its session lookup and any session renewal included: each checkout
-pays the pool's read-only check and a BEGIN, a round trip apiece, and from the second site each round trip is ~11 ms.
+can pay the pool's read-only check (db/writable.py), and from the second site a round trip is ~11 ms.
 Counted through the real app, at the engine's pool, for each route a returning player's page calls."""
 from collections.abc import Callable
 from typing import Any

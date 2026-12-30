@@ -234,7 +234,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePeople"] | components["schemas"]["SetOrder"] | components["schemas"]["SetPartyRule"] | components["schemas"]["SplitStore"] | components["schemas"]["FeedStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"] | components["schemas"]["NameTownMix"] | components["schemas"]["DeleteTownMix"] | components["schemas"]["NewTownMix"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["OrderJob"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePeople"] | components["schemas"]["SetOrder"] | components["schemas"]["SetPartyRule"] | components["schemas"]["SplitStore"] | components["schemas"]["FeedStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"] | components["schemas"]["NameTownMix"] | components["schemas"]["DeleteTownMix"] | components["schemas"]["NewTownMix"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -651,10 +651,11 @@ export interface components {
             theirs: components["schemas"]["Thing"][] | null;
             /** In Next */
             in_next: number;
+            job_order: components["schemas"]["JobOrder"] | null;
             queue_as: components["schemas"]["Queueing"] | null;
             /**
              * Cuts In
-             * @description A tap of it now takes the hands from the job that has them: the page says nothing of Next for it.
+             * @description A tap of it now takes the hands from the job that has them, or would from one tapped just before it: the page says nothing of Next for it.
              */
             cuts_in: boolean;
             /**
@@ -1231,7 +1232,7 @@ export interface components {
             ends_at: components["schemas"]["At"] | null;
             /**
              * Helps
-             * @description The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.
+             * @description The cards of "What helps", in order: those of the need's `met_by` in `rule_needs` that can help now. Their tiles are in `cards`.
              */
             helps: components["schemas"]["Id"][];
             /**
@@ -1415,6 +1416,12 @@ export interface components {
         };
         /** @description An id of something on screen. Never shown to the player. */
         Id: string;
+        /**
+         * JobOrder
+         * @description Where the player's order of a job stands that they have no hand in, or of a party that can't leave before they are home.
+         * @enum {string}
+         */
+        JobOrder: "open" | "pick" | "stands";
         /**
          * JobPart
          * @description A job that has a part of somebody's day.
@@ -1923,6 +1930,21 @@ export interface components {
             effect: components["schemas"]["Words"] | null;
         };
         /**
+         * OrderJob
+         * @description Orders a job by its `job_order`, which starts by itself once its stores are there. `stands` false takes the order back, while
+         *     nothing of the job has begun.
+         */
+        OrderJob: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "order_job";
+            card: components["schemas"]["Id"];
+            /** Stands */
+            stands: boolean;
+        };
+        /**
          * OrderList
          * @enum {string}
          */
@@ -2230,7 +2252,7 @@ export interface components {
          * @description The sound of one kind of press (SC87).
          */
         Press: {
-            /** @description `press`, `refused`, `done` or `skill:<skill>` (presses.jsonl's `on`). */
+            /** @description `press`, `refused` or `skill:<skill>` (presses.jsonl's `on`). */
             press: components["schemas"]["Id"];
             /**
              * Recordings

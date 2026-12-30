@@ -334,7 +334,7 @@
 {"stretch": "iv-5", "from": "the stages of row_lift", "source": "stages:row_lift"}
 {"stretch": "iv-5", "from": "told_lost", "source": "told_lost"}
 {"stretch": "iv-5", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
-{"stretch": "iv-5", "from": "work_hh of row_case, in days", "source": "work:row_case / 24"}
+{"stretch": "iv-5", "from": "work_hh of row_case, in days", "source": "work:row_case / 24", "as": "noun:day"}
 {"stretch": "iv-6", "from": "crossing of ash_walk, with every live rate on the crossing, in words with the unit", "source": "flats:ash_walk / 24", "as": "days"}
 {"stretch": "iv-6", "from": "crossing of deep_clerks, with every live rate on the crossing, in words with the unit", "source": "flats:deep_clerks / 24", "as": "days"}
 {"stretch": "iv-6", "from": "crossing of deep_strip, with every live rate on the crossing, in words with the unit", "source": "flats:deep_strip / 24", "as": "days"}

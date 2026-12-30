@@ -21,6 +21,8 @@ def action(sent: r.Action, catalogue: Catalogue) -> a.Action:
             return a.GiveAnswer(OfferId(sent.question), AnswerId(sent.answer))
         case r.Send():
             return a.Send(CardId(sent.card), tuple(PersonId(p) for p in sent.person_ids))
+        case r.OrderJob():
+            return a.OrderJob(CardId(sent.card), sent.stands)
         case r.ChangeSetting():
             return a.ChangeSetting(CardId(sent.card), StateId(sent.setting), _option(sent, catalogue))
         case r.StartShare():

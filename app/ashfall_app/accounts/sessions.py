@@ -14,6 +14,7 @@ from sqlalchemy import Connection
 from .. import logs
 from ..db import accounts as rows
 from ..db.accounts import SessionRecord
+from ..db.towns import TownRow
 
 LIFETIME = timedelta(days=400)   # Chrome's longest cookie
 RENEW = timedelta(days=1)
@@ -39,6 +40,13 @@ def current_with_account(conn: Connection, token: str | None,
     if not token:
         return None
     return rows.session_and_account(conn, token_hash(token), now - LIFETIME)
+
+
+def current_with_town(conn: Connection, token: str | None, now: datetime) -> tuple[SessionRecord, TownRow | None] | None:
+    """`current` and the row of its account's town, read in one statement."""
+    if not token:
+        return None
+    return rows.session_and_town(conn, token_hash(token), now - LIFETIME)
 
 
 def due(last_seen_at: datetime, now: datetime) -> bool:

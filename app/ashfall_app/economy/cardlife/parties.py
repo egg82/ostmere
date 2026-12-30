@@ -15,9 +15,9 @@ from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ..cards import base, leaves_out, set_now, state_of
-from ..settling.by_facts import people_in
+from ..settling.by_facts import lives_at, people_in
 from ..skills.tops import paced
-from ..stages import goes_again, only_read, price
+from ..stages import TOWN, goes_again, only_read, price
 from ..state import Economy, Trip
 from ..stores import Town, acts, number_of
 from .hurts import in_bed, off_work
@@ -90,7 +90,7 @@ def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
     whole = next((c for c, s in town.economy.cards.items() if s.whole_day), None) if person == PLAYER else None
     if job := busy_with(town.economy, town.plan.catalogue, person) or whole:
         return Cant(person, Why.BUSY, job)
-    if away(town, person):
+    if away(town, person) and not comes_in(town, card, person):
         return Cant(person, Why.GONE)
     if person in leaves_out(town, card) or barred(town, card, person):
         return Cant(person, Why.LEFT_OUT)
@@ -121,6 +121,11 @@ def together(town: Town, card: Card, people: tuple[PersonId, ...]) -> tuple[Pers
 def away(town: Town, person: PersonId) -> bool:
     """Not in town."""
     return person != PLAYER and person not in people_in(town.plan.catalogue, town.facts, town.economy.hurts)
+
+
+def comes_in(town: Town, card: Card, person: PersonId) -> bool:
+    """A job in town that nobody else can do brings them in from the post for as long as it takes."""
+    return card.place == TOWN and isinstance(card.doer, ByParty) and {*card.doer.come, *card.doer.if_empty} == {person} and lives_at(town.facts, person) == "post"
 
 
 def party_now(town: Town, card: Card) -> Party:

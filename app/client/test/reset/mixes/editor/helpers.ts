@@ -40,7 +40,7 @@ export const add = (p: Page): string => {
   press(tile);
   return name;
 };
-export const save = (p: Page): FakeEl => one(p, ".mt-foot > .main-button");
+export const save = (p: Page): FakeEl => one(p, ".mt-save");
 export const undo = (p: Page): void => { press(one(p, ".mt-undo")); };
 /** A button of More's sheet, which is opened first. */
 export const fromMore = (p: Page, says: string): void => {

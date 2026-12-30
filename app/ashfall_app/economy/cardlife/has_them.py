@@ -11,7 +11,7 @@ from ...design.ids import CrewId, PersonId
 from ...engine.core.ids import CardId
 from ..hands.bar import Claimed, bar_of
 from ..hands.mixes import runs
-from ..hands.people import Folk
+from ..hands.people import folk_of
 from ..shares import NONE, WHOLE, Table, Worker
 from ..stores import Town
 from .parties import busy_with
@@ -77,7 +77,7 @@ def said(got: Jobs, mix: bool) -> Said:
 def crews_days(town: Town) -> Mapping[CrewId, Jobs]:
     """Each crew of several that has a job or a line, in the order of the catalogue (818): the job that has all of it, or the lines that
     it works where no mix of its own names them. One that everybody has left keeps its row, with neither."""
-    folk = Folk(town)
+    folk = folk_of(town)
     out_on = {who.crew: card.id for card in (town.plan.catalogue.cards[c] for c in folk.away.values())
               if not isinstance(card.doer, ByParty) and isinstance(who := card.doer.crew, CrewTarget)}
     working, out = set(folk.crew_of.values()), dict[CrewId, Jobs]()
@@ -94,7 +94,7 @@ def crews_days(town: Town) -> Mapping[CrewId, Jobs]:
 
 def work_at(town: Town, crew: CrewId) -> tuple[tuple[PersonId, ...], frozenset[CardId]]:
     """Those whose crew it is, and the cards of its work."""
-    folk = Folk(town)
+    folk = folk_of(town)
     return tuple(who for who, at in folk.crew_of.items() if at == crew), frozenset(card for plan in folk.work_of(crew) for card in plan)
 
 
@@ -112,7 +112,7 @@ def _percents(of: Sequence[Fraction]) -> list[int]:
 
 def _crews_work(town: Town, who: PersonId, on: Set[CardId]) -> tuple[CrewId | None, frozenset[CardId]]:
     """Their crew of several and those of its work that they have hours on: none of either without such a card."""
-    folk = Folk(town)
+    folk = folk_of(town)
     crew = folk.crew_of.get(who)
     if crew is None or crew in folk.sole or crew not in folk.records:
         return None, frozenset()

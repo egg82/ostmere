@@ -27,10 +27,10 @@ const add = (p: Page, card: string): void => {
   press(p.root.querySelectorAll(".mix-tile").find((t) => t.dataset["part"] === `card:${card}`)!);
 };
 const takeOut = (p: Page, name: string): void => { now += 1500; press(button({ ...p, root: open(p, names(p).indexOf(name)) }, "Take out")); };
-const saves = (p: Page): boolean => !p.root.querySelector(".mt-foot .main-button")!.hidden;
+const saves = (p: Page): boolean => !p.root.querySelector(".mt-save")!.hidden;
 const read = (p: Page): unknown[] => [names(p), shares(p), idle(p)];
 const sent = async (p: Page): Promise<unknown> => {
-  press(p.root.querySelector(".mt-foot .main-button")!);
+  press(p.root.querySelector(".mt-save")!);
   await wait(20);
   const action = p.server.asked[0]!.action;
   return action.kind === "save_mix" && action.parts.map((part) => (part.kind === "card" ? [part.card, part.share] : []));

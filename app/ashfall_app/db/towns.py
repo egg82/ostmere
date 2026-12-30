@@ -1,12 +1,13 @@
 """The new game's save rows, one for an account, in the caller's transaction. What is in `state` is saves/towns/'s to read. Nobody holds
 a row while they work: a write goes only over the row that was read, which `rev` tells."""
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from sqlalchemy import CTE, Connection, func, literal, select, update
+from sqlalchemy import ARRAY, CTE, Connection, Integer, Text, func, literal, select, true, update
 from sqlalchemy.dialects.postgresql import insert
 
+from . import reminders, tries
 from .tables import town_said, towns
 
 
@@ -61,23 +62,54 @@ def begin(conn: Connection, account_id: int, new: Written, now: datetime) -> boo
     return made.first() is not None
 
 
-def replace(conn: Connection, account_id: int, rev: int, new: Written, now: datetime, visit: CTE | None = None) -> bool:
-    """False: the row isn't the one that was read as `rev`, and the town is as it was. `visit` is a write that rides the same statement
-    (reminders.visit), whichever it answers."""
-    q = update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev).values(rev=rev + 1, written_at=now, **vars(new))
-    return conn.execute(q if visit is None else q.add_cte(visit)).rowcount == 1
+@dataclass(frozen=True)
+class Landed:
+    stored: bool
+    """False: nothing of it was, and the town is as it was."""
+    full: tuple[tries.Reading, ...] | None = None
+    """The windows of the try that had no room, which is why it wasn't stored. None: the row wasn't the one that was read as `rev`."""
 
 
-def play_on(conn: Connection, account_id: int, rev: int, new: Written) -> bool:
+def land(conn: Connection, account_id: int, rev: int, new: Written, now: datetime, *, quiet: bool = False, visited: bool = False,
+         lines: Sequence[tuple[int, str]] = (), asked: tries.Asked | None = None) -> Landed:
+    """A request's whole write, as one statement: the town over the row that was read as `rev`, and if that is stored, what goes with
+    it. `lines`: each added to its day's page, after what is there. `visited`: the stamp of reminders.visit. `asked`: a try that must
+    have room, or nothing is stored. `quiet`: time alone has moved, and `rev` stays, as in `play_on`.
+
+    The tries are counted in the statement's snapshot with no lock held first, and still none is missed: whatever adds one for this
+    town moves its `rev` in the same statement, so one that lands in between makes this one lose."""
+    mine = (towns.c.account_id == account_id, towns.c.rev == rev)
+    q = update(towns).where(*mine).values(rev=rev if quiet else rev + 1, written_at=now, **vars(new))
+    counted, room = tries.counting(len(asked.windows)) if asked is not None else (None, true())
+    if counted is not None:
+        q = q.where(select(counted).where(room).exists())
+    moved = q.returning(towns.c.account_id).cte("moved")
+    stored = select(moved).exists()
+    along = [_said(moved, lines)] if lines else []
+    if visited:
+        along.append(reminders.visit(account_id, now, stored))
+    if counted is None:
+        return Landed(bool(conn.execute(select(stored).add_cte(*along)).scalar_one()))
+    assert asked is not None
+    along += tries.counted_in(stored, stored)
+    found = conn.execute(select(counted, stored.label("stored"), select(towns.c.rev).where(*mine).exists().label("mine"), room.label("room"))
+                         .add_cte(*along), tries.bound(asked, now)).one()
+    return Landed(found.stored, tries.readings(found, len(asked.windows)) if found.mine and not found.room else None)
+
+
+def _said(moved: CTE, lines: Sequence[tuple[int, str]]) -> CTE:
+    """The lines, added in their order for the account that `moved` holds, if it holds one."""
+    each = func.unnest(literal([day for day, _ in lines], ARRAY(Integer)), literal([line for _, line in lines], ARRAY(Text))
+                       ).table_valued("day", "line", with_ordinality="nth", name="each").render_derived()
+    return insert(town_said).from_select(["account_id", "day", "line"], select(moved.c.account_id, each.c.day, each.c.line)
+                                         .join_from(moved, each, true()).order_by(each.c.nth)).returning(town_said.c.id).cte("said")
+
+
+def play_on(conn: Connection, account_id: int, rev: int, written_at: datetime, new: Written) -> bool:
     """A town that time alone has moved (saves/towns/ahead.py), over the row that was read. `rev` and `written_at` stay: a request
     that read the row before this has nothing to do again, since what it works out holds either way. False: a request has written."""
-    q = update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev).values(**vars(new))
+    q = update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev, towns.c.written_at == written_at).values(**vars(new))
     return conn.execute(q).rowcount == 1
-
-
-def keep(conn: Connection, account_id: int, lines: list[tuple[int, str]]) -> None:
-    """Adds each to its day's page, after what is there. What each holds is saves/towns/'s to read."""
-    conn.execute(insert(town_said), [{"account_id": account_id, "day": day, "line": line} for day, line in lines])
 
 
 def said_on(conn: Connection, account_id: int, day: int) -> list[str]:

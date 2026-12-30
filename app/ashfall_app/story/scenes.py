@@ -1,5 +1,5 @@
 """Which scenes a visit plays, and what playing one does (EN15 to EN21)."""
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, replace
 
 from ..design.conditions import Fact
@@ -11,7 +11,7 @@ from ..design.scenes.moves import Held, come_to, of_the_whole
 from ..design.parts.worked_out import counted
 from ..engine.core.ids import CardId, StoreId
 from .dropping import stage_done
-from .lines import fill, versions
+from .lines import UNKNOWN, fill, versions
 from .reading import Working
 from .results import said
 from .state import Progress, Scene
@@ -99,7 +99,7 @@ class Played:
 
 def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Played:
     """Every version is picked, then what those lines and the scene set is applied, and only then are its gives, takes and
-    `reopens` read. The words are filled from the save as the scene starts."""
+    `reopens` read. The words are filled then too."""
     for clear in beat.clears:
         if before.facts.holds(clear.when):
             before.clear(clear)
@@ -115,13 +115,19 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
     moves = tuple(b for m, b in zip(beat.moves, begun, strict=True) if work.facts.holds(m.when))
     moved = come_to(moves, store, lambda count: _count(work, count))
     reopened = tuple(card for when, card in beat.reopens if work.facts.holds(when))
-    spoken = tuple(said(before, line, fill(before, line, moved)) for line in lines if line.text)
+    spoken = tuple(said(before, line, _words(before, work, line, moved)) for line in lines if line.text)
     was = {name: states[name] for name in sorted(named) if name in states}
     scene = Scene(beat.id, spoken, moved, first, was=was, unset=named - states.keys())
     if spoken:
         story, now = work.story, isinstance(beat.lands, OnInstant)
         work.change(replace(story, landed=(*story.landed, scene)) if now else replace(story, unshown=(*story.unshown, scene)))
     return Played(work, scene, (*moves, *reopened))
+
+
+def _words(before: Working, after: Working, line: Line, moved: Mapping[StoreId, int]) -> str:
+    """A number that the scene changes is said as the scene leaves it, and one that it ends as it was."""
+    words = fill(after, line, moved)
+    return fill(before, line, moved) if UNKNOWN in words else words
 
 
 def _counts_of_a_place(beat: Beat, work: Working) -> list[StateId]:

@@ -1,7 +1,7 @@
 """The work page's cards and the party board."""
 from ...economy.cards import Wait
 from ...economy.cardlife.standing import Unfilled
-from ...game.work import CardChange, CardGroup, CardTap, Matters, Queueing
+from ...game.work import CardChange, CardGroup, CardTap, JobOrder, Matters, Queueing
 from .base import Amount, At, HandSeconds, Id, Motion, Price, Progress, Seconds, Thing, Wire, Words
 from .words import Hurt, Link
 
@@ -177,7 +177,7 @@ class Card(Wire):
     laid_for: Thing | None   # the started build that takes what it makes while its stores are full: `laid_by` stands in place of `full`
     share_ask: bool
     """The player's mix has no share of this job: its card asks for one, and `start_share` gives it. With `one_tap` a tap starts it at once."""
-    tap_takes: int | None   # seconds that the next tap takes the player alone, one step of a build; null: it has the hands, or no tap of it takes them, or the opening is on
+    tap_takes: int | None   # seconds that the next tap takes the player alone, one step of a build; null: it has the hands, or no tap of it takes them
     rest_takes: int | None   # seconds that all that is left of a build's stage takes the player alone; null: it isn't done in steps, or the player can't work now
     steps: int | None   # the equal steps of a build's stage, each a tap, before it is begun too; null: it isn't done in steps
     step_ends_at: At | None   # when the step or round ends that a tap, Next or a rule has the player's hands on: the running tile's time; `ready_at` stays the stage's end; null: they are on none
@@ -206,9 +206,10 @@ class Card(Wire):
     theirs: list[Thing] | None
     """Somebody else's job (SC24). With a `group` it waits for the player: Town has it, with these as who would go. Null: the player's."""
     in_next: int   # how many of it are in Next in all, with the one under way: the tile has its button for them
+    job_order: JobOrder | None   # of a job that takes no hand of the player's: `order_job` orders it, or takes back the order that stands; null: neither
     queue_as: Queueing | None   # what set_queue takes it as: `tap`, or `run` for a line of the mix; a rule that taps takes either; null: neither
     cuts_in: bool
-    """A tap of it now takes the hands from the job that has them: the page says nothing of Next for it."""
+    """A tap of it now takes the hands from the job that has them, or would from one tapped just before it: the page says nothing of Next for it."""
     glows: bool
     """The page marks it as the next to tap: at most one card is, and none that was ever done."""
     in_sight: bool

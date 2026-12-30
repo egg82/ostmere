@@ -7,7 +7,8 @@ from ashfall_app.game import actions as a
 
 from .policy import Policy
 from .see import Pick, picks, press, startable
-from .tend import fill_next, set_mix, set_rules, send_parties, waiting_goals
+from .mixes import set_mixes
+from .tend import fill_next, order_jobs, set_rules, send_parties, waiting_goals
 from .town import Town
 from .wander import send_party, wander
 
@@ -44,8 +45,9 @@ class Visit:
                 return
 
     def answer(self) -> None:
-        for q in self.town.view().questions:
-            if q.row_line is not None:   # answered, and only that: one that a card tells of (`told`) stays open until it is
+        for asked in [q.question for q in self.town.view().questions]:
+            q = next((q for q in self.town.view().questions if q.question == asked), None)   # an answer before it may have cost what this one needs
+            if q is None or q.row_line is not None:   # answered, and only that: one that a card tells of (`told`) stays open until it is
                 continue
             able = [str(x.answer) for x in q.answers if x.refusal is None]
             named = self.policy.answers.get(str(q.question))
@@ -118,8 +120,10 @@ class Visit:
         if self.random:
             send_party(self)
         send_parties(self)
+        self.read()   # what came meanwhile stands over the page
+        order_jobs(self)
         if not self.random or wander(self):
             set_rules(self)
+            set_mixes(self)
             fill_next(self)
-            set_mix(self)
         self.read()

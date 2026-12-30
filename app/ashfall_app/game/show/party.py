@@ -10,6 +10,7 @@ from ...design.ids import PLAYER, PersonId
 from ...economy.cardlife import parties
 from ...economy.cardlife.odds import odds_now
 from ...economy.cards import asks, set_now, state_of
+from ...economy.placing.party_waits import waits_home
 from ...economy.skills.tops import paced
 from ...economy.state import Trip
 from ...economy.stores import Town
@@ -59,7 +60,8 @@ def _asked(d: Desk, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Re
         return got
     now, takes = got.now, got.takes
     on_top = {s: more for s, n in takes.items() if (more := n - asks(got.town, card, None).get(s, 0)) > 0}
-    cant = {c.person: Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in now.cant}
+    home = waits_home(d.at.town, card)   # the player can be named for when they are back (1130)
+    cant = {c.person: Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in now.cant if not (home and c.person == PLAYER and c.why is parties.Why.BUSY)}
     unknown = {c.person for c in now.missing if c.person not in d.met}
     others = tuple((p, cant.get(p) or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p in d.met and p not in now.people and not parties.lost(d.at.town, p))
     named = tuple(p for p in now.people if p in d.met)

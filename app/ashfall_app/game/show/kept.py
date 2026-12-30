@@ -11,6 +11,7 @@ from ...economy.cardlife.parties import Why as PartyWhy
 from ...economy.cardlife.hurts import in_bed
 from ...economy.cards import state_of
 from ...economy.needs.cures import gives
+from ...economy.placing.party_waits import lacking
 from ...economy.skills.tops import NEW, reach
 from ...economy.stages import goes_again
 from ...economy.stores import Town, amount_in
@@ -59,6 +60,12 @@ def run_waits(d: Desk, card: Card) -> tuple[str | None, tuple[Refusal, ...], tup
     short = party.least - len(party.people)
     more = d.words.page["need_more_people"].replace("{n}", str(short)) if short > 0 else None
     return more, tuple(Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in cant), hurts_of(d.at.town, cant)
+
+
+def party_waits(d: Desk, card: Card) -> tuple[tuple[Refusal, ...], tuple[HurtView, ...]]:
+    """Who a job that the player sends people on can't leave without now (1130), and the days of those who are hurt."""
+    cant = tuple(c for c in lacking(d.at.town, card) if c.person == PLAYER or c.person in d.met)
+    return tuple(Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in cant), hurts_of(d.at.town, cant)
 
 
 def hurts_of(town: Town, cant: Iterable[Cant]) -> tuple[HurtView, ...]:

@@ -17,12 +17,14 @@ from ...economy.limits.floors import spare
 from ...economy.loads.laying import free, short, taken
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import idle_need, unfelt
+from ...economy.placing.party_waits import waits_home
+from ...economy.settling.once import once
 from ...economy.stages import counts_taps, held_word, runs_by_tap, takes_hands
 from ...economy.state import QueuedMix, Trip
 from ...economy.stores import Town, amount_in
 from ...engine.core.ids import CardId, LineKey, StoreId
 from ..actions import Refusal, Why
-from ..work import QueueRow, queues_as
+from ..work import QueueRow
 
 WHY = {parties.Why.BUSY: Why.BUSY, parties.Why.LEFT_OUT: Why.LEFT_OUT, parties.Why.GONE: Why.GONE, parties.Why.HURT: Why.HURT,
        parties.Why.ALONE: Why.DOG_ALONE}
@@ -85,15 +87,21 @@ def _cant_go(now: parties.Party) -> Refusal | None:
     return None if now.goes else Refusal(Why.PARTY_SIZE)
 
 
+def once_home(town: Town, card: Card, got: Picked) -> bool:
+    """The player alone keeps it, and is out: named now, the party leaves as they come home (1130)."""
+    return bool(got.now.missing) and all(c.person == PLAYER and c.why is parties.Why.BUSY for c in got.now.missing) and waits_home(town, card)
+
+
 def out_on(town: Town, who: PersonId) -> CardId | None:
     """The job whose trip has them out."""
     cards = town.plan.catalogue.cards
     return next((card for card, state in town.economy.cards.items() if state.trip and not cards[card].at_share and who in on_it(town.plan.catalogue, state)), None)
 
 
+@once
 def lacks(town: Town, card: Card) -> Refusal | None:
-    """Why a tap of it starts nothing. A card of a later stretch that takes no hands keeps the tap, but one that Next takes is refused while it
-    is short (1115)."""
+    """Why a tap of it starts nothing. A card of a later stretch that takes no hands is refused while it is short: Next takes it, or it is
+    ordered from whoever does it (1125)."""
     if by_load(card):
         return load_lacks(town, card)
     if held := held_off(town, card):
@@ -101,7 +109,7 @@ def lacks(town: Town, card: Card) -> Refusal | None:
     others = tuple(why for why in waits(town, card) if why is not Wait.TAP)
     later = card.stretch != OPENING and (runs_by_tap(card) or takes_hands(card, town.facts))
     if card.stretch != OPENING and not later:
-        return _short(town, card) if Wait.PILE in others and queues_as(card, town.facts) else None
+        return _short(town, card) if Wait.PILE in others and not isinstance(card.doer, ByParty) else None
     if later and (trip := out_on(town, PLAYER)):
         return Refusal(Why.BUSY, people=((PLAYER, trip),))
     if later and away(town, card) and PLAYER in in_bed(town):

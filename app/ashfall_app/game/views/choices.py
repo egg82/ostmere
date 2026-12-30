@@ -10,7 +10,7 @@ from ...engine.core.ids import AnswerId, CardId, OfferId, StoreId
 from ...engine.core.segments import Segment
 from ..actions import Refusal
 from ..told import Beside, HurtView, Link
-from ..work import CardChange, CardGroup, CardTap, Matters, Named, Queueing, SettingView, StageView
+from ..work import CardChange, CardGroup, CardTap, JobOrder, Matters, Named, Queueing, SettingView, StageView
 from .days import Progress
 
 
@@ -178,6 +178,7 @@ class CardView:
     cuts_in: bool = False
     """A tap of it now takes the hands from the card that has them."""
     in_next: int = 0
+    job_order: JobOrder | None = None
     may_queue: bool = False
     opens_at: int | None = None
     glows: bool = False
@@ -209,7 +210,7 @@ class CardView:
     share_ask: bool = False
     """The player's mix has no share of this job, so its card asks how much of the day it gets (765)."""
     tap_takes: int | None = None
-    """The seconds that the next tap takes the player alone, after the opening: one step of a build. None: it has the hands, or no tap of it takes them."""
+    """The seconds that the next tap takes the player alone: one step of a build. None: it has the hands, or no tap of it takes them."""
     rest_takes: int | None = None
     """The seconds that all that is left of a build's stage takes the player alone. None: a tap does the whole of it, or none does."""
     steps: int | None = None

@@ -101,6 +101,12 @@ export class Drafts {
     this.keep(mix, { ...d, sent, earlier: other ? [...(d.earlier ?? []), was] : d.earlier });
   }
 
+  /** All that is in the draft has been sent: while the answer is out there is nothing to save. */
+  onItsWay(mix: string): boolean {
+    const d = this.by.get(mix);
+    return d?.sent !== undefined && alike(d.sent.parts, d.now);
+  }
+
   /** A draft whose save is in the saved mixes is done, answered or not. What was edited since stays, made from what was saved. */
   landed(mixes: View["mixes"]): void {
     for (const [mix, { sent, earlier, ...d }] of [...this.by]) {

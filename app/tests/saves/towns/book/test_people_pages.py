@@ -4,10 +4,9 @@ from dataclasses import replace
 from typing import Any
 
 import pytest
-from sqlalchemy import select, update
+from sqlalchemy import insert, select, update
 
-from ashfall_app.db import towns as rows
-from ashfall_app.db.tables import towns
+from ashfall_app.db.tables import town_said, towns
 from ashfall_app.design.conditions import ALWAYS, Condition
 from ashfall_app.design.ids import PersonId, StateId
 from ashfall_app.design.records import Answer, Line, Screen
@@ -168,8 +167,8 @@ def test_each_days_lines_say_by_id_who_said_them_and_the_persons_days_are_those_
     quiet = save.calendar.days + 1
     keep(town, replace(save, page=replace(save.page, days=(*save.page.days, quiet))))
     with town.engine.begin() as conn:
-        rows.keep(conn, conn.execute(select(towns.c.account_id)).scalar_one(), [(quiet, record.write(DaySpoken(
-            LineKey("quiet"), "quiet", Voice.TELLING, None, None, None, False, None, (), None)))])
+        conn.execute(insert(town_said).values(account_id=select(towns.c.account_id).scalar_subquery(), day=quiet, line=record.write(DaySpoken(
+            LineKey("quiet"), "quiet", Voice.TELLING, None, None, None, False, None, (), None))))
     listed = [said_page(day) for day in town.save().page.days]
     who = {day: {x["person"] for x in town.post("/day", {"page_id": day}).json()["said"]} for day in listed}
     [page] = pages(town)

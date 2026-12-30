@@ -64,6 +64,8 @@ class Visit:
     """False: nothing was told yet and the visit hasn't begun. Ask again."""
     said: tuple[record.Kept, ...] = ()
     """For the record of what happened: store them with the save or not at all."""
+    quiet: bool = False
+    """Nothing but time has moved, and when the player was last seen."""
 
 
 @dataclass(frozen=True)
@@ -97,7 +99,9 @@ def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop |
     seen = _looked_in(came.save, catalogue, now, Asks.OPENS if opened else Asks.READS)
     save, told_now = record.heard(seen.save, catalogue, Seam())
     said = _said(seen, catalogue)
-    return Visit(_ordered(save, catalogue), seen.began, seen.away, seen.scenes, said.coming_home, said.talk, said.ended, True, told_now)
+    save = _ordered(save, catalogue)
+    quiet = save == replace(came.save, calendar=replace(came.save.calendar, last_seen=save.calendar.last_seen))
+    return Visit(save, seen.began, seen.away, seen.scenes, said.coming_home, said.talk, said.ended, True, told_now, quiet)
 
 
 def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) -> Done | Refusal:

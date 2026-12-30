@@ -64,8 +64,8 @@ class Board implements Part {
     const fresh = this.view !== view;
     this.card = card;
     this.view = view;
-    this.doing.draw(view);
-    this.node.hidden = card.most === 0 || card.out.length > 0 || card.back_at !== null;
+    this.doing.draw();
+    this.node.hidden = card.most === 0 || card.out.length > 0 || card.back_at !== null || card.job_order === "stands";
     if (this.node.hidden) { this.theirs = false; this.last = null; return; }
     if (fresh) this.lookAgain(card);
   }
@@ -93,7 +93,7 @@ class Board implements Part {
     this.empty.hidden = this.theirs && card.unfilled !== null;
     for (const t of this.people) this.row(t, card);
     sounds(this.foot.button, card.press);
-    this.foot.draw(card, pick, pick.ids.map((id) => this.people.find((t) => t.id === id)?.name ?? null));
+    this.foot.draw(card, this.view!, pick, pick.ids.map((id) => this.people.find((t) => t.id === id)?.name ?? null));
   }
 
   /** Those who go first, then those who could, then those who can't. Whoever is there already stays put. */
