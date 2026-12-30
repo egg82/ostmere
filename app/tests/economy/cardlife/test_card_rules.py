@@ -6,7 +6,7 @@ from typing import Any
 
 from ashfall_app.design.cards import ByCrew, ByParty, Card, EachSeason, Setting, SetTo
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Op, Value
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Cases, Fact, Name, Op, Value
 from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import PLAYER, PersonId, StateId
 from ashfall_app.economy.cards import Wait, all_day, send, state_of, waits
@@ -64,7 +64,7 @@ def test_every_trip_is_a_whole_one_and_the_next_can_be_somebody_else() -> None:
     assert first.last and second.last, "the story applies the card's marks at each"
 
 
-OFFERS = (Case(READY, ("low", "high", "top")), Case(ALWAYS, ("low", "high")))
+OFFERS: Cases[tuple[Value, ...]] = (Case(READY, ("low", "high", "top")), Case(ALWAYS, ("low", "high")))
 
 
 def test_a_setting_moved_during_a_stage_counts_from_the_next() -> None:

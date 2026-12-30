@@ -80,7 +80,7 @@ class PgTowns:
                 seen = api.visit(read.save, self._catalogue, read.now, opened, stop)
                 told |= {"caught_up": seen.caught_up, "began": seen.opened, "scenes": len(seen.scenes), "ended": len(seen.ended)}
             if not seen.caught_up:
-                return self._behind(account_id, read, seen.save)
+                return Worked(self._behind(account_id, read, seen.save), seen.save)
             return Worked(Now(seen.save), seen.save, said=seen.said, quiet=seen.quiet)
 
         return self._landed(account_id, "open", row, work)
@@ -94,7 +94,7 @@ class PgTowns:
                 came = api.advance(read.save, self._catalogue, read.now, stop)
                 told |= {"caught_up": came.caught_up, "ended": len(came.finished)}
             if not came.caught_up:
-                return self._behind(account_id, read, came.save)
+                return Worked(self._behind(account_id, read, came.save), came.save)
             with phase("act", account_id, kind=kind, after=after, actions=came.save.actions) as told:
                 done = api.act(came.save, self._catalogue, read.now, action, after)
                 if isinstance(done, Refusal):
@@ -228,10 +228,10 @@ class PgTowns:
                 raise ActionsLimited(limited.retry_after_s)
         return landed.stored
 
-    def _behind(self, account_id: int, read: Read, reached: Save) -> Worked[Behind]:
+    def _behind(self, account_id: int, read: Read, reached: Save) -> Behind:
         at = reached.economy.time
         logs.info(log, "town.catching_up", account=who(account_id), gained_s=at - read.save.economy.time, behind_s=read.now - at)
-        return Worked(Behind(read.save, at, read.now), reached)
+        return Behind(read.save, at, read.now)
 
 
 def written(save: Save) -> rows.Written:
