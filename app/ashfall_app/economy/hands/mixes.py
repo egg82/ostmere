@@ -1,5 +1,5 @@
 """Which mix runs, what its shares come to, and what an action does to the saved ones."""
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
@@ -37,7 +37,8 @@ class Runs:
     """The position of the rule that sets this, None where none does."""
 
 
-def runs(town: Town, who: PersonId | CrewId) -> Runs:
+def runs(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = None) -> Runs:
+    """`able`: what somebody whose day it is can do, whom a rule on any other job passes by. None: whoever it is. The player's go by `can_begin`."""
     day = town.economy.days.get(who, Day(None))
     passed = list[int]()
     if (tap := in_hand(town, day)) is not None:
@@ -45,7 +46,8 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
     for n, rule in enumerate(day.rules):
         if isinstance(rule, TapRule):
             if rule_holds(town, day, n) and (card := town.plan.catalogue.cards[rule.card]).standing and not by_load(card):
-                if town.facts.holds(town.plan.catalogue.cards[rule.card].when) and not retired(town, rule.card) and can_begin(town, rule.card):
+                can = town.facts.holds(card.when) and not retired(town, rule.card)
+                if can and (can_begin(town, rule.card) if who == PLAYER else able is None or rule.card in able):
                     return Runs(None, tuple(passed), rule.card, n)
                 passed.append(n)
         elif rule_holds(town, day, n):
@@ -181,9 +183,9 @@ def goes_by(town: Town, card: CardId) -> CardId:
     return share_to(town, card) or card if card in town.plan.catalogue.told_over and retired(town, card) else card
 
 
-def shares_now(town: Town, who: PersonId | CrewId) -> Shares:
+def shares_now(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = None) -> Shares:
     """What they do with their time by their own tap, rules and mix."""
-    now = runs(town, who)
+    now = runs(town, who, able)
     return {now.card: WHOLE} if now.card is not None else shares_of(town, now.mix)
 
 
@@ -202,26 +204,26 @@ def has_share(town: Town, who: PersonId | CrewId, card: CardId) -> bool:
     return shares_now(town, who).get(card, NONE) > 0
 
 
-def idle_by_choice(town: Town, who: PersonId, crew: CrewId | None) -> bool:
+def idle_by_choice(town: Town, who: PersonId, crew: CrewId | None, able: Set[CardId] | None = None) -> bool:
     """The mix that is on their day has nothing in it (789), or they have no share of their own and their crew's has: idle time,
     which no other job takes."""
     def emptied(whose: PersonId | CrewId) -> bool:
-        mix = runs(town, whose).mix
+        mix = runs(town, whose, able).mix
         return mix is not None and not saved_shares(town, mix)
 
-    return emptied(who) or crew is not None and not shares_now(town, who) and emptied(crew)
+    return emptied(who) or crew is not None and not shares_now(town, who, able) and emptied(crew)
 
 
-def set_by_player(town: Town, whose: PersonId | CrewId) -> bool:
+def set_by_player(town: Town, whose: PersonId | CrewId, able: Set[CardId] | None = None) -> bool:
     """The mix that is on for them is one that the player set (EN81): their rule's, or the day's own unless the story gave it. It does only
-    what is in it."""
-    now, day = runs(town, whose), town.economy.days.get(whose, Day(None))
-    return now.mix is not None and not (day.given and now.by is None)
+    what is in it. So does a rule's job on anybody's day but the player's."""
+    now, day = runs(town, whose, able), town.economy.days.get(whose, Day(None))
+    return now.mix is not None and not (day.given and now.by is None) or now.card is not None and whose != PLAYER
 
 
-def keeps_to_mix(town: Town, who: PersonId, crew: CrewId | None) -> bool:
+def keeps_to_mix(town: Town, who: PersonId, crew: CrewId | None, able: Set[CardId] | None = None) -> bool:
     """The mix on their day, or on their crew's, is the player's: nothing outside it takes their time."""
-    return any(whose and set_by_player(town, whose) for whose in (who, crew))
+    return any(whose and set_by_player(town, whose, able) for whose in (who, crew))
 
 
 def order_now(town: Town) -> tuple[Card, ...]:

@@ -24,7 +24,8 @@ from ...economy.hands.cut_in import takes_now
 from ...economy.hands.days import in_next
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
-from ...economy.hands.mixes import places_taken, runs, shares_of
+from ...economy.hands.mixes import places_taken, shares_of
+from ...economy.hands.people import folk_of
 from ...economy.hands.people import anothers, jobs_of_crews, one_named
 from ...economy.hands.times import bar_shown, tap_takes, times_done
 from ...economy.limits.pools import left_standing
@@ -131,7 +132,7 @@ def _work_a_day(d: Desk) -> Mapping[CardId, int]:
     if d.first_day:
         return {}
     town = d.at.town
-    on = [runs(town, who) for who in town.economy.days]
+    on = [now for who in town.economy.days for now in folk_of(town).runs_of(who)]
     fed = {card for now in on if now.card is None for card, share in shares_of(town, now.mix).items() if share}
     out = dict[CardId, int]()
     for card, (rate, _) in paces(town, d.at.table.hands).items():

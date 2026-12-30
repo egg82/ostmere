@@ -26,7 +26,7 @@ from ...economy.needs.cures import curing, opened
 from ...economy.placing.stays import stays
 from ...economy.settling.finishing import next_ruled, ruled_card
 from ...economy.settling.free import kept_from
-from ...economy.shares import NONE
+from ...economy.shares import NONE, WHOLE
 from ...economy.stages import finished
 from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
@@ -115,7 +115,7 @@ def days(d: Desk) -> tuple[DayView, ...]:
 def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[CardId], person: PersonId | None,
          crews: Jobs) -> DayView:
     crew, key = kind is not DayKind.PERSON, day_key(d.at.town, who) if person else who
-    day, now, known = d.save.economy.days.get(key, Day(None)), runs(d.at.town, key), {m.id for m in d.save.economy.mixes}
+    day, now, known = d.save.economy.days.get(key, Day(None)), folk_of(d.at.town).now_of(key), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules)
             if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)
             and all(not isinstance(when, OnStore) or when.store in d.catalogue.stores for when in waits_of(rule))}
@@ -124,14 +124,14 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
     passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, key: replace(day, tap=None)})), key).passed
     job, got = day.tap or now.card or crews.whole, crews   # a rule's line has the hands with nothing tapped
     if (whose := person or (None if crew else PersonId(who))) not in (None, PLAYER):
-        rows = shares_of(d.at.town, now.mix)
+        rows = shares_of(d.at.town, now.mix) if now.card is None else {now.card: WHOLE}
         got = jobs_of(d.at.town, d.at.workers, d.at.table, whose, rows)
         # a crew's mix that has the job is what has them
-        job = None if key != whose and got.whole in rows else got.whole
+        job = None if key != whose and got.whole in rows else got.whole or (None if got.crew else now.card)
     # a rule's round or step is its rule's to the end, whether or not the rule still holds
     ruled = ruled_card(d.at.town.economy) if who == PLAYER else None
     by = now.by if now.by is not None else next((n for n, rule in kept.items() if isinstance(rule, TapRule) and rule.card == job == ruled), None)
-    if whose != PLAYER and job is not None:
+    if whose != PLAYER and job not in (None, now.card):
         by = None   # no rule of theirs is what has them
     stood = _stood(d, who, whose)
     on = said(replace(got, whole=job if whose is not None else crews.whole), whose not in (None, PLAYER) and now.mix in known)
@@ -142,7 +142,7 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person,
                    on.parts, tuple(ClaimView(c.source, n, c.short > 0, c.owed is not None) for c, n in on.claims), got.crew, on.mix, on.job,
-                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}, crew and not person),
+                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix), *([now.card] if now.card else [])}, crew and not person),
                    jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])),
                    idle=stood[0], people=_people(d, CrewId(who)) if whose is None else (),
                    idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=_background_on(d, day, place) if who == PLAYER else (),

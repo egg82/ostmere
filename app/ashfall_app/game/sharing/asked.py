@@ -7,6 +7,7 @@ from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy import orders
 from ...economy.cards import state_of
 from ...economy.hands.people import crews_now, day_key
+from ...economy.loads.lying import by_load
 from ...economy.placing.on_crew import in_town
 from ...economy.limits.asked import rule_fits, until_fits
 from ...economy.placing.town_mixes import all_of
@@ -74,7 +75,7 @@ def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
     new = added(action.rules, was.rules if was else ())
     if not here(town, action.who) or not all(isinstance(rule, TapRule) or has(town, rule.mix) for rule in new):
         return Refusal(Why.GONE)
-    if why := next((why for rule in new if isinstance(rule, TapRule) and (why := _shut(town, rule.card, action.who))), None):
+    if why := next((why for rule in new if isinstance(rule, TapRule) and (why := (_shut if who == PLAYER else _no_line)(town, rule.card))), None):
         return Refusal(why)
     if not all(rule_fits(town, rule) for rule in new):
         return Refusal(Why.BAD_SHAPE)
@@ -87,9 +88,9 @@ def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | 
         return Refusal(Why.QUEUE_FULL)
     for entry in added(map(_uncounted, queue), map(_uncounted, town.economy.orders.queue)):
         if isinstance(entry, QueuedTap | QueuedRun):
-            if why := _shut(town, entry.card, PLAYER):
+            if why := _shut(town, entry.card):
                 return Refusal(why)
-            if (queues_as(catalogue.cards[entry.card], town.facts) is Queueing.RUN) is not isinstance(entry, QueuedRun) or _shut(town, entry.card, PLAYER):
+            if (queues_as(catalogue.cards[entry.card], town.facts) is Queueing.RUN) is not isinstance(entry, QueuedRun) or _shut(town, entry.card):
                 return Refusal(Why.BAD_SHAPE)
         elif not isinstance(entry, QueuedMix) or not has(town, entry.mix):
             return Refusal(Why.GONE)
@@ -102,9 +103,18 @@ def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | 
     return tap_lacks(town, catalogue.cards[queue[0].card]) or orders.QueueSet(queue, starts=True)
 
 
-def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:
-    """Why the queue or a rule can't tap that card. None: it `queues_as` something, for the player."""
+def _shut(town: Town, name: CardId) -> Why | None:
+    """Why the queue or a rule of the player's can't tap that card. None: it `queues_as` something."""
     card = town.plan.catalogue.cards.get(name)
     if card is None:
         return Why.UNKNOWN_CARD
-    return None if who == PLAYER and queues_as(card, town.facts) else Why.GONE
+    return None if queues_as(card, town.facts) else Why.GONE
+
+
+def _no_line(town: Town, name: CardId) -> Why | None:
+    """Why a rule on anybody else's day can't run that card. None: a line that a mix could take in. `lends` refuses another's job."""
+    card = town.plan.catalogue.cards.get(name)
+    if card is None:
+        return Why.UNKNOWN_CARD
+    line = card.standing is not None and not by_load(card) and mixable(state_of(town.economy, name), card)
+    return None if line and town.facts.holds(card.when) else Why.GONE

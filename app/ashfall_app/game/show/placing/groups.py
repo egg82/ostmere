@@ -3,7 +3,6 @@ from collections.abc import Mapping
 from functools import cached_property
 
 from ....design.ids import PLAYER, CrewId, PersonId
-from ....economy.hands.mixes import runs
 from ....economy.hands.pace import cannot, skill_pace
 from ....economy.hands.people import Folk
 from ....economy.placing.stays import stays
@@ -62,11 +61,11 @@ class Places:
     @cached_property
     def _unset(self) -> Mapping[CrewId, frozenset[CardId]]:
         """What the part of a day that nothing is set for works: on a town mix the open work, and in a crew with no mix its own jobs."""
-        folk, town = self._folk, self._d.at.town
+        folk = self._folk
         open_, anybody = {card.id for card in folk.open}, frozenset(folk.for_all)
         out = dict.fromkeys(self._mixes, anybody)
         for crew, record in folk.records.items():
-            if runs(town, crew).mix is None:
+            if (now := folk.now_of(crew)).mix is None and now.card is None:
                 out[crew] = folk.of_crews.get(crew, frozenset()) & open_ | anybody.intersection(record.works)
         return out
 
