@@ -33,11 +33,11 @@ from ..actions import Refusal, Why
 from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
 from ..work import DayKind, DayView, QueueRow, QueueView, queues_as
-from .day_rules import background_on, held_up
 from .desk import Desk
 from .placing.groups import town_mixes
 from .head.store import lost_share
 from .picked import held_off, lacking_of, lacks, line_waits, mix_row
+from .tasks.day_rules import background_on, held_up
 from .tasks.hours import hours_row
 from .tasks.loaded import load_left
 

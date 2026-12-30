@@ -1,14 +1,14 @@
 """What a day's own rules on a job are doing, for the page: whose job is held up, and whose load is laid."""
 from collections.abc import Mapping
 
-from ...economy.cards import waits
-from ...economy.hands.heads import HANDS
-from ...economy.hands.mixes import rule_holds
-from ...economy.limits.rooms import has_room
-from ...economy.loads.laying import taken
-from ...economy.loads.lying import by_load
-from ...economy.state import Day, QueuedTap, TapRule
-from .desk import Desk
+from ....economy.cards import waits
+from ....economy.hands.heads import HANDS
+from ....economy.hands.mixes import rule_holds
+from ....economy.limits.rooms import has_room
+from ....economy.loads.laying import taken
+from ....economy.loads.lying import by_load
+from ....economy.state import Day, QueuedTap, TapRule
+from ..desk import Desk
 
 
 def held_up(d: Desk, day: Day, n: int) -> bool:
