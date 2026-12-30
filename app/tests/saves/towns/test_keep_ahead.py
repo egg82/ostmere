@@ -62,3 +62,14 @@ def test_a_request_and_a_run_at_once_the_request_lands(town: Town, monkeypatch: 
     calls = _first(monkeypatch, service.api, "act", lambda: ran.append(_run(town)))
     assert town.act(NO, 1)["view"]["actions"] == 2
     assert (ran[0].moved, len(calls), town.save().actions) == (1, 1, 2)
+
+
+def test_an_open_that_only_moves_time_leaves_an_action_beside_it_alone(town: Town, monkeypatch: pytest.MonkeyPatch) -> None:
+    town.begin()
+    town.act(SHOWN, 0)
+    town.open()
+    town.game.clock.tick(10)
+    rev = town.row()[0]
+    calls = _first(monkeypatch, service.api, "act", lambda: town.open(arriving=False))
+    assert town.act(NO, 1)["view"]["actions"] == 2
+    assert (len(calls), town.row()[0], town.save().actions) == (1, rev + 1, 2)
