@@ -45,8 +45,9 @@ def _dig(feet: Spot, facing: str) -> Image.Image:
 
 def _read(feet: Spot, facing: str) -> Image.Image:
     book = props.book()
-    right = facing == "right"
-    return figure("crouch (1)", feet, flip=right, held=[(book, 5 if right else -5 - book.width, -30)])
+    if facing == "right":
+        return figure("crouch (1)", feet, flip=True, held=[(book, 4, -36)])
+    return figure("crouch (1)", feet, held=[(ImageOps.mirror(book), -4 - book.width, -36)])
 
 
 def _frame(name: str) -> Callable[[Spot, str], Image.Image]:

@@ -21,6 +21,10 @@ class Thing:
     grip: tuple[int, int]
     hand: str
     seated: str = ""
+    side: str = ""
+
+    def seen_from(self, facing: str) -> Thing:
+        return thing(self.side) if self.side and facing in ("left", "right") else self
 
 
 class Row(TypedDict, total=False):
@@ -28,6 +32,7 @@ class Row(TypedDict, total=False):
     grip: list[int]
     hand: str
     seated: str
+    side: str
 
 
 @cache
@@ -40,4 +45,4 @@ def thing(name: str) -> Thing:
     row = table()[name]
     x, y = row.get("grip", [0, 0])
     made = states({"art": row.get("art", "")}, [kit.load(ICONS)], {})["art"]
-    return Thing(made, (x, y), row.get("hand", "one"), row.get("seated", ""))
+    return Thing(made, (x, y), row.get("hand", "one"), row.get("seated", ""), row.get("side", ""))

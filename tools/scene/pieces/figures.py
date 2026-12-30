@@ -36,6 +36,7 @@ class Person(TypedDict, total=False):
 def held(img: Image.Image, thing: Thing, facing: str, dy: int = 0, dx: int = 0, rests: bool = False) -> Image.Image:
     """The figure with a thing in the hand: before them at the front and the sides, hidden behind them at the back."""
     side = facing in ("left", "right")
+    thing = thing.seen_from(facing)
     x, up = HANDS[thing.hand][side]
     art, y = square(), FEET[1] - up + dy - thing.grip[1]
     if rests:   # on the ground, not cut off by it

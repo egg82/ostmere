@@ -22,14 +22,17 @@ def _pixels(rows: list[str], key: dict[str, Rgba]) -> Image.Image:
     return kit.up(kit.pixels(rows, key))
 
 
-BOOK = ("hometown_TFcolor_update_8.24/_tfrecolor_8.24/1X/characters/!objects1.png", (66, 82, 79, 95))
-"""Hometown's book object, the frame where it opens in a V: brown cover, pages up, its ribbon hanging below."""
+BOOK = [".......qqqqq.", "......qobmmmo", "......qobmmmo", ".....qobmmmo.", ".....qobmmmo.", "....qobmmmo..", ".ggcsobbbbo..",
+        "cgggsshooo...", ".cccc........"]
+"""An open book seen from its back, leaning away from a face on its left: the worn cover, the pages' edge along its top
+and towards the face, light enough to show by the fire at night, and the forearm and hand that hold it up."""
 
 
 def book() -> Image.Image:
-    """The coat's book held open: the kit's open brown book."""
-    sheet, box = BOOK
-    return kit.up(kit.load(sheet).crop(box))
+    """The coat's book held up to the reader's own face, for a figure facing right: no pack has one held, so it is drawn,
+    in the figure's own colours after its grime and a worn leather."""
+    return _pixels(BOOK, {"o": (50, 56, 56, 255), "b": (67, 50, 46, 255), "m": (96, 72, 60, 255), "q": (198, 182, 142, 255),
+                          "s": (238, 230, 189, 255), "h": (188, 175, 148, 255), "c": (67, 63, 75, 255), "g": (99, 107, 102, 255)})
 
 
 def flint() -> Image.Image:

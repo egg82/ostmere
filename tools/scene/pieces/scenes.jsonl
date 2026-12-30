@@ -19,7 +19,7 @@
 {"record": "after-the-ending/road_buried_watch", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
 {"record": "after-the-ending/road_buried_house", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
 {"record": "after-the-ending/wards_swept", "piece": "long_fire", "layer": "ground", "day": "swept", "night": "swept", "fit": "near", "wants": "a gateway's swept ground, and the bare peg inside it"}
-{"record": "i-0/cleared_ground", "piece": "opened_ground", "foot": [271, 265], "layer": "ground", "day": "bare", "night": "bare", "fit": "best", "wants": null}
+{"record": "i-0/cleared_ground", "piece": "opened_ground", "foot": [273, 296], "layer": "ground", "day": "bare", "night": "bare", "fit": "best", "wants": null}
 {"record": "i-0/set_stone", "layer": "ground", "day": "stone", "night": "stone", "fit": "best", "wants": null}
 {"record": "i-0/camp_fire", "piece": "opened_fire", "foot": [272, 261], "burns": [{"state": "lit", "flames": "flames"}], "day": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "night": [{"when": "done:strike_fire", "state": "lit"}, {"when": "always", "state": "laid"}], "fit": "near", "wants": "burning as a loop, and its light on the ground"}
 {"record": "i-0/fireback", "piece": "opened_fireback", "foot": [274, 190], "day": "stones", "night": "stones", "fit": "best", "wants": null}
