@@ -99,7 +99,8 @@ def stands_idle(town: Town, workers: tuple[Worker, ...], table: Table, who: Pers
     """A mix that the player set for them, or for their crew, has jobs, and nothing on their day can run (SC72). It is read off the hours that
     the table gives, so a store at its edge holds it as it holds its makers (Economy.parted)."""
     crew = None if who == PLAYER else folk_of(town).crew_of.get(who)
-    if who in turns.resting(town) or not any(whose and set_by_player(town, whose) and saved_shares(town, runs(town, whose).mix) for whose in (who, crew)):
+    can = folk_of(town).can(who, crew)
+    if who in turns.resting(town) or not any(whose and set_by_player(town, whose, can) and (saved_shares(town, (now := runs(town, whose, can)).mix) or now.card and whose != PLAYER) for whose in (who, crew)):
         return False
     of = bar_of(town, workers, table, who)
     return of is not None and of.idle >= LEAST_IDLE and not any(of.lines.values())

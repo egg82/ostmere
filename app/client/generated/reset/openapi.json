@@ -1980,6 +1980,11 @@
             "title": "Mixable",
             "type": "boolean"
           },
+          "rule_takes": {
+            "description": "set_rules takes a rule that names it on any day but the player's, where the row may do it. The player's go by `queue_as`.",
+            "title": "Rule Takes",
+            "type": "boolean"
+          },
           "crews_job": {
             "description": "A crew has it: \"Add job\" offers it only on a row whose `may_add` names it.",
             "title": "Crews Job",
@@ -2192,6 +2197,7 @@
           "goes_at",
           "press",
           "mixable",
+          "rule_takes",
           "crews_job",
           "theirs",
           "in_next",

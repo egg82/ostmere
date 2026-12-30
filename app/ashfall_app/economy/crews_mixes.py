@@ -12,7 +12,7 @@ from .cardlife.theirs import named_alone
 from .hands.people import anothers, crews_now, jobs_of_crews, one_named
 from .orders import MixRun, MixSaved, QueueSet, RulesSet, ordered
 from .shares import shared_over
-from .state import CardShare, Day, Economy, Mix, MixRule, MixShare, QueuedMix
+from .state import CardShare, Day, Economy, Mix, MixRule, MixShare, QueuedMix, TapRule
 from .steps import Change
 from .stores import Town
 
@@ -20,8 +20,9 @@ type Who = PersonId | CrewId
 
 
 def doubtful(catalogue: Catalogue, economy: Economy) -> bool:
-    """Some mix holds a job that names a crew. Without one there is nothing to ask the town, whose answer costs."""
-    return any(isinstance(part, CardShare) and _names_a_crew(catalogue, part.card) for mix in economy.mixes for part in mix.parts)
+    """Some mix or somebody's rule holds a job that names a crew. Without one there is nothing to ask the town, whose answer costs."""
+    ruled = (card for _, card in _ruled(economy))
+    return any(_names_a_crew(catalogue, card) for card in (*(part.card for mix in economy.mixes for part in mix.parts if isinstance(part, CardShare)), *ruled))
 
 
 def lends(town: Town, change: Change) -> bool:
@@ -38,7 +39,7 @@ def lends(town: Town, change: Change) -> bool:
         queued = [(PLAYER, entry.mix) for entry in economy.orders.queue if isinstance(entry, QueuedMix)]
         named = [(who, mix) for who, day in economy.days.items() for mix in _named(day)] + queued
         return {(who, part.card) for who, name in named for held in _inside(mixes, name) for part in mixes[held].parts
-                if isinstance(part, CardShare) and part.card in barred(who)}
+                if isinstance(part, CardShare) and part.card in barred(who)} | {(who, card) for who, card in _ruled(economy) if card in barred(who)}
 
     return bool(breaches(after) - breaches(town.economy))
 
@@ -71,6 +72,11 @@ def _barred(town: Town) -> Callable[[Who], frozenset[CardId]]:
         return jobs - frozenset[CardId]().union(*(by.get(CrewId(crew), frozenset()) for crew in own)) | others
 
     return barred
+
+
+def _ruled(economy: Economy) -> list[tuple[Who, CardId]]:
+    """The jobs that rules run by themselves, but for the player's, which are taps."""
+    return [(who, rule.card) for who, day in economy.days.items() if who != PLAYER for rule in day.rules if isinstance(rule, TapRule)]
 
 
 def _named(day: Day) -> Iterable[MixId]:

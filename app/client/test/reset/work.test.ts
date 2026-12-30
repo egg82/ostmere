@@ -139,6 +139,8 @@ const mix = (id: string, parts: Wire["Mix"]["parts"]): Wire["Mix"] => ({ mix: id
 const nested = { ...view, mixes: [mix("m1", [{ kind: "mix", mix: "m2", share: 1 }]), mix("m2", [{ kind: "mix", mix: "m1", share: 1 }, { kind: "card", card: "c07", share: 1, name: "c07", finished: false }])] };
 assert.deepEqual(workersOf(nested, "c07").map((t) => t.name), ["You"]);
 assert.deepEqual(workersOf(nested, "c08"), []);
+const them = { ...view.days[0]!, owner: "them", name: "Them", active: null, running: null, job: "c08", rule_on: 0 };
+assert.deepEqual(workersOf({ ...nested, days: [view.days[0]!, them] }, "c08").map((t) => t.name), ["Them"], "by a rule of theirs that names it");
 
 assert.deepEqual([0, 90, 3599, 5400, 86_400, 172_800].map(span), ["1s", "2 minutes", "1 hour", "2 hours", "24 hours", "2 days"]);
 

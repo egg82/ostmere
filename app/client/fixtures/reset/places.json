@@ -97,6 +97,7 @@
     "goes_at": null,
     "press": null,
     "mixable": true,
+    "rule_takes": true,
     "crews_job": false,
     "theirs": null,
     "in_next": 0,

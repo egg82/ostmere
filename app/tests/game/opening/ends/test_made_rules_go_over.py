@@ -2,7 +2,7 @@
 from dataclasses import replace
 
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import Day, TapRule
+from ashfall_app.economy.state import Day, MixRule, TapRule
 from ashfall_app.engine.core.ids import CardId
 from tests.game.opening.test_handover import CREW, LUCY, at_most, before, over
 
@@ -19,4 +19,4 @@ def test_a_rule_keeps_whose_it_is_and_one_that_ends_takes_its_place_out() -> Non
     days = {PLAYER: day, CREW: day}
     got = over(replace(was, economy=replace(was.economy, days=days))).economy.days
     for who in (PLAYER, LUCY):
-        assert len(got[who].rules) == 3 and got[who].made == (0, 2), who
+        assert [type(r) for r in got[who].rules] == [TapRule, TapRule if who == PLAYER else MixRule, TapRule] and got[who].made == (0, 2), who

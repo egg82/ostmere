@@ -35,6 +35,11 @@ def mixable(state: CardState, card: Card) -> bool:
     return not card.passes and not alone and not finished(state, card)
 
 
+def rule_takes(state: CardState, card: Card, facts: Facts) -> bool:
+    """A rule on anybody's day but the player's can name it: a line that a mix could take in, and no load."""
+    return card.standing is not None and card.standing.load is None and mixable(state, card) and facts.holds(card.when)
+
+
 def reached(state: CardState, card: Card) -> int:
     """The stages it has been through, as its face counts them. A standing card's 1 says only that it stands."""
     return 0 if card.standing else state.stage

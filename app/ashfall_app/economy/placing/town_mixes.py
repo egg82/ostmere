@@ -1,10 +1,11 @@
 """The town mixes: crews that the player makes (SC41). One's day is a row of Economy.days as a crew's is, and with none it is the town's open
 work. Whoever has no crew and was put nowhere is on the first."""
-from collections.abc import Collection, Mapping
+from collections.abc import Collection, Mapping, Set
 from dataclasses import replace
 
 from ...design.cards import Crew
 from ...design.ids import PLAYER, CrewId, PersonId
+from ...engine.core.ids import CardId
 from ..hands.mixes import runs, saved_shares, set_by_player
 from ..state import Day, Economy
 from ..stores import Town
@@ -39,9 +40,10 @@ def mix_of(town: Town, who: PersonId, crews: Collection[Crew]) -> CrewId | None:
     return chosen or FIRST
 
 
-def works(town: Town, who: PersonId, mix: CrewId) -> bool:
-    """Something is set in the town mix, and no rule of their own goes before it (960)."""
-    return bool(saved_shares(town, runs(town, mix).mix)) and not set_by_player(town, who)
+def works(town: Town, who: PersonId, mix: CrewId, able: Set[CardId]) -> bool:
+    """Something is set in the town mix for whoever is `able` to do that, and no rule of their own goes before it (960)."""
+    now = runs(town, mix, able)
+    return (now.card is not None or bool(saved_shares(town, now.mix))) and not set_by_player(town, who, able)
 
 
 def named(economy: Economy, mix: CrewId | None, name: str) -> Economy:

@@ -2,9 +2,10 @@
 // waits on under a heading of their own, over the mixes and the other jobs.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import type { Wire } from "../../../src/api/reset";
 import type { FakeEl } from "../../fake-dom";
 import type { Page } from "../page";
-import { wait } from "../page";
+import { choose, wait } from "../page";
 import { all, offered, onScreen, open, pick, picked, press, rows, rulesPage, sent, withRules, type Rule, type View } from "./rules";
 
 const OTHER: Rule = { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" };
@@ -108,6 +109,32 @@ row = rows(listed)[0]!;
 open(row);
 assert.deepEqual(uses(row)[0], ["tap c02"]);
 assert.equal(picked(row, "use"), "tap c01");
+
+// on anybody else's day the jobs are the standing ones that they may do, no load and no stage job, and a pressed one is sent as it is
+const LINES = ["c02", "c03", "c05", "c09"];
+const others = (over: Partial<Wire["Day"]>) => (v: View): View => {
+  const at = world()(v), day = { ...at.days[0]!, owner: "them", name: "Them", person: null, person_ids: ["p01"], may_add: ["c09"], rules: [OTHER], ...over };
+  return { ...at, days: [at.days[0]!, day], cards: at.cards.map((c) => ({ ...c, queue_as: null, rule_takes: LINES.includes(c.card), mixable: c.card !== "c05", crews_job: c.card === "c09" })) };
+};
+// both mixes hold the crew's job, so only its crew is offered them
+for (const [kind, may_add, ran, fit, more] of [
+  ["person", [], ["new"], ["tap c03"], ["tap c02"]], ["town_mix", [], ["new"], ["tap c03"], ["tap c02"]], ["crew", ["c09"], mixes, [], ["tap c09"]]] as const) {
+  const theirs = await rulesPage(others({ kind, may_add: [...may_add] }));
+  choose(theirs, ".rules-page .head-pick", "them");
+  row = make(theirs);
+  assert.deepEqual(uses(row), [ran], `${kind}: no jobs before there is something to wait on`);
+  pick(row, "when", "season dry");
+  assert.deepEqual(uses(row), [ran], `${kind}: none for a season`);
+  pick(row, "when", first!);
+  assert.deepEqual(uses(row), [fit, ran, more].filter((g) => g.length > 0), kind);
+  const job = [...fit, ...more][0]!;
+  pick(row, "use", job);
+  const made = await add(theirs, row) as { kind: string; owner: string; rules: Rule[] }[];
+  assert.deepEqual(made.map((a) => [a.kind, a.owner]), [["set_rules", "them"]], `${kind}: the rule alone, and no mix`);
+  assert.deepEqual(made[0]!.rules.map((r) => (r.kind === "tap" ? r.card : r.kind)), [job.slice(4), "mix"]);
+  open(rows(theirs)[1]!);
+  assert.ok(!uses(rows(theirs)[1]!).flat().some((u) => u.startsWith("tap ")), `${kind}: none under otherwise`);
+}
 
 // a sheet with nothing picked shows no tile marked: only the picked tile, and the keyboard's, has a line round it
 const drawn = readFileSync("src/reset/css/rules.css", "utf8").split("\n").filter((l) => l.includes(".mix-tile") && /box-shadow|outline|border/.test(l));

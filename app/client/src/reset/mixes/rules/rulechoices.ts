@@ -2,7 +2,8 @@
 import type { Wire } from "../../../api/reset";
 import { stoppedSaid } from "../says";
 import { blockedLines } from "../../shell/refusal";
-import { anothers, offers } from "../shares";
+import { mayTake } from "../editor/offered";
+import { offers } from "../shares";
 import { realStores } from "../../shell/parts";
 import { handsBusy } from "../../work/run";
 import type { ScreenContext, View } from "../../shell/screen";
@@ -43,7 +44,9 @@ export function andGroups(ctx: ScreenContext, view: View, when: Rule["when"] | n
 
 export const canMake = (view: View): boolean => view.rule_needs.length > 0 || realStores(view).some((s) => !s.find);
 
-const taps = (view: View, day: Wire["Day"]): boolean => day.owner === view.days[0]!.owner;
+/** Whether a rule on this day can name the job: on the player's what a tap starts, on anybody else's a standing job that they may do. */
+const names = (view: View, day: Wire["Day"]) => (c: View["cards"][number]): boolean =>
+  day.owner === view.days[0]!.owner ? c.queue_as !== null : c.mixable && c.rule_takes && mayTake(day, c);
 
 /** The jobs that fit what a rule waits on: those that meet its need, or that make its store where it starts under a mark. */
 function fitting(view: View, when: Rule["when"] | null | undefined): (card: View["cards"][number]) => boolean {
@@ -68,12 +71,9 @@ function cant(ctx: ScreenContext, view: View, card: View["cards"][number]): { no
 /** Only a level or a need can have a job tapped for it. */
 const tappable = (...waits: (Rule["when"] | null | undefined)[]): boolean => waits.some((w) => w?.kind === "store" || w?.kind === "need");
 
-/** The jobs that fit either thing, those that fit both first, the mixes with a new one last, and the other jobs, which are the player's alone. */
+/** The jobs that fit either thing, those that fit both first, the mixes with a new one last, and the other jobs. */
 export function useGroups(ctx: ScreenContext, view: View, day: Wire["Day"], rule: Draft): Group[] {
-  const own = taps(view, day);
-  // somebody else's rule runs a mix, so their job is one that a mix of their day can take
-  const takes = (c: View["cards"][number]): boolean => (own ? c.queue_as !== null : c.mixable && !anothers(view, day, c.card));
-  const jobs = tappable(rule.when, rule.and_when) ? view.cards.filter(takes) : [];
+  const jobs = tappable(rule.when, rule.and_when) ? view.cards.filter(names(view, day)) : [];
   const either = [fitting(view, rule.when), fitting(view, rule.and_when)];
   const fits = (card: View["cards"][number]): number => either.filter((f) => f(card)).length;
   const tiles = (cards: View["cards"]): Tile[] => cards.map((c) => ({ id: `tap ${c.card}`, text: c.name, ...cant(ctx, view, c) }));
@@ -82,7 +82,7 @@ export function useGroups(ctx: ScreenContext, view: View, day: Wire["Day"], rule
   return [
     { id: "fit", title: fit.length > 0 ? ctx.word("heading/rule_fit") : "", choices: tiles(fit) },
     { id: "mixes", title: ctx.word("heading/rule_mixes"), choices: [...view.mixes.filter((m) => offers(view, day, m) || rule.kind === "mix" && rule.mix === m.mix).map((m) => ({ id: `mix ${m.mix}`, text: m.name, note: stoppedSaid(ctx, m) })), { id: "new", text: ctx.word("new_mix") }] },
-    { id: "jobs", title: ctx.word("heading/rule_jobs"), choices: own ? tiles(jobs.filter((c) => fits(c) === 0)) : [] },
+    { id: "jobs", title: ctx.word("heading/rule_jobs"), choices: tiles(jobs.filter((c) => fits(c) === 0)) },
   ];
 }
 
@@ -111,10 +111,10 @@ function waitOf(view: View, value: string, was: Rule["when"] | null | undefined)
 const firstMix = (view: View, day: Wire["Day"]): string => view.mixes.find((m) => offers(view, day, m))?.mix ?? "";
 
 /** A job that has nothing left to be tapped for gives way: a new rule's to nothing, a listed one's to a mix. */
-function tapless(view: View, rule: Draft, draft: boolean): Draft {
+function tapless(view: View, day: Wire["Day"], rule: Draft, draft: boolean): Draft {
   const { when, and_when } = rule;
   if (rule.kind === "mix" || tappable(when, and_when)) return rule;
-  return draft ? { kind: null, when, and_when } : { kind: "mix", when, and_when, mix: firstMix(view, view.days[0]!) };
+  return draft ? { kind: null, when, and_when } : { kind: "mix", when, and_when, mix: firstMix(view, day) };
 }
 
 /** Whether the card is one that meets this need. */
@@ -130,16 +130,17 @@ export function waitsOn(view: View, day: Wire["Day"], rule: Draft, value: string
   const next = { ...rule, when, and_when };
   // only a job that was there to meet the one need it waited on gives way to this need's card
   if (when.kind !== "need" || and_when || rule.kind !== "tap" || rule.when?.kind !== "need" || meets(view, when.need, rule.card) || !meets(view, rule.when.need, rule.card)) {
-    return tapless(view, next, draft);
+    return tapless(view, day, next, draft);
   }
   if (draft) return { kind: null, when, and_when };
-  const met = taps(view, day) ? view.rule_needs.find((n) => n.need === when.need)!.met_by[0] : undefined;
+  const can = view.cards.filter(names(view, day));
+  const met = view.rule_needs.find((n) => n.need === when.need)!.met_by.find((m) => can.some((c) => c.card === m.id));
   return met ? { kind: "tap", when, and_when, card: met.id, name: met.name } : { kind: "mix", when, and_when, mix: firstMix(view, day) };
 }
 
 /** The rule with this second thing, or with nothing else. */
-export function andOn(view: View, rule: Draft, value: string, draft: boolean): Draft {
-  return tapless(view, { ...rule, and_when: value === "" ? null : waitOf(view, value, rule.and_when) }, draft);
+export function andOn(view: View, day: Wire["Day"], rule: Draft, value: string, draft: boolean): Draft {
+  return tapless(view, day, { ...rule, and_when: value === "" ? null : waitOf(view, value, rule.and_when) }, draft);
 }
 
 /** In a rule that waits on two things, each store's "until" that the player never set stands close to its start mark. */
