@@ -59,12 +59,3 @@ down(p);
 await tap(p, "x0");
 assert.deepEqual(sent(p), []);
 
-// it looks pressed from the finger to the answer
-p = await up(at([{}]));
-let answer = (): void => undefined;
-p.server.act = async () => { await new Promise<void>((go) => { answer = go; }); return { kind: "view", view: at([{}]) }; };
-await tap(p, "x0");
-assert.ok(row(p, "x0").classList.contains("pressed"));
-answer();
-await wait();
-assert.ok(!row(p, "x0").classList.contains("pressed"));

@@ -83,17 +83,17 @@ await out(s.p, 1);
 await s.all();
 assert.deepEqual(s.left(), [two, two, TAP]);
 
-// one entry moved twice before the answer: both count, the second from where the first put it
+// one entry moved twice before the answer: both count, and the row stands at once where the first put it
 s = await slow();
 await arrow(s.p, 0, "ArrowDown");
-await arrow(s.p, 0, "ArrowDown");
+await arrow(s.p, 1, "ArrowDown");
 await s.all();
 assert.deepEqual([s.queues(), s.left()], [[[RUN, TAP, MIX], [RUN, MIX, TAP]], [RUN, MIX, TAP]]);
 
-// moved and put back before the answer, while its row still stands first
+// moved and put back before the answer
 s = await slow();
 await arrow(s.p, 0, "ArrowDown");
-await arrow(s.p, 0, "ArrowUp");
+await arrow(s.p, 1, "ArrowUp");
 await s.all();
 assert.deepEqual([s.asked.length, s.left()], [2, [TAP, RUN, MIX]]);
 

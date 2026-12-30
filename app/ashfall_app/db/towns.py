@@ -61,17 +61,17 @@ def begin(conn: Connection, account_id: int, new: Written, now: datetime) -> boo
     return made.first() is not None
 
 
-def replace(conn: Connection, account_id: int, rev: int, new: Written, now: datetime, visit: CTE | None = None) -> bool:
+def replace(conn: Connection, account_id: int, rev: int, new: Written, now: datetime, visit: CTE | None = None, quiet: bool = False) -> bool:
     """False: the row isn't the one that was read as `rev`, and the town is as it was. `visit` is a write that rides the same statement
-    (reminders.visit), whichever it answers."""
-    q = update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev).values(rev=rev + 1, written_at=now, **vars(new))
+    (reminders.visit), whichever it answers. `quiet`: time alone has moved, and `rev` stays, as in `play_on`."""
+    q = update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev).values(rev=rev if quiet else rev + 1, written_at=now, **vars(new))
     return conn.execute(q if visit is None else q.add_cte(visit)).rowcount == 1
 
 
-def play_on(conn: Connection, account_id: int, rev: int, new: Written) -> bool:
+def play_on(conn: Connection, account_id: int, rev: int, written_at: datetime, new: Written) -> bool:
     """A town that time alone has moved (saves/towns/ahead.py), over the row that was read. `rev` and `written_at` stay: a request
     that read the row before this has nothing to do again, since what it works out holds either way. False: a request has written."""
-    q = update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev).values(**vars(new))
+    q = update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev, towns.c.written_at == written_at).values(**vars(new))
     return conn.execute(q).rowcount == 1
 
 

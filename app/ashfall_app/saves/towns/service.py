@@ -45,6 +45,8 @@ class Worked[T]:
     acted: bool = False
     said: tuple[Kept, ...] = ()
     """For the record of what happened, stored with the save or not at all."""
+    quiet: bool = False
+    """Only time has moved, so a request in flight on the same row has nothing to do again."""
 
 
 @dataclass(frozen=True)
@@ -80,7 +82,7 @@ class PgTowns:
                 told |= {"caught_up": seen.caught_up, "began": seen.opened, "scenes": len(seen.scenes), "ended": len(seen.ended)}
             if not seen.caught_up:
                 return self._behind(account_id, read, seen.save)
-            return Worked(Now(seen.save), seen.save, said=seen.said)
+            return Worked(Now(seen.save), seen.save, said=seen.said, quiet=seen.quiet)
 
         return self._landed(account_id, "open", work)
 
@@ -215,7 +217,7 @@ class PgTowns:
             new, now = written(save), self._clock()
             told["chars"] = len(new.state)
             with unit.begin(self._engine) as conn:
-                stored = told["stored"] = rows.replace(conn, account_id, rev, new, now, reminder_rows.visit(account_id, now) if visited else None)
+                stored = told["stored"] = rows.replace(conn, account_id, rev, new, now, reminder_rows.visit(account_id, now) if visited else None, done.quiet)
                 if stored and done.said:
                     rows.keep(conn, account_id, [(x.day, record.write(x.line)) for x in done.said])
                 if stored and done.acted and (limited := limits.decided_in(conn, f"town:{account_id}", now)) is not None:

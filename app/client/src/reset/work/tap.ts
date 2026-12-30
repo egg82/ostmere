@@ -71,7 +71,7 @@ export function tapPart(ctx: ScreenContext): Part {
       const kept = keptFrom(ctx, drawn.view, drawn.card);
       why = kept && [...kept, ...reasons(ctx, { blocked: null, cannot_go: away })];
       sounds(button, tap === "start" ? drawn.card.press : null);
-      doing.draw(drawn.view);
+      doing.draw();
       show();
     },
   };

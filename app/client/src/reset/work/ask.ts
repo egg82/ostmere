@@ -71,7 +71,7 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, mark
     said: doing.said,
     draw: ({ card, view }) => {
       shown = { card, view };
-      doing.draw(view);
+      doing.draw();
       node.hidden = !(card.share_ask || everyDay(card) && card.mixable);
       if (node.hidden) { asked = null; return; }
       if (!sheet) {

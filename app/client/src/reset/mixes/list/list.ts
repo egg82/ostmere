@@ -171,7 +171,7 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
     shut: () => { held.popup.shut(); },
     draw: (next, whose) => {
       owner = whose;
-      doing.draw(next);
+      doing.draw();
       const day = next.days.find((d) => d.owner === whose);
       const who = personOf(next, day), there = placesOf(next, who, day);
       // the mix they had before stays theirs to go back to, the first of the mixes

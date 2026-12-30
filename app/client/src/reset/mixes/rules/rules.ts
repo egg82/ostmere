@@ -137,7 +137,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay, drafts: Drafts): Show
 
   function draw(view: View, sent: Wire["Day"]): void {
     if (([latest, theirs] = [view, sent], moves.holds(() => { draw(latest, theirs); }))) return;
-    doing.draw(view);
+    doing.draw();
     if (list.now && list.now.day.owner !== sent.owner) {
       doing.forget();
       list.draft = list.open = list.moved = null;

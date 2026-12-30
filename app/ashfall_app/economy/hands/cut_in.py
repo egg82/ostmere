@@ -107,11 +107,14 @@ def waits_its_turn(town: Town, card: Card) -> bool:
 
 
 def takes_now(town: Town, card: Card) -> bool:
-    """A tap of it takes the hands now from another card that has them, a rule's round too."""
+    """A tap of it takes the hands now from another card that has them, a rule's round too, or, while none has them, would from one
+    that was tapped first."""
     if going(town.economy):
         return cuts_in(town, card)
     has = busy_with(town) or ruled_round(town.economy)
-    return has is not None and has != card.id and not waits_its_turn(town, card)
+    if has is None:
+        return ready(town, card) and cures_shown(town, card)
+    return has != card.id and not waits_its_turn(town, card)
 
 
 def add_first(queue: tuple[Queued, ...], entry: QueuedTap | QueuedRun) -> tuple[Queued, ...]:

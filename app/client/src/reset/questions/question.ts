@@ -75,7 +75,7 @@ class QuestionScreen implements Screen {
     }
   }
 
-  /** While the answer is on its way the page stays as it is, so nothing moves under the player. */
+  /** While the answer is on its way the page stays, with the one that was given as chosen: what follows from it only the server knows. */
   holding(): boolean {
     return this.sending;
   }
@@ -178,7 +178,9 @@ class QuestionScreen implements Screen {
     this.sending = true;
     this.unanswered = false;
     setText(this.moved, "");
-    this.confirm.setAttribute("aria-busy", "true");
+    this.answers?.given(picked.answer);
+    const hand = document.activeElement === this.confirm;
+    this.node.classList.add("sent");
     let refused;
     try {
       refused = await ctx.actions.act({ kind: "answer", question: asked.question, answer: picked.answer });
@@ -190,7 +192,9 @@ class QuestionScreen implements Screen {
       return;
     } finally {
       this.sending = false;
-      this.confirm.removeAttribute("aria-busy");
+      this.answers?.given(null);
+      this.node.classList.remove("sent");
+      if (hand) this.confirm.focus({ preventScroll: true });
     }
     ctx.asking.picks.delete(asked.question);   // answered, or refused: then it is to be picked again
     if (!refused) return ctx.asking.close(picked);

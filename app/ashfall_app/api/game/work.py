@@ -209,7 +209,7 @@ class Card(Wire):
     job_order: JobOrder | None   # of a job that takes no hand of the player's: `order_job` orders it, or takes back the order that stands; null: neither
     queue_as: Queueing | None   # what set_queue takes it as: `tap`, or `run` for a line of the mix; a rule that taps takes either; null: neither
     cuts_in: bool
-    """A tap of it now takes the hands from the job that has them: the page says nothing of Next for it."""
+    """A tap of it now takes the hands from the job that has them, or would from one tapped just before it: the page says nothing of Next for it."""
     glows: bool
     """The page marks it as the next to tap: at most one card is, and none that was ever done."""
     in_sight: bool

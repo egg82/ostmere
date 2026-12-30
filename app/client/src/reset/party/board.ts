@@ -64,7 +64,7 @@ class Board implements Part {
     const fresh = this.view !== view;
     this.card = card;
     this.view = view;
-    this.doing.draw(view);
+    this.doing.draw();
     this.node.hidden = card.most === 0 || card.out.length > 0 || card.back_at !== null || card.job_order === "stands";
     if (this.node.hidden) { this.theirs = false; this.last = null; return; }
     if (fresh) this.lookAgain(card);

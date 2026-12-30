@@ -86,10 +86,10 @@ def _town(engine: Engine, catalogue: Catalogue, clock: Clock, account_id: int, e
             return Came.PASSED
         found = decode(row.state)
         try:
-            return _played(engine, catalogue, account_id, row.rev, found, game_now(row.started_at, clock(), found.economy.time), end)
+            return _played(engine, catalogue, account_id, row, found, game_now(row.started_at, clock(), found.economy.time), end)
         except Exception:
             with unit.begin(engine) as conn:
-                rows.play_on(conn, account_id, row.rev, written(found))
+                rows.play_on(conn, account_id, row.rev, row.written_at, written(found))
             raise
     except LaterFormatError:
         return Came.NEWER
@@ -98,12 +98,12 @@ def _town(engine: Engine, catalogue: Catalogue, clock: Clock, account_id: int, e
         return Came.FAILED
 
 
-def _played(engine: Engine, catalogue: Catalogue, account_id: int, rev: int, save: Save, to: int, end: float) -> Came:
+def _played(engine: Engine, catalogue: Catalogue, account_id: int, row: rows.TownRow, save: Save, to: int, end: float) -> Came:
     """A chunk at a time up to `to`, each written, so that a run that is killed has kept what it reached."""
     while True:
         save = api.advance(save, catalogue, min(to, save.economy.time + CHUNK_S), lambda: time.perf_counter() >= end).save
         with unit.begin(engine) as conn:
-            if not rows.play_on(conn, account_id, rev, written(save)):
+            if not rows.play_on(conn, account_id, row.rev, row.written_at, written(save)):
                 return Came.PASSED
         if save.economy.time >= to or time.perf_counter() >= end:
             return Came.MOVED

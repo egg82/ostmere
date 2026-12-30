@@ -4,15 +4,15 @@ import { el, setText } from "../../ui/dom";
 import type { Action } from "../shell/actions";
 import { whyNot } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
+import type { Ask } from "../shell/turn/asked";
 
 export class Doing {
   /** Why the last one wasn't done. */
   readonly said = el("p", "refused");
   busy = false;
-  private view: View | null = null;
   /** The refusal that `said` is telling. */
   private refused: Wire["Refused"] | null = null;
-  /** The view on screen when no answer came; the next view says how things stand. */
+  /** The server's view on screen when no answer came; its next one says how things stand. */
   private lost: View | null = null;
 
   /** `changed` is called when what is above may have changed; `told` is why, where the button above says it. */
@@ -24,7 +24,7 @@ export class Doing {
   get unanswered(): boolean { return this.lost !== null; }
 
   /** Whether it was done, or why it was refused. Null: no answer came, or another is on its way. */
-  async ask(action: Action, own = false): Promise<"done" | Wire["Refused"] | null> {
+  async ask(action: Action, own = false, ask: Ask | null = null): Promise<"done" | Wire["Refused"] | null> {
     if (this.busy) return null;
     this.busy = true;
     this.lost = null;
@@ -32,12 +32,12 @@ export class Doing {
     this.said.textContent = "";
     this.changed();
     try {
-      const got = await this.ctx.actions.act(action, own);
+      const got = await this.ctx.actions.act(action, own, ask);
       this.refused = got;
       if (got) this.said.textContent = whyNot(this.ctx, got, this.told());
       return got ?? "done";
     } catch {
-      this.lost = this.view;
+      this.lost = this.ctx.actions.told;
       this.said.textContent = this.ctx.word("no_answer");
       return null;
     } finally {
@@ -59,8 +59,7 @@ export class Doing {
     this.said.textContent = "";
   }
 
-  draw(view: View): void {
-    this.view = view;
-    if (this.lost && this.lost !== view) this.forget();
+  draw(): void {
+    if (this.lost && this.lost !== this.ctx.actions.told) this.forget();
   }
 }
