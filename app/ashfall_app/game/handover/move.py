@@ -48,6 +48,22 @@ def chosen_late(save: Save, catalogue: Catalogue) -> Save:
     return replace(save, story=replace(save.story, states={**save.story.states, **missing}))
 
 
+def names_heirs(save: Save, catalogue: Catalogue, facts: Facts) -> Save:
+    """A rule on a card that outlives the stretch names the card that has its share, from when the row says (ruling 1157)."""
+    if HANDED not in save.story.since:
+        return save
+    to = {card: heir for card, (until, heir) in catalogue.heirs.items() if facts.holds(until)}
+    days = {who: _named_anew(day, to) for who, day in save.economy.days.items() if any(isinstance(r, TapRule) and r.card in to for r in day.rules)}
+    return replace(save, economy=replace(save.economy, days={**save.economy.days, **days})) if days else save
+
+
+def _named_anew(day: Day, to: Mapping[CardId, CardId]) -> Day:
+    """The same conditions, place and state. Of two on that card that now wait on the same, the first stays."""
+    rules = tuple(replace(rule, card=to.get(rule.card, rule.card)) if isinstance(rule, TapRule) else rule for rule in day.rules)
+    asks = [(rule.card, frozenset(waits_of(rule))) if isinstance(rule, TapRule) and rule.card in to.values() else None for rule in rules]
+    return only(replace(day, rules=rules), [n for n, ask in enumerate(asks) if ask is None or ask not in asks[:n]])
+
+
 def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town]) -> Save:
     rows, old, was = catalogue.carried, save.economy, town_of(save)
     calendar, start = _counted_afresh(save.calendar, _light(catalogue, was.facts), save.economy.time)

@@ -461,7 +461,7 @@ def test_two_cards_that_become_one_bring_both_shares_and_cook_roots_keeps_its_ow
 
 
 def test_a_mix_with_cook_roots_stops_once_the_pot_hangs() -> None:
-    """It goes on until then, and what it waits for is a later stretch's (SC43)."""
+    """It goes on until then, and what it waits for is a later stretch's (SC43). A rule on it names the pot from then on, on anybody's day (1157)."""
     was = before("base")
     now = over(replace(was, economy=replace(was.economy, mixes=(Mix(MixId("both"), "both", (
         CardShare(CardId("cook_roots"), 2_500), CardShare(CardId("woodcutting"), 7_500))),))))
@@ -471,6 +471,14 @@ def test_a_mix_with_cook_roots_stops_once_the_pot_hangs() -> None:
         economy = replace(now.economy, cards={**now.economy.cards, CardId("hang_pot"): CardState(stage=stage)})
         town = Seam().town(economy, made(), facts_of(replace(now, economy=economy), made(), Seam()))
         assert shares_of(town, mix) == shares
+    roast, pot, hungry = CardId("cook_roots"), CardId("cook_pot"), NeedIs(StateId("hungry"))
+    low, few, wood = at_most("roots", 5, 9), at_most("roots", 2, 4), TapRule(at_most("roots", 5, 9), CardId("cut_wood"))
+    day = Day(None, (wood, TapRule(low, roast, hungry), TapRule(few, roast), TapRule(few, pot), wood), on=(1, 4), and_on=(1,), made=(1, 3, 4))
+    ruled = replace(now, economy=replace(now.economy, days={PLAYER: day, LUCY: day}))
+    assert settled(ruled, made(), Seam()).economy.days == ruled.economy.days
+    hung = replace(ruled, economy=replace(ruled.economy, cards={**ruled.economy.cards, CardId("hang_pot"): CardState(stage=1)}))
+    named = Day(None, (wood, TapRule(low, pot, hungry), TapRule(few, pot), wood), on=(1, 3), and_on=(1,), made=(1, 3))
+    assert settled(hung, made(), Seam()).economy.days == {PLAYER: named, LUCY: named}
 
 
 def test_a_job_that_ends_with_the_opening_keeps_its_row_and_the_others_have_its_share() -> None:
