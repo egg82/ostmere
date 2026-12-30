@@ -17,7 +17,7 @@ from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
 from .ash import ash_in
 from .company import Placed
-from .figures import (Seated, Stand, abed_of, beds_of, burns_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of,
+from .figures import (Seated, Stand, abed_of, beds_of, burns_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of, up_at_work,
                       whereabouts)
 from .files import files_of
 from .guests import Staged, anchor, at_table, awake, guests, sleeps
@@ -118,6 +118,8 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     gone = set(now.away).difference(now.scene) if name in TOWN else set[PersonId]()
     everyone = {p: got for p, got in standing(here, facts, theirs, _of(catalogue, "people"), spots, _of(catalogue, "poses"), work, hurt).items()
                 if p not in heard and p not in sitting and p not in gone}
+    if theirs == "night" and staged is None and now.running.get(PLAYER):
+        everyone = up_at_work(everyone, PLAYER, lambda: standing(here, facts, "day", _of(catalogue, "people"), spots, _of(catalogue, "poses"), work, hurt))
     if theirs == "day":   # a day off is drawn at rest (SC72): their piece's plain standing
         everyone |= {p: replace(got, pose="standing") for p in now.off if isinstance(got := everyone.get(p), Stand)}
     page = next((p for p in _of(catalogue, "pages") if _said(p.fields.get("picture"), facts) == name), None)

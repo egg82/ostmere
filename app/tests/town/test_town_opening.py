@@ -198,3 +198,11 @@ def test_the_grounds_glow_and_the_light_on_the_ridge_are_there_from_the_first_du
     assert seen is not None
     for piece in ("crack_glow", "ridge_light"):
         assert [p.layer for p in seen.pieces if p.piece == piece] == ([Layer.GROUND_LIGHT] if there else []), piece
+
+
+@pytest.mark.parametrize("roof", [{}, {"stage__build_lean_to": 1, "done__build_lean_to": True}])
+@pytest.mark.parametrize("state", [LIT, STOOL, GIVEN])
+def test_by_night_hands_with_work_are_where_they_are_by_day(state: dict[str, Any], roof: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
+    """Ruling 1147: a job with no record of its own is still a job."""
+    by_night, by_day = (player(state | roof, light, monkeypatch, ("weave_wattle",)) for light in (Light.NIGHT, Light.DAY))
+    assert by_night == by_day != player(state | roof, Light.NIGHT, monkeypatch)
