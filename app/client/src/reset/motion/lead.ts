@@ -22,7 +22,8 @@ export function shareShown(ctx: ScreenContext, card: Job, ends: number): number 
   const theirs = card.card === "" || ctx.actions.told?.cards.some((c) => c === card) === true;
   const last = all.get(card.card), was = last?.told && share < last.told / 2 ? undefined : last;
   if (theirs && !was) { all.delete(card.card); return share; }
-  const from = Math.max(share, was ? was.from + (1 - was.from) * Math.min(1, (now - was.at) / Math.max(1, was.ends - was.at)) : 0);
-  all.set(card.card, { from, at: now, ends: now + Math.max(0, ends - ctx.now()) * 1000, told: theirs ? share : null });
+  const goes = was ? was.from + (1 - was.from) * Math.min(1, (now - was.at) / Math.max(1, was.ends - was.at)) : share;
+  const from = theirs ? Math.max(share, goes) : goes;   // the page's own share goes by whole seconds, and would run ahead
+  all.set(card.card, { from, at: now, ends: was && !theirs ? was.ends : now + Math.max(0, ends - ctx.now()) * 1000, told: theirs ? share : null });
   return from;
 }
