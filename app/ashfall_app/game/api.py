@@ -31,7 +31,7 @@ from .show.party import party as party_shown
 from .show.people import said_page
 from .show.desk import desk
 from .show.tasks.everyday import had_used, jobs_shown, named, with_used
-from .town import lesson, picked_gone, ran_out
+from .town import lesson, news, picked_gone, ran_out
 from .show.seen import people_read
 from .show.whole import shown
 from .town.met import in_order, remembered
@@ -102,6 +102,19 @@ def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop |
     save = _ordered(save, catalogue)
     quiet = save == replace(came.save, calendar=replace(came.save.calendar, last_seen=save.calendar.last_seen))
     return Visit(save, seen.began, seen.away, seen.scenes, said.coming_home, said.talk, said.ended, True, told_now, quiet)
+
+
+def news_of(was: Save, came: Advanced, catalogue: Catalogue) -> tuple[frozenset[news.News], frozenset[news.News]]:
+    """What came about while time moved from `was` to `came`, and what no longer holds."""
+    before, after = news.stands(was, catalogue), news.stands(came.save, catalogue)
+    return news.finished(came.finished, catalogue) | (after - before), news.STANDS - after
+
+
+def untold(save: Save, catalogue: Catalogue) -> frozenset[str]:
+    """The scenes that a player who opened the page now would be told, and the questions they would be asked, that they haven't been. It is
+    tried on a copy."""
+    seen = visit(save, catalogue, save.economy.time, True)
+    return frozenset({*(scene.beat for scene in seen.scenes), *(seen.save.story.asked.keys() - save.story.asked.keys())})
 
 
 def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) -> Done | Refusal:

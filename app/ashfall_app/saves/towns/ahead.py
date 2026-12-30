@@ -4,7 +4,11 @@ town that an open would have made. Only time moves: nobody has looked in.
 
 A request wins. No lock is held while a town is played, and the write goes only over a row that no request has written since it was
 read. The job moves neither `rev` nor `written_at` (db/towns.py `play_on`): a request in flight lands as if the job had not run, and
-the time of the last write still tells that somebody is playing. A town that fails is put back as the run found it."""
+the time of the last write still tells that somebody is playing. A town that fails is put back as the run found it.
+
+What comes about meanwhile is noted for the notices (db/stored/town_news.py) by the write that brings it, where a device takes one of it.
+What stands for a while, idle hands and needs, is compared from one write to the next, the first time with the town as it was last left. So is
+what an open would tell: a scene that waited for another visit already when the player left hasn't come about since."""
 import logging
 import time
 from dataclasses import asdict, dataclass
@@ -17,9 +21,11 @@ from ... import logs
 from ...clock import Clock
 from ...db import towns as rows
 from ...db import unit
+from ...db.stored import town_news
 from ...design.catalogue import Catalogue
 from ...game import api, calendar
 from ...game.save import LaterFormatError, Save, decode
+from ...game.town.news import News
 from ..wall import game_now
 from .phases import who
 from .service import written
@@ -28,6 +34,7 @@ BEHIND_S = 3600
 """A town is played on once it is this far behind its clock."""
 QUIET = timedelta(minutes=5)
 """A town that a request has written this lately is left to its player."""
+NOTHING = frozenset[str]()
 CHUNK_S = calendar.DAY
 """Game seconds played between one write and the next, so that a run that is cut off has kept what it reached."""
 
@@ -53,6 +60,16 @@ class Counts:
     failed: int = 0
     left: int = 0
     """Picked, and not reached before the run's time was up."""
+
+
+@dataclass(frozen=True)
+class _Picked:
+    account_id: int
+    row: rows.TownRow
+    wanted: frozenset[str]
+    """What its devices take a notice of. With none, nothing is looked for."""
+    noted: frozenset[str]
+    """What has come about already since the row was written."""
 
 
 def keep(engine: Engine, catalogue: Catalogue, clock: Clock, run_s: float) -> Counts:
@@ -82,11 +99,13 @@ def _town(engine: Engine, catalogue: Catalogue, clock: Clock, account_id: int, e
     try:
         with unit.read(engine) as conn:
             row = rows.town(conn, account_id)
+            wanted = town_news.wanted(conn, account_id)
+            noted = town_news.noted(conn, account_id, row.written_at) if row and wanted else NOTHING
         if row is None or row.written_at >= clock() - QUIET:
             return Came.PASSED
         found = decode(row.state)
         try:
-            return _played(engine, catalogue, account_id, row, found, game_now(row.started_at, clock(), found.economy.time), end)
+            return _played(engine, catalogue, clock, _Picked(account_id, row, wanted, noted), found, end)
         except Exception:
             with unit.begin(engine) as conn:
                 rows.play_on(conn, account_id, row.rev, row.written_at, written(found))
@@ -98,12 +117,20 @@ def _town(engine: Engine, catalogue: Catalogue, clock: Clock, account_id: int, e
         return Came.FAILED
 
 
-def _played(engine: Engine, catalogue: Catalogue, account_id: int, row: rows.TownRow, save: Save, to: int, end: float) -> Came:
-    """A chunk at a time up to `to`, each written, so that a run that is killed has kept what it reached."""
+def _played(engine: Engine, catalogue: Catalogue, clock: Clock, of: _Picked, save: Save, end: float) -> Came:
+    """A chunk at a time up to its clock, each written, so that a run that is killed has kept what it reached."""
+    to, story = game_now(of.row.started_at, clock(), save.economy.time), News.STORY in of.wanted - of.noted
+    waited = api.untold(save, catalogue) if story else NOTHING
     while True:
-        save = api.advance(save, catalogue, min(to, save.economy.time + CHUNK_S), lambda: time.perf_counter() >= end).save
+        gone = api.advance(save, catalogue, min(to, save.economy.time + CHUNK_S), lambda: time.perf_counter() >= end)
+        there = gone.save.economy.time >= to or time.perf_counter() >= end
+        came, over = api.news_of(save, gone, catalogue) if of.wanted else (NOTHING, NOTHING)
+        if there and story and api.untold(gone.save, catalogue) - waited:
+            came |= {News.STORY}
+        save = gone.save
         with unit.begin(engine) as conn:
-            if not rows.play_on(conn, account_id, row.rev, row.written_at, written(save)):
+            if not rows.play_on(conn, of.account_id, of.row.rev, of.row.written_at, written(save)):
                 return Came.PASSED
-        if save.economy.time >= to or time.perf_counter() >= end:
+            town_news.note(conn, of.account_id, of.row.written_at, clock(), came & of.wanted, over)
+        if there:
             return Came.MOVED
