@@ -147,7 +147,8 @@ def claim(conn: Connection, device_id: int, visited_at: datetime, now: datetime,
     claim, a visit since `visited_at`, or one of the five kinds gone within `apart`, leaves nothing to mark. Commit before sending, so a crash loses a reminder
     and never doubles one."""
     won = conn.execute(update(rd).where(and_(
-        rd.c.id == device_id, rd.c.visited_at == visited_at, or_(rd.c.told_at.is_(None), rd.c.told_at <= now - apart),
+        or_(rd.c.told_at.is_(None), rd.c.told_at <= now - apart),
+        rd.c.id == device_id, rd.c.visited_at == visited_at,
         or_(rd.c.last_sent_at.is_(None), rd.c.last_sent_at < rd.c.visited_at))
     ).values(last_sent_at=now).returning(rd.c.id)).first()
     return won is not None

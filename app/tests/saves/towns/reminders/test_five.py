@@ -13,9 +13,10 @@ from ashfall_app.reminders import five
 from ashfall_app.reminders.five import run_five
 from ashfall_app.reminders.run import run
 from ashfall_app.reminders.sender import Delivery
+from ashfall_app.saves.towns import ahead
 from ashfall_app.saves.towns.service import written
 from tests.reminders.wire import on
-from tests.saves.towns.conftest import Town
+from tests.saves.towns.conftest import GAME, Town
 
 AWAY = "away"
 KIND_OF = {line: kind for kind, pool in json.loads(Path(five.__file__).with_name("five_lines.json").read_text()).items() for line in pool}
@@ -92,6 +93,16 @@ def test_what_is_due_when_the_notification_times_open_comes_an_hour_apart(town: 
     opens = (36 - phone.on_at.hour) * 60
     town.game.clock.tick(minutes=opens - 60)
     assert phone.until(opens + 120) == [(opens, "story"), (opens + 60, AWAY)]
+
+
+def test_the_job_that_plays_towns_ahead_notes_what_finished_however_little_the_town_is_behind(town: Town) -> None:
+    phone = Phone(town)
+    for _ in range(6):
+        town.game.clock.tick(minutes=10)
+        ahead.keep(town.engine, GAME, town.game.clock, 60)
+    with town.engine.connect() as conn:
+        assert [d.news for d in town_news.takers(conn)] == [{"project"}]
+    assert phone.until(80) == [(70, "project")]
 
 
 def test_a_look_keeps_the_news_and_a_visit_that_a_note_lands_under_leaves_none(town: Town) -> None:
