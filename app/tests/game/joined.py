@@ -9,6 +9,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Condition, Value
 from ashfall_app.design.effects import On, Per
 from ashfall_app.design.ids import PLAYER, PersonId, StateId
+from ashfall_app.economy.placing import town_mixes
 from ashfall_app.economy.state import CardShare, CardState, Day, Mix
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
@@ -59,6 +60,13 @@ def with_mix(save: Save, name: str, **shares: int) -> Save:
     mix = Mix(MixId(name), name, tuple(CardShare(CardId(c), n) for c, n in shares.items()))
     economy = save.economy
     return replace(save, economy=replace(economy, mixes=(*economy.mixes, mix), days={**economy.days, PLAYER: Day(mix.id)}))
+
+
+def town_on(save: Save, made: Catalogue, card: str) -> Save:
+    """Everybody but the player is all day on one job, by the town's mix or by their own, so that nothing else moves by their hands."""
+    mix = Mix(MixId("town_on"), "town_on", (CardShare(CardId(card), 10_000),))
+    economy = save.economy
+    return replace(save, economy=replace(economy, mixes=(*economy.mixes, mix), days={**economy.days, **{who: Day(mix.id) for who in (town_mixes.FIRST, *made.people) if who != PLAYER}}))
 
 
 def done_work(card: CardView) -> int | None:
