@@ -1,9 +1,9 @@
-// The two levels (SC65): Music, and Other sounds, which is every bed and every sound that plays once. Each is a gain of its
-// own between the recordings' players and the one way out. What the player picked is kept by prefs/.
+// The three levels (SC65): Music; Ambience, which is every bed and every sound that plays once with a scene or a line; and
+// Buttons, the presses. Each is a gain of its own between the recordings' players and the one way out. What the player picked is kept by prefs/.
 import type { ContextLike, GainLike } from "../../audio/player";
 import { chosen } from "../../prefs/choices";
 
-export type LevelKind = "music" | "others";
+export type LevelKind = "music" | "ambience" | "buttons";
 
 /** An even curve by ear. */
 const DB_A_STEP = 0.35;

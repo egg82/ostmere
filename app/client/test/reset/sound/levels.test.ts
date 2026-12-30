@@ -1,4 +1,4 @@
-// The two levels (SC65): Music's and Other sounds', between the recordings' players and the one way out.
+// The three levels (SC65): Music's, Ambience's and the Buttons', between the recordings' players and the one way out.
 import assert from "node:assert/strict";
 import { choose, chosen } from "../../../src/prefs/choices";
 import { gainOf } from "../../../src/reset/sound/levels";
@@ -53,17 +53,18 @@ async function playing() {
   const speaker = webSpeaker({ makeContext: () => g.context, fetchBytes: async () => new ArrayBuffer(8),
     page: { hidden: false, addEventListener: () => undefined }, mute: { get: () => true, set: () => undefined } });
   speaker.unlock();
-  for (const [kind, recording] of [["once", "crow"], ["bed", "wind"], ["music", "one"]] as const) await speaker.load(kind, recording);
-  speaker.once("crow");
+  for (const [kind, recording] of [["shot", "crow"], ["bed", "wind"], ["music", "one"], ["press", "click"]] as const) await speaker.load(kind, recording);
+  speaker.music("crow", () => undefined, 0, "shot");
   speaker.bed("wind", true);
   speaker.music("one", () => undefined);
+  speaker.press("click", 1, 1);
   await wait();
   return { speaker, mix: g.mix };
 }
 
 const fixed = (n: number) => +n.toFixed(6);
 /** The mix as it was before there were levels: the tap's slot, the bed's and the evening piece's. */
-const TODAY = [1, fixed(10 ** (-12 / 20)), fixed(10 ** (-8 / 20))];
+const TODAY = [1, fixed(10 ** (-12 / 20)), fixed(10 ** (-8 / 20)), 1];
 
 {
   const d = await playing();
@@ -72,7 +73,8 @@ const TODAY = [1, fixed(10 ** (-12 / 20)), fixed(10 ** (-8 / 20))];
 }
 {
   choose("music", 100);
-  choose("others", 100);
+  choose("ambience", 100);
+  choose("buttons", 100);
   assert.deepEqual((await playing()).mix(), TODAY);
 }
 
@@ -82,15 +84,17 @@ const TODAY = [1, fixed(10 ** (-12 / 20)), fixed(10 ** (-8 / 20))];
   const d = await playing();
   choose("music", 60);
   d.speaker.levels();
-  assert.deepEqual(d.mix(), [TODAY[0], TODAY[1], fixed(TODAY[2]! * gainOf(60))]);
-  choose("others", 0);
+  assert.deepEqual(d.mix(), [TODAY[0], TODAY[1], fixed(TODAY[2]! * gainOf(60)), 1]);
+  choose("ambience", 0);
   d.speaker.levels();
-  assert.deepEqual(d.mix(), [0, 0, fixed(TODAY[2]! * gainOf(60))]);
+  assert.deepEqual(d.mix(), [0, 0, fixed(TODAY[2]! * gainOf(60)), 1]);
+  choose("buttons", 40);
+  d.speaker.levels();
   // and it holds for the next page
-  assert.deepEqual((await playing()).mix(), [0, 0, fixed(TODAY[2]! * gainOf(60))]);
+  assert.deepEqual((await playing()).mix(), [0, 0, fixed(TODAY[2]! * gainOf(60)), fixed(gainOf(40))]);
 }
 
-// Other sounds' sample is heard at the bed's loudness, is no bed that sounds, and leaves the real one of its recording be
+// Ambience's sample is heard at the bed's loudness, is no bed that sounds, and leaves the real one of its recording be
 {
   held.clear();
   const g = graph();
@@ -122,3 +126,9 @@ const TODAY = [1, fixed(10 ** (-12 / 20)), fixed(10 ** (-8 / 20))];
 // only a step of five is a level
 held.set("ashfall.prefs", JSON.stringify({ music: 62, others: -5 }));
 assert.deepEqual(chosen(), {});
+
+// a browser that kept the one level for the others starts both new ones from it, once
+held.set("ashfall.prefs", JSON.stringify({ others: 40 }));
+assert.deepEqual(chosen(), { ambience: 40, buttons: 40 });
+choose("ambience", 70);
+assert.deepEqual(JSON.parse(held.get("ashfall.prefs")!), { ambience: 70, buttons: 40 });

@@ -54,14 +54,15 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
     let song: { left: number; done: () => void } | null = null;
     let shown: () => void = () => undefined;
     const speaker: Speaker = {
-      unlock: () => undefined, levels: () => undefined, breathe: () => undefined, once: (r) => { shots.push(r); return () => undefined; }, press: () => undefined, sounding: () => out.sounding || beds.at(-1)?.endsWith(" on") === true,
+      unlock: () => undefined, levels: () => undefined, breathe: () => undefined, press: () => undefined, sounding: () => out.sounding || beds.at(-1)?.endsWith(" on") === true,
       // today's speaker ends a piece that was cut off for over 30 s as sound comes back
       refresh: () => { if (!state.hidden && !state.muted && cutAt !== null) { if (clock.at - cutAt > 30 * SEC) end(); cutAt = null; } else if (state.hidden || state.muted) cutAt ??= clock.at; },
       load: async (_, r) => { await slow.get(r); return !missing.includes(r); },
       under: (scene) => { if (scene !== (unders.at(-1) ?? false)) unders.push(scene); },
       taste: (r, inMs, outMs) => { ramp(`${r} in ${inMs}`); return { stop: () => ramp(`${r} out ${outMs}`) }; },
       bed: (r, on) => { beds.push(`${r} ${on ? "on" : "off"}`); },
-      music: (r, done, inMs) => {
+      music: (r, done, inMs, as) => {
+        if (as === "shot") shots.push(r);
         music.push(r);
         if (inMs !== undefined) ramp(`${r} in ${inMs}`);
         song = { left: lasts, done };
@@ -88,7 +89,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
     const page = {
       state,
       async draw(next = state.sounds) { state.sounds = next; playing.draw(next); await flush(); },
-      async sample(kind: "music" | "others") { playing.sample(kind); await flush(); },
+      async sample(kind: "music" | "ambience") { playing.sample(kind); await flush(); },
       async open(next: Sound[], lines: string[]) { await page.draw(next); playing.open(next, lines); await flush(); },
       show(lines: string[]) { playing.show(lines); },
       async tap() { playing.changed(true); await flush(); },

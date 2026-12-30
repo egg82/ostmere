@@ -1,4 +1,4 @@
-// What a level let go gives to hear where nothing of its kind is playing (SC65): a little of a small fire for Other sounds,
+// What a level let go gives to hear where nothing of its kind is playing (SC65): a little of a small fire for Ambience,
 // or a few seconds of the piece that would come next. A sample is no bed and no piece: it takes no place and ends none, it
 // is not heard, and starts no gap and ends none.
 import type { Speaker } from "./speaker";

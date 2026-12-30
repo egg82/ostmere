@@ -30,7 +30,7 @@ import { wait } from "../page";
     page, mute: { get: () => on, set: (next) => { on = next; } },
   });
   let settled = false;
-  const early = speaker.load("once", "crow").then((ready) => { settled = true; return ready; });
+  const early = speaker.load("shot", "crow").then((ready) => { settled = true; return ready; });
   await wait();
   assert.equal(settled, false, "nothing loads before the first tap");
   speaker.unlock();
@@ -43,12 +43,12 @@ import { wait } from "../page";
   assert.equal(await speaker.load("music", "broken"), false);
   assert.equal(await speaker.load("music", "one"), true);
   // one file is asked for once, whichever ways it is played, and a missing one no more often
-  for (const kind of ["once", "bed", "music", "bed"] as const) {
+  for (const kind of ["shot", "bed", "music", "bed"] as const) {
     assert.equal(await speaker.load(kind, "gone"), false);
     assert.equal(await speaker.load(kind, "crow"), true);
   }
   assert.deepEqual([...asked].sort(), ["broken", "crow", "gone", "one", "wind"]);
-  speaker.once("crow");
+  speaker.music("crow", () => undefined, 0, "shot");
   speaker.bed("wind", true);
   speaker.bed("gone", true);
   assert.ok(speaker.music("one", () => undefined));
@@ -59,13 +59,13 @@ import { wait } from "../page";
   for (const fn of page.shown) fn();
   await wait(80);
   assert.ok(suspended > 0 && gains.length > 0 && gains.every((g) => g === 0), "hidden silences and suspends");
-  speaker.once("crow");
+  speaker.music("crow", () => undefined, 0, "shot");
   assert.equal(speaker.music("one", () => undefined), null);
   assert.equal(played.length, 3, "nothing starts while hidden");
   page.hidden = false;
   on = false;
   speaker.refresh();
-  speaker.once("crow");
+  speaker.music("crow", () => undefined, 0, "shot");
   assert.equal(played.length, 3, "nor while muted");
 }
 
@@ -84,7 +84,7 @@ import { wait } from "../page";
 {
   const speaker = webSpeaker({ makeContext: () => { throw new Error("none"); }, fetchBytes: async () => new ArrayBuffer(1), page: { hidden: false, addEventListener: () => undefined }, mute: { get: () => true, set: () => undefined } });
   speaker.unlock();
-  speaker.once("crow")();
+  assert.equal(speaker.music("crow", () => undefined, 0, "shot"), null);
   assert.equal(speaker.music("one", () => undefined), null);
 }
 
@@ -114,7 +114,7 @@ import { wait } from "../page";
   const down = () => [`set 1 ${now}`, `ramp 0 ${+(now + 0.08).toFixed(2)}`, `set 0 ${+(now + 2.98).toFixed(2)}`, `ramp 1 ${+(now + 3.88).toFixed(2)}`];
   assert.deepEqual(breath(), [], "before the first tap");
   speaker.unlock();
-  for (const [kind, recording] of [["bed", "wind"], ["music", "one"], ["once", "crow"]] as const) await speaker.load(kind, recording);
+  for (const [kind, recording] of [["bed", "wind"], ["music", "one"], ["shot", "crow"]] as const) await speaker.load(kind, recording);
   assert.deepEqual(breath(), [], "nothing playing");
   speaker.bed("wind", true);
   assert.deepEqual(breath(), down());
@@ -126,12 +126,12 @@ import { wait } from "../page";
   song.stop(4000);
   assert.deepEqual(breath(), []);
   assert.deepEqual(stops, [now + 4], "a fade as long as it was asked for");
-  speaker.once("crow");
+  speaker.music("crow", () => undefined, 0, "shot");
   now = 1.5;
   assert.deepEqual(breath(), down());
   now = 2.5;
   assert.deepEqual(breath(), [], "the one shot is over");
-  speaker.once("crow")();
+  speaker.music("crow", () => undefined, 0, "shot")!.stop(50);
   assert.deepEqual(breath(), [], "the one shot is cut");
   speaker.bed("wind", true);
   on = false;

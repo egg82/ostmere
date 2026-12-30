@@ -35,7 +35,7 @@
 .mix-seg.chosen { top: -2px; bottom: -2px; box-shadow: 0 0 0 2px var(--ink-hi); z-index: 1; }
 .mix-grips { display: none; }
 .day-end { position: absolute; top: -3px; bottom: -3px; border-left: 2px solid var(--ink-hi); }
-.day-words { padding-top: 2px; color: var(--ink-dim); line-height: 1.25; }
+.day-words { padding-top: 6px; color: var(--ink-dim); line-height: 1.25; }
 .day-over { color: var(--ink-hi); }
 .day-over::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; background: var(--alarm); }
 
