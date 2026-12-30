@@ -1,35 +1,18 @@
-"""What a mix that nobody has set does by itself for the town's needs (SC41; format.md, "Standing cards"): a tired town's rest is one of its
-jobs, and while the town is hungry the hands left after that get food in before anything else."""
+"""The order of what helps a need (SC83; format.md, "Standing cards"): for hunger, first what the next meal lacks."""
 import math
-from collections.abc import Iterable, Iterator, Mapping, Set
-from dataclasses import replace
-from fractions import Fraction
+from collections.abc import Set
 from itertools import chain
 
 from ...design.cards import Standing
 from ...design.parts.town_needs import StoreEmpty
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..hands.claims import after_claims
-from ..shares import NONE, WHOLE, Part, alike, without
 from ..stores import MEALS, Town, amount_in, cap, is_out, mouths
-from .town import felt, on
+from .town import on
 
-type Plans = tuple[Mapping[CardId, Fraction], ...]
 LACKS = "meal_lacks:"
 """A tally for each store that the next meal lacks something of: from when it runs out, until the pot can draw on it again and it
 has enough for each who eats from the pot (as limits/pot.py counts a meal), or is full."""
-
-
-def rests(town: Town, cards: Iterable[CardId]) -> tuple[CardId, ...]:
-    """Those of `cards` that meet a need the town has now."""
-    now = felt(town)
-    return tuple(card for card in cards if (work := town.plan.catalogue.cards[card].standing) and work.meets and work.meets.need in now)
-
-
-def food_first(town: Town, cards: tuple[CardId, ...]) -> Plans:
-    """What those of `cards` that get food in are shared out as: first to what the next meal lacks, then to the food itself."""
-    return tuple(plan for makers in _in_turn(town, cards) for plan in alike(makers))
 
 
 def helping(town: Town, cards: tuple[CardId, ...], full: Set[StoreId]) -> tuple[CardId, ...]:
@@ -44,17 +27,6 @@ def _in_turn(town: Town, cards: tuple[CardId, ...]) -> tuple[tuple[CardId, ...],
         return ()
     lacks = {StoreId(name.removeprefix(LACKS)) for name in town.economy.tallies if name.startswith(LACKS)}
     return _makers(town, cards, lacks), _makers(town, cards, foods)
-
-
-def parted(rest: Mapping[CardId, Fraction], day: Plans, claims: tuple[Part, ...], in_order: bool) -> Iterator[tuple[Fraction, Plans, tuple[Part, ...]]]:
-    """Somebody's time in at most two parts, each with what it goes to: `rest` stands apart, so what the other jobs can't use never adds to it."""
-    share = sum(rest.values(), NONE)
-    gone = share * max(NONE, WHOLE - sum((p.of_day for p in claims), NONE))
-    if gone:
-        day, claims = without(day, rest.keys()), tuple(replace(p, of_day=p.of_day / (1 - gone)) for p in claims)
-    yield WHOLE - gone, after_claims(day, claims, in_order) if claims else day, claims
-    if gone:
-        yield gone, ({card: n / share for card, n in rest.items()},), ()
 
 
 def lacking(town: Town) -> dict[str, int]:

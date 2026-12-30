@@ -26,6 +26,7 @@ from ashfall_app.game.show.desk import desk
 from ashfall_app.game.show.head.over import hands_leave
 from ashfall_app.story.state import Since
 from tests.design.saying.test_counted_names import cellared
+from tests.game.joined import town_on
 from tests.game.late_save import Ids, late_save
 from tests.game.past_opening import past_opening
 from tests.game.shown.test_people_listed import late as kept_late
@@ -115,7 +116,8 @@ def on_a_job(made: Catalogue) -> dict[str, Save]:
     save = replace(save, story=replace(save.story, opened=save.story.opened | {StretchId("i-2"), StretchId("i-3")}))
     done = {CardId(c): CardState(stage=made.cards[CardId(c)].stages or 1) for c in ("refill_rack", "hang_pot")}
     save = holding(replace(save, economy=replace(save.economy, cards={**save.economy.cards, **done})), meat=20, dry_wood=60)
-    return {job: did(save, made, SetQueue((QueuedRun(CardId(job), times=50),), tapped=True)) for job in JOBS}
+    towns = {"smoke_meat": save, "walk_snares": town_on(save, made, "walk_snares")}   # else the others smoke what the snares bring
+    return {job: did(towns[job], made, SetQueue((QueuedRun(CardId(job), times=50),), tapped=True)) for job in JOBS}
 
 
 @pytest.mark.parametrize(("job", "a_day", "told", "there"), [
@@ -124,7 +126,7 @@ def on_a_job(made: Catalogue) -> dict[str, Save]:
     ("smoke_meat", -240, False, {"meat": 40, "smoked_strips": 75}),    # and falls to within its own room
     ("smoke_meat", 0, True, {"meat": 20, "smoked_strips": 83.5}),      # within its own room all the while
     ("walk_snares", 0, True, {"meat": 59.5, "smoked_strips": 60, "pelts": 36}),   # past it, and still
-    ("walk_snares", 240, True, {"meat": 59.5, "smoked_strips": 52, "pelts": 36}),   # and the other way round
+    ("walk_snares", 240, True, {"meat": 60, "smoked_strips": 52, "pelts": 36}),   # and the other way round, after whole rounds
 ])
 def test_a_full_store_that_shares_its_cap_is_told_its_true_time_or_none(
         made: Catalogue, on_a_job: dict[str, Save], job: str, a_day: int, told: bool, there: dict[str, float]) -> None:

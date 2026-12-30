@@ -17,7 +17,7 @@ from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
 
 BRIDGE, LAST_LENGTHS = CardId("road_bridge"), CardId("road_end_robert")
-LONG = 120 * HOUR
+LONG = 150 * HOUR
 HAND_HOUR = 3_600_000
 """What a card's work counts, as `given` to the stage that starts next."""
 

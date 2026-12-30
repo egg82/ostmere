@@ -13,6 +13,7 @@ from ashfall_app.engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ashfall_app.game.api import view
 from ashfall_app.game.save import Save
 from ashfall_app.story.state import Since
+from tests.game.joined import town_on
 from tests.game.past_opening import past_opening
 from tests.story import small
 from tests.story.conftest import made
@@ -34,7 +35,7 @@ def sending(made: Catalogue, way: str, has: int) -> Save:
     full = Segment(economy.time, has * QUANTITY_SCALE, 0)
     stores = {**economy.stores, StoreId("charcoal"): full, StoreId("peat"): full, StoreId("post_fuel"): full}
     gone = {**economy.tallies, "post:cart": economy.dusk}  # today's cart has left
-    return replace(save, story=story, economy=replace(economy, stores=stores, tallies=gone))
+    return town_on(replace(save, story=story, economy=replace(economy, stores=stores, tallies=gone)), made, "dig_roots")
 
 
 def shown(made: Catalogue, save: Save, store: str):
