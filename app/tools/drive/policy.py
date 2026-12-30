@@ -36,6 +36,8 @@ class Policy:
     """How often Next repeats a tap of the goal's."""
     own_rules: tuple[str, ...] = ("damp_wood", "dry_wood", "meals")
     """Stores the player sets a rule of their own on."""
+    need_rules: bool = True
+    """The player takes the rule that the page offers for a need, once it is felt."""
     queue_goal: bool = True
     """A job of the goal's that is short of a store is put into Next and left there, as by its tile's button."""
     mixes: bool = True
