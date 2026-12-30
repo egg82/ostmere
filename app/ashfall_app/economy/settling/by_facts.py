@@ -3,7 +3,7 @@ from collections.abc import Collection, Mapping
 from fractions import Fraction
 
 from ...design.catalogue import Catalogue
-from ...design.conditions import Fact
+from ...design.conditions import Fact, Value
 from ...design.effects import StoreTarget
 from ...design.evaluate import first
 from ...design.compile.page import WHERE
@@ -46,6 +46,11 @@ def said_hurt(catalogue: Catalogue, facts: KeptFacts) -> tuple[PersonId, ...]:
     """Whoever's own state says that they are hurt, the player with them, in the roster's order."""
     return _HURT.of(facts.stands, lambda: tuple(
         person for person in catalogue.people if _is(person) in catalogue.states and facts.value((Fact.STATE, _is(person))) == "hurt"))
+
+
+def lives_at(facts: KeptFacts, person: PersonId) -> Value | frozenset[str]:
+    """What the person's own state says of where they are."""
+    return facts.value((Fact.STATE, _is(person)))
 
 
 def _is(person: PersonId) -> StateId:
