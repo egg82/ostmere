@@ -15,8 +15,8 @@ from ..stages import between, held_word, own_days, runs_by_tap, takes_hands, und
 from ..state import Queued, QueuedHours, QueuedMix, QueuedRun
 from ..stores import Town
 from .by_share import lent
-from .line_runs import can_begin, has_hands, line_takes
-from .mixes import retired, retired_in, shares_of
+from .line_runs import can_begin, has_hands, line_takes, waits_to_fill
+from .mixes import line_of, retired, retired_in, shares_of
 from ..placing.on_crew import in_town
 
 HANDS = frozenset((Wait.TAP, Wait.DAY))
@@ -54,14 +54,19 @@ def _job_waits(town: Town, card: Card) -> bool:
     """Nothing of it can be done now: it is shut or finished, or a store it takes has run out and waits to fill."""
     if card.standing is None:
         return not under_way(state_of(town.economy, card.id)) and _shut(town, card)
-    return (not town.facts.holds(card.when) or retired(town, card.id) or idle_need(town, card) is not None or held_word(town.plan.catalogue, town.facts, card.id) is not None
-            or any(pause.store in line_takes(town, card) for pause in town.economy.pauses))
+    return (not town.facts.holds(card.when) or retired(town, card.id) or idle_need(town, card) is not None or held_word(town.plan.catalogue, town.facts, card.id) is not None or waits_to_fill(town, card))
 
 
 def queued_takes(town: Town, store: StoreId) -> bool:
     """A job of a mix in the queue draws on the store."""
     return any(card.standing and store in line_takes(town, card)
                for entry in town.economy.orders.queue if isinstance(entry, QueuedMix) for card in mix_jobs(town, entry.mix))
+
+
+def ruled_takes(town: Town, store: StoreId) -> bool:
+    """A rule that holds on anybody's day but the player's asks for a job that draws on the store."""
+    return any(who != PLAYER and (card := line_of(town, day, n)) is not None and store in line_takes(town, card)
+               for who, day in town.economy.days.items() for n in range(len(day.rules)))
 
 
 def fed_lacks(town: Town) -> dict[tuple[CardId, StoreId], int]:

@@ -12,7 +12,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..cards import state_of
 from ..needs.helps import LACKS, lacking
 from ..hands.mixes import latched
-from ..hands.heads import queued_takes
+from ..hands.heads import queued_takes, ruled_takes
 from ..hands.times import cut_rounds
 from .finishing import cut_asked, ruled_tally
 from ..limits import cellar
@@ -90,7 +90,8 @@ def _parted(at: Instant, store: StoreId, dry: bool) -> bool:
 
 
 def _paused(at: Instant, store: StoreId) -> list[Pause]:
-    """They all start again together, at an hour's worth for the pace they ask, or at a full store if that is less."""
+    """They all start again together, at an hour's worth for the pace they ask, or at a full store if that is less. A rule that passed its job
+    over draws on nothing, so the pause stands as it was for it: the rule would else come on again at once."""
     lines = [line for line in at.table.lines if line.store == store and line.want < 0 and (line.source, store) not in at.table.piles]
     before = any(p.store == store for p in at.town.economy.pauses)
     again = min(at.caps[store], math.ceil(-sum((line.want for line in lines), NONE) * QUANTITY_SCALE))
@@ -98,6 +99,9 @@ def _paused(at: Instant, store: StoreId) -> list[Pause]:
     held = [pause for pause in at.town.economy.pauses if pause.store == store]
     if not lines and held and there < held[0].resume_at and queued_takes(at.town, store):
         return held
+    if held and again <= (kept_to := min(at.caps[store], held[0].resume_at)) and there < kept_to and ruled_takes(at.town, store):
+        sources = sorted({line.source for line in lines}) or [pause.runner for pause in held]
+        return [Pause(CardId(source), store, kept_to) for source in sources]
     if there >= again or there and not before:
         return []
     return [Pause(CardId(line.source), store, again) for line in sorted(lines, key=lambda line: line.source)]

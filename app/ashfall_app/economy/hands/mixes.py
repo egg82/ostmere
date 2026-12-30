@@ -19,7 +19,7 @@ from ..state import (CardShare, CardState, Day, Economy, MixRule, MixShare, Need
                      RuleKind, SeasonIs, TapRule)
 from ..stores import Town
 from .days import only, waits_of
-from .line_runs import can_begin
+from .line_runs import can_begin, waits_to_fill
 
 type Shares = Mapping[CardId, Fraction]
 """Parts of one's time. What they leave of the whole is idle."""
@@ -38,16 +38,17 @@ class Runs:
 
 
 def runs(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = None) -> Runs:
-    """`able`: what somebody whose day it is can do, whom a rule on any other job passes by. None: whoever it is. The player's go by `can_begin`."""
+    """`able`: what somebody whose day it is can do, whom a rule on any other job passes by. None: whoever it is. The player's go by `can_begin`, and
+    anybody else's passes on while a store that its job takes waits to fill."""
     day = town.economy.days.get(who, Day(None))
     passed = list[int]()
     if (tap := in_hand(town, day)) is not None:
         return Runs(None, (), tap)
     for n, rule in enumerate(day.rules):
         if isinstance(rule, TapRule):
-            if rule_holds(town, day, n) and (card := town.plan.catalogue.cards[rule.card]).standing and not by_load(card):
+            if (card := line_of(town, day, n)) is not None:
                 can = town.facts.holds(card.when) and not retired(town, rule.card)
-                if can and (can_begin(town, rule.card) if who == PLAYER else able is None or rule.card in able):
+                if can and (can_begin(town, rule.card) if who == PLAYER else (able is None or rule.card in able) and not waits_to_fill(town, card)):
                     return Runs(None, tuple(passed), rule.card, n)
                 passed.append(n)
         elif rule_holds(town, day, n):
@@ -58,6 +59,13 @@ def runs(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = None) ->
             passed.append(n)
     head = queued_mix(town) if who == PLAYER else None
     return Runs(head.mix if head else day.active, tuple(passed))
+
+
+def line_of(town: Town, day: Day, n: int) -> Card | None:
+    """The standing job that the rule at that position asks for, while it holds."""
+    rule = day.rules[n]
+    card = town.plan.catalogue.cards[rule.card] if isinstance(rule, TapRule) else None
+    return card if card and card.standing and not by_load(card) and rule_holds(town, day, n) else None
 
 
 def in_hand(town: Town, day: Day) -> CardId | None:

@@ -165,6 +165,11 @@ def line_takes(town: Town, card: Card) -> tuple[StoreId, ...]:
     return () if use is None else tuple(store for store, _ in use.takes)
 
 
+def waits_to_fill(town: Town, card: Card) -> bool:
+    """A store it takes has run out, and doesn't yet hold an hour's worth again."""
+    return bool(town.economy.pauses) and any(pause.store in line_takes(town, card) for pause in town.economy.pauses)
+
+
 def _open(town: Town, entry: QueuedRun) -> bool:
     """The line can be worked, nothing it takes has run out and waits to fill, and it wouldn't only waste that."""
     needs, card = needs_of(town, entry), town.plan.catalogue.cards[entry.card]
