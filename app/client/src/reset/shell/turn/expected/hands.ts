@@ -18,9 +18,9 @@ export const counted = (view: View): View => ({ ...view, cards: view.cards.map((
 /** With no work it is over with the tap, and what then stands there only the server knows. */
 export const atOnce = (card: Card): boolean => card.queue_as === "tap" && card.work === 0;
 
-/** Its bar from `now`, as long as the tile says a tap of it takes; none where what it makes has no room. A round begins anew; of a job with an end, what is done stays done. */
+/** Its bar from `now`, as long as the tile says a tap of it takes, in the opening its work; none where what it makes has no room. A round begins anew; of a job with an end, what is done stays done. */
 function begun(card: Card, now: number): Card {
-  const takes = card.no_room ? null : card.tap_takes, whole_ms = card.progress?.whole_ms ?? card.work * S;
+  const takes = card.no_room ? null : card.tap_takes ?? (card.work || null), whole_ms = card.progress?.whole_ms ?? card.work * S;
   const done_ms = card.queue_as === "run" ? 0 : card.progress?.done_ms ?? 0;
   const all = takes === null ? null : card.rest_takes ?? takes;   // of a build a tap takes one step, and its bar is the whole of it
   return {
