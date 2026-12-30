@@ -39,10 +39,10 @@ HELD = {
 its count fails, and one under it fails until the count is lowered. Never raised."""
 
 TOWN_HELD = {
-    "open": 4,
-    "act": 5,
-    "act, with lines for the record": 6,
-    "look": 4,
+    "open": 2,
+    "act": 2,
+    "act, with lines for the record": 2,
+    "look": 2,
 }
 """The new game's three routes that write, held the same way."""
 

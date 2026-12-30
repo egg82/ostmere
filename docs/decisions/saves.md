@@ -63,7 +63,10 @@ forecast or dry run gives its connection back before its replay. A decision hold
 trips: the lock, the tries count (`db/tries.py` `take`, trim, count and insert as one statement), the step's write
 (`db/stored/step.py`: the row, lines, decision log, day snapshot and the repeats' read as one statement) and the COMMIT. The
 lock serialises the save's read-modify-write, its tries count and its lines' numbering, so nothing moves out from under it
-and the count stays before the decision is run (a refusal wins over an invalid verb). Rejected: psycopg's pipeline mode
+and the count stays before the decision is run (a refusal wins over an invalid verb). The new game's open, act
+and look take two trips: the session with the town's row, then one statement (`db/towns.py` `land`) that stores the town over
+the row that was read and, only if it did, the record's lines, the visit and the action's try. It runs in autocommit, so sending
+it is its COMMIT: a connection lost under it is answered 503, and only a read-only refusal, which stored nothing, is replayed. Rejected: psycopg's pipeline mode
 (SQLAlchemy reads each statement's result as it is sent, so a statement inside a pipeline raises `ResourceClosedError`). Rejected: one transaction for every block of a
 request (a block that raises would roll back an earlier block's write that used to commit on its own).
 Rejected: a retry at each `engine.begin()` (the writes are spread over some twenty such sites, several in one

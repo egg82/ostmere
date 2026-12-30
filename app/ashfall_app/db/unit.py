@@ -7,8 +7,9 @@ A `begin` block commits when it ends and rolls back when it raises, as `engine.b
 where it did with a transaction of its own: a replay's test of whether a write reached COMMIT (failover.py) reads the
 same. A `read` block runs only plain reads (no lock, no write), and in a unit runs them in autocommit, outside any
 transaction: a BEGIN and a COMMIT are a round trip each, and under READ COMMITTED a transaction gives plain reads
-nothing, since each statement takes its own snapshot. `release` gives the connection back before a long computation
-that should hold none. Blocks do not nest."""
+nothing, since each statement takes its own snapshot. A `single` block is one statement that writes, in autocommit
+too: the statement is its own transaction, committed in the trip that sends it, and failover.py counts it as such.
+`release` gives the connection back before a long computation that should hold none. Blocks do not nest."""
 from collections.abc import Generator
 from contextlib import AbstractContextManager, contextmanager, suppress
 from contextvars import ContextVar
@@ -48,6 +49,11 @@ def read(engine: Engine) -> AbstractContextManager[Connection]:
     """`begin` for a block of plain reads: in a unit, its connection in autocommit, sending no BEGIN or COMMIT."""
     found = _current.get()
     return engine.begin() if found is None else _untransacted(found, engine)
+
+
+def single(engine: Engine) -> AbstractContextManager[Connection]:
+    """`begin` for a block of one statement: in a unit, the statement commits by itself, whether or not the block then raises."""
+    return read(engine)
 
 
 def settle() -> None:

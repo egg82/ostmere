@@ -11,7 +11,7 @@ from typing import Any
 
 import psycopg
 from psycopg_pool import PoolTimeout
-from sqlalchemy import Engine, event
+from sqlalchemy import Engine, ExceptionContext, event
 from sqlalchemy.exc import DBAPIError
 
 
@@ -29,7 +29,8 @@ class Attempt:
     wrote: bool = False
     """The open transaction has run a statement that is not a read."""
     committed_write: bool = False
-    """A transaction that wrote reached COMMIT, which may or may not have taken effect."""
+    """A transaction that wrote reached COMMIT, which may or may not have taken effect. A write in autocommit (unit.single) is its own
+    COMMIT, so it counts from when it is sent, unless the server refused it as read-only."""
 
 
 _current: ContextVar[Attempt | None] = ContextVar("ashfall_attempt", default=None)
@@ -76,6 +77,11 @@ def is_write(statement: str) -> bool:
     return not statement.lstrip().upper().startswith(("SELECT", "SHOW"))
 
 
+def _alone(cursor: Any, statement: str | None) -> bool:
+    """A write that is its own transaction."""
+    return statement is not None and is_write(statement) and cursor.connection.autocommit
+
+
 def track(engine: Engine) -> None:
     """Records on the current Attempt, for every transaction `engine` runs, whether a write reached COMMIT."""
 
@@ -88,6 +94,20 @@ def track(engine: Engine) -> None:
     def execute(conn: Any, cursor: Any, statement: str, *rest: Any) -> None:
         if (found := _current.get()) is not None and is_write(statement):
             found.wrote = True
+
+    @event.listens_for(engine, "after_cursor_execute")
+    def executed(conn: Any, cursor: Any, statement: str, *rest: Any) -> None:
+        if (found := _current.get()) is not None and _alone(cursor, statement):
+            found.committed_write = True
+
+    @event.listens_for(engine, "handle_error")
+    def failed(context: ExceptionContext) -> None:
+        sent = context.execution_context
+        if (found := _current.get()) is None or sent is None or not _alone(sent.cursor, context.statement):
+            return
+        failure = classify(context.original_exception)
+        if failure is not None and failure.kind != "readonly":
+            found.committed_write = True
 
     @event.listens_for(engine, "commit")
     def commit(conn: Any) -> None:

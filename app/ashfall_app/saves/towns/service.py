@@ -1,5 +1,5 @@
 """Towns on Postgres (interface.py). No lock is held and no connection kept while the game works: a request reads the row, works, and
-writes only if the row is still the one it read (db/towns.py `replace`). If it isn't, somebody else's request landed first, and this
+writes only if the row is still the one it read (db/towns.py `land`). If it isn't, somebody else's request landed first, and this
 one begins again from what that one left. So a request is done when its write is committed, and one that lost has done nothing.
 
 Two pages that act in turn can't undo each other: every action names the count it was made against (game/counts.py), which is asked of
@@ -13,7 +13,6 @@ from sqlalchemy import Engine
 from ... import logs
 from ...accounts import limits
 from ...clock import Clock
-from ...db import reminders as reminder_rows
 from ...db import towns as rows
 from ...db import unit
 from ...design.catalogue import Catalogue
@@ -220,13 +219,14 @@ class PgTowns:
         with phase("save", account_id, rev=rev, actions=save.actions, said=len(done.said)) as told:
             new, now = written(save), self._clock()
             told["chars"] = len(new.state)
-            with unit.begin(self._engine) as conn:
-                stored = told["stored"] = rows.replace(conn, account_id, rev, new, now, reminder_rows.visit(account_id, now) if visited else None, done.quiet)
-                if stored and done.said:
-                    rows.keep(conn, account_id, [(x.day, record.write(x.line)) for x in done.said])
-                if stored and done.acted and (limited := limits.decided_in(conn, f"town:{account_id}", now)) is not None:
-                    raise ActionsLimited(limited.retry_after_s)
-        return stored
+            with unit.single(self._engine) as conn:
+                landed = rows.land(conn, account_id, rev, new, now, quiet=done.quiet, visited=visited,
+                                   lines=[(x.day, record.write(x.line)) for x in done.said],
+                                   asked=limits.decision(f"town:{account_id}") if done.acted else None)
+            told["stored"] = landed.stored
+            if landed.full is not None and (limited := limits.reached(landed.full, now)) is not None:
+                raise ActionsLimited(limited.retry_after_s)
+        return landed.stored
 
     def _behind(self, account_id: int, read: Read, reached: Save) -> Worked[Behind]:
         at = reached.economy.time

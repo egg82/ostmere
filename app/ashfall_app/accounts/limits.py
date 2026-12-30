@@ -237,14 +237,14 @@ def made_in(conn: Connection, kind: str, account_id: int, now: datetime) -> Refu
 
 
 def decided_in(conn: Connection, save_id: int | str, now: datetime) -> Refusal | None:
-    """Counts one decision on the save (`town:<account>` for a new game's), in the caller's transaction, which holds the save's row: that serialises the
-    save's count, so the kind is not locked and decisions on different saves never wait on each other. A decision
+    """Counts one decision on the save, in the caller's transaction, which holds the save's row: that serialises the save's count, so the kind is not locked and decisions on different saves never wait on each other. A decision
     that then fails rolls its count back with it."""
     return reached(tries.take(conn, decision(save_id), now), now)
 
 
 def decision(save_id: int | str) -> tries.Asked:
-    """`decided_in`'s try, for a caller whose own statement counts it (db/towns.py `land`)."""
+    """`decided_in`'s try, for a caller whose own statement counts it (db/towns.py `land`). A new game's is on
+    `town:<account>`."""
     return tries.Asked(DECISION, str(save_id).encode(), tuple((limit.n, limit.window) for limit in _decisions()))
 
 

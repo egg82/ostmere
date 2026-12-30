@@ -61,6 +61,6 @@ def test_two_towns_are_never_made_one(conn: Connection):
 
 def test_a_joined_towns_journal_goes_with_it(conn: Connection):
     here, there = account(conn, 1), account(conn, None)
-    towns.keep(conn, here, [(1, "x")])
+    assert towns.land(conn, here, 0, towns.Written("{}", 1, 0), NOW, lines=[(1, "x")]).stored
     assert joined(conn, here, there) == "joined"
     assert towns.said_on(conn, there, 1) == ["x"]
