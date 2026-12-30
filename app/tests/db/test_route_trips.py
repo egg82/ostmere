@@ -12,6 +12,7 @@ from sqlalchemy import text
 
 from tests.db.test_one_checkout import engine_of
 from tests.game_client import GameClient
+from tests.saves.towns.conftest import NO, SHOWN, Town
 
 SENDS = (
     (Connection, "_exec_command"),
@@ -35,6 +36,14 @@ HELD = {
 }
 """Each route's trips, held as the structural gates' ledgers are (docs/engineering.md, "Structural gates"): a route over
 its count fails, and one under it fails until the count is lowered. Never raised."""
+
+TOWN_HELD = {
+    "open": 7,
+    "act": 8,
+    "act, with lines for the record": 9,
+    "look": 7,
+}
+"""The new game's three routes that write, held the same way."""
 
 
 @pytest.fixture
@@ -90,8 +99,34 @@ def test_each_route_takes_its_round_trips(game: GameClient, trips: list[int]):
     game.clock.tick(days=2)
     counts["advance, renewing the session"] = taken(lambda: game.advance(save))
     counts["begin, no account"] = taken(lambda: game.stranger().post("/api/saves"))
-    over = {k: (n, HELD[k]) for k, n in counts.items() if n > HELD[k]}
-    under = {k: (n, HELD[k]) for k, n in counts.items() if n < HELD[k]}
+    as_held(counts, HELD)
+
+
+def as_held(counts: dict[str, int], held: dict[str, int]) -> None:
+    over = {k: (n, held[k]) for k, n in counts.items() if n > held[k]}
+    under = {k: (n, held[k]) for k, n in counts.items() if n < held[k]}
     assert not over, f"(trips, held): a route takes more round trips than it did; cut them, never raise HELD: {over}"
     assert not under, f"(trips, held): a route takes fewer round trips; lower HELD to match: {under}"
-    assert counts.keys() == HELD.keys()
+    assert counts.keys() == held.keys()
+
+
+def test_the_new_games_routes_take_their_round_trips(game: GameClient, trips: list[int]):
+    town = Town(game)
+    town.begin()
+    town.open()
+    game.clock.tick(60)
+    look = {"card_ids": ["chore"], "question_ids": ["ask"], "page_ids": [], "note_ids": [], "other_ids": []}
+
+    def taken(call: Callable[[], Any]) -> int:
+        rev, before = town.row()[0], len(trips)
+        call()
+        found = len(trips) - before
+        assert town.row()[0] > rev, "it stored nothing"
+        return found
+
+    as_held({
+        "open": taken(town.open),
+        "act, with lines for the record": taken(lambda: town.act(SHOWN, 0)),
+        "act": taken(lambda: town.act(NO, 1)),
+        "look": taken(lambda: town.post("/look", look)),
+    }, TOWN_HELD)
