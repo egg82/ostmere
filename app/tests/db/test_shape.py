@@ -5,7 +5,7 @@ from alembic.runtime.migration import MigrationContext
 from sqlalchemy import Column, MetaData, Table, Text, create_engine
 from sqlalchemy.pool import NullPool
 
-from ashfall_app.db import tables
+from ashfall_app.db.stored.writer_tables import metadata as METADATA   # with it, every table is loaded
 
 WHEN, BIG, INT, TEXT, JSON, BYTES, BOOL = "timestamp with time zone", "bigint", "integer", "text", "jsonb", "bytea", "boolean"
 
@@ -103,12 +103,12 @@ def test_every_table_has_the_planned_columns_and_keys(pg_url: str):
 
 
 def test_tables_py_matches_what_the_migrations_built(pg_url: str):
-    assert diffs(pg_url, tables.metadata) == []
+    assert diffs(pg_url, METADATA) == []
 
 
 def test_a_tables_py_that_drifted_is_caught(pg_url: str):
     drifted = MetaData()
-    for t in tables.metadata.sorted_tables:
+    for t in METADATA.sorted_tables:
         t.to_metadata(drifted)
     Table("accounts", drifted, Column("nickname", Text), extend_existing=True)
     assert [d for d in diffs(pg_url, drifted) if "nickname" in repr(d)]

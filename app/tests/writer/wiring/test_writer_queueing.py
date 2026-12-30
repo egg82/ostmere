@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 
 from ashfall_app.db.saves import append_lines
-from ashfall_app.db.tables import writer_jobs
+from ashfall_app.db.stored.writer_tables import writer_jobs
 from ashfall_app.db.writer_jobs import DAY_S
 from tests.db.test_one_checkout import engine_of
 from tests.game_client import GameClient
