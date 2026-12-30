@@ -11,7 +11,7 @@ WANTS = (("scene", "art"), ("people", "sprite"), ("screen", "sound"))
 """The files whose records name pieces, and the field that says in words what is wanted."""
 FROM = ("owned", "made", "drawn", "missing")
 MISSING = "missing: "
-PRESSES = ("press", "refused", "done")
+PRESSES = ("press", "refused")
 """What a sound in `presses.jsonl` can be for, beside a card's skill."""
 NAMED: dict[str, tuple[str, ...]] = {"owned": ("credit",), "made": ("how", "credit"), "drawn": ("how",)}
 

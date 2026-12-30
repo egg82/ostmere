@@ -25,7 +25,21 @@
   .game { --rail-w: min(14rem, 22vw); --panel-w: clamp(min(28rem, 40vw), 34vw, 40rem); }   /* the vw: at twice the text size the middle keeps its room */
   .game:is([data-tab="map"], [data-tab="book"]) > .panel > .home-screen { display: flex; }   /* today's sheet knows its own parts of these two and hides the rest */
   .left { position: relative; overflow: hidden auto; }   /* at twice the text size what stands over the picture can push the strip off */
-  .panel { padding: 0 1.2rem 1.6rem; }
+  /* the column shares out its height, so nothing in it has to know what else is there. The room at its foot goes before it would scroll:
+     it scrolls only where some of the page is out of sight. */
+  .panel { display: flex; flex-direction: column; padding: 0 1.2rem; }
+  .panel::after { content: ""; flex: 0 1 1.6rem; }
+  .game:is([data-tab="town"], [data-tab="map"]) > .panel { padding-bottom: 0; }
+  .panel > * { flex: none; }
+  .panel > main, .panel > .home-screen { margin-inline: 0; }
+  /* the mix editor fills it, and scrolls in itself */
+  .panel:has(> .home-screen > .mix-page)::after, .game[data-tab="book"] > .panel::after { content: none; }
+  .panel > .home-screen:has(> .mix-page) { flex: 1 0 20rem; display: flex; flex-direction: column; }
+  .panel > .home-screen:has(> .mix-page) > * { flex: none; }
+  .panel > .home-screen > .mix-page { flex: 1 1 0; height: auto; min-height: 0; margin: 0; }
+  /* so do a short scene, the end and a place's visit */
+  .panel > :is(.scene-screen, .end-screen) { flex: 1 0 20rem; height: auto; min-height: 0; }
+  .panel > .visit-page { flex: 1 0 auto; min-height: 0; }
   .panel > *, .home-screen, .home-screen > * { max-width: none; }
   .home-screen, .question-screen, .waiting-screen { min-height: 0; padding: 0; }
   .panel :is(.coming-line, .head-tiles, .group-title, .card-list, .away-home, .day-now > p) { padding-inline: 0; }   /* the tiles stand two across at 1280 */
@@ -70,7 +84,7 @@
   /* a question is one column, as the panel is narrow, and its bar is at the panel's foot */
   .panel > .question-screen:not(.wide) { display: flex; }
   .panel > .question-screen:not(.wide) > .question-text { position: static; max-height: none; }
-  .panel > :is(.question-screen, .waiting-screen) > .foot-bar { bottom: -1.6rem; }
+  .panel > :is(.question-screen, .waiting-screen) > .foot-bar { bottom: 0; }
 
   /* the rail: six places for the tabs, each empty until its record opens it */
   .rail > .tabs { position: static; display: grid; grid-auto-rows: minmax(2.75rem, auto); height: auto; padding: 0; border: 0; background: none; }

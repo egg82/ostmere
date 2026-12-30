@@ -32,7 +32,7 @@ all(".new-town")[0]!.click();
 await wait(30);
 const tiles = (): FakeEl[] => all(".could-go .candidate");
 const pressed = (): string[] => tiles().filter((t) => t.getAttribute("aria-pressed") === "true").map((t) => t.dataset["who"]!);
-const save = (): FakeEl => all(".mt-foot .main-button")[0]!;
+const save = (): FakeEl => all(".mt-save")[0]!;
 assert.equal(tiles().length, 3);
 assert.deepEqual(pressed(), []);
 all(".mix-tile")[0]!.click();

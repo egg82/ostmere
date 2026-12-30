@@ -1,6 +1,7 @@
 // The line that fills while a card is under way. It fills by itself between views, and is begun again only for another job. With nobody
 // on the card it stands at the share that is done. An everyday job never ends: under the mix its bar goes round, once for each fill (851).
 import { el } from "../../ui/dom";
+import { drawnNow } from "../motion/endless";
 import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { everyDay } from "./every/day";
@@ -32,6 +33,7 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Job
     bar.style.setProperty("--from", once ? String(done) : "0");
     bar.style.setProperty("--left", `${once ? takes * (1 - done) : takes}s`);
     if (!once) bar.style.animationDelay = `${-done * takes}s`;
+    drawnNow(bar);
     node.replaceChildren(bar);
   }
 
@@ -67,6 +69,7 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Job
     const fill = el("span", "card-fill");
     fill.style.setProperty("--from", done);
     fill.style.setProperty("--left", `${left}s`);
+    drawnNow(fill);
     node.replaceChildren(fill);
   }
 
