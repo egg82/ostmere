@@ -6,7 +6,7 @@
 // browser that cannot push, says so and offers nothing. On open the row checks the browser's subscription against
 // the server's, so it never shows on when either side has let go. The new game's settings list the absence reminder
 // alone ("absence"): what a device has on of the other two is sent back as it is stored.
-import { httpReminders, type Reminder, type RemindersApi } from "../../api/reminders";
+import { httpReminders, type Choice, type Reminder, type RemindersApi } from "../../api/reminders";
 import { remindersConfig, type RemindersConfig } from "../../app/pageconfig";
 import { browserEnv, current, pushCap, subscribe, zone, type PushCap, type Subscribed } from "../../app/push";
 import { awayKey, REMINDER_KEYS as K } from "../../game/account/reminderkeys";
@@ -163,7 +163,7 @@ export class ReminderRow {
     this.windowSaid.replaceChildren(...windowPhrase(this.text.get(K.remindersWindowSaid), this.slider.window));
   }
 
-  private choice(absence: boolean, handsFree: boolean, story: boolean): Reminder {
+  private choice(absence: boolean, handsFree: boolean, story: boolean): Choice {
     const w = this.slider.window;
     return { after_hours: absence ? this.away : null, send_from_hour: w.from,
       send_until_hour: this.anyTime.checked ? w.from : w.until, hands_free: handsFree, story };

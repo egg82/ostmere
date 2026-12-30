@@ -1,13 +1,14 @@
 REMINDERS
   Off until the player turns them on. A browser with notifications on is one row, keyed by its Web Push endpoint. It holds
-  three choices, any on alone: the absence reminder, one notification once the browser has been away the hours it
-  picked, then none until it comes back; the hands-free notice; and the story notice (both below). Both routes are writes
+  six choices, any on alone: the absence reminder, one notification once the browser has been away the hours it
+  picked, then none until it comes back; and the five kinds of notice (below). Both routes are writes
   (csrf.py's rules hold), carry the endpoint only in the body, and answer Cache-Control: no-store; without a database,
   503 save_unavailable.
   /page-config.json names `reminders`: {public_key, after_hours: [int]} when the server can send them, null when it
   cannot (the page says reminders are not available here). A page that finds no `reminders` key at all is on a build
   from before reminders and offers no setting.
-  ReminderOn {endpoint, p256dh, auth, tz, after_hours: int | null, send_from_hour: int | null, send_until_hour: int | null, hands_free: bool | null, story: bool | null}
+  ReminderOn {endpoint, p256dh, auth, tz, after_hours: int | null, send_from_hour: int | null, send_until_hour: int | null,
+             story, trip, project, hands_free, needs: bool | null}
     endpoint, p256dh, auth  PushSubscription.toJSON()'s endpoint and keys. The endpoint must be https on a browser push
                    service (FCM, Mozilla, Apple, Windows), or 422.
     tz             the device's IANA time zone, or 422: the window's hours are local to it.
@@ -16,20 +17,29 @@ REMINDERS
                    the notification times, one window for every kind: local hours 0-23, from up to until, past
                    midnight when from is later, any hour when they are equal. Both or neither. Sent whichever kinds are
                    on; the last sent stands, so the hours are kept while a kind goes off.
-    hands_free     the hands-free notice on or off; null leaves it as this browser has it (off for one not on).
-    story          the story notice on or off; null as for hands_free. Naming nothing to turn on (no after_hours, hands_free
-                   or story) is 422 (DELETE turns the browser off), as is one hour without the other. All five null refreshes a
-                   browser already on (its keys and zone) and answers what it has on; 404 not_found when it is not on,
-                   so the page shows the setting off.
-  PUT /api/reminders -> Reminder {after_hours: int | null, send_from_hour, send_until_hour, hands_free, story}: the browser's
-    row, made or changed; it becomes this account's whichever account held it, and counts as a visit. after_hours null:
-    the absence reminder is off.
+    story, trip, project, hands_free, needs
+                   the five kinds, each on or off; null leaves it as this browser has it (off for one not on).
+    Naming nothing to turn on (no after_hours and none of the five true) is 422 (DELETE turns the browser off), as is one
+    hour without the other. With nothing but the endpoint, its keys and tz, a browser already on is refreshed and answered what
+    it has on; 404 not_found when it is not on, so the page shows the setting off.
+    A field that a build doesn't know is 422 there, so while a release rolls out a kind may be refused by a pod of the build
+    before it. So a page leaves out what it has no answer for: a refresh names no kind, and a change names the kinds that are
+    on and the one that was pressed.
+  PUT /api/reminders -> Reminder {after_hours: int | null, send_from_hour, send_until_hour, story, trip, project, hands_free,
+    needs}: the browser's row, made or changed; it becomes this account's whichever account held it, and counts as a
+    visit. after_hours null: the absence reminder is off.
   DELETE /api/reminders, ReminderOff {endpoint} -> 204, whether or not it was on; another account's row is untouched.
   POST /api/saves/{id}/open and /advance mark the account's browsers visited (at most once per ten minutes); a
   reminder is due from the latest visit. So do POST /api/town, /api/town/open and an /api/town/act that is done, in the new game.
-  Once the new game is released the job sends the absence reminder alone: a browser with only the other kinds on stays as it is, and
-    is sent nothing.
-  The hands-free notice: one notification to each of the account's browsers with it on, when a long task the player
+  The five kinds, in the new game (docs/design/reminders.md, "The five kinds"): what came about in the town since the last visit,
+    in this order: story, a scene or a question; trip, a party back; project, a project finished; hands_free, the player's
+    own hands with nothing to do; needs, somebody cold or hungry. Each goes once at most until the next visit. All that are
+    due at one moment make one notification, with a line of the first. Any two notifications to a browser, the absence
+    reminder among them, are reminders/apart.json's minutes apart, and none of the five comes within that of the visit.
+    Outside the notification times they wait; hands_free and needs are dropped if they have passed by then. The line names
+    the kind and nothing that happened (reminders/five_lines.json).
+  Until the new game is released, hands_free and story are the old game's two notices, and the other three send nothing.
+  The hands-free notice of the old game: one notification to each of the account's browsers with it on, when a long task the player
   gave the hands of the account's latest save (the most recently written, not deleted) is done and nothing they
   planned comes next (engine design/, "Forecast", Hands free), at a local hour inside the browser's notification
   times (a notice due outside them waits for the next run that finds them open, and is claimed only then; a browser
@@ -37,7 +47,7 @@ REMINDERS
   reminders/hands_free.json's min_busy_s game seconds before, or the save was written at or after that moment (a page
   left open showed it). One per moment. The job forecasts the save after each decision and whenever the last forecast's
   reach has passed; it names no task, store or number.
-  The story notice: one notification to each of the account's browsers with it on, when what a wait line's countdown
+  The story notice of the old game: one notification to each of the account's browsers with it on, when what a wait line's countdown
   ("something new in X", contract/goals/goals.txt, "Goals") counts down to lands while the player is away and brings
   something to read or see: a trigger whose wait is the clock alone (a clock goal) whose outcome tells a log line (of any
   kind) or unlocks a card, skill, feature, offer or person. A countdown whose outcome brings neither (an internal or

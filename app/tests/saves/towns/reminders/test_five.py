@@ -15,7 +15,7 @@ from ashfall_app.reminders.run import run
 from ashfall_app.reminders.sender import Delivery
 from ashfall_app.saves.towns import ahead
 from ashfall_app.saves.towns.service import written
-from tests.reminders.wire import on
+from tests.reminders.wire import OFF, on
 from tests.saves.towns.conftest import GAME, Town
 
 AWAY = "away"
@@ -29,10 +29,8 @@ class Phone:
         self.town, self.got = town, list[tuple[int, str]]()
         town.begin()
         town.open()
-        pick = {"after_hours": after_hours, "send_from_hour": window[0], "send_until_hour": window[1], "hands_free": True, "story": True}
+        pick = {"after_hours": after_hours, "send_from_hour": window[0], "send_until_hour": window[1]} | dict.fromkeys(OFF, True)
         assert town.client.put("/api/reminders", json=on(window=pick, tz="UTC")).status_code == 200
-        with town.engine.begin() as conn:
-            conn.execute(text("UPDATE reminder_devices SET trip = true, project = true, needs = true"))
         self.on_at = town.game.clock()
 
     def send(self, endpoint: str, p256dh: str, auth: str, payload: Mapping[str, str]) -> Delivery:

@@ -27,7 +27,7 @@ def add_reminder_routes(router: APIRouter) -> None:
         found = session.account(request)
         sub = Subscription(body.endpoint, body.p256dh, body.auth, body.tz)
         picked = None if body.refresh else Pick(body.after_hours, body.send_from_hour or 0, body.send_until_hour or 0,
-                                                 body.hands_free, body.story)
+                                                 body.hands_free, body.story, body.trip, body.project, body.needs)
         try:
             kept = services.of(request).accounts.keep_reminder(found, sub, picked)
         except AccountsUnavailable as ex:
@@ -35,7 +35,8 @@ def add_reminder_routes(router: APIRouter) -> None:
         if kept is None:
             raise not_found("reminders are not on for this browser")
         return Reminder(after_hours=kept.after_hours, send_from_hour=kept.send_from_hour,
-                        send_until_hour=kept.send_until_hour, hands_free=kept.hands_free, story=kept.story)
+                        send_until_hour=kept.send_until_hour, story=kept.story, trip=kept.trip,
+                        project=kept.project, hands_free=kept.hands_free, needs=kept.needs)
 
     @router.delete("/reminders", status_code=204, response_class=Response, operation_id="delete_reminder",
                    responses=_ERRORS)
