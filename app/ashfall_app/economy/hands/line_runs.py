@@ -160,6 +160,11 @@ def makes_of(town: Town, entry: QueuedRun) -> Mapping[StoreId, int]:
     return {} if use is None else {store: int(n / _pace(town, card) * left(town, entry)) for store, n in use.makes}
 
 
+def line_takes(town: Town, card: Card) -> tuple[StoreId, ...]:
+    use = line_use(town, card, True)
+    return () if use is None else tuple(store for store, _ in use.takes)
+
+
 def _open(town: Town, entry: QueuedRun) -> bool:
     """The line can be worked, nothing it takes has run out and waits to fill, and it wouldn't only waste that."""
     needs, card = needs_of(town, entry), town.plan.catalogue.cards[entry.card]

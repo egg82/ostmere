@@ -13,9 +13,9 @@ from ..loads.lying import by_load
 from ..settling.free import kept_from, lacks
 from ..stages import between, held_word, own_days, runs_by_tap, takes_hands, under_way
 from ..state import Queued, QueuedHours, QueuedMix, QueuedRun
-from ..stores import Town, line_use
+from ..stores import Town
 from .by_share import lent
-from .line_runs import can_begin, has_hands
+from .line_runs import can_begin, has_hands, line_takes
 from .mixes import retired, retired_in, shares_of
 from ..placing.on_crew import in_town
 
@@ -55,17 +55,12 @@ def _job_waits(town: Town, card: Card) -> bool:
     if card.standing is None:
         return not under_way(state_of(town.economy, card.id)) and _shut(town, card)
     return (not town.facts.holds(card.when) or retired(town, card.id) or idle_need(town, card) is not None or held_word(town.plan.catalogue, town.facts, card.id) is not None
-            or any(pause.store in _line_takes(town, card) for pause in town.economy.pauses))
-
-
-def _line_takes(town: Town, card: Card) -> tuple[StoreId, ...]:
-    use = line_use(town, card, True)
-    return () if use is None else tuple(store for store, _ in use.takes)
+            or any(pause.store in line_takes(town, card) for pause in town.economy.pauses))
 
 
 def queued_takes(town: Town, store: StoreId) -> bool:
     """A job of a mix in the queue draws on the store."""
-    return any(card.standing and store in _line_takes(town, card)
+    return any(card.standing and store in line_takes(town, card)
                for entry in town.economy.orders.queue if isinstance(entry, QueuedMix) for card in mix_jobs(town, entry.mix))
 
 
