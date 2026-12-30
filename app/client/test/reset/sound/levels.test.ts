@@ -53,8 +53,8 @@ async function playing() {
   const speaker = webSpeaker({ makeContext: () => g.context, fetchBytes: async () => new ArrayBuffer(8),
     page: { hidden: false, addEventListener: () => undefined }, mute: { get: () => true, set: () => undefined } });
   speaker.unlock();
-  for (const [kind, recording] of [["once", "crow"], ["bed", "wind"], ["music", "one"]] as const) await speaker.load(kind, recording);
-  speaker.once("crow");
+  for (const [kind, recording] of [["shot", "crow"], ["bed", "wind"], ["music", "one"]] as const) await speaker.load(kind, recording);
+  speaker.music("crow", () => undefined, 0, "shot");
   speaker.bed("wind", true);
   speaker.music("one", () => undefined);
   await wait();

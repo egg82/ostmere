@@ -44,9 +44,13 @@ function run(files: readonly string[]): Run {
         unlock: () => undefined, refresh: () => undefined,
         load: async (_, recording) => { if (recording === "held_breath") made.log.push("fetch held_breath"); await made.tap; return files.includes(recording); },
         press: () => undefined,
-        once: (r) => { there(r); made.log.push(`once ${r}`); return () => made.log.push(`cut ${r}`); },
         bed: (r, on) => { there(r); made.log.push(`bed ${r} ${on ? "on" : "off"}`); },
-        music: (r) => { there(r); made.log.push(`music ${r}`); return { stop: () => made.log.push(`stop ${r}`), level: () => undefined }; },
+        music: (r, _ended, _inMs, as) => {
+          there(r);
+          const [starts, stops] = as === "shot" ? ["once", "cut"] : ["music", "stop"];
+          made.log.push(`${starts} ${r}`);
+          return { stop: () => made.log.push(`${stops} ${r}`), level: () => undefined };
+        },
         levels: () => undefined, under: () => undefined, sounding: () => false, taste: () => null, breathe: () => made.log.push("breath"),
       };
       return new Playing({ choices: () => ({}),

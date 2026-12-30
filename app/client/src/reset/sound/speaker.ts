@@ -18,7 +18,6 @@ export interface Speaker {
   levels(): void;
   /** True once the recording is ready to play, false where it is missing. Settles after the first tap. */
   load(kind: Kind, recording: string): Promise<boolean>;
-  once(recording: string): () => void;
   /** A press sound (SC87): a one-shot that takes no room among what sounds, so it keeps no sample or breath waiting. */
   press(recording: string, pitch: number, level: number): void;
   /** Comes in or goes over the beds' time, from the level it has. */
@@ -26,7 +25,8 @@ export interface Speaker {
   /** A scene has the page, or has left it: the beds ease under it and come back. */
   under(scene: boolean): void;
   /** Plays to its end, then `ended`; `stop` fades it over `ms`, and it comes in over `inMs`, each else the grade's own
-   * time. Null: it could not begin. `as`: a "shot" plays the same way, at the other sounds' level. */
+   * time. Null: it could not begin. `as`: a "shot", which every one-shot of the view's is, plays the same way, at the
+   * other sounds' level. Hidden or muted, either waits where it is (audio/piece.ts). */
   music(recording: string, ended: () => void, inMs?: number, as?: "music" | "shot"): { stop(ms?: number): void; level(to: number, ms: number): void } | null;
   /** Everything playing drops out for a breath and comes back. Muted, or with nothing playing: nothing. */
   breathe(): void;
@@ -67,15 +67,8 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
     levels: mix.move,
     sounding: () => context !== null && held.others(context.currentTime),
     load: recordings.load,
-    once(recording) {
-      const made = recordings.player("once", recording);
-      if (!made || !allowed()) return () => undefined;
-      const cut = made.play("tap");
-      const drop = held.shot(context!.currentTime + recordings.seconds(recording));
-      return () => { drop(); cut(); };
-    },
     press(recording, pitch, level) {
-      if (allowed()) recordings.player("once", recording)?.play("tap", pitch, 0, level);
+      if (allowed()) recordings.player("press", recording)?.play("tap", pitch, 0, level);
     },
     bed(recording, on) {
       let loop = loops.get(recording);
@@ -92,7 +85,8 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
       const piece = recordings.player(as, recording)?.piece("evening");
       if (!piece) return null;
       let over = false, begun = false;
-      const done = held.song();
+      // the context's clock stands while it is suspended, so a one-shot's end waits with it
+      const done = as === "shot" ? held.shot(context!.currentTime + recordings.seconds(recording)) : held.song();
       piece.onEnd(() => { over = true; done(); if (begun) ended(); });
       if (over) return null;
       begun = true;

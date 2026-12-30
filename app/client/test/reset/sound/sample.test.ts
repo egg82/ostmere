@@ -95,5 +95,6 @@ import { bed, device, MIN, SEC, sound, tunes } from "./device";
   const bare = await d.visit([sound("gull", "once", ["gull"])]);
   d.picked.music = 50;
   await bare.sample("music");
-  assert.deepEqual(d.music, []);
+  // the one-shot's own play, and no sample
+  assert.deepEqual(d.music, ["gull"]);
 }

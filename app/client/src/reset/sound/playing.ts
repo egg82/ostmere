@@ -3,6 +3,7 @@
 import type { SoundSwitch } from "../../audio/mute";
 import type { PageLike } from "../../audio/page";
 import { RESUME_MS } from "../../audio/piece";
+import { CUT_MS } from "../../audio/player";
 import { notePiece } from "../../telemetry";
 import type { Chosen } from "../../prefs/choices";
 import type { Turn } from "./caption";
@@ -116,7 +117,7 @@ export class Playing {
     // a piece cut off too long ends in this, while it is still known since when
     this.deps.speaker.refresh();
     if (this.audible()) this.quietSince = null;
-    else { this.quietSince ??= this.deps.now(); this.cut(() => true); this.samples.stop(); }
+    else { this.quietSince ??= this.deps.now(); this.samples.stop(); }
     this.put();
     this.lapse();
     this.step(tap);
@@ -275,10 +276,11 @@ export class Playing {
       for (const recording of s.recordings.filter((r) => !taken.has(r))) {
         taken.add(recording);
         if (recording === HELD_BREATH) { this.deps.speaker.breathe(); continue; }
-        void this.deps.speaker.load("once", recording).then((ready) => {
+        void this.deps.speaker.load("shot", recording).then((ready) => {
           // before the first tap this waits, and may no longer be wanted
           if (!ready || !this.audible() || !this.picked.once.some((o) => o.sound === s.sound)) return;
-          this.shots.push({ sound: s.sound, cut: this.deps.speaker.once(recording) });
+          const voice = this.deps.speaker.music(recording, () => undefined, 0, "shot");
+          if (voice) this.shots.push({ sound: s.sound, cut: () => voice.stop(CUT_MS) });
         });
       }
     }
