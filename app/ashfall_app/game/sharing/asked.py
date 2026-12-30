@@ -16,7 +16,7 @@ from ...economy.steps import Change
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, MixId
 from ..actions import Refusal, SaveMix, SetQueue, SetRules, Why
-from ..rule_names import can_name
+from ..handover.rule_names import can_name
 from ..show.own import own_words
 from ..show.picked import tap_lacks
 from ..work import Queueing, queues_as

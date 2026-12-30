@@ -23,9 +23,9 @@ from ...engine.core.units import QUANTITY_SCALE
 from ...story.state import HANDED, Since, Story
 from ..calendar import Calendar, Kept, next_turn
 from ..drawn import Light
-from ..rule_names import can_name
 from ..save import Save
 from ..town import story_light
+from .rule_names import can_name
 
 
 def due(save: Save, catalogue: Catalogue) -> bool:

@@ -1,10 +1,10 @@
 """Which jobs a rule can name: for the refusals, and for the rules that are carried as a stretch ends."""
-from ..design.ids import PLAYER, CrewId, PersonId
-from ..economy.cards import state_of
-from ..economy.stages import rule_takes
-from ..economy.stores import Town
-from ..engine.core.ids import CardId
-from .work import queues_as
+from ...design.ids import PLAYER, CrewId, PersonId
+from ...economy.cards import state_of
+from ...economy.stages import rule_takes
+from ...economy.stores import Town
+from ...engine.core.ids import CardId
+from ..work import queues_as
 
 
 def can_name(town: Town, who: PersonId | CrewId, name: CardId) -> bool:
