@@ -1,6 +1,6 @@
 """What a notification says: never how long the player has been away, what finished, or anything else about the game.
-Each kind has a small pool (`lines.json` for the absence reminder, `hands_free_lines.json` for the hands-free notice, `story_lines.json` for the story notice); a
-line is picked by a hash of the account and the moment it is for, so the job needs no counter and a device is sent the
+Each kind has a small pool (`lines.json` for the absence reminder, `five_lines.json` for the five, and for the old game's two notices
+`hands_free_lines.json` and `story_lines.json`); a line is picked by a hash of the account and the moment it is for, so the job needs no counter and a device is sent the
 same line however often it is asked."""
 
 import hashlib
@@ -27,6 +27,12 @@ def _picked(pool: list[str], seed: str) -> dict[str, str]:
 def payload(account_id: int, visited_at: datetime) -> dict[str, str]:
     """The absence reminder for the visit `visited_at`."""
     return _picked(lines(), f"{account_id}|{visited_at.isoformat()}")
+
+
+def five_payload(kind: str, account_id: int, visited_at: datetime) -> dict[str, str]:
+    """The notice of `kind`, one of the five, for the absence that began at the visit `visited_at`."""
+    pools: dict[str, list[str]] = json.loads(Path(__file__).with_name("five_lines.json").read_text(encoding="utf-8"))
+    return _picked(pools[kind], f"{account_id}|{kind}|{visited_at.isoformat()}")
 
 
 def story_payload(account_id: int, visited_at: datetime) -> dict[str, str]:

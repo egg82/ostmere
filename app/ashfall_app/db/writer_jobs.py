@@ -1,4 +1,4 @@
-"""The writer's queued jobs and written lines in Postgres (tables.writer_jobs, tables.writer_lines). A return queues its
+"""The writer's queued jobs and written lines in Postgres (stored/writer_tables.py). A return queues its
 jobs inside the presentation write's own statement (`queued`, a CTE), so queueing adds no round trip to the request;
 the jobs worker claims them by deleting them (`claim`), so a job runs once even with a worker at each site, and one
 lost with its worker is answered by the page's own line, as a job over the budget is."""
@@ -13,7 +13,8 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import aggregate_order_by, insert
 
-from .tables import save_lines, saves, writer_jobs, writer_lines
+from .stored.writer_tables import writer_jobs, writer_lines
+from .tables import save_lines, saves
 
 DAY_S = 86400
 ARRIVAL = "arrival"

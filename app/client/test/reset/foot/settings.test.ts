@@ -1,4 +1,4 @@
-// Notifications and Sound, two rows of "More" (SC79): for this device, the one kind that works, its length or Off in one strip, and the
+// Notifications and Sound, two rows of "More" (SC79): for this device, the five kinds, the absence's length or Off in one strip, and the
 // hours. The browser's push and the server's two routes are made up; the rows, the sheet and the page are the real ones.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
@@ -9,7 +9,12 @@ import { openMore, page, payload, pressMore, wait, type Page } from "../page";
 const { view } = payload<Wire["Shown"]>("quiet");
 const word = (id: WordId, blanks?: Record<string, string>): string => wordIn(view, id, blanks);
 
-type Kinds = { after_hours: number | null; send_from_hour: number; send_until_hour: number; hands_free: boolean; story: boolean };
+const FIVE = ["story", "trip", "project", "hands_free", "needs"] as const;
+type Kinds = { after_hours: number | null; send_from_hour: number; send_until_hour: number } & Record<(typeof FIVE)[number], boolean>;
+const OFF = { story: false, trip: false, project: false, hands_free: false, needs: false };
+/** The kinds that a pod of the build before knows, while one answers. */
+let before: readonly string[] | null = null;
+let down = false;
 let permission = "default";
 /** What the browser does when the page subscribes: asks, and this is what the player answers. */
 let answer = "granted";
@@ -39,11 +44,16 @@ globalThis.fetch = ((url: string, init?: { method?: string; body?: string }) => 
   calls.push({ method, url, body });
   if (url === "/page-config.json") return Promise.resolve(reply(200, { reminders: { public_key: "BMFk", after_hours: [12, 24, 72, 168] } }));
   if (url !== "/api/reminders") return Promise.reject(new Error(`nothing answers ${url}`));
+  if (down) return Promise.resolve(reply(503, { code: "save_unavailable" }));
   if (method === "DELETE") { stored = null; return Promise.resolve(reply(204, null)); }
-  if (body!["after_hours"] === null && body!["hands_free"] === null) return Promise.resolve(stored ? reply(200, stored) : reply(404, { code: "not_found" }));
-  const { after_hours, send_from_hour, send_until_hour, hands_free, story } = JSON.parse(init!.body!) as Kinds;
-  stored = { after_hours, send_from_hour, send_until_hour, hands_free, story };
-  return Promise.resolve(reply(200, stored));
+  const knows = before ?? FIVE;
+  if (FIVE.some((kind) => kind in body! && !knows.includes(kind))) return Promise.resolve(reply(422, { code: "invalid_decision" }));
+  const told = (): Response => reply(200, Object.fromEntries(Object.entries(stored!).filter(([k]) => knows.includes(k) || !(k in OFF))));
+  if (!("send_from_hour" in body!)) return Promise.resolve(stored ? told() : reply(404, { code: "not_found" }));
+  const { after_hours, send_from_hour, send_until_hour, ...rest } = JSON.parse(init!.body!) as Kinds;
+  const kinds = Object.fromEntries(FIVE.filter((kind) => typeof rest[kind] === "boolean").map((kind) => [kind, rest[kind]]));
+  stored = { ...OFF, ...stored, after_hours, send_from_hour, send_until_hour, ...kinds };
+  return Promise.resolve(told());
 }) as typeof fetch;
 
 let up: Page;
@@ -83,6 +93,10 @@ const pick = async (n: number): Promise<void> => {
   strip()[n]!.click();
   await wait(20);
 };
+/** The five rows, in their order. */
+const lines = (): FakeEl[] => fakeDocument.body.querySelectorAll(".sm-kinds > .sm-line > .sm-two");
+const press = (kind: (typeof FIVE)[number], to: boolean): void => lines()[FIVE.indexOf(kind)]!.children[to ? 0 : 1]!.click();
+const on = (): string[] => FIVE.filter((_, i) => lines()[i]!.children[0]!.getAttribute("aria-pressed") === "true");
 const lengths = [word("reminders_h12", { n: "12" }), word("reminders_h24"), word("reminders_h72", { n: "3" }), word("reminders_h168")];
 
 // off: nothing asked of the browser yet
@@ -114,7 +128,7 @@ hour(0, 7);
 hour(1, 22);
 await wait(20);
 assert.deepEqual([stored!.send_from_hour, stored!.send_until_hour], [7, 22]);
-const [any, set] = one(".sm-notify .sm-line > .sm-two").children;
+const [any, set] = one(".sm-times .sm-line > .sm-two").children;
 any!.click();
 await wait(20);
 assert.equal(stored!.send_from_hour, stored!.send_until_hour);
@@ -133,15 +147,16 @@ assert.equal(one(".sm-times").hidden, true);
 // a device that has it on already shows so
 permission = "granted";
 held = true;
-stored = { after_hours: 168, send_from_hour: 8, send_until_hour: 20, hands_free: false, story: false };
+stored = { ...OFF, after_hours: 168, send_from_hour: 8, send_until_hour: 20 };
 await open();
 assert.equal(summary(), word("turn_on"));
 assert.deepEqual(picked(), [lengths[3]]);
 
-// the old game's other two kinds stay as they are stored, through off and on; the hours are theirs too
+// the five kinds are left alone by the absence, through off and on; the hours are theirs too
 held = true;
-stored = { after_hours: null, send_from_hour: 8, send_until_hour: 20, hands_free: true, story: true };
+stored = { ...OFF, after_hours: null, send_from_hour: 8, send_until_hour: 20, hands_free: true, story: true };
 await open();
+assert.deepEqual(on(), ["story", "hands_free"]);
 assert.deepEqual(picked(), [word("turn_off")]);
 assert.equal(one(".sm-times").hidden, false);
 await pick(2);
@@ -151,6 +166,62 @@ assert.deepEqual([stored!.after_hours, stored!.hands_free, stored!.story], [null
 assert.equal(calls.filter((c) => c.method === "DELETE").length, 0);
 assert.equal(held, true);
 assert.deepEqual(picked(), [word("turn_off")]);
+
+// two kinds pressed at once: the second doesn't take the first back
+stored = { ...OFF, after_hours: 24, send_from_hour: 8, send_until_hour: 20 };
+await open();
+press("trip", true);
+press("needs", true);
+await wait(20);
+assert.deepEqual([on(), FIVE.filter((kind) => stored![kind])], [["trip", "needs"], ["trip", "needs"]]);
+press("trip", false);
+press("needs", false);
+await wait(20);
+assert.deepEqual([on(), FIVE.filter((kind) => stored![kind])], [[], []]);
+
+// a press shows at once, and goes back if it doesn't go through
+stored = { ...OFF, after_hours: 24, send_from_hour: 8, send_until_hour: 20 };
+await open();
+down = true;
+press("trip", true);
+one(".sm-times .sm-line > .sm-two").children[0]!.click();
+assert.deepEqual([on(), one(".sm-hours").hidden, said()], [["trip"], true, ""]);
+await wait(20);
+assert.deepEqual([on(), one(".sm-hours").hidden, said()], [[], false, word("reminders_failed")]);
+down = false;
+
+// a pod of the build before takes what it knows from a page that has the other kinds off
+before = ["hands_free", "story"];
+await pick(3);
+assert.deepEqual([said(), stored.after_hours], ["", 72]);
+before = null;
+
+// what is on couldn't be read: a press reads it first, and takes nothing back that was on
+stored = { ...OFF, after_hours: 24, send_from_hour: 8, send_until_hour: 20, story: true };
+down = true;
+await open();
+down = false;
+press("trip", true);
+await wait(20);
+assert.deepEqual([stored.after_hours, stored.send_from_hour, stored.story, stored.trip], [24, 8, true, true]);
+
+// a pod of the build before answers: what it knows is shown and can be changed, a kind it doesn't know is refused, and nothing is lost
+stored = { ...OFF, after_hours: 24, send_from_hour: 8, send_until_hour: 20, project: true };
+before = ["hands_free", "story"];
+await open();
+assert.equal(summary(), word("turn_on"));
+await pick(3);
+press("story", true);
+await wait(20);
+assert.equal(said(), "");
+press("trip", true);
+await wait(20);
+assert.equal(said(), word("reminders_failed"));
+before = null;
+press("trip", true);
+await wait(20);
+assert.equal(said(), "");
+assert.deepEqual([stored.after_hours, on()], [72, ["story", "trip", "project"]]);
 
 // denied at the tap
 permission = "default";

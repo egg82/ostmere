@@ -103,3 +103,9 @@ def stands_idle(town: Town, workers: tuple[Worker, ...], table: Table, who: Pers
         return False
     of = bar_of(town, workers, table, who)
     return of is not None and of.idle >= LEAST_IDLE and not any(of.lines.values())
+
+
+def nothing_to_do(town: Town, workers: tuple[Worker, ...], table: Table) -> bool:
+    """The player is in town and can work, and neither a tap, Next, a rule nor any mix gives their hands anything that can run."""
+    of = bar_of(town, workers, table, PLAYER)
+    return of is not None and of.idle >= LEAST_IDLE and not any(of.lines.values())

@@ -7,7 +7,7 @@ from datetime import date
 from sqlalchemy import Connection, Engine, delete, select, update
 from sqlalchemy.dialects.postgresql import insert
 
-from .tables import writer_day, writer_draws
+from .stored.writer_tables import writer_day, writer_draws
 
 
 def load(conn: Connection, day: date) -> tuple[dict[str, int], dict[str, int]]:

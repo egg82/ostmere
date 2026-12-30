@@ -1,0 +1,7 @@
+{
+  "story": ["Something new has happened.", "There's something new, whenever you come by."],
+  "trip": ["Somebody is back from a trip.", "Somebody who was out is home again."],
+  "project": ["A project is finished.", "The last of a project is done."],
+  "hands": ["Your hands are free.", "Your hands are free for whatever's next."],
+  "needs": ["Somebody is cold or hungry.", "Somebody could use some warmth or a meal."]
+}

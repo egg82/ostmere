@@ -18,6 +18,9 @@ const text = new Text(fixtureContent);
 const cfg = { public_key: "k", after_hours: [12, 24, 72, 168] };
 const keys: Subscribed = { endpoint: "https://fcm.googleapis.com/fcm/send/x", p256dh: "p", auth: "a" };
 
+/** The kinds of the old game's settings; the others are the new game's (reset/foot/more/notify.ts). */
+type Asked = Pick<Reminder, "after_hours" | "send_from_hour" | "send_until_hour" | "hands_free" | "story">;
+const LATER = { trip: false, project: false, needs: false };
 interface World { calls: string[]; stored: Reminder | null; held: boolean }
 const WINDOW = { send_from_hour: 9, send_until_hour: 21 };
 const AWAY = { after_hours: 24, ...WINDOW };
@@ -29,7 +32,7 @@ function rowIn(world: World): ReminderRow {
     api: {
       put: (_k, _tz, choice) => {
         world.calls.push(`put ${JSON.stringify(choice)}`);
-        if (choice !== null) world.stored = choice;
+        if (choice !== null) world.stored = { ...LATER, ...choice as Asked };
         return Promise.resolve(world.stored);
       },
       off: () => { world.calls.push("off"); world.stored = null; return Promise.resolve(); },
@@ -53,7 +56,7 @@ const toggle = async (kind: Kind, on: boolean) => {
   box(kind).dispatchEvent(new FakeEvent("change"));
   await settle();
 };
-const put = (r: Omit<Reminder, "story"> & { story?: boolean }) => `put ${JSON.stringify({ ...r, story: r.story ?? false })}`;
+const put = (r: Omit<Asked, "story"> & { story?: boolean }) => `put ${JSON.stringify({ ...r, story: r.story ?? false })}`;
 const state = () => ({ away: box("away").checked, hands: box("hands").checked, story: box("story").checked, lengths: shown(".reminders-away"), times: shown(".reminders-window") });
 
 {  // none on at first: both kinds off with their words on screen, no lengths and no times until a kind is on
@@ -116,7 +119,7 @@ const state = () => ({ away: box("away").checked, hands: box("hands").checked, s
 }
 
 {  // opening shows what the server holds for this browser, the times included
-  const world: World = { calls: [], stored: { after_hours: null, send_from_hour: 22, send_until_hour: 7, hands_free: true, story: false }, held: true };
+  const world: World = { calls: [], stored: { ...LATER, after_hours: null, send_from_hour: 22, send_until_hour: 7, hands_free: true, story: false }, held: true };
   await rowIn(world).open();
   expect("the notice shows on, the reminder off", state(), { away: false, hands: true, story: false, lengths: false, times: true });
   expect("with its times", fakeDocument.querySelector(".reminders-window-said")!.textContent.replace(/\s+/g, " ").trim().includes("22:00"), true);

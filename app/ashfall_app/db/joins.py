@@ -6,7 +6,7 @@ from datetime import datetime
 
 from sqlalchemy import Connection, Row, delete, func, select, update
 
-from .tables import accounts, reminder_devices, saves, sessions, town_said, towns
+from .tables import accounts, reminder_devices, saves, sessions, town_news, town_said, towns
 
 
 @dataclass(frozen=True)
@@ -47,8 +47,9 @@ def both_have_towns(conn: Connection, here: int, there: int) -> bool:
 
 
 def move_town(conn: Connection, from_id: int, to_id: int) -> int:
-    """One account's town and its journal become the other's, which has none; how many towns moved."""
-    conn.execute(update(town_said).where(town_said.c.account_id == from_id).values(account_id=to_id))
+    """One account's town, its journal and its news become the other's, which has none; how many towns moved."""
+    for table in (town_said, town_news):
+        conn.execute(update(table).where(table.c.account_id == from_id).values(account_id=to_id))
     return conn.execute(update(towns).where(towns.c.account_id == from_id).values(account_id=to_id)).rowcount
 
 

@@ -8,10 +8,10 @@ integer clock. Text sorts by byte: the database is created with C collation and 
 from datetime import datetime
 
 from sqlalchemy import (
-    BigInteger, Boolean, CheckConstraint, Column, Date, ForeignKey, Identity, Index, Integer, LargeBinary, MetaData,
-    PrimaryKeyConstraint, Table, Text, UniqueConstraint, text,
+    BigInteger, Boolean, CheckConstraint, Column, ForeignKey, Identity, Index, Integer, LargeBinary, MetaData,
+    Table, Text, text,
 )
-from sqlalchemy.dialects.postgresql import JSONB, TIMESTAMP
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TIMESTAMP
 
 metadata = MetaData()
 
@@ -181,6 +181,16 @@ town_said = Table(
     Index("ix_town_said_account_id_day_id", "account_id", "day", "id"),
 )
 
+# What came about in a town since its player's last visit (db/stored/town_news.py), one row for each thing a notice can be for. `visit` is the
+# town's written_at when it was noted: once they differ the row is over, whoever wrote the town.
+town_news = Table(
+    "town_news", metadata,
+    Column("account_id", BigInteger, ForeignKey("accounts.id", ondelete="CASCADE"), primary_key=True),
+    Column("what", Text, primary_key=True),
+    _when("visit"),
+    _when("at"),
+)
+
 # The journal's composed days (saves/journal.py): one per game day the save has begun, written or not, by the steps that
 # carried the save through it. `notes` is the day's notes in page order, each {subject, slot, key}; `gap` is why the day
 # broke off, null for a day written through or blank; `marks` the kinds of mark its page carries, in the order drawn;
@@ -226,9 +236,10 @@ feedback = Table(
     Index("ix_feedback_created_at", "created_at"),
 )
 
-# A device with reminders on (reminders/); no row is off. `after_hours` null: the absence reminder is off and the
-# hands-free notice (`hands_free`) on. `visited_at` is the player's last visit, `last_sent_at` the claim that sent this
-# absence's one reminder (db/reminders.py). Rows whose visit is over 180 days old are deleted by the job that sends.
+# A device with reminders on (reminders/); no row is off. `after_hours` null: the absence reminder is off and one
+# of the five kinds of notice on. `visited_at` is the player's last visit, `last_sent_at` the claim that sent this
+# absence's one reminder (db/reminders.py). `told` is the kinds that went by the claim at `told_at` and before it in the
+# same absence (db/stored/town_news.py). `story_sent_at` is the old game's. Rows whose visit is over 180 days old are deleted by the job that sends.
 reminder_devices = Table(
     "reminder_devices", metadata,
     Column("id", BigInteger, Identity(always=True), primary_key=True),
@@ -246,55 +257,12 @@ reminder_devices = Table(
     Column("hands_free", Boolean, nullable=False, server_default=text("false")),
     Column("story", Boolean, nullable=False, server_default=text("false")),
     _when("story_sent_at", nullable=True),
+    *(Column(kind, Boolean, nullable=False, server_default=text("false")) for kind in ("trip", "project", "needs")),
+    Column("told", ARRAY(Text), nullable=False, server_default=text("'{}'::text[]")),
+    _when("told_at", nullable=True),
     CheckConstraint("send_from_hour BETWEEN 0 AND 23 AND send_until_hour BETWEEN 0 AND 23",
                     name="ck_reminder_devices_send_hours"),
-    CheckConstraint("after_hours IS NOT NULL OR hands_free OR story", name="ck_reminder_devices_something_on"),
+    CheckConstraint("after_hours IS NOT NULL OR hands_free OR story OR trip OR project OR needs", name="ck_reminder_devices_something_on"),
     Index("ix_reminder_devices_account_id", "account_id"),
     Index("ix_reminder_devices_visited_at", "visited_at"),
-)
-
-# The writer queue's counts for today (writer/counts.py): a world's weight from its visit and the calls it has spent.
-# `save_id` is the queue's own text id, not a key: a deleted save's rows go with the day. Visiting deletes earlier days.
-writer_day = Table(
-    "writer_day", metadata,
-    Column("day", Date, nullable=False),
-    Column("save_id", Text, nullable=False),
-    Column("weight", Integer, nullable=False),
-    Column("spent", Integer, nullable=False),
-    PrimaryKeyConstraint("day", "save_id"),
-)
-
-# Each save's count of the writer's earlier jobs per kind (writer/counts.py Draws): the k its next job of that kind
-# draws its lens and pool items at. Goes with its save.
-writer_draws = Table(
-    "writer_draws", metadata,
-    Column("save_id", BigInteger, ForeignKey("saves.id", ondelete="CASCADE"), nullable=False),
-    Column("kind", Text, nullable=False),
-    Column("jobs", Integer, nullable=False),
-    PrimaryKeyConstraint("save_id", "kind"),
-)
-
-# A writer job waiting for the jobs worker (db/writer_jobs.py): one per save, kind and game day, queued by the request
-# that brought the day back (a return's presentation write) and deleted when the worker claims it. `returning`: the
-# returns the save had before, its world's weight in the day's budget. Goes with its save.
-writer_jobs = Table(
-    "writer_jobs", metadata,
-    Column("id", BigInteger, Identity(always=True), primary_key=True),
-    Column("save_id", BigInteger, ForeignKey("saves.id", ondelete="CASCADE"), nullable=False),
-    Column("kind", Text, nullable=False),
-    Column("day", Integer, nullable=False),
-    Column("returning", Integer, nullable=False),
-    UniqueConstraint("save_id", "kind", "day", name="uq_writer_jobs_save_id_kind_day"),
-)
-
-# A line the writer wrote for a save's game day (db/writer_jobs.py), served with the save when it opens: `count` is the
-# caller's count it was written for, so the page uses it only while the day still counts that many. Goes with its save.
-writer_lines = Table(
-    "writer_lines", metadata,
-    Column("save_id", BigInteger, ForeignKey("saves.id", ondelete="CASCADE"), nullable=False),
-    Column("kind", Text, nullable=False),
-    Column("day", Integer, nullable=False),
-    Column("count", Integer, nullable=False),
-    Column("text", Text, nullable=False),
-    PrimaryKeyConstraint("save_id", "kind", "day"),
 )

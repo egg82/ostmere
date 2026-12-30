@@ -154,11 +154,15 @@ class PgAccounts:
             else:
                 kept = reminder_rows.keep_device(conn, now, reminder_rows.NewDevice(
                     account_id, sub.endpoint, sub.p256dh, sub.auth, choice.after_hours, sub.tz,
-                    choice.send_from_hour, choice.send_until_hour, choice.hands_free, choice.story))
+                    choice.send_from_hour, choice.send_until_hour, choice.hands_free, choice.story,
+                    choice.trip, choice.project, choice.needs))
         logs.info(_log, "reminder.kept", account=account_id, picked=choice is not None, on=kept is not None,
                   after_hours=None if kept is None else kept.after_hours,
                   hands_free=None if kept is None else kept.hands_free,
-                  story=None if kept is None else kept.story)
+                  story=None if kept is None else kept.story,
+                  trip=None if kept is None else kept.trip,
+                  project=None if kept is None else kept.project,
+                  needs=None if kept is None else kept.needs)
         return kept
 
     def drop_reminder(self, account_id: int, endpoint: str) -> bool:

@@ -49,10 +49,12 @@ class ReminderOn(Request):
     send_until_hour: Hour | None = None
     """The notification times, for every kind: a local hour from `send_from_hour` up to `send_until_hour`, past midnight
     when from is later than until; equal: any hour. Both or neither."""
-    hands_free: bool | None = None
-    """The hands-free notice on or off; null leaves it as this browser has it."""
     story: bool | None = None
-    """The story notice on or off; null leaves it as this browser has it."""
+    trip: bool | None = None
+    project: bool | None = None
+    hands_free: bool | None = None
+    needs: bool | None = None
+    """The five kinds of notice, each on or off; null leaves it as this browser has it."""
 
     @model_validator(mode="after")
     def _shape(self) -> "ReminderOn":
@@ -60,7 +62,7 @@ class ReminderOn(Request):
             return self
         if self.send_from_hour is None or self.send_until_hour is None:
             raise ValueError("send_from_hour and send_until_hour go together, and with anything turned on")
-        if self.after_hours is None and not self.hands_free and not self.story:
+        if self.after_hours is None and not any(self._kinds):
             raise ValueError("turn something on, or DELETE to turn this browser off")
         return self
 
@@ -68,7 +70,11 @@ class ReminderOn(Request):
     def refresh(self) -> bool:
         """Nothing sent: refresh a browser already on (keys, zone, its account) and answer what it has on."""
         return (self.after_hours is None and self.send_from_hour is None and self.send_until_hour is None
-                and self.hands_free is None and self.story is None)
+                and all(kind is None for kind in self._kinds))
+
+    @property
+    def _kinds(self) -> tuple[bool | None, ...]:
+        return self.story, self.trip, self.project, self.hands_free, self.needs
 
 
 class ReminderOff(Request):
@@ -80,5 +86,8 @@ class Reminder(BaseModel):
     """Null: the absence reminder is off (another kind is on)."""
     send_from_hour: int
     send_until_hour: int
-    hands_free: bool
     story: bool
+    trip: bool
+    project: bool
+    hands_free: bool
+    needs: bool

@@ -5,7 +5,7 @@ from alembic.runtime.migration import MigrationContext
 from sqlalchemy import Column, MetaData, Table, Text, create_engine
 from sqlalchemy.pool import NullPool
 
-from ashfall_app.db import tables
+from ashfall_app.db.stored.writer_tables import metadata as METADATA   # with it, every table is loaded
 
 WHEN, BIG, INT, TEXT, JSON, BYTES, BOOL = "timestamp with time zone", "bigint", "integer", "text", "jsonb", "bytea", "boolean"
 
@@ -42,7 +42,9 @@ SHAPE: dict[str, list[tuple[str, str, bool]]] = {
                          ("p256dh", TEXT, False), ("auth", TEXT, False), ("after_hours", INT, True),
                          ("tz", TEXT, False), ("send_from_hour", INT, False), ("send_until_hour", INT, False),
                          ("visited_at", WHEN, False), ("last_sent_at", WHEN, True), ("created_at", WHEN, False),
-                         ("hands_free", BOOL, False), ("story", BOOL, False), ("story_sent_at", WHEN, True)],
+                         ("hands_free", BOOL, False), ("story", BOOL, False), ("story_sent_at", WHEN, True),
+                         ("trip", BOOL, False), ("project", BOOL, False), ("needs", BOOL, False), ("told", "ARRAY", False),
+                         ("told_at", WHEN, True)],
     "writer_day": [("day", "date", False), ("save_id", TEXT, False), ("weight", INT, False), ("spent", INT, False)],
     "writer_draws": [("save_id", BIG, False), ("kind", TEXT, False), ("jobs", INT, False)],
     "writer_jobs": [("id", BIG, False), ("save_id", BIG, False), ("kind", TEXT, False), ("day", INT, False),
@@ -52,6 +54,7 @@ SHAPE: dict[str, list[tuple[str, str, bool]]] = {
     "save_ahead": [("save_id", BIG, False), ("base", TEXT, False), ("rules_digest", TEXT, False), ("release", INT, False),
                    ("game_time", BIG, False), ("state", TEXT, False), ("lines", JSON, False), ("rule_runs", JSON, True),
                    ("written_at", WHEN, False)],
+    "town_news": [("account_id", BIG, False), ("what", TEXT, False), ("visit", WHEN, False), ("at", WHEN, False)],
     "town_said": [("id", BIG, False), ("account_id", BIG, False), ("day", "integer", False), ("line", "text", False)],
     "towns": [("account_id", BIG, False), ("rev", BIG, False), ("actions", BIG, False), ("game_time", BIG, False),
               ("state", TEXT, False), ("started_at", WHEN, False), ("written_at", WHEN, False)],
@@ -61,7 +64,7 @@ KEYS = {"accounts": ["id"], "sessions": ["id"], "saves": ["id"], "save_lines": [
         "save_manifests": ["rules_digest"], "save_journal": ["save_id", "day"], "tries": ["id"],
         "feedback": ["id"], "transfer_codes": ["id"], "reminder_devices": ["id"], "writer_day": ["day", "save_id"],
         "writer_draws": ["save_id", "kind"], "writer_jobs": ["id"], "writer_lines": ["save_id", "kind", "day"],
-        "save_ahead": ["save_id"], "towns": ["account_id"], "town_said": ["id"]}
+        "save_ahead": ["save_id"], "towns": ["account_id"], "town_said": ["id"], "town_news": ["account_id", "what"]}
 
 
 def columns(url: str) -> dict[str, list[tuple[str, str, bool]]]:
@@ -103,12 +106,12 @@ def test_every_table_has_the_planned_columns_and_keys(pg_url: str):
 
 
 def test_tables_py_matches_what_the_migrations_built(pg_url: str):
-    assert diffs(pg_url, tables.metadata) == []
+    assert diffs(pg_url, METADATA) == []
 
 
 def test_a_tables_py_that_drifted_is_caught(pg_url: str):
     drifted = MetaData()
-    for t in tables.metadata.sorted_tables:
+    for t in METADATA.sorted_tables:
         t.to_metadata(drifted)
     Table("accounts", drifted, Column("nickname", Text), extend_existing=True)
     assert [d for d in diffs(pg_url, drifted) if "nickname" in repr(d)]

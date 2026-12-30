@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import Engine, func, select
 
 from ashfall_app.db.engine import open_database
-from ashfall_app.db.tables import writer_day
+from ashfall_app.db.stored.writer_tables import writer_day
 from ashfall_app.db.writer_counts import PgCounts
 from ashfall_app.writer import budget as budgets
 from ashfall_app.writer.interface import Brief
