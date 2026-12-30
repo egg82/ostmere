@@ -24,6 +24,8 @@ class DeviceRecord:
     send_until_hour: int
     visited_at: datetime
     last_sent_at: datetime | None
+    told_at: datetime | None
+    """When one of the five kinds last went (db/stored/town_news.py)."""
 
 
 @dataclass(frozen=True)
@@ -137,15 +139,15 @@ def unsent(conn: Connection) -> list[DeviceRecord]:
     return [DeviceRecord(
         id=r.id, account_id=r.account_id, endpoint=r.endpoint, p256dh=r.p256dh, auth=r.auth,
         after_hours=r.after_hours, tz=r.tz, send_from_hour=r.send_from_hour, send_until_hour=r.send_until_hour,
-        visited_at=r.visited_at, last_sent_at=r.last_sent_at) for r in conn.execute(q)]
+        visited_at=r.visited_at, last_sent_at=r.last_sent_at, told_at=r.told_at) for r in conn.execute(q)]
 
 
-def claim(conn: Connection, device_id: int, visited_at: datetime, now: datetime) -> bool:
+def claim(conn: Connection, device_id: int, visited_at: datetime, now: datetime, apart: timedelta = timedelta(0)) -> bool:
     """Marks the device's reminder sent for the visit `visited_at`; True only for the caller that did. Another job's
-    claim, or a visit since `visited_at`, leaves nothing to mark. Commit before sending, so a crash loses a reminder
+    claim, a visit since `visited_at`, or one of the five kinds gone within `apart`, leaves nothing to mark. Commit before sending, so a crash loses a reminder
     and never doubles one."""
     won = conn.execute(update(rd).where(and_(
-        rd.c.id == device_id, rd.c.visited_at == visited_at,
+        rd.c.id == device_id, rd.c.visited_at == visited_at, or_(rd.c.told_at.is_(None), rd.c.told_at <= now - apart),
         or_(rd.c.last_sent_at.is_(None), rd.c.last_sent_at < rd.c.visited_at))
     ).values(last_sent_at=now).returning(rd.c.id)).first()
     return won is not None

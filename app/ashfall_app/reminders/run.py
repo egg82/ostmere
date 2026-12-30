@@ -12,7 +12,7 @@ from .. import logs
 from ..clock import Clock
 from ..db import reminders as store
 from .deliver import deliver
-from .due import due
+from .due import APART, due
 from .sender import Sender
 from .words import payload
 
@@ -32,19 +32,18 @@ class Counts:
     pruned: int = 0
 
 
-def run(engine: Engine, sender: Sender, clock: Clock, off: tuple[str, ...] = ()) -> Counts:
-    """`off`: the kinds this job doesn't send, named on the run's last line."""
+def run(engine: Engine, sender: Sender, clock: Clock) -> Counts:
     started = time.perf_counter()
     logs.info(log, "reminders.start")
     now = clock()
     with engine.connect() as conn:
         candidates = store.unsent(conn)
     ready = [d for d in candidates if due(
-        d.visited_at, timedelta(hours=d.after_hours), d.last_sent_at, now, d.tz, d.send_from_hour, d.send_until_hour)]
+        d.visited_at, timedelta(hours=d.after_hours), d.last_sent_at, now, d.tz, d.send_from_hour, d.send_until_hour, d.told_at)]
     sent = gone = failed = 0
     for d in ready:
         with engine.begin() as conn:
-            claimed = store.claim(conn, d.id, d.visited_at, now)
+            claimed = store.claim(conn, d.id, d.visited_at, now, APART)
         if not claimed:
             continue
         went = deliver(engine, sender, store.Target(d.id, d.endpoint, d.p256dh, d.auth),
@@ -54,5 +53,5 @@ def run(engine: Engine, sender: Sender, clock: Clock, off: tuple[str, ...] = ())
         pruned = store.delete_unvisited_before(conn, now - RETENTION, PRUNE_BATCH)
     counts = Counts(len(ready), sent, gone, failed, pruned)
     logs.info(log, "reminders.run", due=counts.due, sent=sent, gone=gone, failed=failed, pruned=pruned,
-              ms=int((time.perf_counter() - started) * 1000), **({"off": ",".join(off)} if off else {}))
+              ms=int((time.perf_counter() - started) * 1000))
     return counts

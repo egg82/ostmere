@@ -1,7 +1,12 @@
 """Whether a device is due its reminder now. Pure: everything it reads is an argument."""
 
+import json
 from datetime import datetime, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+APART = timedelta(minutes=json.loads(Path(__file__).with_name("apart.json").read_text(encoding="utf-8")))
+"""Between two notifications of a device, whatever their kinds, and between a player's leaving and the first of the five."""
 
 
 def local_hour(now: datetime, tz: str) -> int | None:
@@ -28,14 +33,20 @@ def open_now(now: datetime, tz: str, from_hour: int, until_hour: int) -> bool:
     return hour is not None and in_window(hour, from_hour, until_hour)
 
 
+def spaced(now: datetime, *sent: datetime | None) -> bool:
+    """Whether each notification that went before now went at least APART ago."""
+    return all(at is None or now >= at + APART for at in sent)
+
+
 def due(visited_at: datetime, after: timedelta, last_sent_at: datetime | None, now: datetime, tz: str,
-        from_hour: int, until_hour: int) -> bool:
-    """True when the player has been away `after`, no reminder has gone since that visit, and the device's local hour
+        from_hour: int, until_hour: int, told_at: datetime | None = None) -> bool:
+    """True when the player has been away `after`, no reminder has gone since that visit, the last notice of another kind
+    (`told_at`) is APART ago, and the device's local hour
     is inside the player's window. A visit after the last send re-arms it; nothing else does, so one absence sends at
     most one reminder."""
     if last_sent_at is not None and last_sent_at >= visited_at:
         return False
-    if now < visited_at + after:
+    if now < visited_at + after or not spaced(now, told_at):
         return False
     return open_now(now, tz, from_hour, until_hour)
 
