@@ -44,7 +44,7 @@ export function queueWay(ctx: ScreenContext, pick: () => void): { button: HTMLEl
       id = card.card;
       order = card.job_order;
       sounds(button, card.press);
-      doing.draw(view);
+      doing.draw();
       button.hidden = !offered(card, view);
       if (button.hidden) return;
       const ordered = card.job_order === "stands", waits = ordered ? 1 : waitingIn(view, card.card);

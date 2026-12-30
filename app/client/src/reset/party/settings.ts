@@ -134,7 +134,7 @@ export function pickerPart(ctx: ScreenContext, asks: (setting: string, option: s
     said: doing.said,
     draw: (settings, view, here) => {
       shown = settings;
-      doing.draw(view);
+      doing.draw();
       if (!doing.busy && !doing.unanswered) wishes.clear();
       const shape = JSON.stringify([here, view.places.map((p) => p.place), shown.map((s) => ({ ...s, option: "" }))]);
       if (shape !== made) { made = shape; rows.clear(); list.replaceChildren(...boxes(shown, rows, wish, (tag, s) => {

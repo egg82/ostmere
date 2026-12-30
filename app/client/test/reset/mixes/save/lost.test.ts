@@ -26,7 +26,7 @@ import { asks, on, says, saves, settled } from "./lostsave";
   await wait(20);
   assert.deepEqual([asks(s.p), says(s.p) !== "", saves(s.p), s.applied], [false, true, true, []]);
   press(save(s.p));
-  await until(() => !saves(s.p));
+  await until(() => s.applied.length > 0 && !saves(s.p));
   settled(s.p);
   assert.deepEqual(s.applied, ["save_mix"]);
 }
@@ -39,7 +39,7 @@ import { asks, on, says, saves, settled } from "./lostsave";
   press(save(s.p));
   await wait(20);
   press(save(s.p));
-  await until(() => !saves(s.p));
+  await until(() => s.applied.length > 0 && !saves(s.p));
   assert.equal((await s.arrive()).kind, "view");
   settled(s.p);
   assert.deepEqual(s.applied, ["save_mix"]);

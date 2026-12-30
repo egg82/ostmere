@@ -61,7 +61,7 @@ function townFoot(ctx: TabContext, redraw: () => void) {
     draw(view: View, day: Day | null): void {
       if (owner !== (day?.owner ?? null)) left();
       owner = day?.owner ?? null;
-      doing.draw(view);
+      doing.draw();
       node.hidden = !day;
       who.draw(view, day);
       undo.hidden = !day || !who.moved(day.owner);

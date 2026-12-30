@@ -39,8 +39,7 @@ export class Shell {
   private readonly ctx: ScreenContext;
   private readonly head: Head;
   private readonly frame: Frame;
-  /** The scenes the player has gone past. */
-  private readonly past = new Set<string>();
+  private readonly past = new Set<string>();   // the scenes the player has gone past
   private up: { key: string; row: ScreenRow; screen: Screen } | null = null;
   /** The one in the page: `up`'s, or a place opened over it. */
   private mounted: Screen | null = null;
@@ -54,6 +53,7 @@ export class Shell {
   /** The same by row, for a screen that is made again. */
   private readonly places = new Map<string, number>();
   private shownAt = 0;
+  private real: View | null = null;   // the server's, that `shown` was made from
   /** The view that the page round a scene was last drawn from, and since when it had been on screen. */
   private stood: { view: View; at: number } | null = null;
   /** Where the keyboard was on each screen that isn't in the page, by the row's key, or by the screen for one over a row. */
@@ -168,7 +168,7 @@ export class Shell {
     this.shown ??= sent;   // the strip's words are a view's
     this.frame.say(sent, this.past);
     if (stood && this.frame.strip.waits(sent) && !this.rowOf(stood.view).goalOnly) return stood;
-    return { view: sent, at: sent === was ? this.shownAt : performance.now() };
+    return { view: sent, at: sent === was || this.real === this.held.told ? this.shownAt : performance.now() };
   }
 
   private rowOf(view: View): ScreenRow {
@@ -181,8 +181,8 @@ export class Shell {
     const was = this.shown, hand = keyboard(this.root);
     this.cover.off();
     const from = this.drawnFrom(sent), { view } = from;
-    this.shown = view;
-    this.shownAt = from.at;
+    if (view === sent) this.real = this.held.told;
+    [this.shown, this.shownAt] = [view, from.at];
     this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
     const row = this.rowOf(view);
     if (!row.goalOnly || (wide() && !this.mounted)) this.stood = from;

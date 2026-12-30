@@ -15,6 +15,8 @@ import { opens } from "../sound/press";
 
 
 interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, key: string): void }
+/** A double click's usual longest: a second press so soon after a row went is still meant for that row, not for the one that took its place. */
+const TWICE_MS = 500;
 interface Press { out(at: number): void; store(id: string): void }
 
 const HOUR = 3600;
@@ -36,9 +38,9 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   const list = el("ol", "tq-rows");
   const title = el("b"), first = el("span", "tq-first"), rest = el("span", "tq-n"), chev = el("span", "tq-chev");
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
-  /** For each row pressed and not yet answered, how many more presses have something to take off. */
-  const going = new Map<string, number>();
-  const wish = wishes(ctx.actions, doing, () => { going.clear(); });
+  const wish = wishes(ctx.actions, doing);
+  /** The row that a press took the last of, and when. */
+  let gone = { at: -1, key: "", when: -Infinity };
   /** `keys` name the entries; `ids` their lines, since a row that is only read is built without buttons. */
   let lines = new Map<string, Line>(), keys: string[] = [], ids: string[] = [];
   let unfolded = false, shown: { view: View; inline: boolean; note: string } | null = null;
@@ -64,10 +66,9 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   const press: Press = {
     out: (at) => {
       tapFeedback();
-      const key = keys[at]!, { view } = shown!;
-      const left = going.get(key) ?? waiting(view.queued[at]!, view.queued_on === at);
-      if (left <= 0) return;
-      going.set(key, left - 1);
+      const key = keys[at]!, row = shown!.view.queued[at]!, left = waiting(row, shown!.view.queued_on === at);
+      if (left <= 0 || at === gone.at && key !== gone.key && ctx.press.now() - gone.when < TWICE_MS) return;
+      if (left === 1) gone = { at, key, when: ctx.press.now() };
       wish(({ queued, queued_on }) => oneOff(queued, queued_on, key));
     },
     store: (id) => {
@@ -80,7 +81,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   function draw(view: View, inline: boolean, note = ""): void {
     shown = { view, inline, note };
     if (moves.holds(redraw)) return;
-    doing.draw(view);
+    doing.draw();
     const queued = view.queued;
     node.hidden = !nextStands(view);
     const bare = bareNext(view);

@@ -9,6 +9,8 @@ import { atHour, barEnds, byLoad, type Card, handsOn, type Job, shareDone } from
 
 /** A fill that takes fewer seconds than this would flicker: the bar stands full instead. */
 const SHORTEST = 2;
+/** How far the server's end may be from the page's own for the same fill: the way there and back, in whole seconds (live's p90 is 0.9 s). */
+const DRIFT_S = 2;
 /** A bar has this many marks at most (898). */
 const MOST_MARKS = 48;
 
@@ -64,7 +66,7 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Job
     }
     const left = Math.max(0, ends - ctx.now()), done = String(shareDone(card, ctx.now()));
     node.style.setProperty("--done", done);   // the still form, for reduced motion
-    if (until === ends) return;
+    if (until !== null && (until === ends || until > ctx.now() && Math.abs(until - ends) <= DRIFT_S) && node.querySelector(".card-fill")) return;   // begun by the press, it goes on over the answer
     until = ends;
     const fill = el("span", "card-fill");
     fill.style.setProperty("--from", done);

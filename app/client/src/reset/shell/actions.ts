@@ -1,11 +1,14 @@
 // The one way out: everything the player does goes through here, one request at a time, each with the count of the view it
 // was made against, or with the count of its turn where what it acts on reads the same by then (turn/unchanged.ts; going past a
 // scene, always the count of its turn: nothing in a view decided it). What comes back goes to Held, and Held tells the shell.
+// An `open` holds up nothing: it goes out beside an action, and whichever answer is older than what is held is dropped.
 // What was read (lines, end screens, a scene's end) is kept until the server has confirmed it, and goes again with the next request.
 import type { Wire } from "../../api/reset";
 import type { Held } from "./held";
 import type { Reply, Server } from "./server";
+import { type Ask, older } from "./turn/asked";
 import { stands } from "./turn/unchanged";
+import type { Wish } from "./turn/wishes";
 
 export type Action = Wire["ActRequest"]["action"];
 type Refused = Wire["Refused"];
@@ -14,6 +17,7 @@ const ONCE: ReadonlySet<Action["kind"]> = new Set(["save_mix", "save_own", "run_
 
 export class Actions {
   private last: Promise<unknown> = Promise.resolve();
+  private opening: Promise<unknown> = Promise.resolve();
   /** Settles once the words reported so far are heard, or won't be. A scene's end goes after them, as it came after them. */
   private words: Promise<unknown> = Promise.resolve();
   /** Reported as read, with no confirmation: LookRequest.talk_ids and end_ids, and the scenes of scene_shown. */
@@ -28,34 +32,36 @@ export class Actions {
   constructor(private readonly server: Server, private readonly held: Held) {}
 
   open(): Promise<Refused | null> {
-    return this.inTurn(async () => {
-      await this.resend();
-      return this.settle(() => this.server.open());
-    });
+    const mine = this.inTurn(() => this.resend()).then(() => this.settle(() => this.server.open()));
+    this.opening = Promise.allSettled([this.opening, mine]);
+    return mine;
   }
 
   /** Null once it is applied and its view is held, or why nothing was. Rejects when no answer came. `own`: it was made on what the
-   * page's last answer left, told yet or not. */
-  act(action: Action, own = false): Promise<Refused | null> {
+   * page's last answer left, told yet or not. `ask`: what the page shows of it already. */
+  act(action: Action, own = false, ask: Ask | null = null): Promise<Refused | null> {
+    const behind = this.held.asking && this.held.latest?.kind === "view" ? this.held.latest.view : null;
     const pressed = action.kind === "scene_shown" ? null : (own ? null : this.held.told) ?? this.shown();
+    const mine = ask ?? (action.kind === "scene_shown" ? null : this.held.ask(() => action));
     return this.inTurn(async () => {
       if (action.kind === "scene_shown") await this.words;
       await this.resend(action.kind === "scene_shown" ? action.scene_id : null);
       if (action.kind === "scene_shown") return this.sceneShown(action.scene_id);
       const now = this.held.view;
-      const after = pressed === null ? this.count() : now && stands(action, pressed, now) ? now.actions : pressed.actions;
-      return this.acted(after, action);
-    }).then((refused) => {
+      const after = pressed === null ? this.count() : now && (stands(action, pressed, now) || behind && stands(action, behind, now)) ? now.actions : pressed.actions;
+      return this.acted(after, action, mine);
+    }).finally(() => { if (mine) this.held.settled(mine); }).then((refused) => {
       if (!refused) this.done(action);
       return refused;
     });
   }
 
-  private async acted(after: number, action: Action): Promise<Refused | null> {
+  private async acted(after: number, action: Action, mine: Ask | null): Promise<Refused | null> {
     const asked = JSON.stringify(action);
     const request = { after: this.unheard?.asked === asked ? this.unheard.after : after, action };
+    if (mine) Object.assign(mine, { after: request.after, wish: () => action });
     try {
-      const refused = await this.settle(() => this.server.act(request));
+      const refused = await this.settle(() => this.server.act(request), mine);
       this.unheard = null;
       return refused;
     } catch (lost) {
@@ -125,8 +131,18 @@ export class Actions {
   /** The last view there was, told yet or not: what a tap that waited its turn is worked out from. */
   get view(): Wire["View"] | null { return this.held.view; }
 
+  /** The server's view that the page was last told. */
+  get told(): Wire["View"] | null { return this.held.told; }
+
+  /** What the page shows as done before it is sent (Held.ask), and what of that isn't sent after all. */
+  ask(wish: Wish, first = false): Ask { return this.held.ask(wish, first); }
+  unask(ask: Ask): void { this.held.settled(ask); }
+
   /** Settles once all that has been asked for so far is held, or won't come. */
-  answered(): Promise<unknown> { return this.last; }
+  answered(): Promise<unknown> { return Promise.allSettled([this.last, this.opening]); }
+
+  /** The last action's place in the line, which settles with it. */
+  get turn(): Promise<unknown> { return this.last; }
 
   /** What no answer has confirmed, ahead of a request, so that what comes back is made knowing it. Lost again, it stays kept and the
    * request goes all the same. `but`: the scene whose end is about to be told. */
@@ -161,11 +177,11 @@ export class Actions {
   }
 
   /** Asks until the answer is one the page can stand on: a server still catching up applied nothing and is asked again. */
-  private async settle(ask: () => Promise<Reply>): Promise<Refused | null> {
+  private async settle(ask: () => Promise<Reply>, mine: Ask | null = null): Promise<Refused | null> {
     for (;;) {
-      const got = await ask();
-      if (got.kind === "refused") return this.refusal(got);
-      this.held.take(got);
+      const since = this.held.view, got = await ask();
+      if (got.kind === "refused") return this.refusal(got, since, mine);
+      if (this.fresh(got.kind === "view" ? got.view : null, since)) this.held.take(got, mine);
       if (got.kind === "view") return null;
     }
   }
@@ -175,9 +191,15 @@ export class Actions {
     return this.count() === after ? this.refusal(got) : got;
   }
 
+  /** Not overtaken: nothing came since it was asked for, or what came is no newer. Null: the server is still catching up. */
+  private fresh(got: Wire["View"] | null, since: Wire["View"] | null): boolean {
+    const held = this.held.view;
+    return held === since || held === null || got !== null && !older(got, held);
+  }
+
   /** A stale page is given the view it should have had. */
-  private refusal(got: Refused): Refused {
-    if (got.view) this.held.take({ kind: "view", view: got.view });
+  private refusal(got: Refused, since = this.held.view, mine: Ask | null = null): Refused {
+    if (got.view && this.fresh(got.view, since)) this.held.take({ kind: "view", view: got.view }, mine);
     return got;
   }
 }

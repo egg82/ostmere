@@ -24,7 +24,7 @@ export function takeBackPart(ctx: ScreenContext): Part {
     draw: (drawn) => {
       card = drawn.card.card;
       stands = drawn.card.job_order === "stands";
-      doing.draw(drawn.view);
+      doing.draw();
       show();
     },
   };

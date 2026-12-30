@@ -289,7 +289,7 @@ export class MixPage extends MixSends implements Screen {
     const copying = unanswered && this.unanswered?.kind === "save_own", copy = save && (copying || !unanswered && now.shared);
     this.foot.draw({
       rules: rulesOpen(view) && day.owner !== NEW_TOWN, more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: !wide() && !empty && (offers.length > 0 || adding), adding,
-      undo: draft.steps.length > 0 || this.who.moved(day.owner), save: save && !copying || now.nobody, nobody: now.nobody, copy, saving: this.saving, retrying: unanswered,
+      undo: draft.steps.length > 0 || this.who.moved(day.owner), save: save && !copying && !(this.saving && this.drafts.onItsWay(mix.mix)) || now.nobody, nobody: now.nobody, copy, saving: this.saving, retrying: unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
     if (this.node.isConnected) ctx.visited.day = { owner: this.owner, mix: mix.mix, from: this.from, made: this.made };
