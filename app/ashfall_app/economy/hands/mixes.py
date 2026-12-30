@@ -8,7 +8,7 @@ from ...design.conditions import Atom, Fact, Facts
 from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId
-from ..limits.rooms import RULED
+from ..limits.rooms import CROWDED, RULED
 from ..limits.rule_lines import full, lines
 from ..loads.laying import beside
 from ..loads.lying import by_load
@@ -39,7 +39,7 @@ class Runs:
 
 def runs(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = None) -> Runs:
     """`able`: what somebody whose day it is can do, whom a rule on any other job passes by. None: whoever it is. The player's go by `can_begin`, and
-    anybody else's passes on while a store that its job takes waits to fill."""
+    anybody else's passes on while a store that its job takes waits to fill, or the job has no room."""
     day = town.economy.days.get(who, Day(None))
     passed = list[int]()
     if (tap := in_hand(town, day)) is not None:
@@ -48,7 +48,7 @@ def runs(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = None) ->
         if isinstance(rule, TapRule):
             if (card := line_of(town, day, n)) is not None:
                 can = town.facts.holds(card.when) and not retired(town, rule.card)
-                if can and (can_begin(town, rule.card) if who == PLAYER else (able is None or rule.card in able) and not waits_to_fill(town, card)):
+                if can and (can_begin(town, rule.card) if who == PLAYER else (able is None or rule.card in able) and not waits_to_fill(town, card) and CROWDED + rule.card not in town.economy.tallies):
                     return Runs(None, tuple(passed), rule.card, n)
                 passed.append(n)
         elif rule_holds(town, day, n):

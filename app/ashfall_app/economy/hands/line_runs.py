@@ -11,7 +11,7 @@ from ...design.ids import OPENING, PLAYER, PersonId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..limits.floors import spare
-from ..limits.rooms import has_begun, has_room, room_turns
+from ..limits.rooms import CROWDED, has_begun, has_room, room_turns
 from ..loads.lying import count_of
 from ..needs.cures import idle_need
 from ..settling.once import once
@@ -210,15 +210,17 @@ def can_begin(town: Town, card: CardId) -> bool:
 
 def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What each store crosses as an entry can begin, or the line of a rule that is on or goes by no store, as measures.Turn. The line that
-    has the hands has begun: what its rest takes falls with the store, so its mark would be crossed each second."""
+    has the hands has begun: what its rest takes falls with the store, so its mark would be crossed each second.
+    And what a job that somebody else's rule passed over crosses as there is room again."""
     day = town.economy.days.get(PLAYER, Day(None))
     ruled = [rule.card for n, rule in enumerate(day.rules) if isinstance(rule, TapRule) and stores_on(day, n)]
     lines = [card for card in ruled if town.plan.catalogue.cards[card].standing]
     lines += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)]
     waiting = [card for card in dict.fromkeys(lines) if not has_begun(town, card)]
+    crowded = [CardId(name.removeprefix(CROWDED)) for name in town.economy.tallies if name.startswith(CROWDED)]
     return [*((store, n + amount_in(town.economy, store) - spare(town, store)) for card in waiting
               for store, n in price_of(town, card).items()),
-            *(turn for card in waiting for turn in room_turns(town, town.plan.catalogue.cards[card]))]
+            *(turn for card in (*waiting, *crowded) for turn in room_turns(town, town.plan.catalogue.cards[card]))]
 
 
 def let_go(town: Town) -> Economy:

@@ -12,14 +12,14 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..cards import state_of
 from ..needs.helps import LACKS, lacking
 from ..hands.mixes import latched
-from ..hands.heads import queued_takes, ruled_takes
+from ..hands.heads import crowded, queued_takes, ruled_takes
 from ..hands.times import cut_rounds
 from .finishing import cut_asked, ruled_tally
 from ..limits import cellar
 from ..limits.levels import kept
 from ..limits.held import SPENT, spent_kept
 from ..limits.pot import NO_MEAL
-from ..limits.rooms import RULED
+from ..limits.rooms import CROWDED, RULED
 from ..measures import FULL
 from ..needs import town as town_needs
 from ..shares import NONE, Table, Worker
@@ -59,12 +59,13 @@ def noted(at: Instant) -> Economy:
              if hands and at.town.plan.catalogue.cards[card].standing and not state_of(economy, card).stage}
     short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
     parted = {store for store in at.caps if _parted(at, store, any(p.store == store for p in short))}
-    tallies = {n: t for n, t in town_needs.but_for(economy.tallies).items() if not n.startswith((FULL, RULED, LACKS)) and n != NO_MEAL and n not in SPENT and n not in at.town.plan.catalogue.levels}
+    tallies = {n: t for n, t in town_needs.but_for(economy.tallies).items() if not n.startswith((FULL, RULED, CROWDED, LACKS)) and n != NO_MEAL and n not in SPENT and n not in at.town.plan.catalogue.levels}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
     tallies |= cut_rounds(at.town)
     tallies |= kept(at.town, at.table)
     tallies |= lamps_to_keep(economy, at.town.facts)
     tallies |= ruled_tally(at.town)
+    tallies |= crowded(at.town)
     tallies |= lacking(at.town)
     tallies |= spent_kept(economy, lambda store: an_hour(at, store) if store in at.caps else 0)
     tallies |= town_needs.met(at.town, at.table, lambda store: an_hour(at, store) if store in at.caps else 0)

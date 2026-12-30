@@ -10,6 +10,7 @@ from ..food import is_food
 from ..needs.cures import idle_need
 from ..loads.laying import stands
 from ..loads.lying import by_load
+from ..limits.rooms import CROWDED, has_room
 from ..settling.free import kept_from, lacks
 from ..stages import between, held_word, own_days, runs_by_tap, takes_hands, under_way
 from ..state import Queued, QueuedHours, QueuedMix, QueuedRun
@@ -65,8 +66,17 @@ def queued_takes(town: Town, store: StoreId) -> bool:
 
 def ruled_takes(town: Town, store: StoreId) -> bool:
     """A rule that holds on anybody's day but the player's asks for a job that draws on the store."""
-    return any(who != PLAYER and (card := line_of(town, day, n)) is not None and store in line_takes(town, card)
-               for who, day in town.economy.days.items() for n in range(len(day.rules)))
+    return any(store in line_takes(town, card) for card in _ruled(town))
+
+
+def crowded(town: Town) -> dict[str, int]:
+    """The tallies from here on of the jobs that such rules ask for and that have no room."""
+    return {name: 1 for card in _ruled(town) if not has_room(town, card, begun=(name := CROWDED + card.id) not in town.economy.tallies)}
+
+
+def _ruled(town: Town) -> list[Card]:
+    return [card for who, day in town.economy.days.items() if who != PLAYER
+            for n in range(len(day.rules)) if (card := line_of(town, day, n)) is not None]
 
 
 def fed_lacks(town: Town) -> dict[tuple[CardId, StoreId], int]:
