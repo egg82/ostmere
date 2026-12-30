@@ -31,7 +31,7 @@ env:
   DOCKERHUB_REPO: docker.io/${{ vars.DOCKERHUB_USERNAME || github.repository_owner }}/ostmere
   GHCR_REPO: ghcr.io/${{ github.repository_owner }}/ostmere
   PUBLISH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-  PYTHON_VERSION: "3.12"
+  PYTHON_VERSION: "3.14"
   # Production's Postgres. Tests that need a database copy a template migrated once per run (app/tests/pg.py); the
   # data is thrown away, so nothing is flushed.
   PG_IMAGE: postgres:18.6
