@@ -18,6 +18,7 @@ from ...economy.loads.laying import free, short, taken
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import idle_need, unfelt
 from ...economy.placing.party_waits import waits_home
+from ...economy.settling.once import once
 from ...economy.stages import counts_taps, held_word, runs_by_tap, takes_hands
 from ...economy.state import QueuedMix, Trip
 from ...economy.stores import Town, amount_in
@@ -97,6 +98,7 @@ def out_on(town: Town, who: PersonId) -> CardId | None:
     return next((card for card, state in town.economy.cards.items() if state.trip and not cards[card].at_share and who in on_it(town.plan.catalogue, state)), None)
 
 
+@once
 def lacks(town: Town, card: Card) -> Refusal | None:
     """Why a tap of it starts nothing. A card of a later stretch that takes no hands is refused while it is short: Next takes it, or it is
     ordered from whoever does it (1125)."""

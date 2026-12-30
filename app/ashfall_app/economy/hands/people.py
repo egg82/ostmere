@@ -7,6 +7,7 @@ from functools import cached_property
 from ...design.cards import ByParty, Card
 from ...design.effects import CrewTarget, Do
 from ...design.ids import PLAYER, CrewId, PersonId
+from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cardlife.hurts import off_work
 from ..cardlife.own_jobs import firsts, makers, rounds
@@ -201,21 +202,34 @@ class Folk(Crews):
         return now.mix is not None or now.card is not None
 
 
+def _one(was: object, now: object) -> bool:
+    return isinstance(was, tuple) and isinstance(now, tuple) and was[0] is now[0] and was[1] is now[1]
+
+
+_FOLK = Same[Folk](6, _one)
+
+
+def folk_of(town: Town) -> Folk:
+    """The town's one Folk for as long as its facts stand: one page asks some hundred times. By the very town, since what a Folk hasn't
+    worked out yet it reads from the town that it was made for."""
+    return _FOLK.of((town, town.facts.stands), lambda: Folk(town))
+
+
 def anothers(town: Town) -> frozenset[CardId]:
     """The jobs of the crews that the player isn't in."""
-    folk = Folk(town)
+    folk = folk_of(town)
     return frozenset[CardId]().union(*(cards for crew, cards in folk.of_crews.items() if crew != folk.crew_of.get(PLAYER)))
 
 
 def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], frozenset[CardId]]:
     """The jobs of each crew, and those of the crew that the player is in."""
-    folk = Folk(town)
+    folk = folk_of(town)
     return folk.of_crews, folk.of_crews.get(folk.crew_of.get(PLAYER, CrewId("")), frozenset())
 
 
 def hands_now(town: Town) -> tuple[Worker, ...]:
     """Everybody who works, those who spend their time alike together. Whoever rests for a part of it is there twice."""
-    folk, cards = Folk(town), town.plan.catalogue.cards
+    folk, cards = folk_of(town), town.plan.catalogue.cards
     out: dict[Alike, list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
         able = fit(town, who) * folk.quick(who)
@@ -228,19 +242,19 @@ def hands_now(town: Town) -> tuple[Worker, ...]:
 
 def crews_by(town: Town) -> Mapping[PersonId, CrewId]:
     """The one crew each of those here is listed under."""
-    return Folk(town).crew_of
+    return folk_of(town).crew_of
 
 
 def one_named(town: Town) -> Mapping[CrewId, PersonId]:
     """`Folk.sole`."""
-    return Folk(town).sole
+    return folk_of(town).sole
 
 
 def day_key(town: Town, who: PersonId | CrewId) -> PersonId | CrewId:
     """`Folk.day_key`."""
-    return Folk(town).day_key(who)
+    return folk_of(town).day_key(who)
 
 
 def crews_now(town: Town) -> Mapping[CrewId, tuple[PersonId, ...]]:
     """Every crew there is now, with those here that its record names: who can be put there, not who is on it."""
-    return Folk(town).named
+    return folk_of(town).named

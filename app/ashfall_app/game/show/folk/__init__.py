@@ -11,7 +11,7 @@ from ....economy.cardlife.parties import busy_with
 from ....economy.cardlife.theirs import theirs
 from ....economy.cards import Wait, waits
 from ....economy.hands.bar import day_off, stands_idle
-from ....economy.hands.people import Folk, crews_by, hands_now, one_named
+from ....economy.hands.people import crews_by, folk_of, hands_now, one_named
 from ....economy.placing.on_crew import in_town
 from ....engine.core.ids import CardId
 from ...actions import Refusal, Why
@@ -37,7 +37,7 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
     shown = [card.id for card in reversed(d.cards)]
     template = d.words.own.get("state:doing", "")
     crews, sole = crews_by(d.at.town), one_named(d.at.town)
-    claiming, folk = _claiming(d), Folk(d.at.town)
+    claiming, folk = _claiming(d), folk_of(d.at.town)
     places = Places(d, folk)
     out = list[PersonView]()
     where = _where(d)

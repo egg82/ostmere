@@ -16,6 +16,7 @@ from ...design.ids import PLAYER, EffectId, PersonId, StateId
 from ...engine.core.ids import CardId
 from ..plan import NIGHTFALL
 from ..settling.by_facts import said_hurt
+from ..settling.once import once
 from ..state import Economy, Hurt
 from ..stores import Town, acts
 
@@ -107,6 +108,7 @@ def mended(town: Town) -> tuple[Economy, tuple[Sets, ...]]:
     return replace(economy, hurts=tuple(left)), sets
 
 
+@once
 def in_bed(town: Town) -> Set[PersonId]:
     named = {town.facts.value((Fact.STATE, state)) for state in DOWN if state in town.plan.catalogue.states}
     return {h.person for h in town.economy.hurts if not h.up} | {PersonId(p) for p in named if isinstance(p, str) and p in town.plan.catalogue.people}

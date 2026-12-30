@@ -16,7 +16,7 @@ from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
-from ...economy.hands.people import Folk, day_key, jobs_of_crews, one_named
+from ...economy.hands.people import day_key, folk_of, jobs_of_crews, one_named
 from ...economy.placing.on_crew import in_town
 from ...economy.hands.times import run_takes
 from ...economy.limits.rooms import has_room
@@ -158,7 +158,7 @@ def _background_on(d: Desk, day: Day, place: Mapping[int, int]) -> tuple[int, ..
 
 
 def _people(d: Desk, whose: CrewId) -> tuple[PersonId, ...]:
-    folk = Folk(d.at.town)
+    folk = folk_of(d.at.town)
     return tuple(who for who in folk.here if who in d.met and whose == folk.town_mix_of.get(who, folk.crew_of.get(who)))
 
 

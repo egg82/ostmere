@@ -72,7 +72,7 @@ def _rest(save: Save, catalogue: Catalogue, seam: Seam) -> Rest:
     return _rest_of(_Measured(save.economy, save.story, save.calendar, catalogue, seam.known))
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=4)
 def _rest_of(made: _Measured) -> Rest:
     """What is counted is worked out from facts without any counts: the rules that read one are the economy's to answer meanwhile.
     Measuring reads the whole town, and a step ends on the save that the next begins with."""
