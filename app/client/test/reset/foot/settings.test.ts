@@ -179,6 +179,17 @@ press("needs", false);
 await wait(20);
 assert.deepEqual([on(), FIVE.filter((kind) => stored![kind])], [[], []]);
 
+// a press shows at once, and goes back if it doesn't go through
+stored = { ...OFF, after_hours: 24, send_from_hour: 8, send_until_hour: 20 };
+await open();
+down = true;
+press("trip", true);
+one(".sm-times .sm-line > .sm-two").children[0]!.click();
+assert.deepEqual([on(), one(".sm-hours").hidden, said()], [["trip"], true, ""]);
+await wait(20);
+assert.deepEqual([on(), one(".sm-hours").hidden, said()], [[], false, word("reminders_failed")]);
+down = false;
+
 // a pod of the build before takes what it knows from a page that has the other kinds off
 before = ["hands_free", "story"];
 await pick(3);

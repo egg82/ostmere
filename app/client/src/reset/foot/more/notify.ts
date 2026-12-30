@@ -22,8 +22,8 @@ const FIVE = [
   ["story", "reminders_story"], ["trip", "reminders_trip"], ["project", "reminders_project"], ["hands_free", "reminders_hands"], ["needs", "reminders_needs"],
 ] as const satisfies readonly (readonly [keyof Reminder, WordId])[];
 /** What is on. A kind that a pod of the build before didn't tell is left out, and so left as it is. */
-type On = Pick<Reminder, "after_hours"> & Partial<Pick<Reminder, (typeof FIVE)[number][0]>>;
-const NONE: On = { after_hours: null };
+type On = Pick<Reminder, "after_hours" | "send_from_hour" | "send_until_hour"> & Partial<Pick<Reminder, (typeof FIVE)[number][0]>>;
+const NONE: On = { after_hours: null, send_from_hour: START.from, send_until_hour: START.until };
 const some = (has: On): boolean => has.after_hours !== null || FIVE.some(([kind]) => has[kind]);
 
 type Held = { sub: PushSubscription; keys: Subscribed };
@@ -51,6 +51,8 @@ export class NotifyPart {
   private lengths: number[] = [];
   private on: Held | null = null;
   private has = NONE;
+  /** The presses that haven't been answered, the first first. What is shown has them already. */
+  private waiting: Partial<On>[] = [];
   /** What the server holds couldn't be read, so nothing is changed before it is. */
   private unread = false;
   /** The presses, one after another: each is worked out from what the one before it left. */
@@ -71,7 +73,7 @@ export class NotifyPart {
     this.hours.append(this.from.node, this.from.button, this.to, this.until.node, this.until.button);
     this.times.append(line, this.hours);
     this.kinds.append(...this.five.map((x) => x.node), this.fiveSaid, this.lab, this.strip);
-    this.node.append(this.kinds, this.times, this.said);
+    this.node.append(this.kinds, this.said, this.times);
     this.kinds.hidden = this.times.hidden = true;
   }
 
@@ -88,10 +90,14 @@ export class NotifyPart {
     this.changedRow();
   }
 
+  private get shown(): On {
+    return Object.assign({}, this.has, ...this.waiting) as On;
+  }
+
   get summary(): string {
     if (this.state === null) return "";
     if (this.state === "none") return this.word("not_here");
-    return this.word(some(this.has) ? "turn_on" : "turn_off");
+    return this.word(some(this.shown) ? "turn_on" : "turn_off");
   }
 
   async open(): Promise<void> {
@@ -114,19 +120,25 @@ export class NotifyPart {
     this.on = held && stored ? held : null;
     this.unread = stored === undefined;
     this.has = this.on ? stored! : NONE;
-    if (!this.on) return;
-    this.anyTime = stored!.send_from_hour === stored!.send_until_hour;
-    if (!this.anyTime) this.hour = { from: stored!.send_from_hour, until: stored!.send_until_hour };
+    if (this.on) this.asKept();
+  }
+
+  /** The hours as the server has them. */
+  private asKept(): void {
+    const { send_from_hour: from, send_until_hour: until } = this.has;
+    this.anyTime = from === until;
+    if (!this.anyTime) this.hour = { from, until };
   }
 
   draw(): void {
     const ok = this.state === "ok";
     this.kinds.hidden = !ok;
-    this.times.hidden = !ok || !some(this.has);
+    this.times.hidden = !ok || !some(this.shown);
     this.said.hidden = ok && !this.failed;
     setText(this.said, this.state === "denied" ? this.word("reminders_denied") : this.state === "install" ? this.word("reminders_install") : this.failed ? this.word("reminders_failed") : "");
     if (!ok) return;
-    for (const { draw } of this.five) draw();
+    const shown = this.shown;
+    for (const { draw } of this.five) draw(shown);
     setText(this.fiveSaid, this.word("reminders_five_said"));
     setText(this.lab, this.word("reminders_away"));
     this.strip.setAttribute("aria-label", this.word("reminders_away"));
@@ -137,7 +149,7 @@ export class NotifyPart {
       const cell = this.cells.get(String(h))!.node;
       const key = h === null ? null : awayKey(h);
       setText(cell, key === null ? this.word("turn_off") : this.word(key.key.replace("ui.reminders.", "reminders_") as WordId, { n: String(key.n) }));
-      cell.setAttribute("aria-pressed", String(h === this.has.after_hours));
+      cell.setAttribute("aria-pressed", String(h === shown.after_hours));
     }
     setText(this.timesLab, this.word("heading/reminders_window"));
     setText(this.any, this.word("reminders_any_time"));
@@ -156,7 +168,7 @@ export class NotifyPart {
     this.changed();
   }
 
-  private line(kind: (typeof FIVE)[number][0], name: WordId): { node: HTMLElement; draw(): void } {
+  private line(kind: (typeof FIVE)[number][0], name: WordId): { node: HTMLElement; draw(shown: On): void } {
     const node = el("div", "sm-line"), label = el("p", "sm-lab"), strip = el("div", "sm-two");
     const on = button("sm-unit", () => this.press({ [kind]: true })), off = button("sm-unit", () => this.press({ [kind]: false }));
     strip.setAttribute("role", "group");
@@ -164,36 +176,46 @@ export class NotifyPart {
     node.append(label, strip);
     return {
       node,
-      draw: () => {
+      draw: (shown) => {
         setText(label, this.word(name));
         strip.setAttribute("aria-label", this.word(name));
         setText(on, this.word("turn_on"));
         setText(off, this.word("turn_off"));
-        on.setAttribute("aria-pressed", String(Boolean(this.has[kind])));
-        off.setAttribute("aria-pressed", String(!this.has[kind]));
+        on.setAttribute("aria-pressed", String(Boolean(shown[kind])));
+        off.setAttribute("aria-pressed", String(!shown[kind]));
       },
     };
   }
 
   private changed(): void {
-    this.draw();
     this.press({});
   }
 
   private press(change: Partial<On>): void {
-    this.last = this.last.then(() => this.keep(change));
+    this.waiting.push(change);
+    this.draw();
+    this.changedRow();
+    this.last = this.last.then(() => this.keep(change)).then((kept) => {
+      this.waiting.shift();
+      this.failed = !kept;
+      if (!kept && !this.waiting.length) this.asKept();
+      this.draw();
+      this.changedRow();
+    });
   }
 
-  /** What is on with `change`: subscribed first when nothing was, and unsubscribed when nothing is. */
-  private async keep(change: Partial<On>): Promise<void> {
+  /** What is on with `change`: subscribed first when nothing was, and unsubscribed when nothing is. False when it didn't go
+   * through. */
+  private async keep(change: Partial<On>): Promise<boolean> {
     if (this.unread) await this.sync();
-    if (this.unread) return this.told(false);
+    if (this.unread) return false;
     const has = { ...this.has, ...change };
-    if (!some(has)) return this.on ? this.turnOff(this.on) : undefined;
+    if (!some(has)) return this.on ? this.turnOff(this.on) : true;
     const got = this.on ?? await this.deps.subscribe(this.key);
     if (!got) {
-      if (this.deps.cap() === "denied") await this.open();
-      return;
+      if (this.deps.cap() !== "denied") return false;
+      await this.open();   // says so in place of the kinds
+      return true;
     }
     // the kinds that are on and the one pressed, so that a pod of the build before refuses only a kind it doesn't have
     const kinds = Object.fromEntries(FIVE.filter(([kind]) => has[kind] || kind in change).map(([kind]) => [kind, has[kind]]));
@@ -202,26 +224,20 @@ export class NotifyPart {
       this.has = (await this.deps.api.put(got.keys, this.deps.zone(), choice))!;
       this.on = got;
     } catch {
-      return this.told(false);
+      return false;
     }
-    this.told(true);
+    return true;
   }
 
-  private told(kept: boolean): void {
-    this.failed = !kept;
-    this.draw();
-    this.changedRow();
-  }
-
-  private async turnOff(was: Held): Promise<void> {
+  private async turnOff(was: Held): Promise<boolean> {
     try {
       await this.deps.api.off(was.keys.endpoint);
     } catch {
-      return this.told(false);
+      return false;
     }
     await was.sub.unsubscribe().catch(() => false);
     this.on = null;
     this.has = NONE;
-    this.told(true);
+    return true;
   }
 }
