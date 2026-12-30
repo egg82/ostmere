@@ -13,13 +13,12 @@ export function expected(view: View, action: Action, now: number): View {
     case "set_queue": return queued(view, action, now);
     case "run_mix": return runs(view, action.owner, action.mix);
     case "delete_mix": return deleted(view, action.mix);
-    case "answer": return answered(view, action.question, action.answer);
     case "set_party_rule": return { ...view, party_order: { who: action.who, twice: action.twice, me: action.me } };
     case "order_job": return card(view, action.card, (c) => ({ ...c, job_order: action.stands ? "stands" : c.least > 0 ? "pick" : "open" }));
     case "change_setting": return card(view, action.card, (c) => ({ ...c, settings: c.settings.map((s) => (s.setting === action.setting ? { ...s, option: action.option } : s)) }));
     case "feed_store": return { ...view, stores: view.stores.map((s) => (s.store !== action.store ? s
       : { ...s, drains: [...s.drains].sort((a, b) => action.order.indexOf(a.id) - action.order.indexOf(b.id)) })) };
-    default: return view;   // set_rules is drawn by mixes/rules/ahead.ts, and a save by its editor, whose draft it is; of the rest only the server knows what follows
+    default: return view;   // set_rules is drawn by mixes/rules/ahead.ts, and a save by its editor, whose draft it is; an answer's page says why it is refused, so it stays; of the rest only the server knows what follows
   }
 }
 
@@ -35,8 +34,3 @@ function sent(view: View, { card: id, person_ids }: Extract<Action, { kind: "sen
   const takes = one.tap_takes;
   return card(view, id, (c) => ({ ...c, one_tap: null, tap_takes: null, ready_at: now + takes, fill: { since: now, value: 0, rate: Math.ceil(UNITS_PER_ITEM / takes), limit: null } }));
 }
-
-const answered = (view: View, question: string, answer: string): View => ({
-  ...view, questions: view.questions.filter((q) => q.question !== question),
-  changeable: view.changeable.map((q) => (q.question !== question ? q : { ...q, answers: q.answers.map((a) => ({ ...a, stands: a.answer === answer })) })),
-});
