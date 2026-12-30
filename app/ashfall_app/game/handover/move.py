@@ -4,6 +4,7 @@ name it gives, and the rest of what the economy held is gone. Days count from he
 The opening's needs end here too (ruling 453): they are part of the economy that `_economy` begins afresh. The town's take their place, and everybody starts rested."""
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import replace
+from functools import partial
 
 from ...design.parts.carried import Carry, Keeps
 from ...design.catalogue import Catalogue
@@ -22,6 +23,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ...story.state import HANDED, Since, Story
 from ..calendar import Calendar, Kept, next_turn
 from ..drawn import Light
+from ..rule_names import can_name
 from ..save import Save
 from ..town import story_light
 
@@ -47,7 +49,7 @@ def chosen_late(save: Save, catalogue: Catalogue) -> Save:
 
 
 def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town]) -> Save:
-    rows, was = catalogue.carried, town_of(save)
+    rows, old, was = catalogue.carried, save.economy, town_of(save)
     calendar, start = _counted_afresh(save.calendar, _light(catalogue, was.facts), save.economy.time)
     back = {row: _went_in(was, row) for row in rows if row.keeps is Keeps.BUILD}
     standing = {row for row in back if row.stands and _finished(was, row)}
@@ -62,7 +64,9 @@ def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town])
         for store, n in stores.items():
             now = put(amount_in(save.economy, store) + n, save.economy.time)   # once, so whole and past the room (856)
             save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, store: now}))
-    return save
+    # last, as what a rule can name is asked of the town as it is from here on: a job may wait on a store that has just been filled
+    mixes, days = _hands(old, rows, _alone(catalogue), frozenset(StateId(need.id) for need in catalogue.town_needs), town_of(save))
+    return replace(save, economy=replace(save.economy, mixes=mixes, days=days))
 
 
 def _light(catalogue: Catalogue, facts: Facts) -> Light | None:
@@ -94,9 +98,8 @@ def _economy(save: Save, catalogue: Catalogue) -> Economy:
     stores |= {StoreId(row.id): put(int(row.amount * QUANTITY_SCALE), now) for row in rows if row.keeps is Keeps.COUNT and row.amount is not None}
     done = {CardId(row.id): state_of(old, CardId(row.id)).stage for row in rows if row.keeps is Keeps.CARD}
     alone = _alone(catalogue)
-    mixes, days = _hands(old, rows, alone, frozenset(StateId(need.id) for need in catalogue.town_needs))
     return replace(
-        begin(catalogue, save.calendar.first_dawn), time=now, dusk=old.dusk, stores=stores, mixes=mixes, days=days,
+        begin(catalogue, save.calendar.first_dawn), time=now, dusk=old.dusk, stores=stores,
         placed={who: crew for who, crew in old.placed.items() if crew not in alone}, town_mixes=old.town_mixes, last_work=old.last_work, worths=old.worths,
         cards={card: CardState(stage=stage) for card, stage in done.items() if stage} | _under_way(old, rows),
         skills={skill: Learned(work=put(0, now), old=level) for skill, level in _levels(old, catalogue).items()},
@@ -126,9 +129,9 @@ def _alone(catalogue: Catalogue) -> Mapping[PersonId | CrewId, PersonId]:
 
 
 def _hands(old: Economy, rows: tuple[Carry, ...], alone: Mapping[PersonId | CrewId, PersonId],
-           needs: Collection[StateId]) -> tuple[tuple[Mix, ...], Mapping[PersonId | CrewId, Day]]:
+           needs: Collection[StateId], after: Town) -> tuple[tuple[Mix, ...], Mapping[PersonId | CrewId, Day]]:
     """Shares under their new names. A card that ends with the stretch keeps its row, and the others have its share (SC43). The day of a crew of one that ends is its person's, before one of
-    their own. Whatever else a Day or Orders holds of the opening is cleared, as both are made afresh."""
+    their own. Whatever else a Day or Orders holds of the opening is cleared, as both are made afresh. `after`: the town once the rest of it has gone over."""
     to = {CardId(row.id): CardId(new) for row in rows if row.keeps is Keeps.SHARE and (new := row.to)}
     laid = _laid(rows)
     stores = {StoreId(row.id): StoreId(row.to or row.id) for row in rows if row.keeps in (Keeps.STORE, Keeps.COUNT)}
@@ -137,26 +140,27 @@ def _hands(old: Economy, rows: tuple[Carry, ...], alone: Mapping[PersonId | Crew
     days = {who: day for who, day in old.days.items() if who not in alone} | {alone[who]: day for who, day in old.days.items() if who in alone}
     out = dict[PersonId | CrewId, Day]()
     for who, day in days.items():
-        kept = [(n, new) for n, rule in enumerate(day.rules) if (new := _goes_on(rule, to, laid, stores, needs, works, mixes))]
+        kept = [(n, new) for n, rule in enumerate(day.rules) if (new := _goes_on(rule, to, laid, stores, needs, works, mixes, partial(can_name, after, who)))]
         had = only(day, [n for n, _ in kept])
         out[who] = Day(day.active, tuple(new for _, new in kept), had.on, made=had.made, and_on=had.and_on, given=day.given)
     return tuple(mixes.values()), out
 
 
 def _goes_on(rule: Rule, to: Mapping[CardId, CardId], laid: Mapping[CardId, CardId], stores: Mapping[StoreId, StoreId], needs: Collection[StateId],
-             works: Collection[MixId], mixes: dict[MixId, Mix]) -> Rule | None:
+             works: Collection[MixId], mixes: dict[MixId, Mix], named: Callable[[CardId], bool]) -> Rule | None:
     """The one place that says which of the player's rules outlive the opening, and as what. A rule goes with the last of its mix's cards
-    (ruling 452), or with the card it taps, with either store it reads, or with a need it waits on that the town doesn't have. One that taps becomes a mix's at the same level (ruling 462), but for background work, which is in no mix."""
+    (ruling 452), or with the card it taps, with either store it reads, or with a need it waits on that the town doesn't have. One that names a job names the job that follows
+    (ruling 1155). Where that day's rules can't name it, the rule gets a mix of that job alone, but for background work, which is in no mix."""
     if any(isinstance(when, NeedIs) and when.state not in needs or isinstance(when, OnStore) and when.store not in stores for when in waits_of(rule)):
         return None
 
     def renamed[W](when: W) -> W | OnStore:
         return replace(when, store=stores[when.store]) if isinstance(when, OnStore) else when
     when, also = renamed(rule.when), renamed(rule.and_when)
-    if isinstance(rule, TapRule) and rule.card in laid:
-        return TapRule(renamed(rule.when), laid[rule.card], also)
     if isinstance(rule, TapRule):
-        return MixRule(when, _all_on(to[rule.card], mixes), also) if rule.card in to else None
+        if (card := laid.get(rule.card) or to.get(rule.card)) is None:
+            return None
+        return TapRule(renamed(rule.when), card, also) if rule.card in laid or named(card) else MixRule(when, _all_on(card, mixes), also)
     return MixRule(when, rule.mix, also) if rule.mix in works else None
 
 
