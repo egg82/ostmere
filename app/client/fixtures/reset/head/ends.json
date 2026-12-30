@@ -2564,6 +2564,30 @@
     "text": "Notifications"
    },
    {
+    "word": "reminders_story",
+    "text": "Something new happens"
+   },
+   {
+    "word": "reminders_trip",
+    "text": "Somebody is back from a trip"
+   },
+   {
+    "word": "reminders_project",
+    "text": "A project is finished"
+   },
+   {
+    "word": "reminders_hands",
+    "text": "Your hands are free"
+   },
+   {
+    "word": "reminders_needs",
+    "text": "Somebody is cold or hungry"
+   },
+   {
+    "word": "reminders_five_said",
+    "text": "Each comes once at most while you're away, and none in the first hour."
+   },
+   {
     "word": "reminders_away",
     "text": "After you've been away"
    },
