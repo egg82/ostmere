@@ -1,6 +1,6 @@
 """Everybody's day: mixes, rules, claims and what a full store wastes (SC41 to SC43)."""
 import math
-from collections.abc import Mapping, Set
+from collections.abc import Set
 from dataclasses import replace
 
 from ...design.cards import Card
@@ -10,18 +10,15 @@ from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_a
 from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule
 from ...economy.cardlife.theirs import named_alone
-from ...economy.cards import all_day, state_of, waits
+from ...economy.cards import all_day, state_of
 from ...economy.hands.claims import claim_of, going
 from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
-from ...economy.hands.heads import HANDS
 from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, folk_of, jobs_of_crews, one_named
 from ...economy.placing.on_crew import in_town
 from ...economy.hands.times import run_takes
-from ...economy.limits.rooms import has_room
-from ...economy.loads.laying import taken
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened
 from ...economy.placing.stays import stays
@@ -36,6 +33,7 @@ from ..actions import Refusal, Why
 from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
 from ..work import DayKind, DayView, QueueRow, QueueView, queues_as
+from .day_rules import background_on, held_up
 from .desk import Desk
 from .placing.groups import town_mixes
 from .head.store import lost_share
@@ -137,7 +135,7 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
     stood = _stood(d, who, whose)
     on = said(replace(got, whole=job if whose is not None else crews.whole), whose not in (None, PLAYER) and now.mix in known)
     return DayView(who, kind, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
-                   tuple(i for n, i in place.items() if n in passed or _held_up(d, day, n)),
+                   tuple(i for n, i in place.items() if n in passed or held_up(d, day, n)),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    full_waste(d, person or PersonId(who)) if person or not crew else _crews_waste(d, CrewId(who)),
                    job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
@@ -146,24 +144,8 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix), *([now.card] if now.card else [])}, crew and not person),
                    jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])),
                    idle=stood[0], people=_people(d, CrewId(who)) if whose is None else (),
-                   idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=_background_on(d, day, place) if who == PLAYER else (),
+                   idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=background_on(d, day, place) if who == PLAYER else (),
                    own_mix=day.own if day.own in known else None, day_off=stood[1])
-
-
-def _held_up(d: Desk, day: Day, n: int) -> bool:
-    """The rule at that position holds, and the card it taps waits for something else than the hands."""
-    if not isinstance(rule := day.rules[n], TapRule) or not rule_holds(d.at.town, day, n):
-        return False
-    card = d.catalogue.cards[rule.card]
-    return not card.standing and not by_load(card) and any(why not in HANDS for why in waits(d.at.town, card))
-
-
-def _background_on(d: Desk, day: Day, place: Mapping[int, int]) -> tuple[int, ...]:
-    """The rules that hold and whose load lies with room to run (1024). A load that an entry of Next asked for too is the entry's (951)."""
-    town = d.at.town
-    entries = {e.card for e in town.economy.orders.queue if isinstance(e, QueuedTap) and e.began is not None}
-    return tuple(i for n, i in place.items() if isinstance(rule := day.rules[n], TapRule) and rule.card not in entries and rule_holds(town, day, n)
-                 and by_load(card := d.catalogue.cards[rule.card]) and taken(town, card) and has_room(town, card))
 
 
 def _people(d: Desk, whose: CrewId) -> tuple[PersonId, ...]:
