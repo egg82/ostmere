@@ -10,12 +10,13 @@ from ...economy.hands.people import crews_now, day_key
 from ...economy.placing.on_crew import in_town
 from ...economy.limits.asked import rule_fits, until_fits
 from ...economy.placing.town_mixes import all_of
-from ...economy.stages import mixable, rule_takes
+from ...economy.stages import mixable
 from ...economy.state import CardShare, Mix, MixShare, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ...economy.steps import Change
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, MixId
 from ..actions import Refusal, SaveMix, SetQueue, SetRules, Why
+from ..rule_names import can_name
 from ..show.own import own_words
 from ..show.picked import tap_lacks
 from ..work import Queueing, queues_as
@@ -74,7 +75,7 @@ def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
     new = added(action.rules, was.rules if was else ())
     if not here(town, action.who) or not all(isinstance(rule, TapRule) or has(town, rule.mix) for rule in new):
         return Refusal(Why.GONE)
-    if why := next((why for rule in new if isinstance(rule, TapRule) and (why := (_shut if who == PLAYER else _no_line)(town, rule.card))), None):
+    if why := next((why for rule in new if isinstance(rule, TapRule) and (why := _unnamed(town, who, rule.card))), None):
         return Refusal(why)
     if not all(rule_fits(town, rule) for rule in new):
         return Refusal(Why.BAD_SHAPE)
@@ -103,16 +104,15 @@ def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | 
 
 
 def _shut(town: Town, name: CardId) -> Why | None:
-    """Why the queue or a rule of the player's can't tap that card. None: it `queues_as` something."""
+    """Why the queue can't tap that card. None: it `queues_as` something."""
     card = town.plan.catalogue.cards.get(name)
     if card is None:
         return Why.UNKNOWN_CARD
     return None if queues_as(card, town.facts) else Why.GONE
 
 
-def _no_line(town: Town, name: CardId) -> Why | None:
-    """Why a rule on anybody else's day can't run that card. None: a line that a mix could take in. `lends` refuses another's job."""
-    card = town.plan.catalogue.cards.get(name)
-    if card is None:
+def _unnamed(town: Town, who: PersonId | CrewId, name: CardId) -> Why | None:
+    """Why a rule on that day can't name that card. `lends` refuses another's job."""
+    if name not in town.plan.catalogue.cards:
         return Why.UNKNOWN_CARD
-    return None if rule_takes(state_of(town.economy, name), card, town.facts) else Why.GONE
+    return None if can_name(town, who, name) else Why.GONE
