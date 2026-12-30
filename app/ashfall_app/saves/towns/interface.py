@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from ...design.catalogue import Catalogue
+from ...db.towns import TownRow
 from ...design.ids import PersonId
 from ...engine.core.ids import CardId, LineKey
 from ...game.actions import Action, Refusal
@@ -86,15 +87,17 @@ class Seen:
 
 
 class Towns(Protocol):
+    """`row`, where a method takes one, is the town as the request's session lookup read it. None: the method reads it."""
+
     def catalogue(self) -> Catalogue: ...
 
     def begin(self, account_id: int, second_of_day: int) -> Now | Behind:
         """A new town for an account with none, then `open`. An account that has one keeps it, so a begin sent twice begins once."""
         ...
 
-    def open(self, account_id: int, opened: bool) -> Now | Behind: ...
+    def open(self, account_id: int, opened: bool, row: TownRow | None = None) -> Now | Behind: ...
 
-    def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused: ...
+    def act(self, account_id: int, action: Action, after: int, row: TownRow | None = None) -> Now | Behind | Refused: ...
 
     def stored(self, account_id: int) -> Save:
         """As the last request left it. Time isn't moved, and nothing is written."""
@@ -104,7 +107,7 @@ class Towns(Protocol):
         """What was said on `day`, in the order it was said; none for a day nothing was said on."""
         ...
 
-    def look(self, account_id: int, seen: Seen) -> None: ...
+    def look(self, account_id: int, seen: Seen, row: TownRow | None = None) -> None: ...
 
     def read(self, account_id: int, after: int) -> Now | Behind | Refused:
         """The save as it would be now, for a question about it. It stores nothing, not even what a `Behind` reached: `open` does that."""
@@ -126,10 +129,10 @@ class NullTowns:
     def begin(self, account_id: int, second_of_day: int) -> Now | Behind:
         raise TownUnavailable("the new game isn't here")
 
-    def open(self, account_id: int, opened: bool) -> Now | Behind:
+    def open(self, account_id: int, opened: bool, row: TownRow | None = None) -> Now | Behind:
         raise TownUnavailable("the new game isn't here")
 
-    def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused:
+    def act(self, account_id: int, action: Action, after: int, row: TownRow | None = None) -> Now | Behind | Refused:
         raise TownUnavailable("the new game isn't here")
 
     def stored(self, account_id: int) -> Save:
@@ -138,7 +141,7 @@ class NullTowns:
     def day(self, account_id: int, day: int) -> tuple[DaySpoken, ...]:
         raise TownUnavailable("the new game isn't here")
 
-    def look(self, account_id: int, seen: Seen) -> None:
+    def look(self, account_id: int, seen: Seen, row: TownRow | None = None) -> None:
         raise TownUnavailable("the new game isn't here")
 
     def read(self, account_id: int, after: int) -> Now | Behind | Refused:

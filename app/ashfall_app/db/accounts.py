@@ -10,6 +10,7 @@ from sqlalchemy import CTE, ColumnElement, Connection, Row, and_, delete, exists
 from sqlalchemy.exc import IntegrityError
 
 from .tables import accounts, reminder_devices, saves, sessions, towns
+from .towns import TownRow
 
 Json = dict[str, object]
 
@@ -78,6 +79,19 @@ def session_and_account(conn: Connection, token_hash: bytes,
     if row is None:
         return None
     return SessionRecord(id=row.session_id, account_id=row.id, last_seen_at=row.session_seen_at), _account_record(row)
+
+
+def session_and_town(conn: Connection, token_hash: bytes, alive_since: datetime) -> tuple[SessionRecord, TownRow | None] | None:
+    """`session_by_hash` and the row of its account's town (towns.town), in one statement."""
+    row = conn.execute(select(sessions.c.id, sessions.c.account_id, sessions.c.last_seen_at,
+                              towns.c.rev, towns.c.state, towns.c.started_at, towns.c.written_at)
+                       .join_from(sessions, towns, sessions.c.account_id == towns.c.account_id, isouter=True)
+                       .where(sessions.c.token_hash == token_hash, sessions.c.last_seen_at >= alive_since)
+                       ).one_or_none()
+    if row is None:
+        return None
+    town = None if row.rev is None else TownRow(int(row.rev), str(row.state), row.started_at, row.written_at)
+    return SessionRecord(id=row.id, account_id=row.account_id, last_seen_at=row.last_seen_at), town
 
 
 def lock_account(conn: Connection, account_id: int) -> bool:

@@ -73,7 +73,7 @@ class PgTowns:
             told["began"] = rows.begin(conn, account_id, written(new), self._clock())
         return self.open(account_id, True)
 
-    def open(self, account_id: int, opened: bool) -> Now | Behind:
+    def open(self, account_id: int, opened: bool, row: rows.TownRow | None = None) -> Now | Behind:
         stop = self._stop_for()
 
         def work(read: Read) -> Worked[Now | Behind]:
@@ -84,9 +84,9 @@ class PgTowns:
                 return self._behind(account_id, read, seen.save)
             return Worked(Now(seen.save), seen.save, said=seen.said, quiet=seen.quiet)
 
-        return self._landed(account_id, "open", work)
+        return self._landed(account_id, "open", row, work)
 
-    def act(self, account_id: int, action: Action, after: int) -> Now | Behind | Refused:
+    def act(self, account_id: int, action: Action, after: int, row: rows.TownRow | None = None) -> Now | Behind | Refused:
         stop, kind = self._stop_for(), type(action).__name__
         self._cut(account_id)
 
@@ -105,12 +105,12 @@ class PgTowns:
                 told |= {"result": "done" if new else "repeat", "lines": len(done.lines), "scenes": len(done.scenes)}
             return Worked(Now(done.save), done.save if new else None, acted=new, said=done.said)
 
-        return self._landed(account_id, "act", work)
+        return self._landed(account_id, "act", row, work)
 
     def stored(self, account_id: int) -> Save:
         return self._read(account_id)[1].save
 
-    def look(self, account_id: int, seen: Seen) -> None:
+    def look(self, account_id: int, seen: Seen, row: rows.TownRow | None = None) -> None:
         def work(read: Read) -> Worked[None]:
             with phase("look", account_id, cards=len(seen.cards), dismissed=len(seen.dismissed), shown=len(seen.shown), people=len(seen.people)):
                 look = replace(seen.look, cards=card_looks(read.save, self._catalogue, seen.cards),
@@ -118,7 +118,7 @@ class PgTowns:
                 after, said = api.recorded(api.look(read.save, self._catalogue, read.now, look, seen.dismissed, seen.shown), self._catalogue)
             return Worked(None, None if after == read.save else after, said=said)
 
-        self._landed(account_id, "look", work, visited=False)
+        self._landed(account_id, "look", row, work, visited=False)
 
     def read(self, account_id: int, after: int) -> Now | Behind | Refused:
         return self._moved(account_id, after, self._stop_for())
@@ -180,22 +180,26 @@ class PgTowns:
             return Behind(read.save, came.save.economy.time, read.now)
         return Refused(Refusal(Why.STALE), came.save) if came.save.actions != after else Now(came.save)
 
-    def _landed[T](self, account_id: int, asked: str, work: Callable[[Read], Worked[T]], visited: bool = True) -> T:
-        """`work` on the row as it is, and its save stored over that very row. `visited`: the player is here, stamped for reminders by
+    def _landed[T](self, account_id: int, asked: str, row: rows.TownRow | None, work: Callable[[Read], Worked[T]], visited: bool = True) -> T:
+        """`work` on the row as it is, and its save stored over that very row. `row`: as the request has read it already, for the first
+        try. `visited`: the player is here, stamped for reminders by
         the statement that stores it."""
         for tried in range(1, TRIES + 1):
-            row, read = self._read(account_id)
+            row, read = self._read(account_id, row)
             unit.release()
             done = work(read)
             if done.save is None or self._stored(account_id, row.rev, done, done.save, visited):
                 return done.answer
+            row = None
             logs.info(log, "town.retry", account=who(account_id), asked=asked, tried=tried, most=TRIES)
         raise TownUnavailable(f"other requests landed first {TRIES} times")
 
-    def _read(self, account_id: int) -> tuple[rows.TownRow, Read]:
+    def _read(self, account_id: int, row: rows.TownRow | None = None) -> tuple[rows.TownRow, Read]:
+        """`row`: read already, so this only decodes it."""
         with phase("load", account_id) as told:
-            with unit.read(self._engine) as conn:
-                row = rows.town(conn, account_id)
+            if row is None:
+                with unit.read(self._engine) as conn:
+                    row = rows.town(conn, account_id)
             if row is None:
                 raise NoTown(f"account {who(account_id)} has no town")
             told |= {"rev": row.rev, "chars": len(row.state)}
