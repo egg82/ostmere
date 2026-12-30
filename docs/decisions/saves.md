@@ -36,7 +36,10 @@ needs no saving, since loading advances a save to now, so there is no autosave t
 
 The app runs at two sites against one writable Postgres; a failover turns the old primary read-only or drops its
 connections, and loses at most a few seconds of acked writes (a lost decision answers 409 `stale`). The pool's check
-refuses a read-only connection (`db/writable.py`), so one never starts a request. A failover error that escapes a
+refuses a read-only connection (`db/writable.py`). Asking the server is a round trip, so a connection that passed is lent
+again for 30 s without it, unless its socket shows that the server has ended it or a request has met a failover since. In
+those 30 s a member that turned read-only can be lent once: it refuses the write, nothing was stored, and the replay asks
+every connection again. A failover error that escapes a
 handler (`db/failover.py`) is replayed once at the route class (`api/replay.py`) unless a write of that run reached
 COMMIT, because a lost COMMIT cannot be told from a taken one; then, or when the replay meets one too, the answer is 503
 `save_unavailable` with Retry-After. A checkout waits at most the pool's budget and is not replayed.
@@ -48,8 +51,8 @@ about 6 s (`tcp_user_timeout`, with keepalives for an idle connection; `TCP_SETT
 URL sets its own) and is classified a failover, where the kernel would retry for some fifteen minutes; they detect a lost
 peer and bound no statement, so a long healthy query completes. `podman pause` does not prove this (the host kernel still
 acknowledges); `app/tools/silent_vanish.sh` drops the packets inside the server's network namespace, locally only.
-A request runs on one pool checkout (`db/unit.py`, opened by the route class), since each checkout pays the read-only
-check and a BEGIN and a round trip from the second site is ~11 ms. A block that writes still commits where it ends, so
+A request runs on one pool checkout (`db/unit.py`, opened by the route class), since a checkout can cost the read-only
+check and a round trip from the second site is ~11 ms. A block that writes still commits where it ends, so
 what a replay can tell about a COMMIT is unchanged. A block of plain reads (the session lookup, `/api/me`) runs in
 autocommit and sends no BEGIN or COMMIT: under READ COMMITTED each statement takes its own snapshot, so a transaction
 gives plain reads nothing. Each route's round trips are held in `app/tests/db/test_route_trips.py`, a count that may

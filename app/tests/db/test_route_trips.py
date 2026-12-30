@@ -1,7 +1,8 @@
 """Round trips of each route a returning player's page calls, pinned. From the second site each trip is ~11 ms
-(docs/decisions/saves.md), so a route's trips are its latency; the pool's read-only check, a BEGIN and a COMMIT are
-trips as much as a statement. Counted where psycopg sends, through the real app: each command (BEGIN, COMMIT) and
-each statement, not the one-off prepare a repeated statement earns."""
+(docs/decisions/saves.md), so a route's trips are its latency; a BEGIN and a COMMIT are trips as much as a statement. The
+pool's read-only check is one more on a connection that wasn't asked within PROVED_S (db/writable.py), which none here
+is. Counted where psycopg sends, through the real app: each command (BEGIN, COMMIT) and each statement, not the one-off
+prepare a repeated statement earns."""
 from collections.abc import Callable, Generator
 from typing import Any
 
@@ -21,27 +22,27 @@ SENDS = (
 )
 
 HELD = {
-    "begin, signed in": 13,
-    "me": 3,
-    "view": 3,
-    "open": 6,
-    "advance": 6,
-    "forecast": 3,
-    "decide": 7,
-    "games": 3,
-    "devices": 3,
-    "advance, renewing the session": 10,
-    "begin, no account": 23,
-    "keep a return": 6,
+    "begin, signed in": 12,
+    "me": 2,
+    "view": 2,
+    "open": 5,
+    "advance": 5,
+    "forecast": 2,
+    "decide": 6,
+    "games": 2,
+    "devices": 2,
+    "advance, renewing the session": 9,
+    "begin, no account": 22,
+    "keep a return": 5,
 }
 """Each route's trips, held as the structural gates' ledgers are (docs/engineering.md, "Structural gates"): a route over
 its count fails, and one under it fails until the count is lowered. Never raised."""
 
 TOWN_HELD = {
-    "open": 7,
-    "act": 8,
-    "act, with lines for the record": 9,
-    "look": 7,
+    "open": 5,
+    "act": 6,
+    "act, with lines for the record": 7,
+    "look": 5,
 }
 """The new game's three routes that write, held the same way."""
 
@@ -63,12 +64,12 @@ def trips(monkeypatch: pytest.MonkeyPatch) -> Generator[list[int]]:
 
 
 def test_a_transaction_outside_a_request_is_counted(game: GameClient, trips: list[int]):
-    """The control: the pool's check, BEGIN, the statement and COMMIT are four trips."""
+    """The control: BEGIN, the statement and COMMIT are three trips."""
     engine = engine_of(game)
     before = len(trips)
     with engine.begin() as conn:
         conn.execute(text("SELECT 1"))
-    assert len(trips) - before == 4
+    assert len(trips) - before == 3
 
 
 def test_each_route_takes_its_round_trips(game: GameClient, trips: list[int]):

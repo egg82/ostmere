@@ -1,8 +1,8 @@
 """A request that meets a failover runs again, once, when that cannot apply it twice (db/failover.py); otherwise, or when
 the second run meets one too, it is answered 503 save_unavailable with Retry-After and changes nothing the client can
-rely on. The second run takes a new checkout (db/unit.py), and the connection that failed is not lent again: the pool's
-check (db/writable.py) refuses a read-only one, and a dropped one never goes back. The request body is read once and
-kept, so a second run sees what the first did."""
+rely on. The second run takes a new checkout (db/unit.py), and the connection that failed is not lent again: the
+failure has the pool's check (db/writable.py) ask every connection anew, which refuses a read-only one, and a dropped one
+never goes back. The request body is read once and kept, so a second run sees what the first did."""
 import logging
 import time
 from collections.abc import Callable, Coroutine
