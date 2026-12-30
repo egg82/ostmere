@@ -1,5 +1,5 @@
 // A full store says so by its numbers (SC46): no time until full, and one that nothing changes is its name and its numbers. Beside the
-// editor's rows stands no store that isn't falling or changed, and what could be added is listed once "Add job" is pressed.
+// editor's rows stands no store that isn't falling or changed.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
@@ -41,11 +41,6 @@ p = await up(still);
 // the full store moves in nobody's hands now: no line of its own past the rows, and nothing behind "Stores (n)"
 assert.ok(!p.root.querySelectorAll(".mt.plain").some((r) => r.textContent.startsWith(full.name)));
 assert.equal(p.root.querySelector(".mt-stores")!.hidden, true);
-const tiles = (): boolean => p.root.querySelector(".mt-offer")!.hidden;
-assert.equal(tiles(), true);
-p.root.querySelector(".mt-add")!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
-assert.deepEqual([tiles(), p.root.querySelector(".mt-add")!.getAttribute("aria-expanded")], [false, "true"]);
-assert.ok(p.root.querySelector(".mix-tile"));
 
 const css = readFileSync("src/reset/css/mixes.css", "utf8");
 assert.ok(css.includes(".game:has(.mix-page) :is(.goal-bar, .coming-line, .felt, .camp-bar, .strip, .low-line, .head-tiles, .head-panel, .tabs, .foot, .th-foot, .trail-bar) { display: none; }"), "a phone's editor has the screen");

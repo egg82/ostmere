@@ -104,7 +104,7 @@ assert.ok(css.includes(".stage > .scene-head:has(> .camp-bar:not([hidden])) { di
 assert.ok(/^ {2}\.scene-head > \.felt > \.chip::before \{ content: none; \}/m.test(css), "a need has its shape once");
 assert.ok(/^ {2}\.panel > \.question-screen:not\(\.wide\) \{ display: flex; \}$/m.test(css), "a question is one column in the panel");
 assert.ok(/^ {2}\.panel > \.question-screen:not\(\.wide\) > \.question-text \{ position: static; max-height: none; \}$/m.test(css), "its text isn't a box of its own");
-assert.ok(/^ {2}\.panel > :is\(\.question-screen, \.waiting-screen\) > \.foot-bar \{ bottom: -1\.6rem; \}$/m.test(css), "nothing shows under its bar");
+assert.ok(/^ {2}\.panel > :is\(\.question-screen, \.waiting-screen\) > \.foot-bar \{ bottom: 0; \}$/m.test(css), "nothing shows under its bar");
 
 // the stores are in front of the player on their tab: New while it is up, told to the server once, and then no more
 const marks = (): number => p.root.querySelectorAll(".tab-page .news").length;

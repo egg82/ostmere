@@ -2252,7 +2252,7 @@ export interface components {
          * @description The sound of one kind of press (SC87).
          */
         Press: {
-            /** @description `press`, `refused`, `done` or `skill:<skill>` (presses.jsonl's `on`). */
+            /** @description `press`, `refused` or `skill:<skill>` (presses.jsonl's `on`). */
             press: components["schemas"]["Id"];
             /**
              * Recordings

@@ -79,7 +79,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   At most four beds play at once: one with `fire_of` keeps its place while its fire burns, and the latest stretch's first take the rest, those of one stretch in the order of its file. One piece of music plays at a time, that of the latest stretch whose `when` holds,
   and one with several in `asset` has them for different times: each is played once to its end, with a long gap after it (SC62). On any other sound several are parts of one sound. `at` is the page a sound belongs to, if it is heard only there.
 - `hour` on a sound is `day` or `night`, as the picture has it (SC58), and the sound plays only then. Its `when` has to hold as well. Without it, it plays at both.
-- `presses.jsonl` has the sounds of the page's own buttons (SC87). `on` is `press`, `refused`, `done` or `skill:<skill>`, each once, and the skill is one that a card has. A card names no sound: its `skill` says which, and a job of any other skill, or of `none`, has the one of `press`. `piece`, `asset` and `sound` are as on a sound in `screen.jsonl`.
+- `presses.jsonl` has the sounds of the page's own buttons (SC87). `on` is `press`, `refused` or `skill:<skill>`, each once, and the skill is one that a card has. A card names no sound: its `skill` says which, and a job of any other skill, or of `none`, has the one of `press`. `piece`, `asset` and `sound` are as on a sound in `screen.jsonl`.
 
 ## The opening's own files and fields
 
