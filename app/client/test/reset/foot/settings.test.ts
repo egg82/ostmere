@@ -50,7 +50,7 @@ globalThis.fetch = ((url: string, init?: { method?: string; body?: string }) => 
   if (FIVE.some((kind) => kind in body! && !knows.includes(kind))) return Promise.resolve(reply(422, { code: "invalid_decision" }));
   const told = (): Response => reply(200, Object.fromEntries(Object.entries(stored!).filter(([k]) => knows.includes(k) || !(k in OFF))));
   if (!("send_from_hour" in body!)) return Promise.resolve(stored ? told() : reply(404, { code: "not_found" }));
-  const { after_hours, send_from_hour, send_until_hour, ...rest } = body as unknown as Kinds;
+  const { after_hours, send_from_hour, send_until_hour, ...rest } = JSON.parse(init!.body!) as Kinds;
   const kinds = Object.fromEntries(FIVE.filter((kind) => typeof rest[kind] === "boolean").map((kind) => [kind, rest[kind]]));
   stored = { ...OFF, ...stored, after_hours, send_from_hour, send_until_hour, ...kinds };
   return Promise.resolve(told());
