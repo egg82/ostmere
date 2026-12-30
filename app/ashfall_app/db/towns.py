@@ -4,11 +4,12 @@ from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from sqlalchemy import ARRAY, CTE, Connection, Integer, Text, func, literal, select, true, update
+from sqlalchemy import ARRAY, CTE, Connection, Integer, Text, and_, exists, func, literal, or_, select, true, update
 from sqlalchemy.dialects.postgresql import insert
 
 from . import reminders, tries
-from .tables import town_said, towns
+from .stored import town_news
+from .tables import reminder_devices, town_said, towns
 
 
 @dataclass(frozen=True)
@@ -35,10 +36,11 @@ def town(conn: Connection, account_id: int) -> TownRow | None:
 
 
 def behind(conn: Connection, now: datetime, behind_s: int, quiet: timedelta) -> list[tuple[int, int]]:
-    """The accounts whose towns are over `behind_s` game seconds behind their clocks and that no request has written within `quiet`,
-    each with how far behind it is, the furthest first."""
+    """The accounts whose towns are over `behind_s` game seconds behind their clocks, or behind at all where a device takes a notice of
+    what comes about, and that no request has written within `quiet`, each with how far behind it is, the furthest first."""
     late = func.extract("epoch", literal(now) - towns.c.started_at) - towns.c.game_time
-    found = conn.execute(select(towns.c.account_id, late.label("late")).where(late > behind_s, towns.c.written_at < now - quiet)
+    notices = exists().where(reminder_devices.c.account_id == towns.c.account_id, town_news.ANY_ON)
+    found = conn.execute(select(towns.c.account_id, late.label("late")).where(or_(late > behind_s, and_(late > 0, notices)), towns.c.written_at < now - quiet)
                          .order_by(late.desc(), towns.c.account_id))
     return [(int(r.account_id), int(r.late)) for r in found]
 
@@ -73,8 +75,9 @@ class Landed:
 def land(conn: Connection, account_id: int, rev: int, new: Written, now: datetime, *, quiet: bool = False, visited: bool = False,
          lines: Sequence[tuple[int, str]] = (), asked: tries.Asked | None = None) -> Landed:
     """A request's whole write, as one statement: the town over the row that was read as `rev`, and if that is stored, what goes with
-    it. `lines`: each added to its day's page, after what is there. `visited`: the stamp of reminders.visit. `asked`: a try that must
-    have room, or nothing is stored. `quiet`: time alone has moved, and `rev` stays, as in `play_on`.
+    it. `lines`: each added to its day's page, after what is there. `visited`: the stamp of reminders.visit, and the town's news
+    is cleared; without it the news is carried over. `asked`: a try that must have room, or nothing is stored. `quiet`: time alone has
+    moved, and `rev` stays, as in `play_on`.
 
     The tries are counted in the statement's snapshot with no lock held first, and still none is missed: whatever adds one for this
     town moves its `rev` in the same statement, so one that lands in between makes this one lose."""
@@ -86,8 +89,8 @@ def land(conn: Connection, account_id: int, rev: int, new: Written, now: datetim
     moved = q.returning(towns.c.account_id).cte("moved")
     stored = select(moved).exists()
     along = [_said(moved, lines)] if lines else []
-    if visited:
-        along.append(reminders.visit(account_id, now, stored))
+    along += ([reminders.visit(account_id, now, stored), town_news.cleared(account_id, stored)] if visited
+              else [town_news.carried(account_id, now, stored)])
     if counted is None:
         return Landed(bool(conn.execute(select(stored).add_cte(*along)).scalar_one()))
     assert asked is not None

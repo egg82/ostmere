@@ -28,8 +28,8 @@ class DeviceRecord:
 
 @dataclass(frozen=True)
 class NewDevice:
-    """after_hours None: the absence reminder off, so `hands_free` or `story` must be on. The send hours are the device's window for
-    both kinds. `hands_free` or `story` None: as the device has it, off for a new one."""
+    """after_hours None: the absence reminder off, so one of the five kinds must be on. The send hours are the device's window for
+    all of them. A kind None: as the device has it, off for a new one."""
 
     account_id: int
     endpoint: str
@@ -41,6 +41,9 @@ class NewDevice:
     send_until_hour: int
     hands_free: bool | None = False
     story: bool | None = False
+    trip: bool | None = None
+    project: bool | None = None
+    needs: bool | None = None
 
 
 def insert_device(conn: Connection, now: datetime, new: NewDevice) -> int:
@@ -48,30 +51,37 @@ def insert_device(conn: Connection, now: datetime, new: NewDevice) -> int:
     return int(conn.execute(insert(rd).values(
         account_id=new.account_id, endpoint=new.endpoint, p256dh=new.p256dh, auth=new.auth,
         after_hours=new.after_hours, tz=new.tz, send_from_hour=new.send_from_hour, send_until_hour=new.send_until_hour,
-        hands_free=bool(new.hands_free), story=bool(new.story), visited_at=now, created_at=now).returning(rd.c.id)).scalar_one())
+        hands_free=bool(new.hands_free), story=bool(new.story), trip=bool(new.trip), project=bool(new.project),
+        needs=bool(new.needs), visited_at=now, created_at=now).returning(rd.c.id)).scalar_one())
 
 
 @dataclass(frozen=True)
 class Pick:
-    """What the player asks of a device, in Choice's terms. `hands_free` or `story` None: that kind stays as the device has it."""
+    """What the player asks of a device, in Choice's terms. A kind None: it stays as the device has it."""
 
     after_hours: int | None
     send_from_hour: int
     send_until_hour: int
     hands_free: bool | None
     story: bool | None
+    trip: bool | None = None
+    project: bool | None = None
+    needs: bool | None = None
 
 
 @dataclass(frozen=True)
 class Choice:
-    """What a device has on: the absence in hours (None: that reminder off), the hands-free notice, the
-    story notice, and the hours any notification may arrive in. A row always has one kind on."""
+    """What a device has on: the absence in hours (None: that reminder off), the five kinds of
+    notice (db/stored/town_news.py), and the hours any notification may arrive in. A row always has one kind on."""
 
     after_hours: int | None
     send_from_hour: int
     send_until_hour: int
     hands_free: bool
     story: bool
+    trip: bool
+    project: bool
+    needs: bool
 
 
 VISIT_EVERY = timedelta(minutes=10)
@@ -85,11 +95,11 @@ def visit(account_id: int, now: datetime, only: ColumnElement[bool] = true()) ->
                             ).values(visited_at=now).returning(rd.c.id).cte("visited")
 
 
-_CHOICE = (rd.c.after_hours, rd.c.send_from_hour, rd.c.send_until_hour, rd.c.hands_free, rd.c.story)
+_CHOICE = (rd.c.after_hours, rd.c.send_from_hour, rd.c.send_until_hour, rd.c.hands_free, rd.c.story, rd.c.trip, rd.c.project, rd.c.needs)
 
 
 def _choice(row: Row[Any]) -> Choice:
-    return Choice(row.after_hours, row.send_from_hour, row.send_until_hour, row.hands_free, row.story)
+    return Choice(row.after_hours, row.send_from_hour, row.send_until_hour, row.hands_free, row.story, row.trip, row.project, row.needs)
 
 
 def keep_device(conn: Connection, now: datetime, new: NewDevice) -> Choice:
@@ -98,7 +108,7 @@ def keep_device(conn: Connection, now: datetime, new: NewDevice) -> Choice:
     values: dict[str, object] = dict(account_id=new.account_id, p256dh=new.p256dh, auth=new.auth, tz=new.tz,
                                      after_hours=new.after_hours, send_from_hour=new.send_from_hour,
                                      send_until_hour=new.send_until_hour, visited_at=now)
-    kinds = dict(hands_free=new.hands_free, story=new.story)
+    kinds = dict(hands_free=new.hands_free, story=new.story, trip=new.trip, project=new.project, needs=new.needs)
     q = pg_insert(rd).values(endpoint=new.endpoint, created_at=now, **values, **{k: bool(on) for k, on in kinds.items()}
                              ).on_conflict_do_update(index_elements=[rd.c.endpoint],
                                                      set_=values | {k: on for k, on in kinds.items() if on is not None})
