@@ -79,7 +79,7 @@
 {"id": "roofs.1", "in": "roofs", "seq": 1, "who": "telling", "when": "always", "text": "It's late, and Nest has been round every roof in town with a lamp. Richard is holding the ladder for her at the wood store.", "from": "new"}
 {"id": "roofs.2", "in": "roofs", "seq": 2, "who": "nest", "when": "always", "text": "The thatch on the wood store is lifting at the ends. Ours at home did that for two days, and then the wind came.", "from": "path"}
 {"id": "roofs.3", "in": "roofs", "seq": 3, "who": "baldwin", "when": "always", "text": "It did it before the last Drift too, on the road. There was a barn, the day Davy joined us.", "from": "new"}
-{"id": "roofs.4", "in": "roofs", "seq": 4, "who": "nest", "when": "always", "text": "You've got three days at most. Then the ash comes down on every roof here, and you won't see much to hunt.", "from": "new"}
+{"id": "roofs.4", "in": "roofs", "seq": 4, "who": "nest", "when": "always", "text": "You've got three days at most. Then the ash comes down on every roof here, and nobody will see far enough to hunt.", "from": "new"}
 {"id": "roofs.5", "in": "roofs", "seq": 5, "who": "richard", "when": "always", "text": "Which of them comes down first?", "from": "new"}
 {"id": "roofs.6", "in": "roofs", "seq": 6, "who": "nest", "when": "always", "text": "The hall. The pole along the top is too thin for what it's holding up. The wood store after that. I'm sleeping outside.", "from": "new"}
 {"id": "caps.1", "in": "caps", "seq": 1, "who": "telling", "when": "always", "text": "Lettice has been out to the edge of the trunks. She tips her apron out on the table. There's a heap of pale caps, and something white with holes all through it, like a basket.", "from": "new"}
@@ -115,7 +115,7 @@
 {"id": "first_fire.6", "in": "first_fire", "seq": 6, "who": "davy", "when": "always", "text": "Are we the second fire?", "from": "new"}
 {"id": "first_fire.7", "in": "first_fire", "seq": 7, "who": "edward", "when": "always", "text": "You're by the door. Would you shut it?", "from": "new"}
 {"id": "barley_ask.1", "in": "barley_ask", "seq": 1, "who": "telling", "when": "always", "text": "Mary and Lucy are standing on either side of a sack in the larder. Richard is counting bowls on the shelf.", "from": "new"}
-{"id": "barley_ask.2", "in": "barley_ask", "seq": 2, "who": "richard", "when": "always", "text": "If we eat {a} meals a day, and we make {b}, how long does the rest last?", "from": "new", "fills": {"a": {"from": "meals eaten a day", "example": "a hundred and forty"}, "b": {"from": "meals made a day", "example": "a hundred and thirty", "zero": "none"}}}
+{"id": "barley_ask.2", "in": "barley_ask", "seq": 2, "who": "richard", "when": "always", "text": "We eat {a} meals a day, and we make {b}. How long will it stay like that?", "from": "new", "fills": {"a": {"from": "meals eaten a day", "example": "a hundred and forty"}, "b": {"from": "meals made a day", "example": "a hundred and thirty", "zero": "none"}}}
 {"id": "barley_ask.3", "in": "barley_ask", "seq": 3, "who": "lucy", "when": "always", "text": "There's a sack of food on this floor, and I've got people to feed tonight.", "from": "new"}
 {"id": "barley_ask.4", "in": "barley_ask", "seq": 4, "who": "mary", "when": "always", "text": "That's barley seed, and there's warm ground waiting for it. Lucy says it's supper. Would you settle it between us, before the pot runs short?", "from": "path"}
 {"id": "card_barley", "in": "card:o_barley", "seq": 1, "who": "telling", "when": "always", "text": "What should Mary do with the barley seed?", "from": "new"}
@@ -248,7 +248,7 @@
 {"id": "chat_meat.1", "in": "chatter", "seq": 903, "who": "ivo", "when": "o_meat_burn=keep & walked_meat=hanging", "text": "Why has that meat got a rag on it?", "from": "new", "silent": true}
 {"id": "chat_meat.2", "in": "chatter", "seq": 904, "who": "oliver", "when": "o_meat_burn=burn & days:o_meat_burn>=1", "text": "That far rack's empty now. I could put a tub under it for the drips, if you're hanging deer.", "from": "new", "silent": true}
 {"id": "chat_post.1", "in": "chatter", "seq": 905, "who": "lucy", "when": "o_walkers=post & baldwin_is=post", "text": "There's a pack of food by the gate for the post. It goes out on the back of whoever goes next.", "from": "new", "silent": true}
-{"id": "card_build", "in": "card:o_build", "seq": 1, "who": "richard", "when": "always", "text": "Which of these roof props would you take out, if you wanted the roof on the floor?", "from": "path"}
+{"id": "card_build", "in": "card:o_build", "seq": 1, "who": "richard", "when": "always", "text": "Somebody besides me ought to know which of these props the roof is standing on. Who has an evening to spare?", "from": "path"}
 {"id": "card_build_told", "in": "card:o_build", "seq": 2, "who": "telling", "when": "always", "text": "Somebody should spend an evening learning how a roof stands up: you, or Richard. Either way the roofs take one person fewer to look after, all through the next Drift.", "from": "new"}
 {"id": "btn_build_me", "in": "card:o_build=me", "seq": 1, "who": "telling", "when": "always", "text": "I'll learn it", "from": "new"}
 {"id": "card_build_me", "in": "card:o_build=me", "seq": 2, "who": "telling", "when": "always", "text": "It's your own evening that goes, and you'll know it yourself.", "from": "new"}

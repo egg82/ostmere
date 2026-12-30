@@ -178,12 +178,12 @@
 {"id": "card_warm_ground.2", "in": "card:warm_ground", "seq": 2, "who": "telling", "when": "mary_digs=stream", "text": "New beds by the warm stream, from Mary's seed. The beds give food from the {d} day.", "from": "new", "fills": {"d": {"from": "r_warm_meals", "example": "fourth"}}}
 {"id": "card_warm_ground.2.2", "in": "card:warm_ground", "seq": 2, "who": "telling", "when": "always", "text": "New beds round the warm stone, from Mary's seed. The beds give food from the {d} day.", "from": "new", "fills": {"d": {"from": "r_warm_meals", "example": "fourth"}}}
 {"id": "warm_ground_1", "in": "warm_ground@1", "seq": 1, "who": "telling", "when": "always", "text": "{n} new beds are dug, and the first of Mary's barley goes in.", "from": "new", "fills": {"n": {"from": "warm_ground pays", "example": "two"}}}
-{"id": "warm_ground_2", "in": "warm_ground@2", "seq": 1, "who": "telling", "when": "bag_way=sow", "text": "All three bags of Mary's barley are in the ground.", "from": "new"}
-{"id": "warm_ground_2.2", "in": "warm_ground@2", "seq": 1, "who": "telling", "when": "always", "text": "Both of Mary's last bags of barley are in the ground.", "from": "new"}
+{"id": "warm_ground_2", "in": "warm_ground@2", "seq": 1, "who": "telling", "when": "bag_way=sow", "text": "Three bags of Mary's barley are in the ground.", "from": "new"}
+{"id": "warm_ground_2.2", "in": "warm_ground@2", "seq": 1, "who": "telling", "when": "always", "text": "Two bags of Mary's barley are in the ground.", "from": "new"}
 {"id": "sown.1", "in": "sown", "seq": 1, "who": "telling", "when": "mary_digs=stream", "text": "The new beds are on the bank of the warm stream, where the fog is thickest. The soil is warm when you put your hand in it.", "from": "new"}
 {"id": "sown.1.2", "in": "sown", "seq": 1, "who": "telling", "when": "always", "text": "The new beds go round the warm stone in a ring. The soil nearest to it is warm when you put your hand in.", "from": "new"}
 {"id": "sown.2", "in": "sown", "seq": 2, "who": "mary", "when": "bag_way=sow", "text": "That's the bag you told me to tie up. Hold it open for me, I've not got a hand free.", "from": "new"}
-{"id": "sown.2.2", "in": "sown", "seq": 2, "who": "mary", "when": "always", "text": "This is all the seed there is now. The other bag was bread. It was good bread.", "from": "new"}
+{"id": "sown.2.2", "in": "sown", "seq": 2, "who": "mary", "when": "always", "text": "This is all I'm putting in for now. The other bag was bread. It was good bread.", "from": "new"}
 {"id": "sown.3", "in": "sown", "seq": 3, "who": "alice", "when": "always", "text": "How deep do you want them, Mary? To the first knuckle?", "from": "new"}
 {"id": "sown.4", "in": "sown", "seq": 4, "who": "mary", "when": "always", "text": "The second. And a hand apart.", "from": "new"}
 {"id": "I5.1", "in": "I5", "seq": 1, "who": "telling", "when": "o_sun=lamp & door_lamp=lit & !no_fat", "text": "Two people have come in out of the fog. They saw the lamp in the hall door. The man is holding a long bundle wrapped in cloth, and he won't put it down or say what's in it.", "from": "new"}
@@ -225,7 +225,7 @@
 {"id": "fiddle_after.2.4", "in": "fiddle_after", "seq": 2, "who": "edith", "when": "always", "text": "Cut it along, not across, and leave a finger's width between. Come here, I'll show you.", "from": "new"}
 {"id": "fiddle_after.3", "in": "fiddle_after", "seq": 3, "who": "walter", "when": "always", "text": "Is there a dry place I could leave this? Not near the fire. Somewhere it won't be knocked.", "from": "new"}
 {"id": "fiddle_after.4", "in": "fiddle_after", "seq": 4, "who": "mary", "when": "always", "text": "There's a hook in the beam over my shelf. Nobody goes there but me. Would you like to hang it up yourself?", "from": "new"}
-{"id": "card_lesson", "in": "card:o_lesson", "seq": 1, "who": "telling", "when": "always", "text": "Cooking can go past its old top now. Who should learn it?", "from": "new"}
+{"id": "card_lesson", "in": "card:o_lesson", "seq": 1, "who": "telling", "when": "always", "text": "There's more to learn about cooking now. Who should learn it?", "from": "new"}
 {"id": "card_lesson_told", "in": "card:o_lesson", "seq": 2, "who": "telling", "when": "always", "text": "There's one lesson, and it can't be moved to somebody else afterwards.", "from": "new"}
 {"id": "card_lesson_holds", "in": "card:o_lesson", "seq": 3, "who": "telling", "when": "always", "text": "There's no hurry. Nothing else waits for it.", "from": "new"}
 {"id": "btn_lesson_self", "in": "card:o_lesson=self", "seq": 1, "who": "telling", "when": "always", "text": "Learn it yourself", "from": "new"}
