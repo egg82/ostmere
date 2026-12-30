@@ -42,7 +42,9 @@ assert.deepEqual(told(), [{ setting: "music", value: 40, piece: "one" }]);
 drag(1, 50, 100);
 assert.deepEqual(told(), []);
 drag(1, 0);
-assert.deepEqual(told(), [{ setting: "others", value: 0, piece: "one" }]);
+assert.deepEqual(told(), [{ setting: "ambience", value: 0, piece: "one" }]);
+drag(2, 70);
+assert.deepEqual(told(), [{ setting: "buttons", value: 70, piece: "one" }]);
 
 units("plays")[1]!.click();
 assert.deepEqual(told(), []);

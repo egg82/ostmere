@@ -2858,8 +2858,12 @@
     "text": "Music"
    },
    {
-    "word": "level_others",
-    "text": "Other sounds"
+    "word": "level_ambience",
+    "text": "Ambience"
+   },
+   {
+    "word": "level_buttons",
+    "text": "Buttons"
    },
    {
     "word": "level_now",

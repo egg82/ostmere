@@ -41,7 +41,12 @@ export function pageSound(held: Held): void {
   // a level of the settings (foot/more/sound.ts): what sounds moves with it, and once let go it is heard
   const level = (event: Event) => (event.target as HTMLElement).dataset?.["level"] as LevelKind | undefined;
   document.addEventListener("input", (event) => { if (level(event)) speaker.levels(); });
-  document.addEventListener("change", (event) => { const kind = level(event); if (kind) playing.sample(kind); });
+  document.addEventListener("change", (event) => {
+    const kind = level(event);
+    // the buttons' sample is the click, whatever else is playing
+    if (kind === "buttons") pressed.play("press");
+    else if (kind) playing.sample(kind);
+  });
   addEventListener("popstate", () => setTimeout(() => moved()));
   held.onChange((sent) => {
     if (sent.kind !== "view") return;

@@ -46,11 +46,11 @@ import { bed, device, MIN, SEC, sound, tunes } from "./device";
   assert.deepEqual(d.ramps.slice(2), ["one in 300 @5", "one out 1000 @12"]);
 }
 
-// Other sounds: two seconds of a small fire, in over 0.2 s and out over 0.5 s, and no bed: it takes no place and ends none
+// Ambience: two seconds of a small fire, in over 0.2 s and out over 0.5 s, and no bed: it takes no place and ends none
 {
   const d = device();
   const page = await d.visit([tunes]);
-  await page.sample("others");
+  await page.sample("ambience");
   assert.deepEqual(d.ramps, ["small_fire in 200 @0"]);
   await page.pass(3 * SEC);
   assert.deepEqual(d.ramps, ["small_fire in 200 @0", "small_fire out 500 @1.5"]);
@@ -60,9 +60,9 @@ import { bed, device, MIN, SEC, sound, tunes } from "./device";
 {
   const d = device();
   const page = await d.visit([tunes]);
-  await page.sample("others");
+  await page.sample("ambience");
   await page.pass(SEC);
-  await page.sample("others");
+  await page.sample("ambience");
   await page.pass(3 * SEC);
   assert.deepEqual(d.ramps, ["small_fire in 200 @0", "small_fire out 500 @1", "small_fire in 200 @1", "small_fire out 500 @2.5"]);
 }
@@ -71,13 +71,13 @@ import { bed, device, MIN, SEC, sound, tunes } from "./device";
   const d = device();
   const page = await d.visit([tunes]);
   d.sounding = true;
-  await page.sample("others");
+  await page.sample("ambience");
   assert.deepEqual(d.ramps, []);
 }
 {
   const d = device();
   const page = await d.visit([bed]);
-  await page.sample("others");
+  await page.sample("ambience");
   assert.deepEqual(d.ramps, []);
 }
 
@@ -87,7 +87,7 @@ import { bed, device, MIN, SEC, sound, tunes } from "./device";
   const page = await d.visit([tunes]);
   await page.mute(true);
   await page.sample("music");
-  await page.sample("others");
+  await page.sample("ambience");
   await page.mute(false);
   d.picked.music = 0;
   await page.sample("music");

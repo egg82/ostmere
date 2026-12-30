@@ -89,7 +89,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
     const page = {
       state,
       async draw(next = state.sounds) { state.sounds = next; playing.draw(next); await flush(); },
-      async sample(kind: "music" | "others") { playing.sample(kind); await flush(); },
+      async sample(kind: "music" | "ambience") { playing.sample(kind); await flush(); },
       async open(next: Sound[], lines: string[]) { await page.draw(next); playing.open(next, lines); await flush(); },
       show(lines: string[]) { playing.show(lines); },
       async tap() { playing.changed(true); await flush(); },

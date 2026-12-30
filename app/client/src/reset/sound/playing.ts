@@ -123,12 +123,12 @@ export class Playing {
     this.step(tap);
   }
 
-  /** A level was let go: something of its kind to hear it by, where nothing is playing. */
-  sample(kind: LevelKind): void {
+  /** A level was let go: something of its kind to hear it by, where nothing is playing. The buttons' is a press (sound.ts). */
+  sample(kind: Exclude<LevelKind, "buttons">): void {
     if (!this.sounds || !this.audible() || this.deps.scene() || this.deps.choices()[kind] === 0 || (kind === "music" && this.placed.claims())) return;
     const { looping, music } = pick(this.sounds, this.deps.place());
     if (looping.some((s) => s.plays === "silence")) return;
-    if (kind === "others") void this.samples.fire();
+    if (kind === "ambience") void this.samples.fire();
     else if (!this.song && music) void this.samples.piece(inOrder(music.recordings, this.music.kept.heard));
   }
 

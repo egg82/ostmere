@@ -232,7 +232,8 @@
 {"id": "by_type", "kind": "button", "text": "Plain", "where": "the settings, Reading: beside Your journal", "serves": "SC79", "from": "new"}
 {"id": "motion", "kind": "state", "text": "Motion", "where": "the settings, Reading: On or Off", "serves": "SC68", "from": "new"}
 {"id": "level_music", "kind": "state", "text": "Music", "where": "the settings, Sound: a level", "serves": "SC65", "from": "new"}
-{"id": "level_others", "kind": "state", "text": "Other sounds", "where": "the settings, Sound: a level", "serves": "SC65", "from": "new"}
+{"id": "level_ambience", "kind": "state", "text": "Ambience", "where": "the settings, Sound: a level", "serves": "SC65", "from": "new"}
+{"id": "level_buttons", "kind": "state", "text": "Buttons", "where": "the settings, Sound: a level", "serves": "SC65", "from": "new"}
 {"id": "level_now", "kind": "state", "text": "{n}%", "where": "the settings, Sound: beside a level, and read out with it; at 0 it is Off", "serves": "SC65", "from": "new"}
 {"id": "music_plays", "kind": "state", "text": "Music plays", "where": "the settings, Sound: over Seldom, Sometimes and Often", "serves": "SC62", "from": "new"}
 {"id": "music_seldom", "kind": "button", "text": "Seldom", "where": "the settings, Sound: how often music plays", "serves": "SC62", "from": "new"}

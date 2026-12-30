@@ -26,7 +26,7 @@ export interface Speaker {
   under(scene: boolean): void;
   /** Plays to its end, then `ended`; `stop` fades it over `ms`, and it comes in over `inMs`, each else the grade's own
    * time. Null: it could not begin. `as`: a "shot", which every one-shot of the view's is, plays the same way, at the
-   * other sounds' level. Hidden or muted, either waits where it is (audio/piece.ts). */
+   * ambience's level. Hidden or muted, either waits where it is (audio/piece.ts). */
   music(recording: string, ended: () => void, inMs?: number, as?: "music" | "shot"): { stop(ms?: number): void; level(to: number, ms: number): void } | null;
   /** Everything playing drops out for a breath and comes back. Muted, or with nothing playing: nothing. */
   breathe(): void;

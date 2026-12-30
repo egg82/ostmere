@@ -42,7 +42,7 @@ export function loading(deps: LoadingDeps, opened: Promise<ContextLike>, held: B
 
   async function make(kind: Kind, recording: string): Promise<boolean> {
     const c = await opened;
-    const level = mix.into(c, kind === "music" ? "music" : "others", held.into(c));
+    const level = mix.into(c, kind === "music" ? "music" : kind === "press" ? "buttons" : "ambience", held.into(c));
     const destination = kind === "bed" ? under.into(c, level) : level;
     let ready = false;
     const player = createPlayer({
