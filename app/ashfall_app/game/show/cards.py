@@ -35,7 +35,7 @@ from ...economy.placing.could import could_work
 from ...economy.placing.party_waits import lacking, ordered, waits_home
 from ...economy.settling.notch import steps_of
 from ...economy.settling.spans import reaches
-from ...economy.stages import by_level, goes, mixable, only_read, reached, takes_hands, under_way
+from ...economy.stages import by_level, goes, mixable, only_read, reached, rule_takes, takes_hands, under_way
 from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
@@ -177,7 +177,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         work=bar_shown(town, d.at.table.each, card), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
         unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
         no_room=card.standing is not None and not has_room(town, card), laid_for=laid_for(town, card),
-        mixable=mixable(state, card) and not card.on_tasks, press=press_of(d, card), needs_home=needs_home(town, card),
+        mixable=mixable(state, card) and not card.on_tasks, rule_takes=rule_takes(state, card, d.facts), press=press_of(d, card), needs_home=needs_home(town, card),
         times=times_done(d.save.economy, card, d.facts, (d.catalogue.cards[old] for old in places_taken(d.at.town).get(card.id, ()))), progress=progress(d, card, state, turn),
         gives=tuple(sorted(store for store in d.catalogue.named_stores if gives(card, store, d.facts.holds))),
         makes=_amounts(d, one_round.makes(town, card)), makes_whole=() if card.standing else tuple(s for s, n in _amounts(d, one_round.makes(town, card)) if past_room(town, s, n, card.comes_again)),

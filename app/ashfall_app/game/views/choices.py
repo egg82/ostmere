@@ -152,6 +152,8 @@ class CardView:
     """The started build that gets what it makes while its stores are full."""
     mixable: bool
     """A mix can take it in."""
+    rule_takes: bool
+    """A rule on anybody's day but the player's can name it."""
     press: str | None = None
     """The `on` of presses.jsonl that starting it sounds (SC87). None: the click."""
     fill: Segment | None = None

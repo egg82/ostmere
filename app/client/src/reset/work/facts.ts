@@ -74,13 +74,13 @@ export function wastedText(ctx: ScreenContext, waste: Full): string {
   return ctx.word("wasted", { n, item: nameFor(waste, n) });
 }
 
-/** Everybody whose running mix has the card, by itself or inside another mix. */
+/** Everybody whose running mix has the card, by itself or inside another mix, and everybody but the player whom a rule has on it. */
 export function workersOf(view: View, card: string): Wire["Thing"][] {
   const has = (id: string | null, seen: string[]): boolean => {
     if (id === null || seen.includes(id)) return false;
     return view.mixes.some((m) => m.mix === id && m.parts.some((p) => (p.kind === "card" ? p.card === card : p.kind === "mix" && has(p.mix, [...seen, id]))));
   };
-  return view.days.filter((d) => has(d.running, [])).map((d) => ({ id: d.owner, name: d.name }));
+  return view.days.filter((d, i) => has(d.running, []) || i > 0 && d.rule_on !== null && d.job === card).map((d) => ({ id: d.owner, name: d.name }));
 }
 
 /** The player's hands on this card, once: where they have got to. Null: they aren't on it. */

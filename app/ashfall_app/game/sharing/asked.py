@@ -7,11 +7,10 @@ from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy import orders
 from ...economy.cards import state_of
 from ...economy.hands.people import crews_now, day_key
-from ...economy.loads.lying import by_load
 from ...economy.placing.on_crew import in_town
 from ...economy.limits.asked import rule_fits, until_fits
 from ...economy.placing.town_mixes import all_of
-from ...economy.stages import mixable
+from ...economy.stages import mixable, rule_takes
 from ...economy.state import CardShare, Mix, MixShare, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ...economy.steps import Change
 from ...economy.stores import Town
@@ -116,5 +115,4 @@ def _no_line(town: Town, name: CardId) -> Why | None:
     card = town.plan.catalogue.cards.get(name)
     if card is None:
         return Why.UNKNOWN_CARD
-    line = card.standing is not None and not by_load(card) and mixable(state_of(town.economy, name), card)
-    return None if line and town.facts.holds(card.when) else Why.GONE
+    return None if rule_takes(state_of(town.economy, name), card, town.facts) else Why.GONE

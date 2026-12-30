@@ -640,6 +640,11 @@ export interface components {
              */
             mixable: boolean;
             /**
+             * Rule Takes
+             * @description set_rules takes a rule that names it on any day but the player's, where the row may do it. The player's go by `queue_as`.
+             */
+            rule_takes: boolean;
+            /**
              * Crews Job
              * @description A crew has it: "Add job" offers it only on a row whose `may_add` names it.
              */
