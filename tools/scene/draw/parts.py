@@ -110,16 +110,18 @@ def camp_fire(lit: int) -> Image.Image:
     return out
 
 
-def cleared(rng: random.Random) -> Image.Image:
-    """Grey scraped back to stone: the stone tiles under the ring, cut to an oval with a dithered, ragged edge."""
+def cleared(rng: random.Random, middle: tuple[float, float] = (FIRE[0], FIRE[1] - 4), reach: float = 3.3, down: int = 2) -> Image.Image:
+    """Grey scraped back to stone: the stone tiles under the ring, cut to an oval with a dithered, ragged edge. The oval thins
+    out to nothing `reach` tiles from its `middle`, and the stone goes `down` tiles below the fire."""
     a5 = kit.load("tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png")
     patch = canvas()
     for c in range(-3, 3):
-        for r in range(-3, 2):
+        for r in range(-3, down):
             put(patch, kit.tile(a5, rng.choice([1, 2, 3, 4, 5]), 0), FIRE[0] + c * T, FIRE[1] + r * T)
-    mask = kit.radial(patch.size, (FIRE[0], FIRE[1] - 4), 3.3 * T, 255, 0, squash=0.66)
+    mask = kit.radial(patch.size, middle, reach * T, 255, 0, squash=0.66)
     noise = Image.new("L", patch.size)
-    noise.paste(Image.frombytes("L", FRAME, bytes(rng.randrange(256) for _ in range(FRAME[0] * FRAME[1]))))
+    grain = (FRAME[0], max(FRAME[1], round(FIRE[1] + down * T)))
+    noise.paste(Image.frombytes("L", grain, bytes(rng.randrange(256) for _ in range(grain[0] * grain[1]))))
     edge = ImageChops.add(mask, Image.eval(noise, lambda v: v // 6))       # ragged: noise nudges the cut
     patch.putalpha(Image.eval(edge, lambda v: 255 if v > 120 else 0))
     return kit.grade(kit.calm(patch, 0.6), **CLEARED)

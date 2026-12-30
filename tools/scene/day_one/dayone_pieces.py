@@ -20,7 +20,8 @@ def baked(name: str, img: Image.Image) -> Image.Image:
 
 
 def cleared() -> Image.Image:
-    return baked("cleared", parts.cleared(random.Random(7)))
+    """Even all round the ring of stones, and wide enough that the fireback stands on it too."""
+    return baked("cleared", parts.cleared(random.Random(7), middle=(274, 234), reach=4.4, down=3))
 
 
 def ring() -> Image.Image:
