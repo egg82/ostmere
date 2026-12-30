@@ -12,6 +12,7 @@ from ..changes import unlaid
 from ..loads.laying import laid
 from ..loads.lying import by_load
 from ..settling.finishing import joined_late, rule_due, ruled_card, ruled_round
+from ..settling.once import once
 from ..needs.cures import cures_shown
 from ..stages import counts_taps, started_once, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, TapRule
@@ -34,6 +35,7 @@ def line_held(town: Town, card: Card) -> CardId | None:
     return busy if busy and card.standing and busy != card.id and not cuts_in(town, card) else None
 
 
+@once
 def cuts_in(town: Town, card: Card) -> bool:
     """A tap of it takes the hands from the card that has them: a cure does, and a card that glows, from what goes on by itself afterwards.
     Any other waits for the end of the step or the round."""
