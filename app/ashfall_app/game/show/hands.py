@@ -10,10 +10,11 @@ from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_a
 from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule
 from ...economy.cardlife.theirs import named_alone
-from ...economy.cards import all_day, state_of
+from ...economy.cards import all_day, state_of, waits
 from ...economy.hands.claims import claim_of, going
 from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
+from ...economy.hands.heads import HANDS
 from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, folk_of, jobs_of_crews, one_named
@@ -136,7 +137,7 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
     stood = _stood(d, who, whose)
     on = said(replace(got, whole=job if whose is not None else crews.whole), whose not in (None, PLAYER) and now.mix in known)
     return DayView(who, kind, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
-                   tuple(place[n] for n in passed if n in place),
+                   tuple(i for n, i in place.items() if n in passed or _held_up(d, day, n)),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    full_waste(d, person or PersonId(who)) if person or not crew else _crews_waste(d, CrewId(who)),
                    job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
@@ -147,6 +148,14 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    idle=stood[0], people=_people(d, CrewId(who)) if whose is None else (),
                    idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=_background_on(d, day, place) if who == PLAYER else (),
                    own_mix=day.own if day.own in known else None, day_off=stood[1])
+
+
+def _held_up(d: Desk, day: Day, n: int) -> bool:
+    """The rule at that position holds, and the card it taps waits for something else than the hands."""
+    if not isinstance(rule := day.rules[n], TapRule) or not rule_holds(d.at.town, day, n):
+        return False
+    card = d.catalogue.cards[rule.card]
+    return not card.standing and not by_load(card) and any(why not in HANDS for why in waits(d.at.town, card))
 
 
 def _background_on(d: Desk, day: Day, place: Mapping[int, int]) -> tuple[int, ...]:

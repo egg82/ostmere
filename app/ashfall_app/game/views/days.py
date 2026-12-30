@@ -47,7 +47,7 @@ class DayView:
     """What runs now: a rule's mix over it, or the same."""
     rules: tuple[Rule, ...]
     passed: tuple[int, ...]
-    """The positions in `rules` of those that hold and are passed over, because their mix can't run."""
+    """The positions in `rules` of those that hold and are passed over, because what they run can't."""
     on: int | None
     """The position in `rules` of the one that sets what runs now, None where none does."""
     holding: tuple[int, ...]
