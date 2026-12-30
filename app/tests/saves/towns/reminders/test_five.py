@@ -113,8 +113,12 @@ def test_a_look_keeps_the_news_and_a_visit_that_a_note_lands_under_leaves_none(t
     look = {"card_ids": [], "question_ids": ["ask"], "page_ids": ["town"], "note_ids": [], "other_ids": [], "talk_ids": []}
     rev = town.row()[0]
     assert town.post("/look", look).status_code == 204 and town.row()[0] > rev
-    with town.engine.connect() as conn:
-        assert [d.news for d in town_news.takers(conn)] == [{"story"}]
+    town.game.clock.tick(minutes=1)
+    with town.engine.begin() as conn:
+        [(account, rev)] = conn.execute(text("SELECT account_id, rev FROM towns")).all()
+        for visited in (False, True):
+            assert not rows.land(conn, account, rev - 1, written(town.save()), town.game.clock(), visited=visited).stored
+        assert [d.news for d in town_news.takers(conn)] == [{"story"}], "a look keeps it, and a write that lost touches nothing"
     town.open(arriving=False)
     town.game.clock.tick(minutes=6)
     save = town.save()
