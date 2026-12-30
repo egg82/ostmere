@@ -6,7 +6,7 @@ from fractions import Fraction
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact
 from ..design.facts import KeptFacts
-from ..design.ids import PersonId, StateId
+from ..design.ids import PersonId
 from ..design.records import Line
 from ..design.saying.sums import Answer, NoNumber, Numbers
 from ..design.saying.words import listed
@@ -22,7 +22,6 @@ from .joint import facts_of
 from .known import Seam
 from .save import Save
 
-SEASON, CLEAR = StateId("season"), "clear"
 GAME: Mapping[str, Callable[[Save], Answer]] = {
     "days_played": lambda save: Fraction(_dawn(save.calendar)),
     "gate_strips": lambda save: Fraction(sum(n for _, store, n in save.economy.raids.untold if store == STRIPS) // QUANTITY_SCALE),
@@ -31,7 +30,6 @@ GAME: Mapping[str, Callable[[Save], Answer]] = {
 economy/saying/named.py's NAMED has the town's."""
 SEASONS: Mapping[str, Callable[[Save], int | None]] = {
     "season_days_left": lambda save: season_left(save),
-    "days_to_clear_end": lambda save: season_left(save) if save.story.states.get(SEASON) == CLEAR else None,
     "sign_days": lambda save: sign_left(save),
 }
 """The names that are the season's count. A scene that is a sign says the days it begins, before the clock has them."""
