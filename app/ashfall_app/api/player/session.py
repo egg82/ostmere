@@ -10,6 +10,7 @@ from ... import services
 from ...accounts import cookies, labels
 from ...accounts.interface import AccountsUnavailable, About, Seen
 from ...accounts.sessions import LIFETIME
+from ...db.towns import TownRow
 from ..errors import no_account, unavailable
 
 COOKIE_AGE_S = int(LIFETIME.total_seconds())
@@ -25,8 +26,10 @@ def who(request: Request) -> int | None:
         found = services.of(request).accounts.who(token)
     except AccountsUnavailable as ex:
         raise unavailable(str(ex)) from ex
-    if found is None:
-        return None
+    return None if found is None else _recognised(request, token, found)
+
+
+def _recognised(request: Request, token: str | None, found: Seen) -> int:
     setattr(request.state, _TOKEN, token)
     setattr(request.state, _SEEN, found)
     return found.account_id
@@ -48,6 +51,18 @@ def account(request: Request) -> int:
     if found is None:
         raise no_account()
     return found
+
+
+def account_and_town(request: Request) -> tuple[int, TownRow | None]:
+    """`account` and the row of its town, read together."""
+    token = cookies.read(request, cookies.SESSION)
+    try:
+        found = services.of(request).accounts.who_town(token)
+    except AccountsUnavailable as ex:
+        raise unavailable(str(ex)) from ex
+    if found is None:
+        raise no_account()
+    return _recognised(request, token, found[0]), found[1]
 
 
 async def renew(request: Request) -> None:

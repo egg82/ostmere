@@ -128,17 +128,17 @@ def add_town_routes(router: APIRouter) -> None:
     @router.post("/town/open", response_model=answers.Reply, operation_id="open_town", responses=_ERRORS)
     def open_town(request: Request, sent: OpenRequest) -> answers.Reply:
         """The game as it is now. `catching_up`: ask the same again at once."""
-        account, s = session.account(request), services.of(request)
+        (account, row), s = session.account_and_town(request), services.of(request)
         with _answered():
-            return _reply(s.towns.open(account, sent.arriving), s.towns.catalogue(), account, s.accounts)
+            return _reply(s.towns.open(account, sent.arriving, row), s.towns.catalogue(), account, s.accounts)
 
     @router.post("/town/act", response_model=answers.Reply, operation_id="act_in_town", responses=_ACT)
     def act(request: Request, sent: ActRequest) -> answers.Reply:
         """Applies one action, whole or not at all. The last action sent again is answered as done and changes nothing."""
-        account, s = session.account(request), services.of(request)
+        (account, row), s = session.account_and_town(request), services.of(request)
         with _answered():
             catalogue = s.towns.catalogue()
-            return _reply(s.towns.act(account, asked.action(sent.action, catalogue), sent.after), catalogue, account, s.accounts)
+            return _reply(s.towns.act(account, asked.action(sent.action, catalogue), sent.after, row), catalogue, account, s.accounts)
 
     @router.post("/town/book", response_model=answers.BookReply, operation_id="read_town_book", responses=_ERRORS)
     def book(request: Request) -> answers.BookReply:
@@ -160,9 +160,9 @@ def add_town_routes(router: APIRouter) -> None:
     @router.post("/town/look", status_code=204, response_model=None, operation_id="look_in_town", responses=_ERRORS)
     def look(request: Request, sent: LookRequest) -> None:
         """What the player has opened, dismissed or been shown."""
-        account, towns = session.account(request), services.of(request).towns
+        (account, row), towns = session.account_and_town(request), services.of(request).towns
         with _answered():
-            towns.look(account, asked.seen(sent, towns.catalogue()))
+            towns.look(account, asked.seen(sent, towns.catalogue()), row)
 
     @router.post("/town/party", response_model=answers.PartyReply, operation_id="ask_party", responses=_ERRORS)
     def ask_party(request: Request, sent: PartyRequest) -> answers.PartyReply:

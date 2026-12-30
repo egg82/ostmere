@@ -11,6 +11,7 @@ from datetime import datetime
 from typing import Protocol
 
 from ..db.reminders import Choice, Pick
+from ..db.towns import TownRow
 
 type Json = dict[str, object]
 
@@ -157,6 +158,11 @@ class Accounts(Protocol):
         """`who` and `about` for its account, in one round trip."""
         ...
 
+    def who_town(self, token: str | None) -> tuple[Seen, TownRow | None] | None:
+        """`who` and the row of its account's town in the new game (None: it has none), in one round trip. What the row holds is the
+        Towns system's to read."""
+        ...
+
     def renew(self, seen: Seen) -> bool:
         """Marks the session used, at most once a day, without reading it again; True when it did (set its cookie
         again). Called only after a write succeeded, so a refused request writes nothing."""
@@ -232,6 +238,9 @@ class NullAccounts:
         raise AccountsUnavailable("no database")
 
     def who_about(self, token: str | None) -> tuple[Seen, About] | None:
+        raise AccountsUnavailable("no database")
+
+    def who_town(self, token: str | None) -> tuple[Seen, TownRow | None] | None:
         raise AccountsUnavailable("no database")
 
     def renew(self, seen: Seen) -> bool:

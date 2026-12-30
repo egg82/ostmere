@@ -1,8 +1,8 @@
 """The app's database: a SQLAlchemy Core engine whose connections come from a psycopg pool.
 
 SQLAlchemy keeps no pool of its own (NullPool): closing a connection hands it back to the psycopg pool
-(`close_returns`), which checks it before lending it again (writable.py), so a connection a switchover killed or
-turned read-only is replaced rather than handed to a request. Credentials come from libpq's environment (PGUSER, PGPASSWORD), never the URL."""
+(`close_returns`), which checks it before lending it again (writable.py `Check`), so a connection a switchover killed or
+turned read-only is replaced. Credentials come from libpq's environment (PGUSER, PGPASSWORD), never the URL."""
 
 import logging
 from collections.abc import Mapping
@@ -12,13 +12,13 @@ from pathlib import Path
 import psycopg
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from psycopg_pool import ConnectionPool
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import Engine, ExceptionContext, create_engine, event, text
 from sqlalchemy.pool import NullPool
 
 from .. import logs
 from . import failover
 from .migrate import SCRIPTS, ahead, head
-from .writable import refuse_read_only_and_drain
+from .writable import Check
 
 log = logging.getLogger("ashfall.db")
 
@@ -57,12 +57,19 @@ def open_database(url: str, max_size: int = 4, timeout_s: float = 5.0) -> Databa
     set_by_url = conninfo_to_dict(url)
     url = make_conninfo(url, **{k: v for k, v in {"connect_timeout": CONNECT_TIMEOUT_S, **TCP_SETTINGS}.items()
                                 if k not in set_by_url})
+    check = Check()
     pool: ConnectionPool[psycopg.Connection] = ConnectionPool(
         url, min_size=1, max_size=max_size, timeout=timeout_s, open=False, close_returns=True,
-        check=lambda conn: refuse_read_only_and_drain(conn, pool), name="ashfall")
+        check=lambda conn: check(conn, pool), name="ashfall")
     pool.open(wait=True, timeout=timeout_s)
     engine = create_engine("postgresql+psycopg://", creator=pool.getconn, poolclass=NullPool)
     failover.track(engine)
+
+    @event.listens_for(engine, "handle_error")
+    def failed(context: ExceptionContext) -> None:
+        if failover.classify(context.original_exception) is not None:
+            check.doubt()
+
     return Database(engine=engine, pool=pool)
 
 

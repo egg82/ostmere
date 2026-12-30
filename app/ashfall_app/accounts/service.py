@@ -15,6 +15,7 @@ from ..db import accounts as rows
 from ..db import reminders as reminder_rows
 from ..db import unit, writer_jobs
 from ..db.accounts import SessionRecord
+from ..db.towns import TownRow
 from . import limits, sessions
 from .labels import UNKNOWN
 from .interface import (About, Device, Joined, Json, Limited, NewAccount, NewCode, PresentationKept, Seen,
@@ -54,6 +55,16 @@ class PgAccounts:
             return None
         session, account = found
         return Seen(session.account_id, session.id, session.last_seen_at), self._about(account)
+
+    def who_town(self, token: str | None) -> tuple[Seen, TownRow | None] | None:
+        if not token:
+            return None
+        with unit.read(self._engine) as conn:
+            found = sessions.current_with_town(conn, token, self._clock())
+        if found is None:
+            return None
+        session, town = found
+        return Seen(session.account_id, session.id, session.last_seen_at), town
 
     def renew(self, seen: Seen) -> bool:
         now = self._clock()

@@ -2,10 +2,9 @@
 from dataclasses import replace
 from typing import Any
 
-from sqlalchemy import Connection, event, select, update
+from sqlalchemy import Connection, event, insert, select, update
 
-from ashfall_app.db import towns as rows
-from ashfall_app.db.tables import towns
+from ashfall_app.db.tables import town_said, towns
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.records import Screen
 from ashfall_app.game.save import encode
@@ -30,7 +29,7 @@ def recorded(town: Town, days: tuple[int, ...]) -> None:
     with town.engine.begin() as conn:
         account = conn.execute(select(towns.c.account_id)).scalar_one()
         conn.execute(update(towns).values(state=encode(replace(save, page=replace(save.page, days=days)))))
-        rows.keep(conn, account, [(day, record.write(said(f"on_{day}"))) for day in days])
+        conn.execute(insert(town_said), [{"account_id": account, "day": day, "line": record.write(said(f"on_{day}"))} for day in days])
 
 
 def part(town: Town, name: str) -> list[dict[str, Any]]:
