@@ -119,6 +119,7 @@ def _pile(economy: Economy, card: CardId) -> Mapping[StoreId, int]:
 
 _MOVE = frozenset(("time", "stores", "skills", "cards", "tallies"))
 _REST = tuple(name for name in Economy.__dataclass_fields__ if name not in _MOVE)
+_CARD_REST = tuple(name for name in CardState.__dataclass_fields__ if name not in ("work", "pile", "stage"))
 
 
 def _alike(known: Known, was: Economy, now: Economy) -> bool:
@@ -159,13 +160,12 @@ def _same_card(plan: Plan, card: CardId, was: CardState, now: CardState, economy
         return False
     if was.stage != now.stage and not _past_count(plan, card, min(was.stage, now.stage), economy):
         return False
-    return replace(now, work=was.work, pile=was.pile, stage=was.stage) == was
+    return all(getattr(was, name) == getattr(now, name) for name in _CARD_REST)
 
 
 def _past(economy: Economy, card: CardId, state: CardState) -> bool:
     """The hands are due to leave it: its step is done (settling/notch.py). The days are the same in both economies."""
-    end = notch_end(economy, card)
-    return end is not None and state.work is not None and state.work.start_value >= end
+    return state.work is not None and (end := notch_end(economy, card)) is not None and state.work.start_value >= end
 
 
 def _past_count(plan: Plan, ident: CardId, stage: int, economy: Economy) -> bool:
