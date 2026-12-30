@@ -177,7 +177,7 @@ class Card(Wire):
     laid_for: Thing | None   # the started build that takes what it makes while its stores are full: `laid_by` stands in place of `full`
     share_ask: bool
     """The player's mix has no share of this job: its card asks for one, and `start_share` gives it. With `one_tap` a tap starts it at once."""
-    tap_takes: int | None   # seconds that the next tap takes the player alone, one step of a build; null: it has the hands, or no tap of it takes them, or the opening is on
+    tap_takes: int | None   # seconds that the next tap takes the player alone, one step of a build; null: it has the hands, or no tap of it takes them
     rest_takes: int | None   # seconds that all that is left of a build's stage takes the player alone; null: it isn't done in steps, or the player can't work now
     steps: int | None   # the equal steps of a build's stage, each a tap, before it is begun too; null: it isn't done in steps
     step_ends_at: At | None   # when the step or round ends that a tap, Next or a rule has the player's hands on: the running tile's time; `ready_at` stays the stage's end; null: they are on none

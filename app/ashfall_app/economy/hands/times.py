@@ -158,7 +158,7 @@ def tap_takes(town: Town, cards: Iterable[Card]) -> Mapping[CardId, Takes]:
     day = town.economy.days.get(PLAYER, Day(None))
     at_pace, out = _by_tap(town), dict[CardId, Takes]()
     for card in cards:
-        if card.stretch == OPENING or not (runs_by_tap(card) or takes_hands(card, town.facts)):
+        if not (runs_by_tap(card) or takes_hands(card, town.facts)):
             continue
         state, notch, done = state_of(town.economy, card.id), None, 0
         if card.standing:
