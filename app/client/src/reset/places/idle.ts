@@ -1,4 +1,4 @@
-// Somebody idle because nothing in a mix the player set can run (SC72, SC43): the first job in it and why it can't.
+// Somebody idle because nothing in a mix the player set can run (SC72, SC43): the first job in it that gives a reason, with the reason.
 import { reasonOf } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -15,14 +15,10 @@ export function idleDay(view: View, person: Person): Day | undefined {
   return view.days.find((d) => d.owner === crew) ?? own;
 }
 
-/** The first job of a mix: a mix inside it is read where it stands. */
-function firstJob(view: View, id: string | null, seen: readonly string[] = []): Job | undefined {
-  if (id === null || seen.includes(id)) return undefined;
-  for (const part of view.mixes.find((m) => m.mix === id)?.parts ?? []) {
-    const job = part.kind === "card" ? part : firstJob(view, part.mix, [...seen, id]);
-    if (job) return job;
-  }
-  return undefined;
+/** The jobs of a mix in its order: a mix inside it is read where it stands. */
+function jobsOf(view: View, id: string | null, seen: readonly string[] = []): Job[] {
+  if (id === null || seen.includes(id)) return [];
+  return (view.mixes.find((m) => m.mix === id)?.parts ?? []).flatMap((part) => (part.kind === "card" ? [part] : jobsOf(view, part.mix, [...seen, id])));
 }
 
 /** The first thing that keeps the job from running, in few words, but for one they can't do at all. */
@@ -35,11 +31,12 @@ function whyIdle(ctx: ScreenContext, view: View, day: Day | undefined, job: Job)
   return view.cards.find((c) => c.card === job.card)?.no_room ? ctx.word("full") : undefined;
 }
 
-/** "Rest: not tired", or "Can't do: Rest" of a job that is another's. "idle" alone where nothing can be said of the job. */
+/** "Rest: not tired", or "Can't do: Rest" of a job that is another's, of the first job that has a reason. "idle" alone where none has. */
 export function idleSaid(ctx: ScreenContext, view: View, day: Day | undefined): string {
-  const job = firstJob(view, day?.running ?? day?.active ?? null);
-  if (!job?.name) return ctx.word("idle");
-  if (day?.cannot.includes(job.card)) return ctx.word("does_not", { jobs: job.name });
-  const why = whyIdle(ctx, view, day, job);
-  return why ? `${job.name}: ${why}` : ctx.word("idle");
+  for (const job of jobsOf(view, day?.running ?? day?.active ?? null).filter((j) => j.name)) {
+    if (day?.cannot.includes(job.card)) return ctx.word("does_not", { jobs: job.name! });
+    const why = whyIdle(ctx, view, day, job);
+    if (why) return `${job.name}: ${why}`;
+  }
+  return ctx.word("idle");
 }
