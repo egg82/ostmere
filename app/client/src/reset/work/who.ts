@@ -68,7 +68,7 @@ function othersOn(view: View, card: Card): View["people"] {
     ...(barEnds(card) === null ? [] : workersOf(view, card.card).map((t) => t.id)),
     ...card.out.map((t) => t.id),
   ]);
-  return view.people.filter((p) => p.person !== me && on.has(p.person));
+  return view.people.filter((p) => p.person !== me && !p.no_work && on.has(p.person));
 }
 
 export function facesOf(ctx: ScreenContext): { node: HTMLElement; draw(card: Card, view: View): void } {
