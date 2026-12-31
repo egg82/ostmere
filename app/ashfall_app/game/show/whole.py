@@ -39,7 +39,8 @@ def _away_on(d: Desk) -> CardId | None:
 def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None = None) -> View:
     d = desk(save, catalogue, seam)
     jobs, stores, there, folk, open_parts = cards(d), head.stores(d), places(d), townsfolk(d), opened(d)
-    asked, days, bar = questions.asked(d, rows_beside(jobs, there, stores, folk, open_parts)), hands.days(d), hands.bar(d)
+    standing = tuple(p for p in folk if not p.no_work or p.place is not None)   # an answer about somebody with no work for now stays where it stood
+    asked, days, bar = questions.asked(d, rows_beside(jobs, there, stores, standing, open_parts)), hands.days(d), hands.bar(d)
     skills, tabs = head.skills(d, jobs), screens(d)
     needing = hands.rule_needs(d)
     felt = opened_up(d, head.felt(d), needing, days[0].rules, any(tab.screen is ScreenKind.RULES for tab in tabs))

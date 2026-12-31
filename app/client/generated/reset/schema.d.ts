@@ -2110,6 +2110,11 @@ export interface components {
              */
             day_off: boolean;
             /**
+             * No Work
+             * @description They can be given no work for now: not started yet, hurt, out on a job or at the post. `down`, `kept` or `at_place` says why, or nothing does.
+             */
+            no_work: boolean;
+            /**
              * Short Jobs
              * @description The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.
              */

@@ -163,6 +163,8 @@ class PersonView:
     """For somebody who can be moved."""
     day_off: bool = False
     """They have a day off (SC72)."""
+    no_work: bool = False
+    """They can be given no work for now: not started yet, hurt, away on a job or living at the post (1159). `kept` or `place` may say why."""
 
 
 @dataclass(frozen=True)

@@ -5839,6 +5839,11 @@
             "title": "Day Off",
             "type": "boolean"
           },
+          "no_work": {
+            "description": "They can be given no work for now: not started yet, hurt, out on a job or at the post. `down`, `kept` or `at_place` says why, or nothing does.",
+            "title": "No Work",
+            "type": "boolean"
+          },
           "short_jobs": {
             "description": "The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.",
             "items": {
@@ -5906,6 +5911,7 @@
           "card",
           "stands_idle",
           "day_off",
+          "no_work",
           "short_jobs",
           "in_group",
           "can_go",

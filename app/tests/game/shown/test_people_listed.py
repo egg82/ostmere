@@ -8,8 +8,9 @@ from pathlib import Path
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import CrewId, PersonId
-from ashfall_app.design.records import Screen
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Op
+from ashfall_app.design.ids import CrewId, PersonId, StateId
+from ashfall_app.design.records import Screen, StateKind
 from ashfall_app.economy.state import CardShare, CardState, Day, Mix, Trip
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game.actions import Action, RunMix, SaveMix, SetRules
@@ -21,6 +22,7 @@ from ashfall_app.game.screen import View
 from tests.economy.small import line
 from tests.game.shown.leaks import leaks
 from tests.game.shown.test_view_small import begun, book
+from tests.story import small
 from tests.story.conftest import made
 
 __all__ = ["made"]
@@ -63,12 +65,31 @@ def listed(save: Save, made: Catalogue) -> tuple[View, dict[PersonId, PersonView
     return got, {p.person: p for p in got.people}
 
 
-@pytest.mark.parametrize(("who", "gone"), [((), False), ((BOB,), True)])
-def test_the_unmet_and_the_away_are_not_listed(who: tuple[PersonId, ...], gone: bool):
+def joining(made: Catalogue, value: str) -> tuple[Catalogue, Save]:
+    """Bob's own state says `value`, and a scene of the next morning brings him into town."""
+    his, night = StateId("bob_is"), Screen("ui-words", "clock_end:night", ALWAYS, {"kind": "clock_end", "text": "at first light"})
+    state = replace(small.state("bob_is", StateKind.CHOICE), start="unmet", values=("unmet", "edge", "town", "dead"))
+    brings = small.beat("B2", Atom(Fact.STATE, his, Op.IS, "edge"), light=True, sets=small.sets(bob_is="town"))
+    made = replace(made, states={**made.states, his: state}, beats={**made.beats, brings.id: brings}, screens=(*made.screens, night),
+                   people={**made.people, BOB: (Case(Atom(Fact.STATE, his, Op.IS, "town"), True),)})
+    save = begun(made)
+    save = replace(save, story=replace(save.story, states={**save.story.states, his: value}))
+    return made, save
+
+
+@pytest.mark.parametrize(("value", "known", "why"), [("edge", True, "at first light"), ("edge", False, None), ("dead", True, None)])
+def test_whoever_has_yet_to_start_has_a_row_and_no_work(value: str, known: bool, why: str | None):
+    """1159: only somebody met and alive, with when they start. They are in no list for sending or placing."""
+    made, save = joining(game(), value)
+    got, there = listed(met(save, BOB) if known else save, made)
+    assert there == ({BOB: PersonView(BOB, None, None, None, None, why, no_work=True)} if why else {})
+    assert [d.who for d in got.days] == [PLAYER]
+
+
+def test_whoever_is_out_on_a_job_has_a_row_and_no_work():
     made = game()
-    save = met(begun(made), *who)
-    _, there = listed(away(save, BOB) if gone else save, made)
-    assert there == {}
+    _, there = listed(away(met(begun(made), BOB), BOB), made)
+    assert there == {BOB: PersonView(BOB, None, None, None, None, "name_walk", no_work=True)}
 
 
 @pytest.mark.parametrize("wrong", ["unmet", "somebody else's sentence", "a card off screen"])

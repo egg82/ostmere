@@ -30,7 +30,7 @@ export function hurtOf(ctx: ScreenContext, { hurts }: Pick<Wire["Party"], "hurts
 
 /** When somebody who is out is home, and unless it is `short` the job they are out on; or the job at home that has the player's whole day,
  *  and how long still. Null: neither, or nobody can say when. */
-function keptBy(ctx: ScreenContext, view: View, person: string, short: boolean): string | null {
+export function keptBy(ctx: ScreenContext, view: View, person: string, short: boolean): string | null {
   const job = view.cards.find((c) => (person === "player" ? c.card === view.away_on || c.all_day : c.out.some((p) => p.id === person)));
   const home = job?.back_at ?? job?.ready_at ?? null;
   if (!job || home === null || home <= ctx.now()) return null;

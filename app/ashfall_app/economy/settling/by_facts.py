@@ -39,21 +39,22 @@ def read_by(catalogue: Catalogue, facts: KeptFacts, up: Collection[PersonId]) ->
 
 
 def _well(facts: KeptFacts, person: PersonId) -> KeptFacts:
-    return facts.supposing({(Fact.STATE, _is(person)): "town"})
+    return facts.supposing({(Fact.STATE, state_of(person)): "town"})
 
 
 def said_hurt(catalogue: Catalogue, facts: KeptFacts) -> tuple[PersonId, ...]:
     """Whoever's own state says that they are hurt, the player with them, in the roster's order."""
     return _HURT.of(facts.stands, lambda: tuple(
-        person for person in catalogue.people if _is(person) in catalogue.states and facts.value((Fact.STATE, _is(person))) == "hurt"))
+        person for person in catalogue.people if state_of(person) in catalogue.states and facts.value((Fact.STATE, state_of(person))) == "hurt"))
 
 
 def lives_at(facts: KeptFacts, person: PersonId) -> Value | frozenset[str]:
     """What the person's own state says of where they are."""
-    return facts.value((Fact.STATE, _is(person)))
+    return facts.value((Fact.STATE, state_of(person)))
 
 
-def _is(person: PersonId) -> StateId:
+def state_of(person: PersonId) -> StateId:
+    """The state that says where they are."""
     return StateId(WHERE.get(person, f"{person}_is"))
 
 

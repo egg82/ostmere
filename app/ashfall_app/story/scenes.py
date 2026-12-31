@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from ..design.conditions import Fact
 from ..design.effects import Effect
 from ..design.ids import PLAYER, BeatId, PersonId, StateId
-from ..design.records import Beat, Line, Move, OnInstant, OnStage
+from ..design.records import Beat, Line, Move, OnInstant, OnStage, OnVisit
 from ..design.scenes.landing import works_past
 from ..design.scenes.moves import Held, come_to, of_the_whole
 from ..design.parts.worked_out import counted
@@ -33,6 +33,11 @@ def picks(work: Working, after_night: bool, just_back: bool) -> tuple[BeatId, ..
     waiting = [b.id for b in ready if not isinstance(b.lands, OnStage)][:max(0, WAITING_SCENES - _unread(work, waiting=True))]
     plays = [*brought, *waiting][:max(0, 1 - _unread(work)) if just_back else None]
     return tuple(b.id for b in ready if b.id in plays)
+
+
+def at_light(work: Working) -> tuple[Beat, ...]:
+    """The scenes that wait for nothing but the first visit after a night."""
+    return tuple(b for b in work.catalogue.beats.values() if isinstance(b.lands, OnVisit) and b.lands.light and _can_play(b, work, True))
 
 
 def brought_since(work: Working, last: int) -> tuple[BeatId, ...]:
