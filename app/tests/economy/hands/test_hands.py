@@ -149,13 +149,15 @@ def test_a_crew_card_has_so_many_places_and_the_other_hands_go_on_with_the_mix()
 LOW = OnStore(StoreId("wood"), False, AmountMark(units(3)), AmountMark(units(6)))
 
 
-def test_the_first_rule_that_holds_runs_and_one_with_a_retired_card_is_passed() -> None:
+def test_the_first_rule_that_holds_runs_and_one_with_a_retired_card_or_nothing_to_do_is_passed() -> None:
+    """1158: a mix whose one job has run out of what it takes has nothing to do."""
     made = small(cards=(DIG, CUT, POT, placed("old", "forge")))
     rules = tuple(MixRule(Otherwise(), MixId(name)) for name in ("old", "dry"))
     mixes = (mix("old", old=5000, dig=5000), mix("dry", pot=10_000), mix("mine", cut=10_000))
-    late = town(made, *mixes, days={PLAYER: Day(MixId("mine"), rules)}, facts={**OPEN, (Fact.STATE, "forge"): True}, roots=0)
-    ran = runs(late.now().town, PLAYER)
-    assert (ran.mix, ran.passed, ran.by) == ("dry", (0,), 1)
+    for roots, now in ((9, ("dry", (0,), 1)), (0, ("mine", (0, 1), None))):
+        late = town(made, *mixes, days={PLAYER: Day(MixId("mine"), rules)}, facts={**OPEN, (Fact.STATE, "forge"): True}, roots=roots)
+        ran = runs(late.now().town, PLAYER)
+        assert (ran.mix, ran.passed, ran.by) == now
     assert runs(town(made, *mixes, days={PLAYER: Day(MixId("mine"), rules)}).now().town, PLAYER).passed == ()
     active = town(made, *mixes, days={PLAYER: "old"}, facts={**OPEN, (Fact.STATE, "forge"): True})
     assert on(active) == {}

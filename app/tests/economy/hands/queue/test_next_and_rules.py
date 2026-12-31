@@ -26,13 +26,13 @@ def test_an_otherwise_rule_with_an_empty_mix_holds_back_nothing_in_next(entry: Q
 
 @pytest.mark.parametrize("entry", [cutting(20), run("rest")], ids=["a mix", "a run"])
 def test_a_rule_with_a_condition_over_an_empty_otherwise_rule_still_goes_before_next(entry: Queued) -> None:
-    loop = through(lined(entry, rules=(MixRule(under("roots"), MixId("pot")), EMPTY)), HOUR)
-    assert has(loop) == "pot" and loop.economy.orders.queue == (entry,)
+    loop = through(lined(entry, rules=(MixRule(under("roots"), MixId("dig")), EMPTY)), HOUR)
+    assert has(loop) == "dig" and loop.economy.orders.queue == (entry,)
 
 
 @pytest.mark.parametrize("entry", [cutting(20), run("rest")], ids=["a mix", "a run"])
 @pytest.mark.parametrize(("second", "before"), [(under("wood"), True), (under("wood", over=True), False)], ids=["both hold", "one does not"])
 def test_a_rule_on_two_things_goes_before_next_only_while_both_hold(entry: Queued, second: OnStore, before: bool) -> None:
-    rules: tuple[Rule, ...] = (MixRule(under("roots"), MixId("pot"), second),)
+    rules: tuple[Rule, ...] = (MixRule(under("roots"), MixId("dig"), second),)
     loop = through(lined(entry, rules=rules), HOUR)
-    assert has(loop) == ("pot" if before else "cut" if entry == cutting(20) else "rest")
+    assert has(loop) == ("dig" if before else "cut" if entry == cutting(20) else "rest")

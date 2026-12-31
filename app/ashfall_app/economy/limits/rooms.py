@@ -27,8 +27,8 @@ RULED = "ruled:"
 """A tally for the line of a later stretch that a rule has the hands on. It has begun, so it goes on while there is any room and anything of
 what it takes, where another waits for a whole thing of each."""
 CROWDED = "crowded:"
-"""A tally for a job that a rule on anybody's day but the player's asks for: from when it has no room until there is some for a whole thing.
-The rule is passed over meanwhile."""
+"""A tally for a job that a rule on anybody's day but the player's asks for, or a rule on a mix that can do nothing else: from when it has no
+room until there is some for a whole thing. The rule is passed over meanwhile."""
 
 
 def has_room(town: Town, card: Card, piles: Set[StoreId] | None = None, begun: bool = False) -> bool:
