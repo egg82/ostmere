@@ -32,6 +32,8 @@ class Now:
     """Whose state says that they are hurt and who are up again (1063)."""
     off: Collection[PersonId] = ()
     """Who has a day off (SC72)."""
+    met: Collection[PersonId] = ()
+    """Whom the player has met by the save alone, never by this picture (`not_counted`). Nobody for a scene's backdrop."""
 
 
 def burnt_out(at: Instant) -> frozenset[str]:

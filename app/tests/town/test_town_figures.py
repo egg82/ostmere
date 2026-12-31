@@ -1,11 +1,13 @@
 """SC58, SC59 and ruling 6: who stands where."""
+from dataclasses import replace
+
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.source import Json
 from ashfall_app.design.conditions import Value
 from ashfall_app.design.evaluate import first
-from ashfall_app.design.ids import PersonId
+from ashfall_app.design.ids import PersonId, StateId
 from ashfall_app.game.drawn import FigureView, Light
 from ashfall_app.game.town.now import Now
 from tests.town.sheets import Rows, facts, look, person, side, spot, town, where
@@ -74,6 +76,15 @@ def test_somebody_who_is_away_is_not_drawn() -> None:
     made = town([person("ann", side("bed", "lies"), when="ann_is=hurt"), stays], SPOTS, states=["ann_is"])
     assert where(made, state__ann_is="hurt") == {"ann": (200, 200)}, "in bed (1063)"
     assert where(made, state__ann_is="hurt", now=Now(up=(ANN,))) == {"ann": (100, 100)}, "up again, as anybody in town"
+
+
+@pytest.mark.parametrize(("when", "values", "met", "drawn"), [
+    ("ann_is=edge", ("edge", "town"), True, True), ("ann_is=edge", ("edge", "town"), False, False),
+    ("always", ("edge", "town"), True, False), ("ann_is!=town", ("edge", "town"), True, False), ("ann_is=edge", ("edge",), True, False)])
+def test_somebody_met_at_the_edge_is_drawn_by_a_record_for_that_very_state(when: str, values: tuple[str, ...], met: bool, drawn: bool) -> None:
+    made = town([person("ann", side("fire"), when=when)], SPOTS, states=["ann_is"])
+    made = replace(made, states={**made.states, StateId("ann_is"): replace(made.states[StateId("ann_is")], values=values)})
+    assert where(made, state__ann_is="edge", now=Now(met=(ANN,) if met else ())) == ({"ann": (100, 100)} if drawn else {})
 
 
 def test_a_spot_in_another_picture_draws_them_there_and_not_in_town() -> None:

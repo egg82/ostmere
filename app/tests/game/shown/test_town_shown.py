@@ -7,16 +7,20 @@ import pytest
 from ashfall_app.api.game.asked import seen
 from ashfall_app.api.game.requests import LookRequest
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.ids import PersonId, StretchId
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Op
+from ashfall_app.design.ids import PersonId, StateId, StretchId
+from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.game.api import look, view
 from ashfall_app.game.calendar import next_dawn
 from ashfall_app.game.drawn import Picture
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
+from ashfall_app.game.sharing import Seam
+from ashfall_app.game.show.desk import desk
 from ashfall_app.game.show.seen import people_drawn
 from ashfall_app.game.work import Named
+from tests.game.shown.acquainted import knows
 from tests.game.shown.leaks import leaks, may
 from tests.game.shown.test_view_small import begun, book
 from tests.town.sheets import Json, person, side, spot, thing, town
@@ -63,6 +67,20 @@ def sleeper() -> Catalogue:
     """Eve works elsewhere by day and sleeps in town, and the roster doesn't count her in town."""
     made = street(person("eve", None, side("yard")))
     return replace(made, people={**made.people, PersonId("eve"): (Case(ALWAYS, False),)})
+
+
+@pytest.mark.parametrize("known", [False, True])
+def test_whoever_waits_at_the_edge_is_drawn_once_met_and_nobody_is_met_by_it(known: bool):
+    made = street(person("eve", side("yard"), side("yard"), when="eve_is=edge"))
+    of = StateId("eve_is")
+    made = replace(made, states={**made.states, of: StateDef(of, StateKind.CHOICE, ("unmet", "edge", "town"), "unmet", None)},
+                   people={**made.people, PersonId("eve"): (Case(Atom(Fact.STATE, of, Op.IS, "town"), True),)})
+    save = at_hour(here(), 0)
+    save = replace(save, story=replace(save.story, states={**save.story.states, of: "edge"}))
+    save = knows(save, ("eve",)) if known else save
+    now = desk(save, made, Seam())
+    assert ("eve" in {f.person for f in drawn(view(save, made)).figures}) is known
+    assert ("eve" in now.met) is known
 
 
 def told(save: Save, made: Catalogue, *people: str) -> Save:

@@ -21,6 +21,7 @@ from .figures import (Seated, Stand, abed_of, beds_of, burns_of, face_of, feet_o
                       whereabouts)
 from .files import files_of
 from .guests import Staged, anchor, at_table, awake, guests, sleeps
+from .not_counted import not_counted
 from .now import Now, focus
 from .pieces import drawn_as, fire_of, lit_as, shown
 
@@ -109,7 +110,7 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     theirs = "night" if light is Light.NIGHT else "day"
     spots = _of(catalogue, "spots")
     hurt = read_by(catalogue, facts, now.up)
-    here = whereabouts(catalogue) | {person: (Case(ALWAYS, True),) for person in hurt}
+    here = whereabouts(catalogue) | {person: (Case(ALWAYS, True),) for person in (*hurt, *not_counted(catalogue, facts, now.met))}
     spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
     work = {person: spot for person, spot in spot_by.items() if spot is not None}
     heard = staged.heard if staged else ()

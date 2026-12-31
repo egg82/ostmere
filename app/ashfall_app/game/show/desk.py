@@ -193,7 +193,8 @@ class Desk:
     def picture_of(self, place: PlaceId) -> Picture | None:
         """A place's page, as it was before any scene nobody has read, in the light of the clock, or of the opening's own story."""
         told = replace(self.save.story, unshown=in_order(self.real.page, self.save.story.unshown))
-        return picture(self.catalogue, self.facts, place, self.light, now_of(self.catalogue, told, self.at))
+        known = met(self.real.story, self.real.page, self.save.story, self.catalogue, None, on_screen=False)
+        return picture(self.catalogue, self.facts, place, self.light, replace(now_of(self.catalogue, told, self.at), met=known))
 
     @cached_property
     def met(self) -> frozenset[PersonId]:
