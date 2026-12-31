@@ -29,9 +29,9 @@ def kept(d: Desk, who: PersonId) -> str | None:
 
 def off_now(d: Desk, placed: Container[PersonId]) -> Mapping[PersonId, str | None]:
     """In the roster's order. `placed`: who has a place that says it. None: that does, `down` does, or nothing says when they start. Whoever lives elsewhere, or is on a
-    road that the player isn't on, isn't here: nothing says that they are coming."""
+    road, isn't here: nothing says that they are coming."""
     town, out = d.at.town, dict[PersonId, str | None]()
-    here, shown, travels = in_town(town), {card.id for card in d.cards}, lives_at(town.facts, PLAYER) == "road"
+    here, shown = in_town(town), {card.id for card in d.cards}
     for who in d.catalogue.people:
         if who == PLAYER or who not in d.met or who in here:
             continue
@@ -44,7 +44,7 @@ def off_now(d: Desk, placed: Container[PersonId]) -> Mapping[PersonId, str | Non
             out[who] = kept(d, who) if job in shown else d.words.own.get("state:at_work")   # one of a scene not read yet isn't named
         elif there == "hurt":
             out[who] = None if who in in_bed(town) else d.words.own.get("state:hurt_open")
-        elif there == "post" or there == "road" and travels:
+        elif there == "post":
             out[who] = None if who in placed else d.words.own.get("state:not_in_town")
     return out
 
