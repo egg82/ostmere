@@ -2,6 +2,7 @@
 // row opens `owner`'s day. What a card's own tile shows is not said again.
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
+import { idleSaid } from "../places/idle";
 import { dayJob, hasHands } from "../work/facts";
 import { dayLines, emptied, idleIn, idlePercent, nameOf, stalled } from "./facts";
 import { refOf } from "./shares";
@@ -18,7 +19,7 @@ export interface DaySays {
   then: string;
   draft: string;
   over: string;
-  /** How much of the day nothing in the mix can take. */
+  /** How much of the day nothing in the mix can take, or why none of it runs. */
   idle: string;
   /** Nothing in a mix the player set can run: the dot (SC72). */
   stands: boolean;
@@ -52,7 +53,7 @@ export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays
     then: active && (long || waits || running !== active) ? ctx.word("mix_after", { mix: active.name }) : "",
     draft: drafts.has(id) ? ctx.word("draft") : "",
     over: dayLines(ctx, view.bar).words.find((w) => w.over)?.text ?? "",
-    idle: idle.some || nothing ? `${ctx.word("idle")} ${idlePercent(running?.parts ?? [], idle)}%` : day.stands_idle || off ? ctx.word("idle") : "",
+    idle: day.stands_idle ? idleSaid(ctx, view, day) : idle.some || nothing ? `${ctx.word("idle")} ${idlePercent(running?.parts ?? [], idle)}%` : off ? ctx.word("idle") : "",
     stands: day.stands_idle,
     stopped: stoppedSaid(ctx, running),
   };

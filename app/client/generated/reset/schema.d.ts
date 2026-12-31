@@ -950,6 +950,12 @@ export interface components {
              * @description Whoever's day it is has a day off: of a crew of several and a town mix, everybody in it.
              */
             day_off: boolean;
+            /**
+             * Cannot
+             * @description While `stands_idle`: the jobs in the mix that runs that nobody whose day it is can do, whatever else holds them.
+             * @default []
+             */
+            cannot: components["schemas"]["Id"][];
             /** @description The crew of several that has them while their own mix gets no hours. It may have no row of its own. */
             crew_has: components["schemas"]["Id"] | null;
             /**

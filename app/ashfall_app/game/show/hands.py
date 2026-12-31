@@ -34,7 +34,7 @@ from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
 from ..work import DayKind, DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
-from .placing.groups import town_mixes
+from .placing.groups import nobodys, town_mixes
 from .head.store import lost_share
 from .picked import held_off, lacking_of, lacks, line_waits, mix_row
 from .tasks.day_rules import background_on, held_up
@@ -145,7 +145,8 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])),
                    idle=stood[0], people=_people(d, CrewId(who)) if whose is None else (),
                    idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=background_on(d, day, place) if who == PLAYER else (),
-                   own_mix=day.own if day.own in known else None, day_off=stood[1])
+                   own_mix=day.own if day.own in known else None, day_off=stood[1],
+                   cannot=nobodys(d, shares_of(d.at.town, now.mix), _those(d, who, whose)) if stood[0] else ())
 
 
 def _people(d: Desk, whose: CrewId) -> tuple[PersonId, ...]:
@@ -158,9 +159,13 @@ def _unused(d: Desk, mix: CrewId) -> int | None:
     return round(min(of.idle for of in bars) * ALL) if bars else None
 
 
+def _those(d: Desk, who: PersonId | CrewId, whose: PersonId | None) -> tuple[PersonId, ...]:
+    return (whose,) if whose else work_at(d.at.town, CrewId(who))[0]
+
+
 def _stood(d: Desk, who: PersonId | CrewId, whose: PersonId | None) -> tuple[bool, bool]:
     """Whether all whose day it is stand idle, and whether all have a day off."""
-    people = (whose,) if whose else work_at(d.at.town, CrewId(who))[0]
+    people = _those(d, who, whose)
     return bool(people) and all(stands_idle(d.at.town, d.at.workers, d.at.table, p) for p in people), bool(people) and day_off(d.at.town).issuperset(people)
 
 
