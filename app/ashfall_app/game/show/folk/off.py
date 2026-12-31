@@ -15,6 +15,10 @@ from ..desk import Desk
 from ..kept import kept_words
 
 
+HERE = frozenset(("home", "sick"))
+"""Those who are in town with no reason that the page has a word for: their name says it alone, and a card of theirs the rest (1161)."""
+
+
 def kept(d: Desk, who: PersonId) -> str | None:
     """Why no card can take them now, in the party board's words. A card that keeps them is never in their sentence: no hands are on it."""
     job = busy_with(d.at.town.economy, d.catalogue, who)
@@ -28,8 +32,8 @@ def kept(d: Desk, who: PersonId) -> str | None:
 
 
 def off_now(d: Desk, placed: Container[PersonId]) -> Mapping[PersonId, str | None]:
-    """In the roster's order. `placed`: who has a place that says it. None: that does, `down` does, or nothing says when they start. Whoever lives elsewhere, or is on a
-    road, isn't here: nothing says that they are coming."""
+    """In the roster's order. `placed`: who has a place that says it. None: that does, `down` does, or nothing says when they start. Whoever hasn't joined
+    has none, unless they are at the edge and will: a row would tell that they do."""
     town, out = d.at.town, dict[PersonId, str | None]()
     here, shown = in_town(town), {card.id for card in d.cards}
     for who in d.catalogue.people:
@@ -44,7 +48,11 @@ def off_now(d: Desk, placed: Container[PersonId]) -> Mapping[PersonId, str | Non
             out[who] = kept(d, who) if job in shown else d.words.own.get("state:at_work")   # one of a scene not read yet isn't named
         elif there == "hurt":
             out[who] = None if who in in_bed(town) else d.words.own.get("state:hurt_open")
-        elif there == "post":
+        elif there == "road":   # the same for everybody, so it tells nothing of what becomes of them
+            out[who] = d.words.own.get("state:not_in_town")
+        elif there in HERE:
+            out[who] = None
+        elif there in ("post", "camp"):
             out[who] = None if who in placed else d.words.own.get("state:not_in_town")
     return out
 

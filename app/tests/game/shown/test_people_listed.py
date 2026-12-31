@@ -68,21 +68,24 @@ def listed(save: Save, made: Catalogue) -> tuple[View, dict[PersonId, PersonView
 def joining(made: Catalogue, value: str) -> tuple[Catalogue, Save]:
     """Bob's own state says `value`, and a scene of the next morning brings him into town."""
     his, night = StateId("bob_is"), Screen("ui-words", "clock_end:night", ALWAYS, {"kind": "clock_end", "text": "at first light"})
-    state = replace(small.state("bob_is", StateKind.CHOICE), start="unmet", values=("unmet", "edge", "town", "dead"))
+    out = Screen("ui-words", "state:not_in_town", ALWAYS, {"kind": "state", "text": "Not in town"})
+    state = replace(small.state("bob_is", StateKind.CHOICE), start="unmet", values=("unmet", "patch", "edge", "town", "road", "home", "dead"))
     brings = small.beat("B2", Atom(Fact.STATE, his, Op.IS, "edge"), light=True, sets=small.sets(bob_is="town"))
-    made = replace(made, states={**made.states, his: state}, beats={**made.beats, brings.id: brings}, screens=(*made.screens, night),
+    made = replace(made, states={**made.states, his: state}, beats={**made.beats, brings.id: brings}, screens=(*made.screens, night, out),
                    people={**made.people, BOB: (Case(Atom(Fact.STATE, his, Op.IS, "town"), True),)})
     save = begun(made)
     save = replace(save, story=replace(save.story, states={**save.story.states, his: value}))
     return made, save
 
 
-@pytest.mark.parametrize(("value", "known", "why"), [("edge", True, "at first light"), ("edge", False, None), ("dead", True, None)])
-def test_whoever_has_yet_to_start_has_a_row_and_no_work(value: str, known: bool, why: str | None):
-    """1159: only somebody met and alive, with when they start. They are in no list for sending or placing."""
+@pytest.mark.parametrize(("value", "known", "row", "why"), [
+    ("edge", True, True, "at first light"), ("road", True, True, "Not in town"), ("home", True, True, None),
+    ("edge", False, False, None), ("patch", True, False, None), ("dead", True, False, None)])
+def test_whoever_has_no_work_for_now_has_a_row_that_says_why(value: str, known: bool, row: bool, why: str | None):
+    """1159, 1161: only somebody met and alive who is one of the town's or will be. They are in no list for sending or placing."""
     made, save = joining(game(), value)
     got, there = listed(met(save, BOB) if known else save, made)
-    assert there == ({BOB: PersonView(BOB, None, None, None, None, why, no_work=True)} if why else {})
+    assert there == ({BOB: PersonView(BOB, None, None, None, None, why, no_work=True)} if row else {})
     assert [d.who for d in got.days] == [PLAYER]
 
 
