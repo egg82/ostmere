@@ -9,6 +9,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { shortBy } from "../work/facts";
 import { priceOf } from "../work/tile";
 import { hurtNow, keptBy } from "../party/hurt";
+import { idleDay, idleSaid } from "./idle";
 import { opens } from "../sound/press";
 import { TOWN } from "./town";
 
@@ -88,7 +89,7 @@ export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day
 const offWhy = (ctx: ScreenContext, view: View, p: Person): string =>
   keptBy(ctx, view, p.person, true) ?? p.kept ?? (p.at_place?.id === TOWN ? null : p.at_place?.name) ?? "";
 
-/** Somebody's tile on Town: their face and name, "idle", "Hurt" or why they have no work for now under it, and the split of a mix of their own. A press opens their day. */
+/** Somebody's tile on Town: their face and name, why they stand idle, "Hurt" or why they have no work for now under it, and the split of a mix of their own. A press opens their day. */
 export class TownsTile {
   readonly node = el("li", "town-tile");
   private readonly main = el("button", "person-main");
@@ -111,15 +112,15 @@ export class TownsTile {
     const own = onOwn ? day : undefined;
     const { ctx } = this, mix = own && own.job === null && !noMixOn(own) ? mixOf(view, own) : undefined;
     const split = mix?.parts.map((x) => x.share) ?? [], still = own && mix ? stalled(ctx, view, own, mix.parts) : [];
-    const hurt = hurtNow(ctx, view, p.person) !== null, idle = p.stands_idle && !hurt, off = p.day_off && !hurt;
+    const hurt = hurtNow(ctx, view, p.person) !== null, idle = p.stands_idle && !hurt ? idleSaid(ctx, view, idleDay(view, p)) : "", off = p.day_off && !hurt;
     const why = p.no_work && !hurt ? offWhy(ctx, view, p) : "";
     this.main.classList.toggle("greyed", p.no_work);
     fill(this.main, [p.name, p.face, idle, off, hurt, why, split, still, mix?.retired?.id], () => {
-      const pic = face(ctx.art, this.id, p.face, p.name, idle);
+      const pic = face(ctx.art, this.id, p.face, p.name, idle !== "");
       pic.classList.toggle("hurt-mark", hurt);
       const nodes: Node[] = [pic, el("span", "person-name", p.name)];
       if (hurt) nodes.push(el("span", "person-hurt", ctx.word("hurt_short")));
-      if (idle) nodes.push(el("span", "person-idle", ctx.word("idle")));
+      if (idle) nodes.push(el("span", "person-idle", idle));
       if (off) nodes.push(el("span", "person-idle", ctx.word("off_short")));
       if (why) nodes.push(el("span", "person-idle", why));
       if (split.length > 0) {

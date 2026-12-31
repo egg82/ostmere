@@ -92,3 +92,5 @@ class DayView:
     """The mix of their own that they were moved off, while it exists."""
     day_off: bool = False
     """They have a day off (SC72): of a crew of several and a town mix, everybody in it."""
+    cannot: tuple[CardId, ...] = ()
+    """While `idle`: the jobs in the mix that runs that nobody whose day it is can ever have, as another's or for want of the skill."""

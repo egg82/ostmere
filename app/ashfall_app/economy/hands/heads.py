@@ -1,6 +1,9 @@
 """What keeps an entry of the queue from starting now. One that can't is passed over and keeps its place (mixes.controlling)."""
 
-from ...design.cards import ByParty, Card
+from collections.abc import Set
+
+from ...design.cards import ByCrew, ByParty, Card
+from ...design.effects import PersonTarget
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, MixId, StoreId
 from ..cardlife.hurts import in_bed
@@ -12,16 +15,19 @@ from ..loads.laying import stands
 from ..loads.lying import by_load
 from ..limits.rooms import CROWDED, has_room
 from ..settling.free import kept_from, lacks
-from ..stages import between, held_word, own_days, runs_by_tap, takes_hands, under_way
-from ..state import Queued, QueuedHours, QueuedMix, QueuedRun
+from ..stages import between, finished, held_word, own_days, runs_by_tap, takes_hands, under_way
+from ..state import MixRule, Queued, QueuedHours, QueuedMix, QueuedRun
 from ..stores import Town
 from .by_share import lent
 from .line_runs import can_begin, has_hands, line_takes, waits_to_fill
-from .mixes import line_of, retired, retired_in, shares_of
+from .mixes import line_of, retired, retired_in, rule_holds, shares_of
 from ..placing.on_crew import in_town
 
 HANDS = frozenset((Wait.TAP, Wait.DAY))
 """The queue taps it, and comes to it when the hands are free. Whether a card needs a tap follows from what runs, which asks this."""
+
+type Able = Set[CardId] | None
+"""What somebody whose day it is can do, as `mixes.runs` has it."""
 
 
 def cant_start(town: Town, entry: Queued) -> bool:
@@ -64,14 +70,47 @@ def queued_takes(town: Town, store: StoreId) -> bool:
                for entry in town.economy.orders.queue if isinstance(entry, QueuedMix) for card in mix_jobs(town, entry.mix))
 
 
+def stuck(town: Town, mix: MixId, able: Able) -> bool:
+    """It has jobs and none can go on now for who is `able` to do those, so a rule on it is passed over (1158)."""
+    jobs = mix_jobs(town, mix)
+    return bool(jobs) and all(_cant_go_on(town, card, able) or CROWDED + card.id in town.economy.tallies for card in jobs)
+
+
+def _cant_go_on(town: Town, card: Card, able: Able) -> bool:
+    """`_job_waits`, or a job under way is closed again, or it is a job for others. One that nobody has begun is in no `able`: only the player's own
+    is known to be for others."""
+    if able is not None and card.id not in able and (
+            card.standing or under_way(state_of(town.economy, card.id)) or isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)):
+        return True
+    return _job_waits(town, card) or not town.facts.holds(card.when) or finished(state_of(town.economy, card.id), card)
+
+
 def ruled_takes(town: Town, store: StoreId) -> bool:
-    """A rule that holds on anybody's day but the player's asks for a job that draws on the store."""
-    return any(store in line_takes(town, card) for card in _ruled(town))
+    """A rule that holds asks for a job that draws on the store: one on a job, on anybody's day but the player's, or one on a mix that is stuck."""
+    jobs = (card for mix, able in _ruled_mixes(town) if stuck(town, mix, able) for card in mix_jobs(town, mix) if card.standing)
+    return any(store in line_takes(town, card) for card in (*_ruled(town), *jobs))
 
 
 def crowded(town: Town) -> dict[str, int]:
-    """The tallies from here on of the jobs that such rules ask for and that have no room."""
-    return {name: 1 for card in _ruled(town) if not has_room(town, card, begun=(name := CROWDED + card.id) not in town.economy.tallies)}
+    """The tallies from here on of the jobs that such rules ask for and that have no room. Those of a mix have one while none of it can go on."""
+    full = [card.id for card in _ruled(town) if _is_full(town, card)]
+    for mix, able in _ruled_mixes(town):
+        jobs = {card.id: _is_full(town, card) for card in mix_jobs(town, mix)}
+        if all(no_room or _cant_go_on(town, town.plan.catalogue.cards[card], able) for card, no_room in jobs.items()):
+            full += [card for card, no_room in jobs.items() if no_room]
+    return {CROWDED + card: 1 for card in full}
+
+
+def _is_full(town: Town, card: Card) -> bool:
+    return card.standing is not None and not has_room(town, card, begun=CROWDED + card.id not in town.economy.tallies)
+
+
+def _ruled_mixes(town: Town) -> tuple[tuple[MixId, Able], ...]:
+    """Of the rules that hold, on anybody's day, with what each of those whose day it is can do."""
+    from .people import folk_of  # deferred: people -> cards -> by_share -> mixes -> here
+    held = ((who, rule.mix) for who, day in town.economy.days.items() for n, rule in enumerate(day.rules)
+            if isinstance(rule, MixRule) and rule_holds(town, day, n))
+    return tuple(dict.fromkeys((mix, able) for who, mix in held for able in ((None,) if who == PLAYER else folk_of(town).ables(who))))
 
 
 def _ruled(town: Town) -> list[Card]:

@@ -14,8 +14,8 @@ from ..loads.laying import beside
 from ..loads.lying import by_load
 from ..settling.free import free
 from ..shares import NONE, WHOLE
-from ..stages import finished, under_way
-from ..state import (CardShare, CardState, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule,
+from ..stages import under_way
+from ..state import (CardShare, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule,
                      RuleKind, SeasonIs, TapRule)
 from ..stores import Town
 from .days import only, waits_of
@@ -39,7 +39,7 @@ class Runs:
 
 def runs(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = None) -> Runs:
     """`able`: what somebody whose day it is can do, whom a rule on any other job passes by. None: whoever it is. The player's go by `can_begin`, and
-    anybody else's passes on while a store that its job takes waits to fill, or the job has no room."""
+    anybody else's passes on while a store that its job takes waits to fill, or the job has no room. For a rule on a mix see `_can_run`."""
     day = town.economy.days.get(who, Day(None))
     passed = list[int]()
     if (tap := in_hand(town, day)) is not None:
@@ -52,7 +52,7 @@ def runs(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = None) ->
                     return Runs(None, tuple(passed), rule.card, n)
                 passed.append(n)
         elif rule_holds(town, day, n):
-            if _can_run(town, rule.mix):
+            if _can_run(town, rule.mix, None if who == PLAYER else able):
                 if isinstance(rule.when, Otherwise) and who == PLAYER and queued_mix(town):
                     break
                 return Runs(rule.mix, tuple(passed), by=n)
@@ -132,17 +132,11 @@ def ran_out(town: Town, card: CardId) -> bool:
     return work is not None and work.out_of is not None and retired(town, card)
 
 
-def _can_run(town: Town, mix: MixId) -> bool:
-    """A rule's mix runs: it hasn't stopped, and one of them has something to do. One that has been emptied runs too, and the
-    day is idle under it (802)."""
-    shares = shares_of(town, mix)
-    return not retired_in(town, mix) and (not shares or any(_to_do(town, card) for card in shares))
-
-
-def _to_do(town: Town, card: CardId) -> bool:
-    """One that only waits for its store still counts."""
-    job = town.plan.catalogue.cards[card]
-    return town.facts.holds(job.when) and not finished(town.economy.cards.get(card, CardState()), job)
+def _can_run(town: Town, mix: MixId, able: Set[CardId] | None = None) -> bool:
+    """A rule's mix runs: it hasn't stopped, and one of its jobs can go on now, for who is `able` to do that (1158). One that has
+    been emptied runs too, and the day is idle under it (802)."""
+    from .heads import stuck  # deferred: heads -> here
+    return not retired_in(town, mix) and not stuck(town, mix, able)
 
 
 def retired(town: Town, card: CardId) -> bool:

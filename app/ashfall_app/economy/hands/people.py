@@ -1,5 +1,6 @@
 """Whose hands there are, and what each pair does with its time (EN52, EN81, EN97): first a job they are out on, a store that their own
 job waits for, their crew's work, their mix, the town's cards. What can't be used falls to the next, but idle in a mix stays idle, and nobody on a mix the player set does the town's."""
+import math
 from collections.abc import Iterable, Mapping, Set
 from fractions import Fraction
 from functools import cached_property
@@ -109,15 +110,19 @@ class Folk(Crews):
         theirs = (card.id for card in self.for_crew.get(crew, ())) if crew else ()
         return frozenset((*self.for_all, *self.own(who), *theirs)) - self.cant_of(who) - off_work(self.town, who)
 
+    def ables(self, whose: PersonId | CrewId) -> tuple[frozenset[CardId] | None, ...]:
+        """What each of those whose day it is can do. One None where it is nobody's."""
+        people = [who for who in self.here if whose in (who, self.town_mix_of.get(who, self.crew_of.get(who))) or self.sole.get(CrewId(whose)) == who]
+        return tuple(self.can(who, self.crew_of.get(who)) for who in people) or (None,)
+
     def runs_of(self, whose: PersonId | CrewId) -> tuple[Runs, ...]:
         """What is on for each of those whose day it is."""
-        people = [who for who in self.here if whose in (who, self.town_mix_of.get(who, self.crew_of.get(who))) or self.sole.get(CrewId(whose)) == who]
-        return tuple(runs(self.town, whose, self.can(who, self.crew_of.get(who))) for who in people) or (runs(self.town, whose),)
+        return tuple(runs(self.town, whose, able) for able in self.ables(whose))
 
     def now_of(self, whose: PersonId | CrewId) -> Runs:
-        """What is on for that day: a rule's job if any of them can do it."""
+        """What is on for that day: the first of its rules that has something any of them can do."""
         each = self.runs_of(whose)
-        return next((now for now in each if now.card is not None), each[0])
+        return min(each, key=lambda now: math.inf if now.by is None else now.by)
 
     def work_of(self, crew: CrewId, also: tuple[CardId, ...] = (), but: Set[CardId] = frozenset(), off: Set[CardId] = frozenset()) -> tuple[Shares, ...]:
         """A job away from the town has all of them, one at a time. Else their mix, else equal parts of their cards or `works`, and `also`.

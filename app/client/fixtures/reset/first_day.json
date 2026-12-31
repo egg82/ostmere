@@ -836,6 +836,7 @@
     "idle": null,
     "stands_idle": false,
     "day_off": false,
+    "cannot": [],
     "crew_has": null,
     "mix_has": null,
     "job_has": null,

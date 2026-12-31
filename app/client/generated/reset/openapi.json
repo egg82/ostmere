@@ -2758,6 +2758,15 @@
             "title": "Day Off",
             "type": "boolean"
           },
+          "cannot": {
+            "default": [],
+            "description": "While `stands_idle`: the jobs in the mix that runs that nobody whose day it is can do, whatever else holds them.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Cannot",
+            "type": "array"
+          },
           "crew_has": {
             "anyOf": [
               {
