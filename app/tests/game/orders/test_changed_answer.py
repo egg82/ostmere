@@ -30,9 +30,9 @@ def picks(name: str) -> Answer:
 
 
 ANSWERS = (picks("pins"), picks("cage"))
-MADE = replace(book(picked("pins", 12), picked("cage", 24), questions=(question("ask", answers=ANSWERS, changes=ANSWERS),),
-                    states=(StateDef(StateId("way"), StateKind.CHOICE, ("none", "pins", "cage"), "none", None),)))
-MADE = replace(MADE, cards={name: card for name, card in MADE.cards.items() if name in (PINS, CAGE)})
+BOTH = book(picked("pins", 12), picked("cage", 24), questions=(question("ask", answers=ANSWERS, changes=ANSWERS),),
+            states=(StateDef(StateId("way"), StateKind.CHOICE, ("none", "pins", "cage"), "none", None),))
+MADE = replace(BOTH, cards={name: BOTH.cards[name] for name in (PINS, CAGE)})
 
 
 def given(save: Save, answer: str) -> Save:
