@@ -106,6 +106,8 @@ def stood(made: Catalogue) -> Iterator[str]:
     """`seats` names a row of its picture, and every backdrop but the town has one (ruling 565). A beat's list of them is
     two rows, each with room for half of its `who` (ruling 614). `heard` is of the `who`."""
     pictures = {s.id: s.fields.get("seats") for s in made.screens if s.kind == "pictures"}
+    things = {s.id for s in made.screens if s.kind == "scene"}
+    posed = {str(s.fields["pose"]) for s in made.screens if s.kind == "poses"}
     rows = {(s.fields["picture"], s.id): int(str(s.fields["holds"])) for s in made.screens if s.kind == "spots"}
     for name, spot in pictures.items():
         if spot is not None and (name, spot) not in rows:
@@ -114,6 +116,10 @@ def stood(made: Catalogue) -> Iterator[str]:
         for person in beat.heard:
             if person not in beat.who:
                 yield f"{beat.id}: heard {person}, who is not in its who"
+        for who, (spot, pose) in beat.stands.items():
+            known = posed if who in beat.who else {"day", "night"} if who in things else None
+            if known is None or (beat.backdrop, spot) not in rows or pose not in (None, *known):
+                yield f"{beat.id}: stands {who}: not of its who or a scene record, or no such row of {beat.backdrop}, pose or side"
         across = isinstance(beat.seats, tuple)
         named = beat.seats if isinstance(beat.seats, tuple) else (beat.seats,) if beat.seats is not None else ()
         if across and (len(named) != 2 or len(set(named)) != 2):
