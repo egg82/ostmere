@@ -10,7 +10,7 @@ from ...economy.state import Claim
 from ...engine.core.ids import LineKey, StoreId
 from ...story import questions
 from ...story.questions import Choice, Shown
-from ..actions import Refusal
+from ..actions import Refusal, Why
 from ..answers import refused, starts
 from ..told import Beside, LinkTo
 from ..views.book import Decided
@@ -96,7 +96,7 @@ def _answer(d: Desk, q: Question, choice: Choice) -> AnswerView:
     due = d.known.due(choice.cost, d.facts)
     cost: tuple[tuple[StoreId, int, int], ...] = tuple((store, n, d.known.store(store, d.facts).stock) for store, n in due.items())
     refusal = refused(choice, d.known, d.facts)
-    begins = None if choice.stands or refusal else starts(d.save, d.catalogue, q, choice, d.at.town, d.seam)
+    begins = None if choice.stands or refusal and refusal.why is not Why.SHORT else starts(d.save, d.catalogue, q, choice, d.at.town, d.seam)
     return AnswerView(choice.answer.id, lines, refusal, cost, _hours(d, choice.cost), () if choice.grey is not None and not choice.stands else tuple((None, x) for x in lines[1:]), choice.stands, bool(choice.answer.queues), choice.answer.claimed_by is None and any(c.who == PLAYER for c in _owed(d, choice.cost)),
                       begins and StartsView(tuple((store, n, d.known.store(store, d.facts).stock) for store, n in begins.takes.items()), begins.stages))
 

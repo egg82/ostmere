@@ -67,7 +67,7 @@ class Starts:
 
 
 def starts(save: Save, catalogue: Catalogue, question: Question, choice: Choice, town: Town, seam: Seam) -> Starts | None:
-    """None: nothing starts by itself, or what does takes nothing. It is an answer that can be given, and `town` is the save's own. What only the stores hold back is in it."""
+    """None: nothing starts by itself, or what does takes nothing. It is an answer that can be given, or only is short of its own cost, and `town` is the save's own. What only the stores hold back is in it."""
     may = _MAY_START.of(catalogue, lambda: _may_start(catalogue)).get((question.id, choice.answer.id), ())
     if not may:
         return None
