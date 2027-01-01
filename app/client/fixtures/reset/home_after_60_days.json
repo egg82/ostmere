@@ -226,6 +226,7 @@
     ],
     "replaced": false,
     "at": 86000,
+    "brought": [],
     "unheard": false,
     "left_undone": false
    },
@@ -250,6 +251,7 @@
     "hurts": [],
     "replaced": false,
     "at": 86000,
+    "brought": [],
     "unheard": false,
     "left_undone": false
    }
