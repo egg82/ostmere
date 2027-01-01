@@ -24,7 +24,7 @@ class EffectSheets:
 
 
 NARROWED = frozenset({"i-6/r_ash_beds_crop", "ii-6/r_bend_found", "iv-5/r_birth_odds_both", "iv-5/r_birth_odds_one",
-                      "iv-6/r_ash_lamps", "iii-5/r_greens_frost", "iii-5/r_fed_beds_low", "iii-6/r_small_low"})
+                      "iv-6/r_ash_lamps"})
 """The rates that a phrase of the targets still gives a condition their own `when` doesn't say (ruling 1092). It only shrinks."""
 type Sheets = Mapping[str, list[tuple[str, Record]]]
 

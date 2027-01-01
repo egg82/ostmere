@@ -11,9 +11,9 @@ FIRST_GOODS = EffectId("iii-8/r_first_goods")
 OWED_RATES: Mapping[str, tuple[str, ...]] = {
     "E5": ("iv-2/r_clerks_bed", "iv-3/r_water_bed", "iv-3/r_bedstones_low"),
     "S1": ("ii-7/r_post_bare", "v-3/r_ounce_turned", "v-3/r_house_turned"),
-    "S2": ("ii-7/r_edward_beds", "iii-5/r_wall_fog", "iii-5/r_wall_kept", "iii-5/r_forge_down"),
+    "S2": ("ii-7/r_edward_beds",),
     "S3": ("iv-6/r_pupil_metal", "iv-7/r_crack_lens"),
-    "S4": ("iii-8/r_fed_pans_low", "iv-1/r_sheet_load", "iv-1/r_clerk_load",
+    "S4": ("iv-1/r_sheet_load", "iv-1/r_clerk_load",
            "iv-1/r_run_more", "iv-1/r_run_less", "iv-1/r_run_gut_more", "iv-1/r_run_gut_less", "iv-1/r_run_again",
            "iv-3/r_water_load", "iv-4/r_letter_space", "iv-6/r_deep_trip", "iv-6/r_cold_shut",
            "iv-1/price_run/pays/0", "iv-5/r_marian_price"),
