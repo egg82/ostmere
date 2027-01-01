@@ -108,8 +108,8 @@ refusing costs more than asking from run 5, day 12
 29. Thirteen visits answered early, fourteen at most in the plays after twenty days away, and 23 or 24 with everything left, because Owen's third visit, the third morning and each question's day come one after another.
    Proposed: let the neglectful run be long. No two visits running have neither a scene nor a question.
    Ruled (design session 25): yes.
-30. twelfth_sheet should play when the next deep walk is home, and the format can't see a second walk of a card that is done once.
-   Proposed: the real game waits for the walk. Here it is two days after the clerks.
+30. twelfth_sheet plays when the next later deep walk is home: its when reads deep_home, which each such walk sets and o_margin=look sets back.
+   walk_again reads deep_home too, and plays only for a player who hasn't seen it.
    Ruled (design session 25): yes.
 31. The second hold's card is offered whenever something on the list is short and wasn't set low, with or without the fifth thing.
    Proposed: keep. Once it's built, it stays, and hold_2 can't go back to no.

@@ -109,7 +109,7 @@ def no_heir_cooks(made: Catalogue) -> Catalogue:
     return replace(made, cards={**made.cards, **pots})
 
 
-@pytest.mark.parametrize("seed", (0, 2))
+@pytest.mark.parametrize("seed", (0, 1))
 def test_a_store_that_holds_has_its_own_words_and_a_number_in_them(made: Catalogue, seed: int) -> None:
     """Rulings 456 and 467, on the real records: what is picked goes by whether the town's meals go down over a whole day."""
     said, hold = dict[str, str](), "valley_night.9.hold"
