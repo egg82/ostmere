@@ -10,6 +10,7 @@ from ...economy.hands.days import waits_of
 from ...economy.hands.people import crews_now, day_key
 from ...economy.placing.on_crew import in_town
 from ...economy.limits.asked import rule_fits, until_fits
+from ...economy.placing.party_waits import waits_for_press
 from ...economy.placing.town_mixes import all_of
 from ...economy.stages import mixable
 from ...economy.state import CardShare, Mix, MixShare, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
@@ -109,11 +110,11 @@ def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | 
 
 
 def _shut(town: Town, name: CardId) -> Why | None:
-    """Why the queue can't tap that card. None: it `queues_as` something."""
+    """Why the queue can't tap that card. None: it `queues_as` something, or is a trip of the player's own."""
     card = town.plan.catalogue.cards.get(name)
     if card is None:
         return Why.UNKNOWN_CARD
-    return None if queues_as(card, town.facts) else Why.GONE
+    return None if queues_as(card, town.facts) or waits_for_press(town, card) else Why.GONE
 
 
 def _unnamed(town: Town, who: PersonId | CrewId, name: CardId) -> Why | None:

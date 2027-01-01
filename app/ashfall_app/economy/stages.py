@@ -55,6 +55,12 @@ def sent_by_next(economy: Economy, card: Card) -> bool:
             and any(isinstance(entry, QueuedTap) and entry.answered and entry.card == card.id for entry in economy.orders.queue))
 
 
+def own_trip(card: Card, facts: Facts) -> bool:
+    """It takes the player alone away and has a price, so only their own press sends it, and Next gathers for it until then (SC81)."""
+    doer = card.doer
+    return isinstance(doer, ByParty) and not card.at_share and {*doer.come, *doer.if_empty} == {PLAYER} and any(price(card, facts).values())
+
+
 def goes_on(card: Card) -> bool:
     """It has no last time: a line of the mix, or a card that is done as often as there are hours for it."""
     return card.standing is not None or card.stages is None

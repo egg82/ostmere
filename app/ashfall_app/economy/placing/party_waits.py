@@ -1,9 +1,10 @@
 """Whom a party job waits for that can't leave now, whoever is picked (ruling 1130)."""
 from ...design.cards import ByParty, Card
 from ...design.ids import PLAYER, PersonId
-from ..cards import Wait, state_of, waits
+from ..cards import Wait, is_open, state_of, waits
 from ..cardlife.parties import Cant, Why, busy_with, lost, needs_player, party_now, why_not
 from ..cardlife.places import one_or_the_player, places_of
+from ..stages import own_trip
 from ..stores import Town
 
 COMES_BACK = frozenset({Why.BUSY, Why.HURT})
@@ -18,6 +19,14 @@ def ordered(town: Town, card: Card) -> bool:
     """The player has said who goes, or that they go alone, and nobody has left."""
     state = state_of(town.economy, card.id)
     return state.trip is None and (bool(state.next_party) or state.tapped and state.next_party is not None and isinstance(card.doer, ByParty) and not card.doer.least)
+
+
+def waits_for_press(town: Town, card: Card) -> bool:
+    """A trip of the player's own (`own_trip`) that nothing but the stores and their press keeps from leaving."""
+    if not own_trip(card, town.facts) or not is_open(town, card):
+        return False
+    why = set(waits(town, card))
+    return Wait.PARTY in why and why <= {Wait.PARTY, Wait.PILE} and why_not(town, card, PLAYER) is None
 
 
 def goes_again_with(town: Town, card: Card) -> tuple[PersonId, ...]:

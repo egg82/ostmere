@@ -17,7 +17,7 @@ import { opens } from "../sound/press";
 interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, key: string): void }
 /** A double click's usual longest: a second press so soon after a row went is still meant for that row, not for the one that took its place. */
 const TWICE_MS = 500;
-interface Press { out(at: number): void; store(id: string): void }
+interface Press { out(at: number): void; go(page: "store" | "card", id: string): void }
 
 const HOUR = 3600;
 
@@ -71,10 +71,10 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
       if (left === 1) gone = { at, key, when: ctx.press.now() };
       wish(({ queued, queued_on }) => oneOff(queued, queued_on, key));
     },
-    store: (id) => {
+    go: (page, id) => {
       tapFeedback();
       made.leaving?.();
-      ctx.goTo({ page: "store", id });
+      ctx.goTo({ page, id });
     },
   };
 
@@ -97,8 +97,8 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
     const fixed = fixedRows(queued, view.queued_on), read = queued.map((row, at) => onlyRead(row, view.queued_on === at));
-    ids = queued.map((_, at) => `${keys[at]}${read[at] ? " read" : ""}${fixed.has(at) ? " stays" : ""}`);
-    lines = keyed(list, queued.map((row, at) => ({ row, at })), ({ at }) => ids[at]!, lines, ({ at }) => line(ctx, press, moves, read[at]!, fixed.has(at)));
+    ids = queued.map((_, at) => `${keys[at]}${read[at] ? " read" : ""}${fixed.has(at) ? " stays" : ""}${isReady(queued[at]!) ? " ready" : ""}`);
+    lines = keyed(list, queued.map((row, at) => ({ row, at })), ({ at }) => ids[at]!, lines, ({ at }) => line(ctx, press, moves, read[at]!, fixed.has(at), isReady(queued[at]!)));
     queued.forEach((row, at) => { lines.get(ids[at]!)!.draw(row, at, view, keys[at]!); });
     moves.drawn();
     if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
@@ -148,6 +148,9 @@ function after(ctx: ScreenContext, view: View, row: Row, at: number): string[] {
   return view.queued_can && at === first ? [afterRule(ctx, rule)] : [];
 }
 
+/** A trip of the player's own that has all it takes and waits for their press. */
+const isReady = (row: Row): boolean => row.kind === "tap" && row.ready;
+
 const loads = (view: View, row: Row): boolean => "card" in row && view.cards.some((c) => c.card === row.card && byLoad(c));
 
 /** What the row says under its name: that it is under way, then what ends it or how far it is. One that has the whole day, or whose
@@ -158,6 +161,7 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View, at: number
   const said = on || load ? [el("span", "tq-on", load ?? ((stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way")))] : [];
   said.push(...after(ctx, view, row, at).map((words) => el("span", "tq-after", words)));
   if ((row.kind === "hours" || row.kind === "tap" && row.answered) && !on) said.push(el("span", "tq-picked", ctx.word("picked_row")));
+  if (isReady(row)) said.push(el("span", "tq-on", ctx.word("queue_ready")));
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
   if (row.kind === "hours") said.push(el("span", "tq-done", ctx.word("hands_left", { t: tileTime(row.work - row.done_work) })));
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
@@ -176,11 +180,11 @@ function howFar(ctx: ScreenContext, row: Extract<Row, { kind: "run" }>): string 
   return row.left_s === null ? null : tileTime(row.left_s);
 }
 
-/** `read`: nothing of it can be taken out, and where "Remove" stands the room is left empty. `fixed`: it has no handle. */
-function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fixed: boolean): Line {
+/** `read`: nothing of it can be taken out, and where "Remove" stands the room is left empty. `fixed`: it has no handle. `ready`: a press of it opens its card. */
+function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fixed: boolean, ready: boolean): Line {
   const node = el("li", "tq-row"), pick = el("div", "tq-pick"), out = el(read ? "span" : "button", "tq-side"), lacks = el("span", "tq-lacks"), grip = moves.grip(node);
-  const words = el("span", "tq-words"), name = el("span", "tq-name"), full = el("span", "tq-full"), small = el("small");
-  let at = 0, drawn = "";
+  const words = el(ready ? "button" : "span", "tq-words"), name = el("span", "tq-name"), full = el("span", "tq-full"), small = el("small");
+  let at = 0, card = "", drawn = "";
   let short = new Map<string, { node: HTMLElement }>();
   words.append(name, " ", full, small);
   pick.append(words);
@@ -190,17 +194,24 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
     out.addEventListener("click", () => { press.out(at); });
   }
 
+  if (ready) {
+    words.setAttribute("type", "button");
+    opens(words);
+    words.addEventListener("click", () => { press.go("card", card); });
+  }
+
   const lack = (store: string): { node: HTMLElement } => {
     const b = el("button", "tq-lack");
     b.type = "button";
     opens(b);
-    b.addEventListener("click", () => { press.store(store); });
+    b.addEventListener("click", () => { press.go("store", store); });
     return { node: b };
   };
   return {
     node,
     draw: (row, place, view, key) => {
       at = place;
+      if (row.kind === "tap") card = row.card;
       grip.draw(fixed ? null : key);
       const on = view.queued_on === place, said = rowName(ctx, row, on);
       node.classList.toggle("on", on);

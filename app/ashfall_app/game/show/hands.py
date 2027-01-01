@@ -18,6 +18,7 @@ from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, folk_of, jobs_of_crews, one_named
 from ...economy.placing.on_crew import in_town
+from ...economy.placing.party_waits import waits_for_press
 from ...economy.hands.times import run_takes
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened
@@ -211,7 +212,8 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules else None
     flag = held_off(town, card)
     kept = () if lacks or flag or has_hands(town.economy, card.id) else kept_from(town, entry)
-    return QueueRow(entry, bar, ahead, lacks, one_round.laid(town, card), kept, flag, after=after)
+    ready = not lacks and not kept and waits_for_press(town, card)
+    return QueueRow(entry, bar, ahead, lacks, one_round.laid(town, card), kept, flag, ready=ready, after=after)
 
 
 def _has(d: Desk, entry: Queued) -> bool:

@@ -20,6 +20,7 @@ from ....economy.loads.laying import stands
 from ....economy.settling.free import freed_at
 from ....economy.settling.notch import ends_at
 from ....economy.settling.spans import reaches
+from ....economy.placing.party_waits import waits_for_press
 from ....economy.stages import under_way
 from ....economy.state import Day, OnStore
 from ....economy.stores import Town
@@ -34,10 +35,12 @@ from ..picked import held_off, lacks
 def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
     """It can't be tapped now, and waits for nothing but stores or the hands. A full store is a store too. A card left under way waits for
     the hands, unless a tap would give it them now, and after the opening so does one that others are on. Never another crew's job, and nothing
-    while the player is out or in bed. A load can be asked for whatever lies there and whatever the stores hold."""
+    while the player is out or in bed. A trip of theirs, only while it is short. A load can be asked for whatever lies there and whatever the stores hold."""
     kind, lacking = queues_as(card, town.facts), lacks(town, card)
     if kind is Queueing.LOAD:
         return stands(town, card) and not away(town, card)
+    if waits_for_press(town, card):
+        return Wait.PILE in waits(town, card)
     if kind is None or card.id in anothers(town) or lacking and (lacking.people or lacking.why is Why.HURT):
         return False
     if kind is Queueing.RUN:

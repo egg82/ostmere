@@ -3242,6 +3242,11 @@ export interface components {
             /** @description Why a flag keeps it back. Null: none does, or somebody is on it. */
             held: components["schemas"]["Words"] | null;
             /**
+             * Ready
+             * @description A trip of the player's own that has all it takes. It never leaves by itself: the row opens its card, which sends it.
+             */
+            ready: boolean;
+            /**
              * All Day
              * @description It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.
              */
