@@ -169,7 +169,8 @@
 {"piece": "catherine", "state": "standing_needle", "file": "standing_needle_front", "frames": null, "ms": null}
 {"piece": "catherine", "state": "standing_pail", "file": "standing_pail_front", "frames": null, "ms": null}
 {"piece": "catherine", "state": "walking", "file": "front_1", "frames": null, "ms": null}
-{"piece": "charcoal_clamp", "state": "opened", "file": "opened", "frames": null, "ms": null, "flames": "opened_flames"}
+{"piece": "charcoal_clamp", "state": "opened", "file": "opened", "frames": null, "ms": null, "flames": "opened_flames", "size": [80, 48]}
+{"piece": "charcoal_clamp", "state": "smoking", "file": "smoking", "frames": null, "ms": null, "size": [80, 48]}
 {"piece": "charles", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "charles", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "charles", "state": "crouching", "file": "crouching_right", "frames": null, "ms": null}
@@ -281,6 +282,7 @@
 {"piece": "davy", "state": "standing_stone", "file": "standing_stone_front", "frames": null, "ms": null}
 {"piece": "davy", "state": "standing_wood", "file": "standing_wood_front", "frames": null, "ms": null}
 {"piece": "davy", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "deer_and_elk", "state": "bulls_lying", "file": "bulls_lying", "frames": null, "ms": null, "size": [224, 130]}
 {"piece": "denis", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "denis", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "denis", "state": "bending_broom", "file": "bending_broom_right", "frames": null, "ms": null}
