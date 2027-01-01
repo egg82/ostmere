@@ -166,10 +166,10 @@ REACHES = {
     "iii-7/r_children_burnt": POTS, "iii-7/r_table_meat": {"smoke_meat"}, "iii-7/r_table_no_meat": {"smoke_meat"}, "iii-1/r_ore_day": ORE, "iii-3/r_air_shut": ORE,
     "ii-7/r_rope_half": ORE, "iii-1/r_rope_whole": ORE,
     "iii-3/r_lewis_mine": ORE, "iii-5/r_gallery_low": ORE, "iv-4/r_down_ore": ORE, "iv-1/r_deep_lewis_forge": {"make_iron"},
-    "iii-9/r_drop_stone": {"dig_stone"}}
+    "iii-9/r_drop_stone": {"dig_stone"}, "iii-9/r_great_stone": {"dig_stone"}, "iii-9/r_two_stone": {"dig_stone"}}
 """From the words of each rate."""
 SET_AN_HOUR = {**{f"i-6/r_near_{how}": {"dig_roots"} for how in ("full", "thin", "gone")}, "iii-2/r_clay_dig": {"dig_clay"},
-               "iii-2/r_iron_rate": {"make_iron"}, "iii-2/r_axe_wood": {"fell_timber_iron"}}
+               "iii-2/r_iron_rate": {"make_iron"}, "iii-2/r_axe_wood": {"fell_timber_iron"}, "iii-9/r_quarry_cut": {"dig_stone"}}
 """The speeds that say so many an hour of work (limits/kinds.an_hour_set)."""
 
 
