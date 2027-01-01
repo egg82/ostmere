@@ -78,7 +78,7 @@ def _rest_of(made: _Measured) -> Rest:
     Measuring reads the whole town, and a step ends on the save that the next begins with."""
     known = made.known(made.economy, made.catalogue)
     bare = _facts(made.story, made.catalogue, Rest(made.calendar, known), made.calendar)
-    return Rest(made.calendar, known, known.measured(bare))
+    return Rest(made.calendar, known, known.measured(bare), bare)
 
 
 @dataclass(frozen=True)
@@ -110,7 +110,13 @@ def _facts(story: Story, catalogue: Catalogue, rest: Rest, calendar: Calendar) -
     """Nobody may change these: a `Working` that is lent them takes its own before it does."""
     now = since(calendar)
     read = _Read(catalogue, tuple(getattr(story, part) for part in READ), (_kinds(story.states), _kinds(story.fixed)), now, rest.read())
-    return _FACTS.of(read, lambda: Working(story, catalogue, rest, now).facts)
+    return _FACTS.of(read, lambda: _worked(story, catalogue, rest, now))
+
+
+def _worked(story: Story, catalogue: Catalogue, rest: Rest, now: Since) -> KeptFacts:
+    facts = Working(story, catalogue, rest, now).facts
+    facts.uncounted = rest.uncounted
+    return facts
 
 
 def _change(ask: Ask) -> Change:

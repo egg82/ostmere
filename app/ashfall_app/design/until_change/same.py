@@ -1,5 +1,15 @@
 """One work over the facts, and the answer it last gave."""
 from collections.abc import Callable
+from typing import Any
+
+
+class Stands:
+    """The facts between two changes. What is worked out from them alone hangs here, and goes with them."""
+
+    __slots__ = ("kept",)
+
+    def __init__(self) -> None:
+        self.kept: dict[object, Any] = {}
 
 
 class Same[T]:
@@ -7,11 +17,15 @@ class Same[T]:
     `stands`, which is another one after every change."""
 
     def __init__(self, keeps: int = 1, alike: Callable[[object, object], bool] = lambda was, now: was is now) -> None:
-        """The last `keeps` answers, for whoever goes to and fro. `alike` tells a stamp from another where it is more than one object."""
+        """The last `keeps` answers, for whoever goes to and fro; a `Stands` keeps its own. `alike` tells a stamp from another where it is more than one object."""
         self._keeps, self._alike = keeps, alike
         self._last: tuple[tuple[object, T], ...] = ()
 
     def of(self, stamp: object, work: Callable[[], T]) -> T:
+        if isinstance(stamp, Stands):
+            if self not in stamp.kept:
+                stamp.kept[self] = work()
+            return stamp.kept[self]
         kept = self._last   # one read and one write of it: requests run side by side
         for i, (was, answer) in enumerate(kept):
             if self._alike(was, stamp):

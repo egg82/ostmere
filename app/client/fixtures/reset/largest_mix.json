@@ -2789,6 +2789,7 @@
       "name": "Repaint the north shed (2)"
      }
     ],
+    "rules_over": [],
     "jobs_over": [],
     "passed": [],
     "rule_on": 0,
@@ -2827,6 +2828,7 @@
     "mix_has": null,
     "job_has": null,
     "rules": [],
+    "rules_over": [],
     "jobs_over": [],
     "passed": [],
     "rule_on": null,
@@ -2857,6 +2859,7 @@
     "mix_has": null,
     "job_has": null,
     "rules": [],
+    "rules_over": [],
     "jobs_over": [],
     "passed": [],
     "rule_on": null,
@@ -2887,6 +2890,7 @@
     "mix_has": null,
     "job_has": null,
     "rules": [],
+    "rules_over": [],
     "jobs_over": [],
     "passed": [],
     "rule_on": null,
@@ -4603,6 +4607,14 @@
    {
     "word": "rule_job_over",
     "text": "This job is over."
+   },
+   {
+    "word": "rule_need_over",
+    "text": "You don't have to watch for this any more."
+   },
+   {
+    "word": "rule_store_over",
+    "text": "This store is gone."
    },
    {
     "word": "rule_on",

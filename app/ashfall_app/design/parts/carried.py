@@ -1,10 +1,13 @@
 """What a stretch leaves in the save as it ends: the rows of its carried.jsonl. Whatever no row names ends with the stretch."""
+from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
 
 from ...engine.core.ids import StoreId
+from ..cards import Card
 from ..conditions import Condition
+from ..effects import Effect, StoreTarget
 from ..ids import StateId, StretchId
 
 
@@ -42,3 +45,14 @@ class Carry:
     until: Condition | None = None
     values: tuple[tuple[str, str], ...] = ()
     stands: bool = False
+
+
+def left_behind(rows: tuple[Carry, ...], cards: Iterable[Card], effects: Iterable[Effect]) -> frozenset[StoreId]:
+    """The stores of the stretches that are carried, but for those that a row keeps under the name it gives."""
+    ends = {row.stretch for row in rows}
+    named = {t.store for e in effects if e.id.split("/")[0] in ends for t in e.reaches if isinstance(t, StoreTarget)}
+    for card in cards:
+        if card.stretch in ends:
+            work = card.standing
+            named |= {*card.brings, *(s for case in card.inputs for s in case.value), *((s for s, _ in (*work.makes, *work.takes)) if work else ())}
+    return frozenset(named) - {StoreId(row.to or row.id) for row in rows if row.keeps in (Keeps.STORE, Keeps.COUNT)}

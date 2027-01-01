@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
+from ....economy.needs.rules_over import Gone
 from ....economy.state import Me, Pick
 from ....game.actions import OrderList
 from ....game.work import DayKind
@@ -77,6 +78,14 @@ class TapRule(Wire):
 
 
 type Rule = Annotated[MixRule | TapRule, Field(discriminator="kind")]
+
+
+class RuleOver(Wire):
+    """A rule that can never run again. It stays in its place until the player takes it out or changes it."""
+    rule: int
+    """Its position in `rules`, from 0."""
+    over_by: Gone
+    """What is gone: `rule_need_over`, `rule_store_over`, `rule_job_over`. Where it is more than one of them, the first in this order."""
 
 
 class RuleNeed(Wire):
@@ -210,8 +219,10 @@ class Day(Wire):
     job_has: int | None
     """What `job` has of the day beside claims, in basis points. Null: no job, or no claims."""
     rules: list[Rule]
+    rules_over: list[RuleOver] = []
+    """Those of `rules` that can never run again, each with what is gone. They keep their places, and are neither `passed` nor `holding`."""
     jobs_over: list[int] = []
-    """The positions in `rules`, from 0, of those that can never run again, because their job is over: `rule_job_over`."""
+    """Of `rules_over`, those whose job is gone, for a page that was open before the field was there. It goes with the release after 1163's."""
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
     rule_on: int | None

@@ -106,6 +106,8 @@ class Picture:
     """The parts with ash in the air. Empty: none."""
     ash_amount: int = 0
     """How many times what falls in the opening. 0 where there is none."""
+    from_post: frozenset[PersonId] = frozenset()
+    """Who lives at the post and is in town now, drawn here or indoors. Their tile goes by it (SC72)."""
 
 
 class GroupKind(Enum):
