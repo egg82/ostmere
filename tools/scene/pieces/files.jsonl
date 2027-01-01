@@ -422,6 +422,7 @@
 {"piece": "far_glows", "state": "fire_flames", "file": "fire_flames", "frames": 8, "ms": 160}
 {"piece": "far_glows", "state": "red", "file": "red", "frames": 8, "ms": 160}
 {"piece": "far_glows", "state": "wide", "file": "wide", "frames": 8, "ms": 160}
+{"piece": "fire_and_blankets", "state": "blankets", "file": "blankets", "frames": null, "ms": null, "flames": "blankets_flames"}
 {"piece": "florence", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "florence", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "florence", "state": "bound_feet_asleep_sitting", "file": "bound_feet_asleep_sitting_front", "frames": null, "ms": null}
@@ -1225,6 +1226,7 @@
 {"piece": "road_lamps", "state": "four_night", "file": "four_night", "frames": null, "ms": null, "flames": "four_night_flames"}
 {"piece": "road_lamps", "state": "framed", "file": "framed", "frames": null, "ms": null, "flames": "framed_flames"}
 {"piece": "road_lamps", "state": "lit", "file": "lit", "frames": null, "ms": null, "flames": "lit_flames"}
+{"piece": "road_lamps", "state": "lit_aside", "file": "lit_aside", "frames": null, "ms": null, "flames": "lit_aside_flames"}
 {"piece": "road_lamps", "state": "low_0", "file": "low_0", "frames": null, "ms": null, "flames": "low_0_flames"}
 {"piece": "road_lamps", "state": "low_2", "file": "low_2", "frames": null, "ms": null, "flames": "low_2_flames"}
 {"piece": "road_lamps", "state": "low_3", "file": "low_3", "frames": null, "ms": null, "flames": "low_3_flames"}

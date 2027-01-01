@@ -30,12 +30,13 @@ low_whole = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.7
 # The Clear's frost along the top edges of a new roof, and on the roof alone.
 camp_frost = ["_house", "_cut_thatch | dust frost 2"]
 low_frost = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.74 0.62 | dust frost 2"]
-# By night a board stands before the door, so what shows is the light through a gap between two boards on either side.
-_gaps = ["rect 10 1 ember2 | lit | each 21,109 82,109", "rect 6 1 flame | lit | each 23,109 84,109"]
-low_lit = ["low_whole", "_gaps"]
-low_frost_lit = ["low_frost", "_gaps"]
-camp_lit = ["camp_whole", "_gaps"]
-camp_frost_lit = ["camp_frost", "_gaps"]
+# By night a board stands before the door, so what shows is the door standing ajar: a strip of light down the one edge the
+# board leaves clear.
+_ajar = ["rect 1 24 ember2 | lit | at 67 96", "rect 1 24 flame | lit | at 68 96"]
+low_lit = ["low_whole", "_ajar"]
+low_frost_lit = ["low_frost", "_ajar"]
+camp_lit = ["camp_whole", "_ajar"]
+camp_frost_lit = ["camp_frost", "_ajar"]
 under_earth = "clay_heap.heap"
 loft_timber = ["pole_bridge.planks", "roof_props.prop | turn | ramp wetwood | each 2,-7 6,-3"]
 hall_posts = ["_cut_posts", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
@@ -74,7 +75,8 @@ wall_3 = "_pales | row 2 46"
 _old = "wall_3 | row 2 56 | mul 0.62 0.66 0.72"
 wall_1 = "_pales | sub 0 0 16 38"
 wall_2 = "_pales"
-_dome = "4 | sub 4 0 88 55 | clear 0 0 3 24 | clear 81 0 7 24"
+# The thatch as dull as the same straw is by the later camp (small_huts._camp_hut).
+_dome = "4 | sub 4 0 88 55 | clear 0 0 3 24 | clear 81 0 7 24 | mul 0.7 0.68 0.72"
 roof = "_dome"
 store = ["wall_3 | sub 2 8 72 30 | at 8 44", "4 | sub 21 55 18 29 | at 35 45", "_dome"]
 holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23,16 30,13"
@@ -91,8 +93,8 @@ stockade_round = ["_old", "_old | at 70 0", "_side | mul 0.62 0.66 0.72 | each 0
 rising_1 = ["wall_1", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
 rising_2 = ["wall_2", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
 raised_roof = ["roof", "rect 1 1 ink | fade 0.004 | each 0,0 86,73"]
-store_lit = ["store", "rect 40 2 ember1 | lit | fade 0.5 | at 23 50", "rect 6 3 flame | lit | each 30,49 51,49"]
-raised_lit = ["raised_roof", "rect 40 2 ember1 | lit | fade 0.5 | at 23 50", "rect 6 3 flame | lit | each 30,49 51,49"]
+store_lit = ["store", "small_huts._doorway | at 37 55"]
+raised_lit = ["raised_roof", "small_huts._doorway | at 37 55"]
 _post = ["3 | sub 117 0 8 5 | mul 0.72 0.74 0.8", "3 | sub 117 34 8 13 | mul 0.72 0.74 0.8 | at 0 5"]
 _earth = "oval 9 4 earth1 | fade 0.8"
 stakes_2 = ["_earth | each 3,25 0,29", "_post | each 4,10 1,14", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
@@ -202,8 +204,9 @@ _straw = "_roof | sub 0 0 92 47"
 _wide = ["_left | sub 0 0 24 29", "_door | at 24 0", "_right | sub 7 0 24 29 | at 42 0"]
 larger = ["_wide | at 7 27", "_straw | size 80 36"]
 _step = ["rect 24 5 stone0", "rect 22 3 stone2 | at 1 1", "rect 22 1 stone3 | at 1 1"]
-fresh = ["_wide | at 7 27", "_straw | size 80 36 | mul 1.12 1.1 0.95"]
-fresh_frost = ["_wide | at 7 27", "_straw | size 80 36 | mul 1.12 1.1 0.95 | dust frost 2", "_straw | size 80 36 | mul 1.12 1.1 0.95 | sub 0 24 80 12 | at 0 24"]
+# Its straw as dull as the later camp's, so that a roof keeps its colour from act to act.
+fresh = ["_wide | at 7 27", "_straw | size 80 36 | mul 0.7 0.68 0.72"]
+fresh_frost = ["_wide | at 7 27", "_straw | size 80 36 | mul 0.7 0.68 0.72 | dust frost 2", "_straw | size 80 36 | mul 0.7 0.68 0.72 | sub 0 24 80 12 | at 0 24"]
 lane = ["_wide | sub 3 0 60 29 | at 5 25", "_straw | size 70 33"]
 _long_wall = ["_left", "_right | sub 0 0 16 27 | row 2 16 | at 31 0", "_door | at 63 0", "_right | sub 0 0 16 27 | row 4 16 | at 81 0", "_right | at 145 0"]
 _long_roof = ["_straw | sub 0 0 45 47", "_straw | sub 36 0 20 47 | row 5 20 | at 45 0", "_straw | sub 47 0 45 47 | at 143 0"]
@@ -228,7 +231,7 @@ camp_fire = ["_stones", "oval 14 7 ember0 | lit | at 22 21", "round_hearth._flam
 stepped = ["fresh", "_step | at 28 54"]
 stepped_frost = ["fresh_frost", "_step | at 28 54"]
 # A room with a small fire somewhere inside, not the fire: dim, and a little warmer towards the floor.
-_doorway = ["rect 14 7 broth0 | lit", "rect 14 7 tan2 | lit | at 0 7", "rect 14 4 broth1 | lit | at 0 14"]
+_doorway = ["rect 14 18 tan0 | lit", "rect 10 16 tan1 | lit | at 2 2", "rect 8 12 tan2 | lit | at 3 6", "rect 6 7 broth0 | lit | at 4 11", "rect 4 3 broth1 | lit | at 5 15"]
 stepped_lit = ["stepped", "_doorway | at 33 36"]
 stepped_frost_lit = ["stepped_frost", "_doorway | at 33 36"]
 # A small lit window in the planks, two panes: what says that somebody is asleep inside. No more light than the hall's gaps.
