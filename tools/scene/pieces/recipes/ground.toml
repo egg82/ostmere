@@ -271,7 +271,7 @@ post = ["oval 13 5 frost | fade 0.35 | at -4 21", "_post", "rect 7 2 frost | at 
 [causeways]
 _planks = "1 | sub 6 4 54 40 | ramp greywood | mul 0.82 0.83 0.86"
 timber = ["_planks | sub 0 0 48 40 | row 2 48 | at 48 0", "rect 1 1 ink | fade 0.004 | each 0,0 144,39"]
-_paving = ["2 | row 3 32 | mul 0.46 0.48 0.53 | at 0 0", "rect 96 5 stone0 | at 0 16", "rect 96 1 ink | at 0 20", "rect 1 5 ink | row 6 16 | at 7 16"]
+_paving = ["2 | row 3 32 | mul 0.73 0.74 0.765 | at 0 0", "rect 96 1 ash | at 0 0", "rect 96 5 stone1 | mul 0.77 0.77 0.79 | at 0 16", "rect 96 1 stone0 | mul 0.75 0.75 0.75 | at 0 20", "rect 1 5 stone0 | mul 0.75 0.75 0.75 | row 6 16 | at 7 16"]
 stone = "_paving"
 two_heights = ["_paving | sub 0 0 48 21 | at 48 0", "rect 48 6 stone1 | at 48 21", "rect 48 1 stone0 | at 48 26", "_paving | sub 0 0 48 21 | at 0 6"]
 _bundle = "3 | sub 0 1 14 14 | turn | ramp dead | mul 0.72 0.7 0.68"
