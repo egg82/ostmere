@@ -6,9 +6,9 @@ line = { today = "grounds.far_off.track walls" }
 furrows = { today = "grounds.far_off.field walls" }
 
 [clay_hearth]
-stage_1 = { today = "day_three.daythree_pieces.hearth 1" }
-stage_2 = { today = "day_three.daythree_pieces.hearth 2" }
-stage_3 = { today = "day_three.daythree_pieces.hearth 3" }
+stage_1 = { today = "day_three.daythree_pieces.hearth 1", flames = "flames_1" }
+stage_2 = { today = "day_three.daythree_pieces.hearth 2", flames = "flames_2" }
+stage_3 = { today = "day_three.daythree_pieces.hearth 3", flames = "flames_3" }
 cold_1 = { today = "day_three.daythree_pieces.cold 1" }
 cold_2 = { today = "day_three.daythree_pieces.cold 2" }
 cold_3 = { today = "day_three.daythree_pieces.cold 3" }
@@ -29,7 +29,8 @@ steep = { today = "pieces.forms.roofs.wood_roof" }
 [ridge_watch]
 ring = { today = "pieces.forms.camp.watch_fire ring" }
 laid = { today = "pieces.forms.camp.watch_fire laid" }
-lit = { today = "pieces.forms.camp.watch_fire lit" }
+lit = { today = "pieces.forms.camp.watch_fire lit", flames = "flames" }
+flames = { today = "pieces.forms.camp.watch_fire flames" }
 
 [pole_bay]
 open = { today = "pieces.forms.shelters.bay front low" }
@@ -41,7 +42,7 @@ steep_back = { today = "pieces.forms.shelters.bay back steep" }
 white = { today = "pieces.forms.frost.over_town" }
 
 [crack_glow]
-red = { today = "day_three.daythree_world.warm_glow 146" }
+red = { today = "day_three.daythree_world.warm_glow 146", lit = "red" }
 
 [track_kill]
 kill = { today = "pieces.forms.tracks.kill walls" }
@@ -56,7 +57,7 @@ stage_2 = { today = "pieces.beds.turned 3" }
 _clods = { today = "day_four.dayfour_made.turned 1" }
 
 [ridge_light]
-lit = { today = "draw.night.ridge" }
+lit = { today = "draw.night.ridge", lit = "light" }
 
 [ridge_shapes]
 row = { today = "day_four.dayfour_world.ridge_shapes walls" }
@@ -66,6 +67,9 @@ eyes = { today = "day_four.dayfour_world.eyes" }
 
 [worn_ground]
 paths = { today = "grounds.worn.paths town | day_one.dayone_pieces.cleared" }
+
+[tree_taken]
+bare = { today = "grounds.worn.felled town tree" }
 
 [opened_ground]
 bare = { today = "day_one.dayone_pieces.cleared" }
@@ -78,7 +82,7 @@ evening_backed = { today = "draw.parts.firelight 0.55 + draw.parts.firelight 0.2
 
 [opened_fire]
 laid = { today = "pieces.forms.camp.camp_fire laid" }
-lit = { today = "pieces.forms.camp.camp_fire lit" }
+lit = { today = "pieces.forms.camp.camp_fire lit", flames = "flames" }
 flames = { today = "pieces.forms.camp.camp_fire flames" }
 _from_above = { today = "day_one.dayone_pieces.flames" }
 

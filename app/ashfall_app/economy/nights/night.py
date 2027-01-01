@@ -28,7 +28,7 @@ from .road import on_road, rested
 from .weekly import every_week
 from ..settling.day import brought
 from ..shares import NONE
-from ..state import CardState, Economy
+from ..state import UNTOUCHED, Economy
 from ..limits.floors import spare
 from ..limits.kinds import of_other_hands
 from ..stores import MEALS, Town, acts, amount_in, amounts
@@ -147,7 +147,7 @@ def _put_up(town: Town) -> Economy:
             continue
         assert isinstance(effect.amount, Fraction)
         for card in (t.card for t in effect.within if isinstance(t, CardTarget)):
-            state = economy.cards.get(card, CardState())
+            state = economy.cards.get(card, UNTOUCHED)
             stages = town.plan.catalogue.cards[card].stages or 0
             if state.stage < stages:
                 put = replace(state, stage=min(stages, state.stage + int(effect.amount)), work=None, ends=None, paid={}, held=False)

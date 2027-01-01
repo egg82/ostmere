@@ -84,7 +84,7 @@ export function workPage(ctx: TabContext): Tab {
     return looked.fresh((card) => deck.shows(card));
   };
   const showNext = (card: string): void => { if (phone()) hands.openNext(card); else queue.bring(card); };
-  return { node, draw, fresh, showNext, showCard: (card) => deck.row(card)?.bring(), away: () => deck.leave(), left: () => { deck.leave(); looked.left(); } };
+  return { node, draw, fresh, showNext, showCard: (card, open) => deck.row(card)?.bring(open), away: () => deck.leave(), left: () => { deck.leave(); looked.left(); } };
 }
 
 function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {

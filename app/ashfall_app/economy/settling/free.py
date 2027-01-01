@@ -68,17 +68,20 @@ def _stage_done(town: Town, card: CardId) -> Town:
 def waits_for_more(town: Town, entry: QueuedTap | QueuedRun, piles: Set[StoreId] | None = None) -> bool:
     """A season, a person, a level, a flag or no room for what it makes keeps it from starting, whatever is in the stores."""
     from ..cards import WAITS, Wait, is_open  # deferred, as in `lacks`
-    from ..hands.heads import HANDS, away
+    from ..hands.heads import HANDS, keeps_from_next
     from ..hands.line_runs import held_line
     from ..limits.rooms import has_room
     from ..loads.laying import stands
+    from ..placing.party_waits import waits_for_press
     card = town.plan.catalogue.cards[entry.card]
-    if away(town, card) and not by_load(card) or card.standing is not None and not has_room(town, card, piles):
+    if keeps_from_next(town, card) and not by_load(card) or card.standing is not None and not has_room(town, card, piles):
         return True
     if isinstance(entry, QueuedRun):
         return held_line(town, card.id)
     if by_load(card):
         return not stands(town, card)
+    if waits_for_press(town, card):
+        return False
     return not is_open(town, card) or any(holds(town, card) for why, holds in WAITS if why not in HANDS and why is not Wait.PILE)
 
 

@@ -3,7 +3,7 @@
 # somebody sitting has instead, on the knees, bowed over it; `side` is the thing as it is seen from the side. Drawn as held by somebody facing left.
 
 [lamp]
-art = { rows = "..ooo.. .o...o. .oiiio. oefffeo oeffeeo oefffeo .oiiio. .ooooo.", o = "outline", i = "iron1", e = "glow", f = "white" }
+art = { lit = "ef", rows = "..ooo.. .o...o. .oiiio. oefffeo oeffeeo oefffeo .oiiio. .ooooo.", o = "outline", i = "iron1", e = "glow", f = "white" }
 grip = [3, 0]
 
 [spade]
@@ -127,7 +127,7 @@ grip = [13, 4]
 hand = "both"
 
 [covered_lamp]
-art = { rows = "...ooo.. ..o...o. ...oho.. ..ohllo. .ohlldlo .ollldlo ohlldllo ooeeeeo.", o = "outline", h = "lead3", l = "lead2", d = "lead1", e = "glow" }
+art = { lit = "e", rows = "...ooo.. ..o...o. ...oho.. ..ohllo. .ohlldlo .ollldlo ohlldllo ooeeeeo.", o = "outline", h = "lead3", l = "lead2", d = "lead1", e = "glow" }
 grip = [4, 0]
 
 [page]

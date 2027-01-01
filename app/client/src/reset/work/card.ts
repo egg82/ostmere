@@ -185,13 +185,14 @@ export class CardRow {
     openOver(this.node, this.sheet);
   }
 
-  /** Brings the tile into view and lets it glow (a link led here). The sheet stays shut, so one Back goes back. */
-  bring(): void {
+  /** Brings the tile into view and lets it glow (a link led here). The sheet stays shut, so one Back goes back, unless the press was to open it. */
+  bring(open = false): void {
     this.node.scrollIntoView({ block: "center" });
     this.top.focus({ preventScroll: true });
     this.found = true;
     this.redraw();
     document.addEventListener("pointerdown", () => { this.found = false; this.redraw(); }, { capture: true, once: true });
+    if (open) this.show();
   }
 
   /** The card is over: its sheet goes with it. */

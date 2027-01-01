@@ -13,6 +13,8 @@ from PIL import Image, ImageDraw
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
 from pieces import build, figures, poses, things   # tools/scene, on the path from the line above
+from pieces.people import beds
+from tests.scene.pieces.blank import bedroll
 
 SHEETS = build.ROOT / "content/reset/sheets"
 Pair = tuple[str, str]
@@ -52,11 +54,12 @@ def made_states() -> dict[str, set[str]]:
 def states(monkeypatch: pytest.MonkeyPatch) -> dict[str, set[str]]:
     held = things.Thing(Image.new("RGBA", (3, 9), "red"), (1, 4), "one")
 
-    def thing(name: str) -> things.Thing:
+    def thing(name: str, marked: bool = False) -> things.Thing:
         return held
 
     def worn(who: figures.Figure, chain: str, *asked: object) -> figures.Figure:
         return who   # a wear changes pixels, not names
+    monkeypatch.setattr(beds, "bedroll", bedroll)
     monkeypatch.setattr(figures, "thing", thing)
     monkeypatch.setattr(figures, "worn", worn)
     return made_states()

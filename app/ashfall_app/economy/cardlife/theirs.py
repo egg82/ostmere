@@ -12,6 +12,7 @@ from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cards import Wait, state_of, waits
 from ..hands.people import Folk, folk_of
+from ..settling.once import once
 from ..skills.pupils import pupil
 from ..stores import Town
 from .parties import why_not
@@ -21,6 +22,7 @@ type Named = tuple[CrewId | None, tuple[PersonId, ...]]
 _NAMING = Same[tuple[Card, ...]](keeps=2)
 
 
+@once
 def theirs(town: Town) -> Mapping[CardId, tuple[Named, ...]]:
     """Each job that is somebody else's, with who does it. One whose crew is a state that can still be changed to the player stays
     the player's until it is done, whoever is named now, so that it doesn't move about."""

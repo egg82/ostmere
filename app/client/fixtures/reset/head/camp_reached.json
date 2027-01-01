@@ -75,7 +75,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -174,7 +175,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 7200000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -287,7 +289,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -407,7 +410,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -916,6 +920,7 @@
     "need_out": null,
     "brought": null,
     "ends_at": null,
+    "ends_holding": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -928,6 +933,7 @@
     "need_out": null,
     "brought": null,
     "ends_at": null,
+    "ends_holding": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -940,6 +946,7 @@
     "need_out": null,
     "brought": null,
     "ends_at": null,
+    "ends_holding": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -2111,7 +2118,11 @@
    },
    {
     "word": "picked_row",
-    "text": "You said you'd do this, so it stays here until it starts."
+    "text": "You decided on this, so it stays here until it starts."
+   },
+   {
+    "word": "queue_ready",
+    "text": "Ready to go"
    },
    {
     "word": "picked_gone",

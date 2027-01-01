@@ -535,6 +535,7 @@
 {"field": "for", "value": "bed with no pelt", "what": "each bed at home that has no pelt yet"}
 {"field": "for", "value": "bound_lamp", "what": "each road lamp bound to a stone, lamps_bound of them"}
 {"field": "for", "value": "bound_lamp_more_than_last", "what": "each lamp bound, where every one takes more than the one before it: one stone, then two, and so on"}
+{"field": "for", "value": "brush_section", "what": "each section of the causeway laid in bundles of brush, laid_bundles of them"}
 {"field": "for", "value": "build, once", "what": "once for each build, whatever is being built"}
 {"field": "for", "value": "bundle", "what": "each bundle a clerk walk brings home"}
 {"field": "for", "value": "cairn searched", "what": "each cairn searched, once"}

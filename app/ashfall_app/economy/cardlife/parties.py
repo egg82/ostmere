@@ -16,8 +16,9 @@ from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ..cards import base, leaves_out, set_now, state_of
 from ..settling.by_facts import lives_at, people_in
+from ..settling.once import once
 from ..skills.tops import paced
-from ..stages import TOWN, goes_again, only_read, price
+from ..stages import TOWN, goes_again, only_read, price, sent_by_next
 from ..state import Economy, Trip
 from ..stores import Town, acts, number_of
 from .hurts import in_bed, off_work
@@ -128,6 +129,7 @@ def comes_in(town: Town, card: Card, person: PersonId) -> bool:
     return card.place == TOWN and isinstance(card.doer, ByParty) and {*card.doer.come, *card.doer.if_empty} == {person} and lives_at(town.facts, person) == "post"
 
 
+@once
 def party_now(town: Town, card: Card) -> Party:
     """Those the player picked, whole or not at all, but for the dead and whoever has gone, whose places stand empty (answer 393). With nobody picked, as many of the card's own as there are places for, once
     nobody has to be sent, or whoever the player's rule picks (EN44)."""
@@ -143,7 +145,7 @@ def party_now(town: Town, card: Card) -> Party:
     asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
     kept_from = [c for p in asked if (c := why_not(town, card, p))]
     alone = doer.least == 0 and state.tapped and state.next_party is not None
-    by_itself = state.next_party == () and not alone and not town.facts.holds(doer.waits)
+    by_itself = state.next_party == () and not alone and (not town.facts.holds(doer.waits) or sent_by_next(town.economy, card))
     rule = rule_for(town, card) if not picked and not alone and state.next_party is not None else None
     ruled = fills(town, card, rule, tuple(p for p in could if p not in cant), len(_ever(town, card, could)) > 1) if rule else None
     unfilled = ruled if isinstance(ruled, Unfilled) else None

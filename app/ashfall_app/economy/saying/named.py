@@ -25,7 +25,7 @@ from ..nights.jars import lamp_nights_left
 from ..settling.by_facts import people_in
 from ..settling.counts import LAMPS_BEFORE
 from ..stages import finished
-from ..state import CardState
+from ..state import UNTOUCHED, CardState
 from ..stores import EATS, LAMP_OIL, MEALS, STRIPS, amount_in, cap, cellar_room, mouths, tonight
 from .asked import DAY, HOUR, TownAsked, amount, of
 from .food_names import FOOD as FOOD_NAMES
@@ -49,7 +49,7 @@ def _bank_stones(town: TownAsked) -> Answer:
 def _bed_beds(town: TownAsked) -> Answer:
     """One stage's share of the beds a begun card pays. Of two pays that both hold, the later is the one kept."""
     begun = [(card, [e for e, _ in card.pays if of(e, BEDS) and town.facts.holds(e.when)])
-             for card in town.catalogue.cards.values() if card.stages and town.at.town.economy.cards.get(card.id, CardState()).stage]
+             for card in town.catalogue.cards.values() if card.stages and town.at.town.economy.cards.get(card.id, UNTOUCHED).stage]
     found = [amount(pays[-1]) / card.stages for card, pays in begun if pays and card.stages]
     if not found:
         raise NoNumber("no beds dug")
@@ -150,7 +150,7 @@ def _map_sheets(town: TownAsked) -> Answer:
 
 
 def _state_of(town: TownAsked, card: str) -> CardState:
-    return town.at.town.economy.cards.get(CardId(card), CardState())
+    return town.at.town.economy.cards.get(CardId(card), UNTOUCHED)
 
 
 def _deer_left(town: TownAsked) -> Fraction:

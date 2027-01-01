@@ -1,12 +1,12 @@
 {"id": "ruin", "picture": "town", "at": [0, 150], "for": "the ruin and its wall", "holds": 0, "footprint": {"w": 256, "h": 125}, "box": [0, 25, 256, 150], "during": "i-1 to after-the-ending"}
 {"id": "cellar", "picture": "town", "at": [88, 147], "for": "the cellar under the ruin wall; CELLAR is the middle of its mouth", "holds": 1, "footprint": {"w": 42, "h": 40}, "box": [66, 130, 108, 170], "door": [76, 176], "during": "i-4 to after-the-ending"}
 {"id": "drying_wall", "picture": "town", "at": [108, 163], "for": "the drying wall and the roof over it", "holds": 2, "row": [20, 0], "footprint": {"w": 82, "h": 43}, "box": [108, 120, 190, 163], "during": "i-1 to ii-3"}
-{"id": "rack_roof", "picture": "town", "at": [86, 340], "for": "the same roof, carried on along the ruin wall when people sleep under it", "holds": 12, "row": [34, 0], "rows": {"of": 6, "step": [0, 52]}, "footprint": {"w": 148, "h": 47}, "box": [108, 120, 256, 167], "door": [114, 168], "during": "ii-4 to after-the-ending"}
+{"id": "rack_roof", "picture": "town", "at": [86, 340], "for": "the same roof, carried on along the ruin wall when people sleep under it", "holds": 12, "row": [66, 0], "rows": {"of": 6, "step": [0, 52]}, "footprint": {"w": 148, "h": 47}, "box": [108, 120, 256, 167], "door": [114, 168], "during": "ii-4 to after-the-ending"}
 {"id": "larder", "picture": "town", "at": [86, 197], "for": "the larder; its floor spreads from FLOOR (140, 176)", "holds": 1, "footprint": {"w": 56, "h": 32}, "box": [86, 165, 142, 197], "door": [114, 200], "during": "i-1 to after-the-ending"}
 {"id": "dig", "picture": "town", "at": [40, 196], "for": "the dig beside the old ruin wall", "holds": 3, "row": [0, -14], "footprint": {"w": 60, "h": 30}, "box": [10, 196, 70, 226], "door": [74, 222], "during": "iii-9 to after-the-ending"}
 {"id": "dug_store", "picture": "town", "at": [76, 232], "for": "the dug store beside the cellar; the turnips lie in it", "holds": 2, "row": [16, 0], "footprint": {"w": 52, "h": 24}, "box": [76, 208, 128, 232], "door": [102, 236], "during": "larder_kind=dug & stage:dig_store>=1"}
 {"id": "smoking_rack", "picture": "town", "at": [112, 298], "for": "the smoking rack; the rail and the nets hang here too", "holds": 4, "row": [20, 0], "footprint": {"w": 72, "h": 36}, "box": [76, 252, 148, 288], "door": [86, 294], "during": "i-1 to after-the-ending"}
-{"id": "edith_house", "picture": "town", "at": [28, 334], "for": "the small house past the end of the rack", "holds": 2, "row": [14, 0], "footprint": {"w": 64, "h": 44}, "box": [28, 290, 92, 334], "door": [60, 338], "during": "stage:reed_roof>=1"}
+{"id": "edith_house", "picture": "town", "at": [32, 366], "for": "the small house past the end of the rack", "holds": 2, "row": [42, -32], "footprint": {"w": 64, "h": 44}, "box": [28, 242, 92, 286], "door": [60, 290], "during": "stage:reed_roof>=1"}
 {"id": "far_rack", "picture": "town", "at": [140, 318], "for": "the rough second rack", "holds": 3, "row": [20, 0], "footprint": {"w": 60, "h": 22}, "box": [140, 296, 200, 318], "door": [170, 322], "during": "ii-1 to ii-5"}
 {"id": "clay_hearth", "picture": "town", "at": [266, 306], "for": "the first fire and the clay hearth round it; also \"the fire outside the hall\"", "holds": 4, "row": [20, 0], "footprint": {"w": 90, "h": 68}, "box": [228, 182, 318, 250], "door": [236, 262], "during": "until stage:hearth>=1"}
 {"id": "the_hearth", "picture": "town", "at": [228, 262], "for": "the Hearth, on the ground the clay hearth leaves", "holds": 8, "row": [12, 0], "footprint": {"w": 94, "h": 80}, "box": [228, 182, 322, 262], "door": [236, 270], "during": "stage:hearth>=1"}
@@ -50,7 +50,7 @@
 {"id": "by_fire", "picture": "town", "at": [196, 236], "for": "BY_FIRE of I-1 and I-2: kneeling at the left of the fire, by the warm stone", "holds": 1, "during": "i-1 to v-5"}
 {"id": "at_the_fire", "picture": "town", "at": [222, 284], "for": "AT_THE_FIRE", "holds": 1, "during": "i-1"}
 {"id": "hearth_near", "picture": "town", "at": [282, 322], "for": "the near side of the hearth", "holds": 2, "row": [32, 0], "during": "i-4 to v-5"}
-{"id": "fire_far", "picture": "town", "at": [278, 174], "for": "the far side of the fire, N1_FAR", "holds": 2, "row": [24, 0], "during": "i-1 to v-5"}
+{"id": "fire_far", "picture": "town", "at": [278, 174], "for": "the far side of the fire, N1_FAR", "holds": 2, "row": [48, 8], "during": "i-1 to v-5"}
 {"id": "fire_left_front", "picture": "town", "at": [227, 309], "for": "N3_BY_FIRE", "holds": 1, "during": "i-2 to after-the-ending"}
 {"id": "fire_right_front", "picture": "town", "at": [320, 282], "for": "N4_BY_FIRE, the short stool", "holds": 1, "during": "i-2 to after-the-ending"}
 {"id": "edge_of_light", "picture": "town", "at": [230, 280], "for": "EDGE_OF_LIGHT", "holds": 1, "during": "i-1 to i-6"}
@@ -93,7 +93,7 @@
 {"id": "lane", "picture": "town", "at": [160, 540], "for": "the lane beside the houses", "holds": 3, "row": [0, 24], "during": "after-the-ending"}
 {"id": "whole", "picture": "town", "at": [480, 416], "for": "the whole picture: sky, ash, frost, every roof", "holds": 0, "during": "i-1 to after-the-ending"}
 {"id": "hall_row_back", "picture": "hall", "at": [100, 84], "for": "first row of beds, along the back wall, filled from the door end", "holds": 12, "row": [66, 0], "rows": {"of": 5, "step": [0, 22]}, "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
-{"id": "hall_row_middle", "picture": "hall", "at": [100, 204], "for": "second row of beds, between the table and the front row", "holds": 12, "row": [24, 0], "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
+{"id": "hall_row_middle", "picture": "hall", "at": [100, 204], "for": "second row of beds, between the table and the front row", "holds": 12, "row": [48, 0], "rows": {"of": 6, "step": [0, 22]}, "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
 {"id": "hall_row_front", "picture": "hall", "at": [232, 268], "for": "third row of beds, along the front wall, right of the door", "holds": 12, "row": [66, 0], "rows": {"of": 4, "step": [0, -22]}, "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
 {"id": "hall_left_of_door", "picture": "hall", "at": [122, 262], "for": "two places on the left of the door", "holds": 2, "row": [-22, 0], "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
 {"id": "hall_hurt", "picture": "hall", "at": [388, 84], "for": "the hearth end of the back row: the sickbeds and a bed by the hearth, then three left of the table", "holds": 7, "row": [-54, 0], "rows": {"of": 4, "step": [-240, 76]}, "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
@@ -127,32 +127,38 @@
 {"id": "road_party", "picture": "road", "at": [108, 186], "for": "the road itself; a party in one line, and everybody on the rope", "holds": 27, "row": [41, -4], "rows": {"of": 9, "step": [18, -30]}, "during": "always"}
 {"id": "road_end", "picture": "road", "at": [390, 160], "for": "the last edge stone and the far stakes", "holds": 5, "row": [-38, 6], "during": "from i-5"}
 {"id": "road_stakes", "picture": "road", "at": [60, 156], "for": "the marker stakes, with their cloths", "holds": 3, "row": [40, 0], "during": "seen:T11"}
-{"id": "road_bend", "picture": "road", "at": [332, 106], "for": "the bend, the fork and the stump", "holds": 4, "row": [18, 0], "during": "seen:bend"}
+{"id": "road_bend", "picture": "road", "at": [332, 106], "for": "the bend, the fork and the stump", "holds": 4, "row": [18, 0], "day_seats": [[332, 106], [364, 106], [396, 106], [428, 106]], "during": "seen:bend"}
 {"id": "road_bog", "picture": "road", "at": [180, 250], "for": "the bog and the bridge", "holds": 0, "footprint": {"w": 130, "h": 26}, "box": [120, 224, 250, 250], "during": "stage:road_robert>=1"}
 {"id": "road_carts", "picture": "road", "at": [60, 240], "for": "a cart stopped on the road, and its people", "holds": 4, "row": [-34, 0], "rows": {"of": 2, "step": [14, -34]}, "footprint": {"w": 46, "h": 28}, "box": [64, 216, 110, 244], "during": "always"}
 {"id": "road_moss", "picture": "road", "at": [330, 250], "for": "the moss and the peat bank", "holds": 1, "footprint": {"w": 104, "h": 28}, "box": [336, 226, 440, 254], "during": "from iii-1"}
 {"id": "road_far", "picture": "road", "at": [240, 50], "for": "the far hills and the north road's fire", "holds": 0, "footprint": {"w": 480, "h": 30}, "box": [0, 20, 480, 50], "during": "always"}
-{"id": "trunks_line", "picture": "trunks", "at": [200, 190], "for": "the trunk line: people with their backs to one tree", "holds": 7, "row": [18, 0], "during": "done:walk_1"}
-{"id": "trunks_edge", "picture": "trunks", "at": [60, 230], "for": "the edge of the trees, on the road side", "holds": 4, "row": [18, 0], "during": "from ii-1"}
+{"id": "trunks_line", "picture": "trunks", "at": [200, 190], "for": "the trunk line: people with their backs to one tree", "holds": 7, "row": [18, 0], "day_seats": [[200, 190], [232, 190], [264, 190], [168, 190], [296, 190], [136, 190], [328, 190]], "during": "done:walk_1"}
+{"id": "trunks_edge", "picture": "trunks", "at": [60, 230], "for": "the edge of the trees, on the road side", "holds": 4, "row": [18, 0], "day_seats": [[60, 230], [92, 230], [124, 230], [28, 230]], "during": "from ii-1"}
 {"id": "trunks_boar", "picture": "trunks", "at": [330, 210], "for": "what stands between the trunks", "holds": 0, "footprint": {"w": 130, "h": 60}, "box": [330, 150, 460, 210], "during": "in_fog, elk_seen or seen:rut"}
-{"id": "trunks_patch", "picture": "trunks", "at": [120, 130], "for": "the warm patch, with the clamp", "holds": 5, "row": [20, 0], "footprint": {"w": 70, "h": 64}, "box": [40, 60, 110, 124], "during": "marian_is!=unmet"}
-{"id": "trunks_hollow", "picture": "trunks", "at": [250, 130], "for": "the hollow with the trampled ash", "holds": 6, "row": [16, 0], "during": "seen:B23_far"}
+{"id": "trunks_patch", "picture": "trunks", "at": [120, 130], "for": "the warm patch, with the clamp", "holds": 5, "row": [20, 0], "day_seats": [[120, 130], [152, 130], [184, 130], [216, 130], [168, 112]], "footprint": {"w": 70, "h": 64}, "box": [40, 60, 110, 124], "during": "marian_is!=unmet"}
+{"id": "trunks_hollow", "picture": "trunks", "at": [250, 130], "for": "the hollow with the trampled ash", "holds": 6, "row": [16, 0], "day_seats": [[250, 130], [218, 130], [202, 108], [186, 130], [154, 130], [234, 108]], "during": "seen:B23_far"}
 {"id": "post_hut", "picture": "post", "at": [200, 78], "for": "the hut, walls and then roof", "holds": 1, "footprint": {"w": 100, "h": 70}, "box": [170, 80, 270, 150], "during": "stage:post_walls>=1"}
-{"id": "post_store", "picture": "post", "at": [330, 150], "for": "the store beside the hut; sacks against it", "holds": 7, "row": [18, 0], "footprint": {"w": 46, "h": 40}, "box": [280, 106, 326, 146], "during": "stage:post_roof>=1"}
-{"id": "post_beds", "picture": "post", "at": [180, 142], "for": "beds inside the hut, drawn with the wall cut away at night", "holds": 7, "row": [15, 0], "during": "stage:post_walls>=1"}
-{"id": "post_fire", "picture": "post", "at": [200, 186], "for": "round the fire", "holds": 7, "row": [18, 0], "during": "always"}
-{"id": "post_clamp", "picture": "post", "at": [60, 200], "for": "the clamp, ten steps off", "holds": 3, "row": [18, 0], "footprint": {"w": 60, "h": 50}, "box": [50, 140, 110, 190], "during": "seen:post_stands"}
-{"id": "post_stakes", "picture": "post", "at": [330, 240], "for": "along the stakes and outside them", "holds": 6, "row": [20, 0], "during": "from ii-2"}
-{"id": "post_road", "picture": "post", "at": [60, 260], "for": "the road in, and the cart", "holds": 4, "row": [22, 0], "during": "from ii-3"}
-{"id": "house_floor", "picture": "hill_house", "at": [80, 170], "for": "the big room", "holds": 8, "row": [20, 0], "during": "seen:Y10"}
-{"id": "house_beds", "picture": "hill_house", "at": [60, 110], "for": "bedding along the wall", "holds": 6, "row": [24, 0], "during": "seen:Y10"}
-{"id": "house_hearth", "picture": "hill_house", "at": [330, 120], "for": "the hearth, and the lines in the wall over it", "holds": 3, "row": [18, 0], "footprint": {"w": 90, "h": 72}, "box": [300, 40, 390, 112], "during": "seen:Y10"}
-{"id": "house_stairs", "picture": "hill_house", "at": [430, 170], "for": "the stairs down, in the corner", "holds": 2, "row": [-14, 0], "footprint": {"w": 34, "h": 64}, "box": [440, 100, 474, 164], "during": "seen:Y10"}
-{"id": "house_step", "picture": "hill_house", "at": [90, 250], "for": "outside, by the door", "holds": 7, "row": [20, 0], "during": "seen:Y9"}
-{"id": "lift_door", "picture": "lift_head", "at": [180, 150], "for": "the black door", "holds": 5, "row": [20, 0], "footprint": {"w": 60, "h": 80}, "box": [150, 60, 210, 140], "during": "seen:Y12"}
-{"id": "lift_shaft", "picture": "lift_head", "at": [290, 130], "for": "the cage, the drum and the people round them", "holds": 9, "row": [20, 0], "footprint": {"w": 70, "h": 62}, "box": [300, 60, 370, 122], "during": "seen:B25"}
-{"id": "lift_yard", "picture": "lift_head", "at": [80, 220], "for": "the yard outside: posts, cart, warm stones", "holds": 13, "row": [20, 0], "during": "always"}
-{"id": "lift_shed", "picture": "lift_head", "at": [60, 150], "for": "the ore shed", "holds": 2, "row": [18, 0], "footprint": {"w": 60, "h": 52}, "box": [20, 90, 80, 142], "during": "stage:lift_yard>=2"}
+{"id": "post_store", "picture": "post", "at": [330, 150], "for": "the store beside the hut; sacks against it", "holds": 7, "row": [18, 0], "day_seats": [[330, 150], [362, 150], [394, 150], [426, 150], [458, 150], [346, 132], [378, 132]], "footprint": {"w": 46, "h": 40}, "box": [280, 106, 326, 146], "during": "stage:post_roof>=1"}
+{"id": "post_beds", "picture": "post", "at": [180, 142], "for": "beds inside the hut, drawn with the wall cut away at night", "holds": 7, "row": [15, 0], "day_seats": [[180, 142], [212, 142], [148, 142], [244, 142], [116, 142], [276, 142], [308, 142]], "during": "stage:post_walls>=1"}
+{"id": "post_fire", "picture": "post", "at": [200, 186], "for": "round the fire", "holds": 7, "row": [18, 0], "day_seats": [[200, 186], [232, 186], [264, 186], [168, 186], [296, 186], [136, 186], [328, 186]], "during": "always"}
+{"id": "post_clamp", "picture": "post", "at": [60, 200], "for": "the clamp, ten steps off", "holds": 3, "row": [18, 0], "day_seats": [[60, 200], [92, 200], [28, 200]], "footprint": {"w": 60, "h": 50}, "box": [50, 140, 110, 190], "during": "seen:post_stands"}
+{"id": "post_stakes", "picture": "post", "at": [330, 240], "for": "along the stakes and outside them", "holds": 6, "row": [20, 0], "day_seats": [[330, 240], [362, 240], [394, 240], [426, 240], [458, 240], [346, 222]], "during": "from ii-2"}
+{"id": "post_road", "picture": "post", "at": [60, 260], "for": "the road in, and the cart", "holds": 4, "row": [22, 0], "day_seats": [[60, 260], [92, 260], [124, 260], [28, 260]], "during": "from ii-3"}
+{"id": "house_floor", "picture": "hill_house", "at": [80, 170], "for": "the big room", "holds": 8, "row": [20, 0], "day_seats": [[80, 170], [112, 170], [144, 170], [176, 170], [208, 170], [240, 170], [272, 170], [304, 170]], "during": "seen:Y10"}
+{"id": "house_beds", "picture": "hill_house", "at": [60, 110], "for": "bedding along the wall", "holds": 6, "row": [24, 0], "day_seats": [[60, 110], [92, 110], [124, 110], [156, 110], [188, 110], [220, 110]], "during": "seen:Y10"}
+{"id": "house_hearth", "picture": "hill_house", "at": [330, 120], "for": "the hearth, and the lines in the wall over it", "holds": 3, "row": [18, 0], "day_seats": [[330, 120], [362, 120], [298, 120]], "footprint": {"w": 90, "h": 72}, "box": [300, 40, 390, 112], "during": "seen:Y10"}
+{"id": "house_stairs", "picture": "hill_house", "at": [430, 170], "for": "the stairs down, in the corner", "holds": 2, "row": [-14, 0], "day_seats": [[430, 170], [398, 170]], "footprint": {"w": 34, "h": 64}, "box": [440, 100, 474, 164], "during": "seen:Y10"}
+{"id": "house_step", "picture": "hill_house", "at": [90, 250], "for": "outside, by the door", "holds": 7, "row": [20, 0], "day_seats": [[90, 250], [122, 250], [154, 250], [186, 250], [218, 250], [250, 250], [282, 250]], "during": "seen:Y9"}
+{"id": "lift_door", "picture": "lift_head", "at": [180, 150], "for": "the black door", "holds": 5, "row": [20, 0], "day_seats": [[180, 150], [212, 150], [244, 150], [148, 150], [116, 150]], "footprint": {"w": 60, "h": 80}, "box": [150, 60, 210, 140], "during": "seen:Y12"}
+{"id": "lift_shaft", "picture": "lift_head", "at": [290, 130], "for": "the cage, the drum and the people round them", "holds": 9, "row": [20, 0], "day_seats": [[170, 232], [280, 142], [202, 232], [452, 142], [234, 232], [266, 232], [298, 232], [330, 232], [138, 232]], "footprint": {"w": 70, "h": 62}, "box": [300, 60, 370, 122], "during": "seen:B25"}
+{"id": "lift_cage", "picture": "lift_head", "at": [337, 130], "for": "in the cage", "holds": 1, "during": "from ii-7"}
+{"id": "lift_by_door", "picture": "lift_head", "at": [226, 143], "for": "beside the black door, right of its frame", "holds": 1, "during": "ii-7"}
+{"id": "lift_far", "picture": "lift_head", "at": [452, 142], "for": "at the far end of the drum", "holds": 1, "during": "ii-7"}
+{"id": "lift_path", "picture": "lift_head", "at": [170, 232], "for": "on the path, left of the drum", "holds": 3, "row": [32, 0], "during": "ii-7"}
+{"id": "lift_edge", "picture": "lift_head", "at": [296, 160], "for": "at the edge of the shaft, left of the cage", "holds": 1, "during": "ii-7"}
+{"id": "lift_shift", "picture": "lift_head", "at": [321, 130], "for": "a shift going down: some in the cage, the rest beside it and below", "holds": 7, "row": [20, 0], "day_seats": [[321, 130], [280, 142], [353, 130], [202, 232], [234, 232], [452, 142], [266, 232]], "during": "from iii-1"}
+{"id": "lift_yard", "picture": "lift_head", "at": [80, 220], "for": "the yard outside: posts, cart, warm stones", "holds": 13, "row": [20, 0], "day_seats": [[80, 220], [112, 220], [144, 220], [176, 220], [208, 220], [240, 220], [272, 220], [304, 220], [336, 220], [368, 220], [400, 220], [432, 220], [464, 220]], "during": "always"}
+{"id": "lift_shed", "picture": "lift_head", "at": [60, 150], "for": "the ore shed", "holds": 2, "row": [18, 0], "day_seats": [[60, 150], [92, 150]], "footprint": {"w": 60, "h": 52}, "box": [20, 90, 80, 142], "during": "stage:lift_yard>=2"}
 {"id": "lift_box", "picture": "lift_head", "at": [400, 150], "for": "the box by the drum", "holds": 1, "during": "from iii-1"}
 {"id": "gallery_floor", "picture": "gallery", "at": [80, 190], "for": "the first gallery", "holds": 6, "row": [22, 0], "during": "stage:lift_yard>=3"}
 {"id": "gallery_face", "picture": "gallery", "at": [400, 170], "for": "the ore face", "holds": 4, "row": [-20, 0], "footprint": {"w": 60, "h": 70}, "box": [410, 90, 470, 160], "during": "done:first_face"}
@@ -212,7 +218,7 @@
 {"id": "lhouse_road", "picture": "lamp_house", "at": [80, 260], "for": "the road below the house", "holds": 10, "row": [20, 0], "during": "from v-3"}
 {"id": "small_town_close", "picture": "small_town", "at": [50, 120], "for": "the town of chips, with the children kneeling round it", "holds": 4, "row": [40, 0], "footprint": {"w": 130, "h": 60}, "box": [60, 40, 190, 100], "during": "from v-3"}
 {"id": "map", "picture": "map", "at": null, "for": "no place of its own", "holds": 0}
-{"id": "plain_ground", "picture": "plain", "at": [130, 210], "for": "whoever a scene on open ground is about", "holds": 14, "row": [22, 0], "during": "i-0 to after-the-ending"}
+{"id": "plain_ground", "picture": "plain", "at": [130, 210], "for": "whoever a scene on open ground is about", "holds": 14, "row": [22, 0], "day_seats": [[130, 210], [162, 210], [194, 210], [226, 210], [258, 210], [290, 210], [322, 210], [354, 210], [386, 210], [418, 210], [450, 210], [146, 192], [178, 192], [210, 192]], "during": "i-0 to after-the-ending"}
 {"id": "plain", "picture": "plain", "at": null, "for": "no place of its own", "holds": 0}
 {"id": "follows", "picture": null, "at": null, "for": "no place of its own", "holds": 0}
 {"id": "work", "picture": null, "at": null, "for": "no place of its own", "holds": 0}
@@ -227,6 +233,7 @@
 {"id": "birch", "picture": "town", "at": [389, 206], "for": "the birch trunk on the ground and its stump", "holds": 0, "footprint": {"w": 90, "h": 26}, "box": [389, 180, 479, 206], "during": "i-0 to i-3"}
 {"id": "first_snares", "picture": "town", "at": [433, 284], "for": "the three snares, by the birch", "holds": 0, "footprint": {"w": 46, "h": 70}, "box": [433, 214, 479, 284], "during": "i-0 to i-2"}
 {"id": "ridge_light", "picture": "town", "at": [291, 124], "for": "the light far off on the ridge, seen through the gap in the wall", "holds": 0, "during": "i-0"}
+{"id": "ridge_steam", "picture": "town", "at": [470, 112], "for": "the steam far off beyond the trees, on the sky line", "holds": 0, "during": "seen:X1"}
 {"id": "rack_strips", "picture": "town", "at": [76, 288], "for": "the smoking rack with the strips on its pole", "holds": 0, "footprint": {"w": 72, "h": 38}, "box": [76, 250, 148, 288], "during": "i-0 to i-1"}
 {"id": "first_prints", "picture": "town", "at": [148, 196], "for": "one line of prints, from the gap to the larder", "holds": 0, "footprint": {"w": 156, "h": 56}, "box": [148, 140, 304, 196], "during": "i-0"}
 {"id": "gap_heap", "picture": "town", "at": [261, 171], "for": "GAP: where the player comes in through the wall's gap with wood, at the heap", "holds": 1, "during": "i-0"}

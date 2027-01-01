@@ -8,6 +8,7 @@
 {"field": "for", "phrase": "bed with no pelt", "kind": "card", "ids": ["v-1/clear_beds"]}
 {"field": "for", "phrase": "bound_lamp", "kind": "state", "ids": ["lamps_bound"]}
 {"field": "for", "phrase": "bound_lamp_more_than_last", "kind": "state", "ids": ["lamps_bound"]}
+{"field": "for", "phrase": "brush_section", "kind": "state", "ids": ["laid_bundles"]}
 {"field": "for", "phrase": "build, once", "kind": "tag", "ids": ["build"]}
 {"field": "for", "phrase": "bundle", "kind": "event", "ids": ["game:clerk_walk_bundle"]}
 {"field": "for", "phrase": "cairn searched", "kind": "event", "ids": ["game:cairn_searched"]}
@@ -46,7 +47,7 @@
 {"field": "for", "phrase": "day_of_work", "kind": "measured", "ids": ["game:work_days"]}
 {"field": "for", "phrase": "death", "kind": "event", "ids": ["game:death"]}
 {"field": "for", "phrase": "death, on a chosen fight's card", "kind": "none", "ids": []}
-{"field": "for", "phrase": "deep walk", "kind": "card", "ids": ["iii-4/deep_walk"]}
+{"field": "for", "phrase": "deep walk", "kind": "card", "ids": ["iii-4/deep_walk", "iii-4/deep_again"]}
 {"field": "for", "phrase": "deer", "kind": "card", "ids": ["i-5/hunt_deer"]}
 {"field": "for", "phrase": "dig with ralph on it", "kind": "card", "ids": ["v-4/dig_1", "v-4/dig_2"]}
 {"field": "for", "phrase": "dimmed_lamp", "kind": "measured", "ids": ["game:road_lamps_dimmed"]}
@@ -164,8 +165,6 @@
 {"field": "for", "phrase": "undimmed_road_lamp", "kind": "measured", "ids": ["game:road_lamps_bright"]}
 {"field": "for", "phrase": "unsearched_room", "kind": "none", "ids": []}
 {"field": "for", "phrase": "walk", "rates": ["i-7/r_stew_carry", "ii-1/r_edith_eats", "ii-1/r_edith_walks", "ii-1/r_walk_caps", "ii-1/r_walk_stew", "ii-1/r_walk_stew_food", "ii-1/r_walk_stew_raw", "ii-1/r_walked_bags", "ii-7/r_dog_nose", "ii-7/r_way_alone_save", "ii-7/r_way_line_slow", "ii-7/r_way_party", "ii-7/r_way_party_more", "ii-7/r_wayfind_gate"], "kind": "tag", "ids": ["walk"]}
-{"field": "for", "phrase": "walk", "rates": ["iii-4/deep_walk/pays/0"], "kind": "card", "ids": ["iii-4/deep_walk"]}
-{"field": "for", "phrase": "walk", "rates": ["iii-4/deep_again/pays/0"], "kind": "card", "ids": ["iii-4/deep_again"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-2/r_street_paper_few"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-4/r_keeper_walk"], "kind": "card", "ids": ["iv-4/lens_walk"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-5/r_keeper_walk_row"], "kind": "card", "ids": ["iv-5/row_walk"]}

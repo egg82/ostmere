@@ -42,11 +42,12 @@ def test_a_job_is_offered_if_and_only_if_next_and_a_rule_take_it(offered: tuple[
     town = desk(save, made, Seam()).at.town
     later = {c for c, kind in cards.items() if kind and made.cards[c].stretch != OPENING}
     assert len(later) > 50 and {made.cards[c].stages is None for c in later} == {True, False} and None in cards.values()
+    trips = {c.card for c in view(save, made).cards if c.queue_as is None and c.may_queue}   # the player's own, which no rule takes (SC81)
     wrong = list[object]()
     for card, kind in cards.items():
         entries = {Queueing.TAP: QueuedTap(card), Queueing.RUN: QueuedRun(card)}
         for of, entry in entries.items():
-            if isinstance(queue_asked(made, town, SetQueue((entry,))), Refusal) is (kind is of or (kind, of) == (Queueing.LOAD, Queueing.TAP)):
+            if isinstance(queue_asked(made, town, SetQueue((entry,))), Refusal) is (kind is of or (kind, of) == (Queueing.LOAD, Queueing.TAP) or of is Queueing.TAP and card in trips):
                 wrong.append((card, kind, of))
         if isinstance(rules_asked(town, SetRules(PLAYER, (TapRule(WHEN, card),))), Refusal) is (kind is not None):
             wrong.append((card, kind, "rule"))

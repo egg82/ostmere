@@ -1,4 +1,5 @@
 """A tap while another card has the player's hands (main's design/orders/cure-cut-in.txt, "CURE CUT-IN")."""
+from collections.abc import Set
 from dataclasses import replace
 
 from ...design.cards import Card
@@ -192,6 +193,14 @@ def given_back(town: Town, was: tuple[Queued, ...]) -> Economy:
     for card in sorted(out - on_the_way(town, out)):
         town = replace(town, economy=unlaid(town, card))
     return town.economy
+
+
+def unpicked(town: Town, cards: Set[CardId]) -> Economy:
+    """What a changed answer had put into Next leaves it, unless it has begun (1192). The player's own entry of the same job stays."""
+    was = town.economy.orders.queue
+    waiting = {card for card in cards if not under_way(state := state_of(town.economy, card)) and state.trip is None}
+    left = tuple(e for e in was if not (isinstance(e, QueuedTap) and e.answered and e.began is None and e.card in waiting))
+    return given_back(replace(town, economy=_with(town.economy, left)), was)
 
 
 def _queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:

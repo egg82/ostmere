@@ -78,7 +78,7 @@ def _rest_of(made: _Measured) -> Rest:
     Measuring reads the whole town, and a step ends on the save that the next begins with."""
     known = made.known(made.economy, made.catalogue)
     bare = _facts(made.story, made.catalogue, Rest(made.calendar, known), made.calendar)
-    return Rest(made.calendar, known, known.measured(bare))
+    return Rest(made.calendar, known, known.measured(bare), bare)
 
 
 @dataclass(frozen=True)
@@ -110,7 +110,13 @@ def _facts(story: Story, catalogue: Catalogue, rest: Rest, calendar: Calendar) -
     """Nobody may change these: a `Working` that is lent them takes its own before it does."""
     now = since(calendar)
     read = _Read(catalogue, tuple(getattr(story, part) for part in READ), (_kinds(story.states), _kinds(story.fixed)), now, rest.read())
-    return _FACTS.of(read, lambda: Working(story, catalogue, rest, now).facts)
+    return _FACTS.of(read, lambda: _worked(story, catalogue, rest, now))
+
+
+def _worked(story: Story, catalogue: Catalogue, rest: Rest, now: Since) -> KeptFacts:
+    facts = Working(story, catalogue, rest, now).facts
+    facts.uncounted = rest.uncounted
+    return facts
 
 
 def _change(ask: Ask) -> Change:
@@ -135,7 +141,7 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     if handover.due(save, catalogue):
         moved = handover.hand_over(save, catalogue, lambda now: seam.town(now.economy, catalogue, facts_of(now, catalogue, seam)))
         return settled(moved, catalogue, seam)
-    save = handover.names_heirs(handover.chosen_late(save, catalogue), catalogue, now.facts)
+    save = handover.chosen_late(save, catalogue)
     if MIX_NAMES not in save.story.since:   # before the crews' jobs go, while each mix still has what it was named for
         mixes = mix_names.unnamed(save.economy.mixes, lambda card: {line.text for line in catalogue.lines.get(f"card:{card}", ()) if line.text})
         story = replace(save.story, since={**save.story.since, MIX_NAMES: since(save.calendar)})
@@ -146,5 +152,7 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
             economy = crews_mixes.mended(seam.town(economy, catalogue, facts_of(save, catalogue, seam)))
         story = replace(save.story, since={**save.story.since, CREWS_JOBS: since(save.calendar)})
         save = replace(save, economy=economy, story=story)
+    # after the names that an old save was given are taken out, as a mix that the player named stays as it is
+    save = handover.names_heirs(save, catalogue, lambda save: seam.town(save.economy, catalogue, now.facts))
     level = seam.known(save.economy, catalogue).arcana()
     return replace(save, economy=arcana.keep_level(save.economy, arcana.COUNTS_FROM in story.opened, level))

@@ -30,7 +30,7 @@ def people(d: Desk) -> Iterator[PageView]:
         known, looked = _known(d, person), d.real.page.looked
         lines = all_spoken(d, (Said(line.id, d.text(line), 0) for line in known))
         was = looked.known.get(person, ())
-        gone = (d.words.own.get("page_lost", "").replace("{person}", name),) if _lost(d, was, known) else ()
+        gone = (d.words.own["state:page_lost"].replace("{person}", name),) if _lost(d, was, known) else ()
         asked, days = tuple(decided(d, person)), tuple(said_page(day) for day in d.real.page.spoke.get(person, ()))
         if lines or gone or asked or days:
             new = f"{PAGE}{person}" not in looked.read or was != tuple(line.id for line in known)

@@ -19,7 +19,7 @@ CARRIED = {
     "carried": "keeps id to amount back leaves until values.* stands",
     "beats": "id late when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves takes[].part.of takes[].part.share says repeats at_once waits_for "
-             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from seats heard",
+             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from seats heard stands.*",
     "offers": "id late when who place told holds pick again answers[].* change.until change.on.* change.answers[].* left.sets.* left.soon "
               "left.cost.* left.cost[].when left.cost[].cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
     "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
@@ -46,11 +46,11 @@ CARRIED = {
     "presses": "on asset",
     "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.* after",
     "handover": "name kind at_b4", "pages": "place name name[].when name[].name opens picture picture[].when picture[].picture "
-             "reached[].when reached[].text became became[].when became[].text", "pictures": "picture name size views[].when views[].size states ash ash_over seats",
+             "reached[].when reached[].text became became[].when became[].text", "pictures": "picture name size views[].when views[].size states ash ash_over seats day_step",
     "pieces": "id kind from pack file box cut credit by[].name by[].licence parts[].pack parts[].file parts[].box parts[].cut",
-    "spots": "id picture at for holds footprint.w footprint.h box door closed row rows.of rows.step shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
+    "spots": "id picture at for holds footprint.w footprint.h box door closed row day_seats rows.of rows.step shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
     "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by rounds unit when fills.* link_words link", "poses": "person pose state abed fit",
-    "scenes": "record piece foot layer over burns[].state burns[].flames day day[].when day[].state morning[].when morning[].state night night[].when night[].state unlit.* lies.spot lies.at lies.past fit", "files": "piece state file frames ms",
+    "scenes": "record piece foot day_foot layer over day day[].when day[].state morning[].when morning[].state night night[].when night[].state unlit.* lies.spot lies.at lies.past fit", "files": "piece state file frames ms flames size",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
     "maps": "id title when shows[].when shows[].shows marks[].place marks[].when marks[].until marks[].at marks[].at[].when marks[].at[].at "
             "names[].text names[].when names[].until names[].at names[].at[].when names[].at[].at ground[].id ground[].when ground[].until "

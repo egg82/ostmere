@@ -35,7 +35,7 @@ def off_now(d: Desk, placed: Container[PersonId]) -> Mapping[PersonId, str | Non
     """In the roster's order. `placed`: who has a place that says it. None: that does, `down` does, or nothing says when they start. Whoever hasn't joined
     has none, unless they are at the edge and will: a row would tell that they do."""
     town, out = d.at.town, dict[PersonId, str | None]()
-    here, shown = in_town(town), {card.id for card in d.cards}
+    here, shown, town_now = in_town(town), {card.id for card in d.cards}, d.town_picture
     for who in d.catalogue.people:
         if who == PLAYER or who not in d.met or who in here:
             continue
@@ -53,7 +53,7 @@ def off_now(d: Desk, placed: Container[PersonId]) -> Mapping[PersonId, str | Non
         elif there in HERE:
             out[who] = None
         elif there in ("post", "camp"):
-            out[who] = None if who in placed else d.words.own.get("state:not_in_town")
+            out[who] = None if who in placed or town_now and who in town_now.from_post else d.words.own.get("state:not_in_town")
     return out
 
 

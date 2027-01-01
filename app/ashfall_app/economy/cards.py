@@ -26,8 +26,9 @@ from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
 from .nights.sheets import to_set
 from .placing import turns
 from .limits.runs import spent_on
-from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, own_days, passes_in, players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, taps
-from .state import CardState, Day, Economy, Finished, Trip
+from .settling.once import once
+from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, own_days, passes_in, players_start, runs_by_tap, sent_by_next, started_once, takes_hands, takes_to_begin, taps
+from .state import UNTOUCHED, CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .needs.cures import idle_need
 from .skills.learning import came_back, drilled
@@ -63,7 +64,7 @@ class Wait(Enum):
 
 
 def state_of(economy: Economy, card: CardId) -> CardState:
-    return economy.cards.get(card, CardState())
+    return economy.cards.get(card, UNTOUCHED)
 
 
 def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
@@ -74,6 +75,7 @@ def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
     return {store: n for store, n in out.items() if n}
 
 
+@once
 def goes_now(town: Town, card: Card) -> Trip | None:
     """The party that is out on it, or would leave as its next stage starts. None: nobody would."""
     if (trip := state_of(town.economy, card.id).trip) or not isinstance(card.doer, ByParty) or card.at_dawn:
@@ -88,7 +90,7 @@ def lacking(town: Town, card: Card) -> tuple[StoreId, ...]:
 
 
 def _untapped(town: Town, card: Card) -> bool:
-    return (taps(card, town.facts) or takes_to_begin(card)) and not state_of(town.economy, card.id).tapped and not by_share(town, card)
+    return (taps(card, town.facts) or takes_to_begin(card) or sent_by_next(town.economy, card)) and not state_of(town.economy, card.id).tapped and not by_share(town, card)
 
 
 def _day_taken(town: Town, card: Card) -> bool:
@@ -124,6 +126,7 @@ WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
 """The ONE list of what holds a stage back. The loop starts a stage when none of them holds, and the view prints those that do."""
 
 
+@once
 def waits(town: Town, card: Card) -> tuple[Wait, ...]:
     """In the order of WAITS. Empty for a card that is closed, under way or finished, and for one that can start."""
     if not is_open(town, card) or not between(state_of(town.economy, card.id), card):
@@ -146,7 +149,7 @@ def started(town: Town) -> Economy:
     """Every stage that can start does, in the order they pay. Each sees what the ones before it took."""
     at_hand = town.at_hand
     for card in town.order(town):
-        if card.id in at_hand and is_open(town, card) and between(state_of(town.economy, card.id), card) and not waits(town, card):
+        if card.id in at_hand and is_open(town, card) and between(state_of(town.economy, card.id), card) and not any(holds(town, card) for _, holds in WAITS):
             before = state_of(town.economy, card.id).trip
             town = replace(town, economy=start(town, card))
             if before is None and (trip := state_of(town.economy, card.id).trip):
@@ -182,10 +185,10 @@ def start(town: Town, card: Card) -> Economy:
 
 def left_out(town: Town, card: Card, people: tuple[PersonId, ...]) -> bool:
     """The card leaves out every one of these now."""
-    assert isinstance(card.doer, ByParty)
     return leaves_out(town, card).issuperset(people)
 
 
+@once
 def leaves_out(town: Town, card: Card) -> frozenset[PersonId]:
     """Whoever the card or a state that keeps people off every walk names now (EN106)."""
     assert isinstance(card.doer, ByParty)

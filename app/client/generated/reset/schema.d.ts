@@ -1241,6 +1241,8 @@ export interface components {
             brought: components["schemas"]["FeltOut"] | null;
             /** @description Under "Why" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said. */
             ends_at: components["schemas"]["At"] | null;
+            /** @description Under "Why" too, as a row of a price: the amount of a store that the need ends at (`need_units`). Null: it ends at none, or it isn't known. */
+            ends_holding: components["schemas"]["Price"] | null;
             /**
              * Helps
              * @description The cards of "What helps", in order: those of the need's `met_by` in `rule_needs` that can help now. Their tiles are in `cards`.
@@ -1281,6 +1283,16 @@ export interface components {
             x: number;
             /** Y */
             y: number;
+        };
+        /**
+         * Gathering
+         * @description A store that fills the job's pile while it is short.
+         */
+        Gathering: {
+            /** @description What comes in to the store and the pile together. */
+            rate: components["schemas"]["Rate"];
+            /** @description When the pile and the store will hold what is asked, as things go now. Null: nobody can say. */
+            enough_at: components["schemas"]["At"] | null;
         };
         /**
          * Glance
@@ -2356,6 +2368,8 @@ export interface components {
             have_units: components["schemas"]["Units"] | null;
             /** @description How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer. */
             laid_units: components["schemas"]["Units"];
+            /** @description Null: the store isn't short, or none of it goes into the job's pile. */
+            gathering: components["schemas"]["Gathering"] | null;
         };
         /**
          * Problem
@@ -3235,6 +3249,11 @@ export interface components {
             kept_stores: components["schemas"]["KeptStore"][];
             /** @description Why a flag keeps it back. Null: none does, or somebody is on it. */
             held: components["schemas"]["Words"] | null;
+            /**
+             * Ready
+             * @description A trip of the player's own that has all it takes. It never leaves by itself: the row opens its card, which sends it.
+             */
+            ready: boolean;
             /**
              * All Day
              * @description It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.

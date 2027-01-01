@@ -3515,6 +3515,17 @@
             ],
             "description": "Under \"Why\" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said."
           },
+          "ends_holding": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Price"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Under \"Why\" too, as a row of a price: the amount of a store that the need ends at (`need_units`). Null: it ends at none, or it isn't known."
+          },
           "helps": {
             "description": "The cards of \"What helps\", in order: those of the need's `met_by` in `rule_needs` that can help now. Their tiles are in `cards`.",
             "items": {
@@ -3551,6 +3562,7 @@
           "need_out",
           "brought",
           "ends_at",
+          "ends_holding",
           "helps",
           "waiting",
           "new_rule"
@@ -3647,6 +3659,33 @@
           "y"
         ],
         "title": "Focus",
+        "type": "object"
+      },
+      "Gathering": {
+        "additionalProperties": false,
+        "description": "A store that fills the job's pile while it is short.",
+        "properties": {
+          "rate": {
+            "$ref": "#/components/schemas/Rate",
+            "description": "What comes in to the store and the pile together."
+          },
+          "enough_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the pile and the store will hold what is asked, as things go now. Null: nobody can say."
+          }
+        },
+        "required": [
+          "rate",
+          "enough_at"
+        ],
+        "title": "Gathering",
         "type": "object"
       },
       "Glance": {
@@ -6444,6 +6483,17 @@
           "laid_units": {
             "$ref": "#/components/schemas/Units",
             "description": "How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer."
+          },
+          "gathering": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Gathering"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: the store isn't short, or none of it goes into the job's pile."
           }
         },
         "required": [
@@ -6452,7 +6502,8 @@
           "one",
           "need_units",
           "have_units",
-          "laid_units"
+          "laid_units",
+          "gathering"
         ],
         "title": "Price",
         "type": "object"
@@ -8692,6 +8743,11 @@
             ],
             "description": "Why a flag keeps it back. Null: none does, or somebody is on it."
           },
+          "ready": {
+            "description": "A trip of the player's own that has all it takes. It never leaves by itself: the row opens its card, which sends it.",
+            "title": "Ready",
+            "type": "boolean"
+          },
           "all_day": {
             "description": "It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.",
             "title": "All Day",
@@ -8721,6 +8777,7 @@
           "lacks",
           "kept_stores",
           "held",
+          "ready",
           "all_day",
           "left_s"
         ],

@@ -28,8 +28,8 @@ none of them met. Before that, a few players who always look in after the same g
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art`, `small_view` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `beside`, `page`, `leads`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture`, `reached`, `became` |
-| `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `seats`, `art` |
-| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `rows`, `door`, `box`, `closed`, `during`, `instead` |
+| `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `seats`, `day_step`, `art` |
+| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `rows`, `day_seats`, `door`, `box`, `closed`, `during`, `instead` |
 | `maps.jsonl` | one sheet of the drawn map | `id`, `title`, `when`, `drawn`, `shows`, `marks`, `names`, `ground`, `lamps`, `rim`, `rim_from`, `why` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit`, `by` |
@@ -127,6 +127,9 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it. While a scene plays, the people in it are where its `picture` puts them, and
   everybody else is at their own spot in `people.jsonl`.
+- `stands` puts somebody, or a scene record, at a spot of the backdrop for that scene's picture only, whatever their own record
+  says: by a person of its `who`, `{"spot", "pose"}`, and by a scene record's id (`the_dog`), `{"spot", "side"}`: it is drawn
+  as its `day` or `night` drawing. Without `pose` or `side` they keep their own.
 - `heard` is a list of people in the beat's `who` whom the scene only hears, from somewhere else. They may speak in it and aren't drawn for it, and it counts as meeting only those who do speak.
 - Somebody who never gives a name has a `name` in `people.jsonl`, which is what the screen calls them.
 - `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
@@ -352,7 +355,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - `by_itself` is how many it makes an hour with nobody on it, once a load has been laid. `load` is how many of the first thing it takes make a load. The player's tap or a rule lays one, never a mix, because it takes nobody's time, and it stops when its load is done. The next one can be laid only then. Until then its tile has "Add to Next" like every other: each press adds a load, which is laid as soon as the wall is free and the store can pay. Such an entry waits for no hands, and what stands under it doesn't wait for it. A rate that changes the pace changes the load under way too. It leaves in the stores what jobs that have been started still want of them, the first one started first, and takes only what is over.
 - `waits` on a flag is the cards that wait while it holds. Such a card does what a job does that is short of a store: its tile stays in its place, dimmed, with `waits_word` as the reason, its share goes to the rest of the mix, and the mix and the rules run on. Whoever is on it finishes the round first, and nobody who is away is called back. When the flag stops holding, all of it is as it was.
 - `retired_by` is a condition. It and a `when` in `share_to` are the only ones that may name a later sheet's records. While it holds the card can't be added to a mix, and the card that `share_to` names takes its place: a mix that has the old card in it stops (SC43), and nobody's share is handed on. So the condition of a card with `share_to` comes true only by the player's own answer or by a short card that they tap, never by the end of a long build. A card with `out_of` is the one exception: its share goes to the rest of the mix, which doesn't stop. With no `share_to` the card waits at its place with its reason until the condition is over, and its share goes to the rest meanwhile. People with no mix set go over to the new card by themselves. `share_to` is a card, or a list of `{"when", "card"}`, first match first. Everybody who could work at the old card can work at the new one, even if its `who` is one person: that is whose skill counts.
-- `pool` names the rate that says how much the card can make in all. When that is spent, the card ends, unless a rate puts some back, as `r_home_regrow` does: then it makes only what has come back, and the rest of its share goes to the rest of the mix.
+- `pool` names the rate that says how much the card can make in all. When that is spent, the card ends, unless a rate puts some back: then it makes only what has come back, and the rest of its share goes to the rest of the mix.
 - `leaves` in the `acts` of a card's pay is what that pay never takes the pool it draws from below. With no more than that in the pool the card isn't offered (EN112).
 - `stage:` of a standing card is 1 from its first hand-hour. `sheets.py play` counts no takes or makes, except a card's `brings`.
 - An item in `ui-words.jsonl` that no standing card makes says in `comes_by` what fills it: a `job`, a `scene`, `find`, or `claim` where it is hours, places or carts and no store at all.

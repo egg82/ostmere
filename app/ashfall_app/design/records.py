@@ -121,10 +121,10 @@ class Beat:
     bill_from: Condition | None = None
     """What the bill of the season that this scene turns waits for. None: it is taken at the turn."""
     seats: str | tuple[str, ...] | None = None
-    """The spot of its backdrop for those of `who` who have none there; None: the picture's own. Two of them: the rows that
-    everybody of `who` sits in, across from each other (ruling 614)."""
+    """A spot of its backdrop for those of `who` with none there; None: the picture's. Two: rows `who` sit in, face to face (614)."""
     heard: tuple[PersonId, ...] = ()
     """Those of `who` whom the scene only hears: they aren't drawn for it, and only a line of theirs meets them (SC52)."""
+    stands: Mapping[str, tuple[str, str | None]] = field(default_factory=dict[str, tuple[str, str | None]])  # who: spot, pose; record: spot, side
 
 
 class Slot(Enum):
@@ -210,7 +210,7 @@ class Answer:
     claimed_by: EffectId | None = None
     """The rate that takes `cost`, which is then shown and not charged."""
     queues: tuple[CardId, ...] = ()
-    """They go to the front of the player's queue as it is given, in this order. The opening's alone (ruling 519)."""
+    """They go to the front of the player's queue as it is given, in this order (ruling 519). After the opening, a card whose party nobody has to pick (SC81)."""
 
 
 @dataclass(frozen=True)

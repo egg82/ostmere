@@ -24,6 +24,11 @@ TURNS = 60
 type Point = tuple[int, int]
 
 
+def step_of(picture: Screen, people: str) -> int:
+    """How far to one side a person is drawn from what they are next to: `STEP`, or the picture's `day_step` by day."""
+    return int(str(picture.fields.get("day_step", STEP))) if people == "day" else STEP
+
+
 @dataclass
 class Placed:
     facts: Facts
@@ -49,7 +54,7 @@ class Placed:
     layers: Mapping[str, tuple[Layer, ...]]
     """`figures.layers_of` them."""
     burns: Mapping[tuple[str, str], str]
-    """`figures.burns_of` them."""
+    """`Files.flames`: by a piece and its state."""
     side: str
     work: str | None
     cold: Collection[str]
@@ -62,6 +67,8 @@ class Placed:
     """Whether a point is in view."""
     who: Collection[PersonId]
     """The playing scene's."""
+    step: int
+    """`step_of` the picture."""
     _beside: Counter[Point] = field(default_factory=Counter[Point])
     _found: dict[Company, Point | None] = field(default_factory=dict[Company, Point | None])
     """By whom or what: a person or a piece. None: it isn't in this picture, or goes with itself."""
@@ -92,7 +99,8 @@ class Placed:
             there = found()
             if there is not None:
                 turn = self._beside[there]
-                places = [(n, (there[0] + STEP * (n // 2 + 1) * (-1 if n % 2 else 1), there[1])) for n in range(turn, turn + TURNS)]
+                step = self.step if isinstance(own, PersonTarget) else STEP
+                places = [(n, (there[0] + step * (n // 2 + 1) * (-1 if n % 2 else 1), there[1])) for n in range(turn, turn + TURNS)]
                 kept = isinstance(own, PersonTarget) and own.person in self.who and self.inside(*there)
                 n, self._found[own] = next((p for p in places if not kept or self._free(p[1])), places[0])
                 self._beside[there] = n + 1
@@ -100,7 +108,7 @@ class Placed:
 
     def _free(self, at: Point) -> bool:
         there = (*self.seats.values(), *(p for who, p in self._found.items() if p is not None and isinstance(who, PersonTarget)))
-        return self.inside(*at) and all(abs(at[0] - x) >= STEP or abs(at[1] - y) >= STEP for x, y in there)
+        return self.inside(*at) and all(abs(at[0] - x) >= self.step or abs(at[1] - y) >= self.step for x, y in there)
 
     def _of(self, target: Company, walks: bool) -> Point | None:
         if isinstance(target, PersonTarget):
@@ -131,7 +139,9 @@ class Placed:
             over_all = laid[0] is Layer.COVER or spot_of(record, self.facts, self.work) == "whole" and record.fields.get("small_view") is True
             if at is None or not over_all and not self.inside(*at) or dark and laid[0] in (Layer.LIGHT, Layer.GROUND_LIGHT):
                 continue
-            foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
+            spot, own = spot_of(record, self.facts, self.work), self.feet.get(ident)
+            # A follower has no place of its own, so its row's foot is a step from where following puts it.
+            foot = (at[0] + own[0], at[1] + own[1]) if own and spot == "follows" else own or self.grounds.get(spot or "", at)
             names = listed(record.fields["piece"]) or (record.fields["piece"],)
             for n, name in reversed([*enumerate(names)]):   # the first named lies on top
                 cases = self.states.get((ident, f"{self.side}.{n}" if n else self.side))
@@ -140,7 +150,7 @@ class Placed:
                     state = self.unlit.get((ident, state), state)
                 if cases is None or state is not None:
                     seen = PieceView(str(name), state, *foot, layer=laid[min(n, len(laid) - 1)])
-                    flames = None if state is None or dark else self.burns.get((ident, state))
+                    flames = None if state is None or dark or seen.layer is Layer.LIGHT else self.burns.get((str(name), state))
                     made = [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
                     out += [(ident in self.over, view) for view in made]
         ranked = sorted(out, key=lambda o: (order.index(o[1].layer), *((0, 0) if o[1].layer is Layer.GROUND else (o[1].y, o[1].x, o[0]))))

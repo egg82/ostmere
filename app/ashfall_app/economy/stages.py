@@ -2,14 +2,14 @@
 from collections.abc import Mapping
 from fractions import Fraction
 
-from ..design.cards import Again, ByCrew, Card
+from ..design.cards import Again, ByCrew, ByParty, Card
 from ..design.catalogue import Catalogue
 from ..design.conditions import ALWAYS, Fact, Facts
 from ..design.effects import Per, PersonTarget
 from ..design.evaluate import first
 from ..design.ids import OPENING, PLAYER, PlaceId
 from ..engine.core.ids import CardId, StoreId
-from .state import CardState
+from .state import UNTOUCHED, CardState, Economy, QueuedTap
 
 TOWN = PlaceId("town")
 OWN_DAYS = StoreId("own_days")
@@ -47,6 +47,18 @@ def reached(state: CardState, card: Card) -> int:
 
 def between(state: CardState, card: Card) -> bool:
     return not under_way(state) and not finished(state, card)
+
+
+def sent_by_next(economy: Economy, card: Card) -> bool:
+    """An answer was the party's start (SC81): it goes with nobody picked, as its entry of Next can begin. Once the player picks somebody it is theirs."""
+    return (isinstance(card.doer, ByParty) and economy.cards.get(card.id, UNTOUCHED).next_party == ()
+            and any(isinstance(entry, QueuedTap) and entry.answered and entry.card == card.id for entry in economy.orders.queue))
+
+
+def own_trip(card: Card, facts: Facts) -> bool:
+    """It takes the player alone away and has a price, so only their own press sends it, and Next gathers for it until then (SC81)."""
+    doer = card.doer
+    return isinstance(doer, ByParty) and not card.at_share and {*doer.come, *doer.if_empty} == {PLAYER} and any(price(card, facts).values())
 
 
 def goes_on(card: Card) -> bool:

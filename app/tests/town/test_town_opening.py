@@ -65,7 +65,7 @@ def test_with_nothing_in_hand_they_sit_on_the_stool_only_while_its_theirs(state:
 @pytest.mark.parametrize("state", [LIT, STOOL, GIVEN])
 def test_by_night_they_sleep_under_the_ruins_roof_until_there_is_a_lean_to(state: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
     built = state | {"stage__build_lean_to": 1, "done__build_lean_to": True}
-    assert [[(x, y) for _, x, y in player(s, Light.NIGHT, monkeypatch)] for s in (state, built)] == [[(56, 152)], [(38, 242)]]
+    assert [[(x, y) for _, x, y in player(s, Light.NIGHT, monkeypatch)] for s in (state, built)] == [[(56, 152)], [(38, 247)]]
     assert [[pose for pose, _, _ in player(s, Light.NIGHT, monkeypatch)] for s in (state, built)] == [["first_lying"], ["asleep"]]
 
 
@@ -192,12 +192,12 @@ DUSKED = LIT | {"done__evening": True, "seen__t_settled": True}
     (DUSKED | {"seen__t_morning": True, "seen__t_dusk_2": True, "seen__t_night_2": True}, Light.NIGHT, False)])
 def test_the_grounds_glow_and_the_light_on_the_ridge_are_there_from_the_first_dusk_until_its_morning(state: dict[str, Any], light: Light, there: bool,
                                                                                monkeypatch: pytest.MonkeyPatch) -> None:
-    """Both lie in the ground's light, under the wash, as today's grade lies over it."""
+    """Both lie in the ground's light, under the wash, and what glows itself is laid once more over the night."""
     monkeypatch.setattr(sheets, "STRETCHES", ("i-0",))
     seen = sheets.look(compiled(), light=light, state__player_is="town", **state)
     assert seen is not None
     for piece in ("crack_glow", "ridge_light"):
-        assert [p.layer for p in seen.pieces if p.piece == piece] == ([Layer.GROUND_LIGHT] if there else []), piece
+        assert [p.layer for p in seen.pieces if p.piece == piece] == ([Layer.GROUND_LIGHT, Layer.FLAME] if there else []), piece
 
 
 @pytest.mark.parametrize("roof", [{}, {"stage__build_lean_to": 1, "done__build_lean_to": True}])

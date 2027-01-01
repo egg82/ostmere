@@ -11,10 +11,10 @@ from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, 
 from ....economy.limits.held import gone_out
 from ....economy.needs.cures import opened
 from ....economy.needs.helps import helping
-from ....economy.needs.town import RESTED, has_left, on as town_needs_on
+from ....economy.needs.town import RESTED, has_left, on as town_needs_on, turns
 from ....economy.hands.days import waits_of
 from ....economy.state import NeedIs, OnStore, Rule, TapRule
-from ....economy.stores import DRY_WOOD, amount_in
+from ....economy.stores import DRY_WOOD, amount_in, cap
 from ....engine.core.ids import StoreId
 from ....engine.core.units import QUANTITY_SCALE
 from ...told import Beside, FeltOutView, FeltView, LinkTo, RuleNeedView
@@ -33,7 +33,7 @@ def opened_up(d: Desk, felt: tuple[FeltView, ...], jobs: tuple[RuleNeedView, ...
         behind = _behind(d, need, entry)
         why = _why(d, one.state, need, entry) if entry else _why_opening(d, one, behind)
         new = TapRule(NeedIs(one.state), cards[0]) if ruled and cards else None
-        out.append(replace(one, brought=why, ends_at=_ends_at(d, need, entry), helps=helping(d.at.town, cards, d.at.full), waiting=_waiting(rules, one.state, behind), new_rule=new))
+        out.append(replace(one, brought=why, ends_at=_ends_at(d, need, entry), ends_holding=_ends_holding(d, entry), helps=helping(d.at.town, cards, d.at.full), waiting=_waiting(rules, one.state, behind), new_rule=new))
     return tuple(out)
 
 
@@ -60,6 +60,15 @@ def _ends_at(d: Desk, need: Need | TownNeed, entry: NeedOn | None) -> int | None
         assert entry is not None
         return need_over(d, need, entry) if isinstance(entry.brought, WorkedOut) else None
     return None if need.fill is None or need.fill.card is None else need_over(d, need, entry)
+
+
+def _ends_holding(d: Desk, entry: NeedOn | None) -> tuple[StoreId, int, int] | None:
+    """Of a town's need for a store that ran empty and is on Stores, what the engine waits for. Cold ends at no amount: wood that comes in feeds a fire at once,
+    with the store at nothing. The opening's needs end at levels that no store of the page shows."""
+    if entry is None or not isinstance(entry.brought, StoreEmpty) or entry.brought.store not in d.stores:
+        return None
+    store = entry.brought.store
+    return store, min(dict(turns(d.at.town))[store], cap(d.at.town, store)), amount_in(d.at.town.economy, store)
 
 
 def _why(d: Desk, state: StateId, need: Need | TownNeed, entry: NeedOn) -> FeltOutView | None:

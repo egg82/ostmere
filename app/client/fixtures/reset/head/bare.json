@@ -58,7 +58,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -157,7 +158,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -256,7 +258,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1576,7 +1579,11 @@
    },
    {
     "word": "picked_row",
-    "text": "You said you'd do this, so it stays here until it starts."
+    "text": "You decided on this, so it stays here until it starts."
+   },
+   {
+    "word": "queue_ready",
+    "text": "Ready to go"
    },
    {
     "word": "picked_gone",

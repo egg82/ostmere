@@ -9,6 +9,7 @@ from ...economy.steps import Odds
 from ...game.views.choices import AnswerView, Asked, CardView, Hour, Party, QuestionView
 from ...game.work import WORK, Named, SettingView
 from . import questions, work
+from .base import Gathering
 from .convert_words import hurts, link
 from .names import Names
 
@@ -52,9 +53,13 @@ def _answer(n: Names, a: AnswerView) -> questions.Answer:
     )
 
 
-def priced(n: Names, rows: Iterable[tuple[str, int, int | None]], laid: Mapping[StoreId, int] = MappingProxyType({})) -> list[work.Price]:
+def _gathering(seen: tuple[int, int | None] | None) -> Gathering | None:
+    return None if seen is None else Gathering(rate=seen[0], enough_at=seen[1])
+
+
+def priced(n: Names, rows: Iterable[tuple[str, int, int | None]], laid: Mapping[StoreId, int] = MappingProxyType({}), gathered_at: Mapping[StoreId, tuple[int, int | None]] = MappingProxyType({})) -> list[work.Price]:
     """Rows of a store, what is needed and what there is, and what is laid by of it."""
-    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have, laid_units=laid.get(StoreId(s), 0), one=n.maybe(Named.ONE_OF, s)) for s, need, have in rows]
+    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have, laid_units=laid.get(StoreId(s), 0), gathering=_gathering(gathered_at.get(StoreId(s))), one=n.maybe(Named.ONE_OF, s)) for s, need, have in rows]
 
 
 def _odds(n: Names, odds: Odds | None) -> work.Odds | None:
@@ -99,7 +104,7 @@ def card(n: Names, c: CardView) -> work.Card:
         changes=list(c.changes), matters=c.matters, stage=c.stage,
         stages=[work.Stage(stage=s.stage, done=s.done, takes=n.amounts(s.takes), waits=list(s.waits) if s.stage == c.stage else [])
                 for s in c.stage_rows],
-        price=priced(n, ((s, need, have) for s, have, need in c.inputs), c.laid),
+        price=priced(n, ((s, need, have) for s, have, need in c.inputs), c.laid, c.gathered_at),
         price_if_tapped=None if c.if_tapped is None else n.amounts(c.if_tapped), ready_at=c.ready_at, back_at=c.back_at,
         out=n.things(Named.PERSON, c.out), least=c.least, most=c.most, if_empty=party(n, c.card, c.if_empty) if c.if_empty else None,
         usual=list(c.usual),

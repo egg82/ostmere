@@ -230,7 +230,7 @@ def _hands(at: Instant) -> Iterable[tuple[int, set[StoreId]]]:
         elif times > 1 and period and (then := over(_last(_by(at, end := first + (times - 1) * period)), True)[0]) != was:
             yield end, stirred(was, then, paid=set())
     stays, paid_now = over(town)
-    for store, mark in marks(town):
+    for store, mark in dict.fromkeys(marks(town)):
         if (when := _second(at, store, mark)) is None:
             continue
         there = _there(town, store, mark if at.table.rates[store] > 0 else mark - 1)

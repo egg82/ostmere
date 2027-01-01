@@ -6,7 +6,7 @@ import { changed, page } from "../../page";
 import { all, one, press } from "./helpers";
 
 const M = 3_600_000;
-const takes = (store: string, need: number, have: number): Wire["Price"] => ({ store, name: store, one: null, need_units: need * M, have_units: have * M, laid_units: 0 });
+const takes = (store: string, need: number, have: number): Wire["Price"] => ({ store, name: store, one: null, need_units: need * M, have_units: have * M, laid_units: 0, gathering: null });
 const makes = (store: string, n: number): Wire["Amount"] => ({ store, name: store, one: null, units: n * M });
 const hour = (price: Wire["Price"][], made: Wire["Amount"][]): Wire["Card"]["hour"] => ({ price, makes: made });
 

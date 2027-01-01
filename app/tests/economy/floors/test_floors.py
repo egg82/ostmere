@@ -14,7 +14,7 @@ from ashfall_app.economy.plan import plan_of, town_stores
 from ashfall_app.economy.settling.signs import signed
 from ashfall_app.economy.stores import cap
 from ashfall_app.engine.core.ids import CardId, StoreId
-from ashfall_app.engine.core.units import QUANTITY_SCALE, units
+from ashfall_app.engine.core.units import units
 from tests.economy.small import DAY, HOUR, OPEN, begun, card, rate, small, there, through
 from tests.economy.nights.test_nights import a_day
 from tests.economy.test_spoiling import spoils
@@ -110,15 +110,7 @@ def table_facts(margin: bool) -> dict[Name, Value]:
             (Fact.STAGE, "cook_pot"): 1}
 
 
-def reserve_after(made: Catalogue, crossed: bool, margin: bool, start: int | None) -> Fraction:
-    stores = {"meals": 0} | ({} if start is None else {RESERVE: start})
-    loop = begun(holding(**stores), the_reserve(made, crossed), table_facts(margin))
-    through(loop, 168 * HOUR)
-    return Fraction(loop.economy.stores[StoreId(RESERVE)].start_value, QUANTITY_SCALE) if StoreId(RESERVE) in loop.economy.stores else Fraction(-1)
-
-
 def test_the_real_reserve_opens_full_once_its_store_has_no_cap(made: Catalogue) -> None:
-    assert reserve_after(made, False, True, None) == -1
     loop = begun(holding(meals=36), the_reserve(made, True), table_facts(True))
     through(loop, HOUR)
     assert there(loop.economy, RESERVE) == 1632

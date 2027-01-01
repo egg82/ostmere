@@ -39,10 +39,12 @@ function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
 
 const OVER = { need: "rule_need_over", store: "rule_store_over", job: "rule_job_over" } as const;
 
+const overBy = (day: Wire["Day"], n: number): keyof typeof OVER | undefined => day.rules_over.find((o) => o.rule === n)?.over_by;
+
 /** Why the rule at that place can never run again, or nothing where it can. */
 export function overSaid(ctx: ScreenContext, day: Wire["Day"], n: number): string {
-  const over = day.rules_over.find((o) => o.rule === n);
-  return over ? ctx.word(OVER[over.over_by]) : "";
+  const by = overBy(day, n);
+  return by ? ctx.word(OVER[by]) : "";
 }
 
 const after = (ctx: ScreenContext, { view, day }: Shown): string => afterJob(ctx, view, day);
@@ -165,7 +167,7 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
     also: and_when ? thingOf(ctx, view, and_when) : null,
     follows: { when: follows("when", when), and_when: follows("and_when", and_when) },
     runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : rule.kind === "mix" ? view.mixes.find((m) => m.mix === rule.mix)?.name ?? "" : "",
-    why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id !== FALLBACK ? reason(ctx, seen, rule, n) : stopped ? "" : rest ? ctx.word("rule_on") : turn(seen) === "otherwise" || ruleAhead(day) !== null ? after(ctx, seen) : "",
+    why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id !== FALLBACK ? (stopped && overBy(day, n) === "job" ? "" : reason(ctx, seen, rule, n)) : stopped ? "" : rest ? ctx.word("rule_on") : turn(seen) === "otherwise" || ruleAhead(day) !== null ? after(ctx, seen) : "",
     stopped: stopped || (day.kind === "town_mix" && rule.kind === null && id === FALLBACK ? ctx.word("town_open") : ""),
     on,
     passed: day.passed.includes(n) || overSaid(ctx, day, n) !== "",

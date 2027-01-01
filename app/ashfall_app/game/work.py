@@ -182,6 +182,8 @@ class QueueRow:
     """A flag keeps it back (`held_off`)."""
     all_day: bool = False
     """It is under way with the player's whole day (EN105)."""
+    ready: bool = False
+    """A trip of the player's own that has all it takes, and waits for their press (SC81)."""
     after: CardId | None = None
     """The rule's job that it waits for in the place before the rules (914). None too for one there while no rule's job would run."""
     waits: bool = False
