@@ -87,6 +87,7 @@
 {"stretch": "iii-9", "from": "the share of a stone section that is laid twice", "source": "rate:iii-8/r_lay_again", "as": "fraction"}
 {"stretch": "iii-9", "from": "three, less deep_n", "source": "3 - deep_n"}
 {"stretch": "iii-9", "from": "turn_clear's days:anne_frost, at most", "source": "max(1, 3 - days:anne_frost)", "as": "words"}
+{"stretch": "iii-9", "from": "r_fed_barley", "source": "rate:iii-9/r_fed_barley"}
 {"stretch": "iv-1", "from": "days:o_hugh, in words", "source": "days:o_hugh"}
 {"stretch": "iv-1", "from": "everybody who eats in town tonight, the clerk with them", "source": "people:eating"}
 {"stretch": "iv-1", "from": "how many people live in the town", "source": "people:town"}
