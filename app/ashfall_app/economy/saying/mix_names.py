@@ -3,9 +3,8 @@ from collections.abc import Callable, Collection, Sequence
 from itertools import count
 
 from ...engine.core.ids import CardId, MixId
-from ..shares import WHOLE
 from ..state import CardShare, Mix
-from ..hands.days import parts_in
+from ..mixes.inside import parts_in
 
 MOST = 40
 """The longest name that is given."""
@@ -55,8 +54,7 @@ def unnamed(mixes: tuple[Mix, ...], texts: Callable[[CardId], Collection[str]]) 
     by = {m.id: m for m in mixes}
 
     def first(mix: Mix) -> Collection[str]:
-        inside = parts_in({m.id: m.parts for m in mixes}, mix.id, WHOLE, ())
-        return next((said for card, _ in inside if (said := texts(card))), ())
+        return next((said for card in parts_in(mixes, mix.id) if (said := texts(card))), ())
 
     def was_given(mix: Mix) -> bool:
         words = [texts(p.card) if isinstance(p, CardShare) else {by[p.mix].name} if by[p.mix].name else first(by[p.mix])

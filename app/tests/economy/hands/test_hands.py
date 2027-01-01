@@ -1,5 +1,5 @@
 """Who works on what (EN52, EN53, EN81, EN97), each on one small town read at one instant."""
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import replace
 from fractions import Fraction
 
@@ -89,6 +89,21 @@ def test_a_share_that_adds_up_to_less_than_the_whole_leaves_the_rest_idle() -> N
 def test_a_mix_inside_itself_ends() -> None:
     looped = Mix(MixId("a"), "a", (CardShare(CardId("dig"), 5000), MixShare(MixId("a"), 5000)))
     assert on(town(small(cards=(DIG,), mouths=1), looped, days={PLAYER: "a"}))[PLAYER] == {"dig": Fraction(1, 2)}
+
+
+def test_a_mix_that_several_hold_is_gone_through_once() -> None:
+    """Two mixes a layer that each hold both of the layer below: the ways to the lowest double with every layer."""
+    gone_through = list[int]()
+
+    class Parts(tuple[CardShare | MixShare, ...]):
+        def __iter__(self) -> Iterator[CardShare | MixShare]:
+            gone_through.append(1)
+            return super().__iter__()
+
+    lowest = [Mix(MixId(f"{side}0"), "", Parts((CardShare(CardId("dig"), 10_000),))) for side in "ab"]
+    held = [Mix(MixId(f"{side}{n}"), "", Parts(MixShare(MixId(f"{low}{n - 1}"), 4000) for low in "ab")) for n in range(1, 13) for side in "ab"]
+    assert on(town(small(cards=(DIG,), mouths=1), *lowest, *held, days={PLAYER: "a12"}))[PLAYER] == {"dig": Fraction(4, 5) ** 12}
+    assert 0 < len(gone_through) < 20 * len([*lowest, *held])
 
 
 def test_with_nothing_of_their_own_that_can_run_they_work_the_towns_cards() -> None:

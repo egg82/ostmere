@@ -16,6 +16,7 @@ from ...economy.stages import mixable
 from ...economy.state import CardShare, Mix, MixShare, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ...economy.steps import Change
 from ...economy.stores import Town
+from ...economy.mixes.inside import inside
 from ...engine.core.ids import CardId, MixId
 from ..actions import Refusal, SaveMix, SetQueue, SetRules, Why
 from ..handover.rule_names import can_name
@@ -40,11 +41,12 @@ def mix_asked(catalogue: Catalogue, town: Town, action: SaveMix) -> Change | Ref
     """A card that isn't open can stay in a mix that has it, but not come into one."""
     was = next((m for m in town.economy.mixes if m.id == action.mix), None)
     name = action.name if action.name is not None else was.name if was else "" if town.economy.mixes else own_words(catalogue).get("first_mix", "")
-    inside = [part.card if isinstance(part, CardShare) else part.mix for part in action.parts]
+    named = [part.card if isinstance(part, CardShare) else part.mix for part in action.parts]
     mixes = {m.id: m.parts for m in town.economy.mixes} | {action.mix: action.parts}
-    if len(set(inside)) < len(inside) or any(p.share_bp <= 0 for p in action.parts) or sum(p.share_bp for p in action.parts) > WHOLE:
+    if len(set(named)) < len(named) or any(p.share_bp <= 0 for p in action.parts) or sum(p.share_bp for p in action.parts) > WHOLE:
         return Refusal(Why.BAD_SHAPE)
-    if any(isinstance(p, MixShare) and (p.mix not in mixes or _holds(mixes, p.mix, action.mix)) for p in action.parts):
+    held = [p.mix for p in action.parts if isinstance(p, MixShare)]
+    if any(mix not in mixes for mix in held) or action.mix in inside(mixes, held):
         return Refusal(Why.BAD_SHAPE)
     kept = {p.card for p in (was.parts if was else ()) if isinstance(p, CardShare)}
     for part in action.parts:
@@ -53,11 +55,6 @@ def mix_asked(catalogue: Catalogue, town: Town, action: SaveMix) -> Change | Ref
             if card is None or not mixable(state_of(town.economy, card.id), card) or not town.facts.holds(card.when):
                 return Refusal(Why.GONE)
     return orders.MixSaved(Mix(action.mix, name, action.parts))
-
-
-def _holds(mixes: dict[MixId, tuple[CardShare | MixShare, ...]], mix: MixId, sought: MixId) -> bool:
-    """`sought` is `mix` or somewhere inside it. The saved mixes have no circle but one that goes through `sought`."""
-    return mix == sought or any(_holds(mixes, p.mix, sought) for p in mixes.get(mix, ()) if isinstance(p, MixShare))
 
 
 def added[Row](sent: Iterable[Row], saved: Iterable[Row]) -> tuple[Row, ...]:
