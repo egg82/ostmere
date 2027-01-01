@@ -27,19 +27,24 @@ export function seasons(view: View): Choice[] {
   return [...found].map(([id, text]) => ({ id: `season ${id}`, text }));
 }
 
-export function waitGroups(ctx: ScreenContext, view: View): Group[] {
+/** A list with what the rule has already, where nothing offers that any more: its need, store or job may be gone. */
+const withOwn = <C extends Choice>(choices: C[], own: Choice | null): (C | Choice)[] => (own && !choices.some((c) => c.id === own.id) ? [...choices, own] : choices);
+
+/** `own`: what the rule whose list it is waits on there. */
+export function waitGroups(ctx: ScreenContext, view: View, own: Rule["when"] | null = null): Group[] {
+  const has = (kind: Waits["kind"]): Choice | null => (own?.kind === kind ? { id: waitId(own), text: own.name ?? "\u2014" } : null);
   return [
-    { id: "needs", title: ctx.word("heading/rule_needs"), choices: view.rule_needs.map((n) => ({ id: `need ${n.need}`, text: n.name })) },
+    { id: "needs", title: ctx.word("heading/rule_needs"), choices: withOwn(view.rule_needs.map((n) => ({ id: `need ${n.need}`, text: n.name })), has("need")) },
     { id: "seasons", title: ctx.word("heading/rule_seasons"), choices: seasons(view) },
-    { id: "stores", title: ctx.word("heading/stores"), choices: realStores(view).filter((s) => !s.find).map((s) => ({ id: `store ${s.store}`, text: s.name })) },
+    { id: "stores", title: ctx.word("heading/stores"), choices: withOwn(realStores(view).filter((s) => !s.find).map((s) => ({ id: `store ${s.store}`, text: s.name })), has("store")) },
   ].filter((g) => g.choices.length > 0);
 }
 
 /** What the second thing is picked from: nothing else first, and the same list without what the first has. */
-export function andGroups(ctx: ScreenContext, view: View, when: Rule["when"] | null): Group[] {
+export function andGroups(ctx: ScreenContext, view: View, when: Rule["when"] | null, own: Rule["and_when"]): Group[] {
   const taken = waitId(when);
   return [{ id: "none", title: "", choices: [{ id: "", text: ctx.word("rule_and_none") }] },
-    ...waitGroups(ctx, view).map((g) => ({ ...g, choices: g.choices.filter((c) => c.id !== taken) }))];
+    ...waitGroups(ctx, view, own).map((g) => ({ ...g, choices: g.choices.filter((c) => c.id !== taken) }))];
 }
 
 export const canMake = (view: View): boolean => view.rule_needs.length > 0 || realStores(view).some((s) => !s.find);
@@ -77,12 +82,14 @@ export function useGroups(ctx: ScreenContext, view: View, day: Wire["Day"], rule
   const either = [fitting(view, rule.when), fitting(view, rule.and_when)];
   const fits = (card: View["cards"][number]): number => either.filter((f) => f(card)).length;
   const tiles = (cards: View["cards"]): Tile[] => cards.map((c) => ({ id: `tap ${c.card}`, text: c.name, ...cant(ctx, view, c) }));
+  const own = rule.kind === "tap" && !jobs.some((c) => c.card === rule.card)
+    ? { id: useId(rule), text: rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "\u2014" } : null;
   const met = metBy(view, rule.when, rule.and_when);
   const fit = jobs.filter((c) => fits(c) > 0).sort((a, b) => fits(b) - fits(a) || met.indexOf(a.card) - met.indexOf(b.card));
   return [
     { id: "fit", title: fit.length > 0 ? ctx.word("heading/rule_fit") : "", choices: tiles(fit) },
     { id: "mixes", title: ctx.word("heading/rule_mixes"), choices: [...view.mixes.filter((m) => offers(view, day, m) || rule.kind === "mix" && rule.mix === m.mix).map((m) => ({ id: `mix ${m.mix}`, text: m.name, note: stoppedSaid(ctx, m) })), { id: "new", text: ctx.word("new_mix") }] },
-    { id: "jobs", title: ctx.word("heading/rule_jobs"), choices: tiles(jobs.filter((c) => fits(c) === 0)) },
+    { id: "jobs", title: ctx.word("heading/rule_jobs"), choices: withOwn(tiles(jobs.filter((c) => fits(c) === 0)), own) },
   ];
 }
 
