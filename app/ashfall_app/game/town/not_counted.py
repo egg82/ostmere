@@ -9,7 +9,7 @@ from ...design.records import Screen
 from ...design.sides import TOWN
 from ...economy.settling.by_facts import lives_at, state_of
 from ..drawn import FigureView
-from .figures import ASLEEP, Lost, Stand
+from .figures import SLEEPS, Lost, Stand
 
 EDGE = "edge"
 """What somebody's state says while they are here and haven't been taken in. On a road they stay away, as their tile says."""
@@ -35,14 +35,13 @@ def from_post(catalogue: Catalogue, facts: KeptFacts, met: Collection[PersonId])
 
 
 def in_for_now(lodgers: Collection[PersonId], everyone: Mapping[PersonId, Stand | Lost], spots: Sequence[Screen], picture: str,
-               figures: Sequence[FigureView]) -> frozenset[PersonId]:
+               figures: Sequence[FigureView], shut: Collection[str]) -> frozenset[PersonId]:
     """Those of `from_post` who are in town now, for the town's `picture` and for their tile alike: whoever it draws, and whoever is indoors. Whoever
     had no seat left, or stands out of view, isn't."""
     seen = {figure.person for figure in figures}
-    closed = {spot.id for spot in spots if spot.fields.get("closed")}
     indoors = {spot.id for spot in spots if spot.fields["picture"] in TOWN - {picture}}
     return frozenset(person for person in lodgers if person in seen or isinstance(got := everyone.get(person), Stand)
-                     and (got.spot in indoors or got.spot in closed and got.pose == ASLEEP))
+                     and (got.spot in indoors or got.spot in shut and got.pose in SLEEPS))
 
 
 def _by_own_record(catalogue: Catalogue, facts: KeptFacts, person: PersonId, value: str) -> bool:
