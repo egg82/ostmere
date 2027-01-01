@@ -173,6 +173,7 @@ function image(className: string, src: string, instead?: () => HTMLElement): HTM
   const img = el("img", className);
   img.alt = "";
   img.addEventListener("error", () => { if (instead) img.replaceWith(instead()); else img.remove(); });
+  img.crossOrigin = "anonymous";   // as a CSS mask asks for it (masks.ts), or the browser asks the server twice
   img.src = src;
   return img;
 }
