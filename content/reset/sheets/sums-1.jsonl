@@ -371,17 +371,13 @@
 {"stretch": "iii-1", "from": "people living here, the player among them", "source": "people:town"}
 {"stretch": "iii-1", "from": "planks for both stages of cold_store", "source": "input:cold_store.planks*all"}
 {"stretch": "iii-1", "from": "push_gallery's odds with this party", "source": "odds:push_gallery.the_far_gallery_is_reached"}
-{"stretch": "iii-1", "from": "r_baldwin_down", "source": "rate:iii-1/r_baldwin_down"}
 {"stretch": "iii-1", "from": "r_chitin_pane", "source": "rate:iii-1/r_chitin_pane"}
 {"stretch": "iii-1", "from": "r_colony_chitin", "source": "rate:iii-1/r_colony_chitin"}
 {"stretch": "iii-1", "from": "r_colony_fat", "source": "abs(rate:iii-1/r_colony_fat)"}
 {"stretch": "iii-1", "from": "one less r_yard_panes, as a fraction in digits", "source": "1 - rate:iii-1/r_yard_panes", "as": "over"}
-{"stretch": "iii-1", "from": "r_davy_down", "source": "rate:iii-1/r_davy_down"}
 {"stretch": "iii-1", "from": "r_face_hands", "source": "rate:iii-1/r_face_hands"}
 {"stretch": "iii-1", "from": "r_john_broth and r_john_worse", "source": [{"when": "second_is=player & stand_way=push", "source": "rate:iii-1/r_john_broth + rate:iii-1/r_john_worse"}, {"when": "always", "source": "rate:iii-1/r_john_broth"}]}
 {"stretch": "iii-1", "from": "r_john_hands and r_john_worse", "source": [{"when": "second_is=player & stand_way=push", "source": "rate:iii-1/r_john_hands + rate:iii-1/r_john_worse"}, {"when": "always", "source": "rate:iii-1/r_john_hands"}]}
-{"stretch": "iii-1", "from": "r_john_worse", "source": "rate:iii-1/r_john_worse"}
-{"stretch": "iii-1", "from": "r_oliver_down", "source": "rate:iii-1/r_oliver_down"}
 {"stretch": "iii-1", "from": "r_ore_dark", "source": "rate:iii-1/r_ore_dark"}
 {"stretch": "iii-1", "from": "r_ore_lit", "source": "rate:iii-1/r_ore_lit"}
 {"stretch": "iii-1", "from": "r_peat", "source": "rate:iii-1/r_peat"}

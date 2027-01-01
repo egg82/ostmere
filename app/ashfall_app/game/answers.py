@@ -4,7 +4,10 @@ from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts
+from ..design.facts import KeptFacts
+from ..design.records import Question
 from ..economy.hands.claims import unlisted_hours
+from ..economy.hands.cut_in import unpicked
 from ..economy.state import QueuedHours, QueuedTap
 from ..story import questions, steps
 from ..story.questions import Choice
@@ -38,8 +41,15 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
     told = steps.answer(save.story, catalogue, facts, action.question, action.answer, since(save.calendar),
                         blanks.numbers(save, catalogue, seam))
     assert choice is not None
-    after = taken_in(save, catalogue, told, seam)[1]
+    after = taken_in(_unpicked(save, catalogue, question, facts, seam), catalogue, told, seam)[1]
     return Given(_queued(_named(after, save, catalogue, seam, choice), choice), told.lines)
+
+
+def _unpicked(save: Save, catalogue: Catalogue, question: Question, facts: KeptFacts, seam: Seam) -> Save:
+    """Without the jobs that the answer it takes the place of put into Next and that haven't begun (1192)."""
+    was = save.story.answered.get(question.id)
+    cards = {card for a in (*question.answers, *question.changes) if was and a.id == was.answer for card in a.queues}
+    return replace(save, economy=unpicked(seam.town(save.economy, catalogue, facts), cards)) if cards else save
 
 
 def _queued(save: Save, choice: Choice) -> Save:
