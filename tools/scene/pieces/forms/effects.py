@@ -166,7 +166,7 @@ def _burning_larder(name: str, sheet: Image.Image, burning: Callable[[float], Im
 
 def fog_layers(_: Sequence[Image.Image]) -> States:
     return (loop("thick", fog(96, 48, 250, 23)) | loop("thin", fog(96, 40, 120, 24)) | loop("shapes", fog(96, 40, 190, 25, silhouettes())) | fog_covers()
-            | {"knee_sun": vapours.knee_fog(176, True), "knee_night": vapours.knee_fog(192, False)})
+            | {"knee_sun": vapours.knee_fog(176), "knee_night": vapours.knee_fog(192)})
 
 
 def steam(parts: Sequence[Image.Image]) -> States:

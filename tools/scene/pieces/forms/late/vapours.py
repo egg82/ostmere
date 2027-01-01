@@ -47,16 +47,13 @@ def rising(size: tuple[int, int], feet: Sequence[tuple[int, int]], tall: int, si
     return frame
 
 
-def knee_fog(thick: int, sun: bool) -> Image.Image:
-    """One bank as deep as a child is tall, soft at both ends, its top frayed; `sun` is the pale patch over it."""
+def knee_fog(thick: int) -> Image.Image:
+    """One bank as deep as a child is tall, soft at both ends, its top frayed."""
     rng, (w, h) = random.Random(24), (300, 30)
     fray = [rng.randrange(3) for _ in range(w)]
     grey = RAMPS["ash"]
 
     def dot(x: int, y: int) -> tuple[Rgb, int] | None:
-        far = math.hypot((x - 210) / 7, (y - 5) / 5)
-        if sun and far < 1:
-            return grey[3], 190 if far < 0.65 else 110
         top = 12 + round(2 * math.sin(x / 17) + math.sin(x / 7)) + fray[x] // 2
         level = min(1.0, x / 40, (w - 1 - x) / 40, (y - top + 1) / 5, (h - y) / 4)
         return None if level <= 0 else (grey[2 if y < top + 4 else 1], round(thick * level / 16) * 16)
