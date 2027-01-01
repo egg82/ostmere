@@ -227,6 +227,7 @@
 {"id": "birch", "picture": "town", "at": [389, 206], "for": "the birch trunk on the ground and its stump", "holds": 0, "footprint": {"w": 90, "h": 26}, "box": [389, 180, 479, 206], "during": "i-0 to i-3"}
 {"id": "first_snares", "picture": "town", "at": [433, 284], "for": "the three snares, by the birch", "holds": 0, "footprint": {"w": 46, "h": 70}, "box": [433, 214, 479, 284], "during": "i-0 to i-2"}
 {"id": "ridge_light", "picture": "town", "at": [291, 124], "for": "the light far off on the ridge, seen through the gap in the wall", "holds": 0, "during": "i-0"}
+{"id": "ridge_steam", "picture": "town", "at": [470, 112], "for": "the steam far off beyond the trees, on the sky line", "holds": 0, "during": "seen:X1"}
 {"id": "rack_strips", "picture": "town", "at": [76, 288], "for": "the smoking rack with the strips on its pole", "holds": 0, "footprint": {"w": 72, "h": 38}, "box": [76, 250, 148, 288], "during": "i-0 to i-1"}
 {"id": "first_prints", "picture": "town", "at": [148, 196], "for": "one line of prints, from the gap to the larder", "holds": 0, "footprint": {"w": 156, "h": 56}, "box": [148, 140, 304, 196], "during": "i-0"}
 {"id": "gap_heap", "picture": "town", "at": [261, 171], "for": "GAP: where the player comes in through the wall's gap with wood, at the heap", "holds": 1, "during": "i-0"}
