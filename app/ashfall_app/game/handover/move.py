@@ -2,6 +2,7 @@
 name it gives, and the rest of what the economy held is gone. Days count from here (ruling 449).
 
 The opening's needs end here too (ruling 453): they are part of the economy that `_economy` begins afresh. The town's take their place, and everybody starts rested."""
+from collections import Counter
 from collections.abc import Callable, Mapping
 from dataclasses import replace
 from functools import partial
@@ -16,7 +17,7 @@ from ...economy.hands.first_shares import ALL, fresh
 from ...economy.needs.rules_over import goes_on_with
 from ...economy.skills.tops import lift_of, reach
 from ...economy.stages import price
-from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, OnStore, Part, Rule, TapRule
+from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, OnStore, Part, QueuedMix, Rule, TapRule
 from ...economy.steps import begin
 from ...economy.stores import Town, amount_in, put
 from ...engine.core.ids import CardId, MixId, OfferId, SkillId, StoreId
@@ -51,13 +52,35 @@ def chosen_late(save: Save, catalogue: Catalogue) -> Save:
 
 def names_heirs(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town]) -> Save:
     """A rule on a card that outlives the stretch names the card that has its share, from when the row says (ruling 1157). One on a job whose
-    place another took names that one once it is open, if it does what the rule is there for (1183)."""
-    gives_way = {*catalogue.can_give_way}
-    if all(not isinstance(r, TapRule) or r.card not in gives_way for day in save.economy.days.values() for r in day.rules):
+    place another took names that one once it is open, if it does what the rule is there for (1183). A mix that counts as such a rule holds
+    that one (1194)."""
+    gives_way, alone = {*catalogue.can_give_way}, _run_alone(save.economy)
+    jobs = [r.card for day in save.economy.days.values() for r in day.rules if isinstance(r, TapRule)] + [card for _, card in alone.values()]
+    if gives_way.isdisjoint(jobs):
         return save
     town = town_of(save)
     days = {who: _named_anew(day, rules) for who, day in save.economy.days.items() if (rules := tuple(_named(town, r) for r in day.rules)) != day.rules}
-    return replace(save, economy=replace(save.economy, days={**save.economy.days, **days})) if days else save
+    mixes = tuple(_holding(town, mix, *alone[mix.id]) if mix.id in alone else mix for mix in save.economy.mixes)
+    if not days and mixes == save.economy.mixes:
+        return save
+    return replace(save, economy=replace(save.economy, mixes=mixes, days={**save.economy.days, **days}))
+
+
+def _run_alone(economy: Economy) -> Mapping[MixId, tuple[MixRule, CardId]]:
+    """Each unnamed mix of one job that nothing but one rule runs, with that rule and the job (1194)."""
+    days = economy.days.values()
+    rules = [r for day in days for r in day.rules if isinstance(r, MixRule)]
+    uses = Counter([*(r.mix for r in rules), *(day.active for day in days), *(day.own for day in days),
+                    *(entry.mix for entry in economy.orders.queue if isinstance(entry, QueuedMix)),
+                    *(part.mix for mix in economy.mixes for part in mix.parts if isinstance(part, MixShare))])
+    one = {m.id: m.parts[0].card for m in economy.mixes if not m.name and len(m.parts) == 1 and isinstance(m.parts[0], CardShare)}
+    return {r.mix: (r, one[r.mix]) for r in rules if r.mix in one and uses[r.mix] == 1}
+
+
+def _holding(town: Town, mix: Mix, rule: MixRule, job: CardId) -> Mix:
+    """The mix, holding at the same share what 1183 has a rule on its job go on with. Where that does nothing for it, the job stays."""
+    card = _goes_to(town, rule, job) or job
+    return replace(mix, parts=tuple(replace(part, card=card) for part in mix.parts if isinstance(part, CardShare)))
 
 
 def _named(town: Town, rule: Rule) -> Rule:
@@ -66,8 +89,13 @@ def _named(town: Town, rule: Rule) -> Rule:
     made = town.plan.catalogue
     if rule.card in made.heirs and town.facts.holds(made.heirs[rule.card][0]):
         rule = replace(rule, card=made.heirs[rule.card][1])
-    new = goes_on_with(town, rule)
-    return replace(rule, card=new) if new and town.facts.holds(made.cards[new].when) else rule
+    return replace(rule, card=_goes_to(town, rule, rule.card) or rule.card)
+
+
+def _goes_to(town: Town, rule: Rule, job: CardId) -> CardId | None:
+    """What a rule on `job` goes on with by 1183, once that is open. None: it stays as it is."""
+    new = goes_on_with(town, rule, job)
+    return new if new and town.facts.holds(town.plan.catalogue.cards[new].when) else None
 
 
 def _named_anew(day: Day, rules: tuple[Rule, ...]) -> Day:
