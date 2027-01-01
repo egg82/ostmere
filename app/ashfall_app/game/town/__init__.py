@@ -33,6 +33,11 @@ _SIZE = re.compile(r"(\d+) x (\d+)(;.*)?")
 _KINDS, _FILES, _LIT = Same[Mapping[str, Sequence[Screen]]](keeps=2), Same[Files](keeps=2), Same[dict[Light, list[Screen]]](keeps=2)
 """By a catalogue, which one picture reads some ten times over."""
 
+DRAWN = 12
+"""Pictures kept by the same facts, more than there are places."""
+_DRAWN = Same[list[tuple[str, Light, Now, Picture | None]]]()
+"""A view draws every place that is open, and the next one the same by the same facts."""
+
 _HALF = 28
 """Half of somebody standing. Whose foot is no further than this below the part that shows is seen, cut by its edge."""
 
@@ -208,4 +213,13 @@ def picture(catalogue: Catalogue, facts: KeptFacts, page: PlaceId, light: Light,
     if record is None or not facts.holds(record.when):
         return None
     name = _said(record.fields.get("picture"), facts)
-    return None if name is None else drawn(catalogue, facts, name, light, now)
+    if name is None:
+        return None
+    known = _DRAWN.of(facts.stands, list[tuple[str, Light, Now, Picture | None]])
+    for of, lit, then, there in tuple(known):
+        if (of, lit, then) == (name, light, now):
+            return there
+    there = drawn(catalogue, facts, name, light, now)
+    known.insert(0, (name, light, now, there))
+    del known[DRAWN:]
+    return there

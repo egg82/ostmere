@@ -152,12 +152,14 @@
 {"id": "lift_door", "picture": "lift_head", "at": [180, 150], "for": "the black door", "holds": 5, "row": [20, 0], "day_seats": [[180, 150], [212, 150], [244, 150], [148, 150], [116, 150]], "footprint": {"w": 60, "h": 80}, "box": [150, 60, 210, 140], "during": "seen:Y12"}
 {"id": "lift_shaft", "picture": "lift_head", "at": [290, 130], "for": "the cage, the drum and the people round them", "holds": 9, "row": [20, 0], "day_seats": [[170, 232], [280, 142], [202, 232], [452, 142], [234, 232], [266, 232], [298, 232], [330, 232], [138, 232]], "footprint": {"w": 70, "h": 62}, "box": [300, 60, 370, 122], "during": "seen:B25"}
 {"id": "lift_cage", "picture": "lift_head", "at": [337, 130], "for": "in the cage", "holds": 1, "during": "from ii-7"}
+{"id": "lift_cage_floor", "picture": "lift_head", "at": [337, 144], "for": "lying on the cage's floor, in front of its bars", "holds": 1, "during": "iii-1"}
 {"id": "lift_by_door", "picture": "lift_head", "at": [226, 143], "for": "beside the black door, right of its frame", "holds": 1, "during": "ii-7"}
 {"id": "lift_far", "picture": "lift_head", "at": [452, 142], "for": "at the far end of the drum", "holds": 1, "during": "ii-7"}
 {"id": "lift_path", "picture": "lift_head", "at": [170, 232], "for": "on the path, left of the drum", "holds": 3, "row": [32, 0], "during": "ii-7"}
 {"id": "lift_edge", "picture": "lift_head", "at": [296, 160], "for": "at the edge of the shaft, left of the cage", "holds": 1, "during": "ii-7"}
 {"id": "lift_shift", "picture": "lift_head", "at": [321, 130], "for": "a shift going down: some in the cage, the rest beside it and below", "holds": 7, "row": [20, 0], "day_seats": [[321, 130], [280, 142], [353, 130], [202, 232], [234, 232], [452, 142], [266, 232]], "during": "from iii-1"}
-{"id": "lift_yard", "picture": "lift_head", "at": [80, 220], "for": "the yard outside: posts, cart, warm stones", "holds": 13, "row": [20, 0], "day_seats": [[80, 220], [112, 220], [144, 220], [176, 220], [208, 220], [240, 220], [272, 220], [304, 220], [336, 220], [368, 220], [400, 220], [432, 220], [464, 220]], "during": "always"}
+{"id": "lift_yard", "picture": "lift_head", "at": [80, 220], "for": "the yard outside: posts, cart, warm stones", "holds": 13, "row": [32, 0], "day_seats": [[80, 268], [112, 268], [144, 268], [176, 268], [208, 268], [240, 268], [272, 268], [304, 268], [336, 268], [368, 268], [400, 268], [432, 268], [464, 268]], "during": "always"}
+{"id": "lift_dog", "picture": "lift_head", "at": [150, 262], "for": "lying in front of the people in the yard or on the path", "holds": 1, "during": "iii-1"}
 {"id": "lift_shed", "picture": "lift_head", "at": [60, 150], "for": "the ore shed", "holds": 2, "row": [18, 0], "day_seats": [[60, 150], [92, 150]], "footprint": {"w": 60, "h": 52}, "box": [20, 90, 80, 142], "during": "stage:lift_yard>=2"}
 {"id": "lift_box", "picture": "lift_head", "at": [400, 150], "for": "the box by the drum", "holds": 1, "during": "from iii-1"}
 {"id": "gallery_floor", "picture": "gallery", "at": [80, 190], "for": "the first gallery", "holds": 6, "row": [22, 0], "during": "stage:lift_yard>=3"}
@@ -167,6 +169,11 @@
 {"id": "gallery_stair", "picture": "gallery", "at": [60, 250], "for": "the deep stair and its lamps", "holds": 4, "row": [20, 0], "during": "from iii-3"}
 {"id": "gallery_low_door", "picture": "gallery", "at": [190, 230], "for": "the low door, with the keepers in two rows", "holds": 2, "row": [18, 0], "footprint": {"w": 36, "h": 30}, "box": [150, 194, 186, 224], "during": "from iii-3"}
 {"id": "gallery_keepers", "picture": "gallery", "at": [250, 112], "for": "stone keepers along the back wall", "holds": 3, "row": [30, 0], "during": "seen:first_keeper"}
+{"id": "gallery_middle", "picture": "gallery", "at": [230, 212], "for": "the middle of the floor, clear all round", "holds": 1, "during": "iii-1"}
+{"id": "gallery_down", "picture": "gallery", "at": [318, 196], "for": "on the floor, by the keeper", "holds": 1, "during": "iii-1"}
+{"id": "gallery_by", "picture": "gallery", "at": [58, 224], "for": "back from the middle, by the props", "holds": 3, "row": [34, 0], "during": "iii-1"}
+{"id": "gallery_dog", "picture": "gallery", "at": [424, 262], "for": "on the floor at the front right, out of the middle", "holds": 1, "during": "iii-1"}
+{"id": "gallery_out", "picture": "gallery", "at": [300, 152], "for": "a keeper out on the floor, clear of the cold door", "holds": 1, "during": "iii-1"}
 {"id": "spring_pool", "picture": "spring", "at": [220, 220], "for": "the pool, its ledge and its outflow", "holds": 3, "row": [18, 0], "footprint": {"w": 130, "h": 90}, "box": [200, 120, 330, 210], "during": "seen:B27"}
 {"id": "spring_crack", "picture": "spring", "at": [60, 170], "for": "the crack, and the line of people in front of it", "holds": 11, "row": [13, 0], "footprint": {"w": 40, "h": 90}, "box": [40, 70, 80, 160], "during": "seen:B27"}
 {"id": "low_room_cot", "picture": "low_room", "at": [100, 96], "for": "the cot, the cup and the slate", "holds": 1, "footprint": {"w": 50, "h": 40}, "box": [40, 50, 90, 90], "during": "done:low_door"}

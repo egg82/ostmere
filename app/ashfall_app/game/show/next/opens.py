@@ -7,6 +7,7 @@ from ....design.cards import Card
 from ....design.ids import OPENING, PLAYER
 from ....economy.cards import Wait, asks, is_open, paces, state_of, waits
 from ....economy.hands.by_share import lent
+from ....economy.hands.claims import going
 from ....economy.hands.cut_in import busy_with, line_held
 from ....economy.hands.days import waits_of
 from ....economy.hands.heads import away
@@ -87,7 +88,7 @@ def gathered_at(d: Desk, card: CardId, takes: Mapping[StoreId, int], laid: Mappi
 
 def step_ends_at(d: Desk, card: Card, ready: Mapping[CardId, int]) -> int | None:
     """When the player's hands leave the job that a tap, Next or a rule has them on."""
-    if runs(d.at.town, PLAYER).card != card.id:
+    if going(d.at.town.economy) or runs(d.at.town, PLAYER).card != card.id:
         return None
     now = round_now(d.at.town, d.at.table.each, card)
     return soonest(now[1], hands_leave(d, card)) if now else _done_at(d, card.id, ready)

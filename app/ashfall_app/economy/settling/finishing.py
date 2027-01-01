@@ -1,22 +1,27 @@
 """A round that a rule began on a line of a later stretch, once another rule or the mix would have the hands: it runs to its end first (SC75)."""
 from collections.abc import Callable
 from dataclasses import replace
+from fractions import Fraction
 
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId
-from ..cards import state_of
+from ..cards import paces, state_of
 from ..limits.rooms import RULED
 from ..stages import started_once
 from ..hands.claims import going
-from ..state import Day, Economy, NeedIs, Queued, QueuedRun, QueuedTap, TapRule
+from ..loads.laying import beside
+from ..shares import NONE
+from ..state import Day, Economy, NeedIs, Queued, QueuedHours, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from ..hands import line_runs
+from ..answered import credit, had_turn, picked, rules_turn
 from ..hands.days import begun, credited, waits_of
 from ..hands.heads import away, tappable
 from ..hands.line_runs import Each, can_begin, length, put_in, rate_of, run_now, running, whole
 from ..hands.mixes import Runs, before_next, retired, rule_holds, ruled, runs, waiting
-from ..hands.times import OF, TIMES, WORKED, cut_rounds
-from .spans import reaches
+from ..hands.times import OF, TIMES, WORKED, cut_rounds, round_on
+from .notch import mark_after
+from .spans import moved, reaches
 
 
 def ruled_round(economy: Economy) -> CardId | None:
@@ -105,6 +110,31 @@ def rule_due(town: Town) -> bool:
     return next_ruled(town) is not None or rules_alone(town)[1].mix is not None
 
 
+def first_picked(town: Town) -> QueuedTap | QueuedHours | None:
+    """The first entry that an answer put in Next and that can start, of those that want the player's hands. Any other is passed over and has no turn."""
+    return next((e for e in town.economy.orders.queue if picked(e) and not beside(town, e) and not town.cant_start(town, e)), None)
+
+
+def _mix_turn(town: Town, each: Each) -> tuple[Fraction, int] | None:
+    """The round that a rule's mix has before the next step of what an answer picked: the pace of the job that has the most of the player's hands, and
+    what is left of its round, or of its step. No pace, and nothing left, where none of its jobs has a round. None: no mix has such a turn now."""
+    if not rules_turn(town.economy) or first_picked(town) is None or going(town.economy) or town.economy.days.get(PLAYER, Day(None)).tap is not None:
+        return None
+    if (now := runs(town, PLAYER)).mix is None or now.by is None:
+        return None
+    hands = each.get(PLAYER, {})
+    for card in sorted(hands, key=lambda card: -hands[card]):
+        job = town.plan.catalogue.cards[card]
+        if (on := round_on(town, each, job)) is not None:
+            return rate_of(town, each, card), on[1] - on[0]
+        work = state_of(town.economy, card).work
+        end = mark_after(town, job, work.start_value) if work else None
+        pace = paces(town, {card: sum((of.get(card, NONE) for of in each.values()), NONE)}).get(card)
+        if work is not None and end is not None and pace is not None and pace[0] > 0:
+            return pace[0], end - work.start_value
+    return NONE, 0
+
+
 def _of_round(economy: Economy, line: CardId) -> tuple[int, int]:
     return economy.tallies.get(WORKED + line, 0), economy.tallies.get(WORKED + line + OF, 0)
 
@@ -133,7 +163,7 @@ def _asked_line(economy: Economy) -> CardId | None:
     if line is None or run_now(economy):
         return None
     queue = economy.orders.queue
-    return None if credited(queue, economy.days.get(PLAYER, Day(None)), line) == queue else line
+    return line if rules_turn(economy) or credited(queue, economy.days.get(PLAYER, Day(None)), line) != queue else None
 
 
 def _still(town: Town, line: CardId) -> int:
@@ -143,6 +173,8 @@ def _still(town: Town, line: CardId) -> int:
 
 def full_at(town: Town, each: Each) -> int | None:
     """When the round ends that the hands are on. Of a rule's line with no tap only while Next asks for it: nothing else reads that end."""
+    if turn := _mix_turn(town, each):
+        return reaches(turn[0], town.economy.time, turn[1])
     if (line := _asked_line(town.economy)) is None:
         return line_runs.full_at(town, each)
     return reaches(rate_of(town, each, line), town.economy.time, _still(town, line))
@@ -151,14 +183,17 @@ def full_at(town: Town, each: Each) -> int | None:
 def counted(town: Town, each: Each, to: int) -> Economy:
     """As line_runs.counted, and with the entry of Next that such a rule's round is, once that is over (951)."""
     economy = town.economy
+    if (turn := _mix_turn(town, each)) and moved(turn[0], economy.time, to) >= turn[1]:
+        return had_turn(economy)
     if (line := _asked_line(economy)) is None or put_in(town, each, line, to) < _still(town, line):
         return line_runs.counted(town, each, to)
-    queue = credited(economy.orders.queue, economy.days[PLAYER], line)
-    return replace(economy, orders=replace(economy.orders, queue=queue))
+    return credit(economy, line)
 
 
-def cut_asked(town: Town) -> tuple[Queued, ...]:
-    """The queue once the need is over that such a rule's round is for: the round counts as done (941), for its entry too."""
+def cut_asked(town: Town, each: Each) -> Economy:
+    """The town's economy once the need is over that such a rule's round is for: the round counts as done (941), for its entry too. A rule's mix that has no
+    round to do keeps nothing that an answer picked waiting."""
+    if (turn := _mix_turn(town, each)) and not turn[1]:
+        return had_turn(town.economy)
     line = _asked_line(town.economy)
-    queue = town.economy.orders.queue
-    return queue if line is None or WORKED + line + TIMES not in cut_rounds(town) else credited(queue, town.economy.days[PLAYER], line)
+    return town.economy if line is None or WORKED + line + TIMES not in cut_rounds(town) else credit(town.economy, line)
