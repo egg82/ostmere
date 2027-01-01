@@ -193,7 +193,7 @@ glassed = ["rack", "_glass | each 4,3 20,3 36,3"]
 six = "lamp_hung | each 0,0 17,0 34,0 51,0 68,0 85,0"
 six_low = "six | mul 0.6 0.55 0.55"
 six_out = "six | unlit | mul 0.3 0.3 0.36"
-held_line = ["line 16 8 60 24 cord", "lamp_hung | at 8 0"]
+held_line = ["line 24 8 60 24 cord", "lamp_hung | at 16 0", "rect 1 1 ink | fade 0.004 | each 0,0 60,25"]
 
 [lamp_post]
 post = ["2 | sub 0 4 16 12 | ramp stone | each -6,33 6,33 0,36", "1 | swap blue+green blackiron | lit red+brown+yellow 0 4 14 8"]
