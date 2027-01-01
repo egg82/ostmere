@@ -81,6 +81,7 @@ def beat(b: Beat) -> Said:
             "waits_for": list(b.waits_for), "reopens": [{"when": when(w), "card": c} for w, c in b.reopens],
             "clears": [{"when": when(c.when), "scene": c.scene, "states": list(c.states)} for c in b.clears],
             "bill_from": b.bill_from and when(b.bill_from), "seats": list(b.seats) if isinstance(b.seats, tuple) else b.seats, "heard": list(b.heard), **moves(b.moves),
+            "leaves_out": [{"person": p, "when": when(w)} for p, w in b.leaves_out],
             **({"stands": {name: {"spot": spot, **({} if pose is None else {"pose" if name in b.who else "side": pose})}
                            for name, (spot, pose) in b.stands.items()}} if b.stands else {})}
 

@@ -135,7 +135,8 @@ def _out(book: Catalogue, card: CardId, *people: PersonId) -> Working:
 
 
 def test_en19_every_scene_waits_for_whom_it_names_and_for_the_player(made: Catalogue) -> None:
-    named = [(b, p) for b in made.beats.values() for p in (*b.waits_for, *({PLAYER} & set(b.who)))]
+    named = [(b, p) for b in made.beats.values() for p in (*b.waits_for, *({PLAYER} & set(b.who)))
+             if p not in dict(b.leaves_out)]
     assert len(named) > 1_000 and sum(p != PLAYER for _, p in named) > 4
     book = only(made, made.beats.values())
     home, away = _out(book, JOB), {p: _out(book, JOB, p) for _, p in named}
