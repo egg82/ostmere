@@ -117,6 +117,8 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
     place = {n: i for i, n in enumerate(kept)}
     # a tapped job ends the walk at once: which rules can't run is asked without it, for what runs after it
     passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, key: replace(day, tap=None)})), key).passed
+    if who == PLAYER and going(d.at.town.economy):
+        now = replace(now, card=None, by=None)   # the hours have the hands, and the rule its turn after them (1202)
     job, got = day.tap or now.card or crews.whole, crews   # a rule's line has the hands with nothing tapped
     if (whose := person or (None if crew else PersonId(who))) not in (None, PLAYER):
         rows = shares_of(d.at.town, now.mix) if now.card is None else {now.card: WHOLE}
@@ -209,7 +211,7 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
         if entry.began is not None or ahead is not None:
             return QueueRow(entry, left_s=ahead)
     lacks = lacking_of(town, card)
-    after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules else None
+    after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules and not going(town.economy) else None
     flag = held_off(town, card)
     kept = () if lacks or flag or has_hands(town.economy, card.id) else kept_from(town, entry)
     ready = not lacks and not kept and waits_for_press(town, card)
