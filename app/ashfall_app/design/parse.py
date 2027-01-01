@@ -9,6 +9,10 @@ _TOKEN = re.compile(r"\s*(?:(?P<sym>[&|!()](?!=))|(?P<atom>[A-Za-z_][\w.\-]*(?::
 _PREFIXED = {f.value: f for f in Fact if f not in (Fact.STATE, Fact.OPENED, Fact.DROPPED, Fact.UNPAID, Fact.SET)}
 _ORDERINGS = (Op.AT_LEAST, Op.AT_MOST, Op.OVER, Op.UNDER)
 _NUMBERS = (Fact.STAGE, Fact.DAYS, Fact.VISITED, Fact.SIGN, Fact.PARTY)
+_OPS = {op.value: op for op in Op}
+_ATOMS: dict[str, Atom] = {}
+"""By an atom's text, which alone says what it is: the sheets write the same few thousand over and over. One that can't be
+read is never kept, so its fault names the condition it is in."""
 
 type _Token = tuple[int, str | Atom]
 
@@ -24,7 +28,7 @@ class BadCondition(ValueError):
 def parse(text: str) -> Condition:
     """Raises BadCondition."""
     reader = _Reader(text)
-    node = reader.either()
+    node = reader.one() if len(reader.tokens) == 1 else reader.either()  # most conditions are one name
     if reader.next < len(reader.tokens):
         raise BadCondition(text, reader.tokens[reader.next][0], "left over")
     return node
@@ -37,8 +41,12 @@ def _tokens(text: str) -> list[_Token]:
         found = _TOKEN.match(text, at)
         if found is None:
             raise BadCondition(text, end - len(text[at:end].lstrip()), "can't read")
-        start = found.end() - len(found[0].lstrip())
-        out.append((start, found["sym"] or _atom(found, text, start)))
+        token = found[0].lstrip()
+        start = found.end() - len(token)
+        made = found["sym"] or _ATOMS.get(token)
+        if made is None:
+            made = _ATOMS[token] = _atom(found, text, start)
+        out.append((start, made))
         at = found.end()
     return out
 
@@ -47,7 +55,7 @@ def _atom(found: re.Match[str], text: str, at: int) -> Atom:
     kind, colon, name = found["atom"].rpartition(":")
     if colon and kind not in _PREFIXED:
         raise BadCondition(text, at, f"{kind!r} is no kind of thing")
-    fact, op, val = _PREFIXED.get(kind, Fact.STATE), Op(found["op"] or ""), found["val"]
+    fact, op, val = _PREFIXED.get(kind, Fact.STATE), _OPS[found["op"] or ""], found["val"]
     if op in _ORDERINGS:
         if fact is Fact.SENT or not (val.isascii() and val.isdigit()):
             raise BadCondition(text, at, f"{op.value} can't be read here")
@@ -65,7 +73,7 @@ class _Reader:
         return self._joined("|", self._both)
 
     def _both(self) -> Condition:
-        return self._joined("&", self._one)
+        return self._joined("&", self.one)
 
     def _joined(self, sign: str, inner: Callable[[], Condition]) -> Condition:
         parts = [inner()]
@@ -79,7 +87,7 @@ class _Reader:
             return True
         return False
 
-    def _one(self) -> Condition:
+    def one(self) -> Condition:
         if self.next == len(self.tokens):
             raise BadCondition(self.text, len(self.text), "ends too soon")
         at, head = self.tokens[self.next]
@@ -87,7 +95,7 @@ class _Reader:
         if isinstance(head, Atom):
             return ALWAYS if head == Atom(Fact.STATE, "always") else head
         if head == "!":
-            return Not(self._one())
+            return Not(self.one())
         if head == "(":
             node = self.either()
             if self._takes(")"):
