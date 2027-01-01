@@ -52,6 +52,8 @@ bedroll = "1 | turn | mul 0.88 0.88 0.9"
 _end = "1 | sub 0 13 16 12"
 folded = ["_end", "rect 12 1 hide0 | at 2 0", "rect 14 1 hide0 | each 1,5 1,8", "rect 12 1 hide3 | each 2,6 2,9"]
 floor = "1 | mul 0.78 0.76 0.76 | each 0,0 19,0 38,0 57,0"
+_dim = "1 | mul 0.78 0.76 0.76"
+floor_two_rows = ["_dim | each 0,0 19,0 38,0 57,0", "_dim | each 9,18 28,18 47,18 66,18"]
 folded_bowl = ["folded", "wooden_bowls.one | at 18 2"]
 # Two under one blanket, from behind: its cloth is up round both necks and dips between them.
 # Backs of two heads, one dark and one fair, each with its nape.

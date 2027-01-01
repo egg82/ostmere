@@ -397,7 +397,7 @@
 {"record": "iii-2/forge_blanket", "piece": "bedrolls", "day": "folded", "night": "bedroll", "fit": "near", "wants": "the blanket with Martin under it at night"}
 {"record": "iii-2/clay_heap", "day": "heap", "night": "heap", "fit": "near", "wants": "the cover over the clay"}
 {"record": "iii-2/house_two", "day": [{"when": "done:second_house", "state": "whole"}, {"when": "stage:second_house>=3", "state": "walls"}, {"when": "stage:second_house>=2", "state": "half_walls"}, {"when": "always", "state": "footing"}], "night": [{"when": "done:second_house", "state": "whole"}, {"when": "stage:second_house>=3", "state": "walls"}, {"when": "stage:second_house>=2", "state": "half_walls"}, {"when": "always", "state": "footing"}], "fit": "near", "wants": "the hung covers, the half thatch and the lit window"}
-{"record": "iii-2/bundles", "piece": "bedrolls", "day": "folded", "night": "floor", "fit": "near", "wants": "bedding rolled against the benches by day, and beds over all the floor at night"}
+{"record": "iii-2/bundles", "piece": "bedrolls", "day": "folded", "night": "floor_two_rows", "fit": "near", "wants": "bedding rolled against the benches by day, and beds over all the floor at night"}
 {"record": "iii-2/road_fire_far", "day": null, "night": "red", "fit": "best", "wants": null}
 {"record": "iii-2/road_fire_near", "day": null, "night": "fire", "fit": "near", "wants": "the thread of smoke by day, and three shadows"}
 {"record": "iii-2/gate_lamp_high", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "the lamp at the top of its post, higher than before", "foot": [328, 112]}

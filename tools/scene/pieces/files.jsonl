@@ -119,6 +119,7 @@
 {"piece": "bedesman", "state": "standing_lamp", "file": "standing_lamp_front", "frames": null, "ms": null, "flames": "standing_lamp_front_flames"}
 {"piece": "bedesman", "state": "standing_paper", "file": "standing_paper_front", "frames": null, "ms": null}
 {"piece": "bedesman", "state": "walking", "file": "front_1", "frames": null, "ms": null, "flames": "front_1_flames"}
+{"piece": "bedrolls", "state": "floor_two_rows", "file": "floor_two_rows", "frames": null, "ms": null, "size": [164, 82]}
 {"piece": "behind", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "behind", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "behind", "state": "crouching", "file": "crouching_right", "frames": null, "ms": null}
