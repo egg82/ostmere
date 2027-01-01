@@ -6,6 +6,7 @@ from ...design.cards import ByParty, Card
 from ...design.ids import OPENING, PLAYER, PersonId, StateId
 from ...economy.cardlife import one_round, parties
 from ...economy.cardlife.hurts import in_bed
+from ...economy.cardlife.places import places_of
 from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of, waits
 from ...economy.hands.called import over
 from ...economy.hands.cut_in import busy_with, cuts_in, line_held
@@ -17,7 +18,7 @@ from ...economy.limits.floors import spare
 from ...economy.loads.laying import free, short, taken
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import idle_need, unfelt
-from ...economy.placing.party_waits import waits_home
+from ...economy.placing.party_waits import ordered, waits_home
 from ...economy.settling.once import once
 from ...economy.stages import counts_taps, held_word, runs_by_tap, takes_hands
 from ...economy.state import QueuedMix, Trip
@@ -73,6 +74,19 @@ def not_built(card: Card) -> bool:
     held or made up of other parties."""
     doer = card.doer
     return card.at_dawn or isinstance(doer, ByParty) and bool(doer.party_of or doer.held or doer.fill)
+
+
+def waits_to_be_sent(town: Town, card: Card) -> bool:
+    """A trip the player can be on that nothing but their press and goods keeps from leaving: the largest party that is free now is asked for."""
+    doer = card.doer
+    if not isinstance(doer, ByParty) or card.at_share or PLAYER not in doer.come:
+        return False
+    why = set(waits(town, card))
+    if Wait.PARTY not in why or why - {Wait.PARTY, Wait.PILE} or ordered(town, card):
+        return False
+    able = tuple(p for p in could_go(doer) if parties.why_not(town, card, p) is None)
+    got = picked(town, card, parties.together(town, card, able)[:places_of(town, card)])
+    return isinstance(got, Picked) and (got.refusal is None or got.refusal.why is Why.SHORT)
 
 
 def keeps(c: parties.Cant) -> CardId | StateId:
