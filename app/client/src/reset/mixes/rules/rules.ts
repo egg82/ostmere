@@ -1,6 +1,7 @@
 // The day's rules, first to last (SC75): the list on the page, which one is open, and the new one.
 import type { Wire } from "../../../api/reset";
 import { el, place as placeIn, rekey, setText, tapFeedback } from "../../../ui/dom";
+import { Layer } from "../../../ui/back";
 import { moveRows, type Moves } from "../../../ui/handle/rows";
 import type { ScreenContext, View, Where } from "../../shell/screen";
 import { Doing } from "../../work/doing";
@@ -8,7 +9,7 @@ import type { Drafts } from "../drafts";
 import { mixEntry } from "../list/pick";
 import { personOf, placesOf } from "../list/places";
 import { Ahead, marksOn } from "./ahead";
-import { found, isSet, moveRule, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
+import { found, isSet, moveRule, rowHooks, rowOf, idAt, shutOpen, type List, type ToDay } from "./changes";
 import { canMake, close, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow, type RuleRow } from "./rulerow";
 import { rulesOpen, setRules, type Draft, type Rule } from "./ruleset";
@@ -82,8 +83,17 @@ function drawRows(ctx: ScreenContext, list: List, seen: NonNullable<List["now"]>
   if (!headed) head.shut();
 }
 
+/** The button that starts a new rule, or why there can be no more. */
+function drawMake(ctx: ScreenContext, list: List, { view, day }: NonNullable<List["now"]>, full: HTMLElement): void {
+  const { start } = list;
+  start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !rulesOpen(view) || !canMake(view);
+  full.hidden = day.rules.length < MOST_RULES;
+  setText(start, ctx.word("new_rule"));
+  setText(full, ctx.word("rules_full"));
+}
+
 /** `make` starts a new rule, and stands last on the page (SC84). */
-type Shows = { node: HTMLElement; make: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: Pick<Where, "rule" | "store" | "filled">): void };
+type Shows = { node: HTMLElement; make: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: Pick<Where, "rule" | "store" | "filled">): void; /** The list is off the page; what is open in it stays so. */ left(): void };
 
 export function ruleList(ctx: ScreenContext, toDay: ToDay, drafts: Drafts): Shows {
   const node = el("section", "mix-rules");
@@ -100,9 +110,10 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay, drafts: Drafts): Show
   /** `theirs` is the day as the server has it. */
   let theirs: Wire["Day"], latest: View;
   const list: List = {
-    ahead, toDay, start, now: null, moved: null, rows: new Map(), known: [], open: null, draft: null, own: new Set(),
+    ahead, toDay, start, now: null, moved: null, rows: new Map(), order: null, known: [], open: null, draft: null, own: new Set(),
     redraw: () => { if (list.now) draw(latest, theirs); },
   };
+  const opened = new Layer(() => { shutOpen(list); });
   const moves = ruleMoves(ctx, node, list), withOrder = orderRow(ctx, list);
   start.type = "button";
   make.append(start, full);
@@ -156,12 +167,10 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay, drafts: Drafts): Show
     drawRows(ctx, list, seen, all, other);
     placeIn(ol, withNext(seen, all, withOrder(seen, all, all.map((e) => rowOf(list, e.id)!.node))));
     moves.drawn();
+    opened.set(list.open !== null && node.isConnected);   // an answer may redraw the list after the tab is left
     if (holds?.isConnected && document.activeElement !== holds) holds.focus({ preventScroll: true });
-    start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !rulesOpen(view) || !canMake(view);
-    full.hidden = day.rules.length < MOST_RULES;
-    setText(start, ctx.word("new_rule"));
-    setText(full, ctx.word("rules_full"));
+    drawMake(ctx, list, { view, day }, full);
   }
 
-  return { node, make, draw, show };
+  return { node, make, draw, show, left: () => { opened.set(false); } };
 }

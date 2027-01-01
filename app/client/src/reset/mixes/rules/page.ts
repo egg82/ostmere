@@ -42,7 +42,8 @@ export function rulesTab(ctx: TabContext): Tab {
     const listed = [...new Set([...listedDays(view), ...(day ? [day] : [])])].map((d) => ({ id: d.owner, text: d.name }));
     who.draw(day ? listed : [...listed, { id: owner, text: person!.name }], day?.owner ?? owner);
     if (day) list.draw(view, day);
+    else list.left();
   }
 
-  return { node, draw, showDay: show, showRule: list.show, tapped: () => { show(""); }, left: () => { owner = ""; now.left(); foot.left(); } };
+  return { node, draw, showDay: show, showRule: list.show, tapped: () => { show(""); }, left: () => { owner = ""; list.left(); now.left(); foot.left(); } };
 }

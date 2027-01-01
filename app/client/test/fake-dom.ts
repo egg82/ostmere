@@ -183,6 +183,7 @@ export class FakeEl {
   /** A click, as a press would make one: nothing on a disabled control. */
   click(): void { if (!this.disabled) this.dispatchEvent(new FakeEvent("click")); }
   focus(): void { fakeDocument.activeElement = this; }
+  blur(): void { if (fakeDocument.activeElement === this) fakeDocument.activeElement = null; }
   select(): void { /* nothing is selected here: a test sets the value whole */ }
   setPointerCapture(): void { /* moves arrive on this node anyway: tests dispatch them here */ }
   getBoundingClientRect(): Rect { return this.rect; }
