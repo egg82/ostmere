@@ -7,7 +7,8 @@ from ..engine.core.ids import CardId
 from .conditions import Atom, Cases, Condition, Fact, Name, Value
 from .evaluate import first, holds, reads
 from .until_change.gated import Gated, HasWhen
-from .ids import PersonId
+from .until_change.same import Stands
+from .ids import PersonId, StateId
 
 DAWNED: Name = (Fact.DAYS, "")
 """The change to report when a dawn has passed: every `days:` and `sign:` may differ."""
@@ -51,8 +52,12 @@ class KeptFacts:
         """What each of those was read from."""
         self._held: dict[_Key, Condition] = {}
         """The condition that an int key is the `id` of, so that no other can take the id while there is an answer under it."""
-        self.stands = object()
+        self._shared = False
+        """Others read by those three too, so a change is made to copies."""
+        self.stands = Stands()
         """Another one after every change. While it is the same, so is every answer."""
+        self.uncounted: tuple[KeptFacts, Mapping[StateId, Value]] | None = None
+        """The facts of the same save without what the town counts, and those counts, for whoever counts again."""
         self.evaluations = 0
         """How many conditions, rules and waits have been worked out rather than remembered."""
 
@@ -104,9 +109,9 @@ class KeptFacts:
         return self._source.busy(person)
 
     def _as(self, other: "KeptFacts") -> None:
-        """With all that `other` has worked out, over a source that stands as its own does."""
-        self._answers, self._reads, self._held = other._answers.copy(), other._reads.copy(), other._held.copy()
-        self.stands = other.stands
+        """With all that `other` has worked out, and all that either will until it changes, over a source that stands as its own does."""
+        self._answers, self._reads, self._held, self.stands = other._answers, other._reads, other._held, other.stands
+        self._shared = other._shared = True
 
     def supposing(self, told: Mapping[Name, Value | frozenset[str]]) -> "KeptFacts":
         """The same save as it is now, were these so. A state in `told` is that whatever its rule says."""
@@ -115,7 +120,10 @@ class KeptFacts:
     def changed(self, *names: Name) -> None:
         """Forget every answer read from these, and what was read from those."""
         if names:
-            self.stands = object()
+            self.stands, self.uncounted = Stands(), None
+            if self._shared:
+                answers = self._answers.copy()   # before what they read: another request may be adding to them
+                self._answers, self._reads, self._held, self._shared = answers, self._reads.copy(), self._held.copy(), False
         for name in names:
             self._answers.pop(name, None)
         kinds = {fact for fact, ident in names if not ident}

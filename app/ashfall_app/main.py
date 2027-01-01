@@ -1,6 +1,7 @@
 """Uvicorn's entry point: `ashfall_app.main:create_app`, the composition root: it loads the content, connects the
 database, wires the systems into the service locator (services.py) and mounts the API and the page."""
 
+import gc
 import logging
 import os
 import time
@@ -73,6 +74,7 @@ def towns_on(database: db.Database, clock: Clock, path: Path = CATALOGUE) -> Tow
         return NullTowns()
     began = time.perf_counter()
     catalogue = load_catalogue(path, EDGE)
+    gc.freeze()   # it lives as long as the process, and each full collection would walk all of it in the middle of a press
     logs.info(log, "app.catalogue", state="ok", digest=catalogue.digest, ms=int((time.perf_counter() - began) * 1000))
     return PgTowns(database.engine, catalogue, clock)
 

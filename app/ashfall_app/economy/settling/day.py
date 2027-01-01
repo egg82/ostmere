@@ -59,6 +59,13 @@ class Days:
                     comes += HALF * line.gets
         return Day(draws, comes)
 
+    def over(self, town: Town) -> "Days":
+        """The same, for a town that stands as this one does."""
+        out = replace(self, town=town)
+        if "_beside" in self.__dict__:
+            out.__dict__["_beside"] = self._beside
+        return out
+
     @cached_property
     def _beside(self) -> tuple[tuple[Use, ...], Mapping[StoreId, Fraction]]:
         return self._work()
