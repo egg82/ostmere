@@ -13,7 +13,7 @@ COPY client/generated ./generated
 RUN node build.mjs /built
 
 # The sheets, compiled to the one file of content the image holds. A sheet that doesn't compile fails the build.
-FROM docker.io/library/python:3.12-slim AS catalogue
+FROM docker.io/library/python:3.14-slim AS catalogue
 WORKDIR /app
 COPY ashfall_app/__init__.py ashfall_app/catalogue_file.py ./ashfall_app/
 COPY ashfall_app/engine ./ashfall_app/engine
@@ -25,7 +25,7 @@ COPY --from=reset released.jsonl /released.jsonl
 COPY --from=pieces poses.jsonl scenes.jsonl files.jsonl /pieces/
 RUN python -m tools.compile_sheets /sheets /built/catalogue.jsonl /pieces
 
-FROM docker.io/library/python:3.12-slim
+FROM docker.io/library/python:3.14-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app

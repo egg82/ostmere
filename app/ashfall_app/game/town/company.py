@@ -24,6 +24,11 @@ TURNS = 60
 type Point = tuple[int, int]
 
 
+def step_of(picture: Screen, people: str) -> int:
+    """How far to one side a person is drawn from what they are next to: `STEP`, or the picture's `day_step` by day."""
+    return int(str(picture.fields.get("day_step", STEP))) if people == "day" else STEP
+
+
 @dataclass
 class Placed:
     facts: Facts
@@ -62,6 +67,8 @@ class Placed:
     """Whether a point is in view."""
     who: Collection[PersonId]
     """The playing scene's."""
+    step: int
+    """`step_of` the picture."""
     _beside: Counter[Point] = field(default_factory=Counter[Point])
     _found: dict[Company, Point | None] = field(default_factory=dict[Company, Point | None])
     """By whom or what: a person or a piece. None: it isn't in this picture, or goes with itself."""
@@ -92,7 +99,8 @@ class Placed:
             there = found()
             if there is not None:
                 turn = self._beside[there]
-                places = [(n, (there[0] + STEP * (n // 2 + 1) * (-1 if n % 2 else 1), there[1])) for n in range(turn, turn + TURNS)]
+                step = self.step if isinstance(own, PersonTarget) else STEP
+                places = [(n, (there[0] + step * (n // 2 + 1) * (-1 if n % 2 else 1), there[1])) for n in range(turn, turn + TURNS)]
                 kept = isinstance(own, PersonTarget) and own.person in self.who and self.inside(*there)
                 n, self._found[own] = next((p for p in places if not kept or self._free(p[1])), places[0])
                 self._beside[there] = n + 1
@@ -100,7 +108,7 @@ class Placed:
 
     def _free(self, at: Point) -> bool:
         there = (*self.seats.values(), *(p for who, p in self._found.items() if p is not None and isinstance(who, PersonTarget)))
-        return self.inside(*at) and all(abs(at[0] - x) >= STEP or abs(at[1] - y) >= STEP for x, y in there)
+        return self.inside(*at) and all(abs(at[0] - x) >= self.step or abs(at[1] - y) >= self.step for x, y in there)
 
     def _of(self, target: Company, walks: bool) -> Point | None:
         if isinstance(target, PersonTarget):
