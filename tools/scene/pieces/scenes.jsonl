@@ -241,6 +241,7 @@
 {"record": "ii-3/steam_hill", "day": "hill", "night": null, "fit": "best", "wants": null}
 {"record": "ii-3/near_stand", "day": "trees", "night": "trees", "fit": "near", "wants": "the six long poles beside the stumps, and at which point the trees are felled"}
 {"record": "ii-3/larger_hut", "day": "larger", "night": "larger", "fit": "near", "wants": "the hut dark at night"}
+{"record": "ii-4/log_row_down", "piece": "single_logs", "foot": [246, 362], "day": "wet", "night": "wet", "fit": "near", "wants": "the pale dry logs by the stone among the dark ones"}
 {"record": "ii-4/new_props", "day": "props", "night": "props", "fit": "near", "wants": "six poles with wedges under them"}
 {"record": "ii-4/hall_stores_out", "day": "covered", "night": "covered", "fit": "best", "wants": null}
 {"record": "ii-4/hall_ruin", "day": "hall", "night": "hall", "fit": "best", "wants": null}
