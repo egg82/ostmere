@@ -1,7 +1,7 @@
 """One compile of the real sheets, written before pytest starts and read by every process after it, so no test's set-up
 compiles them under the hang guard. CI's `tests` shards write it in a step of their own.
 
-    python -m tests.design.prebuilt   # from app/
+    python -m tests.design.once.prebuilt   # from app/
 
 The file's first line is the key of what made it: the sheets, the code that compiles them and the Python. Under any other
 key it is not read, and the reader compiles. A pickle and not the game's own file, which takes three times as long to read;
@@ -18,7 +18,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found, digest
 from tools.compile_sheets import SHEETS, tables
 
-APP = Path(__file__).resolve().parents[2]
+APP = Path(__file__).resolve().parents[3]
 PREBUILT = CATALOGUE.with_name("tests-catalogue.pickle")
 
 
@@ -29,7 +29,7 @@ def files() -> dict[str, str]:
 
 
 def key(sheets: dict[str, str], app: Path = APP) -> str:
-    code = [*(app / "ashfall_app").rglob("*.py"), app / "tools" / "compile_sheets.py", app / "tests" / "design" / "prebuilt.py"]
+    code = [*(app / "ashfall_app").rglob("*.py"), app / "tools" / "compile_sheets.py", app / "tests" / "design" / "once" / "prebuilt.py"]
     return digest(sheets | {f"code:{p.relative_to(app).as_posix()}:{sha256(p.read_bytes()).hexdigest()}": "" for p in code}
                   | {f"python:{sys.version}": ""})
 

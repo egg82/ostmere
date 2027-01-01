@@ -3,11 +3,11 @@ every test while saying nothing of the change."""
 import pickle
 from pathlib import Path
 
-from tests.design import prebuilt
+from tests.design.once import prebuilt
 
 
 def test_other_sheets_or_other_code_is_another_key(tmp_path: Path) -> None:
-    code = [tmp_path / part for part in ("ashfall_app/design/build.py", "tools/compile_sheets.py", "tests/design/prebuilt.py")]
+    code = [tmp_path / part for part in ("ashfall_app/design/build.py", "tools/compile_sheets.py", "tests/design/once/prebuilt.py")]
     for path in code:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("a", encoding="utf-8")

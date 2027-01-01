@@ -17,8 +17,8 @@ from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.conditions import Cases, Case, Condition, Value
 from ashfall_app.design.ids import StateId
 from ashfall_app.design.records import StateDef, StateKind
-from tests.design import prebuilt
-from tests.design.prebuilt import files
+from tests.design.once import prebuilt
+from tests.design.once.prebuilt import files
 from tools.compile_sheets import SHEETS
 
 FIELDS = ("when", "until", "opens", "ends", "fixed", "odds_known", "retired_by", "joins", "leaves", "held", "waits", "bill_from", "again", "rim_from", "rim_dunes")
