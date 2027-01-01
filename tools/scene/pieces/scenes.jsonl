@@ -268,7 +268,7 @@
 {"record": "ii-5/larder_bar_off", "piece": "larder_doors", "day": "bar_off", "night": "barred", "fit": "best", "wants": null}
 {"record": "ii-5/caps_basket", "day": "basket", "night": "basket", "fit": "best", "wants": null}
 {"record": "ii-5/reed_bundles", "day": "frame", "night": "frame", "fit": "best", "wants": null}
-{"record": "ii-5/edith_small_house", "day": "stepped", "night": "stepped", "fit": "near", "wants": "the door lit at night"}
+{"record": "ii-5/edith_small_house", "day": [{"when": "season=clear", "state": "stepped_frost"}, {"when": "always", "state": "stepped"}], "night": [{"when": "season=clear", "state": "stepped_frost"}, {"when": "always", "state": "stepped"}], "fit": "near", "wants": "the door lit at night"}
 {"record": "ii-5/robbed_cart", "piece": "carts_and_sleds", "day": "level", "night": "level", "fit": "best", "wants": null}
 {"record": "ii-5/cart_lamps", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "a second lamp, one at each end of a cart"}
 {"record": "ii-5/cart_people", "piece": "camp_hand", "day": "standing_front", "night": "standing_front", "fit": "near", "wants": "a person on the other side too, and two on each side in the Drift"}
@@ -295,8 +295,8 @@
 {"record": "ii-6/larder_smoke", "foot": [114, 198], "day": [{"when": "stores_full", "state": "inside_walls_flame"}, {"when": "always", "state": "inside_walls"}], "night": "inside_walls_red", "fit": "best", "wants": null}
 {"record": "ii-6/all_covered", "piece": "covered_stores", "day": "covered_long", "night": "covered_long", "fit": "best", "wants": null}
 {"record": "ii-6/larder_poles", "day": "half_rebuilt", "night": "half_rebuilt", "fit": "best", "wants": null}
-{"record": "ii-6/larder_iron", "day": "latched_larder", "night": "latched_larder", "fit": "best", "wants": null}
-{"record": "ii-6/larder_warded", "day": "warded", "night": "warded", "fit": "best", "wants": null}
+{"record": "ii-6/larder_iron", "day": [{"when": "season=clear", "state": "latched_larder_frost"}, {"when": "always", "state": "latched_larder"}], "night": [{"when": "season=clear", "state": "latched_larder_frost"}, {"when": "always", "state": "latched_larder"}], "fit": "best", "wants": null}
+{"record": "ii-6/larder_warded", "day": [{"when": "season=clear", "state": "warded_frost"}, {"when": "always", "state": "warded"}], "night": [{"when": "season=clear", "state": "warded_frost"}, {"when": "always", "state": "warded"}], "fit": "best", "wants": null}
 {"record": "ii-6/dug_hole", "day": [{"when": "stage:dig_store>=2", "state": "dig_walled"}, {"when": "always", "state": "dig_hole"}], "night": [{"when": "stage:dig_store>=2", "state": "dig_walled"}, {"when": "always", "state": "dig_hole"}], "fit": "best", "wants": null}
 {"record": "ii-6/dug_store", "day": "slabbed", "night": "slabbed", "fit": "best", "wants": null}
 {"record": "ii-6/ridge_cat", "day": "big", "night": null, "fit": "best", "wants": null}
