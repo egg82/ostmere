@@ -24,11 +24,12 @@ from ...db import unit
 from ...db.stored import town_news
 from ...design.catalogue import Catalogue
 from ...game import api, calendar
-from ...game.save import LaterFormatError, Save, decode
+from ...game.save import LaterFormatError, Save
 from ...game.town.news import News
 from ..wall import game_now
 from .phases import who
 from .service import written
+from .stored import read
 
 BEHIND_S = 3600
 """A town is played on once it is this far behind its clock."""
@@ -103,7 +104,7 @@ def _town(engine: Engine, catalogue: Catalogue, clock: Clock, account_id: int, e
             noted = town_news.noted(conn, account_id, row.written_at) if row and wanted else NOTHING
         if row is None or row.written_at >= clock() - QUIET:
             return Came.PASSED
-        found = decode(row.state)
+        found = read(row.state, catalogue)
         try:
             return _played(engine, catalogue, clock, _Picked(account_id, row, wanted, noted), found, end)
         except Exception:
