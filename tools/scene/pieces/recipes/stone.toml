@@ -184,6 +184,8 @@ posts = ["_wall | sub 0 12 112 17 | at 0 13 | at 0 75", "_posts | at 0 75", "rec
 _roof = "2 | sub 0 0 112 79"
 frame = ["line 3 28 53 1 wood", "line 3 29 53 2 wooddark", "line 58 1 108 28 wood", "line 58 2 108 29 wooddark", "line 19 72 40 9 wood", "line 92 72 71 9 wood", "_wall | at 0 76", "_roof | drop blue+grey+green", "rect 1 1 ink | fade 0.004 | each 0,0 111,104"]
 whole = ["_wall | at 0 76", "_roof"]
+# One pane lit, while somebody is asleep at the table.
+whole_lit = ["whole", "rect 4 2 ember2 | lit | at 52 91", "rect 4 1 flame | lit | at 52 93"]
 
 [towers_and_gatehouse]
 _tower = "1 | drop green | sub 15 136 49 64"
