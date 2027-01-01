@@ -214,8 +214,8 @@ home = ["large | mul 0.9 0.9 0.92", "small | mul 0.75 0.75 0.8 | at 9 0", "rect 
 prints = ["1 | sub 0 4 48 20 | drop brown+red+yellow | ramp mud", "rect 1 1 ink | fade 0.004 | each 0,0 47,17"]
 
 [open_drain]
-_water = "1 | sub 0 0 72 9 | mul 1.2 1.3 1.4"
-drain = ["rect 72 15 earth", "rect 72 1 clay", "rect 72 2 mud | at 0 1", "_water | at 0 3", "rect 72 1 mud | at 0 12"]
+_water = "1 | sub 0 0 60 3 | mul 0.75 0.8 1.1"
+drain = ["oval 16 11 earth | each 0,2 56,3", "rect 60 9 earth | at 6 3", "oval 14 5 earth | each 10,1 30,8 46,0", "rect 66 4 mud | at 3 5", "oval 12 5 mud | each 12,4 40,6", "_water | at 6 6", "rect 3 1 clay | each 9,2 30,11 52,2 20,12 63,11", "rect 1 1 ink | fade 0.004 | each 0,0 71,14"]
 
 [peat]
 _turf = "1 | ramp earth"
