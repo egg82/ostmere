@@ -448,7 +448,7 @@
 {"record": "iii-4/post_cord", "day": "coiled", "night": "strung", "fit": "best", "wants": null}
 {"record": "iii-4/clamp_burnt", "piece": "charcoal_clamp", "day": "burnt", "night": "burnt", "fit": "best", "wants": null}
 {"record": "iii-4/bar_wall", "day": "chalked", "night": "chalked", "fit": "near", "wants": "a row for each bar, in two hands"}
-{"record": "iii-4/bar_warm", "day": "half_glowing", "night": "glowing", "fit": "best", "wants": null}
+{"record": "iii-4/bar_warm", "day": "half_glowing", "night": "glowing", "foot": [66, 130], "fit": "best", "wants": null}
 {"record": "iii-4/bar_collar", "day": "collar", "night": "collar", "fit": "near", "wants": "a thick collar with a crack that reads at this size"}
 {"record": "iii-4/anchor_stone", "day": [{"when": "brought=stone", "state": "carved"}, {"when": "always", "state": "in_floor"}], "night": [{"when": "brought=stone", "state": "carved"}, {"when": "always", "state": "in_floor"}], "fit": "near", "wants": "the iron collar round the stone, and the faint light at night"}
 {"record": "iii-4/house_ash", "piece": "stone_house", "day": [{"when": "days:nest_roof>=4", "state": "ashed_stained"}, {"when": "always", "state": "ashed"}], "night": [{"when": "days:nest_roof>=4", "state": "ashed_stained"}, {"when": "always", "state": "ashed"}], "fit": "best", "wants": null}

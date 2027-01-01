@@ -32,9 +32,12 @@ head = "2 | sub 7 0 9 9 | ramp iron"
 [iron_bars]
 _bars = "1 | trim | ramp iron"
 bars = "_bars"
-_rod = ["rect 46 6 outline", "rect 44 4 iron1 | at 1 1", "rect 44 1 iron2 | at 1 1"]
-glowing = ["_rod", "rect 20 4 hot1 | lit | at 25 1", "rect 10 2 hot2 | lit | at 34 2"]
-half_glowing = ["_rod", "rect 12 4 hot0 | lit | at 33 1", "rect 6 2 hot1 | lit | at 38 2"]
+# Short pieces side by side, each split along its middle and gaping there; the red is only in the break.
+_split = { rows = "..ooooo.. ..ocbao.. ..ocbao.. .ocboboa. .ocbooba. ocbooobao ocbooobao ocbooobao ocbooobao .ocbooba. .ocboboa. ..ocbao.. ..ocbao.. ..ooooo..", o = "outline", a = "iron0", b = "iron1", c = "iron2" }
+_break_dull = { rows = "......... ......... ......... ......... ....d.... .....h... ....h.... ...h..... ....d.... ....d.... ......... ......... ......... .........", h = "hot1", d = "hot0", lit = "hd" }
+_break_red = { rows = "......... ......... ......... ......... ....h.... .....h... ....b.... ...b..... ....h.... ....h.... ......... ......... ......... .........", b = "hot2", h = "hot1", lit = "hb" }
+glowing = ["_split | each 0,0 12,0 24,0 36,0", "_break_red | each 0,0 12,0 24,0 36,0"]
+half_glowing = ["_split | each 0,0 12,0 24,0 36,0", "_break_dull | each 0,0 12,0 24,0 36,0"]
 collar = ["ring 14 11 outline", "ring 12 9 iron3 | at 1 1", "ring 10 7 iron2 | at 2 2", "ring 8 5 outline | at 3 3", "rect 2 4 outline | at 10 1"]
 
 [small_furnace]
