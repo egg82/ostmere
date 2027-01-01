@@ -27,7 +27,7 @@ from .actions import GiveAnswer, Refusal, Why
 from .calendar import since
 from .known import Known, Seam
 from .save import Save
-from .joint import facts_of, taken_in
+from .joint import facts_of, facts_with, taken_in
 from .show.desk import desk
 
 
@@ -52,9 +52,13 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
 
 
 def _given(save: Save, catalogue: Catalogue, question: Question, choice: Choice, facts: KeptFacts, seam: Seam) -> Given:
-    told = steps.answer(save.story, catalogue, facts, question.id, choice.answer.id, since(save.calendar), blanks.numbers(save, catalogue, seam))
+    told = _told(save, catalogue, question, choice, facts, seam)
     after = taken_in(_unpicked(save, catalogue, question, facts, seam), catalogue, told, seam)[1]
     return Given(_queued(_named(after, save, catalogue, seam, choice), choice), told.lines)
+
+
+def _told(save: Save, catalogue: Catalogue, question: Question, choice: Choice, facts: KeptFacts, seam: Seam) -> steps.Told:
+    return steps.answer(save.story, catalogue, facts, question.id, choice.answer.id, since(save.calendar), blanks.numbers(save, catalogue, seam))
 
 
 @dataclass(frozen=True)
@@ -71,8 +75,10 @@ def starts(save: Save, catalogue: Catalogue, question: Question, choice: Choice,
     may = _MAY_START.of(catalogue, lambda: _may_start(catalogue)).get((question.id, choice.answer.id), ())
     if not may:
         return None
-    after = _given(save, catalogue, question, choice, facts_of(save, catalogue, seam), seam).save
-    then = seam.town(after.economy, catalogue, facts_of(after, catalogue, seam))
+    facts = facts_of(save, catalogue, seam)
+    after = _queued(_unpicked(save, catalogue, question, facts, seam), choice)
+    told = _told(save, catalogue, question, choice, facts, seam).story
+    then = replace(town, economy=after.economy, facts=facts_with(save, told, catalogue, seam))
     jobs = [(card, took) for card in may if not _goes_alone(town, card) and _goes_alone(then, card) and (took := asks(then, card, goes_now(then, card)))]
     takes: dict[StoreId, int] = {}
     for store, n in (row for _, took in jobs for row in took.items()):

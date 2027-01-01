@@ -46,6 +46,11 @@ def working(save: Save, catalogue: Catalogue, seam: Seam) -> Working:
     return Working(save.story, catalogue, rest, since(save.calendar), facts=_facts(save.story, catalogue, rest, save.calendar))
 
 
+def facts_with(save: Save, story: Story, catalogue: Catalogue, seam: Seam) -> KeptFacts:
+    """Were the story this one, with all that is counted as the save has it: no town is settled."""
+    return Working(story, catalogue, _rest(save, catalogue, seam), since(save.calendar)).facts
+
+
 @dataclass(frozen=True, eq=False)
 class _Measured:
     """All that a measure is made from, by which very objects they are. Each is held, so that no new one can take an old one's
