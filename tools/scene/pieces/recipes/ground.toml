@@ -295,7 +295,7 @@ deep_3_piles = ["_length | at 0 0", "_length | at 40 0", "timber | sub 0 0 32 40
 [pulled_stakes]
 _mud = "2 | sub 0 5 48 19"
 _stake = "1 | sub 14 0 6 16 | trim | turn"
-stakes = ["_mud", "_stake | each 3,2 20,8 32,3 9,13"]
+stakes = ["oval 8 4 mud | each 5,18 30,8", "_stake | each 0,2 24,16 33,0", "_stake | slope -4 | at 9 7", "ring 7 6 wire | each 17,0 40,10", "line 14 6 18 3 wire", "line 36 16 41 14 wire"]
 prints = "_mud"
 
 [worn_posts]
