@@ -183,7 +183,8 @@
 {"record": "i-7/map_first", "day": "line_alive", "night": "line_alive", "fit": "near", "wants": "the one hill on the hide"}
 {"record": "ii-1/still_fog", "piece": "fog_layers", "layer": "cover", "foot": [480, 832], "day": "camp_thin", "night": "camp_thin_night", "fit": "near", "wants": "ash specks that hang without falling, and lit a little round each fire at night"}
 {"record": "ii-1/door_cord", "day": "strung", "night": "strung", "fit": "best", "wants": null}
-{"record": "ii-1/shelf_fungus", "foot": [62, 262], "day": "stacked", "night": "stacked", "fit": "best", "wants": null}
+{"record": "ii-1/map_hung", "piece": "maps", "foot": [190, 46], "day": "line_alive", "night": "line_alive", "fit": "near", "wants": "the one hill on the hide"}
+{"record": "ii-1/shelf_fungus", "foot": [45, 288], "day": "stacked", "night": "stacked", "fit": "best", "wants": null}
 {"record": "ii-1/trunk_line", "day": "trunks", "night": null, "fit": "near", "wants": "the dragged line in the ash"}
 {"record": "ii-1/elk_walking", "day": "elk_walk_1", "night": null, "fit": "near", "wants": "shelf fungus on the elk and dragging back feet"}
 {"record": "ii-1/elk_lying", "day": "elk_lying", "night": "elk_lying", "fit": "near", "wants": "the fungus, and the handcart beside it"}
@@ -201,7 +202,7 @@
 {"record": "ii-1/walter_bundle", "foot": [408, 42], "day": "wrapped", "night": "wrapped", "fit": "best", "wants": null}
 {"record": "ii-1/sour_leaf", "day": "patch", "night": "patch", "fit": "best", "wants": null}
 {"record": "ii-1/folded_blanket", "day": "folded", "night": "folded", "fit": "near", "wants": "the blanket spread over a sleeper"}
-{"record": "ii-2/map_pebble", "day": "pebble", "night": "pebble", "fit": "best", "wants": null}
+{"record": "ii-2/map_pebble", "foot": [190, 46], "day": "pebble", "night": "pebble", "fit": "best", "wants": null}
 {"record": "ii-2/flat_stone", "day": "bare", "night": "bare", "fit": "near", "wants": "the things laid on the stone"}
 {"record": "ii-2/gate_rope", "foot": [303, 151], "day": "hanging", "night": "hanging", "fit": "best", "wants": null}
 {"record": "ii-2/sorrel_bucket", "piece": "pail_and_ladle", "day": "pail", "night": null, "fit": "near", "wants": "no ladle, and gone by noon"}
@@ -868,7 +869,7 @@
 {"record": "v-5/crock_roof", "day": "lid", "night": "lid", "fit": "best", "wants": null}
 {"record": "v-5/watson_pail", "day": "pail", "night": "pail", "fit": "best", "wants": null}
 {"record": "v-5/fiddle_wall", "day": "no_strings", "night": "no_strings", "fit": "best", "wants": null}
-{"record": "v-5/rim_line", "day": "line_alive", "night": "line_alive", "fit": "near", "wants": "a line closed round the places that are inside"}
+{"record": "v-5/rim_line", "foot": [190, 46], "day": "line_alive", "night": "line_alive", "fit": "near", "wants": "a line closed round the places that are inside"}
 {"record": "v-5/way_in_gap", "day": "open", "night": "open", "fit": "best", "wants": null}
 {"record": "v-5/roll_string", "day": "sheets", "night": "sheets", "fit": "near", "wants": "the pages hung on a string"}
 {"record": "v-5/stand_board_prop", "day": "tally", "night": "tally", "fit": "near", "wants": "three places chalked and the names that are up"}
