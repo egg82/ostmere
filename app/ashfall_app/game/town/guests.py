@@ -1,15 +1,17 @@
 """Whoever of a scene's `who` has no spot of their own in its picture (ruling 565). They are drawn in that scene's picture and
 nowhere else."""
 from collections.abc import Callable, Collection, Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 from ...design.catalogue import Catalogue
 from ...design.compile.page import WHERE
 from ...design.conditions import Fact, Facts
+from ...design.evaluate import first
 from ...design.ids import PLAYER, PersonId, StateId
 from ...design.records import PersonTarget, Screen
 from ..drawn import FigureView
-from .figures import SLEEPS, Stand, across, posed
+from .figures import SLEEPS, Lost, Stand, across, posed, states_of
+from .pieces import drawn_as, shown
 
 
 @dataclass(frozen=True)
@@ -19,6 +21,8 @@ class Staged:
     """The beat's own `seats`; None: the picture's. A list: the two rows they all sit in (ruling 614)."""
     heard: tuple[PersonId, ...] = ()
     """Those of `who` who aren't drawn."""
+    stands: Mapping[str, tuple[str, str | None]] = field(default_factory=dict[str, tuple[str, str | None]])
+    """The beat's `stands`."""
 
 
 def _is(catalogue: Catalogue, facts: Facts, person: PersonId, what: str) -> bool:
@@ -59,6 +63,31 @@ def guests(catalogue: Catalogue, facts: Facts, who: Sequence[PersonId], spot: st
             stand = Stand(spot, piece, pose, None if next_to is None else PersonTarget(next_to))
             out[person] = replace(stand, pose="standing") if person in up or sleeps(catalogue, theirs, person, stand) else stand
     return out
+
+
+def set_out(catalogue: Catalogue, facts: Facts, staged: Staged | None, own: Mapping[PersonId, Facts],
+            everyone: dict[PersonId, Stand | Lost], side: str, rows: list[Screen]) -> tuple[list[Screen], dict[str, Screen]]:
+    """The art's rows and the things that show. Whoever or whatever the beat's `stands` names is put at its spot, in
+    `everyone` for a person, whatever their record says. A pose or side it leaves out stays the record's."""
+    things = shown(facts, side, drawn_as([s for s in catalogue.screens if s.kind == "scene"], rows))
+    if staged is None:
+        return rows, things
+    states = states_of([s for s in catalogue.screens if s.kind == "poses"])
+    for name, (spot, pose) in staged.stands.items():
+        person = PersonId(name)
+        if person in staged.who:
+            got = everyone.get(person)
+            if not isinstance(got, Stand):
+                got = guests(catalogue, facts, [person], spot, None, own).get(person)
+            if got is not None:
+                state = got.pose if pose is None else first(states[(got.piece, pose)], own.get(person, facts).holds)
+                everyone[person] = replace(got, spot=spot, pose=state or got.pose, beside=None, at_work=False)
+        elif name in things:
+            things[name] = replace(things[name], fields={**things[name].fields, "spot": spot})
+            rows = [replace(r, fields={**{k: v for k, v in r.fields.items() if not k.endswith("foot")},
+                                       **({} if pose is None else {"day": r.fields[pose], "night": r.fields[pose]})})
+                    if r.id == name and r.kind == "scenes" else r for r in rows]
+    return rows, things
 
 
 def at_table(catalogue: Catalogue, facts: Facts, staged: Staged | None, spots: Sequence[Screen]) -> tuple[FigureView, ...]:
