@@ -5,9 +5,9 @@ from collections.abc import Container, Mapping
 from ....design.cards import SetTo
 from ....design.ids import PLAYER, PersonId, StateId
 from ....economy.cardlife.hurts import in_bed
-from ....economy.cardlife.parties import LOST, busy_with
+from ....economy.cardlife.parties import busy_with
 from ....economy.placing.on_crew import in_town
-from ....economy.settling.by_facts import lives_at, state_of
+from ....economy.settling.by_facts import LOST, lives_at, state_of
 from ....story.scenes import at_light
 from ...actions import Refusal, Why
 from ...work import Named
