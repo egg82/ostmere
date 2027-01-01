@@ -170,6 +170,10 @@ hall_door = ["_hall_leaf | lean 3", "rect 8 1 white | each 7,6 7,10 6,18", "rect
 bar_leaning = ["_plain", "rect 5 32 bark | fade 0.004 | each -6,-2 29,-2", "rect 5 32 bark | at -6 -2", "rect 3 30 wood | at -5 -1", "rect 1 30 woodlight | at -5 -1"]
 
 [small_huts]
+_rock = "broken_shell._one | mul 0.62 0.6 0.66"
+_mouth_w = ["oval 36 32 stone0 | at 194 13", "rect 36 20 stone0 | at 194 30", "oval 32 30 black | at 196 16", "rect 32 19 black | at 196 31", "_rock | each 190,43 189,35 190,27 193,17 199,11 208,9 219,11 225,17 226,27 227,35 226,43"]
+_mouth_n = ["oval 22 18 stone0 | at 200 15", "rect 22 25 stone0 | at 200 25", "oval 18 16 black | at 202 18", "rect 18 24 black | at 202 26", "_rock | each 196,43 195,35 196,27 199,19 205,13 207,11 211,13 217,19 218,27 219,35 218,43"]
+_stones = ["oval 6 4 stone1 | each 16,20 15,25 19,29 26,30 33,28 36,23 33,18 26,16 19,17", "rect 3 1 stone2 | each 17,20 27,16 34,18 20,29"]
 _roof = "1 | sub 0 0 92 54 | clear 0 0 8 24 | clear 85 0 7 24 | clear 0 47 92 7"
 _right = "1 | sub 38 55 31 29"
 _door = "1 | sub 21 55 18 29"
@@ -186,7 +190,7 @@ _long_roof = ["_straw | sub 0 0 45 47", "_straw | sub 36 0 20 47 | row 5 20 | at
 long = ["_long_wall | at 6 45", "_long_roof"]
 long_cut = ["rect 172 26 wood0 | at 8 22", "rect 172 1 wood1 | grid 1 5 1 5 | at 8 24", "_long_wall | sub 0 0 176 16 | at 6 8", "_long_wall | sub 0 14 176 15 | at 6 45"]
 # The camp is 240 x 58 of the picture's 1x, one row: a hut more at stages 3 and 5, the cut and the cart at 8.
-_camp_hut = ["_wide | sub 9 0 48 29 | at 4 22", "_straw | size 56 30"]
+_camp_hut = ["_wide | sub 9 0 48 29 | mul 0.74 0.72 0.76 | at 4 22", "_straw | size 56 30 | mul 0.7 0.68 0.72"]
 _one = ["_camp_hut | at 2 7"]
 _two = ["_one", "_camp_hut | at 62 7"]
 _three = ["_two", "_camp_hut | at 122 7"]
@@ -195,12 +199,12 @@ _cut_wide = "oval 34 20 ink | at 199 10"
 narrow_1 = ["_one", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 narrow_3 = ["_two", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 narrow_5 = ["_three", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-narrow_8 = ["_cut_narrow", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+narrow_8 = ["_mouth_n", "_three", "carts_and_sleds.whole | mul 0.6 0.6 0.66 | at 174 37", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_1 = ["_one", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_3 = ["_two", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_5 = ["_three", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-wide_8 = ["_cut_wide", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-camp_fire = "opened_fire._from_above | trim | size 22 20 | lit"
+wide_8 = ["_mouth_w", "_three", "carts_and_sleds.whole | mul 0.6 0.6 0.66 | at 166 37", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
+camp_fire = ["bedrolls.bedroll | trim | size 10 20 | mul 0.85 0.85 0.9 | each 1,10 47,8", "bedrolls.bedroll | trim | size 10 18 | turn | mul 0.85 0.85 0.9 | at 18 1", "_stones", "oval 14 7 ember0 | lit | at 22 21", "round_hearth._flame | trim | size 11 13 | lit | at 23 13"]
 stepped = ["fresh", "_step | at 28 54"]
 stepped_frost = ["fresh_frost", "_step | at 28 54"]
 # A room with a small fire somewhere inside, not the fire: dim, and a little warmer towards the floor.
