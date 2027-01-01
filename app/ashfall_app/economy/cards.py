@@ -185,7 +185,6 @@ def start(town: Town, card: Card) -> Economy:
 
 def left_out(town: Town, card: Card, people: tuple[PersonId, ...]) -> bool:
     """The card leaves out every one of these now."""
-    assert isinstance(card.doer, ByParty)
     return leaves_out(town, card).issuperset(people)
 
 

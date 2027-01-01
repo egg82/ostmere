@@ -5,7 +5,7 @@ from itertools import count
 from ...engine.core.ids import CardId, MixId
 from ..shares import WHOLE
 from ..state import CardShare, Mix
-from ..hands.mixes import parts_in
+from ..hands.days import parts_in
 
 MOST = 40
 """The longest name that is given."""

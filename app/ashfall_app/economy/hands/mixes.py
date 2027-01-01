@@ -16,10 +16,10 @@ from ..loads.lying import by_load
 from ..settling.free import free
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import (UNSET, CardShare, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun,
+from ..state import (UNSET, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun,
                      Rule, RuleKind, SeasonIs, TapRule)
 from ..stores import Town
-from .days import only, waits_of
+from .days import only, parts_in, waits_of
 from .line_runs import can_begin, waits_to_fill
 
 type Shares = Mapping[CardId, Fraction]
@@ -203,17 +203,6 @@ def shares_now(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = No
     """What they do with their time by their own tap, rules and mix."""
     now = runs(town, who, able)
     return {now.card: WHOLE} if now.card is not None else shares_of(town, now.mix)
-
-
-def parts_in(mixes: Mapping[MixId, tuple[CardShare | MixShare, ...]], mix: MixId | None, of: Fraction,
-             inside: tuple[MixId, ...]) -> list[tuple[CardId, Fraction]]:
-    if mix is None or mix in inside:
-        return []
-    out = list[tuple[CardId, Fraction]]()
-    for part in mixes.get(mix, ()):
-        share = of * Fraction(part.share_bp, 10_000)
-        out += [(part.card, share)] if isinstance(part, CardShare) else parts_in(mixes, part.mix, share, (*inside, mix))
-    return out
 
 
 def has_share(town: Town, who: PersonId | CrewId, card: CardId) -> bool:
