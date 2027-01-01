@@ -7,7 +7,7 @@ import { changed, page, payload, wait } from "../page";
 
 const first = payload<Wire["Shown"]>("thirty_cards").view;
 const store = first.stores[0]!;
-const lack = { store: store.store, name: store.name, need_units: 24 * 3_600_000, have_units: 3 * 3_600_000, laid_units: 0, one: null };
+const lack = { store: store.store, name: store.name, need_units: 24 * 3_600_000, have_units: 3 * 3_600_000, laid_units: 0, gathering: null, one: null };
 const row = { kind: "tap" as const, held: null, card: "c01", name: "Mend", times: 1, before_rules: false, after_job: null, kept_stores: [], lacks: [lack], left_s: null, ready: false, all_day: false, answered: false };
 
 const p = await page(["thirty_cards"], () => {

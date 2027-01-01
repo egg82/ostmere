@@ -78,7 +78,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -177,7 +178,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -276,7 +278,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,

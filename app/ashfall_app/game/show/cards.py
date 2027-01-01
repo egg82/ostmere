@@ -54,7 +54,7 @@ from .tasks.fill import fill
 from .tasks.loaded import load_shown
 from .kept import found_at, party_waits, run_waits, waited_on
 from .sound.sounds import press_of
-from .next.opens import may_queue, opens_at, step_ends_at
+from .next.opens import gathered_at, may_queue, opens_at, step_ends_at
 from .head import change
 
 HOUR = 3600
@@ -168,7 +168,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
     more, cannot_go, hurts = (None, (), ()) if need else run_waits(d, card) if card.between is not None else (None, *party_waits(d, card))
     made = CardView(
         card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
-        inputs=tuple((store, one_round.towards(town, state, store), n) for store, n in wants.items()), laid=laid, least=party.least if party else 0,
+        inputs=tuple((store, one_round.towards(town, state, store), n) for store, n in wants.items()), laid=laid, gathered_at=gathered_at(d, card.id, wants, laid), least=party.least if party else 0,
         most=places_of(d.at.town, card) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, goes_at=goes_at(d.save.economy, d.catalogue, card), place=card.place, in_sight=card.on_tasks, group=_group(card, running, why, changes), changes=changes,
         matters=_matters(running or turn is not None, Wait.PILE in why or bool(short), wants, need is not None), unmet_need=need.words if need else more, cannot_go=(lacking,) if lacking and lacking.people else cannot_go, hurts=hurts, unmet_link=need.link() if need else None, unmet_halves=need.asked if need else None, ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
