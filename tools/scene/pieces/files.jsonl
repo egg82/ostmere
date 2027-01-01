@@ -1439,6 +1439,7 @@
 {"piece": "toby", "state": "standing", "file": "standing_front", "frames": null, "ms": null}
 {"piece": "toby", "state": "standing_pail", "file": "standing_pail_front", "frames": null, "ms": null}
 {"piece": "toby", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "towers_and_gatehouse", "state": "far_row", "file": "far_row", "frames": null, "ms": null, "flames": "far_row_flames"}
 {"piece": "towers_and_gatehouse", "state": "tower_lit", "file": "tower_lit", "frames": null, "ms": null, "flames": "tower_lit_flames"}
 {"piece": "town_guard", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "town_guard", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
