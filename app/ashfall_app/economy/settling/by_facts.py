@@ -18,16 +18,17 @@ from ..state import Hurt
 LOST = frozenset({"dead", "hollowed", "gone"})
 """What a person's own state says of somebody who isn't coming back."""
 
-_PEOPLE, _COSTS = Same[tuple[PersonId, ...]](4), Same[tuple[Mapping[StoreId, Fraction], ...]](4)
+_PEOPLE, _COSTS = Same[dict[frozenset[PersonId], tuple[PersonId, ...]]](4), Same[tuple[Mapping[StoreId, Fraction], ...]](4)
 _HURT, _BUT_HURT = Same[tuple[PersonId, ...]](4), Same[frozenset[PersonId]](4)
 
 
 def people_in(catalogue: Catalogue, facts: KeptFacts, hurts: tuple[Hurt, ...]) -> tuple[PersonId, ...]:
     """The roster's, in its order, who are in town: by their records, and whoever only being hurt keeps out of it once they are up."""
-    here = _PEOPLE.of(facts.stands, lambda: tuple(person for person, cases in catalogue.people.items() if first(cases, facts.holds)))
-    kept = but_hurt(catalogue, facts)
-    up = kept and kept & {hurt.person for hurt in hurts if hurt.up}
-    return tuple(person for person in catalogue.people if person in up or person in here) if up else here
+    known = _PEOPLE.of(facts.stands, dict[frozenset[PersonId], tuple[PersonId, ...]])
+    up = but_hurt(catalogue, facts).intersection(hurt.person for hurt in hurts if hurt.up)
+    if up not in known:
+        known[up] = tuple(person for person, cases in catalogue.people.items() if person in up or first(cases, facts.holds))
+    return known[up]
 
 
 def but_hurt(catalogue: Catalogue, facts: KeptFacts) -> frozenset[PersonId]:

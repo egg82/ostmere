@@ -92,7 +92,7 @@ def cap_turns(town: Town, table: Table, store: StoreId) -> Iterable[int | None]:
 
 
 def _asked(town: Town, store: StoreId) -> int:
-    return int(town.asked.get(store, NONE) * QUANTITY_SCALE)
+    return int(town.asked(town, store) * QUANTITY_SCALE)
 
 
 def held_to(town: Town, was: Mapping[StoreId, int], now: dict[StoreId, int], caps: Mapping[StoreId, int]) -> None:

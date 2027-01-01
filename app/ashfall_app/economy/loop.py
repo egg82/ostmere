@@ -33,7 +33,7 @@ from .settling.instant import Instant as Instant, counted, instant_of, written
 from .settling.moving import after as after, crossings, finishes_at
 from .shares import Worker
 from .state import Economy, Finished, Queued, Trip
-from .bill.prices import at_once
+from .bill.largest import largest
 from .limits.floors import backings_now
 from .limits.runs import takes
 from .nights.guards import pins_down
@@ -62,7 +62,7 @@ class Asks:
     lasts: Callable[[Town, Card, Trip], int | None] = lasts_now
     lesser_heat: Callable[[Town], bool] = lesser_heat_now
     order: Callable[[Town], tuple[Card, ...]] = order_now
-    billed: Callable[[Town], Mapping[StoreId, Fraction]] = at_once
+    asked: Callable[[Town, StoreId], Fraction] = largest
     cant_start: Callable[[Town, Queued], bool] = cant_start
     goes_to: Callable[[Town, Mapping[tuple[CardId, StoreId], int], StoreId], CardId | None] = goes_to
 
@@ -172,7 +172,7 @@ class Loop:
 
     def _at(self) -> Instant:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
-                    self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start, takes, self.asks.goes_to)
+                    self.asks.lesser_heat, self.asks.order, self.asks.asked, self.asks.cant_start, takes, self.asks.goes_to)
         at = instant_of(town, self.unread)
         self._passes(at)
         return at

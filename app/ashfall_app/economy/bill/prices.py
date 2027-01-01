@@ -16,6 +16,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..cards import state_of
 from ..hands.hours import HAND_HOURS, cost_in_hours
 from ..limits.kinds import IN_HOURS, counted
+from ..settling.once import once
 from ..shares import NONE
 from ..stages import finished
 from ..stores import Town, acts, amounts
@@ -142,6 +143,7 @@ def _add(stores: dict[StoreId, int], came: tuple[tuple[StoreId, Fraction], ...])
             stores[store] = stores.get(store, 0) + int(-n * QUANTITY_SCALE)
 
 
+@once
 def at_once(town: Town) -> Mapping[StoreId, Fraction]:
     """All that the bill can take of each store at one time, which is one cost to a store's cap (format.md, "Rates")."""
     out: dict[StoreId, Fraction] = {}

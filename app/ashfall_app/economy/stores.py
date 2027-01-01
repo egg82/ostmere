@@ -27,7 +27,7 @@ from .limits.later import town_stores
 from .limits.spared import spared
 from .plan import HOURS, Plan
 from .nights.counted import rest_of_deep
-from .settling.by_facts import answers_take, people_in
+from .settling.by_facts import people_in
 from .settling.once import once
 from .settling.counts import HAULERS, count_of, hauling, less_tank_fed, unwaited
 from .settling.signs import signed
@@ -72,7 +72,7 @@ class Town:
     lasts: Callable[["Town", Card, Trip], int | None]
     lesser_heat: Callable[["Town"], bool]
     order: Callable[["Town"], tuple[Card, ...]]
-    billed: Callable[["Town"], Mapping[StoreId, Fraction]]
+    asked: Callable[["Town", StoreId], Fraction]
     cant_start: Callable[["Town", Queued], bool]
     takes: Callable[["Town", Card], Mapping[StoreId, Fraction]]
     goes_to: Callable[["Town", Mapping[tuple[CardId, StoreId], int], StoreId], CardId | None]
@@ -80,11 +80,6 @@ class Town:
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "made_at", self.facts.stands)
-
-    @cached_property
-    def asked(self) -> Mapping[StoreId, Fraction]:
-        """Every store's cap reads it, and it takes a look at every card."""
-        return _asked(self)
 
     @cached_property
     def at_hand(self) -> frozenset[CardId]:
@@ -234,7 +229,7 @@ def cap(town: Town, store: StoreId) -> int:
     beside = [other for other in SHARE_A_CELLAR if other != store] if store in SHARE_A_CELLAR else []
     taken = sum((max(NONE, Fraction(amount_in(town.economy, s), QUANTITY_SCALE) - own_room(town, s)) for s in beside), NONE)
     held = own_room(town, store) + max(NONE, cellar_room(town, store) - taken)
-    return int(max(held, town.asked.get(store, NONE)) * QUANTITY_SCALE)
+    return int(max(held, town.asked(town, store)) * QUANTITY_SCALE)
 
 
 def own_room(town: Town, store: StoreId) -> Fraction:
@@ -254,16 +249,6 @@ def room_by(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
     for by in of[Do.TIMES]:
         held *= by
     return held
-
-
-def _asked(town: Town) -> Mapping[StoreId, Fraction]:
-    """The largest that one stage of an open build, one answer to an open question, or one change of an answer given, takes of each store."""
-    single = (*(town.takes(town, card) for card in town.builds), town.billed(town), *answers_take(town.plan.catalogue, town.facts))
-    out: dict[StoreId, Fraction] = {}
-    for price_of in single:
-        for store, n in price_of.items():
-            out[store] = max(out.get(store, NONE), n)
-    return out
 
 
 def amount_in(economy: Economy, store: StoreId) -> int:
