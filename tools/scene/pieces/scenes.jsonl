@@ -693,16 +693,16 @@
 {"record": "iv-4/watch_line", "piece": "tally_boards", "day": "jobs_line", "night": "jobs_line", "fit": "near", "wants": "the job board's own face, with words on it"}
 {"record": "iv-4/keepers_slate", "piece": "drawing_board", "day": "slate", "night": "slate", "fit": "near", "wants": "the slate with its words written"}
 {"record": "iv-4/keepers_yard", "piece": "stone_keepers", "day": "yard", "night": "yard_lit", "fit": "best", "wants": null}
-{"record": "iv-4/keepers_causeway", "piece": "stone_keepers", "day": "blocks", "night": "blocks_lit", "fit": "near", "wants": "the block held in the keepers' hands"}
-{"record": "iv-4/keepers_paper", "piece": "stone_keepers", "day": "bundles", "night": "bundles_lit", "fit": "near", "wants": "the bundles held in the keepers' hands"}
-{"record": "iv-4/keepers_gatehouse", "piece": "stone_keepers", "day": "door_pair", "night": "door_pair_lit", "fit": "best", "wants": null}
+{"record": "iv-4/keepers_causeway", "piece": "stone_keepers", "day": "blocks_lit", "night": "blocks_lit", "fit": "near", "wants": "the block held in the keepers' hands"}
+{"record": "iv-4/keepers_paper", "piece": "stone_keepers", "day": "bundles_lit", "night": "bundles_lit", "fit": "near", "wants": "the bundles held in the keepers' hands"}
+{"record": "iv-4/keepers_gatehouse", "piece": "stone_keepers", "day": "door_pair_lit", "night": "door_pair_lit", "fit": "best", "wants": null}
 {"record": "iv-4/keepers_sat", "day": "sitting", "night": "sitting", "fit": "near", "wants": "a slate on the floor by each keeper"}
 {"record": "iv-4/cat_hall", "piece": "grey_cats", "day": "cat", "night": "cat", "fit": "near", "wants": "the cat curled up asleep"}
 {"record": "iv-4/register_book", "piece": "sealed_book", "day": "register_open", "night": "register_shut", "fit": "near", "wants": "a larger book with its columns ruled"}
 {"record": "iv-4/poles_stumps", "foot": [140, 204], "day": "sawn", "night": "sawn", "fit": "near", "wants": "poles up to the first stretch and then a line of stumps"}
 {"record": "iv-4/poles_iron", "foot": [140, 204], "day": "iron_bound", "night": "iron_bound", "fit": "near", "wants": "a lamp on every passing cart at night"}
 {"record": "iv-4/lens_office_warm", "day": "workshop", "night": "workshop", "fit": "near", "wants": "a tall piece of steam standing in the street at night"}
-{"record": "iv-4/lens_keeper_sat", "day": "sitting", "night": "sitting", "fit": "best", "wants": null}
+{"record": "iv-4/lens_keeper_sat", "day": "sitting_out", "night": "sitting_out", "fit": "best", "wants": null}
 {"record": "iv-4/lens_office_cold", "day": "workshop_cold", "night": "workshop_cold", "fit": "best", "wants": null}
 {"record": "iv-4/lens_office_slow", "day": "workshop_idle", "night": "workshop_idle", "fit": "near", "wants": "frost as far as the step, and one lamp at night"}
 {"record": "iv-4/lens_crates", "piece": "glaziers_crate", "day": "straw_stack", "night": "straw_stack", "fit": "near", "wants": "slatted crates of their own"}

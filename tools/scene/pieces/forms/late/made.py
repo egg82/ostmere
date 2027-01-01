@@ -18,6 +18,8 @@ HOODED = ("timefantasy_characters/timefantasy_characters/sheets/chara4.png", (26
 RING = ("TimeFantasy_TILES_6.24.17/TILESETS/outside.png", (67, 297, 110, 336))
 TALL = 10
 """How many rows longer than a person's the keeper's robe is."""
+HEAD = 12
+"""The hood's and the face's rows, which the lantern takes the place of."""
 
 
 def _figure() -> Image.Image:
@@ -27,15 +29,27 @@ def _figure() -> Image.Image:
     return swap(trim(img), "any", "stone")
 
 
-def _on_slab(body: Image.Image) -> Image.Image:
-    out = Image.new("RGBA", (body.width + 4, body.height + 3), CLEAR)
-    out.alpha_composite(body, (2, 0))
-    ImageDraw.Draw(out).rectangle((0, body.height - 1, out.width - 1, out.height - 1), fill=(74, 74, 86, 255), outline=(43, 32, 36, 255))
+def _on_shadow(body: Image.Image) -> Image.Image:
+    """The lantern's room at the top, left clear, and under the robe the shadow a person has."""
+    out = Image.new("RGBA", (body.width + 2, body.height + 2), CLEAR)
+    ImageDraw.Draw(out).ellipse((0, out.height - 5, out.width - 1, out.height - 1), fill=(55, 64, 70, 255), outline=(22, 18, 20, 255))
+    out.alpha_composite(body, (1, 0))
+    ImageDraw.Draw(out).rectangle((0, 0, out.width - 1, HEAD - 1), fill=CLEAR)
+    return out
+
+
+def _seated(body: Image.Image) -> Image.Image:
+    """The legs out of sight, and a hand lying open on each knee."""
+    out = _on_shadow(body.crop((0, 0, body.width, body.height - 5)))
+    draw = ImageDraw.Draw(out)
+    for left in (3, out.width - 7):
+        draw.rectangle((left, out.height - 9, left + 3, out.height - 7), fill=(*RAMPS["stone"][3], 255), outline=(*RAMPS["stone"][0], 255))
+        draw.point((left + 1, out.height - 8), fill=(*RAMPS["stone"][3], 255))
     return out
 
 
 def stone_keepers(_: Sequence[Image.Image]) -> States:
-    """`standing` is a head and shoulders over a person; `sitting` is the same on a block, its legs out of sight."""
+    """A headless robe a head and shoulders over a person, and the same sitting. The recipe sets a lantern on each."""
     body = _figure()
     w, h = body.size
     waist = h - 8
@@ -45,7 +59,7 @@ def stone_keepers(_: Sequence[Image.Image]) -> States:
     for i in range(TALL):
         tall.paste(fold, (0, waist + i))
     tall.paste(body.crop((0, waist, w, h)), (0, waist + TALL))
-    return {"standing": _on_slab(tall), "sitting": _on_slab(body.crop((0, 0, w, h - 5)))}
+    return {"_body": _on_shadow(tall), "_seat": _seated(body)}
 
 
 def sick_fire_ring(_: Sequence[Image.Image]) -> States:
