@@ -3658,6 +3658,28 @@
         "title": "Focus",
         "type": "object"
       },
+      "Gathering": {
+        "additionalProperties": false,
+        "description": "A store that fills the job's pile while it is short.",
+        "properties": {
+          "enough_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the pile and the store will hold what is asked, as things go now. Null: nobody can say."
+          }
+        },
+        "required": [
+          "enough_at"
+        ],
+        "title": "Gathering",
+        "type": "object"
+      },
       "Glance": {
         "additionalProperties": false,
         "description": "The front page's line for the account's game.",
@@ -6453,6 +6475,17 @@
           "laid_units": {
             "$ref": "#/components/schemas/Units",
             "description": "How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer."
+          },
+          "gathering": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Gathering"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: the store isn't short, or none of it goes into the job's pile."
           }
         },
         "required": [
@@ -6461,7 +6494,8 @@
           "one",
           "need_units",
           "have_units",
-          "laid_units"
+          "laid_units",
+          "gathering"
         ],
         "title": "Price",
         "type": "object"

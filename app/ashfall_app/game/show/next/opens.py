@@ -77,6 +77,12 @@ def _paid_at(d: Desk, takes: Mapping[StoreId, int], card: CardId | None = None) 
     return max(known) if known and len(known) == len(times) else None
 
 
+def gathered_at(d: Desk, card: CardId, takes: Mapping[StoreId, int], laid: Mapping[StoreId, int]) -> dict[StoreId, int | None]:
+    """For each store that is short and fills the card's pile, when the two will hold what is asked of it. None: nobody can say."""
+    return {store: _there(d, store, n - laid.get(store, 0), card) for store, n in takes.items()
+            if (card, store) in d.at.table.piles and n - laid.get(store, 0) > spare(d.at.town, store)}
+
+
 def step_ends_at(d: Desk, card: Card, ready: Mapping[CardId, int]) -> int | None:
     """When the player's hands leave the job that a tap, Next or a rule has them on."""
     if runs(d.at.town, PLAYER).card != card.id:

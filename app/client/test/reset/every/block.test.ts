@@ -20,7 +20,7 @@ const view: Wire["View"] = at([
   { ...JOB, hour: hourly([]) },
   { ...JOB, changes: ["first_shown"] },
   { ...JOB, mixable: false, queue_as: "load", one_tap: "start", tap_takes: 1800 },
-  { ...JOB, hour: null, price: [{ store: "s", name: "stones", one: null, need_units: 3_600_000, have_units: 0, laid_units: 0 }] },
+  { ...JOB, hour: null, price: [{ store: "s", name: "stones", one: null, need_units: 3_600_000, have_units: 0, laid_units: 0, gathering: null }] },
   { group: null, at_place: { id: "town", name: "Town" } },
 ], { days: [{ ...base.days[0]!, owner: "player", running: "main", active: "main", job: null }], mixes: MIXES });
 

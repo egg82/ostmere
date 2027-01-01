@@ -1289,6 +1289,14 @@ export interface components {
             y: number;
         };
         /**
+         * Gathering
+         * @description A store that fills the job's pile while it is short.
+         */
+        Gathering: {
+            /** @description When the pile and the store will hold what is asked, as things go now. Null: nobody can say. */
+            enough_at: components["schemas"]["At"] | null;
+        };
+        /**
          * Glance
          * @description The front page's line for the account's game.
          */
@@ -2362,6 +2370,8 @@ export interface components {
             have_units: components["schemas"]["Units"] | null;
             /** @description How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer. */
             laid_units: components["schemas"]["Units"];
+            /** @description Null: the store isn't short, or none of it goes into the job's pile. */
+            gathering: components["schemas"]["Gathering"] | null;
         };
         /**
          * Problem

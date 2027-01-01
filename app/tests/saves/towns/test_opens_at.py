@@ -12,6 +12,8 @@ ORE = 3_600_000
 RACK = CardId("rack")
 BY_HAND = replace(QUEUE_GAME, cards={**QUEUE_GAME.cards, RACK: replace(QUEUE_GAME.cards[RACK], passes=False)})
 """`rack` is worked by hand too, as `haul` is."""
+ONCE = replace(QUEUE_GAME, cards={**QUEUE_GAME.cards, RACK: replace(QUEUE_GAME.cards[RACK], passes=False, stages=1)})
+"""`rack` ends, so what comes in gathers for it while it waits in Next."""
 
 
 def _card(page: Page, name: str) -> dict[str, Any]:
@@ -68,3 +70,14 @@ def test_a_line_run_once_by_hand_says_when_it_lets_the_hands_go(town: Town) -> N
     assert _card(page, "haul")["opens_at"] == when
     assert _at(page, when - 1)["one_tap"] is None
     assert _at(page, when)["one_tap"] == "start"
+
+
+def test_a_store_that_gathers_says_when_the_pile_and_it_will_hold_the_price(town: Town) -> None:
+    page = Page(town, 99)
+    town.serve(catalogue=ONCE)
+    page.done({"kind": "set_queue", "queue": [{"kind": "tap", "card": "rack", "times": 1}]})
+
+    when = _at(page, page.view["at"] + 60)["price"][0]["gathering"]["enough_at"]
+    short = _at(page, when - 1)
+    assert short["price"][0]["have_units"] < short["price"][0]["need_units"] and short["ready_at"] is None
+    assert _at(page, when)["ready_at"] is not None, "it starts by itself as the two hold the price"

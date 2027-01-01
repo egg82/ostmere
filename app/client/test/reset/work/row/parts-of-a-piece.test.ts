@@ -21,7 +21,7 @@ const made = structuredClone(payload<Wire["Shown"]>("thirty_cards"));
 const like = made.view.cards.find((c) => c.card === "c01")!;
 made.view.cards = cases.map((c): Wire["Card"] => ({
   ...like, card: c.id, name: c.id, changes: [], stages: [], stage: 0, blocked: null,
-  price: c.way === "takes" ? [{ store: c.id, name: c.what, one: null, need_units: Math.round(c.amount * ITEM), have_units: c.held * ITEM, laid_units: 0 }] : [],
+  price: c.way === "takes" ? [{ store: c.id, name: c.what, one: null, need_units: Math.round(c.amount * ITEM), have_units: c.held * ITEM, laid_units: 0, gathering: null }] : [],
   gives: c.way === "makes" ? [{ id: c.id, name: c.what }] : [],
   makes: c.way === "makes" ? [{ store: c.id, units: Math.round(c.amount * ITEM) } as Wire["Card"]["makes"][number]] : [],
 }));

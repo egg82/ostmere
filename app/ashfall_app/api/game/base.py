@@ -48,6 +48,13 @@ class Amount(Counted):
     """Below 0 only for what a scene took out."""
 
 
+class Gathering(Wire):
+    """A store that fills the job's pile while it is short."""
+
+    enough_at: At | None
+    """When the pile and the store will hold what is asked, as things go now. Null: nobody can say."""
+
+
 class Price(Counted):
     """One line of a price: what it takes and what there is towards it."""
 
@@ -56,6 +63,8 @@ class Price(Counted):
     """None: nobody has counted."""
     laid_units: Units
     """How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer."""
+    gathering: Gathering | None
+    """Null: the store isn't short, or none of it goes into the job's pile."""
 
 
 class Progress(Wire):
