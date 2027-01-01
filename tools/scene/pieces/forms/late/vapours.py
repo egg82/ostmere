@@ -62,9 +62,21 @@ def hot_pool() -> States:
     return loop("pool", rising((48, 50), ((16, 46), (32, 43)), 30, (10, 22), 0.5, PALE, 12))
 
 
+def flat_layer(t: float) -> Image.Image:
+    """One even, thin layer, its edges frayed and its ends thinned out. The fray creeps along it."""
+    rng = random.Random(6)
+    top, foot = [rng.choice((2, 3, 3, 4)) for _ in range(96)], [rng.choice((6, 7, 7, 8)) for _ in range(96)]
+
+    def dot(x: int, y: int) -> tuple[Rgb, int] | None:
+        at = (x - round(t * 8)) % 96 if (x // 3) % 2 else x
+        if not top[at] <= y <= foot[at] or min(x, 95 - x) < (y * 5 + at) % 7:
+            return None
+        return RAMPS["ash"][2], 150
+    return painted(96, 10, dot)
+
+
 def steam() -> States:
-    flat = rising((96, 10), tuple((x, 10 - n % 3) for n, x in enumerate((9, 17, 31, 42, 49, 66, 73, 87))), 4, (7, 17), 0.65, PALE, 4)
-    return (loop("flat", flat) | loop("logs", rising((48, 22), ((9, 22), (24, 20), (38, 22)), 18, (4, 9), 0.6, PALE))
+    return (loop("flat", flat_layer) | loop("logs", rising((48, 22), ((9, 22), (24, 20), (38, 22)), 18, (4, 9), 0.6, PALE))
             | {"_wisps": rising((58, 56), ((10, 55), (30, 52), (47, 55)), 50, (5, 12), 0.55, PALE)(0.25)})
 
 
