@@ -2,6 +2,7 @@
 import hashlib
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, replace
+from functools import cache
 
 from ...engine.core.ids import CardId, StoreId
 from ..catalogue import Catalogue, CatalogueError, Sum
@@ -12,7 +13,7 @@ from ..effects import CardTarget, Effect, Meant, SceneTarget, Target
 from ..ids import BUILT, BeatId, EffectId, SumId
 from ..sum_index import Bad, Index
 from ..sum_language import parse as parse_sum
-from ..targets import Targets
+from ..targets import Targets, read_rows
 from . import checks, story
 from .cards import Cards, abilities_of
 from .carried import carries
@@ -48,8 +49,9 @@ def digest(files: Mapping[str, str]) -> str:
 
 def _bare(targets: tuple[Target, ...]) -> tuple[Target, ...]:
     """The table names a card or a scene as `<stretch>/<id>`. No two share an id, so everything else has it bare."""
-    return tuple(replace(t, card=_card(t.card)) if isinstance(t, CardTarget)
-                 else replace(t, beat=BeatId(t.beat.rpartition("/")[2])) if isinstance(t, SceneTarget) else t for t in targets)
+    return tuple(replace(t, card=_card(t.card)) if isinstance(t, CardTarget) and "/" in t.card
+                 else replace(t, beat=BeatId(t.beat.rpartition("/")[2])) if isinstance(t, SceneTarget) and "/" in t.beat else t
+                 for t in targets) if targets else targets
 
 
 def _card(name: str) -> CardId:
@@ -58,9 +60,12 @@ def _card(name: str) -> CardId:
 
 def _bared(e: Effect) -> Effect:
     walkers = e.walkers
-    if walkers and walkers.most:
+    if walkers and walkers.most and "/" in walkers.most.card:
         walkers = replace(walkers, most=replace(walkers.most, card=_card(walkers.most.card)))
-    return replace(e, reaches=_bare(e.reaches), within=_bare(e.within), each=_bare(e.each), walkers=walkers)
+    reaches, within, each = _bare(e.reaches), _bare(e.within), _bare(e.each)
+    if reaches == e.reaches and within == e.within and each == e.each and walkers is e.walkers:
+        return e
+    return replace(e, reaches=reaches, within=within, each=each, walkers=walkers)
 
 
 def _effects(src: Source, sheets: Sheets) -> dict[EffectId, Effect]:
@@ -140,8 +145,9 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     """What did compile, and every fault. A record with a fault is left out, so only a test may use a catalogue that has any.
     The order the files come in makes no difference: records keep the order of their paths."""
     files = {path: files[path] for path in sorted(files, key=lambda path: path.split("/"))}
-    rows = read(files)
-    sheets = by_kind(files)
+    decode = cache(read_rows)  # both readers hold the same records, and neither changes one
+    rows = read(files, decode)
+    sheets = by_kind(files, decode)
     src = Source(rows, Targets((r for _, r in rows["targets"]), known(sheets)))
     src.problems += census(rows)
     for kind in ("states", "beats", "offers", "play", "lines", "town-needs"):
@@ -171,5 +177,6 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects), maps=maps_of(src),
                    presses=presses_of(src, made.cards.values()),
                    abilities=abilities_of(src, made.people, made.cards.values(), effects.values()))
-    made = replace(made, awaited=frozenset(CardId(a.name) for when, _ in conditions(made) for a in atoms(when) if a.fact is Fact.BEGUN))
+    asked = {id(when): when for when, _ in conditions(made)}.values()
+    made = replace(made, awaited=frozenset(CardId(a.name) for when in asked for a in atoms(when) if a.fact is Fact.BEGUN))
     return made, tuple(src.problems)
