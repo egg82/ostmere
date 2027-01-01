@@ -7,6 +7,7 @@ from ...design.cards import Card
 from ...design.conditions import Atom, Fact, Facts
 from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER, CrewId, PersonId
+from ...design.until_change.same import Same, both
 from ...engine.core.ids import CardId, MixId
 from ..limits.rooms import CROWDED, RULED
 from ..limits.rule_lines import full, lines
@@ -22,6 +23,8 @@ from .days import only, waits_of
 from .line_runs import can_begin, waits_to_fill
 
 type Shares = Mapping[CardId, Fraction]
+_SAVED = Same[dict[MixId | None, Shares]](6, both)
+_RETIRED = Same[dict[MixId, tuple[CardId, ...]]](6, both)
 """Parts of one's time. What they leave of the whole is idle."""
 
 
@@ -119,7 +122,10 @@ def _holds(when: RuleKind, on: bool, facts: Facts) -> bool:
 def retired_in(town: Town, mix: MixId) -> tuple[CardId, ...]:
     """The cards in it whose place another took by what the player did: the mix stops, and runs again once it is saved without them (SC43).
     One that only waits, or whose store ran out, or that is finished, stops nothing."""
-    return tuple(card for card in saved_shares(town, mix) if _stops(town, card))
+    known = _RETIRED.of((town.economy.mixes, town.facts.stands), dict[MixId, tuple[CardId, ...]])
+    if mix not in known:
+        known[mix] = tuple(card for card in saved_shares(town, mix) if _stops(town, card))
+    return known[mix]
 
 
 def _stops(town: Town, card: CardId) -> bool:
@@ -172,7 +178,15 @@ def shares_of(town: Town, mix: MixId | None) -> Shares:
 
 
 def saved_shares(town: Town, mix: MixId | None) -> Shares:
-    """Each card's, with those of the mixes inside it scaled by their own. A mix inside itself adds nothing."""
+    """Each card's, with those of the mixes inside it scaled by their own. A mix inside itself adds nothing.
+    One instant asks it hundreds of times of the same mixes, whatever moves in the stores."""
+    known = _SAVED.of((town.economy.mixes, town.facts.stands), dict[MixId | None, Shares])
+    if mix not in known:
+        known[mix] = _saved(town, mix)
+    return known[mix]
+
+
+def _saved(town: Town, mix: MixId | None) -> Shares:
     out: dict[CardId, Fraction] = {}
     for card, share in parts_in({m.id: m.parts for m in town.economy.mixes}, mix, WHOLE, ()):
         at = goes_by(town, card)
@@ -232,7 +246,8 @@ def order_now(town: Town) -> tuple[Card, ...]:
     """Which card pays first where two want one store: the one higher in the player's running mix (ruling 336). Those that aren't in it
     come after, in the order of the story."""
     place = {card: n for n, card in enumerate(shares_now(town, PLAYER))}
-    return tuple(sorted(town.plan.jobs, key=lambda card: place.get(card.id, len(place))))
+    first = sorted((card for card in town.plan.jobs if card.id in place), key=lambda card: place[card.id])
+    return (*first, *(card for card in town.plan.jobs if card.id not in place))
 
 
 def latched(town: Town) -> Mapping[PersonId | CrewId, Day]:

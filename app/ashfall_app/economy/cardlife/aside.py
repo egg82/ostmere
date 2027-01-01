@@ -47,7 +47,7 @@ def _shared(town: Town) -> frozenset[CardId]:
     if PLAYER in days:
         days[PLAYER] = replace(days[PLAYER], tap=None)
     after = replace(town, economy=replace(economy, days=days, orders=replace(economy.orders, queue=queue)))
-    return frozenset(card for who in days for able in folk_of(town).ables(who) for card, share in shares_now(after, who, able).items() if share > 0)
+    return frozenset(card for who in days for able in folk_of(town).asked_of(who, days[who]) for card, share in shares_now(after, who, able).items() if share > 0)
 
 
 def _without_lines(town: Town, day: Day) -> Day:
