@@ -14,12 +14,13 @@ from ..limits.floors import spare
 from ..limits.rooms import CROWDED, has_begun, has_room, room_turns
 from ..loads.lying import count_of
 from ..needs.cures import idle_need
+from ..needs.rules_over import live_taps
 from ..settling.once import once
 from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
 from ..stages import runs_by_tap, held_word
-from ..state import Day, Economy, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, TapRule
+from ..state import Day, Economy, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town, amount_in, line_use
 from .days import credited, one_off, placed, same_job, stores_on
 
@@ -213,7 +214,7 @@ def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
     has the hands has begun: what its rest takes falls with the store, so its mark would be crossed each second.
     And what a job that somebody else's rule passed over crosses as there is room again."""
     day = town.economy.days.get(PLAYER, Day(None))
-    ruled = [rule.card for n, rule in enumerate(day.rules) if isinstance(rule, TapRule) and stores_on(day, n)]
+    ruled = [card for n, card in live_taps(town) if stores_on(day, n)]
     lines = [card for card in ruled if town.plan.catalogue.cards[card].standing]
     lines += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)]
     waiting = [card for card in dict.fromkeys(lines) if not has_begun(town, card)]

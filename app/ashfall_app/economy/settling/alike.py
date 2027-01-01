@@ -160,7 +160,7 @@ def _same_card(plan: Plan, card: CardId, was: CardState, now: CardState, economy
         return False
     if was.stage != now.stage and not _past_count(plan, card, min(was.stage, now.stage), economy):
         return False
-    return all(getattr(was, name) == getattr(now, name) for name in _CARD_REST)
+    return [getattr(was, name) for name in _CARD_REST] == [getattr(now, name) for name in _CARD_REST]
 
 
 def _past(economy: Economy, card: CardId, state: CardState) -> bool:

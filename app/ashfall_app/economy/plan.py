@@ -8,6 +8,7 @@ from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per
 from ..design.compile.heaps import FAR_OIL as FAR_OIL, POST_FUEL as POST_FUEL, POST_MEALS as POST_MEALS, on_heap
+from ..design.parts.carried import left_behind
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
 from ..design.until_change.gated import Gated
@@ -255,6 +256,10 @@ class Plan:
     @cached_property
     def builds(self) -> tuple[Card, ...]:
         return tuple(c for c in self.catalogue.cards.values() if c.standing is None and any(case.value for case in c.inputs))
+
+    @cached_property
+    def left_behind(self) -> frozenset[StoreId]:
+        return left_behind(self.catalogue.carried, self.catalogue.cards.values(), self.catalogue.effects.values())
 
     @cached_property
     def numbered(self) -> Mapping[CardId, int | None]:

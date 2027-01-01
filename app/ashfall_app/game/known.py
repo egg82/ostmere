@@ -153,10 +153,11 @@ class Seam:
 
 
 class Rest:
-    """The calendar's words, and the economy for everything else. `counts` is what `known` measured."""
+    """The calendar's words, and the economy for everything else. `counts` is what `known` measured, by the facts `bare`."""
 
-    def __init__(self, calendar: Calendar, known: Known, counts: Mapping[StateId, Value] | None = None) -> None:
+    def __init__(self, calendar: Calendar, known: Known, counts: Mapping[StateId, Value] | None = None, bare: KeptFacts | None = None) -> None:
         self._known = known
+        self.uncounted = None if bare is None or counts is None else (bare, counts)
         self._words: dict[Name, Value] = {(Fact.STATE, str(s)): v for s, v in (counts or {}).items()}
         self._words |= {AWAY: calendar.away, JUST_BACK: calendar.just_back}
 

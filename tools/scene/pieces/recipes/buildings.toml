@@ -104,7 +104,7 @@ clamp = "1 | sub 0 0 80 44 | size 40 24 | ramp mud"
 _mound = ["1 | sub 0 0 80 44 | size 46 30 | ramp mud | speck mud3 0.05 | speck dead1 0.05 2", "oval 5 3 mud0 | at 20 1"]
 _thread = "2 | trim"
 _smoke = ["_thread | fade 0.9", "_thread | flip | at 2 -15 | fade 0.6", "_thread | fade 0.35 | at 1 -29"]
-opened = ["_mound", "oval 13 8 ink | at 15 19", "rect 2 1 flame | each 18,24 23,23", "_smoke | at 21 -42"]
+opened = ["_mound", "oval 13 8 ink | at 15 19", "rect 2 1 flame | lit | each 18,24 23,23", "_smoke | at 21 -42"]
 burnt = "clamp | ramp char | clear 22 0 18 4 | clear 24 4 16 3 | clear 25 7 15 3 | clear 27 10 13 2 | clear 28 12 12 3 | clear 31 15 9 2 | clear 34 17 6 2"
 frosted = "clamp | ramp char | dust frost 6 | speck frost 0.04"
 smoking = ["_mound", "_smoke | at 21 -42"]
@@ -181,8 +181,7 @@ wide_1 = ["_one", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_3 = ["_two", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_5 = ["_three", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_8 = ["_cut_wide", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-camp_fire = "opened_fire._from_above | trim | size 22 20"
-camp_flames = "opened_fire._from_above | trim | size 22 20"
+camp_fire = "opened_fire._from_above | trim | size 22 20 | lit"
 stepped = ["fresh", "_step | at 28 54"]
 
 [reeds_and_frame]

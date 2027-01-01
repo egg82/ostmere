@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 from ...design.ids import EffectId, PersonId
+from ...economy.needs.rules_over import Gone
 from ...economy.state import Rule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ..actions import Refusal
@@ -77,8 +78,8 @@ class DayView:
     """Of anybody but the player: what `job` has of the day beside claims, in basis points (814). None: no job, or no claims."""
     line_waits: tuple[tuple[CardId, Refusal], ...] = ()
     """Of a crew of several and a town mix: its lines that a store holds, each with what it is short of (823)."""
-    jobs_over: tuple[int, ...] = ()
-    """The positions in `rules` of those whose job is over for good."""
+    rules_over: tuple[tuple[int, Gone], ...] = ()
+    """The positions in `rules` of those that can never run again, and why."""
     background_on: tuple[int, ...] = ()
     """The positions in `rules` of those that hold and whose background job, which takes no hands, is running by them (1024)."""
     idle: bool = False

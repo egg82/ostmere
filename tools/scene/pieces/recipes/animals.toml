@@ -111,7 +111,7 @@ pelt = ["rect 3 27 wooddark | each 0,0 27,0", "rect 1 27 wood | each 1,0 28,0", 
 [stone_keepers]
 _grey = "1 | ramp stone"
 standing = "_grey"
-lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green stone | at 1 -2"]
+lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green stone | lit red+brown+yellow | at 1 -2"]
 sitting = ["_grey | sub 0 0 16 15 | at 0 4", "_grey | sub 0 19 16 6 | size 16 4 | at 0 18"]
 rows = "standing | each 0,0 40,0 4,14 36,14 8,28 32,28"
 yard = "standing | row 3 24"

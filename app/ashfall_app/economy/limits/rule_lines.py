@@ -5,6 +5,7 @@ from fractions import Fraction
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..hands.days import waits_of
+from ..needs.rules_over import over_by
 from ..settling.free import free, freed_at
 from ..settling.spans import moved, reaches
 from ..shares import NONE, Table
@@ -62,7 +63,9 @@ def bend_rooms(when: OnStore) -> set[int]:
 
 
 def rules_on_stores(town: Town) -> list[tuple[Rule, OnStore]]:
-    return [(rule, when) for day in town.economy.days.values() for rule in day.rules for when in waits_of(rule) if isinstance(when, OnStore)]
+    """Of every rule that isn't over."""
+    return [(rule, when) for day in town.economy.days.values() for rule in day.rules for when in waits_of(rule)
+            if isinstance(when, OnStore) and over_by(town, rule) is None]
 
 
 def turns(town: Town) -> list[tuple[StoreId, int]]:

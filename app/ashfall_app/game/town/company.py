@@ -49,7 +49,7 @@ class Placed:
     layers: Mapping[str, tuple[Layer, ...]]
     """`figures.layers_of` them."""
     burns: Mapping[tuple[str, str], str]
-    """`figures.burns_of` them."""
+    """`Files.flames`: by a piece and its state."""
     side: str
     work: str | None
     cold: Collection[str]
@@ -140,7 +140,7 @@ class Placed:
                     state = self.unlit.get((ident, state), state)
                 if cases is None or state is not None:
                     seen = PieceView(str(name), state, *foot, layer=laid[min(n, len(laid) - 1)])
-                    flames = None if state is None or dark else self.burns.get((ident, state))
+                    flames = None if state is None or dark or seen.layer is Layer.LIGHT else self.burns.get((str(name), state))
                     made = [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
                     out += [(ident in self.over, view) for view in made]
         ranked = sorted(out, key=lambda o: (order.index(o[1].layer), *((0, 0) if o[1].layer is Layer.GROUND else (o[1].y, o[1].x, o[0]))))
