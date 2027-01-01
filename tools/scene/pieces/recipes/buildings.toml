@@ -246,11 +246,11 @@ head_wound_lamp = ["head_wound", "_hung | at 52 8"]
 head_parted_lamp = ["head_parted", "_hung | at 52 8"]
 
 [timber_house]
-_wall = "steep_roofs._wall"
+_wall = "steep_roofs._wall | mul 0.74 0.72 0.76"
 footing = ["_wall | sub 0 0 103 8 | at 0 22 | at 4 90", "steep_roofs._pole | sub 0 0 6 14 | each 0,16 49,16 97,16 | at 4 90", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 half_walls = ["_wall | sub 0 0 44 16 | at 0 14 | at 4 90", "_wall | sub 0 0 38 16 | at 65 14 | at 4 90", "steep_roofs._pole | sub 0 38 6 30 | each 0,0 97,0 40,0 63,0 | at 4 90", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
-walls = ["steep_roofs._house", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
-whole = ["steep_roofs._house", "steep_roofs._thatched", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+walls = ["steep_roofs._house | mul 0.74 0.72 0.76", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+whole = ["steep_roofs._house | mul 0.74 0.72 0.76", "steep_roofs._thatched | mul 0.66 0.66 0.72", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 whole_lit = ["whole", "small_huts._window | at 22 100"]
 
 [gallery_board]
