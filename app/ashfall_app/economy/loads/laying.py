@@ -5,13 +5,13 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.cards import Card
-from ...design.ids import PLAYER
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.floors import spare
 from ..limits.rooms import has_room
+from ..needs.rules_over import live_taps
 from ..stages import held_word, only_takes
-from ..state import Day, Economy, Queued, QueuedTap, TapRule
+from ..state import Economy, Queued, QueuedTap
 from ..stores import Town, amount_in, cap, line_use, put, shut
 from .lying import by_load, count_of, dries_until, lies
 
@@ -70,7 +70,7 @@ def beside(town: Town, entry: Queued) -> bool:
 
 def lay_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as the next load of a rule or an entry can be laid, as measures.Turn."""
-    asked = [rule.card for rule in town.economy.days.get(PLAYER, Day(None)).rules if isinstance(rule, TapRule)]
+    asked = [card for _, card in live_taps(town)]
     asked += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedTap)]
     cards = {card: town.plan.catalogue.cards[card] for card in asked}
     ruled = [card for card in cards.values() if by_load(card) and card.standing]

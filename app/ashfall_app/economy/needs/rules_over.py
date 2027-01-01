@@ -1,0 +1,57 @@
+"""Which of the rules can never run again, because what they wait on or what they run is gone (SC75). They keep their place in the day, and
+neither hold nor count. Worked out each time, and never saved."""
+from enum import Enum
+
+from ...design.cards import Card
+from ...design.ids import PLAYER
+from ...engine.core.ids import CardId
+from ..hands.days import waits_of
+from ..stages import finished
+from ..state import CardState, Day, NeedIs, OnStore, Rule, TapRule
+from ..stores import Town
+from .town import handed
+
+
+class Gone(Enum):
+    NEED = "need"
+    STORE = "store"
+    JOB = "job"
+
+
+def over_by(town: Town, rule: Rule) -> Gone | None:
+    """Why it can never run again. None: it can."""
+    waits = waits_of(rule)
+    if any(isinstance(when, NeedIs) and _need_gone(town, when) for when in waits):
+        return Gone.NEED
+    if any(isinstance(when, OnStore) and _store_gone(town, when) for when in waits):
+        return Gone.STORE
+    return Gone.JOB if _runs_nothing(town, rule) else None
+
+
+def live_taps(town: Town) -> list[tuple[int, CardId]]:
+    """The job of each of the player's rules that names one and isn't over, by the rule's position, whether or not it holds."""
+    rules = town.economy.days.get(PLAYER, Day(None)).rules
+    return [(n, rule.card) for n, rule in enumerate(rules) if isinstance(rule, TapRule) and over_by(town, rule) is None]
+
+
+def job_over(town: Town, card: Card) -> bool:
+    """It is done, what it lived on ran out, or it ended with its stretch."""
+    from ..hands.mixes import ran_out  # deferred: mixes -> here
+    return (finished(town.economy.cards.get(card.id, CardState()), card) or ran_out(town, card.id)
+            or not town.facts.holds(card.when) and any(town.facts.holds(s.ends) for s in town.plan.catalogue.stretches if s.id == card.stretch))
+
+
+def _need_gone(town: Town, when: NeedIs) -> bool:
+    return all(need.id != when.state for need in town.plan.catalogue.town_needs) and handed(town)
+
+
+def _store_gone(town: Town, when: OnStore) -> bool:
+    """It would read as empty, and hold an "under" for good."""
+    return when.store not in town.economy.stores and when.store in town.plan.left_behind and handed(town)
+
+
+def _runs_nothing(town: Town, rule: Rule) -> bool:
+    """Its job is over, or all of its mix's are. A mix that was emptied is the player's idle day, and is not over."""
+    from ..hands.mixes import saved_shares  # deferred: mixes -> here
+    cards = (rule.card,) if isinstance(rule, TapRule) else tuple(saved_shares(town, rule.mix))
+    return bool(cards) and all(job_over(town, town.plan.catalogue.cards[card]) for card in cards)
