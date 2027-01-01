@@ -3707,6 +3707,16 @@
         "title": "Goal",
         "type": "object"
       },
+      "Gone": {
+        "description": "What a rule that is over waited on or ran.",
+        "enum": [
+          "need",
+          "store",
+          "job"
+        ],
+        "title": "Gone",
+        "type": "string"
+      },
       "Group": {
         "additionalProperties": false,
         "description": "Whom somebody stands with on Town.",
@@ -6915,20 +6925,14 @@
             "title": "Rule",
             "type": "integer"
           },
-          "why": {
-            "description": "What is gone: `rule_need_over`, `rule_store_over`, `rule_job_over`. Where it is more than one of them, the first in this order.",
-            "enum": [
-              "need",
-              "store",
-              "job"
-            ],
-            "title": "Why",
-            "type": "string"
+          "over_by": {
+            "$ref": "#/components/schemas/Gone",
+            "description": "What is gone: `rule_need_over`, `rule_store_over`, `rule_job_over`. Where it is more than one of them, the first in this order."
           }
         },
         "required": [
           "rule",
-          "why"
+          "over_by"
         ],
         "title": "RuleOver",
         "type": "object"

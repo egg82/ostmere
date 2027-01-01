@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
+from ....economy.needs.rules_over import Gone
 from ....economy.state import Me, Pick
 from ....game.actions import OrderList
 from ....game.work import DayKind
@@ -83,7 +84,7 @@ class RuleOver(Wire):
     """A rule that can never run again. It stays in its place until the player takes it out or changes it."""
     rule: int
     """Its position in `rules`, from 0."""
-    why: Literal["need", "store", "job"]
+    over_by: Gone
     """What is gone: `rule_need_over`, `rule_store_over`, `rule_job_over`. Where it is more than one of them, the first in this order."""
 
 

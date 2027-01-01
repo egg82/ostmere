@@ -1299,6 +1299,12 @@ export interface components {
             tallies: components["schemas"]["Count"][];
         };
         /**
+         * Gone
+         * @description What a rule that is over waited on or ran.
+         * @enum {string}
+         */
+        Gone: "need" | "store" | "job";
+        /**
          * Group
          * @description Whom somebody stands with on Town.
          */
@@ -2528,12 +2534,8 @@ export interface components {
              * @description Its position in `rules`, from 0.
              */
             rule: number;
-            /**
-             * Why
-             * @description What is gone: `rule_need_over`, `rule_store_over`, `rule_job_over`. Where it is more than one of them, the first in this order.
-             * @enum {string}
-             */
-            why: "need" | "store" | "job";
+            /** @description What is gone: `rule_need_over`, `rule_store_over`, `rule_job_over`. Where it is more than one of them, the first in this order. */
+            over_by: components["schemas"]["Gone"];
         };
         /**
          * RunEntry

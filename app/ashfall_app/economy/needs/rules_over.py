@@ -13,6 +13,8 @@ from .town import handed
 
 
 class Gone(Enum):
+    """What a rule that is over waited on or ran."""
+
     NEED = "need"
     STORE = "store"
     JOB = "job"
