@@ -8,7 +8,7 @@ import { hurtNow } from "../party/hurt";
 import { Doing } from "../work/doing";
 import { tileTime } from "../shell/clock";
 import { priceOf } from "../work/tile";
-import { byLoad, whenText } from "../work/facts";
+import { begun, byLoad, whenText } from "../work/facts";
 import { afterRound, afterRule, fixedRows, goalWords, ruleAhead, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, waitingIn, type Row } from "./entries";
 import { bareNext, nextStands } from "./plan";
 import { opens } from "../sound/press";
@@ -160,7 +160,7 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View, at: number
   const load = row.kind === "tap" && row.left_s !== null ? tileTime(row.left_s) : null;
   const said = on || load ? [el("span", "tq-on", load ?? ((stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way")))] : [];
   said.push(...after(ctx, view, row, at).map((words) => el("span", "tq-after", words)));
-  if ((row.kind === "hours" || row.kind === "tap" && row.answered) && !on) said.push(el("span", "tq-picked", ctx.word("picked_row")));
+  if ((row.kind === "hours" ? row.done_work === 0 : row.kind === "tap" && row.answered && !(card && begun(view, card))) && !on) said.push(el("span", "tq-picked", ctx.word("picked_row")));
   if (isReady(row)) said.push(el("span", "tq-on", ctx.word("queue_ready")));
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
   if (row.kind === "hours") said.push(el("span", "tq-done", ctx.word("hands_left", { t: tileTime(row.work - row.done_work) })));
