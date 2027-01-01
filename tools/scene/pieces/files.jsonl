@@ -119,6 +119,7 @@
 {"piece": "bedesman", "state": "standing_lamp", "file": "standing_lamp_front", "frames": null, "ms": null, "flames": "standing_lamp_front_flames"}
 {"piece": "bedesman", "state": "standing_paper", "file": "standing_paper_front", "frames": null, "ms": null}
 {"piece": "bedesman", "state": "walking", "file": "front_1", "frames": null, "ms": null, "flames": "front_1_flames"}
+{"piece": "bedrolls", "state": "floor_two_rows", "file": "floor_two_rows", "frames": null, "ms": null, "size": [164, 82]}
 {"piece": "behind", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "behind", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "behind", "state": "crouching", "file": "crouching_right", "frames": null, "ms": null}
@@ -1250,6 +1251,7 @@
 {"piece": "round_hearth", "state": "reading", "file": "reading", "frames": null, "ms": null, "flames": "reading_flames"}
 {"piece": "round_hearth", "state": "reading_lamp", "file": "reading_lamp", "frames": null, "ms": null, "flames": "reading_lamp_flames"}
 {"piece": "shut_road_lamps", "state": "shut_in", "file": "shut_in", "frames": null, "ms": null, "flames": "shut_in_flames"}
+{"piece": "small_furnace", "state": "furnace", "file": "furnace", "frames": null, "ms": null, "flames": "furnace_flames"}
 {"piece": "small_huts", "state": "camp_fire", "file": "camp_fire", "frames": null, "ms": null, "flames": "camp_fire_flames"}
 {"piece": "small_huts", "state": "lane_lit", "file": "lane_lit", "frames": null, "ms": null, "flames": "lane_lit_flames"}
 {"piece": "small_huts", "state": "stepped_frost_lit", "file": "stepped_frost_lit", "frames": null, "ms": null, "flames": "stepped_frost_lit_flames"}

@@ -18,14 +18,14 @@ knot_2 = ["_set", "rect 3 1 cord3 | each 0,6 0,8", "rect 1 1 cord3 | at 1 7"]
 _grey = "knot_1 | ramp stone"
 _down = ["rect 11 2 stone2", "rect 11 1 stone3 | at 0 2"]
 _new = ["rect 11 2 woodlight", "rect 11 1 bark | at 0 2"]
-_mud = ["oval 15 6 mud", "_new | at 2 2"]
+_torn = ["oval 5 3 mud | at 0 3", "_stake | turn | size 16 3 | slope -6 | mul 0.75 0.72 0.72 | at 3 -1"]
 _wire = ["line 0 0 25 2 wire", "line 25 2 49 0 wire"]
 old_three = ["_grey | each 0,0 19,3 38,1", "_down | at 54 11"]
 new_one = ["knot_1", "_grey | each 19,3 38,1"]
 new_two = ["knot_1 | each 0,0 19,3", "_grey | at 38 1"]
 new_three = "knot_1 | each 0,0 19,3 38,1"
-new_one_torn = ["new_one", "_mud | each 6,14 28,15"]
-new_two_torn = ["new_two", "_mud | each 6,14 28,15"]
+new_one_torn = ["new_one", "_torn | each 5,14 27,15"]
+new_two_torn = ["new_two", "_torn | each 5,14 27,15"]
 new_one_wire = ["new_one", "_wire | at 3 4"]
 new_two_wire = ["new_two", "_wire | at 3 4"]
 new_three_wire = ["new_three", "_wire | at 3 4"]
@@ -106,7 +106,7 @@ _wide = "_52x40 | ramp sacking | mul 0.86 0.84 0.82 | speck sacking1 0.03"
 _way = ["line 4 20 9 18 soot", "line 9 18 11 14 soot", "line 11 14 16 13 soot", "line 16 13 18 9 soot", "line 15 9 18 5 soot", "line 18 5 21 4 soot", "line 21 4 25 9 soot", "line 19 8 21 6 bark"]
 sheet = "_paper"
 line_alive = ["_paper", "_way"]
-line_dead = ["_paper", "rect 1 1 stonedark | each 4,19 7,16 10,13 14,14 17,15 19,11 21,8 23,5"]
+line_dead = ["_paper", "_way | ramp stone", "_way | ramp stone | at 0 1"]
 pebble = ["line_alive", "oval 4 3 stone | at 15 13", "rect 2 1 ash | at 16 13"]
 ward_tag = ["_wide", "marks.strange | mul 0.3 0.25 0.25 | at 4 4", "marks.tallied | mul 0.5 0.4 0.35 | at 33 5", "marks.scratched | mul 0.3 0.25 0.25 | at 6 29", "marks.chalked | mul 0.3 0.25 0.25 | at 31 29", "line 27 17 37 13 ink", "oval 13 13 wooddark | at 19 13", "oval 11 11 straw | at 20 14", "rect 2 2 ink | at 26 16"]
 ward_tag_lamp = ["ward_tag", "lamp_rack.lamp | at 50 24"]
@@ -134,7 +134,9 @@ _coil = { rows = "..k32k.. .k3..2k. k3....2k k2....1k k2....2k k3....1k k2....2k
 hanging = ["_coil", "rect 1 1 ink | fade 0.004 | at 4 19"]
 
 [fiddle]
-bare = "1"
+_box = ["rect 28 11 ink", "rect 26 9 bark | at 1 1", "rect 26 1 wood | at 1 2"]
+_body = { o = "outline", 1 = "wood1", 2 = "wood2", 3 = "wood3", f = "ink", s = "linen3", rows = ".oooo...ooo............. o2222o.o222o............ o23222o2222o............ o22f22222f2ooooooooooooo ossssssssssssssssssss11o o22f22222f2ooooooooooooo o22222o2222o............ o1222o.o221o............ .oooo...ooo............." }
+bare = ["_box | at 0 7", "_body | at 2 0"]
 _quiet = "1 | swap light tan"
 no_strings = "_quiet"
 wrapped = { rows = ".....cc..... ....c..c.... ....oooo.... ...o3221o... ...occcco... ....o21o.... ...o3221o... ..o332211o.. .o33222211o. .occcccccco. ..o322211o.. .o33222211o. o3322322211o o3222222111o .o32222111o. ..oo2211oo.. ....oooo....", o = "outline", c = "bark", 1 = "linen1", 2 = "linen2", 3 = "linen3" }
@@ -156,7 +158,7 @@ sheets = "_scrap | each 0,2 7,0 14,4"
 sealed = "3"
 heap = ["_scrap | each 0,8 16,9", "_book | at 5 5", "_book | at 7 0", "_scrap | at 14 3"]
 bank = ["4 | drop green | swap red+brown+purple earth", "_scrap | each 9,8 13,12"]
-ruddle = ["rect 3 1 rust | at 0 1", "rect 2 1 clay"]
+ruddle = ["_scrap | size 18 13", "line 8 9 14 7 red", "line 9 11 15 9 red", "cut_stones.one | size 9 7 | mul 0.62 0.62 0.65 | at 1 -1", "oval 9 7 outline | at 12 8", "oval 7 5 red | at 13 9", "rect 3 1 red3 | at 14 10"]
 _table = "hall_inside.table | trim | size 60 22"
 _pile = "sheets | size 14 8"
 _forms = ["_table | at 0 14", "_pile | each 3,16 3,13 3,10", "_pile | each 19,19 19,16", "_pile | each 18,9 18,6", "written_sheet.sheet | trim | size 8 10 | at 48 20"]
@@ -191,7 +193,7 @@ middle = "small | flip | size 24 20"
 large = ["small | at 0 6", "middle | at 14 3", "small | at 5 -4"]
 
 [split_stick]
-half = "1 | sub 0 0 5 16"
+half = { o = "outline", 1 = "wood1", 2 = "bark", 3 = "woodlight", rows = ".ooooooooooooooooooooooooo o1111111111111111111111o.. o121112111121111211111o... o333333333333333333333o... .ooooooooooooooooooooo...." }
 
 [drawing_board]
 _blank = ["1", "rect 17 10 bone | at 3 3"]
