@@ -531,8 +531,8 @@
 {"record": "iii-7/bank_2", "day": "stone", "night": "stone", "fit": "near", "wants": "two sections end to end"}
 {"record": "iii-7/bank_barrow", "piece": "carts_and_sleds", "day": "barrow", "night": "barrow", "fit": "near", "wants": "a barrow with two handles"}
 {"record": "iii-7/letters_row", "day": "sheet", "night": "sheet", "fit": "best", "wants": null}
-{"record": "iii-7/pale_line", "day": "three", "night": "three", "fit": "near", "wants": "a line with as many stones as the count"}
-{"record": "iii-7/pale_lines_two", "day": "three", "night": "three", "fit": "near", "wants": "two lines, the second shorter"}
+{"record": "iii-7/pale_line", "day": "slab_three", "night": "slab_three", "fit": "near", "wants": "a line with as many stones as the count"}
+{"record": "iii-7/pale_lines_two", "day": "slab_three", "night": "slab_three", "fit": "near", "wants": "two lines, the second shorter"}
 {"record": "iii-7/pool_bucket", "piece": "logs_and_buckets", "day": [{"when": "fish_way=all & done:fish_all", "state": "water_full"}, {"when": "always", "state": "fish_tails"}], "night": "bucket", "fit": "near", "wants": "fish drawn as fish, and the steam moving"}
 {"record": "iii-7/oil_jar", "day": "jar", "night": "jar", "fit": "near", "wants": "the jar without its spoon"}
 {"record": "iii-7/far_bench", "piece": "door_bench", "day": "bench", "night": "bench", "fit": "near", "wants": "the bench's back to the room"}
@@ -567,7 +567,7 @@
 {"record": "iii-8/camp_ore", "piece": "ore", "day": "home", "night": "home", "fit": "near", "wants": "dark ore of its own, and the split face of the lump"}
 {"record": "iii-8/name_on_rock", "day": "scratched", "night": "scratched", "fit": "best", "wants": null}
 {"record": "iii-8/trade_roots", "piece": "greens", "layer": "ground", "day": "trade", "night": [{"when": "fed_trade=whole & fifth_is=bed", "state": "trade_warm"}, {"when": "always", "state": "trade"}], "fit": "near", "wants": "root tops in the bed"}
-{"record": "iii-8/second_anchor", "piece": "cut_stones", "day": "one", "night": "one", "fit": "best", "wants": null}
+{"record": "iii-8/second_anchor", "piece": "cut_stones", "day": "slab_one", "night": "slab_one", "fit": "best", "wants": null}
 {"record": "iii-8/two_notches_pole", "piece": "notched_pole", "day": "two_top", "night": "two_top", "fit": "best", "wants": null}
 {"record": "iii-9/stiff_cloths", "piece": "marker_stakes", "day": "stiff", "night": "stiff", "fit": "best", "wants": null}
 {"record": "iii-9/raced_road", "day": "two_heights", "night": "two_heights", "fit": "best", "wants": null}
