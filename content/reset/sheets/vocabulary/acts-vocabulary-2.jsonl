@@ -92,7 +92,6 @@
 {"field": "scope", "value": "dig_cellar", "what": "the play i-4 id"}
 {"field": "scope", "value": "dig_roots", "what": "the play i-1 id"}
 {"field": "scope", "value": "dig_store", "what": "the play ii-6 id"}
-{"field": "scope", "value": "dig_way=quarry", "what": "a condition: it holds for this only while the condition does"}
 {"field": "scope", "value": "digging", "what": "only digging"}
 {"field": "scope", "value": "dog_hurt_now", "what": "the states ii-7 id"}
 {"field": "scope", "value": "dog_went", "what": "the states ii-7 id"}
