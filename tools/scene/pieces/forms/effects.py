@@ -20,6 +20,7 @@ from pieces.forms.drawn import (
     wave)
 from pieces.forms.frost import FIRE, STONE, film, rime
 from pieces.forms.late import made as late, vapours
+from pieces.forms.late.roof_caps import roof_caps
 from pieces.forms.land import short_drying_wall
 from pieces.forms.tracks import scraped
 from pieces.ops import CLEAR, mul, remap, trim
@@ -176,7 +177,7 @@ def steam(parts: Sequence[Image.Image]) -> States:
 
 
 def blown_ash(_: Sequence[Image.Image]) -> States:
-    return loop("blown", blown(96, 64, 46, 27)) | blown_cover()
+    return loop("blown", blown(96, 64, 46, 27)) | blown_cover() | roof_caps()
 
 
 def hot_pool(parts: Sequence[Image.Image]) -> States:

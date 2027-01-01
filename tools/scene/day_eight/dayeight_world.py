@@ -15,6 +15,7 @@ from draw import kit
 from day_two.daytwo import cut
 from day_one.dayone_world import behind, blank_mask, soft
 from draw.place import H, W, canvas, put
+from pieces.ops import Px
 
 SEED = 89
 CAVE = "cavesandmines_TFcolor_update_8.24/_tfrecolor_8.24/1X/tilesets/tileB_cave1.png"
@@ -47,10 +48,10 @@ def drift_ash() -> Image.Image:
     return img
 
 
-def roof_ash(roof: Image.Image, depth: int = 2) -> Image.Image:
+def roof_ash(roof: Image.Image, depth: int = 2, colours: tuple[Px, Px] = ASH_CAP) -> Image.Image:
     """Ash heaped along a roof's top edge, at the 1x grain: each column's top `depth` pixels and, here and there, one
     above."""
-    small = kit.resize(roof, (W // 2, H // 2))
+    small = kit.resize(roof, (roof.width // 2, roof.height // 2))
     alpha = small.getchannel("A")
     box = alpha.getbbox()
     out = Image.new("RGBA", small.size)
@@ -65,9 +66,9 @@ def roof_ash(roof: Image.Image, depth: int = 2) -> Image.Image:
             continue
         for k in range(depth):
             if top + k < box[3] and a[x, top + k]:
-                px[x, top + k] = ASH_CAP[k == depth - 1]
+                px[x, top + k] = colours[k == depth - 1]
         if top > 0 and r.random() < 0.45:
-            px[x, top - 1] = ASH_CAP[0]
+            px[x, top - 1] = colours[0]
     return kit.up(out)
 
 
