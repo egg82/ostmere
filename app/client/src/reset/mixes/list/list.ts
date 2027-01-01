@@ -110,7 +110,7 @@ function mixesFor(view: View, day: View["days"][number] | undefined, drafts: Dra
   // an emptied mix is offered by what its draft has in it (808)
   const offered = view.mixes.filter((m) => {
     const held = m.parts.length === 0 ? { ...m, parts: drafts.work(m.mix) } : m;
-    return !day || m.mix === runs || m.mix === day.active || m.mix === had || offers({ cards: view.cards, mixes: view.mixes.map((x) => (x === m ? held : x)) }, day, held);
+    return !day || m.mix === runs || m.mix === day.active || m.mix === had || offers({ mixes: view.mixes.map((x) => (x === m ? held : x)) }, day, held);
   });
   const rank = (m: Mix): number => (m.mix === had ? 2 : Number(m.mix === runs));
   return offered.sort((a, b) => rank(b) - rank(a));

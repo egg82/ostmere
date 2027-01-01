@@ -2828,7 +2828,8 @@
       "wasted": 1600
      }
     ],
-    "may_add": []
+    "may_add": [],
+    "kept_out": []
    },
    {
     "owner": "p01",
@@ -2858,7 +2859,8 @@
     "background_on": [],
     "and_waits": [],
     "full": [],
-    "may_add": []
+    "may_add": [],
+    "kept_out": []
    },
    {
     "owner": "p02",
@@ -2888,7 +2890,8 @@
     "background_on": [],
     "and_waits": [],
     "full": [],
-    "may_add": []
+    "may_add": [],
+    "kept_out": []
    },
    {
     "owner": "g1",
@@ -2918,7 +2921,8 @@
     "background_on": [],
     "and_waits": [],
     "full": [],
-    "may_add": []
+    "may_add": [],
+    "kept_out": []
    }
   ],
   "mixes": [

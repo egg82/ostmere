@@ -1,6 +1,6 @@
 """Everybody's day: mixes, rules, claims and what a full store wastes (SC41 to SC43)."""
 import math
-from collections.abc import Set
+from collections.abc import Callable, Set
 from dataclasses import replace
 
 from ...design.cards import Card
@@ -12,6 +12,7 @@ from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule
 from ...economy.cardlife.theirs import named_alone
 from ...economy.cards import all_day
+from ...economy.crews_mixes import kept_out
 from ...economy.hands.claims import claim_of, going
 from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
@@ -100,16 +101,16 @@ def days(d: Desk) -> tuple[DayView, ...]:
     can_move = {c.crew for c in d.catalogue.crews if c.open and d.facts.holds(c.when)} & crews - {*sole}
     theirs = dict.fromkeys((*(w for w in rows if w in crews and w not in here and w not in sole), *(w for w in working if w in crews),
                             *(crew for crew in sorted(can_move) if _people(d, crew))))
-    crews, named = crews | {*sole}, named_alone(d.at.town)
+    crews, named, out = crews | {*sole}, named_alone(d.at.town), kept_out(d.at.town)
     kinds = dict.fromkeys(mixes, DayKind.TOWN_MIX) | dict.fromkeys(crews, DayKind.CREW)
     return tuple(_day(d, who, kinds.get(CrewId(who), DayKind.PERSON),
                       (jobs.get(CrewId(who), frozenset()) if who in crews else players)
                       | {card for card, names in named.items() if sole.get(CrewId(who), who) in names},
-                      sole.get(CrewId(who)), working.get(CrewId(who), Jobs())) for who in (PLAYER, *mixes, *people, *theirs, *sole))
+                      sole.get(CrewId(who)), working.get(CrewId(who), Jobs()), out) for who in (PLAYER, *mixes, *people, *theirs, *sole))
 
 
 def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[CardId], person: PersonId | None,
-         crews: Jobs) -> DayView:
+         crews: Jobs, out: Callable[[PersonId | CrewId], frozenset[CardId]]) -> DayView:
     crew, key = kind is not DayKind.PERSON, day_key(d.at.town, who) if person else who
     day, now, known = d.save.economy.days.get(key, Day(None)), folk_of(d.at.town).now_of(key), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules)
@@ -145,7 +146,8 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    idle=stood[0], people=_people(d, CrewId(who)) if whose is None else (),
                    idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=background_on(d, day, place) if who == PLAYER else (),
                    own_mix=day.own if day.own in known else None, day_off=stood[1],
-                   cannot=nobodys(d, shares_of(d.at.town, now.mix), _those(d, who, whose)) if stood[0] else ())
+                   cannot=nobodys(d, shares_of(d.at.town, now.mix), _those(d, who, whose)) if stood[0] else (),
+                   kept_out=tuple(sorted({goes_by(d.at.town, card) for card in out(key)})))
 
 
 def _people(d: Desk, whose: CrewId) -> tuple[PersonId, ...]:

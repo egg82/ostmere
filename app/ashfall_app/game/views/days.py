@@ -95,3 +95,5 @@ class DayView:
     """They have a day off (SC72): of a crew of several and a town mix, everybody in it."""
     cannot: tuple[CardId, ...] = ()
     """While `idle`: the jobs in the mix that runs that nobody whose day it is can ever have, as another's or for want of the skill."""
+    kept_out: tuple[CardId, ...] = ()
+    """The jobs in the saved mixes, on screen or not, for which no mix that holds one can be put on this day (economy/crews_mixes.py)."""

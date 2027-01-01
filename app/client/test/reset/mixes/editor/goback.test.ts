@@ -71,7 +71,7 @@ view = { ...view, actions: view.actions + 1, mixes: MIXES };
 send(p, view);
 await wait(20);
 edit(p, "Other");
-await away({ ...view, actions: view.actions + 1, cards: view.cards.map((c) => (c.card === "x1" ? { ...c, crews_job: true } : c)) });
+await away({ ...view, actions: view.actions + 1, cards: view.cards.map((c) => (c.card === "x1" ? { ...c, crews_job: true } : c)), days: view.days.map((d) => ({ ...d, kept_out: ["x1"] })) });
 assert.equal(headName(p), "Main");
 
 // the card that the first mix was opened from is still where the next Back goes

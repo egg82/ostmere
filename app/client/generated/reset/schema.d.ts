@@ -1013,6 +1013,13 @@ export interface components {
              *     top of every job whose card has `crews_job` false.
              */
             may_add: components["schemas"]["Id"][];
+            /**
+             * Kept Out
+             * @description The jobs in the saved mixes that are another crew's or person's: a mix that holds one, itself or through another mix, is refused on
+             *     this row. Such a job may have no card in the view; its name is in the mix.
+             * @default []
+             */
+            kept_out: components["schemas"]["Id"][];
         };
         /**
          * DayBar

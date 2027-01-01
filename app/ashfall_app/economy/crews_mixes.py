@@ -35,15 +35,24 @@ def lends(town: Town, change: Change) -> bool:
     if not doubtful(town.plan.catalogue, after):
         return False
     barred = _barred(town)
+    return bool(_breaches(after, barred) - _breaches(town.economy, barred))
 
-    def breaches(economy: Economy) -> set[tuple[Who, CardId]]:
-        mixes = {m.id: m.parts for m in economy.mixes}
-        queued = [(PLAYER, entry.mix) for entry in economy.orders.queue if isinstance(entry, QueuedMix)]
-        named = [(who, mix) for who, day in economy.days.items() for mix in _named(day)] + queued
-        return {(who, part.card) for who, name in named for held in inside(mixes, [name]) for part in mixes[held]
-                if isinstance(part, CardShare) and part.card in barred(who)} | {(who, card) for who, card in _ruled(economy) if card in barred(who)}
 
-    return bool(breaches(after) - breaches(town.economy))
+def _breaches(economy: Economy, barred: Callable[[Who], frozenset[CardId]]) -> set[tuple[Who, CardId]]:
+    mixes = {m.id: m.parts for m in economy.mixes}
+    queued = [(PLAYER, entry.mix) for entry in economy.orders.queue if isinstance(entry, QueuedMix)]
+    named = [(who, mix) for who, day in economy.days.items() for mix in _named(day)] + queued
+    return {(who, part.card) for who, name in named for held in inside(mixes, [name]) for part in mixes[held]
+            if isinstance(part, CardShare) and part.card in barred(who)} | {(who, card) for who, card in _ruled(economy) if card in barred(who)}
+
+
+def kept_out(town: Town) -> Callable[[Who], frozenset[CardId]]:
+    """The jobs in the saved mixes for which `lends` refuses a mix on this day: not one that the day names already."""
+    if not doubtful(town.plan.catalogue, town.economy):
+        return lambda who: frozenset()
+    barred, mixed = _barred(town), frozenset(part.card for mix in town.economy.mixes for part in mix.parts if isinstance(part, CardShare))
+    has = _breaches(town.economy, barred)
+    return lambda who: frozenset(card for card in mixed & barred(who) if (who, card) not in has)
 
 
 def mended(town: Town) -> Economy:
