@@ -7,7 +7,7 @@ from ..design.catalogue import Catalogue
 from ..design.conditions import ALWAYS, Fact, Facts
 from ..design.effects import Per, PersonTarget
 from ..design.evaluate import first
-from ..design.ids import OPENING, PLAYER, PlaceId
+from ..design.ids import OPENING, PLAYER, PersonId, PlaceId
 from ..engine.core.ids import CardId, StoreId
 from .state import UNTOUCHED, CardState, Economy, QueuedTap
 
@@ -27,6 +27,13 @@ def finished(state: CardState, card: Card) -> bool:
 def goes_again(state: CardState, card: Card) -> bool:
     """It has had its first, and goes by itself from then on (EN89)."""
     return card.between is not None and state.stage >= (card.stages or 0)
+
+
+def next_goers(card: Card, state: CardState) -> tuple[PersonId, ...] | None:
+    """Whoever was picked goes again on an unlimited card (EN38), but never the player by themselves, whom it takes away (SC81)."""
+    if card.stages is None and card.between is None and state.trip and state.next_party and PLAYER in state.trip.people:
+        return ()
+    return state.next_party
 
 
 def mixable(state: CardState, card: Card) -> bool:
