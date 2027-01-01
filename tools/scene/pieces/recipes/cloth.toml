@@ -9,7 +9,8 @@ _sag = ["_hide | sub 0 0 38 10 | mul 0.86 0.9 1", "rect 38 2 hide0 | fade 0.55",
 _laced = "rect 1 3 cord3 | each 4,0 13,0 28,0 37,0"
 bare = ["_long", "_sag | at 2 4", "_long | at 0 13", "_laced | each 0,2 0,12", "_post | each 0,13 37,13"]
 _fur = "_hide | sub 0 0 26 10 | mul 0.47 0.45 0.5 | rim bear0"
-pelt = ["bare", "_fur | at 9 3"]
+_bed = ["3 | sub 0 0 20 25 | swap red tan", "3 | sub 17 0 8 25 | swap red tan | at 20 0", "3 | sub 20 0 13 25 | swap red tan | at 28 0"]
+pelt = "_bed"
 blanket = ["bare", "bedrolls.folded | ramp linen | at 22 3"]
 blanket_lamp = ["blanket", "lamp_rack.lamp | at 41 6"]
 _stool = ["rect 12 3 wood", "rect 12 1 woodlight", "rect 2 7 bark | each 1,3 9,3"]
@@ -28,11 +29,16 @@ _low_stool = "office_furniture.stool | size 14 15"
 _wall = ["_low_stool | each 0,0 17,0 34,0"]
 warm_day = ["_wall", "blanket | at 0 20", "_cloths | each 48,36 48,31 48,26"]
 warm_night = ["warm_day", "crocks_and_pots.kettle_hung | size 26 26 | at 68 18"]
-quarters_1 = ["pelt", "bare | each 46,0 0,28 46,28"]
-quarters_2 = ["pelt | each 0,0 46,0", "bare | each 0,28 46,28"]
-quarters_3 = ["pelt | each 0,0 46,0 0,28", "bare | at 46 28"]
-quarters_4 = "pelt | each 0,0 46,0 0,28 46,28"
+_cot_pelt = ["bare", "_fur | at 9 3"]
+quarters_1 = ["_cot_pelt", "bare | each 46,0 0,28 46,28"]
+quarters_2 = ["_cot_pelt | each 0,0 46,0", "bare | each 0,28 46,28"]
+quarters_3 = ["_cot_pelt | each 0,0 46,0 0,28", "bare | at 46 28"]
+quarters_4 = "_cot_pelt | each 0,0 46,0 0,28 46,28"
 over_coil = ["cords.thick | at 8 14", "blanket | at 0 0"]
+_low_seat = ["rect 11 9 outline | at 0 0", "rect 9 3 woodlight | at 1 1", "rect 9 1 wood | at 1 4", "rect 2 3 wood | each 1,5 8,5"]
+pelt_stool = ["_bed", "_low_seat | at 46 16"]
+pelt_two = "_bed | each 0,0 46,0"
+pelt_two_stool = ["pelt_two", "_low_seat | at 92 16"]
 
 [seed_cloth]
 _canvas = "_sheet_of | ramp linen | mul 0.9 0.9 0.9"
@@ -52,6 +58,8 @@ _head = ["oval 8 8 darkhair0", "oval 6 6 darkhair1 | at 1 1", "rect 3 1 darkhair
 _back = "_cloth | size 15 15"
 round_two = ["_head | each 4,0 15,1", "_back | at 0 6", "_back | flip | at 12 7", "_cloth | sub 2 2 11 10 | size 13 11 | at 7 9"]
 on_line = ["rect 2 30 bark | each 0,0 34,0", "line 1 3 35 3 cord", "_cloth | size 26 24 | at 5 3"]
+_stone = { rows = "..oooo... .o3322oo. o332221o. o3222211o o2222111o .oo1111o. ...oooo..", o = "outline", 1 = "stone1", 2 = "stone2", 3 = "stone3" }
+rolled_stones = ["rect 34 9 outline | at 2 4", "rect 34 7 hide1 | at 2 5", "rect 34 3 hide2 | at 2 5", "rect 34 1 hide3 | at 2 6", "rect 1 7 hide0 | each 15,5 30,5", "oval 7 9 outline | at 0 4", "oval 5 7 hide3 | at 1 5", "oval 3 4 hide0 | at 2 7", "_stone | each 7,0 21,0"]
 
 [covered_shape]
 _flat = "1 | sub 0 7 16 17 | turn | size 38 13 | ramp sacking"
@@ -68,7 +76,12 @@ _skin = ["_fur | at 5 3", "_fur | sub 1 0 7 10 | at 6 4", "_leg | at 1 2", "_leg
 _pegs = "rect 1 1 woodlight | each 0,2 18,2 0,14 18,14"
 pelt = ["_skin | rim hide0", "_pegs"]
 row = "pelt | row 4 18"
-singed = ["_skin | rim soot 4 | speck soot 0.12 3", "_pegs"]
+_posts = ["rect 2 24 bark", "rect 2 24 wooddark | at 1 0"]
+_hung = { rows = "..oooooooooo.. .o3332332333o. .o2232222322o. oo2222122222oo o222212212222o o1o22211222o1o ooo12221221ooo ..o12221221o.. ..o12212221o.. ..o11222211o.. .oo12222221oo. o122122221221o o12oo1221oo21o o1o..o11o..o1o .o...o21o...o. .....o21o..... ......o1o..... .......o......", o = "outline", 0 = "wolf0", 1 = "wolf1", 2 = "wolf2", 3 = "wolf3" }
+_burnt = "_hung | mul 0.72 0.66 0.62 | rim soot | speck soot 0.12 3 | speck rust2 0.05 5"
+singed = ["_posts | each 0,0 66,0", "rect 69 2 wood | at 0 3", "rect 69 1 bark | at 0 5", "_burnt | row 4 16 | at 3 2"]
+grey_four = ["_posts | each 0,0 66,0", "rect 69 2 wood | at 0 3", "rect 69 1 bark | at 0 5", "_hung | row 4 16 | at 3 2"]
+grey_six = ["_posts | each 0,0 98,0", "rect 101 2 wood | at 0 3", "rect 101 1 bark | at 0 5", "_hung | row 6 16 | at 3 2"]
 
 [bear_signs]
 _fur = ["pole_cot._hide", "pole_cot._hide | upend | at 0 10"]
@@ -100,8 +113,8 @@ torn = ["1 | ramp sacking", "line 3 9 6 13 ink", "line 6 13 4 17 ink", "line 4 9
 
 [bundled_coats]
 _fold = "1 | sub 0 13 16 12"
-folded = "_fold | ramp bear"
-bundle = ["1 | sub 0 10 16 15 | turn | ramp sacking", "rect 1 15 bark | at 7 0"]
+folded = { rows = "....oooooooooo.... ..oo33looool33oo.. .o3333llooll3333o. .o33322lllll2233o. o3332222lll222233o o3322222o22222223o o3222222oo2222223o o222o222o22222222o o22oko22o22222222o o2222o2oo22222222o oooooooooooooooooo o1111111111111111o .oooooooooooooooo.", o = "outline", k = "ink", l = "linen2", 1 = "hide0", 2 = "hide1", 3 = "hide2" }
+bundle = ["4 | ramp hide", "oval 8 4 ash1 | at 4 2", "oval 6 2 ash2 | at 5 2"]
 pack = ["2", "rect 1 15 bark | each 4,6 10,6"]
 _coat = "3 | sub 4 4 9 16"
 hooks = ["rect 46 2 wood", "rect 46 1 bark | at 0 2", "_coat | ramp hide | at 4 3", "_coat | ramp bear | at 18 3", "_coat | ramp tan | at 32 3"]
@@ -109,15 +122,20 @@ small_coat = ["_coat | size 9 10 | ramp hide", "rect 2 2 red | at 2 2", "rect 2 
 
 [covered_stores]
 _under = ["2 | row 3 14", "3 | row 2 14 | at 42 7"]
-covered = ["_under", "pegged_pelts._hide | size 20 15 | row 4 18 | at -2 -3", "line -2 8 71 8 cord", "rect 1 12 cord | each 12,-2 56,-2"]
+_hump = "bedrolls._cloth | turn | size 27 17 | ramp hide | mul 0.8 0.78 0.8"
+_hides = ["_hump | at 46 2", "_hump | flip | at 23 0", "_hump | at 0 1"]
+_sack = "2"
+covered = ["3 | each 1,11 30,11 57,11", "_sack | sub 0 6 15 16 | each 15,11 44,11", "_hides", "rect 1 17 cord | each 12,1 35,0 59,2", "rect 73 1 cord | at 0 9", "rect 73 1 hide0 | fade 0.6 | at 0 10"]
+covered_long = ["covered | each 0,0 63,0"]
 
 [fire_and_blankets]
 _ring = "long_fire._sticks | size 14 12"
-blankets = ["1 | ramp hide | at 0 0", "1 | ramp bear | at 44 0", "_ring | at 23 9"]
+_wood = "2 | halve"
+blankets = ["1 | turn | ramp hide | at 0 9", "1 | turn | flip | ramp bear | at 43 9", "_wood | at 26 9"]
 
 [coat_pegs]
-_coat = "1 | sub 4 4 9 16"
-row = ["rect 60 1 wood", "rect 60 1 bark | at 0 1", "_coat | ramp hide | each 3,2 45,2", "_coat | ramp bear | at 17 2", "_coat | ramp tan | at 31 2"]
+_coat = { rows = ".....ooo..... ...oo000oo... ..o2200022o.. .o222101222o. .o223101322o. o22231013221o o2o2310132o1o o2o2310132o1o o2o2310132o1o o2o2310131o1o o1o2210121o1o ooo2210121ooo ..o2210121o.. ..o2210121o.. ..o1110111o.. ..o1010101o.. ..ooooooooo..", o = "outline", 0 = "hide0", 1 = "hide1", 2 = "hide2", 3 = "hide3" }
+row = ["rect 62 2 wood", "rect 62 1 bark | at 0 2", "rect 1 3 woodlight | each 7,0 22,0 37,0 52,0", "_coat | ramp sacking | at 1 2", "_coat | size 13 19 | ramp bear | at 16 2", "_coat | ramp tan | at 31 2", "_coat | size 13 18 | ramp dead | at 46 2"]
 
 [socks_on_line]
 _sock = { o = "linen0", a = "linen2", b = "linen3", rows = "oooo. obao. obao. obao. obaoo obbao oooo." }

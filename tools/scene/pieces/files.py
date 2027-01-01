@@ -20,6 +20,9 @@ from pieces import build, poses   # the path is set on the line above
 
 SIDES = ("front", "right", "left", "back")
 """Which side is taken: nothing says yet which way somebody faces."""
+SOLID = {("charcoal_clamp", "opened"): [80, 48], ("charcoal_clamp", "smoking"): [80, 48], ("deer_and_elk", "bulls_lying"): [224, 130]}
+"""What a drawing takes that nobody can lie on or under, up from its foot: all of it, or the clamp without its smoke. A row has it
+as `size` (game/town/lying.py)."""
 
 
 def _order(name: str) -> tuple[int, str]:
@@ -45,9 +48,12 @@ def rows(made: Mapping[str, Collection[str]], people: Collection[str], uses: Map
         if uses.get(piece, piece) not in people:
             for state in flames:
                 shown.setdefault(state, {"file": state, "frames": None, "ms": None})
+        sizes = {state: {"size": size} for (drawn, state), size in SOLID.items() if drawn == piece}
+        for state in sizes:
+            shown.setdefault(state, {"file": state, "frames": None, "ms": None})
         burns = {state: {"flames": flames[row["file"]]} for state, row in shown.items() if row["file"] in flames}
-        out += [{"piece": piece, "state": state, **row, **burns.get(state, {})} for state, row in sorted(shown.items())
-                if row["file"] != state or row["frames"] or state in burns]
+        out += [{"piece": piece, "state": state, **row, **burns.get(state, {}), **sizes.get(state, {})} for state, row in sorted(shown.items())
+                if row["file"] != state or row["frames"] or state in burns or state in sizes]
     return out
 
 

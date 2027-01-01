@@ -53,17 +53,15 @@ def shade_of(ramp: tuple[Rgb, ...], k: float) -> Rgb:
 
 def swap(img: Image.Image, kinds: str, ramp: str) -> Image.Image:
     """Recolour the pixels of these kinds to a ramp, their own darkest to its darkest."""
-    lights: list[float] = []
-
-    def seen(x: int, y: int, p: Px) -> Px:
-        if of(kinds, p):
-            lights.append(light(p))
-        return p
-    remap(img, seen)
-    if not lights:
+    src = img.load()
+    assert src is not None
+    colours = {kit.rgba(src, x, y) for y in range(img.height) for x in range(img.width)}
+    change = {p: light(p) for p in colours if p[3] and of(kinds, p)}
+    if not change:
         raise ValueError(f"no {kinds} pixels to recolour")
-    lo, span = min(lights), max(max(lights) - min(lights), 0.08)
-    return remap(img, lambda x, y, p: (*shade_of(RAMPS[ramp], (light(p) - lo) / span), p[3]) if of(kinds, p) else p)
+    lo, span = min(change.values()), max(max(change.values()) - min(change.values()), 0.08)
+    new: dict[Px, Px] = {p: (*shade_of(RAMPS[ramp], (k - lo) / span), p[3]) for p, k in change.items()}
+    return remap(img, lambda x, y, p: new.get(p, p))
 
 
 def recolour(img: Image.Image, ramp: str) -> Image.Image:

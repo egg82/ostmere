@@ -84,7 +84,7 @@ def each(value: object) -> tuple[object, ...]:
 
 
 def feet_of(rows: Sequence[Screen]) -> dict[str, tuple[int, int]]:
-    """Where the rows of `scenes` put a drawing that doesn't stand on its record's spot."""
+    """Where the rows of `scenes` put a drawing that doesn't stand on its record's spot; for one that follows, how far off it keeps."""
     return {r.id: point(r.fields["foot"]) for r in rows if r.fields.get("foot")}
 
 

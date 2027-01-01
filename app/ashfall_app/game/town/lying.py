@@ -60,6 +60,18 @@ def grounds(things: Mapping[str, Screen], spots: Sequence[Screen], picture: str,
     return [corners(spot.fields["box"]) for name, spot in here.items() if name in standing]
 
 
+def solid(foot: tuple[int, int], size: tuple[int, int]) -> Box:
+    """What a thing takes whose size is known."""
+    return foot[0] - size[0] // 2, foot[1] - size[1], foot[0] + size[0] // 2, foot[1]
+
+
+def _on(f: FigureView, solids: Iterable[Box]) -> bool:
+    """A fifth or more of them is where a solid thing is: under it, or over it."""
+    left, top, right, bottom = _whole(f)
+    most = (right - left) * (bottom - top)
+    return any(5 * max(0, min(right, r) - max(left, l)) * max(0, min(bottom, b) - max(top, t)) >= most for l, t, r, b in solids)
+
+
 def before(f: FigureView, walls: Iterable[Box]) -> FigureView:
     """In front of whatever stands over their face."""
     face = _at(PILLOW, f.x, f.y)
@@ -70,34 +82,36 @@ def _in_way(f: FigureView, thing: tuple[int, int]) -> bool:
     return _meet(_whole(f), _at(IN_FRONT if thing[1] > f.y else BEHIND, *thing))
 
 
-def _free(f: FigureView, size: tuple[int, int], walls: Sequence[Box], things: Sequence[tuple[int, int]]) -> Iterator[FigureView]:
+def _free(f: FigureView, size: tuple[int, int], walls: Sequence[Box], things: Sequence[tuple[int, int]],
+          solids: Sequence[Box]) -> Iterator[FigureView]:
     for dx, dy in NEAR:
         to = replace(f, x=f.x + dx, y=f.y + dy)
         left, top, right, bottom = bed = _whole(to)
-        if left >= 0 and top >= 0 and right <= size[0] and bottom <= size[1] - EDGE \
+        if left >= 0 and top >= 0 and right <= size[0] and bottom <= size[1] - EDGE and not _on(to, solids) \
                 and not any(_meet(bed, wall) for wall in walls) and not any(_in_way(to, thing) for thing in things):
             yield to
 
 
 def _by_the_blanket(f: FigureView, size: tuple[int, int], walls: Sequence[Box], high: Sequence[Box], things: Sequence[tuple[int, int]],
-                    there: Sequence[FigureView]) -> FigureView:
-    """The nearest place where no face is covered: what they are in or beside by their own record bars nothing, and then no thing does."""
+                    solids: Sequence[Box], there: Sequence[FigureView]) -> FigureView:
+    """The nearest place where no face is covered: what they are in or beside by their own record bars nothing, and then no thing does.
+    One off every solid thing comes first."""
     past = [wall for wall in high if not _meet(_whole(f), wall)], [thing for thing in things if not _in_way(f, thing)]
-    places = (f, *_free(f, size, *past), *_free(f, size, (), ()))
-    return next((p for p in places if before(p, walls) == p and faces_clear(p, there)), f)
+    places = (f, *_free(f, size, *past, solids), *_free(f, size, (), (), ()))
+    return min((p for p in places if before(p, walls) == p and faces_clear(p, there)), key=lambda p: _on(p, solids), default=f)
 
 
 def laid(figures: Sequence[FigureView], beds: Collection[tuple[int, int]], walls: Sequence[Box], things: Sequence[tuple[int, int]],
-         size: tuple[int, int]) -> tuple[FigureView, ...]:
-    """Everybody in the same order, and whoever lies where somebody or a bed already is at the nearest free place. With none, two
-    may overlap by the blanket and never over a face. Whoever stands or sits, and whoever lies on a bed of `beds`, stays. `things`
-    is where things stand."""
+         solids: Sequence[Box], size: tuple[int, int]) -> tuple[FigureView, ...]:
+    """Everybody in the same order, and whoever lies where somebody, a bed or a solid thing already is at the nearest free place. With
+    none, two may overlap by the blanket and never over a face. Whoever stands or sits, and whoever lies on a bed of `beds`, stays.
+    `things` is where the things of no known size stand, and `solids` what the others take."""
     still = [f for f in figures if f.pose not in LYING or (f.x, f.y) in beds]
     stays = {f.person for f in still}
     there, taken = [*still], [*(_whole(f) for f in still), *(_at(BED, x, y) for x, y in beds)]
     waiting: list[FigureView] = []
     for f in (before(f, walls) for f in figures if f.person not in stays):
-        if _clear(f, taken):
+        if _clear(f, taken) and not _on(f, solids):
             there.append(f)
             taken.append(_whole(f))
         else:
@@ -107,7 +121,8 @@ def laid(figures: Sequence[FigureView], beds: Collection[tuple[int, int]], walls
     things = [thing for thing in things if thing not in grounded]
     high = [(left, 2 * top - bottom, right, bottom) for left, top, right, bottom in walls]
     for f in waiting:
-        got = next((p for p in _free(f, size, high, things) if _clear(p, taken)), None) or _by_the_blanket(f, size, walls, high, things, there)
+        got = next((p for p in _free(f, size, high, things, solids) if _clear(p, taken)), None) \
+            or _by_the_blanket(f, size, walls, high, things, solids, there)
         there.append(got)
         taken.append(_whole(got))
     now = {f.person: f for f in there}

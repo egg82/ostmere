@@ -68,6 +68,9 @@ eyes = { today = "day_four.dayfour_world.eyes" }
 [worn_ground]
 paths = { today = "grounds.worn.paths town | day_one.dayone_pieces.cleared" }
 
+[tree_taken]
+bare = { today = "grounds.worn.felled town tree" }
+
 [opened_ground]
 bare = { today = "day_one.dayone_pieces.cleared" }
 

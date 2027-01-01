@@ -131,7 +131,9 @@ class Placed:
             over_all = laid[0] is Layer.COVER or spot_of(record, self.facts, self.work) == "whole" and record.fields.get("small_view") is True
             if at is None or not over_all and not self.inside(*at) or dark and laid[0] in (Layer.LIGHT, Layer.GROUND_LIGHT):
                 continue
-            foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
+            spot, own = spot_of(record, self.facts, self.work), self.feet.get(ident)
+            # A follower has no place of its own, so its row's foot is a step from where following puts it.
+            foot = (at[0] + own[0], at[1] + own[1]) if own and spot == "follows" else own or self.grounds.get(spot or "", at)
             names = listed(record.fields["piece"]) or (record.fields["piece"],)
             for n, name in reversed([*enumerate(names)]):   # the first named lies on top
                 cases = self.states.get((ident, f"{self.side}.{n}" if n else self.side))
