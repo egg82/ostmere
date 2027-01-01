@@ -1,7 +1,6 @@
 """When a need is over, and when the player's hands leave a job for that, for the need its rule waits on or for a full store, if every rate stays
 as it is (1008, SC75)."""
 from dataclasses import replace
-from fractions import Fraction
 
 from ....design.ids import PLAYER, StateId
 from ....design.cards import Card
@@ -59,18 +58,16 @@ def hands_leave(d: Desk, card: Card) -> int | None:
 
 
 def run_left(d: Desk, entry: QueuedRun) -> int | None:
-    """What is left of all the rounds of a run of Next, in seconds: of the one under way at its own pace, as its tile has it. The round in which
-    the need that the job meets is over ends with it (941). One that only has no room is not done then, and what is left of it stays. None while
-    the player can't work, or the run has the hands and stands still."""
-    town, takes, one = d.at.town, run_takes(d.at.town, entry), run_takes(d.at.town, replace(entry, times=1))
-    if takes is None or one is None or (now := running(town.economy)) is None or now[1] is not entry:
+    """What is left of a round of a run of Next, in seconds: of the one under way at its own pace, as its tile has it. Of several the count
+    stands beside it and no total, which a rule, a full store or a need between two of them makes false (1248). The round in which the need
+    that the job meets is over ends with it (941). None while the player can't work, or the run has the hands and stands still."""
+    town, takes = d.at.town, run_takes(d.at.town, entry)
+    if takes is None or (now := running(town.economy)) is None or now[1] is not entry:
         return takes
     if (ends := full_at(town, d.at.table.each)) is None:
         return None
-    done, met = ends + takes - one, _met(d, town.plan.catalogue.cards[entry.card])
-    if met is not None and met < done:
-        done -= ends - met if met <= ends else int((ends - met) % Fraction(takes - one, entry.times - 1))
-    return done - town.economy.time
+    met = _met(d, town.plan.catalogue.cards[entry.card])
+    return (ends if met is None else min(ends, met)) - town.economy.time
 
 
 def _met(d: Desk, card: Card) -> int | None:

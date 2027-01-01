@@ -70,7 +70,7 @@ class RunRow(Wire):
     work: HandSeconds
     """The whole of one round."""
     left_s: int | None
-    """What `times` rounds, less what is done, would take, in seconds as of the view. Null while the player can't work."""
+    """What one round, less what is done of it, would take, in seconds as of the view: never all of `times`. Null while the player can't work."""
     times: int
     """As on a tap's row."""
     before_rules: bool

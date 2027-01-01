@@ -174,7 +174,7 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View, at: number
   return said;
 }
 
-/** A round of minutes says what is left of all its rounds as a time (SC23, SC81); one of many hours, its hours of work. */
+/** A round of minutes says what is left of it as a time, and the name how many more there are (SC23, SC81); one of many hours, its hours of work. */
 function howFar(ctx: ScreenContext, row: Extract<Row, { kind: "run" }>): string | null {
   if (row.work > HOUR) return `${ctx.word("amount", { n: hours(row.done_work, Math.floor), cap: hours(row.work, Math.ceil) })} ${ctx.word("many/hours")}`;
   return row.left_s === null ? null : tileTime(row.left_s);

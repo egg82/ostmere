@@ -170,8 +170,8 @@ class QueueRow:
     work: int = 0
     """The whole of a run or of an answer's hours, in hand-seconds."""
     left_s: int | None = None
-    """Of a run, what its rounds still to be done would take, in seconds, less what is spared as the need they meet is over sooner (show/head/over.py,
-    `run_left`). None while the player can't work. Of a job laid a load at a time, the same of its loads (show/tasks/loaded.py, `load_left`)."""
+    """Of a run, what is left of the round under way, or what one would take, in seconds, less what is spared as the need it meets is over sooner
+    (show/head/over.py, `run_left`). None while the player can't work. Of a job laid a load at a time, the same of its loads (show/tasks/loaded.py, `load_left`)."""
     lacks: tuple[tuple[StoreId, int | None, int], ...] = ()
     """Each store that it is short of: what there is towards it and what it needs, as its card has them."""
     laid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
