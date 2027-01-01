@@ -11,6 +11,9 @@ const GAP = "\u0001";
 
 export const storeOf = (view: View, id: string): Store | undefined => view.stores.find((s) => s.store === id);
 
+/** The job's pile holds the whole price. */
+export const allLaid = (p: Wire["Price"]): boolean => p.need_units > 0 && p.laid_units >= p.need_units;
+
 /** All of it lies by the job, so the store gives nothing more: a tick, which is heard as "5 / 5". */
 function laidBy(ctx: ScreenContext, p: Wire["Price"]): HTMLElement {
   const n = itemsNeeded(p.need_units), node = el("b", "need-have"), tick = el("span", "", "\u2713");
@@ -22,7 +25,7 @@ function laidBy(ctx: ScreenContext, p: Wire["Price"]): HTMLElement {
 /** "11 → 8", or "4" where a part of a piece leaves the whole count as it was. What there is of what is asked, "5 / 12", where that is short. */
 export function taken(ctx: ScreenContext, view: View, p: Wire["Price"]): HTMLElement {
   if (p.have_units === null) return el("b", "need-have", itemsNeeded(p.need_units));
-  if (p.need_units > 0 && p.laid_units >= p.need_units) return laidBy(ctx, p);
+  if (allLaid(p)) return laidBy(ctx, p);
   const store = storeOf(view, p.store), there = store?.now ? heldAt(store.now, ctx.now()) : p.have_units - p.laid_units;
   const was = itemsStored(store, there), then = itemsStored(store, Math.max(0, there - (p.need_units - p.laid_units)));
   if (shortBy(p) > 0) return el("b", "need-have", ctx.word("amount", { n: itemsHeld(Math.min(p.have_units, p.need_units)), cap: itemsNeeded(p.need_units) }));
