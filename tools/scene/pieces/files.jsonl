@@ -710,6 +710,7 @@
 {"piece": "lamp_rack", "state": "glassed", "file": "glassed", "frames": null, "ms": null, "flames": "glassed_flames"}
 {"piece": "lamp_rack", "state": "held_line", "file": "held_line", "frames": null, "ms": null, "flames": "held_line_flames"}
 {"piece": "lamp_rack", "state": "lamp", "file": "lamp", "frames": null, "ms": null, "flames": "lamp_flames"}
+{"piece": "lamp_rack", "state": "lamp_hung", "file": "lamp_hung", "frames": null, "ms": null, "flames": "lamp_hung_flames"}
 {"piece": "lamp_rack", "state": "low", "file": "low", "frames": null, "ms": null, "flames": "low_flames"}
 {"piece": "lamp_rack", "state": "rack", "file": "rack", "frames": null, "ms": null, "flames": "rack_flames"}
 {"piece": "lamp_rack", "state": "six", "file": "six", "frames": null, "ms": null, "flames": "six_flames"}
@@ -717,6 +718,8 @@
 {"piece": "lamp_rack", "state": "stairs_1", "file": "stairs_1", "frames": null, "ms": null, "flames": "stairs_1_flames"}
 {"piece": "lamp_rack", "state": "stairs_2", "file": "stairs_2", "frames": null, "ms": null, "flames": "stairs_2_flames"}
 {"piece": "lamp_rack", "state": "stairs_3", "file": "stairs_3", "frames": null, "ms": null, "flames": "stairs_3_flames"}
+{"piece": "lamp_rack", "state": "wall_six", "file": "wall_six", "frames": null, "ms": null, "flames": "wall_six_flames"}
+{"piece": "lamp_rack", "state": "wall_six_low", "file": "wall_six_low", "frames": null, "ms": null, "flames": "wall_six_low_flames"}
 {"piece": "larder_doors", "state": "corded_lit", "file": "corded_lit", "frames": null, "ms": null, "flames": "corded_lit_flames"}
 {"piece": "lawrence", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "lawrence", "state": "bending", "file": "bending_right", "frames": null, "ms": null}

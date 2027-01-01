@@ -166,7 +166,7 @@ stacks_half = ["_grey | each 6,9 0,18 12,18 24,18", "_stake | each 42,14 41,20",
 stacks_low = ["_grey | each 0,18 12,18", "_stake | at 41 20", "rect 1 1 ink | fade 0.004 | each 0,0 65,28"]
 
 [bare_line]
-line = "1 | turn | sub 3 0 40 16 | ramp earth | row 4 40"
+line = ["rect 152 6 earth1 | at 4 5", "oval 20 9 earth1 | each 0,4 30,2 62,5 94,2 124,4 140,3", "oval 14 6 earth0 | each 18,6 70,4 112,7", "oval 12 5 ash | fade 0.7 | each 8,0 44,11 84,0 118,11 146,0", "rect 3 1 ash1 | each 3,3 22,2 37,12 55,3 68,12 84,3 99,12 117,2 131,12 149,3", "rect 2 1 ash2 | each 12,12 31,3 47,12 63,13 77,3 95,12 109,2 125,13 143,13 155,5", "rect 2 1 clay | each 17,8 44,7 73,8 101,9 139,7", "rect 1 1 ink | fade 0.004 | each 0,0 159,15"]
 
 [clay_heap]
 _clods = "broken_shell._heap | ramp mud | mul 1.25 1.2 1.12"
