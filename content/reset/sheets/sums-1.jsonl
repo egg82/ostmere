@@ -538,8 +538,8 @@
 {"stretch": "iii-5", "from": "nights_left with one cart fewer", "source": "max(0, nights_left - 1)", "as": "words"}
 {"stretch": "iii-5", "from": "people on the ridge", "source": "game:people_ridge"}
 {"stretch": "iii-5", "from": "r_ash_next", "source": "rate:iii-5/r_ash_next"}
-{"stretch": "iii-5", "from": "r_cart_drivers", "source": "abs(rate:iii-5/r_cart_drivers)"}
-{"stretch": "iii-5", "from": "r_cart_drivers_two", "source": "abs(rate:iii-5/r_cart_drivers_two)"}
+{"stretch": "iii-5", "from": "r_cart_drivers", "source": "rate:iii-5/r_cart_drivers"}
+{"stretch": "iii-5", "from": "r_cart_drivers_two", "source": "rate:iii-5/r_cart_drivers_two"}
 {"stretch": "iii-5", "from": "r_cart_one", "source": "rate:iii-5/r_cart_one"}
 {"stretch": "iii-5", "from": "r_cart_one or r_cart_peat, over what the post burns a night", "source": [{"when": "season=clear & fuel_way=peat", "source": "rate:iii-5/r_cart_peat / -rate:iii-5/r_post_burn_clear"}, {"when": "season=clear", "source": "rate:iii-5/r_cart_one / -rate:iii-5/r_post_burn_clear"}, {"when": "fuel_way=peat", "source": "rate:iii-5/r_cart_peat / -rate:iii-5/r_post_burn"}, {"when": "always", "source": "rate:iii-5/r_cart_one / -rate:iii-5/r_post_burn"}], "as": "noun:night"}
 {"stretch": "iii-5", "from": "r_cart_one over burn_charcoal's makes, in hours", "source": "round(rate:iii-5/r_cart_one / makes:burn_charcoal.charcoal)", "as": "words"}

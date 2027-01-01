@@ -54,8 +54,8 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.NEED: {"hand_hours": 3, "days": 5, "people": 10, "percent": 2},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 14, "visit": 9}},
-    "E5": {On.CAP: {"people": 5, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
-           On.STORE: {"counted": 13}, On.HOURS: {"to have": 7, "people": 14}},
+    "E5": {On.CAP: {"people": 4, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
+           On.STORE: {"counted": 13}, On.HOURS: {"to have": 7, "people": 12}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent": 2}},
     "E10": {On.CAP: {"season": 11, "week": 2}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 4},
@@ -72,7 +72,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.NEED: {"measures": 3, "lamp_nights": 2, "housings": 1, "elsewhere": 12},
            On.STORE: {"elsewhere": 2}, On.HOURS: {"visit": 1}},
     "S4": {On.CAP: {"nights": 3, "half_nights": 5, "steps": 1, "runs": 1},
-           On.STORE: {"packs": 1}, On.YIELD: {"loads": 2, "runs": 1}},
+           On.STORE: {"packs": 1}, On.YIELD: {"loads": 2}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
     # Ruling 1093: what `unread` finds, of the later acts.
     "1093": {On.TIME: {"state": 26, "person": 24, "crew": 4}, On.MARK: {"mark": 10}, On.LESSER_NEED: {"lesser_need": 16},
