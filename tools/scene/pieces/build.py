@@ -79,13 +79,17 @@ def people() -> dict[str, Any]:
     return tomllib.loads((HERE / "people.toml").read_text())
 
 
+def on_a_person(row: Row) -> bool:
+    return row["kind"] == "person" or row["id"] == LENS
+
+
 def shown_as(row: Row, img: Image.Image) -> Image.Image:
     """At the scene's scale. An effect keeps its whole canvas, so that a loop's frames stay in register."""
     if row.get("from") == "today":
         return img
     if row["kind"] == "effect":
         return kit.up(img)
-    return figures.finish(img, lined=row["id"] != "player") if (row["kind"] == "person" or row["id"] == LENS) and img.size == (figures.SIDE, figures.SIDE) else kit.up(trim(img))
+    return figures.finish(img, lined=row["id"] != "player") if on_a_person(row) and img.size == (figures.SIDE, figures.SIDE) else kit.up(trim(img))
 
 
 def parts(row: Row) -> list[Row]:
@@ -127,7 +131,7 @@ def make(row: Row, book: Mapping[str, Recipe], packs: Path, done: Mapping[str, S
     cuts = [cut(p, packs) for p in parts(row)]
     draw = forms.FORMS.get(row["id"])
     made = states(book.get(row["id"], {}), cuts, done, draw(cuts) if draw else None)
-    if "_sheet" not in made:
+    if "_sheet" not in made or not on_a_person(row):
         return made
     table = people()
     return made | figures.poses(made, table["people"].get(row["id"], {}), table["wear"])
