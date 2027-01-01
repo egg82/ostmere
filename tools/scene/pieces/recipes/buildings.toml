@@ -200,9 +200,10 @@ wide_8 = ["_cut_wide", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 
 camp_fire = "opened_fire._from_above | trim | size 22 20 | lit"
 stepped = ["fresh", "_step | at 28 54"]
 stepped_frost = ["fresh_frost", "_step | at 28 54"]
-_doorway = "rect 14 18 ember1 | hearth fire | lit"
-stepped_lit = ["stepped", "_doorway | at 32 36"]
-stepped_frost_lit = ["stepped_frost", "_doorway | at 32 36"]
+# A room with a small fire somewhere inside, not the fire: dim, and a little warmer towards the floor.
+_doorway = ["rect 14 7 broth0 | lit", "rect 14 7 tan2 | lit | at 0 7", "rect 14 4 broth1 | lit | at 0 14"]
+stepped_lit = ["stepped", "_doorway | at 33 36"]
+stepped_frost_lit = ["stepped_frost", "_doorway | at 33 36"]
 
 [reeds_and_frame]
 _wall = ["small_huts._wide | at 7 27"]
