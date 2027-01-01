@@ -1396,7 +1396,7 @@
 {"id": "effect/ii-3/walk_6/pays/0", "is": "yield charwood add once", "when": "b45d3b343492"}
 {"id": "effect/ii-4/drag_fetch/pays/0", "is": "yield meals add once", "when": "b45d3b343492"}
 {"id": "effect/ii-4/first_cart/pays/0", "is": "yield meals add once", "when": "b45d3b343492"}
-{"id": "effect/ii-4/first_cart_me/pays/0", "is": "yield meals add once", "when": "f9df6a8fcc8e"}
+{"id": "effect/ii-4/first_cart_me/pays/0", "is": "yield meals add once", "when": "b45d3b343492"}
 {"id": "effect/ii-4/r_boil_fuel"}
 {"id": "effect/ii-4/r_boil_share"}
 {"id": "effect/ii-4/r_cart_holds"}
