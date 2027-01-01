@@ -138,6 +138,7 @@ def _doing(save: Save, catalogue: Catalogue, facts: Facts, then: Facts, cards: S
     template = next((str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:doing")), "")
     jobs = [job for c in cards for job in _held(catalogue, facts, f"card:{c}", held)]
     jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:idle")]   # on no card
+    jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:off_short")]   # or on a day off (SC72)
     jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:at_work")]   # on nothing that may be named
     jobs += [str(s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words" and s.id.startswith("claim:")]   # a claim's own word (702)
     jobs += [c.words for c in save.economy.claims if c.words]   # or the button of the answer that made it

@@ -221,8 +221,6 @@ class Day(Wire):
     rules: list[Rule]
     rules_over: list[RuleOver] = []
     """Those of `rules` that can never run again, each with what is gone. They keep their places, and are neither `passed` nor `holding`."""
-    jobs_over: list[int] = []
-    """Of `rules_over`, those whose job is gone, for a page that was open before the field was there. It goes with the release after 1163's."""
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
     rule_on: int | None

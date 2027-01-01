@@ -6,7 +6,7 @@ from itertools import product
 from ...engine.core.ids import StoreId
 from ..cards import ByCrew, ByParty, Card
 from ..catalogue import Catalogue
-from ..conditions import Atom, Condition, Fact, Name, Not, Value
+from ..conditions import ALWAYS, Atom, Condition, Fact, Name, Not, Value
 from ..effects import CardTarget, CrewTarget, PersonTarget, PlaceTarget, StateTarget, StoreTarget
 from ..evaluate import first, holds
 from ..ids import KNOWN_OF, OPENING, PLAYER, ROW_OF, StateId
@@ -120,7 +120,7 @@ def ruled(made: Catalogue) -> Iterator[str]:
 
 def stood(made: Catalogue) -> Iterator[str]:
     """`seats` names a row of its picture, and every backdrop but the town has one (ruling 565). A beat's list of them is
-    two rows, each with room for half of its `who` (ruling 614). `heard` is of the `who`."""
+    two rows, each with room for half of its `who` (ruling 614). `heard` and `leaves_out` are of the `who`."""
     pictures = {s.id: s.fields.get("seats") for s in made.screens if s.kind == "pictures"}
     things = {s.id for s in made.screens if s.kind == "scene"}
     posed = {str(s.fields["pose"]) for s in made.screens if s.kind == "poses"}
@@ -132,6 +132,9 @@ def stood(made: Catalogue) -> Iterator[str]:
         for person in beat.heard:
             if person not in beat.who:
                 yield f"{beat.id}: heard {person}, who is not in its who"
+        for person, when in beat.leaves_out:
+            if person not in beat.who or when == ALWAYS:
+                yield f"{beat.id}: leaves out {person}, who is not in its who, or never there"
         for who, (spot, pose) in beat.stands.items():
             known = posed if who in beat.who else {"day", "night"} if who in things else None
             if known is None or (beat.backdrop, spot) not in rows or pose not in (None, *known):

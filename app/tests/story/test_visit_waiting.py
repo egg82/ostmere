@@ -72,6 +72,14 @@ def test_en12_and_en22_a_hushed_scene_doesnt_keep_its_cards_result() -> None:
     assert (names(second), second.results) == (["end"], ())
 
 
+@pytest.mark.parametrize(("stayed", "speaks", "plays"), [(True, False, True), (False, False, False), (True, True, False)])
+def test_1209_a_scene_waits_for_nobody_it_leaves_out_unless_they_speak(stayed: bool, speaks: bool, plays: bool) -> None:
+    gone = Atom(Fact.STATE, "stayed")
+    told = beat("a", waits_for=(BOB,), leaves_out=((BOB, gone),))
+    book = catalogue((told,), (line("a.1", "a", who="bob" if speaks else "telling"),), (card("hut"),), (state("stayed"),))
+    assert names(look(with_states(new(book), stayed=stayed), book, 1, out(bob="hut"))) == (["a"] if plays else [])
+
+
 def test_en18_versions_are_picked_before_the_first_line_sets_anything() -> None:
     lines = (line("a.1", "a", sets=sets(x=True)), line("a.2x", "a", 2, flag("x")), line("a.2", "a", 2),
              line("b.x", "b", 1, flag("x")), line("b.1", "b"))

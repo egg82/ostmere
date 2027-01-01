@@ -201,6 +201,8 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
         yield from (f"beat {beat['id']}: {w}" for w in names.unset(beat["sets"]))
         yield from (f"beat {beat['id']}: {w}" for w in names.wrong(beat.get("bill_from", "always")))
         yield from (f"beat {beat['id']} waits for {p}, who isn't in that scene" for p in beat.get("waits_for", []) if p not in beat["who"])
+        yield from (f"beat {beat['id']} leaves out {x['person']}, who isn't in that scene" for x in beat.get("leaves_out", []) if x["person"] not in beat["who"])
+        yield from (f"beat {beat['id']}: {w}" for x in beat.get("leaves_out", []) for w in names.wrong(x["when"]))
         for undone in beat.get("reopens", []):
             yield from (f"beat {beat['id']}: {w}" for w in names.wrong(undone["when"]))
             if undone["card"] not in names.by["stage"]:

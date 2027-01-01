@@ -1,14 +1,15 @@
 """SC81: a job with stages that anyone may do, or that takes something from the stores, starts only when the player starts it, by its tile or
-by a share of it in a mix, and one start is for all its stages. Over the real catalogue, with full stores."""
+by a share of it in a mix, and one start is for all its stages. An answer never sends the player out either. Over the real catalogue, with full stores."""
 from dataclasses import replace
 from functools import reduce
 
 import pytest
 
-from ashfall_app.design.cards import ByCrew
+from ashfall_app.design.cards import ByCrew, ByParty
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS
+from ashfall_app.design.conditions import ALWAYS, Fact, atoms_of
 from ashfall_app.design.ids import OPENING, PLAYER, BeatId, CrewId, PersonId, StateId, StretchId
+from ashfall_app.economy.cardlife.parties import party_now
 from ashfall_app.economy.cards import Wait, send, state_of, waits
 from ashfall_app.economy.hands.people import Folk
 from ashfall_app.economy.state import CardShare, CardState
@@ -211,3 +212,11 @@ def test_a_load_under_way_from_an_older_save_is_finished_and_the_next_waits(bloo
     state = state_of(save.economy, BLOOM)
     assert (state.stage, state.work, state.tapped) == (1, None, False)
     assert waits(town_of(save, made), made.cards[BLOOM]) == (Wait.TAP,)
+
+
+def test_an_answer_never_sends_the_player_out(town: Save, made: Catalogue) -> None:
+    opened = [c for c in made.cards.values() if isinstance(c.doer, ByParty) and PLAYER in c.doer.if_empty and not c.at_share
+              and any(a.fact is Fact.STATE and a.name in made.questions for a in atoms_of(c.when))]
+    assert {"walk_2", "walk_5"} <= {c.id for c in opened}
+    there = town_of(town, made)
+    assert [c.id for c in opened if not party_now(there, c).unsent] == []
