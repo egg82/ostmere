@@ -15,7 +15,7 @@ none of them met. Before that, a few players who always look in after the same g
 |---|---|---|
 | `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits`, `drops_waiting`, `second_day` |
 | `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `waits`, `waits_word`; `odd`, `nightly`, `on_board`, `mark_of`, `ash`; `read_later` (stretch ids) |
-| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `light_only`, `clears`, `bill_from`, `heard` |
+| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `light_only`, `clears`, `bill_from`, `heard`, `leaves_out` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `lands`, `again`, `takes_over`, `heat`, `crosses`, `street`, `hours_out`, `source` |
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck`, `after_scene`, `mark` |
@@ -134,6 +134,11 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   says: by a person of its `who`, `{"spot", "pose"}`, and by a scene record's id (`the_dog`), `{"spot", "side"}`: it is drawn
   as its `day` or `night` drawing. Without `pose` or `side` they keep their own.
 - `heard` is a list of people in the beat's `who` whom the scene only hears, from somewhere else. They may speak in it and aren't drawn for it, and it counts as meeting only those who do speak.
+- `leaves_out` is a list of `{"person", "when"}`, as on a card: somebody of the beat's `who` who isn't there while the `when` holds, such as whoever wasn't sent.
+  They aren't drawn in its picture, `waits_for` doesn't wait for them, nor does the scene wait for the player. Whoever speaks in the version that plays is there
+  all the same. It counts as meeting those it can leave out only if they speak. Its `when` reads only what stays as it is once the scene has been picked,
+  since the picture is drawn again each time the scene is opened. `sent:` of a card with an `again` is gone by then: such a card's `marks` keep who went,
+  each with `!seen:<the scene>`.
 - Somebody who never gives a name has a `name` in `people.jsonl`, which is what the screen calls them.
 - `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
 
