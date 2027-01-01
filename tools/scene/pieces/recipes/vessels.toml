@@ -74,6 +74,11 @@ kettle_hung = ["rect 36 2 wooddark | at 0 8", "rect 2 34 wooddark | each 0,8 34,
 kettle_hung_steam = ["thin_smoke.leaning | mul 1.6 1.6 1.6 | size 20 30 | at 8 -6", "kettle_hung"]
 late = ["big_pot", "rect 6 3 ember1 | at 26 21", "rect 2 2 flame | at 28 20"]
 late_lidded = ["late", "oval 22 7 iron1 | at 2 3", "oval 18 4 iron2 | at 4 3", "rect 4 3 iron0 | at 11 1"]
+_full = ["big_pot", "oval 16 6 water | at 5 4", "rect 5 1 frost1 | each 8,5 13,7"]
+_steam = "thin_smoke.leaning | mul 1.6 1.6 1.6 | size 22 32"
+pot_water = "_full"
+pot_steam = ["_steam | at 4 0", "_full | at 0 24"]
+pot_on_fire = ["_steam | at 8 0", "fire_and_blankets._wood | size 34 12 | at 0 38", "_full | at 4 24"]
 
 [cellar_stores]
 _sack = "1 | ramp sacking"
@@ -200,6 +205,8 @@ roll_shut = ["_table | at 0 14", "sealed_book.shut | at 6 10", "lamp | mul 0.5 0
 
 [lidded_tub]
 tub = ["1 | sub 0 12 16 16 | swap light wood", "oval 16 9 wood0 | at 0 -4", "oval 14 6 wood1 | at 1 -3", "oval 12 4 wood2 | at 2 -3", "rect 4 2 wood0 | at 6 -3"]
+crock = ["2", "oval 15 7 outline | at 0 0", "oval 13 5 clay2 | at 1 1", "rect 7 1 clay3 | at 4 1", "rect 3 2 clay1 | at 6 0"]
+crocks_4 = "crock | each 0,0 16,0 4,10 20,10"
 
 [string_and_crock]
 _peg = "1 | trim | size 4 14"
