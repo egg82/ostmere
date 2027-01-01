@@ -69,12 +69,12 @@ FILM: Facts = {(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "first_shift"): True, (
 def test_between_the_hold_and_the_news_one_night_burns(made: Catalogue) -> None:
     start = new(made, charcoal=900)
     out = days(made, start, *[HELD] * 10)
-    assert fuel([start, *out]) == [672] + [512] * 10 and there(out[-1], "charcoal") == 900
+    assert fuel([start, *out]) == [672] + [608] * 10 and there(out[-1], "charcoal") == 900
     assert said(made, out[-1], NEWS) == (3, False)
 
 
-@pytest.mark.parametrize(("way", "left"), [("one", [448, 384, 320, 256]), ("two", [544, 576, 608, 640]),
-                                           ("peat", [410, 308, 206, 104]), ("none", [352, 192, 32, 32])])
+@pytest.mark.parametrize(("way", "left"), [("one", [544, 480, 416, 352]), ("two", [640, 672, 704, 736]),
+                                           ("peat", [506, 404, 302, 200]), ("none", [448, 288, 128, 128])])
 def test_each_order_feeds_the_post_the_day_after(made: Catalogue, way: str, left: list[int]) -> None:
     """The last night without carts would be short, and waits."""
     facts = {**NEWS, **state(fuel_way=way)}
@@ -109,10 +109,9 @@ def test_the_towns_peat_goes_with_the_cart_and_not_by_the_hour(made: Catalogue) 
     assert there(run(gone, made, known, gone.time + DAY // 2, 1).economy, "peat") == 804
 
 
-@pytest.mark.parametrize(("way", "has", "dry"), [("one", {"charcoal": 900}, False), ("one", {"charcoal": 100}, True),
+@pytest.mark.parametrize(("way", "has", "dry"), [("one", {"charcoal": 900}, False), ("one", {"charcoal": 31}, True),
                                                  ("peat", {"peat": 900}, False),
-                                                 ("peat", {"peat": 96}, True), ("two", {"charcoal": 192}, False),
-                                                 ("one", {"charcoal": 200}, False)])  # Dry, if a load were taken off twice (667).
+                                                 ("peat", {"peat": 52}, True), ("two", {"charcoal": 192}, False)])
 def test_no_cart_is_looked_for_that_the_town_cant_fill(made: Catalogue, way: str, has: Mapping[str, int], dry: bool) -> None:
     facts = {**NEWS, **state(fuel_way=way)}
     held = days(made, new(made, **has), HELD)[-1]
@@ -123,15 +122,15 @@ def test_a_cart_on_the_road_gets_there_though_the_order_is_stopped(made: Catalog
     held = days(made, new(made, charcoal=96), HELD)[-1]
     left = apply(held, made, facts_of(made, NEWS), (Firing(),)).economy
     stopped = {**NEWS, **state(fuel_way="none")}
-    assert fuel(days(made, left, *[stopped] * 3)) == [448, 288, 128] and said(made, left, stopped) == (3, True)
+    assert fuel(days(made, left, *[stopped] * 3)) == [544, 384, 224] and said(made, left, stopped) == (3, False)
 
 
 def test_a_cart_that_was_taken_never_comes(made: Catalogue) -> None:
     held = days(made, new(made, charcoal=900), HELD)[-1]
     one = day(made, held, NEWS, robbed=True)
     two = day(made, one, NEWS, robbed=True)
-    assert fuel([one, two]) == [352, 192] and there(two, "charcoal") == 708
-    assert [said(made, e, NEWS) for e in (one, two)] == [(2, False), (1, True)]
+    assert fuel([one, two]) == [448, 288] and there(two, "charcoal") == 708
+    assert [said(made, e, NEWS) for e in (one, two)] == [(2, False), (1, False)]
 
 
 @pytest.mark.parametrize(("season", "more", "takes"), [("still", {}, 64), ("clear", LESSER, 64),
@@ -139,20 +138,20 @@ def test_a_cart_that_was_taken_never_comes(made: Catalogue) -> None:
 def test_what_a_night_takes(made: Catalogue, season: str, more: Facts, takes: int) -> None:
     facts = {**NEWS, **state(season=season, fuel_way="none"), **more}
     out = days(made, new(made), {**HELD, **facts, (Fact.SEEN, "news"): False}, facts)
-    assert fuel(out) == [672 - takes, 672 - 2 * takes]
+    assert fuel(out) == [768 - takes, 768 - 2 * takes]
 
 
 @pytest.mark.parametrize("more", [{(Fact.OPEN, "o_far"): True}, state(o_far="ash", anchor_at="forge")])
 def test_no_night_burns_while_the_far_stone_is_asked_about(made: Catalogue, more: Facts) -> None:
     facts = {**NEWS, **state(fuel_way="none")}
     held = days(made, new(made), HELD)[-1]
-    assert fuel(days(made, held, {**facts, **more}, facts)) == [512, 352]
+    assert fuel(days(made, held, {**facts, **more}, facts)) == [608, 448]
 
 
 def test_the_night_that_fails_waits_for_its_scene(made: Catalogue) -> None:
     facts = {**NEWS, **state(fuel_way="none")}
     out = days(made, new(made, charcoal=900), HELD, *[facts] * 6)
-    assert fuel(out)[-3:] == [32, 32, 32] and said(made, out[-1], facts) == (0, True)
+    assert fuel(out)[-3:] == [128, 128, 128] and said(made, out[-1], facts) == (0, True)
     last = {**facts, (Fact.SEEN, "last_night"): True}
     gone = day(made, out[-1], last)
     assert there(gone, "post_fuel") == 0 and there(gone, "charcoal") == 900 and said(made, gone, last) == (0, True)
@@ -163,7 +162,7 @@ def test_the_night_that_fails_waits_for_its_scene(made: Catalogue) -> None:
 def test_after_the_carts_the_town_feeds_the_fire(made: Catalogue, after: Facts) -> None:
     held = days(made, new(made, charcoal=300), HELD)[-1]
     out = days(made, held, *[after] * 6)
-    assert fuel(out) == [352, 192, 32, 0, 0, 0] and [there(e, "charcoal") for e in out] == [300, 300, 300, 172, 12, 0]
+    assert fuel(out) == [448, 288, 128, 0, 0, 0] and [there(e, "charcoal") for e in out] == [300, 300, 300, 268, 108, 0]
     assert not out[-1].loads and said(made, out[-1], after)[1] is False
 
 
@@ -173,14 +172,14 @@ def test_a_trip_of_the_players_brings_a_load(made: Catalogue) -> None:
         facts = {**NEWS, **state(fuel_way=way, fuel_trips=1)}
         card = made.cards[CardId("carry_fuel")]
         cards = {card.id: replace(CardState(), owed=True)}
-        assert there(apply(replace(held, cards=cards), made, facts_of(made, facts), (Firing(),)).economy, "post_fuel") == 512 + gives
+        assert there(apply(replace(held, cards=cards), made, facts_of(made, facts), (Firing(),)).economy, "post_fuel") == 608 + gives
 
 
 def test_a_save_from_before_the_store_starts_where_the_story_is(made: Catalogue) -> None:
     old = replace(holding(charcoal=900), dusk=HALF)
     at: Mapping[str, Facts] = {"before": {}, "held": HELD, "news": NEWS}
     begun = {name: apply(stocked(old, made), made, facts_of(made, facts), (Firing(),)).economy for name, facts in at.items()}
-    assert {name: int(there(e, "post_fuel")) for name, e in begun.items()} == {"before": 672, "held": 672, "news": 512}
+    assert {name: int(there(e, "post_fuel")) for name, e in begun.items()} == {"before": 672, "held": 768, "news": 608}
 
 
 def test_the_posts_meals_are_its_own(made: Catalogue) -> None:
@@ -226,11 +225,11 @@ def test_one_step_is_the_same_as_many_over_several_dawns(made: Catalogue) -> Non
             economy = dawn(economy, made, known, frozenset(), 1).economy
         ends.append(economy)
     assert ends[0] == ends[1]
-    assert fuel(ends) == [256, 256] and [there(e, "charcoal") for e in ends] == [516, 516]
+    assert fuel(ends) == [352, 352] and [there(e, "charcoal") for e in ends] == [516, 516]
 
 
 def test_what_is_eaten_there_is_said_by_the_rates_scope(made: Catalogue) -> None:
     second = replace(made.effects[EffectId("iii-5/r_post_clamp_cold")], id=EffectId("iii-5/another_clamp"))
     two = replace(made, effects={**made.effects, second.id: second})
     facts = {**NEWS, **state(fuel_way="none")}
-    assert fuel(days(two, new(two), HELD, facts)) == [544, 416]
+    assert fuel(days(two, new(two), HELD, facts)) == [640, 512]
