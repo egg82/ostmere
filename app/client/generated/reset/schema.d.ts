@@ -1247,6 +1247,8 @@ export interface components {
             brought: components["schemas"]["FeltOut"] | null;
             /** @description Under "Why" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said. */
             ends_at: components["schemas"]["At"] | null;
+            /** @description Under "Why" too, as a row of a price: the amount of a store that the need ends at (`need_units`). Null: it ends at none, or it isn't known. */
+            ends_holding: components["schemas"]["Price"] | null;
             /**
              * Helps
              * @description The cards of "What helps", in order: those of the need's `met_by` in `rule_needs` that can help now. Their tiles are in `cards`.

@@ -3524,6 +3524,17 @@
             ],
             "description": "Under \"Why\" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said."
           },
+          "ends_holding": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Price"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Under \"Why\" too, as a row of a price: the amount of a store that the need ends at (`need_units`). Null: it ends at none, or it isn't known."
+          },
           "helps": {
             "description": "The cards of \"What helps\", in order: those of the need's `met_by` in `rule_needs` that can help now. Their tiles are in `cards`.",
             "items": {
@@ -3560,6 +3571,7 @@
           "need_out",
           "brought",
           "ends_at",
+          "ends_holding",
           "helps",
           "waiting",
           "new_rule"
