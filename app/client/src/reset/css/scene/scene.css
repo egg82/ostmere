@@ -45,6 +45,7 @@
 .moved > li::before { flex: none; width: 1ch; text-align: center; font-weight: 500; }
 .moved > .in::before { content: "+"; }
 .moved > .out::before { content: "−"; }
+.strip > .lines > .said .moved > li { margin-top: 0; color: inherit; }   /* not a line of today's strip (css/head.css), which dims all but the last */
 
 .scene-bar { flex: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: .6rem 1rem calc(.75rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
 .scene-bar > .main-button { flex: 2 1 9rem; }

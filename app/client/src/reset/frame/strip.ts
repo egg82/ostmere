@@ -212,7 +212,7 @@ export class Strip {
     for (const h of this.from.values()) h.at = null;
   }
 
-  /** Above text size 1 a strip of one column is as tall as its newest line needs, so that it is never cut (SC77). */
+  /** Above text size 1, and for a line with amounts under it, a strip of one column is as tall as its newest line needs, so that it is never cut (SC77). */
   private grow(): void {
     this.node.style.height = "";
     this.node.classList.remove("tall");
@@ -220,7 +220,7 @@ export class Strip {
     const newest = this.lines.lastElementChild;
     if (!newest) return;
     this.sizes?.observe(newest);   // a change of the text's size reaches it, where the strip's own height is held
-    if (!(this.lines.clientHeight > 0) || wide() || !(Number(document.documentElement.style.getPropertyValue("--ts")) > 1)) return;
+    if (!(this.lines.clientHeight > 0) || wide() || !(Number(document.documentElement.style.getPropertyValue("--ts")) > 1 || newest.querySelector(".moved"))) return;
     const over = this.heightOf([this.from.get(newest)!.line], this.room!.wide) - this.room!.high;
     if (over <= 1) return;
     this.node.style.height = `${this.node.offsetHeight + over}px`;
