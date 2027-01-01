@@ -8,7 +8,7 @@ type Answer = Wire["Answer"];
 type Price = Wire["Price"];
 const ITEM = 3_600_000;
 const shown = payload<Wire["Shown"]>("questions");
-const price = (name: string, need: number, have: number): Price => ({ store: name, name, one: null, need_units: need * ITEM, have_units: have * ITEM, laid_units: 0 });
+const price = (name: string, need: number, have: number): Price => ({ store: name, name, one: null, need_units: need * ITEM, have_units: have * ITEM, laid_units: 0, gathering: null });
 const none = { cost: [], work_name: null, work_one: null, cost_work: 0, blocked: null, stands: false };
 const plain = (more: Partial<Answer>[], v = shown.view): Wire["View"] =>
   ({ ...v, questions: v.questions.map((q) => (q.question === "q1" ? { ...q, answers: more.map((a, i) => ({ ...q.answers[i]!, ...none, ...a })) } : q)) });
