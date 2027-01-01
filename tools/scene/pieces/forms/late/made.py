@@ -8,7 +8,7 @@ from collections.abc import Callable, Sequence
 from PIL import Image, ImageDraw
 
 from draw import kit
-from pieces.forms.drawn import painted
+from pieces.forms.drawn import glow, over, painted
 from pieces.ops import CLEAR, mul, remap, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States, drawing
@@ -83,7 +83,8 @@ def sick_fire_ring(_: Sequence[Image.Image]) -> States:
     out.alpha_composite(painted(18, 10, coal), (6, 7))
     for x, y in sorted(((15 + 12 * math.cos(a * math.pi / 6), 11 + 7 * math.sin(a * math.pi / 6)) for a in range(12)), key=lambda p: p[1]):
         out.alpha_composite(stone, (max(round(x - stone.width / 2), 0), max(min(round(y - stone.height / 2), 22 - stone.height), 0)))
-    return {"_ring": out}
+    soft = glow(30, 20, (hot[2], hot[1]), 90, 0)(0)
+    return {"_ring": out, "sick_fire_glow": over((soft, 14, 16), size=(58, 42))}
 
 
 def warm_bed(_: Sequence[Image.Image]) -> States:
@@ -101,12 +102,14 @@ def warm_bed(_: Sequence[Image.Image]) -> States:
 
 
 def lens_on_its_nail(_: Sequence[Image.Image]) -> States:
-    img = Image.new("RGBA", (9, 12), CLEAR)
+    """A short stake stood by the bed, and the lens hung on a nail in it."""
+    img = Image.new("RGBA", (12, 17), CLEAR)
     draw = ImageDraw.Draw(img)
-    draw.rectangle((4, 0, 4, 2), fill=(*INKS["stonedark"], 255))
-    draw.line((4, 2, 4, 5), fill=(*INKS["cord"], 255))
-    draw.ellipse((1, 4, 7, 10), fill=(*INKS["water"], 255), outline=(*RAMPS["brass"][3], 255))
-    draw.point((3, 6), fill=(*INKS["frost"], 255))
+    draw.rectangle((1, 1, 4, 16), fill=(*INKS["wood"], 255), outline=(*INKS["outline"], 255))
+    draw.rectangle((4, 3, 8, 3), fill=(*INKS["stonedark"], 255))
+    draw.line((8, 4, 8, 6), fill=(*INKS["cord"], 255))
+    draw.ellipse((5, 6, 11, 12), fill=(*INKS["water"], 255), outline=(*RAMPS["brass"][3], 255))
+    draw.point((7, 8), fill=(*INKS["frost"], 255))
     return {"on_nail": img}
 
 
