@@ -50,35 +50,33 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 """What the carts and the roads do."""
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
-    "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "entries": 1, "snares": 1, "pieces": 1},
+    "E3": {On.CAP: {"cards_retired": 1, "entries": 1, "snares": 1},
            On.NEED: {"hand_hours": 3, "days": 5, "people": 10, "percent": 2},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
-           On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 20, "visit": 9}},
-    "E4": {On.STORE: {"every": 3}},
-    "E5": {On.CAP: {"people": 9, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
-           On.STORE: {"counted": 13}, On.HOURS: {"to have": 9, "people": 22}},
+           On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 14, "visit": 9}},
+    "E5": {On.CAP: {"people": 5, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
+           On.STORE: {"counted": 13}, On.HOURS: {"to have": 7, "people": 14}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent": 2}},
-    "E10": {On.CAP: {"season": 11, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 4},
-            On.STORE: {"loads": 2, "fires season": 3}, On.YIELD: {"fraction": 1},
+    "E10": {On.CAP: {"season": 11, "week": 2}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 4},
+            On.STORE: {"loads": 2, "fires season": 1}, On.YIELD: {"fraction": 1},
             On.HOURS: {"season": 54}},
-    "S1": {On.CAP: {"carts": 4, "loads": 3, "fraction_of_load": 1, "percent": 2, "sacks": 1, "legs_guarded": 1,
+    "S1": {On.CAP: {"carts": 3, "loads": 3, "fraction_of_load": 1, "percent": 1, "legs_guarded": 1,
                     "teams": 1},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
-           On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3}},
+           On.STORE: {"fires each cart": 1, "fires once load": 1, "fires visit": 3}},
     # What the beds bear (EN115).
-    "S2": {On.YIELD: {"times": 1, "fraction": 3}},
-    "S3": {On.CAP: {"lamps": 1, "elsewhere": 4, "lamp_can": 1}, On.ODDS: {"fraction": 2},
+    "S2": {On.YIELD: {"fraction": 3}},
+    "S3": {On.CAP: {"lamps": 1, "elsewhere": 3, "lamp_can": 1}, On.ODDS: {"fraction": 2},
            On.NEED: {"measures": 3, "lamp_nights": 2, "housings": 1, "elsewhere": 12},
            On.STORE: {"elsewhere": 2}, On.HOURS: {"visit": 1}},
-    "S4": {On.CAP: {"nights": 3, "half_nights": 5, "steps": 1, "runs": 2},
+    "S4": {On.CAP: {"nights": 3, "half_nights": 5, "steps": 1, "runs": 1},
            On.STORE: {"packs": 1}, On.YIELD: {"loads": 2, "runs": 1}},
-    "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
     # Ruling 1093: what `unread` finds, of the later acts.
-    "1093": {On.TIME: {"state": 30, "person": 24, "crew": 4}, On.MARK: {"mark": 10}, On.LESSER_NEED: {"lesser_need": 16},
-             On.SHARE: {"times": 3}, On.SPLIT: {"each": 2}},
+    "1093": {On.TIME: {"state": 26, "person": 24, "crew": 4}, On.MARK: {"mark": 10}, On.LESSER_NEED: {"lesser_need": 16},
+             On.SHARE: {"times": 3}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
 Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""
