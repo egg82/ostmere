@@ -28,6 +28,8 @@ REMINDERS
   PUT /api/reminders -> Reminder {after_hours: int | null, send_from_hour, send_until_hour, story, trip, project, hands_free,
     needs}: the browser's row, made or changed; it becomes this account's whichever account held it, and counts as a
     visit. after_hours null: the absence reminder is off.
+  An account keeps at most as many browsers with reminders on as it keeps sessions (20): past that, a PUT or a join drops
+  those visited longest ago, never the one being put.
   DELETE /api/reminders, ReminderOff {endpoint} -> 204, whether or not it was on; another account's row is untouched.
   POST /api/saves/{id}/open and /advance mark the account's browsers visited (at most once per ten minutes); a
   reminder is due from the latest visit. So do POST /api/town, /api/town/open and an /api/town/act that is done, in the new game.

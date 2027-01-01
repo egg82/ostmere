@@ -12,6 +12,7 @@ from sqlalchemy import CTE, Engine
 from .. import logs
 from ..clock import Clock
 from ..db import accounts as rows
+from ..db import codes as code_rows
 from ..db import reminders as reminder_rows
 from ..db import unit, writer_jobs
 from ..db.accounts import SessionRecord
@@ -138,11 +139,14 @@ class PgAccounts:
                   for d in found]
         return sorted(listed, key=lambda d: not d.this_device)   # stable: this browser first
 
-    def remove_device(self, account_id: int, session_id: int) -> bool:
+    def remove_device(self, account_id: int, session_id: int, asking_id: int) -> bool:
+        codes = 0
         with unit.begin(self._engine) as conn:
             removed = rows.delete_session(conn, account_id, session_id)
+            if removed and session_id != asking_id:
+                codes = code_rows.delete_codes_of(conn, account_id)
         if removed:
-            logs.info(_log, "device.removed", account=account_id, session=session_id)
+            logs.info(_log, "device.removed", account=account_id, session=session_id, codes=codes)
         return removed
 
     def keep_reminder(self, account_id: int, sub: Subscription,
@@ -150,12 +154,13 @@ class PgAccounts:
         now = self._clock()
         with unit.begin(self._engine) as conn:
             if choice is None:
-                kept = reminder_rows.refresh_device(conn, now, account_id, sub.endpoint, (sub.p256dh, sub.auth), sub.tz)
+                kept = reminder_rows.refresh_device(conn, now, account_id, sub.endpoint, (sub.p256dh, sub.auth), sub.tz,
+                                                   sessions.PER_ACCOUNT)
             else:
                 kept = reminder_rows.keep_device(conn, now, reminder_rows.NewDevice(
                     account_id, sub.endpoint, sub.p256dh, sub.auth, choice.after_hours, sub.tz,
                     choice.send_from_hour, choice.send_until_hour, choice.hands_free, choice.story,
-                    choice.trip, choice.project, choice.needs))
+                    choice.trip, choice.project, choice.needs), sessions.PER_ACCOUNT)
         logs.info(_log, "reminder.kept", account=account_id, picked=choice is not None, on=kept is not None,
                   after_hours=None if kept is None else kept.after_hours,
                   hands_free=None if kept is None else kept.hands_free,

@@ -85,22 +85,26 @@ def test_removing_a_device_signs_that_browser_out(s: Site):
     a, b = two_browsers(s)
     there = next(d["device_id"] for d in listed(a) if not d["this_device"])
     assert not signed_out(b)
+    made = code_of(b.code())
     r = a.http.delete(f"/api/me/devices/{there}")
     assert r.status_code == 200 and r.headers["cache-control"] == "no-store", r.text
     assert [d["this_device"] for d in r.json()["devices"]] == [True]
     assert signed_out(b)
     assert not signed_out(a)   # the browser that removed it is still in
+    assert b.join(made).status_code == 404   # the code it made before does not let it back
 
 
 def test_removing_this_device_signs_it_out_and_ends_its_cookie(s: Site):
     a, b = two_browsers(s)
     mine = next(d["device_id"] for d in listed(a) if d["this_device"])
+    made = code_of(a.code())
     r = a.http.delete(f"/api/me/devices/{mine}")
     assert r.status_code == 200, r.text
     assert r.headers["set-cookie"].startswith('__Host-ashfall_session=""') and "Max-Age=0" in r.headers["set-cookie"]
     assert [d["this_device"] for d in r.json()["devices"]] == [False]
     assert signed_out(a)
     assert not signed_out(b)
+    assert a.join(made).status_code == 200   # its own code is the way back
 
 
 def test_a_session_of_another_account_cannot_be_removed(s: Site):

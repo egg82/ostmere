@@ -119,7 +119,7 @@
 {"id": "well_dug.6.v2", "in": "well_dug", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "well_dug.7", "in": "well_dug", "seq": 7, "who": "toby", "when": "always", "text": "What if I drop something down it?", "from": "new"}
 {"id": "well_dug.8", "in": "well_dug", "seq": 8, "who": "denis", "when": "always", "text": "Then you come and tell me what it was, and I'll go down and get it.", "from": "new"}
-{"id": "turn_still.1", "in": "turn_still", "seq": 1, "who": "telling", "when": "always", "text": "There's fog in the yard this morning, about as deep as a child is tall. The sun's a white patch behind it.", "from": "new"}
+{"id": "turn_still.1", "in": "turn_still", "seq": 1, "who": "telling", "when": "always", "text": "There's fog in the yard, about as deep as a child is tall. Nobody in it has any feet.", "from": "new"}
 {"id": "turn_still.2", "in": "turn_still", "seq": 2, "who": "telling", "when": "always", "text": "The Still has come, and it's a thin one. Every bed gives {q} less, and so does every working that's held.", "from": "new", "fills": {"q": {"from": "one less r_thin_beds", "example": "a quarter"}}}
 {"id": "turn_still.3", "in": "turn_still", "seq": 3, "who": "mary", "when": "mary_is=town & nets_way=nets", "text": "There'll be less in the bowls from tonight. I'll want all the fish that Ursula can bring in.", "from": "new"}
 {"id": "turn_still.3.v2", "in": "turn_still", "seq": 3, "who": "mary", "when": "mary_is=town & nets_way=traps & o_nets=traps", "text": "There'll be less in the bowls from tonight. I've got Ursula's eel oil for the lamps, at least, so nobody has to eat it in the dark.", "from": "new"}
@@ -127,7 +127,7 @@
 {"id": "turn_still.3.v4", "in": "turn_still", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "turn_still.4", "in": "turn_still", "seq": 4, "who": "edith", "when": "edith_is=town & herd_left!=none & !o_melt & seen:ridge_all", "text": "I'll ask you next Clear, then. You've got until then to practise saying yes.", "from": "path"}
 {"id": "turn_still.4.v2", "in": "turn_still", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "turn_still.5", "in": "turn_still", "seq": 5, "who": "catherine", "when": "always", "text": "Whose gums are bleeding this morning? Nobody's? Then who left this crust with blood on it?", "from": "new"}
+{"id": "turn_still.5", "in": "turn_still", "seq": 5, "who": "catherine", "when": "always", "text": "Whose gums are bleeding? Nobody's? Then who left this crust with blood on it?", "from": "new"}
 {"id": "turn_still.6", "in": "turn_still", "seq": 6, "who": "catherine", "when": "winifred_is=sick", "text": "Winifred stays next to the fire until this lifts. Bring me anybody who's coughing.", "from": "new"}
 {"id": "turn_still.6.v2", "in": "turn_still", "seq": 6, "who": "winifred", "when": "always", "text": "Has Kate gone out without her scarf? She has. I'll take it to her.", "from": "new"}
 {"id": "turn_still.7", "in": "turn_still", "seq": 7, "who": "catherine", "when": "winifred_is!=sick", "text": "You'll give it to somebody else to take. I don't want you out in this.", "from": "new"}

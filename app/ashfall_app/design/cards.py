@@ -7,9 +7,9 @@ from fractions import Fraction
 
 from ..engine.core.ids import CardId, OfferId, SkillId, StoreId
 from .conditions import Cases, Condition, Value
-from .effects import Effect, Target, Who
+from .effects import Effect, PersonTarget, Target, Who
 from .evaluate import first
-from .ids import BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
+from .ids import ON_THE_ROAD, PLAYER, PLAYER_IS, BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 from .parts.town_needs import Meets
 
 type Sets = Mapping[StateId, SetTo | AddTo]
@@ -202,6 +202,20 @@ class Card:
     def comes_again(self) -> bool:
         """What it brings is a load that comes again, and no once-only gift (847): it has `again`, or no last stage."""
         return self.again is not None or self.stages is None
+
+    @property
+    def keeps_player_out(self) -> bool:
+        """Again and again, the player can be out at a light because of it (`story/away.py`, `is_out`)."""
+        if not (self.comes_again or self.between is not None):
+            return False
+        if any(sets.get(PLAYER_IS) == SetTo(ON_THE_ROAD) for sets in (*(m.sets for m in self.marks), *(o.sets for o in self.outcomes))):
+            return True
+        doer, timed = self.doer, self.hours_out is not None or any(case.value for case in self.work_hh)
+        if not isinstance(doer, ByParty) or not timed or self.at_dawn or self.at_once or self.passes:
+            return False
+        along = (m.who.person for m in doer.along if isinstance(m.who, PersonTarget))
+        named = (v for s in self.settings for case in s.values for v in case.value)
+        return PLAYER in (*doer.come, *doer.if_empty, *along, *named)
 
 
 @dataclass(frozen=True)

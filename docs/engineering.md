@@ -9,8 +9,8 @@ design is in `decisions/`, indexed by `decisions.md`.
 Every change reaches `main` through a pull request (`gh pr create`), and branch protection requires the `ci-ok` job,
 which fails unless every job the run was meant to run passed. `.github/workflows/ci.yml` runs on every pull request,
 every push to `main` or `reset` (the branch the new game is built on) and a manual dispatch. Its `changes` job sorts the
-run: a pull request that changes only `docs/`, `android/`, top-level Markdown or `LICENSE` runs `docs` (the citation
-tests and the household-names guard), and anything else runs the code set: `tests` (ten shards, on a `postgres:18.6`
+run: a pull request that changes only `docs/`, `android/`, top-level Markdown or `LICENSE` runs `docs` (the gates
+that read docs, and the household-names guard), and anything else runs the code set: `tests` (ten shards, on a `postgres:18.6`
 container, production's version), `shards-cover`, `mutant-plants`, `playthrough-smoke` (the opening's representative
 routes), `engine-bench`, `return-times` (a readout), strict `pyright` and `client` (two halves), while `app-image` builds `app/Containerfile` beside them,
 with two more build contexts, `reset` (`content/reset`) and `pieces` (`tools/scene/pieces`), so a sheet that doesn't

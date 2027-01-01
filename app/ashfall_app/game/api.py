@@ -6,11 +6,12 @@ from dataclasses import dataclass, replace
 from ..design.catalogue import Catalogue
 from ..design.ids import PersonId
 from ..economy import steps as economy
+from ..economy.loads import brought
 from ..economy.state import Finished
 from ..economy.steps import Forecast, Stop
 from ..engine.core.ids import CardId, LineKey
 from ..story import steps as story
-from ..story.state import RaidTold, Said, Scene
+from ..story.state import RaidTold, Result, Said, Scene
 from ..story.steps import cards_seen
 from . import visits
 from .actions import Action, Refusal, SceneShown, Why
@@ -87,7 +88,7 @@ def advance(save: Save, catalogue: Catalogue, now: int, stop: Stop | None = None
     """Moves time and nothing else: work, dawns, turns, cards finishing and their marks. Never a visit, so nothing is said and
     what waits for the player still waits. advance to a then b is advance to b."""
     gone = go(replace(save, made_under=catalogue.digest), catalogue, now, Seam(), stop)
-    return Advanced(gone.save, gone.finished, gone.there)
+    return Advanced(_pruned(gone.save), gone.finished, gone.there)
 
 
 def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop | None = None) -> Visit:
@@ -142,8 +143,16 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
 
 def _ordered(save: Save, catalogue: Catalogue) -> Save:
     """With whoever a request finds met for the first time at the end of the order they were met in."""
+    save = _pruned(save)
     order = in_order(save.page, desk(save, catalogue, Seam()).met_before, catalogue)
     return save if order == save.page.met_order else replace(save, page=replace(save.page, met_order=order))
+
+
+def _pruned(save: Save) -> Save:
+    """Without what was kept of what a trip brought, once the save tells of that trip no more (economy/loads/brought.py)."""
+    told = (e.result.finish for e in save.page.last.ended if isinstance(e.result, Result))
+    economy = brought.pruned(save.economy, {(f.card, f.at) for f in (*save.story.owed, *told)})
+    return save if economy is save.economy else replace(save, economy=economy)
 
 
 def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits.LookedIn:

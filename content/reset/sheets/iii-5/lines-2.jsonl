@@ -10,7 +10,7 @@
 {"id": "burst.7.2", "in": "burst", "seq": 7, "who": "lucy", "when": "always", "text": "Let me see that arm. Put it in the bucket, and keep it there.", "from": "new"}
 {"id": "burst.8", "in": "burst", "seq": 8, "who": "telling", "when": "always", "text": "They go on passing buckets until it's dark. The fire's out by then. Half of the forge is lying in the yard.", "from": "new"}
 {"id": "burst.9", "in": "burst", "seq": 9, "who": "lewis", "when": "always", "text": "The anvil's all right.", "from": "new"}
-{"id": "burst_left.1", "in": "burst_left", "seq": 1, "who": "telling", "when": "always", "text": "It's first light. The crack has opened from one wall of the yard to the other, and there's fire coming up out of it. The forge leans over.", "from": "new"}
+{"id": "burst_left.1", "in": "burst_left", "seq": 1, "who": "telling", "when": "always", "text": "The crack has opened from one wall of the yard to the other, and there's fire coming up out of it. The forge leans over.", "from": "new"}
 {"id": "burst_left.2.0", "in": "burst_left", "seq": 2, "who": "telling", "when": "deep_down=lewis", "text": "Lewis was lighting the forge with one hand. Martin gets hold of his apron and pulls him clear, and the end of a burning beam comes down on Martin's arm.", "from": "new"}
 {"id": "burst_left.2", "in": "burst_left", "seq": 2, "who": "telling", "when": "lewis_at=anvil", "text": "Lewis was lighting the forge. Martin gets hold of his apron and pulls him clear, and the end of a burning beam comes down on Martin's arm.", "from": "new"}
 {"id": "burst_left.2.2", "in": "burst_left", "seq": 2, "who": "telling", "when": "always", "text": "Lewis has come up to sharpen the picks, and he's right under it. Martin gets hold of his apron and pulls him clear, and the end of a burning beam comes down on Martin's arm.", "from": "new"}
@@ -20,7 +20,7 @@
 {"id": "burst_left.6", "in": "burst_left", "seq": 6, "who": "martin", "when": "always", "text": "Leave the bellows. Do the roof first.", "from": "new"}
 {"id": "burst_left.7", "in": "burst_left", "seq": 7, "who": "sybil", "when": "caught=martin", "text": "It was your leg last time. Put that arm in here, and keep it there.", "from": "new"}
 {"id": "burst_left.7.2", "in": "burst_left", "seq": 7, "who": "sybil", "when": "always", "text": "Put that arm in here, and keep it there.", "from": "new"}
-{"id": "burst_left.8", "in": "burst_left", "seq": 8, "who": "telling", "when": "always", "text": "It's noon before the fire's out. Half of the forge is lying in the yard.", "from": "new"}
+{"id": "burst_left.8", "in": "burst_left", "seq": 8, "who": "telling", "when": "always", "text": "It's a long time before the fire's out. Half of the forge is lying in the yard.", "from": "new"}
 {"id": "burst_left.9", "in": "burst_left", "seq": 9, "who": "thompson", "when": "ash_ready & (page_supper | page_mark | page_bowl)", "text": "The seam could have been held with a page of your journal, or with the ash. It was not held. It burst at first light.", "from": "path"}
 {"id": "burst_left.9.2", "in": "burst_left", "seq": 9, "who": "thompson", "when": "page_supper | page_mark | page_bowl", "text": "The seam could have been held with a page of your journal. It was not held. It burst at first light.", "from": "path"}
 {"id": "burst_left.9.3", "in": "burst_left", "seq": 9, "who": "thompson", "when": "ash_ready", "text": "The seam could have been held with the ash. It was not held. It burst at first light.", "from": "new"}

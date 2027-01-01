@@ -15,7 +15,7 @@ from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ..cards import base, leaves_out, set_now, state_of
-from ..settling.by_facts import lives_at, people_in
+from ..settling.by_facts import LOST, lives_at, people_in
 from ..settling.once import once
 from ..skills.tops import paced
 from ..stages import TOWN, goes_again, only_read, price, sent_by_next
@@ -33,8 +33,6 @@ BOTH_WAYS: Mapping[Event, int] = {Event("game:crossing_one_way"): 2}
 """What happens so many times on one crossing, over the flats and back."""
 
 
-LOST = frozenset({"dead", "hollowed", "gone"})
-"""What a person's own state says of somebody who isn't coming back."""
 TO_THE_CAMP = (PersonId("isabella"), "pair_at", "camp", ("pair_changed", "pair_settled"))
 """Who lives elsewhere for good once a state says where and either flag holds. No sheet has a field for it (830)."""
 
