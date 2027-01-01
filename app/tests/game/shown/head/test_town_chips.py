@@ -6,10 +6,11 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.economy.needs.town import LEFT, NEED, RESTED, slower
-from ashfall_app.economy.state import CardState
+from ashfall_app.economy.state import CardState, QueuedRun
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
-from ashfall_app.game.api import advance, view
+from ashfall_app.game.actions import SetQueue
+from ashfall_app.game.api import Done, act, advance, view
 from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -54,3 +55,15 @@ def test_the_amount_that_hunger_shows_is_the_one_it_ends_at(made: Catalogue) -> 
     assert shown is not None and shown[1] > 0
     assert any(c.state == "hungry" for c in view(holding(hungry, shown[1] - 1), made).felt)
     assert not any(c.state == "hungry" for c in view(holding(hungry, shown[1]), made).felt)
+
+
+def test_next_and_the_tile_say_one_end_of_a_round_that_its_need_ends(made: Catalogue) -> None:
+    save, rest = fires(made), CardId("rest_town")
+    tallies = {**save.economy.tallies, f"{NEED}tired:0": 1, f"{LEFT}tired": RESTED * 399 // 400}
+    got = act(replace(save, economy=replace(save.economy, tallies=tallies)), made, save.economy.time, SetQueue((QueuedRun(rest),)), save.actions)
+    assert isinstance(got, Done), got
+    begun = advance(got.save, made, save.economy.time + 2).save
+    seen = view(begun, made)
+    ends = next(c.step_ends_at for c in seen.cards if c.card == rest)
+    assert ends is not None and seen.queue.rows[0].left_s == ends - seen.at < 60 < seen.queue.rows[0].work
+    assert [len(advance(begun, made, at).save.economy.orders.queue) for at in (ends - 1, ends)] == [1, 0]

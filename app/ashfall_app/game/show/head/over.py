@@ -1,13 +1,16 @@
 """When a need is over, and when the player's hands leave a job for that, for the need its rule waits on or for a full store, if every rate stays
 as it is (1008, SC75)."""
 from dataclasses import replace
+from fractions import Fraction
 
 from ....design.ids import PLAYER, StateId
 from ....design.cards import Card
 from ....design.opening.needs import Need
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ....economy.hands.days import waits_of
+from ....economy.hands.line_runs import full_at, running
 from ....economy.hands.mixes import rule_holds, runs
+from ....economy.hands.times import run_takes
 from ....economy.limits.cellar import cap_at
 from ....economy.limits.levels import to_come
 from ....economy.limits.rooms import has_room, room_turns
@@ -16,7 +19,7 @@ from ....economy.needs.pool import rested_at, worked_on
 from ....economy.needs.town import on as town_needs_on, turns
 from ....economy.settling.spans import reaches
 from ....economy.shares import NONE
-from ....economy.state import NeedIs, TapRule
+from ....economy.state import NeedIs, QueuedRun, TapRule
 from ....economy.stores import amount_in, cap, put
 from ....engine.core.ids import StoreId
 from ..desk import Desk
@@ -49,12 +52,30 @@ def hands_leave(d: Desk, card: Card) -> int | None:
     now = runs(town, PLAYER)
     if now.card != card.id:
         return None
-    ends = [_no_room(d, card)]
-    if card.standing and card.standing.meets:
-        ends.append(_state_over(d, StateId(card.standing.meets.need)))
+    ends = [_no_room(d, card), _met(d, card)]
     if now.by is not None:
         ends.append(_ruled_until(d, card, now.by))
     return soonest(*ends)
+
+
+def run_left(d: Desk, entry: QueuedRun) -> int | None:
+    """What is left of all the rounds of a run of Next, in seconds: of the one under way at its own pace, as its tile has it. The round in which
+    the need that the job meets is over ends with it (941). One that only has no room is not done then, and what is left of it stays. None while
+    the player can't work, or the run has the hands and stands still."""
+    town, takes, one = d.at.town, run_takes(d.at.town, entry), run_takes(d.at.town, replace(entry, times=1))
+    if takes is None or one is None or (now := running(town.economy)) is None or now[1] is not entry:
+        return takes
+    if (ends := full_at(town, d.at.table.each)) is None:
+        return None
+    done, met = ends + takes - one, _met(d, town.plan.catalogue.cards[entry.card])
+    if met is not None and met < done:
+        done -= ends - met if met <= ends else int((ends - met) % Fraction(takes - one, entry.times - 1))
+    return done - town.economy.time
+
+
+def _met(d: Desk, card: Card) -> int | None:
+    """When the need that the job meets is over."""
+    return _state_over(d, StateId(card.standing.meets.need)) if card.standing and card.standing.meets else None
 
 
 def _no_room(d: Desk, card: Card) -> int | None:
