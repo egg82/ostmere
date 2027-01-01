@@ -20,7 +20,7 @@ class Staged:
     seats: str | tuple[str, ...] | None = None
     """The beat's own `seats`; None: the picture's. A list: the two rows they all sit in (ruling 614)."""
     heard: tuple[PersonId, ...] = ()
-    """Those of `who` who aren't drawn."""
+    """Those who aren't drawn: whom the scene only hears, and whom it leaves out."""
     stands: Mapping[str, tuple[str, str | None]] = field(default_factory=dict[str, tuple[str, str | None]])
     """The beat's `stands`."""
 
