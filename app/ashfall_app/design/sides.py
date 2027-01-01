@@ -58,9 +58,11 @@ def point(value: object) -> tuple[int, int]:
     return across, down
 
 
-def seats_of(spot: Mapping[str, object]) -> tuple[tuple[int, int], ...]:
+def seats_of(spot: Mapping[str, object], side: str = "") -> tuple[tuple[int, int], ...]:
     """Where each person a spot `holds` has their feet, from `at` along its `row`. With `rows`, after `of` places the next row
-    starts `step` under the first."""
+    starts `step` under the first. By day, a spot's `day_seats` are the places."""
+    if side == "day" and "day_seats" in spot:
+        return tuple(point(p) for p in listed(spot["day_seats"]))
     rows, holds = parts(spot.get("rows")), int(str(spot["holds"]))
     of = int(str(rows.get("of", holds)))
     (x, y), (dx, dy), (sx, sy) = point(spot.get("at")), point(spot.get("row")), point(rows.get("step"))

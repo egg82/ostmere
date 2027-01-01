@@ -17,7 +17,7 @@ from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import FigureView, Layer, Light, Picture, PieceView
 from .ash import ash_in
-from .company import Placed
+from .company import Placed, step_of
 from .figures import (Seated, Stand, abed_of, beds_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of, up_at_work,
                       whereabouts)
 from .files import Files, files_of
@@ -163,10 +163,10 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
                       here | {p: (Case(ALWAYS, True),) for p in (*beside, *there.crowded)}, {f.person: (f.x, f.y) for f in there.figures},
                       states_of(rows), feet_of(rows, side), grounds_of(spots),
                       layers_of(rows), files.flames, side, anybodys, cold,
-                      unlit_of(rows), over_of(rows), inside, staged.who if staged else ())
+                      unlit_of(rows), over_of(rows), inside, staged.who if staged else (), step_of(record, theirs))
 
     beds, abed = {spot: bed for spot, bed in beds_of(rows, things).items() if spot in at}, abed_of(_of(catalogue, "poses"))
-    there, beside = seated(everyone, name, now.scene, spots, table=table, beds=beds, abed=abed, last=lodgers), dict[PersonId, Stand]()
+    there, beside = seated(everyone, name, now.scene, spots, table=table, beds=beds, abed=abed, last=lodgers, side=theirs), dict[PersonId, Stand]()
     if staged is not None and not isinstance(staged.seats, tuple):
         first_look = place(there, {})
         placed_now = {p for p in (PLAYER, *staged.who) if first_look.person(p) is not None}
@@ -176,11 +176,11 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
         next_to = anchor(staged.who, in_view)
         if spot is None and next_to is None and (next_to := next((p for p in up if p in missing), None)):   # everybody in view slept: the first is up
             everyone[next_to] = up[next_to]
-            there = seated(everyone, name, now.scene, spots, beds=beds, abed=abed)
+            there = seated(everyone, name, now.scene, spots, beds=beds, abed=abed, side=theirs)
             missing.remove(next_to)
         next_to = next_to or anchor(staged.who, placed_now)
         if spot is not None:
-            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None, hurt, asleep), beds=beds, abed=abed)
+            there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None, hurt, asleep), beds=beds, abed=abed, side=theirs)
         elif next_to is not None:
             beside = guests(catalogue, facts, missing, "", next_to, hurt, asleep)
     things_there, people = _laid_out(there, lambda seats: place(seats, beside), beds,
