@@ -508,7 +508,7 @@
 {"record": "iii-6/pit_well_dig", "day": "hole", "night": "hole", "fit": "near", "wants": "two holes deeper at each stage, and ropes at night"}
 {"record": "iii-6/the_well", "day": "well", "night": "well", "fit": "near", "wants": "a bucket on a rope"}
 {"record": "iii-6/the_pit", "day": "hole", "night": "hole", "fit": "near", "wants": "boards over the pit"}
-{"record": "iii-6/kates_lens", "day": null, "night": "on_nail", "fit": "near", "wants": "the lens on her by day"}
+{"record": "iii-6/kates_lens", "day": null, "night": "on_nail", "foot": [-48, 2], "fit": "near", "wants": "the lens on her by day"}
 {"record": "iii-6/glass_lamps", "piece": "lamp_rack", "day": "glassed", "night": "glassed", "fit": "near", "wants": "a glass chimney drawn for each lamp"}
 {"record": "iii-6/floor_warm", "piece": "cut_stones", "layer": "ground", "day": [{"when": "fed_floor=cold", "state": "frosted_floor"}, {"when": "always", "state": "in_floor"}], "night": [{"when": "fed_floor=cold", "state": "frosted_floor"}, {"when": "always", "state": "in_floor"}], "fit": "near", "wants": "a floor the width of the room"}
 {"record": "iii-6/room_lamps", "piece": "lamp_rack", "day": "six", "night": [{"when": "fed_reading=cold", "state": "six_out"}, {"when": "fed_reading=lesser", "state": "six_low"}, {"when": "always", "state": "six"}], "fit": "near", "wants": "brackets on the walls, and the lamps' light"}

@@ -83,12 +83,14 @@ def warm_bed(_: Sequence[Image.Image]) -> States:
 
 
 def lens_on_its_nail(_: Sequence[Image.Image]) -> States:
-    img = Image.new("RGBA", (9, 12), CLEAR)
+    """A short stake stood by the bed, and the lens hung on a nail in it."""
+    img = Image.new("RGBA", (12, 17), CLEAR)
     draw = ImageDraw.Draw(img)
-    draw.rectangle((4, 0, 4, 2), fill=(*INKS["stonedark"], 255))
-    draw.line((4, 2, 4, 5), fill=(*INKS["cord"], 255))
-    draw.ellipse((1, 4, 7, 10), fill=(*INKS["water"], 255), outline=(*RAMPS["brass"][3], 255))
-    draw.point((3, 6), fill=(*INKS["frost"], 255))
+    draw.rectangle((1, 1, 4, 16), fill=(*INKS["wood"], 255), outline=(*INKS["outline"], 255))
+    draw.rectangle((4, 3, 8, 3), fill=(*INKS["stonedark"], 255))
+    draw.line((8, 4, 8, 6), fill=(*INKS["cord"], 255))
+    draw.ellipse((5, 6, 11, 12), fill=(*INKS["water"], 255), outline=(*RAMPS["brass"][3], 255))
+    draw.point((7, 8), fill=(*INKS["frost"], 255))
     return {"on_nail": img}
 
 
