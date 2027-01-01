@@ -7,8 +7,9 @@ from ...design.ids import PLAYER
 from ...engine.core.ids import CardId
 from ..hands.days import waits_of
 from ..stages import finished
-from ..state import CardState, Day, NeedIs, OnStore, Rule, TapRule
+from ..state import CardState, Day, NeedIs, OnStore, Rule, RuleKind, TapRule
 from ..stores import Town
+from .cures import cures, gives, opened
 from .town import handed
 
 
@@ -43,6 +44,26 @@ def job_over(town: Town, card: Card) -> bool:
             or not town.facts.holds(card.when) and any(town.facts.holds(s.ends) for s in town.plan.catalogue.stretches if s.id == card.stretch))
 
 
+def goes_on_with(town: Town, rule: TapRule) -> CardId | None:
+    """The job it names from here on. Where another has that one's place by what the player did, that is the other, but only if it does what
+    the rule is there for: it fills a store that the rule waits on, or ends such a need (1183). None: it doesn't, and the rule is over."""
+    from ..hands.mixes import stops, took_place  # deferred: mixes -> here
+    if not stops(town, rule.card):
+        return rule.card
+    new = town.plan.catalogue.cards[took_place(town, rule.card)[-1]]
+    return new.id if any(_serves(town, when, new) for when in waits_of(rule)) else None
+
+
+def _serves(town: Town, when: RuleKind, card: Card) -> bool:
+    match when:
+        case OnStore():
+            return gives(card, when.store, town.facts.holds)
+        case NeedIs():
+            return any(state == when.state and cures(town, need, card) for state, need in opened(town))
+        case _:
+            return False
+
+
 def _need_gone(town: Town, when: NeedIs) -> bool:
     return all(need.id != when.state for need in town.plan.catalogue.town_needs) and handed(town)
 
@@ -53,7 +74,9 @@ def _store_gone(town: Town, when: OnStore) -> bool:
 
 
 def _runs_nothing(town: Town, rule: Rule) -> bool:
-    """Its job is over, or all of its mix's are. A mix that was emptied is the player's idle day, and is not over."""
+    """Its job is over or gave its place to one that doesn't do what it is there for, or all of its mix's jobs are over. A mix that was emptied is the player's idle day, and is not over."""
     from ..hands.mixes import saved_shares  # deferred: mixes -> here
     cards = (rule.card,) if isinstance(rule, TapRule) else tuple(saved_shares(town, rule.mix))
+    if isinstance(rule, TapRule) and goes_on_with(town, rule) is None:
+        return True
     return bool(cards) and all(job_over(town, town.plan.catalogue.cards[card]) for card in cards)

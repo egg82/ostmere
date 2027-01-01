@@ -141,7 +141,7 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     if handover.due(save, catalogue):
         moved = handover.hand_over(save, catalogue, lambda now: seam.town(now.economy, catalogue, facts_of(now, catalogue, seam)))
         return settled(moved, catalogue, seam)
-    save = handover.names_heirs(handover.chosen_late(save, catalogue), catalogue, now.facts)
+    save = handover.names_heirs(handover.chosen_late(save, catalogue), catalogue, lambda save: seam.town(save.economy, catalogue, now.facts))
     if MIX_NAMES not in save.story.since:   # before the crews' jobs go, while each mix still has what it was named for
         mixes = mix_names.unnamed(save.economy.mixes, lambda card: {line.text for line in catalogue.lines.get(f"card:{card}", ()) if line.text})
         story = replace(save.story, since={**save.story.since, MIX_NAMES: since(save.calendar)})
