@@ -64,7 +64,7 @@ def backdrop(d: Desk, scene: Scene) -> Picture | None:
     was, work = before(d.real, d.catalogue, d.seam, later)
     now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
     there = drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, tuple(s for s in unread if s is scene or s in later)), replace(now, scene=beat.who, asked=(), built=()),
-                  told=d.facts, staged=Staged(beat.who, beat.seats, beat.heard))
+                  told=d.facts, staged=Staged(beat.who, beat.seats, beat.heard, beat.stands))
     return there and replace(there, figures=tuple(f for f in there.figures if f.person in beat.who or f.person in d.met))
 
 
