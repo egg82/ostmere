@@ -257,7 +257,7 @@ def room_by(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
 
 
 def _asked(town: Town) -> Mapping[StoreId, Fraction]:
-    """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
+    """The largest that one stage of an open build, one answer to an open question, or one change of an answer given, takes of each store."""
     single = (*(town.takes(town, card) for card in town.builds), town.billed(town), *answers_take(town.plan.catalogue, town.facts))
     out: dict[StoreId, Fraction] = {}
     for price_of in single:

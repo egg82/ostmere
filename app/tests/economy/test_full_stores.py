@@ -66,13 +66,16 @@ def test_a_pile_under_work_is_no_part_of_what_the_cap_counts() -> None:
     assert (pile(loop.economy, "wall"), there(loop.economy, "stone")) == (60, 36)
 
 
-@pytest.mark.parametrize(("open_", "holds"), [(True, 60), (False, 36)])
-def test_a_store_has_room_for_an_answer_only_while_its_question_is_open(open_: bool, holds: int) -> None:
-    """100 stone falls in. The cap is never less than the largest single cost asked of the store while it is open."""
-    costs = tuple(replace(question("o_ask").answers[0], cost=(Case(ALWAYS, (rate(f"price{n}", On.NEED, "stone", n, Per.ONCE),)),))
-                  for n in (40, 60))
-    made = small(rate("fall", On.STORE, "stone", 2), questions=(replace(question("o_ask"), answers=costs),))
-    loop = went(begun(holding(stone=30), made, {(Fact.OPEN, "o_ask"): open_}), 50)
+@pytest.mark.parametrize(("facts", "holds"), [
+    ({(Fact.OPEN, "o_ask"): True}, 60), ({}, 36),
+    ({(Fact.STATE, "o_ask"): "yes", (Fact.SEEN, "free"): True}, 50), ({(Fact.STATE, "o_ask"): "yes"}, 36)], ids=["open", "shut", "can change", "settled"])
+def test_a_store_has_room_for_an_answer_only_while_it_can_be_given(facts: dict[Name, Value], holds: int) -> None:
+    """100 stone falls in. The cap is never less than the largest single cost asked of the store while it is open, and a change of
+    the answer given is asked while `until` holds: of 50, and never of 70, whose `when` doesn't hold."""
+    of = {n: replace(question("o_ask").answers[0], cost=(Case(ALWAYS, (rate(f"price{n}", On.NEED, "stone", n, Per.ONCE),)),)) for n in (40, 50, 60, 70)}
+    asks = replace(question("o_ask"), answers=(of[40], of[60]), changes=(of[50], replace(of[70], when=Atom(Fact.SEEN, "later"))), until=Atom(Fact.SEEN, "free"))
+    made = small(rate("fall", On.STORE, "stone", 2), questions=(asks,))
+    loop = went(begun(holding(stone=30), made, {**OPEN, (Fact.OPEN, "o_ask"): False, **facts}), 50)
     assert there(loop.economy, "stone") == holds
 
 
