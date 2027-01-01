@@ -21,33 +21,27 @@ from .changes import came_home_empty, held_up, stops_short
 from .working.feeding import added
 from .fires import fired
 from .live import LiveFacts
-from .measures import BAR_FULL, Seen, counts
+from .measures import BAR_FULL
 from .nights.lamps import LIT, darkened, went_dark, way_taken
 from .hands.called import begins, full_at
-from .hands.claims import on_owed
-from .hands.heads import cant_start, fed_lacks
+from .hands.heads import cant_start
 from .hands.mixes import order_now
 from .hands.people import hands_now
 from .plan import plan_of
 from .settling.alike import Known, Settled, rested
-from .settling.day import Days
-from .settling.instant import Instant as Instant, noted
+from .settling.instant import Instant as Instant
 from .settling.moving import after as after, crossings, finishes_at
-from .settling.tables import settled_by
+from .settling.standing import counted, instant_of, written
 from .shares import Worker
 from .state import Economy, Finished, Queued, Trip
 from .bill.prices import at_once
 from .limits.floors import backings_now
-from .limits.held import how_held
-from .limits.rooms import room_now, running_now
 from .limits.runs import takes
 from .nights.guards import pins_down
-from .limits.pelts import combed
 from .limits.pools import nothing_over
 from .skills.learning import lifted
 from .cardlife.aside import goes_to
-from .cardlife.piles import wanting
-from .stores import (Backing, Town, cap, open_backings)
+from .stores import Backing, Town
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
@@ -85,7 +79,7 @@ class Loop:
         self._facts, self._rested = facts, rested(facts, self.plan, asks, self.unread)
         self._lent = self._rested.like(economy)
         """How an earlier loop came to rest, while this one stands on it. Its facts are changed by nobody."""
-        self.live = self._lent[0] if self._lent else LiveFacts(self.plan, facts)
+        self.live = self._lent[0] if self._lent else LiveFacts(self.plan, facts, asks)
         self._began, self._new = False, self._lent is None
         """Whether anything has settled yet, and whether what settles does so from nothing."""
         self.economy = economy
@@ -150,8 +144,8 @@ class Loop:
         at, ways, begun = self._at(), list[tuple[Economy, Instant]](), (self.live.stands, self.stood)
         for _ in range(ROUNDS):
             ways.append((self.economy, at))
-            told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers, at.day, at.unread)))
-            new = combed(replace(at.town, economy=noted(at)))
+            told = self.live.count(counted(at))
+            new = written(at)
             self.stood += self.live.stood(tuple(c for c, s in new.cards.items() if s.stage and not state_of(self.economy, c).stage))
             if not told and new == self.economy:
                 self._last = self.live.stands, at
@@ -171,7 +165,7 @@ class Loop:
     def _afresh(self) -> None:
         """Another loop's rest isn't this town's: it settles from nothing, as it would have, or goes on with facts of its own."""
         if self._lent and not self._began:
-            self.live, self._lent, self._new = LiveFacts(self.plan, self._facts), None, True
+            self.live, self._lent, self._new = LiveFacts(self.plan, self._facts, self.asks), None, True
             self.settled = Settled()
         self._began = True
         self._own()
@@ -179,17 +173,7 @@ class Loop:
     def _at(self) -> Instant:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
                     self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start, takes, self.asks.goes_to)
-        workers = town.workers(town)
-        running, wants = running_now(town, workers), wanting(town)
-        behind = {b.reserve for b in open_backings(town)}
-        stores = {s for u in running for s, _ in (*u.takes, *u.makes)} | self.economy.stores.keys() | {s for _, s in wants} | behind
-        caps = {s: cap(town, s) for s in sorted(stores)}
-        held = how_held(town, wants, caps, running, workers)
-        full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
-        filled = frozenset(s for u in running for s, _ in u.makes)
-        of = running, workers, held, room_now(town, workers)
-        day = Days(town, of, settled_by)
-        at = Instant(town, settled_by(of), caps, wants, fed_lacks(town), full, filled, workers, on_owed(workers), day, self.unread)
+        at = instant_of(town, self.unread)
         self._passes(at)
         return at
 
