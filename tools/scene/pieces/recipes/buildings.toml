@@ -108,6 +108,7 @@ _boards = ["rect 66 36 wood0", "rect 66 1 wood2", "rect 1 36 wood1 | grid 8 1 8 
 _shelf = ["rect 18 2 woodlight | at 40 14", "oval 7 6 linen | at 45 9", "rect 7 3 wood0 | at 45 12", "rect 3 2 green | at 47 7"]
 end_bay_open = ["_boards", "cellar_open | at 6 6", "_shelf"]
 end_bay_shut = ["_boards", "latched | at 6 6", "_shelf"]
+bar_leaning = ["_plain", "rect 5 32 bark | fade 0.004 | each -6,-2 29,-2", "rect 5 32 bark | at -6 -2", "rect 3 30 wood | at -5 -1", "rect 1 30 woodlight | at -5 -1"]
 
 [small_huts]
 _roof = "1 | sub 0 0 92 54 | clear 0 0 8 24 | clear 85 0 7 24 | clear 0 47 92 7"
