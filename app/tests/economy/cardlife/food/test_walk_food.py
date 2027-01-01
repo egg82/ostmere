@@ -62,7 +62,7 @@ def test_a_walk_with_the_pot_waits_for_meals_and_piles_them(made: Catalogue) -> 
     assert there(loop.economy, "smoked_strips") == 99 and state_of(loop.economy, card.id).work is None
 
 
-def test_strips_laid_by_before_the_pot_go_back(made: Catalogue) -> None:
+def test_strips_laid_by_go_back_once_the_pot_is_up_or_the_walk_is_done(made: Catalogue) -> None:
     card = walks(made)[0]
     saved = replace(holding(smoked_strips=3), cards={card.id: CardState(pile={STRIPS: units(5)})})
     loop = town_of(made, card, "stewpot", saved)
@@ -70,6 +70,9 @@ def test_strips_laid_by_before_the_pot_go_back(made: Catalogue) -> None:
     assert there(loop.economy, "smoked_strips") == 8 and STRIPS not in state_of(loop.economy, card.id).pile
     kept = town_of(made, card, "smokehouse", saved)
     assert kept.run(1) is None and state_of(kept.economy, card.id).pile == {STRIPS: units(5)}
+    over = town_of(made, card, "smokehouse", replace(saved, cards={card.id: CardState(stage=card.stages or 0, pile={STRIPS: units(5)})}))
+    assert over.run(1) is None
+    assert there(over.economy, "smoked_strips") == 8 and not state_of(over.economy, card.id).pile
 
 
 def test_a_walk_that_is_out_keeps_the_strips_it_took(made: Catalogue) -> None:
