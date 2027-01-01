@@ -82,6 +82,15 @@ function drawRows(ctx: ScreenContext, list: List, seen: NonNullable<List["now"]>
   if (!headed) head.shut();
 }
 
+/** The button that starts a new rule, or why there can be no more. */
+function drawMake(ctx: ScreenContext, list: List, { view, day }: NonNullable<List["now"]>, full: HTMLElement): void {
+  const { start } = list;
+  start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !rulesOpen(view) || !canMake(view);
+  full.hidden = day.rules.length < MOST_RULES;
+  setText(start, ctx.word("new_rule"));
+  setText(full, ctx.word("rules_full"));
+}
+
 /** `make` starts a new rule, and stands last on the page (SC84). */
 type Shows = { node: HTMLElement; make: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: Pick<Where, "rule" | "store" | "filled">): void };
 
@@ -100,7 +109,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay, drafts: Drafts): Show
   /** `theirs` is the day as the server has it. */
   let theirs: Wire["Day"], latest: View;
   const list: List = {
-    ahead, toDay, start, now: null, moved: null, rows: new Map(), known: [], open: null, draft: null, own: new Set(),
+    ahead, toDay, start, now: null, moved: null, rows: new Map(), order: null, known: [], open: null, draft: null, own: new Set(),
     redraw: () => { if (list.now) draw(latest, theirs); },
   };
   const moves = ruleMoves(ctx, node, list), withOrder = orderRow(ctx, list);
@@ -157,10 +166,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay, drafts: Drafts): Show
     placeIn(ol, withNext(seen, all, withOrder(seen, all, all.map((e) => rowOf(list, e.id)!.node))));
     moves.drawn();
     if (holds?.isConnected && document.activeElement !== holds) holds.focus({ preventScroll: true });
-    start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !rulesOpen(view) || !canMake(view);
-    full.hidden = day.rules.length < MOST_RULES;
-    setText(start, ctx.word("new_rule"));
-    setText(full, ctx.word("rules_full"));
+    drawMake(ctx, list, { view, day }, full);
   }
 
   return { node, make, draw, show };

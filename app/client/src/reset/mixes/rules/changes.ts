@@ -5,7 +5,7 @@ import type { Hooks } from "./row";
 import type { RuleRow } from "./rulerow";
 import { andOn, close, picked, waitsOn } from "./rulechoices";
 import { isRule, moved, onStore, type Draft, type Rule, type Slot } from "./ruleset";
-import { DRAFT, FALLBACK, otherwise, type Shown } from "./shown";
+import { DRAFT, FALLBACK, ORDER, otherwise, type Shown } from "./shown";
 
 export type ToDay = (owner: string, mix: string, made?: (mix: string) => void) => void;
 
@@ -18,6 +18,8 @@ export interface List {
   /** The id of the rule last moved, until it has been said where it stands. */
   moved: number | null;
   rows: Map<string, RuleRow>;
+  /** The row of the rule for jobs with one place, which is not in `rows`. */
+  order: { focus(): void } | null;
   /** Each rule's id by its place. */
   known: ReadonlyMap<string, number>[];
   /** The id of the rule that is open, one at a time. */
@@ -93,7 +95,7 @@ export function rowHooks(list: List, id: number): Hooks {
       list.draft = null;
       list.open = on ? id : null;
       list.redraw();
-      rowOf(list, id)?.focus();
+      (id === ORDER ? list.order : rowOf(list, id))?.focus();
     },
     pickWhen: (value) => { change(list, id, near(waitsOn(list.now!.view, list.now!.day, rule(), value, id === DRAFT))); },
     pickAnd: (value) => {

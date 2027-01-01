@@ -3,7 +3,7 @@ import type { Wire } from "../../../api/reset";
 import { el, setText } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
-import type { List } from "./changes";
+import { rowHooks, type List } from "./changes";
 import { chooser } from "./choose";
 import { arrow, button } from "./row";
 import { ORDER, type Entry, type Shown } from "./shown";
@@ -78,12 +78,7 @@ function row(ctx: ScreenContext, toggle: (on: boolean) => void, pick: (rule: Par
 
 /** The rows' nodes, with this one in the player's own day, before Next and otherwise. */
 export function orderRow(ctx: ScreenContext, list: List): (seen: Shown, all: Entry[], rows: HTMLElement[]) => HTMLElement[] {
-  const order: OrderRow = row(ctx, (on) => {
-    list.draft = null;
-    list.open = on ? ORDER : null;
-    list.redraw();
-    order.focus();
-  }, (rule) => { list.ahead.party(rule); });
+  const order = list.order = row(ctx, rowHooks(list, ORDER).toggle, (rule) => { list.ahead.party(rule); });
   return (seen, all, rows) => {
     const rule = seen.day.owner === seen.view.days[0]!.owner ? seen.view.party_order : null;
     if (!rule) {
