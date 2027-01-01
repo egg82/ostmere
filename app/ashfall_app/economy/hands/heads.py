@@ -143,6 +143,11 @@ def away(town: Town, card: Card) -> bool:
     return card.stretch != OPENING and not card.passes and gone(town)
 
 
+def keeps_from_next(town: Town, card: Card) -> bool:
+    """`away`, but for a party, which an entry sends without the player."""
+    return away(town, card) and not isinstance(card.doer, ByParty)
+
+
 def needs_home(town: Town, card: Card) -> bool:
     """The player's hands, their tap or their place in a party, while they are gone: the job they are out on isn't one (SC86)."""
     if not away(town, card) or busy_with(town.economy, town.plan.catalogue, PLAYER) == card.id:

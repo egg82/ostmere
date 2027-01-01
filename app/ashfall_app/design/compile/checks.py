@@ -4,7 +4,7 @@ from fractions import Fraction
 from itertools import product
 
 from ...engine.core.ids import StoreId
-from ..cards import ByCrew, Card
+from ..cards import ByCrew, ByParty, Card
 from ..catalogue import Catalogue
 from ..conditions import Atom, Condition, Fact, Name, Not, Value
 from ..effects import CardTarget, CrewTarget, PersonTarget, PlaceTarget, StateTarget, StoreTarget
@@ -180,16 +180,34 @@ def hurt(made: Catalogue) -> Iterator[str]:
 
 
 def queued(made: Catalogue) -> Iterator[str]:
-    """Only the opening has a queue (463), and it holds the player's own cards."""
+    """The opening's hold the player's own cards (463), and a later answer's a party that it leaves nobody to pick for (SC81)."""
     for q in made.questions.values():
         for a in (*q.answers, *q.changes):
-            if a.queues and q.stretch != OPENING:
-                yield f"{q.stretch}/{q.id}: {a.id} queues a card, which only an answer of the opening can"
             for name in a.queues:
                 card = made.cards.get(name)
+                if q.stretch != OPENING:
+                    if card is None or card.stretch == OPENING or card.stages is None or not _names_all(card):
+                        yield f"{q.stretch}/{q.id}: {a.id} queues {name}, which is no card with stages whose whole party is settled without a pick or the player"
+                    continue
                 mine = card is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
                 if card is None or card.stretch != OPENING or card.stages is None or not mine:
                     yield f"{q.stretch}/{q.id}: {a.id} queues {name}, which is no card with stages for the player's hands in the opening"
+
+
+def _names_all(card: Card) -> bool:
+    """Whoever the card leaves out, never more could go than it must have, and as many do by themselves."""
+    doer = card.doer
+    if not isinstance(doer, ByParty) or card.at_share or card.at_dawn or PLAYER in (*doer.come, *doer.if_empty) or any(m.who == PersonTarget(PLAYER) for m in doer.along):
+        return False
+    named = [m for m in doer.leaves_out if isinstance(m.who, PersonTarget)]
+    full = False
+    for held in _ways({a for when in (*(m.when for m in named), *(c.when for c in doer.slots)) for a in checks_names.atoms(when)}):
+        out = {m.who.person for m in named if isinstance(m.who, PersonTarget) and _true(m.when, held)}
+        could, goes = {*doer.come, *doer.if_empty} - out, {*doer.if_empty} - out
+        if first(doer.slots, lambda when: _true(when, held)) != doer.least or len(could) > doer.least:
+            return False
+        full = full or len(goes) == doer.least
+    return full
 
 
 def whole(made: Catalogue) -> Iterator[str]:
