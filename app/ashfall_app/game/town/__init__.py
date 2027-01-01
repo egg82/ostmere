@@ -21,7 +21,7 @@ from .figures import (Seated, Stand, abed_of, beds_of, face_of, feet_of, grounds
                       whereabouts)
 from .files import files_of
 from .guests import Staged, anchor, at_table, awake, guests, sleeps
-from .lying import Box, grounds, laid
+from .lying import Box, grounds, laid, solid
 from .not_counted import from_post, in_for_now, not_counted
 from .now import Now, focus
 from .pieces import drawn_as, fire_of, lit_as, shown
@@ -99,11 +99,13 @@ def _shows(catalogue: Catalogue, facts: Facts, record: Screen, page: Screen | No
 
 
 def _laid_out(there: Seated, place: Callable[[Seated], Placed], beds: Mapping[str, tuple[int, int, int]], walls: Sequence[Box],
-              size: tuple[int, int]) -> tuple[tuple[PieceView, ...], tuple[FigureView, ...]]:
+              sizes: Mapping[tuple[str, str | None], tuple[int, int]], size: tuple[int, int]) -> tuple[tuple[PieceView, ...], tuple[FigureView, ...]]:
     """The things and the people of a picture, once whoever lies has room. What goes with somebody who moved goes too."""
     placed = place(there)
     pieces, before = placed.pieces(), (*there.figures, *placed.figures())
-    people = laid(before, {(x, y) for x, y, _ in beds.values()}, walls, [(p.x, p.y) for p in pieces if p.layer is Layer.STANDING], size)
+    stood = [(p, sizes.get((p.piece, p.state))) for p in pieces if p.layer is Layer.STANDING]
+    people = laid(before, {(x, y) for x, y, _ in beds.values()}, walls, [(p.x, p.y) for p, takes in stood if takes is None],
+                  [solid((p.x, p.y), takes) for p, takes in stood if takes is not None], size)
     return (pieces if people == before else place(replace(there, figures=people)).pieces()), people
 
 
@@ -178,7 +180,8 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
             there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None, hurt, asleep), beds=beds, abed=abed)
         elif next_to is not None:
             beside = guests(catalogue, facts, missing, "", next_to, hurt, asleep)
-    things_there, people = _laid_out(there, lambda seats: place(seats, beside), beds, grounds(things, spots, name, layers_of(rows), facts, anybodys), size)
+    things_there, people = _laid_out(there, lambda seats: place(seats, beside), beds,
+                                   grounds(things, spots, name, layers_of(rows), facts, anybodys), files.sizes, size)
     stood = sorted((f for f in people if inside(f.x, f.y)), key=lambda f: (f.y, f.x))
     pieces = tuple(files.piece(p) for p in (*things_there, *(flames for f in stood for flames in files.held(f))))
     looks, posed = looks_of(catalogue.screens)
