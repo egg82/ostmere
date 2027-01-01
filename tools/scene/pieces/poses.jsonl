@@ -1450,4 +1450,3 @@
 {"person": "winifred", "pose": "looking to see who hasn't eaten", "state": "standing", "fit": "best", "wants": null}
 {"person": "winifred", "pose": "lying down, propped up", "state": "propped", "fit": "best", "wants": null}
 {"person": "winifred", "pose": "sitting with nothing in her hands", "state": "sitting", "fit": "best", "wants": null}
-{"person": "brass_dog", "pose": "lying down", "state": "lying", "fit": "best", "wants": null}

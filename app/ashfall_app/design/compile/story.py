@@ -29,7 +29,7 @@ def seats(record: Json) -> str | tuple[str, ...] | None:
 
 
 def stands(record: Json) -> dict[str, tuple[str, str | None]]:
-    return {name: (said["spot"], said.get("pose")) for name, said in record.get("stands", {}).items()}
+    return {name: (said["spot"], said.get("pose", said.get("side"))) for name, said in record.get("stands", {}).items()}
 
 
 def state(src: Source, at: str, r: Json, levels: Mapping[str, Level]) -> StateDef:

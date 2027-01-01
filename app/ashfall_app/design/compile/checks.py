@@ -117,8 +117,9 @@ def stood(made: Catalogue) -> Iterator[str]:
             if person not in beat.who:
                 yield f"{beat.id}: heard {person}, who is not in its who"
         for who, (spot, pose) in beat.stands.items():
-            if who not in beat.who and who not in things or (beat.backdrop, spot) not in rows or pose not in (None, *posed):
-                yield f"{beat.id}: stands {who}: not of its who or a scene record, or no such row of {beat.backdrop} or pose"
+            known = posed if who in beat.who else {"day", "night"} if who in things else None
+            if known is None or (beat.backdrop, spot) not in rows or pose not in (None, *known):
+                yield f"{beat.id}: stands {who}: not of its who or a scene record, or no such row of {beat.backdrop}, pose or side"
         across = isinstance(beat.seats, tuple)
         named = beat.seats if isinstance(beat.seats, tuple) else (beat.seats,) if beat.seats is not None else ()
         if across and (len(named) != 2 or len(set(named)) != 2):

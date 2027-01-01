@@ -124,7 +124,7 @@ class Beat:
     """A spot of its backdrop for those of `who` with none there; None: the picture's. Two: rows `who` sit in, face to face (614)."""
     heard: tuple[PersonId, ...] = ()
     """Those of `who` whom the scene only hears: they aren't drawn for it, and only a line of theirs meets them (SC52)."""
-    stands: Mapping[str, tuple[str, str | None]] = field(default_factory=dict[str, tuple[str, str | None]])  # by who or scene record: spot, pose
+    stands: Mapping[str, tuple[str, str | None]] = field(default_factory=dict[str, tuple[str, str | None]])  # who: spot, pose; record: spot, side
 
 
 class Slot(Enum):

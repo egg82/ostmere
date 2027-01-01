@@ -68,7 +68,7 @@ def guests(catalogue: Catalogue, facts: Facts, who: Sequence[PersonId], spot: st
 def set_out(catalogue: Catalogue, facts: Facts, staged: Staged | None, own: Mapping[PersonId, Facts],
             everyone: dict[PersonId, Stand | Lost], side: str, rows: list[Screen]) -> tuple[list[Screen], dict[str, Screen]]:
     """The art's rows and the things that show. Whoever or whatever the beat's `stands` names is put at its spot, in
-    `everyone` for a person, whatever their record says. A pose it leaves out stays the record's."""
+    `everyone` for a person, whatever their record says. A pose or side it leaves out stays the record's."""
     things = shown(facts, side, drawn_as([s for s in catalogue.screens if s.kind == "scene"], rows))
     if staged is None:
         return rows, things
@@ -84,9 +84,8 @@ def set_out(catalogue: Catalogue, facts: Facts, staged: Staged | None, own: Mapp
                 everyone[person] = replace(got, spot=spot, pose=state or got.pose, beside=None, at_work=False)
         elif name in things:
             things[name] = replace(things[name], fields={**things[name].fields, "spot": spot})
-            state = None if pose is None else first(states[(str(things[name].fields["piece"]), pose)], facts.holds)
-            sides = {} if state is None else {"day": state, "night": state}
-            rows = [replace(r, fields={**{k: v for k, v in r.fields.items() if not k.endswith("foot")}, **sides})
+            rows = [replace(r, fields={**{k: v for k, v in r.fields.items() if not k.endswith("foot")},
+                                       **({} if pose is None else {"day": r.fields[pose], "night": r.fields[pose]})})
                     if r.id == name and r.kind == "scenes" else r for r in rows]
     return rows, things
 
