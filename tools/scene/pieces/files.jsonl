@@ -1219,6 +1219,7 @@
 {"piece": "road_lamps", "state": "blue_row", "file": "blue_row", "frames": null, "ms": null, "flames": "blue_row_flames"}
 {"piece": "road_lamps", "state": "blue_row_night", "file": "blue_row_night", "frames": null, "ms": null, "flames": "blue_row_night_flames"}
 {"piece": "road_lamps", "state": "camp_lit", "file": "camp_lit", "frames": null, "ms": null, "flames": "camp_lit_flames"}
+{"piece": "road_lamps", "state": "cart_lit", "file": "cart_lit", "frames": null, "ms": null, "flames": "cart_lit_flames"}
 {"piece": "road_lamps", "state": "door_lit", "file": "door_lit", "frames": null, "ms": null, "flames": "door_lit_flames"}
 {"piece": "road_lamps", "state": "far_night", "file": "far_night", "frames": null, "ms": null, "flames": "far_night_flames"}
 {"piece": "road_lamps", "state": "four", "file": "four", "frames": null, "ms": null, "flames": "four_flames"}

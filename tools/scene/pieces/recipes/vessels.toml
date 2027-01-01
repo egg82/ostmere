@@ -99,6 +99,12 @@ kind_2 = ["_shelf | at 0 12", "_crock | row 4 15 | at 1 -2", "_carrots | at 0 24
 dark = "1 | ramp lead"
 lit = "2 | swap blue+purple+green lead | lit yellow+brown+light"
 _frame = "rect 2 24 ink | each 0,2 14,2"
+# Half the gate lamp, one fixed at a cart's shafts and one at its tail board; the two far pixels hold the cart's canvas.
+_small_dark = { rows = ".kk. kiik kddk kddk kiik", k = "lead0", i = "lead2", d = "lead1" }
+_small_lit = { rows = ".kk. kiik kgwk kfgk kiik", k = "lead0", i = "lead2", g = "glow", w = "white", f = "flame", lit = "gwf" }
+_corners = "rect 1 1 ink | fade 0.004 | each 0,0 34,19"
+cart_dark = ["_corners", "_small_dark | each 7,5 31,2", "rect 2 1 lead0 | each 11,8 30,4"]
+cart_lit = ["_corners", "_small_lit | each 7,5 31,2", "rect 2 1 lead0 | each 11,8 30,4"]
 # A lamp on its hook. The door's hangs left of the list that is later chalked there, and stands a foot row lower than it looks,
 # so that it is drawn over the hall's front: every state of it has that row clear under it.
 _hung = ["rect 1 5 ink | at 4 0", "rect 5 1 ink"]
