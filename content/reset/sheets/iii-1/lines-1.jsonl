@@ -41,7 +41,7 @@
 {"id": "crawlers.11", "in": "crawlers", "seq": 11, "who": "marian", "when": "always", "text": "If the lamps are out, they'll stay down there. If the lamps are lit, somebody will have to sit up with them, and I've got a cart to take home in the morning.", "from": "new"}
 {"id": "cart_night.1", "in": "cart_night", "seq": 1, "who": "telling", "when": "(cart_slept=bed | cart_slept=bare) & season=still", "text": "It's only just light. A cart comes up to the gate out of the fog, full of ore.", "from": "new"}
 {"id": "cart_night.1b", "in": "cart_night", "seq": 1, "who": "telling", "when": "cart_slept=bed | cart_slept=bare", "text": "It's only just light. A cart comes up to the gate, full of ore.", "from": "new"}
-{"id": "cart_night.1c", "in": "cart_night", "seq": 1, "who": "telling", "when": "always", "text": "The morning has nearly gone by the time the cart gets to the gate. It's full of ore.", "from": "new"}
+{"id": "cart_night.1c", "in": "cart_night", "seq": 1, "who": "telling", "when": "always", "text": "The cart's at the gate at last. It's full of ore.", "from": "new"}
 {"id": "cart_night.2", "in": "cart_night", "seq": 2, "who": "telling", "when": "cart_with=davy", "text": "Davy is pulling it.", "from": "new"}
 {"id": "cart_night.2b", "in": "cart_night", "seq": 2, "who": "telling", "when": "always", "text": "Baldwin is pulling it.", "from": "new"}
 {"id": "cart_night.3", "in": "cart_night", "seq": 3, "who": "richard", "when": "cart_with=davy & richard_gate", "text": "Do you want your spear back, or shall I keep the gate until you've slept?", "from": "new", "silent": true}

@@ -65,7 +65,7 @@
 {"id": "cord_down.4", "in": "cord_down", "seq": 4, "who": "edward", "when": "always", "text": "How much of it?", "from": "new"}
 {"id": "cord_down.5", "in": "cord_down", "seq": 5, "who": "nest", "when": "always", "text": "All of it.", "from": "new"}
 {"id": "cord_down.6", "in": "cord_down", "seq": 6, "who": "telling", "when": "always", "text": "He finishes winding it round his arm, and hands it over.", "from": "new"}
-{"id": "turn.1", "in": "turn", "seq": 1, "who": "telling", "when": "always", "text": "There's a wind this morning, and it's warm. The light is brown. Black ash is coming in over the palisade, and it's already lying deep in the corners of the yard.", "from": "new"}
+{"id": "turn.1", "in": "turn", "seq": 1, "who": "telling", "when": "always", "text": "There's a wind, and it's warm. The sky is brown. Black ash is coming in over the palisade, and it's already lying deep in the corners of the yard.", "from": "new"}
 {"id": "turn.2", "in": "turn", "seq": 2, "who": "telling", "when": "martin_is=town & !martin_cant", "text": "Martin is up on the wood store roof with a shovel, and a cloth tied over his mouth. He was up there before anybody else was awake.", "from": "new"}
 {"id": "turn.2.3", "in": "turn", "seq": 2, "who": "telling", "when": "martin_is=town & martin_cant", "text": "Lucy is up on the wood store roof with a shovel, and a cloth tied over her mouth. Martin is at the foot of the ladder, counting for her.", "from": "new"}
 {"id": "turn.2.2", "in": "turn", "seq": 2, "who": "telling", "when": "always", "text": "Lucy is up on the wood store roof with a shovel, and a cloth tied over her mouth. She was up there before anybody else was awake.", "from": "new"}

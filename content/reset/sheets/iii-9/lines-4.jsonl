@@ -222,15 +222,15 @@
 {"id": "wedding.41", "in": "wedding", "seq": 41, "who": "thomasina", "when": "always", "text": "I'll sit down after this one.", "from": "new"}
 {"id": "wedding.42", "in": "wedding", "seq": 42, "who": "telling", "when": "hall_up", "text": "It's hot in the hall, and you go out to the step for some air. Your hands are green. Inside, they're moving the last of the benches so there's more room to dance.", "from": "new"}
 {"id": "wedding.42.v2", "in": "wedding", "seq": 42, "who": "telling", "when": "always", "text": "It's hot by the fire, and you go and stand under the lamp for some air. Your hands are green. Behind you they're moving the last of the benches so there's more room to dance.", "from": "new"}
-{"id": "toll.1", "in": "toll", "seq": 1, "who": "telling", "when": "knot_now=mine", "text": "There's a string across the town end of the causeway this morning, tied at both ends with the knot you use on the snares. Toby, Maud and Ivo are behind it. They've got one of Mary's crocks on a flat stone.", "from": "new"}
-{"id": "toll.1.v2", "in": "toll", "seq": 1, "who": "telling", "when": "always", "text": "There's a string across the town end of the causeway this morning. Toby, Maud and Ivo are behind it. They've got one of Mary's crocks on a flat stone.", "from": "new"}
+{"id": "toll.1", "in": "toll", "seq": 1, "who": "telling", "when": "knot_now=mine", "text": "There's a string across the town end of the causeway, tied at both ends with the knot you use on the snares. Toby, Maud and Ivo are behind it. They've got one of Mary's crocks on a flat stone.", "from": "new"}
+{"id": "toll.1.v2", "in": "toll", "seq": 1, "who": "telling", "when": "always", "text": "There's a string across the town end of the causeway. Toby, Maud and Ivo are behind it. They've got one of Mary's crocks on a flat stone.", "from": "new"}
 {"id": "toll.2", "in": "toll", "seq": 2, "who": "telling", "when": "always", "text": "Ivo sees you coming, and whistles through the gap in his teeth.", "from": "new"}
 {"id": "toll.3", "in": "toll", "seq": 3, "who": "toby", "when": "always", "text": "You have to pay to go on the causeway. You can pay with anything except mud. I'm allowed to say what's mud.", "from": "path"}
 {"id": "toll.4", "in": "toll", "seq": 4, "who": "telling", "when": "always", "text": "You find a bit of cord in your pocket. Toby looks at both sides of it, and lets you put it in the crock. There's a spoon in there already, and two buttons, a crust, a feather and a good nail.", "from": "new"}
 {"id": "toll.5", "in": "toll", "seq": 5, "who": "maud", "when": "always", "text": "The feather's called Constance.", "from": "new"}
 {"id": "toll.6", "in": "toll", "seq": 6, "who": "lewis", "when": "always", "text": "That's my nail. I want it back.", "from": "new"}
 {"id": "toll.7", "in": "toll", "seq": 7, "who": "toby", "when": "always", "text": "You can't have it back. You paid it.", "from": "new"}
-{"id": "toll.8", "in": "toll", "seq": 8, "who": "telling", "when": "always", "text": "Sorrel comes down the bank to the string. They've paid once this morning already, and they aren't going across. They've brought a pine cone.", "from": "new"}
+{"id": "toll.8", "in": "toll", "seq": 8, "who": "telling", "when": "always", "text": "Sorrel comes down the bank to the string. They've paid once already, and they aren't going across. They've brought a pine cone.", "from": "new"}
 {"id": "toll.9", "in": "toll", "seq": 9, "who": "sorrel", "when": "always", "text": "May I ask what the paying is for?", "from": "path"}
 {"id": "toll.10", "in": "toll", "seq": 10, "who": "toby", "when": "always", "text": "It's for going across.", "from": "path"}
 {"id": "toll.11", "in": "toll", "seq": 11, "who": "sorrel", "when": "always", "text": "Thank you.", "from": "path"}
