@@ -211,7 +211,8 @@ tuft_and_comb = ["oval 15 5 ink | fade 0.4 | at 0 6", "oval 14 9 greyhair0", "ov
 small = "1 | sub 32 16 16 16 | trim | size 10 11 | ramp rust | mul 0.9 0.9 0.9"
 middle = "1 | sub 48 16 16 16 | trim | size 14 15 | ramp rust | mul 0.9 0.9 0.9"
 large = "middle | each 7,0 0,7 14,7"
-face = ["flat_stone.stone | size 26 20 | ramp brownstone | mul 0.62 0.62 0.66 | each 0,3 38,4", "flat_stone.stone | size 30 22 | ramp brownstone | mul 0.7 0.7 0.74 | at 17 0", "small | each 5,9 47,10", "middle | at 25 6", "flat_stone.stone | size 12 7 | ramp brownstone | mul 0.62 0.62 0.66 | each 14,17 40,17", "rect 1 1 ink | fade 0.004 | each 0,0 63,23"]
+_boulder = ["oval 16 13 ash0 | mul 0.66 0.66 0.69", "oval 14 11 ash0 | at 1 1", "oval 9 6 ash0 | mul 1.14 1.17 1.15 | at 3 2", "rect 4 1 ash0 | mul 1.3 1.33 1.32 | at 5 2", "rect 3 1 ash0 | mul 0.78 0.78 0.8 | at 7 9", "rect 2 1 ash0 | mul 0.78 0.78 0.8 | at 3 7", "rect 1 2 ash0 | mul 0.8 0.8 0.82 | at 11 4", "rect 2 1 ash0 | mul 1.14 1.17 1.15 | at 9 6"]
+face = ["_boulder | size 18 18 | at 0 6", "_boulder | size 18 17 | at 46 7", "_boulder | size 22 22 | at 10 1", "_boulder | size 22 21 | at 34 2", "_boulder | size 26 24 | at 19 0", "small | at 8 9", "middle | at 25 5", "small | at 46 10", "_boulder | size 13 10 | at 0 16", "_boulder | size 16 11 | at 7 16", "_boulder | size 13 8 | at 20 18", "_boulder | size 15 9 | at 31 17", "_boulder | size 16 11 | at 42 16", "_boulder | size 12 9 | at 53 17", "rect 1 1 ink | fade 0.004 | each 0,0 63,25"]
 home = ["large | mul 0.9 0.9 0.92", "small | mul 0.75 0.75 0.8 | at 9 0", "rect 1 1 ink | fade 0.004 | each 0,0 27,22"]
 
 [mud_footprints]
