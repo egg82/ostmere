@@ -9,11 +9,11 @@ from ...economy.cards import state_of
 from ...economy.hands.days import waits_of
 from ...economy.hands.people import crews_now, day_key
 from ...economy.placing.on_crew import in_town
-from ...economy.limits.asked import rule_fits, until_fits
+from ...economy.limits.asked import MOST_COUNTED, rule_fits, until_fits
 from ...economy.placing.party_waits import waits_for_press
 from ...economy.placing.town_mixes import all_of
 from ...economy.stages import mixable
-from ...economy.state import CardShare, Mix, MixShare, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
+from ...economy.state import CardShare, Economy, Mix, MixShare, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ...economy.steps import Change
 from ...economy.stores import Town
 from ...economy.mixes.inside import inside
@@ -27,6 +27,9 @@ from ..work import Queueing, queues_as
 WHOLE = 10_000
 MOST_QUEUED = 64
 """As many as main's queue takes (its api/limits.py, MAX_QUEUE)."""
+MOST_MIXES = 256
+MOST_NAME = 64
+"""As long as main's (its api/limits.py, MAX_NAME)."""
 
 
 def has(town: Town, mix: MixId) -> bool:
@@ -37,10 +40,22 @@ def here(town: Town, who: PersonId | CrewId) -> bool:
     return who == PLAYER or who in in_town(town) or who in crews_now(town) or who in all_of(town.economy)
 
 
+def room_for(economy: Economy, mix: MixId) -> bool:
+    """The save has the mix, or can have one more. The game's own are made without asking."""
+    return len(economy.mixes) < MOST_MIXES or any(m.id == mix for m in economy.mixes)
+
+
+def name_fits(name: str | None, was: str) -> bool:
+    """A name that the save has already is as long as it is: it may be sent again."""
+    return name is None or len(name) <= MOST_NAME or name == was
+
+
 def mix_asked(catalogue: Catalogue, town: Town, action: SaveMix) -> Change | Refusal:
     """A card that isn't open can stay in a mix that has it, but not come into one."""
     was = next((m for m in town.economy.mixes if m.id == action.mix), None)
     name = action.name if action.name is not None else was.name if was else "" if town.economy.mixes else own_words(catalogue).get("first_mix", "")
+    if not room_for(town.economy, action.mix) or not name_fits(action.name, was.name if was else ""):
+        return Refusal(Why.BAD_SHAPE)
     named = [part.card if isinstance(part, CardShare) else part.mix for part in action.parts]
     mixes = {m.id: m.parts for m in town.economy.mixes} | {action.mix: action.parts}
     if len(set(named)) < len(named) or any(p.share_bp <= 0 for p in action.parts) or sum(p.share_bp for p in action.parts) > WHOLE:
@@ -99,6 +114,9 @@ def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | 
             return Refusal(Why.GONE)
         elif not until_fits(town, entry.until):
             return Refusal(Why.BAD_SHAPE)
+    past = {_uncounted(entry) for entry in town.economy.orders.queue if isinstance(entry, QueuedTap | QueuedRun) and entry.times > MOST_COUNTED}
+    if any(isinstance(entry, QueuedTap | QueuedRun) and entry.times > MOST_COUNTED and _uncounted(entry) not in past for entry in queue):
+        return Refusal(Why.BAD_SHAPE)
     if not action.tapped:
         return orders.QueueSet(queue)
     if not queue or not isinstance(queue[0], QueuedRun):
