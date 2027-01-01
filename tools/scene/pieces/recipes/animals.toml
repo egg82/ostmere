@@ -28,6 +28,8 @@ standing_12 = ["green | at -4 8", "deer_standing | each 14,2 40,2 66,2 92,2 118,
 standing_6 = ["green | at -4 8", "deer_standing | each 20,10 48,18 76,10 104,18 132,10 160,18"]
 lying_12 = ["green | at -4 8", "deer_lying | each 14,2 40,2 66,2 92,2 118,2 144,2 27,16 53,16 79,16 105,16 131,16 157,16"]
 lying_6 = ["green | at -4 8", "deer_lying | each 20,10 48,18 76,10 104,18 132,10 160,18"]
+_pressed = ["oval 34 13 ash | fade 0.18", "oval 30 10 print | fade 0.55 | at 2 1", "oval 20 5 print | fade 0.5 | at 7 4"]
+pressed = "_pressed | each 0,0 38,3 76,0"
 
 [grey_cats]
 _cat = "1 | sub 8 17 12 18"
