@@ -238,6 +238,11 @@ jobs:
         name: Wait for Postgres
         working-directory: app
         run: for _ in $(seq 60); do python -c "import psycopg; psycopg.connect('$ASHFALL_TEST_PG').close()" 2>/dev/null && break; sleep 1; done
+      - name: Calls of the live game's view and action
+        working-directory: app
+        run: |
+          python -m tools.compile_sheets
+          python -m tools.view_calls
       - working-directory: app
         run: |
           DATABASE_URL="$ASHFALL_TEST_PG" python -m ashfall_app.db migrate

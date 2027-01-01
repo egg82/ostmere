@@ -237,6 +237,15 @@ suite still runs in seconds.
   and fails only if it is over both times, since a busy neighbour spoils one attempt, not two. Each attempt prints both
   sides' fastest samples in CPU seconds, but nothing gates them, so slow drift is the blind spot: each pull request is compared
   with its parent, and slowdowns under 12% add up. When touching the step path, read the printed absolute numbers. If a live step gets slow, look first at `rebuild`'s per-store `net`/`line`/`aimed_stack` and at `events()`.
+- **The live game's view and action are held to a count of calls**, in the same `engine-bench` job, since the timing
+  above runs only the old game. `app/tools/view_calls.py` counts the game's own function calls (Python frames under
+  `app/ashfall_app`) in one view and one action of a large town, `app/tests/game/returns/large.save` (the driver's play,
+  27 cards), with the caches warm. A count moves about 15 between hash seeds and reads the same on Python 3.13 and 3.14.
+  `app/tests/held/view_calls.json` holds `view` 330,000 and `act` 130,000, about 1.3 times what main made when the gate
+  arrived (view 248,912, act 99,558). Over the 15 merges before, view read 237,667 to 251,235 and act 99,259 to
+  100,000, outside the slowdown it was made for (#2019: view 707,936, act 265,241). Over a held count fails; under 0.6
+  of it fails as stale, to be lowered. It sees calls, not the time inside one: a loop that got slower without calling
+  anything passes.
 - **How long a return takes is a readout** in the summary of its own `return-times` job (`app/tools/return_times.py`): the new game's open
   after 1 and 7 days away, on a town kept of each of i-1, i-2 and i-3 (`app/tests/game/returns/`), the merge-base beside
   this build, in wall seconds and as a ratio. No time fails it; a run that measured nothing does. One run of the same
