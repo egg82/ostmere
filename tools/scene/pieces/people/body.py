@@ -30,6 +30,8 @@ class Figure:
     sheet: Image.Image
     worn: Mapping[str, Image.Image] = field(default_factory=dict[str, Image.Image])
     foot_out: bool = False
+    marked: bool = False
+    """What is worn and held is drawn as its mark (recipe.py)."""
 
     @property
     def child(self) -> bool:

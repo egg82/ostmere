@@ -21,7 +21,7 @@ from pieces.forms.frost import FIRE, STONE, film, rime
 from pieces.forms.land import short_drying_wall
 from pieces.ops import CLEAR, mul, remap, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
-from pieces.recipe import States
+from pieces.recipe import MARK, States, lit
 
 
 def _wetted(img: Image.Image) -> Image.Image:
@@ -137,6 +137,11 @@ def hot_pool(parts: Sequence[Image.Image]) -> States:
         "crack": cracked(34, 9, 1, 28, [INKS["black"]], INKS["stonedark"])}
 
 
+def _lit(made: States, loop_of: str) -> States:
+    """With the marks of a loop in which something burns (recipe.py)."""
+    return made | {f"{MARK}{n}": lit(i, None, "red+brown+yellow+light") for n, i in made.items() if n.startswith(f"{loop_of}_")}
+
+
 def far_glows(_: Sequence[Image.Image]) -> States:
     red, amber = (RAMPS["ember"][1], RAMPS["ember"][0]), (RAMPS["ember"][2], RAMPS["ember"][1])
     small, wide = flame(7, 11), glow(44, 26, amber, 190)
@@ -151,7 +156,7 @@ def far_glows(_: Sequence[Image.Image]) -> States:
 
     def moving(t: float) -> Image.Image:
         return over((glow(76, 34, (INKS["glow"], INKS["flame"]), 190, 0.08)(t), 10 + round(7 * wave(t)), 0), size=(96, 34))
-    return loop("red", glow(40, 12, red, 210)) | loop("fire", fire) | loop("wide", moving)
+    return loop("red", glow(40, 12, red, 210)) | _lit(loop("fire", fire), "fire") | loop("wide", moving)
 
 
 def scorch_mark(_: Sequence[Image.Image]) -> States:
@@ -162,7 +167,7 @@ def scorch_mark(_: Sequence[Image.Image]) -> States:
 def ground_crack(_: Sequence[Image.Image]) -> States:
     hot, dark = RAMPS["ember"], RAMPS["char"]
 
-    def lit(t: float) -> Image.Image:
+    def crack(t: float) -> Image.Image:
         halo = glow(96, 26, (hot[2], hot[1]), 120, 0.15)(t)
         return over((halo, 0, 0), (cracked(96, 26, 2, 32, [hot[3], hot[2], hot[1]], dark[0]), 0, 0), size=(96, 26))
 
@@ -171,7 +176,7 @@ def ground_crack(_: Sequence[Image.Image]) -> States:
         return over((pit, 0, 0), (glow(70, 10, (hot[1], hot[0]), 150, 0.15)(t), 13, 15), size=(96, 40))
     vapour = plume(80, 36, "white", (2, 6), 11, 170, 16, 0, 8)
     pit = cracked(96, 40, 9, 33, [dark[0], dark[0], dark[1]], RAMPS["earth"][2])
-    return (loop("lit", lit) | {"shut": cracked(96, 26, 0, 32, [dark[0]], RAMPS["earth"][0])} | loop("burst_dull", dull)
+    return (_lit(loop("lit", crack), "lit") | {"shut": cracked(96, 26, 0, 32, [dark[0]], RAMPS["earth"][0])} | loop("burst_dull", dull)
             | loop("burst", lambda t: over((pit, 0, 16), (vapour(t), 8, 0), size=(96, 56))))
 
 
@@ -207,7 +212,7 @@ def red_line(_: Sequence[Image.Image]) -> States:
     def night(t: float) -> Image.Image:
         k = 0.88 + 0.12 * wave(t)
         return painted(160, 9, lambda x, y: (hot[2] if y == 7 else hot[1], round((255 if y >= 7 else 26 * y) * k)))
-    return loop("night", night) | {"day": painted(160, 2, lambda x, y: (RAMPS["red"][3], 120))}
+    return _lit(loop("night", night), "night") | {"day": painted(160, 2, lambda x, y: (RAMPS["red"][3], 120))}
 
 
 def ash_dunes(_: Sequence[Image.Image]) -> States:
@@ -221,7 +226,8 @@ def ash_dunes(_: Sequence[Image.Image]) -> States:
 
 def burning_stick(_: Sequence[Image.Image]) -> States:
     """The flame only, as steps for the recipe to set on the stick."""
-    return {f"_{n}": img for n, img in loop("flame", flame(6, 10)).items()}
+    made = {f"_{n}": img for n, img in loop("flame", flame(6, 10)).items()}
+    return _lit(made, "_flame")
 
 
 ALL: dict[str, Callable[[Sequence[Image.Image]], States]] = {f.__name__: f for f in (

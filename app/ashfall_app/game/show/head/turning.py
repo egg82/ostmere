@@ -15,13 +15,14 @@ from ....economy.hands.days import begun, one_off
 from ....economy.limits.rooms import has_room, running_now
 from ....economy.loads.laying import can_lay, lay_turns, price
 from ....economy.loads.lying import by_load, count_of, lies
+from ....economy.needs.rules_over import live_taps
 from ....economy.needs.town import fires_out, handed, turns
 from ....economy.plan import NIGHTFALL
 from ....economy.settling import notch
 from ....economy.settling.instant import Instant
 from ....economy.settling.spans import moved, reaches
 from ....economy.shares import NONE
-from ....economy.state import Day, Economy, TapRule
+from ....economy.state import Day, Economy
 from ....economy.stores import Town, amount_in, cap, put
 from ....engine.core.ids import CardId, StoreId
 
@@ -101,7 +102,7 @@ def _load_end(at: Instant, name: CardId) -> int | None:
     card = town.plan.catalogue.cards.get(name)
     if card is None or not by_load(card):
         return None
-    ruled = any(isinstance(rule, TapRule) and rule.card == name for rule in town.economy.days.get(PLAYER, Day(None)).rules)
+    ruled = any(card.id == ruled for _, ruled in live_taps(town))
     if ruled and can_lay(_there(town, count_of(card), 0), card):
         return None
     return reaches(at.table.rates.get(count_of(card), NONE), town.economy.time, -lies(town.economy.stores, card))
@@ -259,7 +260,7 @@ def _stopped(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
 def _laid(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
     """A rule or an entry lays its next load, beside whatever the hands do."""
     town = at.town
-    asked = [rule.card for rule in town.economy.days.get(PLAYER, Day(None)).rules if isinstance(rule, TapRule)]
+    asked = [card for _, card in live_taps(town)]
     cards = [card for name in dict.fromkeys(asked) if by_load(card := town.plan.catalogue.cards[name]) and not lies(town.economy.stores, card)]
     for store, mark in lay_turns(town):
         if (when := _second(at, store, mark)) is not None:

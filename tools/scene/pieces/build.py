@@ -29,7 +29,7 @@ from draw import kit   # tools/scene, on the path from the line above
 from pieces import figures, forms, today
 from pieces.forms import drawn
 from pieces.ops import trim
-from pieces.recipe import SHAPES, States, states
+from pieces.recipe import MARK, SHAPES, States, flames, states
 
 Row = dict[str, Any]
 Recipe = dict[str, str | list[str] | dict[str, str]]
@@ -79,13 +79,17 @@ def people() -> dict[str, Any]:
     return tomllib.loads((HERE / "people.toml").read_text())
 
 
+def on_a_person(row: Row) -> bool:
+    return row["kind"] == "person" or row["id"] == LENS
+
+
 def shown_as(row: Row, img: Image.Image) -> Image.Image:
     """At the scene's scale. An effect keeps its whole canvas, so that a loop's frames stay in register."""
     if row.get("from") == "today":
         return img
     if row["kind"] == "effect":
         return kit.up(img)
-    return figures.finish(img, lined=row["id"] != "player") if (row["kind"] == "person" or row["id"] == LENS) and img.size == (figures.SIDE, figures.SIDE) else kit.up(trim(img))
+    return figures.finish(img, lined=row["id"] != "player") if on_a_person(row) and img.size == (figures.SIDE, figures.SIDE) else kit.up(trim(img))
 
 
 def parts(row: Row) -> list[Row]:
@@ -127,10 +131,27 @@ def make(row: Row, book: Mapping[str, Recipe], packs: Path, done: Mapping[str, S
     cuts = [cut(p, packs) for p in parts(row)]
     draw = forms.FORMS.get(row["id"])
     made = states(book.get(row["id"], {}), cuts, done, draw(cuts) if draw else None)
-    if "_sheet" not in made:
+    if "_sheet" not in made or not on_a_person(row):
         return made
-    table = people()
-    return made | figures.poses(made, table["people"].get(row["id"], {}), table["wear"])
+    person, wear = people()["people"].get(row["id"], {}), people()["wear"]
+    return made | figures.poses(made, person, wear) | figures.marks(made, person, wear)
+
+
+def flames_name(state: str, looped: Iterable[str]) -> str:
+    """What the picture of only what burns in a state is called. A loop's are a loop too."""
+    base, _, frame = state.rpartition("_")
+    return f"{base}_flames_{frame}" if base in looped else f"{state}_flames"
+
+
+def burning(recipe: Recipe, made: Iterable[str]) -> dict[str, str]:
+    """By a state or a loop of them: the drawing that has only what burns in it, its own or the one its recipe names."""
+    names = [n for n in made if not n.startswith("_")]
+    looped = loops(names)
+    out = {n: str(v["flames"]) for n, v in recipe.items() if isinstance(v, dict) and "flames" in v}
+    for n in (n for n in names if f"{MARK}{n}" in set(made)):
+        base = n.rpartition("_")[0]
+        out |= {base: f"{base}_flames"} if base in looped else {n: f"{n}_flames"}
+    return out
 
 
 def loops(names: Iterable[str]) -> dict[str, dict[str, int]]:
@@ -157,10 +178,15 @@ def write(out: Path, table: Mapping[str, Row], order: Iterable[str], book: Mappi
         cut_already = {n for n, v in book.get(piece, {}).items() if isinstance(v, dict) and "today" in v}
         """A person's state from today's scene code is at the scene's scale already (pieces/people/at_work.py)."""
         shown = {n: i if n in cut_already else shown_as(table[piece], i) for n, i in done[piece].items() if not n.startswith("_")}
+        marks = {n: done[piece][f"{MARK}{n}"] for n in shown if f"{MARK}{n}" in done[piece]}
+        marks = {n: i if n in cut_already else shown_as(table[piece], i) for n, i in marks.items()}
         stands = {}
         if table[piece].get("from") == "today":
             stands = {"foot": today.foot(shown)}
+            marks = {n: i.crop(today.box(shown)) for n, i in marks.items()}
             shown = {n: i.crop(today.box(shown)) for n, i in shown.items()}
+        looped = loops(shown)
+        shown |= {flames_name(n, looped): flames(shown[n], marks[n]) for n in marks}
         folder = out / piece
         folder.mkdir(parents=True, exist_ok=True)
         for old in set(folder.glob("*.png")) - {folder / f"{n}.png" for n in shown}:
@@ -168,7 +194,7 @@ def write(out: Path, table: Mapping[str, Row], order: Iterable[str], book: Mappi
         for name, img in shown.items():
             img.save(folder / f"{name}.png")
         manifest[piece] = {"id": piece, "kind": table[piece]["kind"], "digest": digest(table[piece], done[piece], packs),
-                           "loops": loops(shown), **stands,
+                           "loops": loops(shown), "flames": burning(book.get(piece, {}), done[piece]), **stands,
                            "states": {n: {"file": f"{piece}/{n}.png", "size": list(i.size)} for n, i in shown.items()}}
     return manifest
 

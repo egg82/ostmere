@@ -13,6 +13,7 @@ from ..limits.rooms import CROWDED, RULED
 from ..limits.rule_lines import full, lines
 from ..loads.laying import beside
 from ..loads.lying import by_load
+from ..needs.rules_over import over_by
 from ..settling.free import free
 from ..shares import NONE, WHOLE
 from ..stages import under_way
@@ -23,9 +24,9 @@ from .days import only, parts_in, waits_of
 from .line_runs import can_begin, waits_to_fill
 
 type Shares = Mapping[CardId, Fraction]
+"""Parts of one's time. What they leave of the whole is idle."""
 _SAVED = Same[dict[MixId | None, Shares]](6, both)
 _RETIRED = Same[dict[MixId, tuple[CardId, ...]]](6, both)
-"""Parts of one's time. What they leave of the whole is idle."""
 
 
 @dataclass(frozen=True)
@@ -98,8 +99,8 @@ def queued_mix(town: Town) -> QueuedMix | None:
 
 
 def rule_holds(town: Town, day: Day, n: int) -> bool:
-    """Whether the rule at that position of the day holds now, whatever it runs and whether or not that can run."""
-    return not any(waiting(town, day, n))
+    """Whether the rule at that position of the day holds now, whatever it runs and whether or not that can run. One that is over never does."""
+    return not any(waiting(town, day, n)) and over_by(town, day.rules[n]) is None
 
 
 def waiting(town: Town, day: Day, n: int) -> tuple[bool, ...]:
@@ -266,7 +267,7 @@ def _on(town: Town, rule: Rule, when: RuleKind | None, was: bool) -> bool:
     if not when.over and full(town, when.store):
         return False
     there, line = free(town, when.store), lines(town, rule, when)[was]
-    return there > line if when.over else there < line
+    return (there > line if when.over else there < line) and over_by(town, rule) is None
 
 
 def in_use(economy: Economy) -> set[MixId | None]:

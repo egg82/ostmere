@@ -13,11 +13,12 @@ from ..cards import paces
 from ..hands.line_runs import bar_now, needs_of, rate_of, rest_of, whole
 from ..hands.times import WORKED
 from ..limits.floors import floor
+from ..needs.rules_over import live_taps
 from ..plan import Plan
 from ..settling.instant import Instant
 from ..settling.spans import reaches
 from ..shares import NONE, Line, Table
-from ..state import Day, Economy, Finished, QueuedRun, QueuedTap, TapRule
+from ..state import Day, Economy, Finished, QueuedRun, QueuedTap
 from ..stores import Town, amount_in
 
 
@@ -104,7 +105,7 @@ def asked(at: Instant) -> Iterator[int]:
 def lines_of(town: Town) -> set[CardId]:
     """Those that a rule or an entry of the queue may run, and those with a bar."""
     day = town.economy.days.get(PLAYER, Day(None))
-    ruled = {rule.card for rule in day.rules if isinstance(rule, TapRule) and town.plan.catalogue.cards[rule.card].standing}
+    ruled = {card for _, card in live_taps(town) if town.plan.catalogue.cards[card].standing}
     return ruled | {entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)} | day.bars.keys()
 
 

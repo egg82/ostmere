@@ -5,6 +5,7 @@ import { percent, rowSaid } from "../mixes/facts";
 import { ruleMarks } from "../mixes/rules/level";
 import { canMake } from "../mixes/rules/rulechoices";
 import { onStore, rulesOpen } from "../mixes/rules/ruleset";
+import { overSaid } from "../mixes/rules/shown";
 import { keyOf, listedDays, refOf, shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
@@ -33,7 +34,7 @@ function doneBy(view: View, card: string): { share: number; said: string; to: Wh
 
 interface Line { key: string; cls: string; says: (Node | string)[]; to: Where | null }
 
-const text = (tag: "span" | "b" | "i", words: string, cls = ""): HTMLElement => el(tag, cls, words);
+const text = (tag: "span" | "b" | "i" | "small", words: string, cls = ""): HTMLElement => el(tag, cls, words);
 
 function sourceLines(ctx: ScreenContext, view: View, store: Store): Line[] {
   const takes = store.wants.length > 0 ? [...store.sources.filter((s) => s.rate > 0), ...store.wants] : store.sources;
@@ -68,7 +69,9 @@ function ruleLines(ctx: ScreenContext, view: View, store: Store): Line[] {
     const { when } = rule;
     if (!onStore(when) || when.store !== store.store) return [];
     const who = listedDays(view).length > 1 ? `${day.name}, ` : "";
-    return [{ key: `rule ${day.owner} ${n}`, cls: "rate-rule", says: [text("span", `${who}${n + 1}. ${store.name} ${ruleMarks(ctx, when)}`)], to: { page: "rules" as const, id: day.owner, rule: n } }];
+    const line = text("span", `${who}${n + 1}. ${store.name} ${ruleMarks(ctx, when)}`), over = overSaid(ctx, day, n);
+    if (over) line.append(text("small", over));
+    return [{ key: `rule ${day.owner} ${n}${over && " over"}`, cls: over ? "rate-rule passed" : "rate-rule", says: [line], to: { page: "rules" as const, id: day.owner, rule: n } }];
   }));
 }
 

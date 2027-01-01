@@ -37,6 +37,14 @@ function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
   return own && view.queued_can && waitingIn(view) > 0 ? "next" : "otherwise";
 }
 
+const OVER = { need: "rule_need_over", store: "rule_store_over", job: "rule_job_over" } as const;
+
+/** Why the rule at that place can never run again, or nothing where it can. */
+export function overSaid(ctx: ScreenContext, day: Wire["Day"], n: number): string {
+  const over = day.rules_over.find((o) => o.rule === n);
+  return over ? ctx.word(OVER[over.over_by]) : "";
+}
+
 const after = (ctx: ScreenContext, { view, day }: Shown): string => afterJob(ctx, view, day);
 
 /** What Next's row says: whose round the entry before the rules goes after, else that Next is what runs once the hands are free, or nothing. */
@@ -53,7 +61,7 @@ function heldSaid(ctx: ScreenContext, seen: Shown, n: number): string {
   if (on === null && typeof then !== "number") return "";
   const behind = (first: number): string => ctx.word("rule_behind", { n: String(first + 1) });
   if (on !== null && on < n) return behind(on);
-  const first = day.holding.find((m) => !day.passed.includes(m) && !day.jobs_over.includes(m) && !day.background_on.includes(m))!;
+  const first = day.holding.find((m) => !day.passed.includes(m) && !day.background_on.includes(m))!;
   if (first !== n) return behind(first);
   const tapped = day.owner === view.days[0]!.owner ? view.queued.flatMap((r, i) => (i !== view.queued_on && afterRound(r) !== null && "name" in r ? [r.name] : [])) : [];
   const job = tapped[0] ?? jobInHand(view, day);
@@ -70,7 +78,8 @@ function claimedSaid(ctx: ScreenContext, view: View, day: Wire["Day"]): string {
 /** Why it is or isn't on. Of a rule that waits on two things, the first of them that doesn't hold is named. */
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
-  if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
+  const over = overSaid(ctx, day, n);
+  if (over) return over;
   if (day.rule_on === n) return !noMixOn(day) ? onSaid(ctx, seen, rule, n) : day.mix_has === 0 && day.crew_has === null ? claimedSaid(ctx, view, day) : "";
   if (day.background_on.includes(n)) return onSaid(ctx, seen, rule, n);   // its background job runs by it, and another may have the hands
   if (day.passed.includes(n)) return cantRun(ctx, view, rule);
@@ -159,14 +168,14 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
     why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id !== FALLBACK ? reason(ctx, seen, rule, n) : stopped ? "" : rest ? ctx.word("rule_on") : turn(seen) === "otherwise" || ruleAhead(day) !== null ? after(ctx, seen) : "",
     stopped: stopped || (day.kind === "town_mix" && rule.kind === null && id === FALLBACK ? ctx.word("town_open") : ""),
     on,
-    passed: day.passed.includes(n) || day.jobs_over.includes(n),
+    passed: day.passed.includes(n) || overSaid(ctx, day, n) !== "",
     open: open === id,
     draft: id === DRAFT,
     fixed: id === FALLBACK,
     // the mix for otherwise stays last (SC75), and the new rule has no place yet
     movable: id === DRAFT || rule.when?.kind === "otherwise" ? null : String(id),
-    when: { groups: waitGroups(ctx, view), value: waitId(when) },
-    and: { groups: andGroups(ctx, view, when), value: waitId(and_when) },
+    when: { groups: waitGroups(ctx, view, when), value: waitId(when) },
+    and: { groups: andGroups(ctx, view, when, and_when), value: waitId(and_when) },
     use: { groups: useGroups(ctx, view, day, rule), value: useId(rule) },
   };
 }

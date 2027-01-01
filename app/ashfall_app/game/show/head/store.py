@@ -6,7 +6,7 @@ from fractions import Fraction
 from ....design.cards import ByParty
 from ....design.conditions import Atom, Fact
 from ....design.effects import CardTarget, Cause, PersonTarget
-from ....design.ids import PLAYER, EffectId
+from ....design.ids import EffectId
 from ....design.saying.words import digits
 from ....economy.cards import state_of
 from ....economy.limits.cellar import cap_at, cap_stands, full_at
@@ -16,6 +16,7 @@ from ....economy.loads.laying import price
 from ....economy.loads.lying import by_load, count_of, lies
 from ....economy.loop import Instant
 from ....economy.needs.cures import gives
+from ....economy.needs.rules_over import live_taps
 from ....economy.nights.post import leaving
 from ....economy.nights.raids import coming
 from ....economy.nights.weekly import on_order
@@ -24,7 +25,6 @@ from ....economy.settling.free import held
 from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import moved, reaches
 from ....economy.shares import NONE, Line
-from ....economy.state import UNSET, TapRule
 from ....economy.stores import MEAT, NO_CAP, STRIPS, amount_in, cap
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.segments import Segment
@@ -80,7 +80,7 @@ def _wants(d: Desk, store: StoreId, shown: set[CardId]) -> tuple[tuple[str | Non
 
 def _ruled(d: Desk) -> set[CardId]:
     """The cards that a rule of the player's lays."""
-    return {rule.card for rule in d.save.economy.days.get(PLAYER, UNSET).rules if isinstance(rule, TapRule)}
+    return {card for _, card in live_taps(d.at.town)}
 
 
 def next_loads(d: Desk, at: Instant, store: StoreId) -> list[tuple[str, Fraction]]:

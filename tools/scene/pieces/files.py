@@ -29,16 +29,25 @@ def _order(name: str) -> tuple[int, str]:
     return next((n for n, side in enumerate(SIDES) if side in parts[-2:]), len(SIDES)), name
 
 
-def rows(made: Mapping[str, Collection[str]], people: Collection[str], uses: Mapping[str, str]) -> list[dict[str, Any]]:
-    """`made` is each piece's drawings by name, and `uses` who is drawn as another piece."""
+def rows(made: Mapping[str, Collection[str]], people: Collection[str], uses: Mapping[str, str],
+         burning: Mapping[str, Mapping[str, str]] = {}) -> list[dict[str, Any]]:
+    """`made` is each piece's drawings by name, `uses` who is drawn as another piece, and `burning` each piece's
+    `build.burning`: a row has `flames` where something burns."""
     out: list[dict[str, Any]] = []
-    for piece, names in sorted({**made, **{who: made[whose] for who, whose in uses.items()}}.items()):
+    for piece, every in sorted({**made, **{who: made[whose] for who, whose in uses.items()}}.items()):
+        flames = burning.get(uses.get(piece, piece), {})
+        own = {n for n in flames.values() if n.endswith("_flames")}
+        names = {n for n in every if n not in own}
         shown: dict[str, dict[str, Any]] = {state: {"file": state, **loop} for state, loop in build.loops(names).items()}
         if uses.get(piece, piece) in people:
             for name in sorted(names, key=_order):
                 shown.setdefault(poses.state_of(name), {"file": name, "frames": None, "ms": None})
-        out += [{"piece": piece, "state": state, **row} for state, row in sorted(shown.items())
-                if row["file"] != state or row["frames"]]
+        if uses.get(piece, piece) not in people:
+            for state in flames:
+                shown.setdefault(state, {"file": state, "frames": None, "ms": None})
+        burns = {state: {"flames": flames[row["file"]]} for state, row in shown.items() if row["file"] in flames}
+        out += [{"piece": piece, "state": state, **row, **burns.get(state, {})} for state, row in sorted(shown.items())
+                if row["file"] != state or row["frames"] or state in burns]
     return out
 
 
@@ -50,7 +59,7 @@ def main(manifests: list[str]) -> int:
         print("no manifest, nothing written", file=sys.stderr)
         return 1
     table = rows({p: list(m["states"]) for p, m in pieces.items()}, {p for p, m in pieces.items() if m["kind"] == "person"},
-                 build.todays()["uses"])
+                 build.todays()["uses"], {p: m["flames"] for p, m in pieces.items()})
     table += charts.rows()
     (HERE / "files.jsonl").write_text("".join(json.dumps(row) + "\n" for row in table))
     print(f"event=files_written pieces={len(pieces)} rows={len(table)} loops={sum(row['frames'] is not None for row in table)}")

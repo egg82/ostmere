@@ -1,7 +1,7 @@
 """The town picture: what is in each picture and who stands where, from the catalogue, the facts and the clock. Pure.
 `picture` is the way in."""
 import re
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import replace
 from ...design.catalogue import Catalogue
 from ...design.conditions import ALWAYS, Case, Facts
@@ -15,14 +15,15 @@ from ...economy.plan import NIGHTFALL
 from ...economy.settling.by_facts import read_by
 from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
-from ..drawn import Light, Picture
+from ..drawn import FigureView, Layer, Light, Picture, PieceView
 from .ash import ash_in
 from .company import Placed
-from .figures import (Seated, Stand, abed_of, beds_of, burns_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of, up_at_work,
+from .figures import (Seated, Stand, abed_of, beds_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of, up_at_work,
                       whereabouts)
 from .files import Files, files_of
 from .guests import Staged, anchor, at_table, awake, guests, sleeps
-from .not_counted import not_counted
+from .lying import Box, grounds, laid
+from .not_counted import from_post, in_for_now, not_counted
 from .now import Now, focus
 from .pieces import drawn_as, fire_of, lit_as, shown
 
@@ -100,6 +101,15 @@ def _shows(catalogue: Catalogue, facts: Facts, record: Screen, page: Screen | No
     return _said(named.fields.get("name"), facts) or ""
 
 
+def _laid_out(there: Seated, place: Callable[[Seated], Placed], beds: Mapping[str, tuple[int, int, int]], walls: Sequence[Box],
+              size: tuple[int, int]) -> tuple[tuple[PieceView, ...], tuple[FigureView, ...]]:
+    """The things and the people of a picture, once whoever lies has room. What goes with somebody who moved goes too."""
+    placed = place(there)
+    pieces, before = placed.pieces(), (*there.figures, *placed.figures())
+    people = laid(before, {(x, y) for x, y, _ in beds.values()}, walls, [(p.x, p.y) for p in pieces if p.layer is Layer.STANDING], size)
+    return (pieces if people == before else place(replace(there, figures=people)).pieces()), people
+
+
 def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: Now = Now(), told: Facts | None = None,
           staged: Staged | None = None) -> Picture | None:
     """One picture by its own name, such as a scene's backdrop. Things are on their night side in the dark and at dusk too, and people
@@ -113,9 +123,9 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     theirs = "night" if light is Light.NIGHT else "day"
     spots = _of(catalogue, "spots")
     hurt = read_by(catalogue, facts, now.up)
-    here = whereabouts(catalogue) | {person: (Case(ALWAYS, True),) for person in (*hurt, *not_counted(catalogue, facts, now.met))}
-    spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
-    work = {person: spot for person, spot in spot_by.items() if spot is not None}
+    lodgers = from_post(catalogue, facts, now.met) if name in TOWN else frozenset[PersonId]()
+    here = whereabouts(catalogue) | {person: (Case(ALWAYS, True),) for person in (*hurt, *not_counted(catalogue, facts, now.met), *lodgers)}
+    work = {person: spot for person, cards in now.running.items() if (spot := work_spot(catalogue, facts, cards)) is not None}
     heard = staged.heard if staged else ()
     table = at_table(catalogue, facts, staged, spots)
     sitting = {f.person for f in table}
@@ -143,17 +153,18 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     rows = lit_as(_of(catalogue, "scenes"), light)
     things = shown(facts, side, drawn_as(_of(catalogue, "scene"), rows))
     cold = {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, catalogue.effects, now.out)}
+    files = _FILES.of(catalogue, lambda: files_of(_of(catalogue, "files")))
 
     def place(there: Seated, beside: dict[PersonId, Stand]) -> Placed:
         return Placed(facts, name, at, instead, catalogue.cards, things,
                       {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded, **beside},
                       here | {p: (Case(ALWAYS, True),) for p in (*beside, *there.crowded)}, {f.person: (f.x, f.y) for f in there.figures},
                       states_of(rows), feet_of(rows), grounds_of(spots),
-                      layers_of(rows), burns_of(rows), side, anybodys, cold,
+                      layers_of(rows), files.flames, side, anybodys, cold,
                       unlit_of(rows), over_of(rows), inside, staged.who if staged else ())
 
-    beds, abed = beds_of(rows, things), abed_of(_of(catalogue, "poses"))
-    there, beside = seated(everyone, name, now.scene, spots, table=table, beds=beds, abed=abed), dict[PersonId, Stand]()
+    beds, abed = {spot: bed for spot, bed in beds_of(rows, things).items() if spot in at}, abed_of(_of(catalogue, "poses"))
+    there, beside = seated(everyone, name, now.scene, spots, table=table, beds=beds, abed=abed, last=lodgers), dict[PersonId, Stand]()
     if staged is not None and not isinstance(staged.seats, tuple):
         first_look = place(there, {})
         placed_now = {p for p in (PLAYER, *staged.who) if first_look.person(p) is not None}
@@ -170,16 +181,14 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
             there = seated(everyone, name, now.scene, spots, guests(catalogue, facts, missing, spot, None, hurt, asleep), beds=beds, abed=abed)
         elif next_to is not None:
             beside = guests(catalogue, facts, missing, "", next_to, hurt, asleep)
-    seats, placed = there.figures, place(there, beside)
-    files = _FILES.of(catalogue, lambda: files_of(_of(catalogue, "files")))
-
-    pieces = tuple(files.piece(p) for p in placed.pieces())
+    things_there, people = _laid_out(there, lambda seats: place(seats, beside), beds, grounds(things, spots, name, layers_of(rows), facts, anybodys), size)
+    stood = sorted((f for f in people if inside(f.x, f.y)), key=lambda f: (f.y, f.x))
+    pieces = tuple(files.piece(p) for p in (*things_there, *(flames for f in stood for flames in files.held(f))))
     looks, posed = looks_of(catalogue.screens)
-    figures = tuple(replace(files.figure(f), face=face_of(f.person, looks.get(f.person, ()), posed, facts))
-                    for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
+    figures = tuple(replace(files.figure(f), face=face_of(f.person, looks.get(f.person, ()), posed, facts)) for f in stood)
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
-    return Picture(name, _shows(catalogue, told or facts, record, page), *size, light,
-                   pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), *ash_in(record, facts, size, catalogue.states.values()))
+    return Picture(name, _shows(catalogue, told or facts, record, page), *size, light, pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]),
+                   *ash_in(record, facts, size, catalogue.states.values()), in_for_now(lodgers, everyone, spots, name, figures))
 
 
 def picture(catalogue: Catalogue, facts: KeptFacts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:

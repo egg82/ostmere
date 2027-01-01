@@ -1,8 +1,9 @@
 [hall]
-floor = "planks"
+floor = "boards"
 shapes = [
+  { of = "boards", box = [0, 42, 480, 274], built = true, arms = [{ box = [120, 260, 184, 288], built = true }] },
+  { of = "hearthstone", box = [396, 30, 480, 176], built = true },
   { of = "plank_wall", box = [0, 0, 480, 42], built = true },
-  { of = "flags", box = [396, 42, 480, 176], built = true },
   { of = "plank_wall", box = [0, 274, 120, 288], built = true },
   { of = "plank_wall", box = [184, 274, 480, 288], built = true },
 ]

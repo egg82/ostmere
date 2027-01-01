@@ -99,6 +99,7 @@ export class Ahead {
 export function marksOn(day: Wire["Day"], theirs: Wire["Day"], now: readonly number[], was: readonly number[]): Wire["Day"] {
   const at = (n: number): number => now.indexOf(was[n]!);
   const all = (places: readonly number[]): number[] => places.map(at).filter((n) => n >= 0);
+  const over = theirs.rules_over.map((o) => ({ ...o, rule: at(o.rule) })).filter((o) => o.rule >= 0);
   const on = theirs.rule_on === null ? -1 : at(theirs.rule_on);
-  return { ...day, rule_on: on < 0 ? null : on, passed: all(theirs.passed), jobs_over: all(theirs.jobs_over), holding: all(theirs.holding), background_on: all(theirs.background_on), and_waits: all(theirs.and_waits) };
+  return { ...day, rule_on: on < 0 ? null : on, passed: all(theirs.passed), rules_over: over, holding: all(theirs.holding), background_on: all(theirs.background_on), and_waits: all(theirs.and_waits) };
 }
