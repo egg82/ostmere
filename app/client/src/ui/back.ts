@@ -60,10 +60,19 @@ function catchUp(): void {
   }
 }
 
+/** A press on a button takes the player out of the field they type in, which keeps what they typed; so does their back. */
+function leaveField(): void {
+  const at = document.activeElement as HTMLElement | null;
+  if (at?.matches("input, textarea")) at.blur();
+}
+
 function popped(state: State | null): void {
   depth = state?.ostmere ?? 0;
   if (backing) backing = false;
-  else for (let n = stack.length - depth; n > 0 && stack.length > 0; n--) stack.pop()!.closeByBack();   // the player's back, or several entries skipped at once
+  else {
+    leaveField();
+    for (let n = stack.length - depth; n > 0 && stack.length > 0; n--) stack.pop()!.closeByBack();   // the player's back, or several entries skipped at once
+  }
   catchUp();
 }
 

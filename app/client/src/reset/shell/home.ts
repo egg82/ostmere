@@ -122,11 +122,10 @@ function tabsUp<T extends { row: TabRow }>(tabs: readonly T[], view: View, town:
   return wide() ? first : tabs.filter((t) => t.row.id === "book" || first.includes(t));
 }
 
-/** Turns to a page and starts at its top. A keyboard in `home` that the turn takes away is put at the page's title. */
-function fromTop(home: HTMLElement, page: HTMLElement, turn: () => void): void {
+/** Turns to a page. A keyboard in `home` that the turn takes away is put at the page's title. */
+function byTitle(home: HTMLElement, page: HTMLElement, turn: () => void): void {
   const byHand = home.contains(document.activeElement);
   turn();
-  scrollPage(0);
   if (byHand && !home.contains(document.activeElement)) toTitle(page);
 }
 
@@ -197,12 +196,12 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   /** Only what a tab has: a card, a skill, the town's page, a store, a day's rules or a page of the Book. Another place opens over the page. */
   function goTo(to: Where): void {
     forget(); day.close();   // another link leaves the day: that is no Back
-    if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); open()?.tab?.showRule?.(to); return; }
+    if (to.page === "rules") { byTitle(node, page, () => { go("rules"); open()?.tab?.showDay?.(to.id); }); open()?.tab?.showRule?.(to); return; }
     if (to.page === "day") { follow(to, toDay); return; }
     if (to.page === "store") { go("stores"); open()?.tab?.showStore?.(to.id, to.at); return; }
     if (to.page === "book") { go("book"); open()?.tab?.showPage?.(to.id, true); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
-    if (to.page === "place") { fromTop(node, page, () => go("town")); if (to.part === "work_here") open()?.tab?.showWork?.(); return; }
+    if (to.page === "place") { byTitle(node, page, () => { go("town"); scrollPage(0); }); if (to.part === "work_here") open()?.tab?.showWork?.(); return; }
     go(to.page === "skill" || view?.others_jobs.includes(to.id) ? "town" : "work");
     if (to.page === "skill") open()?.tab?.showSkill?.(to.id);
     else open()?.tab?.[to.page === "next" ? "showNext" : "showCard"]?.(to.id, to.open);

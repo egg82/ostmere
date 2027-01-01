@@ -143,7 +143,7 @@ def party_now(town: Town, card: Card) -> Party:
     asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
     kept_from = [c for p in asked if (c := why_not(town, card, p))]
     alone = doer.least == 0 and state.tapped and state.next_party is not None
-    by_itself = state.next_party == () and not alone and (not stays_put(town.plan.catalogue, card, town.facts) or sent_by_next(town.economy, card))
+    by_itself = state.next_party == () and not alone and (not stays_put(card, town.facts) or sent_by_next(town.economy, card))
     rule = rule_for(town, card) if not picked and not alone and state.next_party is not None else None
     ruled = fills(town, card, rule, tuple(p for p in could if p not in cant), len(_ever(town, card, could)) > 1) if rule else None
     unfilled = ruled if isinstance(ruled, Unfilled) else None
@@ -190,11 +190,16 @@ def lost(town: Town, person: PersonId) -> bool:
     return any(town.facts.value(state) in LOST for state in states)
 
 
+def goes_along(town: Town, doer: ByParty) -> bool:
+    """The player goes beside whoever is picked."""
+    return any(m.who == PersonTarget(PLAYER) and town.facts.holds(m.when) for m in doer.along)
+
+
 def needs_player(town: Town, card: Card) -> bool:
     """A party that can't go without them: they go with it, or too few others could ever make up the least (SC86)."""
     doer = card.doer
     assert isinstance(doer, ByParty)
-    if any(isinstance(m.who, PersonTarget) and m.who.person == PLAYER and town.facts.holds(m.when) for m in doer.along):
+    if goes_along(town, doer):
         return True
     could = {*doer.come, *doer.if_empty}
     others = [p for p in _ever(town, card, could) if p != PLAYER]
