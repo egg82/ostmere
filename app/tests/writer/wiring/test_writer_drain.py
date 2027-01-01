@@ -9,7 +9,8 @@ from typing import Any
 import pytest
 from sqlalchemy import delete, func, select
 
-from ashfall_app.db.tables import saves, writer_jobs, writer_lines
+from ashfall_app.db.stored.writer_tables import writer_jobs, writer_lines
+from ashfall_app.db.tables import saves
 from ashfall_app.db.writer_jobs import DAY_S
 from ashfall_app.jobs.writer import drain
 from ashfall_app.rules.schema import Opening

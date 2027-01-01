@@ -47,7 +47,7 @@ class DayView:
     """What runs now: a rule's mix over it, or the same."""
     rules: tuple[Rule, ...]
     passed: tuple[int, ...]
-    """The positions in `rules` of those that hold and are passed over, because their mix can't run."""
+    """The positions in `rules` of those that hold and are passed over, because what they run can't."""
     on: int | None
     """The position in `rules` of the one that sets what runs now, None where none does."""
     holding: tuple[int, ...]
@@ -92,3 +92,5 @@ class DayView:
     """The mix of their own that they were moved off, while it exists."""
     day_off: bool = False
     """They have a day off (SC72): of a crew of several and a town mix, everybody in it."""
+    cannot: tuple[CardId, ...] = ()
+    """While `idle`: the jobs in the mix that runs that nobody whose day it is can ever have, as another's or for want of the skill."""

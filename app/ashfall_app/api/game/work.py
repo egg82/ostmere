@@ -201,6 +201,8 @@ class Card(Wire):
     """The one of the view's `presses` that starting it, or putting it in Next, sounds. Null: it has `press`."""
     mixable: bool
     """save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it."""
+    rule_takes: bool
+    """set_rules takes a rule that names it on any day but the player's, where the row may do it. The player's go by `queue_as`."""
     crews_job: bool
     """A crew has it: "Add job" offers it only on a row whose `may_add` names it."""
     theirs: list[Thing] | None

@@ -26,19 +26,23 @@ FACES = {PlaceId("game:face"): (CardId("first_face"), CardId("sump"))}
 RULED = "ruled:"
 """A tally for the line of a later stretch that a rule has the hands on. It has begun, so it goes on while there is any room and anything of
 what it takes, where another waits for a whole thing of each."""
+CROWDED = "crowded:"
+"""A tally for a job that a rule on anybody's day but the player's asks for, or a rule on a mix that can do nothing else: from when it has no
+room until there is some for a whole thing. The rule is passed over meanwhile."""
 
 
-def has_room(town: Town, card: Card, piles: Set[StoreId] | None = None) -> bool:
+def has_room(town: Town, card: Card, piles: Set[StoreId] | None = None, begun: bool = False) -> bool:
     """For the line that has the hands any room will do, and another begins once there is room for a whole thing. What an open build
     wants always has room, and so has a line that takes nothing. An everyday job of a later stretch has room by the stores alone, whatever
     it takes, or by a build that has started (`laid_for`): the tile, the opened card, the refusal and the hands' letting go all ask here.
-    `piles` are the stores whose spare goes to a pile, for who can't ask `laid_for` since that asks him."""
+    `piles` are the stores whose spare goes to a pile, for who can't ask `laid_for` since that asks him. `begun`: somebody else's hands are
+    on it, so any room will do."""
     if (made := _made(town, card)) is None:
         return True
     in_piles = made & piles if piles is not None else None
     if by_load(card):   # any room at all takes a load
         return any(amount_in(town.economy, store) < cap(town, store) and not packed(town, store) for store in made) or _in_a_pile(town, card, in_piles)
-    if _any_room(town, card, made):
+    if _any_room(town, card, made, begun):
         return True
     return _in_a_pile(town, card, in_piles) if runs_by_tap(card) else any(store in made for _, store in wanting(town))
 
@@ -55,8 +59,8 @@ def laid_for(town: Town, card: Card) -> CardId | None:
     return next((build for store in dict.fromkeys(s for _, s in wants if s in made) if (build := town.goes_to(town, wants, store))), None)
 
 
-def _any_room(town: Town, card: Card, made: frozenset[StoreId]) -> bool:
-    on_it = has_begun(town, card.id)
+def _any_room(town: Town, card: Card, made: frozenset[StoreId], begun: bool = False) -> bool:
+    on_it = begun or has_begun(town, card.id)
     return any(amount_in(town.economy, store) < (cap(town, store) if on_it else _mark(town, store)) and not packed(town, store) for store in made)
 
 

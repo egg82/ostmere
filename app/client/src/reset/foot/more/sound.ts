@@ -1,5 +1,5 @@
-// What Sound's row of the settings opens to (SC65, SC62, SC79): a level for Music and one for Other sounds, and how often
-// music comes. Each is kept on this device (prefs/) and works as it moves; sound/sound.ts hears a level by its input.
+// What Sound's row of the settings opens to (SC65, SC62, SC79): a level for Music, one for Ambience and one for Buttons,
+// and how often music comes. Each is kept on this device (prefs/) and works as it moves; sound/sound.ts hears a level by its input.
 import { choose, chosen, type Chosen } from "../../../prefs/choices";
 import { noteSetting } from "../../../telemetry";
 import { el, setText } from "../../../ui/dom";
@@ -8,7 +8,7 @@ import type { WordId } from "../../shell/words";
 import { levelOf, type LevelKind } from "../../sound/levels";
 import { button } from "./row";
 
-const LEVELS: readonly (readonly [LevelKind, WordId])[] = [["music", "level_music"], ["others", "level_others"]];
+const LEVELS: readonly (readonly [LevelKind, WordId])[] = [["music", "level_music"], ["ambience", "level_ambience"], ["buttons", "level_buttons"]];
 const PLAYS: readonly (readonly [NonNullable<Chosen["plays"]>, WordId])[] = [["seldom", "music_seldom"], ["sometimes", "music_sometimes"], ["often", "music_often"]];
 
 export class SoundLevels {

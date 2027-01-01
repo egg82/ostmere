@@ -270,11 +270,10 @@ def orders(play: str, hers: bool) -> list[dict[str, Any]]:
 
 
 def runs_all(save: Save, who: PersonId) -> list[str]:
-    """The one card of each rule's mix. Background work is in no mix, so its rule goes on tapping it."""
+    """The job of each rule: the one it names, or the one card of its mix."""
     out = list[str]()
     for rule in save.economy.days[who].rules:
         if isinstance(rule, TapRule):
-            assert rule.card == "drying_wall", rule
             out.append(str(rule.card))
             continue
         assert isinstance(rule, MixRule)
@@ -298,13 +297,14 @@ def hers(play: str) -> None:
 
 
 def on_a_card(play: str) -> None:
-    """Record 39 with rulings 452 and 462."""
+    """Record 39 with rulings 452 and 1155."""
     was, now = pair(play)
     assert any(isinstance(r, TapRule) for r in was.economy.days[PLAYER].rules) and any(isinstance(r, TapRule) for r in was.economy.days[CREW].rules)
     for who, of_hers in ((PLAYER, False), (LUCY, True)):
         wants = [Otherwise() if o["when"] == "AfterTime" else at_most(o["subject"]["store"], o["value"], o["release"]) for o in orders(play, of_hers)]
         assert wants and [r.when for r in now.economy.days[who].rules] == wants
         assert runs_all(now, who) == [GOES_ON[o["then"]] for o in orders(play, of_hers)]
+        assert [isinstance(r, MixRule) for r in now.economy.days[who].rules] == [isinstance(when, Otherwise) for when in wants]
 
 
 def flag(save: Save, name: str) -> object:
@@ -461,7 +461,7 @@ def test_two_cards_that_become_one_bring_both_shares_and_cook_roots_keeps_its_ow
 
 
 def test_a_mix_with_cook_roots_stops_once_the_pot_hangs() -> None:
-    """It goes on until then, and what it waits for is a later stretch's (SC43)."""
+    """It goes on until then, and what it waits for is a later stretch's (SC43). A rule on it names the pot from then on, on anybody's day (1157)."""
     was = before("base")
     now = over(replace(was, economy=replace(was.economy, mixes=(Mix(MixId("both"), "both", (
         CardShare(CardId("cook_roots"), 2_500), CardShare(CardId("woodcutting"), 7_500))),))))
@@ -471,6 +471,14 @@ def test_a_mix_with_cook_roots_stops_once_the_pot_hangs() -> None:
         economy = replace(now.economy, cards={**now.economy.cards, CardId("hang_pot"): CardState(stage=stage)})
         town = Seam().town(economy, made(), facts_of(replace(now, economy=economy), made(), Seam()))
         assert shares_of(town, mix) == shares
+    roast, pot, hungry = CardId("cook_roots"), CardId("cook_pot"), NeedIs(StateId("hungry"))
+    low, few, wood = at_most("roots", 5, 9), at_most("roots", 2, 4), TapRule(at_most("roots", 5, 9), CardId("cut_wood"))
+    day = Day(None, (wood, TapRule(low, roast, hungry), TapRule(few, roast), TapRule(few, pot), wood), on=(1, 4), and_on=(1,), made=(1, 3, 4))
+    ruled = replace(now, economy=replace(now.economy, days={PLAYER: day, LUCY: day}))
+    assert settled(ruled, made(), Seam()).economy.days == ruled.economy.days
+    hung = replace(ruled, economy=replace(ruled.economy, cards={**ruled.economy.cards, CardId("hang_pot"): CardState(stage=1)}))
+    named = Day(None, (wood, TapRule(low, pot, hungry), TapRule(few, pot), wood), on=(1, 3), and_on=(1,), made=(1, 3))
+    assert settled(hung, made(), Seam()).economy.days == {PLAYER: named, LUCY: named}
 
 
 def test_a_job_that_ends_with_the_opening_keeps_its_row_and_the_others_have_its_share() -> None:
@@ -530,19 +538,19 @@ def test_the_tap_and_the_queue_under_way_end_and_a_rule_that_goes_on_stays_on() 
     assert over(with_rules(*taps, on=(0, 3))).economy.days[PLAYER].on == (0, 3)
 
 
-def test_a_rule_that_tapped_takes_a_mix_that_is_the_card_alone_or_gets_one() -> None:
-    """Two taps that become one card share it. A mix with less than all of the card isn't it, and an id that is taken is left alone."""
+def test_a_rule_that_names_a_job_names_the_one_that_follows_and_only_where_it_cant_has_a_mix_of_it_alone() -> None:
+    """The heap is only there from the hand-over on. On anybody's day but the player's no rule names cook_roots, which is no standing job.
+    A mix with less than all of the card isn't it, and an id that is taken is left alone."""
     def mix(name: str, share: int) -> Mix:
-        return Mix(MixId(name), "Mine", (CardShare(CardId("forage"), share),))
-    tap = TapRule(at_most("roots", 5, 9), CardId("forage"))
-    had = over(with_rules(tap, mixes=(mix("some", 9_000), mix("all", 10_000)))).economy
-    assert had.days[PLAYER].rules == (MixRule(tap.when, MixId("all")),) and len(had.mixes) == 2
-    wood = [TapRule(at_most("damp_wood", 5, 9), CardId(c)) for c in ("woodcutting", "gather_wood")]
-    got = over(with_rules(*wood, tap, mixes=(mix("dig_roots.1", 9_000),))).economy
-    assert [r.mix for r in got.days[PLAYER].rules if isinstance(r, MixRule)] == ["cut_wood.1", "cut_wood.1", "dig_roots.2"]
-    assert [(m.id, m.name, m.parts) for m in got.mixes] == [
-        ("dig_roots.1", "Mine", (CardShare(CardId("dig_roots"), 9_000),)), ("cut_wood.1", "", (CardShare(CardId("cut_wood"), 10_000),)),
-        ("dig_roots.2", "", (CardShare(CardId("dig_roots"), 10_000),))]
+        return Mix(MixId(name), "Mine", (CardShare(CardId("cook_roots"), share),))
+    names = {"woodcutting": "cut_wood", "gather_wood": "cut_wood", "scavenge_opening": "scavenge", "forage": "dig_roots", "rest": "rest_town", "cook_roots": "cook_roots"}
+    taps = tuple(TapRule(at_most("damp_wood", 5, 9), CardId(c)) for c in names)
+    for has, takes in (((mix("some", 9_000), mix("all", 10_000)), "all"), ((mix("cook_roots.1", 9_000),), "cook_roots.2")):
+        was = with_rules(*taps, mixes=has)
+        now = over(replace(was, economy=replace(was.economy, days={**was.economy.days, CREW: Day(None, taps)}))).economy
+        assert now.days[PLAYER].rules == tuple(TapRule(taps[0].when, CardId(new)) for new in names.values())
+        assert now.days[LUCY].rules == (*now.days[PLAYER].rules[:-1], MixRule(taps[0].when, MixId(takes)))
+        assert now.mixes == (has if takes == "all" else (*has, Mix(MixId(takes), "", (CardShare(CardId("cook_roots"), 10_000),))))
 
 
 def test_a_rule_reads_its_store_by_the_new_name_and_goes_with_a_store_that_ends() -> None:
@@ -563,7 +571,7 @@ def test_each_of_two_things_a_rule_waits_on_goes_over_by_itself_and_either_takes
     was = with_rules(*gone, both, tap, on=(0, 3), mixes=(all_of,))
     days = {who: replace(day, and_on=(1, 3, 4)) for who, day in was.economy.days.items()}
     now = over(replace(was, economy=replace(was.economy, days=days))).economy.days[PLAYER]
-    assert now.rules == (MixRule(at_most("meat", 5, 9), all_of.id, at_most("smoked_strips", 1, 4)), MixRule(season, all_of.id, at_most("roots", 5, 9)))
+    assert now.rules == (MixRule(at_most("meat", 5, 9), all_of.id, at_most("smoked_strips", 1, 4)), TapRule(season, CardId("dig_roots"), at_most("roots", 5, 9)))
     assert (now.on, now.and_on) == ((0,), (0, 1))
 
 
@@ -571,7 +579,7 @@ def test_a_rule_on_a_need_goes_on() -> None:
     all_of, tired = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), NeedIs(StateId("tired"))
     was = with_rules(TapRule(tired, CardId("rest")), MixRule(tired, all_of.id), mixes=(all_of,))
     now = over(was).economy
-    assert [r.when for r in now.days[PLAYER].rules] == [tired, tired] and [shares(over(was), r.mix) for r in now.days[PLAYER].rules if isinstance(r, MixRule)] == [{"rest_town": 10_000}, {"dig_roots": 10_000}]
+    assert now.days[PLAYER].rules == (TapRule(tired, CardId("rest_town")), MixRule(tired, all_of.id)) and shares(over(was), "all") == {"dig_roots": 10_000}
 
 
 @pytest.mark.parametrize("night", [False, True])

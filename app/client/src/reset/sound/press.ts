@@ -43,7 +43,7 @@ export function presses(speaker: Speaker, draw: () => number) {
     list(now: Wire["Press"][]): void {
       listed = now;
       for (const recording of now.flatMap((p) => p.recordings)) {
-        void speaker.load("once", recording).then((got) => { if (got) ready.add(recording); });
+        void speaker.load("press", recording).then((got) => { if (got) ready.add(recording); });
       }
     },
     /** Ahead of the button's own listener, which may grey it or name its sound. */

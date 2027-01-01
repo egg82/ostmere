@@ -32,7 +32,7 @@ export const WORDS = [
   "close",
   "level", "skill_from", "pin", "unpin", "new_town_mix", "town_nobody", "heading/own_mixes", "people_find", "does_not", "does_slower", "does_faster", "somebody_idle", "hands_idle",
   "share_out", "share_ask", "nobody_row", "add_job", "jobs_hour", "mix_more", "share_was", "mix_on_now", "mix_draft", "other_stores",
-  "turn_on", "turn_off", "level_music", "level_others", "level_now", "music_plays", "music_seldom", "music_sometimes", "music_often", "sound", "sound_muted", "unsent", "not_here", "reminders_set_hours", "reminders_to", "code_how", "code_once", "code_left", "words_why", "words_make_short", "words_replace", "words_replace_costs", "words_once",
+  "turn_on", "turn_off", "level_music", "level_ambience", "level_buttons", "level_now", "music_plays", "music_seldom", "music_sometimes", "music_often", "sound", "sound_muted", "unsent", "not_here", "reminders_set_hours", "reminders_to", "code_how", "code_once", "code_left", "words_why", "words_make_short", "words_replace", "words_replace_costs", "words_once",
   "heading/order_all", "order_who", "order_who=hand", "order_who=rested", "order_who=best", "order_twice", "order_twice=off", "order_twice=on",
   "order_me", "order_me=never", "order_me=dark", "order_me=any", "order_nobody", "order_last", "order_you",
   "ask_keep", "devices_signs_out", "devices_signs_out_this",
@@ -40,7 +40,7 @@ export const WORDS = [
   "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_thanks", "feedback_later",
   "devices_open", "code_gone", "code_new", "make_limited", "heading/words_heading", "heading/credits", "credits_art", "link_words/credits_art", "link/credits_art", "credits_stains", "credits_lead",
   "words_save", "words_copy", "words_copied", "words_copy_failed", "heading/devices_list_heading", "devices_list_this", "devices_list_seen", "devices_list_remove",
-  "heading/reminders_heading", "reminders_away", "reminders_h12", "reminders_h24", "reminders_h72", "reminders_h168", "heading/reminders_window", "reminders_from", "reminders_until", "reminders_any_time", "reminders_install", "reminders_denied", "reminders_failed",
+  "heading/reminders_heading", "reminders_story", "reminders_trip", "reminders_project", "reminders_hands", "reminders_needs", "reminders_five_said", "reminders_away", "reminders_h12", "reminders_h24", "reminders_h72", "reminders_h168", "heading/reminders_window", "reminders_from", "reminders_until", "reminders_any_time", "reminders_install", "reminders_denied", "reminders_failed",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 

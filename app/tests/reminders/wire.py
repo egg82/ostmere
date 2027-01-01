@@ -9,6 +9,7 @@ from tests.game_client import GameClient
 
 PUSH = "https://fcm.googleapis.com/fcm/send/"
 WINDOW = {"after_hours": 24, "send_from_hour": 9, "send_until_hour": 21}
+OFF = {"story": False, "trip": False, "project": False, "hands_free": False, "needs": False}
 
 
 def on(endpoint: str = PUSH + "one", window: dict[str, Any] | None = WINDOW, tz: str = "Europe/Paris") -> dict[str, Any]:

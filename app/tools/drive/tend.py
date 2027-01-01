@@ -53,6 +53,7 @@ def set_rules(visit: Visit) -> None:
     if all(s.screen.value != "rules" for s in view.screens):
         return
     _change_rules(visit)
+    _need_rules(visit)
     for store in map(StoreId, policy.own_rules):
         view = visit.town.view()
         day = view.days[0]
@@ -71,6 +72,14 @@ def set_rules(visit: Visit) -> None:
                 if visit.act(a.SaveMix(mix, (CardShare(card.card, 10_000),), str(mix))) and visit.act(
                         a.SetRules(PLAYER, (*day.rules, MixRule(when, mix)))):
                     break
+
+
+def _need_rules(visit: Visit) -> None:
+    """The rule that the page offers for a need that is felt, where none of the player's is on that need yet."""
+    for new in [f.new_rule for f in visit.town.view().felt if visit.policy.need_rules and f.new_rule is not None]:
+        rules = visit.town.view().days[0].rules
+        if all(r.when != new.when for r in rules):
+            visit.act(a.SetRules(PLAYER, (new, *rules)))
 
 
 def _change_rules(visit: Visit) -> None:

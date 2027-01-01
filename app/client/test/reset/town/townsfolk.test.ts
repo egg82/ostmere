@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
-import { page, payload, type Page } from "../page";
+import { changed, page, payload, type Page } from "../page";
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const names = (p: Page): string[] => all(p, ".townsfolk .person-name").map((n) => n.textContent);
@@ -41,3 +41,13 @@ p.root.querySelector(".person-pin")!.click();
 p.root.querySelector('.tab[data-tab="town"]')!.click();
 assert.ok(!names(p).includes(away.name));
 assert.equal(stored.get("ostmere.reset.pins"), "[]");
+
+// whoever has no work for now has a greyed tile there, pinned or not, with why under the name and no dot (1159)
+p = await page(["forty_people"], (server) => {
+  const open = server.open.bind(server);
+  server.open = async () => changed(await open(), (v) => ({ ...v, people: v.people.map((x) => (x.person === away.person ? { ...x, no_work: true } : x)) }));
+});
+p.root.querySelector('.tab[data-tab="town"]')!.click();
+const [tile, ...others] = all(p, ".town-tile .greyed");
+assert.deepEqual([tile!.dataset["person"], tile!.querySelector(".person-idle")!.textContent, others.length], [away.person, away.kept, 0]);
+assert.equal(tile!.querySelector(".idle-mark"), null);

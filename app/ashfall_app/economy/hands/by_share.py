@@ -6,7 +6,7 @@ from ...design.ids import OPENING, PLAYER
 from ..stages import players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, under_way
 from ..state import CardState, Day
 from ..stores import Town
-from .mixes import has_share
+from .mixes import has_share, shares_of
 
 
 def can_share(card: Card) -> bool:
@@ -16,7 +16,8 @@ def can_share(card: Card) -> bool:
 def by_share(town: Town, card: Card) -> bool:
     """It needs no tap now."""
     if players_start(card) or takes_to_begin(card):
-        return any(has_share(town, who, card.id) for who in town.economy.days)
+        from .people import folk_of  # deferred: people -> cards -> here
+        return has_share(town, PLAYER, card.id) or any(card.id in shares_of(town, now.mix) for who in town.economy.days if who != PLAYER for now in folk_of(town).runs_of(who))
     return can_share(card) and has_share(town, PLAYER, card.id)
 
 

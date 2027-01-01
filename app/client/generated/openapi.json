@@ -6186,13 +6186,25 @@
             "type": "integer",
             "title": "Send Until Hour"
           },
+          "story": {
+            "type": "boolean",
+            "title": "Story"
+          },
+          "trip": {
+            "type": "boolean",
+            "title": "Trip"
+          },
+          "project": {
+            "type": "boolean",
+            "title": "Project"
+          },
           "hands_free": {
             "type": "boolean",
             "title": "Hands Free"
           },
-          "story": {
+          "needs": {
             "type": "boolean",
-            "title": "Story"
+            "title": "Needs"
           }
         },
         "type": "object",
@@ -6200,8 +6212,11 @@
           "after_hours",
           "send_from_hour",
           "send_until_hour",
+          "story",
+          "trip",
+          "project",
           "hands_free",
-          "story"
+          "needs"
         ],
         "title": "Reminder"
       },
@@ -6269,6 +6284,39 @@
               }
             ]
           },
+          "story": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Story"
+          },
+          "trip": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trip"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project"
+          },
           "hands_free": {
             "anyOf": [
               {
@@ -6280,7 +6328,7 @@
             ],
             "title": "Hands Free"
           },
-          "story": {
+          "needs": {
             "anyOf": [
               {
                 "type": "boolean"
@@ -6289,7 +6337,7 @@
                 "type": "null"
               }
             ],
-            "title": "Story"
+            "title": "Needs"
           }
         },
         "additionalProperties": false,

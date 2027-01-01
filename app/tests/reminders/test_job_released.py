@@ -6,7 +6,6 @@ import sys
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any
 
 import pytest
 from sqlalchemy import Engine
@@ -43,11 +42,6 @@ def add(engine: Engine, endpoint: str, after_hours: int | None = 24, hands_free:
             account, endpoint, p256dh, auth, after_hours, "UTC", 0, 0, hands_free, story))
 
 
-def stored(engine: Engine) -> dict[int, dict[str, Any]]:
-    with engine.connect() as conn:
-        return {r["id"]: dict(r) for r in conn.exec_driver_sql("SELECT * FROM reminder_devices").mappings()}
-
-
 def ran(released: bool, pg_url: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> list[str]:
     """The log lines of a run by its entry point, its pushes let through to localhost."""
     def sender(cfg: Config) -> WebPushSender:
@@ -81,19 +75,7 @@ def test_the_absence_reminder_is_sent_once_on_both_sides_of_the_release(
         assert len(seen.paths) == 3
     [said] = [ln for ln in lines if " event=reminders.run " in ln]
     assert " due=3 sent=1 gone=1 failed=1 pruned=0" in said
-    assert (" off=hands_free,story" in said) is released
     assert SECRET not in "".join(lines) and "127.0.0.1" not in "".join(lines) and "account=" not in said
-
-
-def test_released_a_device_with_only_the_later_kinds_on_is_sent_nothing_and_is_unchanged(
-        engine: Engine, pg_url: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
-    with push_service() as (base, seen):
-        ids = [add(engine, f"{base}/201/a", None, hands_free=True), add(engine, f"{base}/201/b", None, story=True),
-               add(engine, f"{base}/201/c", None, hands_free=True, story=True)]
-        before = stored(engine)
-        ran(True, pg_url, monkeypatch, capsys)
-        assert seen.paths == []
-    assert sorted(before) == sorted(ids) and stored(engine) == before
 
 
 @pytest.mark.parametrize("released", [False, True])

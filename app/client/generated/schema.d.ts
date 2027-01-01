@@ -2115,10 +2115,16 @@ export interface components {
             send_from_hour: number;
             /** Send Until Hour */
             send_until_hour: number;
-            /** Hands Free */
-            hands_free: boolean;
             /** Story */
             story: boolean;
+            /** Trip */
+            trip: boolean;
+            /** Project */
+            project: boolean;
+            /** Hands Free */
+            hands_free: boolean;
+            /** Needs */
+            needs: boolean;
         };
         /** ReminderOff */
         ReminderOff: {
@@ -2139,10 +2145,16 @@ export interface components {
             after_hours?: number | null;
             send_from_hour?: components["schemas"]["Hour"] | null;
             send_until_hour?: components["schemas"]["Hour"] | null;
-            /** Hands Free */
-            hands_free?: boolean | null;
             /** Story */
             story?: boolean | null;
+            /** Trip */
+            trip?: boolean | null;
+            /** Project */
+            project?: boolean | null;
+            /** Hands Free */
+            hands_free?: boolean | null;
+            /** Needs */
+            needs?: boolean | null;
         };
         /**
          * RepeatedSwitch

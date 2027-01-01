@@ -1980,6 +1980,11 @@
             "title": "Mixable",
             "type": "boolean"
           },
+          "rule_takes": {
+            "description": "set_rules takes a rule that names it on any day but the player's, where the row may do it. The player's go by `queue_as`.",
+            "title": "Rule Takes",
+            "type": "boolean"
+          },
           "crews_job": {
             "description": "A crew has it: \"Add job\" offers it only on a row whose `may_add` names it.",
             "title": "Crews Job",
@@ -2192,6 +2197,7 @@
           "goes_at",
           "press",
           "mixable",
+          "rule_takes",
           "crews_job",
           "theirs",
           "in_next",
@@ -2751,6 +2757,15 @@
             "description": "Whoever's day it is has a day off: of a crew of several and a town mix, everybody in it.",
             "title": "Day Off",
             "type": "boolean"
+          },
+          "cannot": {
+            "default": [],
+            "description": "While `stands_idle`: the jobs in the mix that runs that nobody whose day it is can do, whatever else holds them.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Cannot",
+            "type": "array"
           },
           "crew_has": {
             "anyOf": [
@@ -5833,6 +5848,11 @@
             "title": "Day Off",
             "type": "boolean"
           },
+          "no_work": {
+            "description": "They can be given no work for now: not started yet, hurt, out on a job or at the post. `down`, `kept` or `at_place` says why, or nothing does.",
+            "title": "No Work",
+            "type": "boolean"
+          },
           "short_jobs": {
             "description": "The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.",
             "items": {
@@ -5900,6 +5920,7 @@
           "card",
           "stands_idle",
           "day_off",
+          "no_work",
           "short_jobs",
           "in_group",
           "can_go",

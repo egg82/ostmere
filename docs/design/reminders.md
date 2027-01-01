@@ -202,8 +202,34 @@ happened, never what or where; title "Ostmere"; tapping opens `/`.
 
 The first kind goes on as it is, over the same rows. A town's open and act stamp the visit in the statement that stores the town
 (`db/reminders.py` `visit`); a preview, a look, the Book and a refused act don't. The other two kinds read the old game's saves,
-so the job neither runs nor loads them (`jobs/old_game.py`): a device with only those on keeps its row and is sent nothing, and
-picking the first kind on it leaves them as stored.
+so the job neither runs nor loads them (`jobs/old_game.py`). Their switches stay on the device's row and now stand for two of the
+five kinds below, so a device that had one on in the old game gets that kind of the new game's.
+
+## The five kinds
+
+Five notices of what came about in a town since its player's last visit, each with a switch of its own, off at first: a scene or a
+question that the player hasn't seen, a party that is back, a project finished with all its stages, the player's own hands with
+nothing to do, and a town that has gone cold or hungry (SC79 in `content/reset/requirements/screen.md`).
+
+**Fit pass.** The absence reminder's shape once more: stored state, a poll, a claim before the send. What came about isn't worked out
+for the notice. The job that plays towns ahead (`saves/towns/ahead.py`) has the town at each step anyway, and notes what it brought in
+the same write. **Fits into:** Reminders, and the towns kept ahead. New: the table `town_news`, five switches' worth of columns, one
+pass of the job (`reminders/five.py`).
+
+- **Noting.** A row of `town_news` is an account, what came about, the write of the town that it counts from, and when. Nothing is
+  looked for in a town whose devices take none of the five; a town with one on is played on at each run of the job, however little it
+  is behind. What stands for a while (free hands, cold, hunger) is compared from one write to the next, and its row goes when it is
+  over. A scene that was already waiting when the player left isn't news.
+- **A visit clears it,** in the statement that stores the town. A write that is no visit carries it over to the new write. Neither
+  happens unless the town is stored.
+- **Sending.** The first of the five goes no sooner than an hour after the visit, and any two notifications of a device, the absence
+  reminder too, are at least an hour apart (`reminders/apart.json`). Each kind goes at most once in an absence. All that a device is due
+  at one moment makes one notice, with the words of the first in the order above, and all of them count as told. Outside the device's
+  hours it waits, and what is over by then is dropped.
+- **Words.** A kind's line names its kind and nothing else: no person, place, card or number (`reminders/five_lines.json`).
+- **Depends on** the keep-ahead job. Where that is off, nothing is ever noted and none of the five goes.
+- **While a new build rolls out,** a server of the build before refuses the three kinds it doesn't know, and the page says "That didn't
+  go through. Try again." Nothing that is stored is lost.
 
 ## Rejected, and why
 

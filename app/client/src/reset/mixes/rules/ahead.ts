@@ -9,16 +9,12 @@ import { setRules, type Rule } from "./ruleset";
 
 /** What the player has made of one day, and what of it is still to send. */
 interface Want { rules?: Rule[]; mix?: string; unsent: Set<"rules" | "mix"> }
-type Save = Extract<Action, { kind: "save_mix" }>;
 
 export class Ahead {
   private readonly wanted = new Map<string, Want>();
   private sending = false;
   /** The rule for jobs with one place as the player has made it, and whether it is still to send. */
   private order: { rule: PartyRule; unsent: boolean } | null = null;
-  /** The mixes that a rule asked for: those still to send, which go before any rule, and those the view doesn't have yet. */
-  private readonly saves: Save[] = [];
-  private readonly made = new Map<string, Save>();
   /** The list last sent for each day, as it was sent. */
   private readonly last = new Map<string, string>();
 
@@ -31,20 +27,10 @@ export class Ahead {
 
   party(rule: PartyRule): void { this.order = { rule, unsent: true }; this.go(); }
 
-  /** A mix for a rule that is asked for next. Where it isn't taken, neither is the rule. */
-  make(save: Save): void {
-    this.saves.push(save);
-    this.made.set(save.mix, save);
-  }
-
-  /** The server's view with what is on its way: the mixes, and the rule for jobs with one place. */
+  /** The server's view with the rule for jobs with one place that is on its way. */
   view(theirs: View): View {
-    for (const m of theirs.mixes) this.made.delete(m.mix);
     if (this.order && !this.sending && !this.order.unsent && !this.actions.untold) this.order = null;
-    if (this.order) theirs = { ...theirs, party_order: this.order.rule };
-    if (this.made.size === 0) return theirs;
-    const coming = [...this.made.values()].map((s) => ({ mix: s.mix, name: s.name!, parts: s.parts as View["mixes"][number]["parts"], retired: null }));
-    return { ...theirs, mixes: [...theirs.mixes, ...coming] };
+    return this.order ? { ...theirs, party_order: this.order.rule } : theirs;
   }
 
   /** The server's day with what the player has done since. */
@@ -73,8 +59,6 @@ export class Ahead {
 
   /** The next thing to send, or null when nothing is left. */
   private next(): Action | null {
-    const save = this.saves.shift();
-    if (save) return save;
     if (this.order?.unsent) {
       this.order.unsent = false;
       return { kind: "set_party_rule", ...this.order.rule };
@@ -102,8 +86,6 @@ export class Ahead {
       if (taken) continue;
       this.wanted.clear();
       this.last.clear();
-      this.made.clear();
-      this.saves.length = 0;
       this.order = null;
       break;
     }

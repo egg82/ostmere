@@ -1,6 +1,6 @@
 # What people hold. `art` is a recipe's state, part 1 being the sheet of small icons; `grip` is its pixel that is in the hand;
 # `hand` is "one" (at the side) or "both" (before the body); `seated` is the thing
-# somebody sitting has instead, on the knees, bowed over it. Drawn as held by somebody facing left.
+# somebody sitting has instead, on the knees, bowed over it; `side` is the thing as it is seen from the side. Drawn as held by somebody facing left.
 
 [lamp]
 art = { rows = "..ooo.. .o...o. .oiiio. oefffeo oeffeeo oefffeo .oiiio. .ooooo.", o = "outline", i = "iron1", e = "glow", f = "white" }
@@ -44,8 +44,14 @@ grip = [6, 3]
 hand = "both"
 
 [book]
-art = { rows = ".oooo.oooo. oppppsppppo opllpspllpo oppppsppppo opllpsplppo ooooooooooo .bbbbbbbbb.", o = "outline", p = "pale", s = "linen1", l = "linen2", b = "tan1" }
+side = "book_side"
+art = { rows = ".pppp.pppp. ooooooooooo obbbbdbbbbo obbbbdbbbbo obbbbdbbbbo odddddddddo ooooooooooo", o = "outline", p = "linen1", b = "earth2", d = "earth1" }
 grip = [5, 4]
+hand = "both"
+
+[book_side]
+art = { rows = ".ooooo... obbbdop.. obbbdop.. .obbbdop. .obbbdop. ..oddddo. ..ooooo..", o = "outline", p = "linen1", b = "earth2", d = "earth1" }
+grip = [4, 5]
 hand = "both"
 
 [paper]

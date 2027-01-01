@@ -201,6 +201,8 @@ class Day(Wire):
     """Nothing can run in the mix that the player set, so whoever's day it is stands idle. False too for one that was emptied."""
     day_off: bool
     """Whoever's day it is has a day off: of a crew of several and a town mix, everybody in it."""
+    cannot: list[Id] = []
+    """While `stands_idle`: the jobs in the mix that runs that nobody whose day it is can do, whatever else holds them."""
     crew_has: Id | None
     """The crew of several that has them while their own mix gets no hours. It may have no row of its own."""
     mix_has: int | None

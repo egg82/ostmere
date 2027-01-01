@@ -111,6 +111,7 @@
     "goes_at": null,
     "press": null,
     "mixable": true,
+    "rule_takes": false,
     "crews_job": false,
     "theirs": null,
     "in_next": 0,
@@ -209,6 +210,7 @@
     "goes_at": null,
     "press": null,
     "mixable": true,
+    "rule_takes": false,
     "crews_job": false,
     "theirs": null,
     "in_next": 0,
@@ -307,6 +309,7 @@
     "goes_at": null,
     "press": null,
     "mixable": true,
+    "rule_takes": false,
     "crews_job": false,
     "theirs": null,
     "in_next": 0,
@@ -699,6 +702,7 @@
     "idle": null,
     "stands_idle": false,
     "day_off": false,
+    "cannot": [],
     "crew_has": null,
     "mix_has": null,
     "job_has": null,
@@ -906,6 +910,7 @@
     "card": null,
     "stands_idle": false,
     "day_off": false,
+    "no_work": false,
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
@@ -931,6 +936,7 @@
     "card": null,
     "stands_idle": false,
     "day_off": false,
+    "no_work": false,
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
@@ -956,6 +962,7 @@
     "card": null,
     "stands_idle": false,
     "day_off": false,
+    "no_work": false,
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
@@ -981,6 +988,7 @@
     "card": null,
     "stands_idle": false,
     "day_off": false,
+    "no_work": false,
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
@@ -2590,6 +2598,30 @@
     "text": "Notifications"
    },
    {
+    "word": "reminders_story",
+    "text": "Something new happens"
+   },
+   {
+    "word": "reminders_trip",
+    "text": "Somebody is back from a trip"
+   },
+   {
+    "word": "reminders_project",
+    "text": "A project is finished"
+   },
+   {
+    "word": "reminders_hands",
+    "text": "Your hands are free"
+   },
+   {
+    "word": "reminders_needs",
+    "text": "Somebody is cold or hungry"
+   },
+   {
+    "word": "reminders_five_said",
+    "text": "Each comes once at most while you're away, and none in the first hour."
+   },
+   {
     "word": "reminders_away",
     "text": "After you've been away"
    },
@@ -2726,8 +2758,12 @@
     "text": "Music"
    },
    {
-    "word": "level_others",
-    "text": "Other sounds"
+    "word": "level_ambience",
+    "text": "Ambience"
+   },
+   {
+    "word": "level_buttons",
+    "text": "Buttons"
    },
    {
     "word": "level_now",

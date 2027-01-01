@@ -20,9 +20,9 @@ type Timed = tuple[Fraction, Plans, tuple[Part, ...]]
 """A part of one's time, what it goes to, and the claims in it."""
 
 
-def merged(town: Town, mix: CrewId, open_: tuple[CardId, ...]) -> Plans:
+def merged(town: Town, mix: CrewId, open_: tuple[CardId, ...], off: Set[CardId]) -> Plans:
     """What the town mix has anybody do now, as one plan. What that leaves of the day is set, and none of what is set can run."""
-    able, part = _set(town, mix, {*open_})
+    able, part = _set(town, mix, {*open_}, off)
     each = (WHOLE - part) / len(open_) if open_ else NONE
     plan = {card: n for card in (*able, *open_) if (n := able.get(card, NONE) + each)}
     return (plan,) if plan else ()
@@ -50,10 +50,14 @@ def _within(claims: tuple[Part, ...], on: Fraction) -> tuple[Part, ...]:
     return tuple(replace(p, of_day=p.of_day / on) for p in claims)
 
 
-def _set(town: Town, mix: CrewId, able: Set[CardId]) -> tuple[Shares, Fraction]:
+def _set(town: Town, mix: CrewId, able: Set[CardId], off: Set[CardId] = frozenset()) -> tuple[Shares, Fraction]:
     """The part of the day that is set, and what those of its cards that are `able` have of it: all of it between them, in their own
-    proportions. With none that is, or in a mix that has stopped, that part is idle."""
-    on = runs(town, mix).mix
+    proportions. With none that is, or in a mix that has stopped, that part is idle.
+    A rule's job is all of the day."""
+    now = runs(town, mix, able - off)
+    if now.card is not None:
+        return {now.card: WHOLE}, WHOLE
+    on = now.mix
     told = sum(saved_shares(town, on).values(), NONE)
     part = WHOLE if WHOLE - told < HALF else told
     shares = {card: n for card, n in shares_of(town, on).items() if card in able and n}

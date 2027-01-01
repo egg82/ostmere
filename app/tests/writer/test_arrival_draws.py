@@ -10,7 +10,8 @@ from sqlalchemy import Engine, delete, func, select
 from ashfall_app.db import accounts as a
 from ashfall_app.db import saves as s
 from ashfall_app.db.engine import open_database
-from ashfall_app.db.tables import saves, writer_draws
+from ashfall_app.db.stored.writer_tables import writer_draws
+from ashfall_app.db.tables import saves
 from ashfall_app.db.writer_counts import PgDraws
 from ashfall_app.writer.counts import Draws
 from ashfall_app.writer.queue import Queue

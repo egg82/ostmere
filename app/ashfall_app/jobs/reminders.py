@@ -1,6 +1,6 @@
-"""`python -m ashfall_app.jobs reminders`, each minute: send the absence reminders that are due (reminders/run.py), then do the
-old game's part (jobs/old_game.py) until the new one is released (ashfall_app.RELEASED). The other two kinds are the old
-game's: from then on a device with only those on is kept as it is and sent nothing."""
+"""`python -m ashfall_app.jobs reminders`, each minute: send the notices of what came about in the town (reminders/five.py) and then
+the absence reminders that are due (reminders/run.py). Until the new game is released (ashfall_app.RELEASED) the old one's part
+(jobs/old_game.py) runs in place of the first."""
 
 import logging
 import os
@@ -10,6 +10,7 @@ from collections.abc import Mapping
 from .. import RELEASED, clock, logs
 from ..db.engine import open_database
 from ..reminders.config import load_config
+from ..reminders.five import run_five
 from ..reminders.run import run
 from ..reminders.sender import WebPushSender
 
@@ -34,7 +35,9 @@ def main(env: Mapping[str, str] = os.environ) -> int:
     sender = None if cfg is None else WebPushSender(cfg)
     try:
         if sender is not None:
-            run(database.engine, sender, clock.system, off=("hands_free", "story") if RELEASED else ())
+            if RELEASED:
+                run_five(database.engine, sender, clock.system)
+            run(database.engine, sender, clock.system)
         if not RELEASED:
             from . import old_game   # imported here: it loads the old game's rules, which a released run does without
             old_game.run(database.engine, sender, env)

@@ -16,6 +16,7 @@ from ...economy.steps import Change
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, MixId
 from ..actions import Refusal, SaveMix, SetQueue, SetRules, Why
+from ..handover.rule_names import can_name
 from ..show.own import own_words
 from ..show.picked import tap_lacks
 from ..work import Queueing, queues_as
@@ -74,7 +75,7 @@ def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
     new = added(action.rules, was.rules if was else ())
     if not here(town, action.who) or not all(isinstance(rule, TapRule) or has(town, rule.mix) for rule in new):
         return Refusal(Why.GONE)
-    if why := next((why for rule in new if isinstance(rule, TapRule) and (why := _shut(town, rule.card, action.who))), None):
+    if why := next((why for rule in new if isinstance(rule, TapRule) and (why := _unnamed(town, who, rule.card))), None):
         return Refusal(why)
     if not all(rule_fits(town, rule) for rule in new):
         return Refusal(Why.BAD_SHAPE)
@@ -87,9 +88,9 @@ def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | 
         return Refusal(Why.QUEUE_FULL)
     for entry in added(map(_uncounted, queue), map(_uncounted, town.economy.orders.queue)):
         if isinstance(entry, QueuedTap | QueuedRun):
-            if why := _shut(town, entry.card, PLAYER):
+            if why := _shut(town, entry.card):
                 return Refusal(why)
-            if (queues_as(catalogue.cards[entry.card], town.facts) is Queueing.RUN) is not isinstance(entry, QueuedRun) or _shut(town, entry.card, PLAYER):
+            if (queues_as(catalogue.cards[entry.card], town.facts) is Queueing.RUN) is not isinstance(entry, QueuedRun) or _shut(town, entry.card):
                 return Refusal(Why.BAD_SHAPE)
         elif not isinstance(entry, QueuedMix) or not has(town, entry.mix):
             return Refusal(Why.GONE)
@@ -102,9 +103,16 @@ def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | 
     return tap_lacks(town, catalogue.cards[queue[0].card]) or orders.QueueSet(queue, starts=True)
 
 
-def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:
-    """Why the queue or a rule can't tap that card. None: it `queues_as` something, for the player."""
+def _shut(town: Town, name: CardId) -> Why | None:
+    """Why the queue can't tap that card. None: it `queues_as` something."""
     card = town.plan.catalogue.cards.get(name)
     if card is None:
         return Why.UNKNOWN_CARD
-    return None if who == PLAYER and queues_as(card, town.facts) else Why.GONE
+    return None if queues_as(card, town.facts) else Why.GONE
+
+
+def _unnamed(town: Town, who: PersonId | CrewId, name: CardId) -> Why | None:
+    """Why a rule on that day can't name that card. `lends` refuses another's job."""
+    if name not in town.plan.catalogue.cards:
+        return Why.UNKNOWN_CARD
+    return None if can_name(town, who, name) else Why.GONE

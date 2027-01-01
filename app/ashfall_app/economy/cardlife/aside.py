@@ -32,6 +32,7 @@ def on_the_way(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
     """Those tapped, or with a share in a mix that is on, or that comes on again after the one round of a line that has the hands. The
     lines and loads of rules and of Next are left out: whether one can begin asks for its room, and that asks here. Asked of all the cards at once:
     everybody's shares are worked out for it."""
+    from ..hands.people import folk_of  # deferred: people -> cards -> ... -> here
     economy = town.economy
     tapped = frozenset(card for card in cards if economy.cards.get(card, CardState()).tapped)
     if len(tapped) == len(set(cards)):
@@ -42,7 +43,7 @@ def on_the_way(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
     if PLAYER in days:
         days[PLAYER] = replace(days[PLAYER], tap=None)
     after = replace(town, economy=replace(economy, days=days, orders=replace(economy.orders, queue=queue)))
-    shared = {card for who in days for card, share in shares_now(after, who).items() if share > 0}
+    shared = {card for who in days for able in folk_of(town).ables(who) for card, share in shares_now(after, who, able).items() if share > 0}
     return tapped | shared.intersection(cards)
 
 

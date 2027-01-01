@@ -10,16 +10,16 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.state import Pause
 from ...engine.core.units import QUANTITY_SCALE
 from ..cards import state_of
-from ..needs.food_first import LACKS, lacking
+from ..needs.helps import LACKS, lacking
 from ..hands.mixes import latched
-from ..hands.heads import queued_takes
+from ..hands.heads import crowded, queued_takes, ruled_takes
 from ..hands.times import cut_rounds
 from .finishing import cut_asked, ruled_tally
 from ..limits import cellar
 from ..limits.levels import kept
 from ..limits.held import SPENT, spent_kept
 from ..limits.pot import NO_MEAL
-from ..limits.rooms import RULED
+from ..limits.rooms import CROWDED, RULED
 from ..measures import FULL
 from ..needs import town as town_needs
 from ..shares import NONE, Table, Worker
@@ -59,12 +59,13 @@ def noted(at: Instant) -> Economy:
              if hands and at.town.plan.catalogue.cards[card].standing and not state_of(economy, card).stage}
     short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
     parted = {store for store in at.caps if _parted(at, store, any(p.store == store for p in short))}
-    tallies = {n: t for n, t in town_needs.but_for(economy.tallies).items() if not n.startswith((FULL, RULED, LACKS)) and n != NO_MEAL and n not in SPENT and n not in at.town.plan.catalogue.levels}
+    tallies = {n: t for n, t in town_needs.but_for(economy.tallies).items() if not n.startswith((FULL, RULED, CROWDED, LACKS)) and n != NO_MEAL and n not in SPENT and n not in at.town.plan.catalogue.levels}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
     tallies |= cut_rounds(at.town)
     tallies |= kept(at.town, at.table)
     tallies |= lamps_to_keep(economy, at.town.facts)
     tallies |= ruled_tally(at.town)
+    tallies |= crowded(at.town)
     tallies |= lacking(at.town)
     tallies |= spent_kept(economy, lambda store: an_hour(at, store) if store in at.caps else 0)
     tallies |= town_needs.met(at.town, at.table, lambda store: an_hour(at, store) if store in at.caps else 0)
@@ -90,7 +91,8 @@ def _parted(at: Instant, store: StoreId, dry: bool) -> bool:
 
 
 def _paused(at: Instant, store: StoreId) -> list[Pause]:
-    """They all start again together, at an hour's worth for the pace they ask, or at a full store if that is less."""
+    """They all start again together, at an hour's worth for the pace they ask, or at a full store if that is less. A rule that passed its job
+    over draws on nothing, so the pause stands as it was for it: the rule would else come on again at once."""
     lines = [line for line in at.table.lines if line.store == store and line.want < 0 and (line.source, store) not in at.table.piles]
     before = any(p.store == store for p in at.town.economy.pauses)
     again = min(at.caps[store], math.ceil(-sum((line.want for line in lines), NONE) * QUANTITY_SCALE))
@@ -98,6 +100,9 @@ def _paused(at: Instant, store: StoreId) -> list[Pause]:
     held = [pause for pause in at.town.economy.pauses if pause.store == store]
     if not lines and held and there < held[0].resume_at and queued_takes(at.town, store):
         return held
+    if held and again <= (kept_to := min(at.caps[store], held[0].resume_at)) and there < kept_to and ruled_takes(at.town, store):
+        sources = sorted({line.source for line in lines}) or [pause.runner for pause in held]
+        return [Pause(CardId(source), store, kept_to) for source in sources]
     if there >= again or there and not before:
         return []
     return [Pause(CardId(line.source), store, again) for line in sorted(lines, key=lambda line: line.source)]

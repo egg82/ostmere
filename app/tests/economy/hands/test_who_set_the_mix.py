@@ -45,10 +45,10 @@ def test_a_share_that_the_story_gave_is_the_players_once_they_save_it_or_put_som
     assert ordered(at, MixSaved(mix("other", pot=10_000))).days[ANN].given
 
 
-def test_a_rule_that_holds_comes_first_and_its_mix_is_the_players() -> None:
+def test_a_rule_that_holds_comes_first_unless_its_mix_can_do_nothing() -> None:
     made = small(cards=(DIG, CUT, POT), mouths=1)
     ruled = MixRule(OnStore(StoreId("stone"), False, AmountMark(1), AmountMark(1)), MixId("ruled"))
-    for part, does in (("cut", {"cut": 1}), ("pot", {})):
+    for part, does in (("cut", {"cut": 1}), ("pot", {"dig": 1})):
         loop = town(made, mix("own", dig=10_000), mix("ruled", **{part: 10_000}), days={"m0": Day(OWN, (ruled,), (0,), given=True)}, roots=0)
         assert {card: n for card, n in on(loop).get(ANN, {}).items() if n} == does
 

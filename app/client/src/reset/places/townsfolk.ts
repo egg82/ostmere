@@ -147,7 +147,7 @@ export class Townsfolk {
     const { view } = this;
     if (!view) return;
     const pins = this.pins.all(), days = new Map(daysToSet(view).map((d) => [rowOf(d), d])), typed = this.search.value.trim().toLowerCase();
-    const shown = view.people.filter((p) => (typed === "" ? p.at_place?.id === this.town || pins.has(p.person) || days.has(p.person)
+    const shown = view.people.filter((p) => (typed === "" ? p.at_place?.id === this.town || pins.has(p.person) || days.has(p.person) || p.no_work
       : p.name.toLowerCase().includes(typed)));
     const groups = this.groups(view, shown, days, typed, pins);
     const open = (owner: string): void => { this.ctx.goTo({ page: "rules", id: owner }); };
@@ -171,7 +171,7 @@ export class Townsfolk {
     this.nobody.hidden = groups.length > 0;
   }
 
-  /** Each town mix and crew of several keeps its head with nobody in it. In a group the idle come first, then the pinned. */
+  /** Each town mix and crew of several keeps its head with nobody in it. In a group the idle come first, then the pinned, and those with no work for now last. */
   private groups(view: View, shown: readonly Person[], days: ReadonlyMap<string, Day>, typed: string, pins: ReadonlySet<string>): Group[] {
     const groups = new Map<string, Group>();
     const group = (of: Omit<Group, "people">): Group => {
@@ -185,7 +185,7 @@ export class Townsfolk {
       const of = groupOf(view, p), day = days.get(of.key);
       group(day && of.kind !== "own" ? headOf(day) : of).people.push(p);
     }
-    const rank = (p: Person): number => (p.stands_idle ? 0 : pins.has(p.person) ? 1 : 2);
+    const rank = (p: Person): number => (p.stands_idle ? 0 : pins.has(p.person) ? 1 : p.no_work ? 3 : 2);
     for (const g of groups.values()) g.people.sort((a, b) => rank(a) - rank(b));
     return Array.from(groups.values()).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
   }

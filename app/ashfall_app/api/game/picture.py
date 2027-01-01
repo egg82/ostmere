@@ -117,6 +117,8 @@ class Person(Wire):
     """Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied."""
     day_off: bool
     """They have a day off."""
+    no_work: bool
+    """They can be given no work for now: not started yet, hurt, out on a job or at the post. `down`, `kept` or `at_place` says why, or nothing does."""
     short_jobs: list[Id]
     """The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short."""
     in_group: Group | None

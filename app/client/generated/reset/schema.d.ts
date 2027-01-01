@@ -640,6 +640,11 @@ export interface components {
              */
             mixable: boolean;
             /**
+             * Rule Takes
+             * @description set_rules takes a rule that names it on any day but the player's, where the row may do it. The player's go by `queue_as`.
+             */
+            rule_takes: boolean;
+            /**
              * Crews Job
              * @description A crew has it: "Add job" offers it only on a row whose `may_add` names it.
              */
@@ -945,6 +950,12 @@ export interface components {
              * @description Whoever's day it is has a day off: of a crew of several and a town mix, everybody in it.
              */
             day_off: boolean;
+            /**
+             * Cannot
+             * @description While `stands_idle`: the jobs in the mix that runs that nobody whose day it is can do, whatever else holds them.
+             * @default []
+             */
+            cannot: components["schemas"]["Id"][];
             /** @description The crew of several that has them while their own mix gets no hours. It may have no row of its own. */
             crew_has: components["schemas"]["Id"] | null;
             /**
@@ -2104,6 +2115,11 @@ export interface components {
              * @description They have a day off.
              */
             day_off: boolean;
+            /**
+             * No Work
+             * @description They can be given no work for now: not started yet, hurt, out on a job or at the post. `down`, `kept` or `at_place` says why, or nothing does.
+             */
+            no_work: boolean;
             /**
              * Short Jobs
              * @description The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.

@@ -64,7 +64,7 @@ const heard = (d: ReturnType<typeof device>): string[] => (JSON.parse(d.stored.g
   const page = await d.visit([tunes]);
   page.state.scene = true;
   await page.sample("music");
-  await page.sample("others");
+  await page.sample("ambience");
   assert.deepEqual([d.music, d.ramps], [[], []]);
 }
 
@@ -73,13 +73,13 @@ for (const silence of [hush, sound("dust", "silence", ["drip"], { keeps: ["tunes
   const d = device();
   const page = await d.visit([silence, tunes]);
   await page.sample("music");
-  await page.sample("others");
+  await page.sample("ambience");
   assert.deepEqual(d.ramps, []);
 }
 {
   const d = device();
   const page = await d.visit([tunes]);
-  await page.sample("others");
+  await page.sample("ambience");
   await page.sample("music");
   await page.draw([hush, tunes]);
   assert.deepEqual(d.ramps.map((r) => r.replace(/ \d+ @.*/, "")), ["small_fire in", "one in", "one out", "small_fire out"]);
