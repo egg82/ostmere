@@ -73,10 +73,10 @@ function moved<T>(entries: readonly T[], fixed: ReadonlySet<number>, from: numbe
 
 export const placed = (rows: readonly Row[], fixed: ReadonlySet<number>, from: number, to: number): SetQueue => setQueue(moved(rows.map(entryOf), fixed, from, to));
 
-/** One more of a card in Next: on the last entry if that is the same job and no answer picked it, or else as a new one at the end. */
+/** One more of a card in Next, a trip of the player's own too: on the last entry if that is the same job and no answer picked it, or else as a new one at the end. */
 export function withCard(view: View, card: Wire["Card"]): SetQueue | null {
-  if (card.queue_as === null) return null;
-  const kind = card.queue_as === "load" ? "tap" : card.queue_as;
+  if (card.queue_as === null && !card.may_queue && card.in_next === 0) return null;
+  const kind = card.queue_as === "run" ? "run" as const : "tap" as const;
   const rows = view.queued.map(entryOf), last = view.queued.at(-1);
   const joins = last !== undefined && last.kind === kind && last.card === card.card && !last.before_rules && !(last.kind === "tap" && last.answered);
   const entry = { kind, card: card.card, times: joins ? last.times + 1 : 1, before_rules: false };

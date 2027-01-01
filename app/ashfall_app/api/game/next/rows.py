@@ -53,6 +53,8 @@ class TapRow(Wire):
     """Where it lacks none and no flag keeps it back: each store that the entries above need (SC23)."""
     held: Words | None
     """Why a flag keeps it back. Null: none does, or somebody is on it."""
+    ready: bool
+    """A trip of the player's own that has all it takes. It never leaves by itself: the row opens its card, which sends it."""
     all_day: bool
     """It is under way with the player's whole day: it is only read, and stays where it is while the others are moved."""
     left_s: int | None

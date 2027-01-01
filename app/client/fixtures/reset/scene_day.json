@@ -2022,7 +2022,11 @@
    },
    {
     "word": "picked_row",
-    "text": "You said you'd do this, so it stays here until it starts."
+    "text": "You decided on this, so it stays here until it starts."
+   },
+   {
+    "word": "queue_ready",
+    "text": "Ready to go"
    },
    {
     "word": "picked_gone",

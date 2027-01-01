@@ -8701,6 +8701,11 @@
             ],
             "description": "Why a flag keeps it back. Null: none does, or somebody is on it."
           },
+          "ready": {
+            "description": "A trip of the player's own that has all it takes. It never leaves by itself: the row opens its card, which sends it.",
+            "title": "Ready",
+            "type": "boolean"
+          },
           "all_day": {
             "description": "It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.",
             "title": "All Day",
@@ -8730,6 +8735,7 @@
           "lacks",
           "kept_stores",
           "held",
+          "ready",
           "all_day",
           "left_s"
         ],
