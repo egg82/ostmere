@@ -43,7 +43,7 @@ MARK = "_burns_"
 BURNS: Px = (255, 0, 255, 255)
 BLACK: Px = (0, 0, 0, 255)
 SOLID = 192
-IN_PLACE = frozenset({"swap", "ramp", "drop", "mul", "fade", "speck", "dust", "rim", "dots", "dress", "cloth", "ink", "soften", "weathered", "hearth"})
+IN_PLACE = frozenset({"swap", "ramp", "drop", "mul", "fade", "speck", "dust", "rim", "dots", "dress", "cloth", "ink", "soften", "weathered"})
 """The operations that move no pixel, so a mark takes only the shape they leave."""
 
 

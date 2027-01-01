@@ -44,7 +44,6 @@ RAMPS: dict[str, tuple[Rgb, ...]] = {name: _rgb(text) for name, text in {
     "crow": "121218 24262e 3a3f4a 5b6573",
     "soot": "121218 17181e 1d1f27 292c36",
     "ember": "5a1a10 b0401a ee8a2c ffd873",
-    "fire": "cd281a ff502e ffa04e ffda7b",
     "white": "6d7078 a3a6aa d2d2cd f4f1e6",
     "red": "3b1216 71232a a23a3a c9685a",
     "bone": "2e2428 706254 9e8e72 ccbe9a f0e6c8",

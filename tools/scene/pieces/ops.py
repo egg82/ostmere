@@ -3,7 +3,6 @@ and gives back a new image, at the packs' own 1x pixels, with hard edges."""
 from __future__ import annotations
 
 import colorsys
-import math
 import random
 from collections.abc import Callable, Sequence
 
@@ -191,16 +190,6 @@ def rim(img: Image.Image, ink: str, seed: int = 0) -> Image.Image:
     return remap(img, lambda x, y, p: (*INKS[ink], p[3]) if outer(x, y) and (not seed or rng.random() < 0.66) else p)
 
 
-def hearth(img: Image.Image, ramp: str) -> Image.Image:
-    """An opening lit from inside: the ramp's steps, the brightest low in the middle."""
-    shades = RAMPS[ramp]
-
-    def change(x: int, y: int, p: Px) -> Px:
-        far = math.hypot(0.75 * ((x + 0.5) * 2 / img.width - 1), 1 - (y + 0.5) / img.height)
-        return (*shades[len(shades) - 1 - min(int(far * len(shades) / 1.2), len(shades) - 1)], p[3])
-    return remap(img, change)
-
-
 def dots(img: Image.Image, ink: str, *at: str) -> Image.Image:
     """Single pixels of an ink at every "x,y"."""
     out = img.copy()
@@ -211,4 +200,4 @@ def dots(img: Image.Image, ink: str, *at: str) -> Image.Image:
 
 OPS: dict[str, Callable[..., Image.Image]] = {f.__name__: f for f in (
     swap, drop, mul, fade, sub, trim, clear, flip, upend, turn, size, halve, lean, slope, row, grid, each, speck,
-    dust, rim, dots, hearth)} | {"ramp": recolour}
+    dust, rim, dots)} | {"ramp": recolour}
