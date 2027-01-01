@@ -3,7 +3,7 @@ import { el } from "../../ui/dom";
 import { taken } from "../head/moves";
 import type { ScreenContext, View } from "../shell/screen";
 import { shortBy } from "../work/facts";
-import { type Answer, type Cost, NOTHING, workOf } from "./says";
+import { type Answer, type Cost, countOf, NOTHING, workOf } from "./says";
 
 /** How many rows stand before the rest is a tap away, as many as a card's row has. */
 const MOST = 4;
@@ -17,6 +17,22 @@ export function sharedBy(answers: readonly Answer[], stays: (a: Answer) => boole
   if (!first || others.length === 0) return NOTHING;
   const work = others.every((a) => sameWork(a, first)) ? first : NOTHING;
   return { ...work, cost: first.cost.filter((p) => others.every((a) => asks(a, p))) };
+}
+
+/** The job that starts with every one of them, where it is the same job's stage for each. */
+export function startedByAll(answers: readonly Answer[], stays: (a: Answer) => boolean): Answer["starts"] {
+  const [first = null, ...others] = answers.map((a) => (stays(a) ? null : a.starts));
+  const same = (s: Answer["starts"]): boolean => !!s && !!first && s.stage_count === first.stage_count && s.cost.length === first.cost.length
+    && s.cost.every((p) => asks({ ...NOTHING, cost: first.cost }, p));
+  return others.length > 0 && others.every(same) ? first : null;
+}
+
+/** What one stage of that job takes, after how many it has been through. */
+export function startsNode(ctx: ScreenContext, view: View, s: Answer["starts"], key: string, open: Set<string>): HTMLElement | null {
+  const node = s && costNode(ctx, view, { ...NOTHING, cost: s.cost }, `starts ${key}`, open);
+  const count = s && countOf(ctx, s);
+  if (node && count) node.prepend(el("span", "stages", count));
+  return node;
 }
 
 export function without(a: Answer, shared: Cost): Cost {

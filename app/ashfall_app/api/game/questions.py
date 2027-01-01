@@ -10,6 +10,15 @@ class Section(Wire):
     text: Words
 
 
+class Starts(Wire):
+    """A job that starts by itself once the answer is given. Being short of what it takes keeps no answer from being picked."""
+
+    cost: list[Price]
+    """What one stage of it takes."""
+    stage_count: int | None
+    """Null: it has no last one."""
+
+
 class Answer(Wire):
     """One that can't be picked and has no reason to show isn't sent at all."""
 
@@ -30,6 +39,8 @@ class Answer(Wire):
     """It picks a job, which goes to the top of Next (SC81)."""
     hours_next: bool
     """It costs hours of the player's own, which go to the top of Next. Hours that others owe don't (SC81)."""
+    starts: Starts | None
+    """Null: no job that takes something from the stores starts by itself."""
 
 
 class Question(Wire):

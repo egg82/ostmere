@@ -291,7 +291,8 @@
       "blocked": null,
       "stands": true,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      },
      {
       "answer": "a8",
@@ -309,7 +310,8 @@
       "blocked": null,
       "stands": false,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      }
     ],
     "told": "Somebody will remember what you say.",

@@ -1030,6 +1030,17 @@
             "description": "It costs hours of the player's own, which go to the top of Next. Hours that others owe don't (SC81).",
             "title": "Hours Next",
             "type": "boolean"
+          },
+          "starts": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Starts"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: no job that takes something from the stores starts by itself."
           }
         },
         "required": [
@@ -1043,7 +1054,8 @@
           "blocked",
           "stands",
           "picks_job",
-          "hours_next"
+          "hours_next",
+          "starts"
         ],
         "title": "Answer",
         "type": "object"
@@ -8250,6 +8262,38 @@
           "parts"
         ],
         "title": "StartShare",
+        "type": "object"
+      },
+      "Starts": {
+        "additionalProperties": false,
+        "description": "A job that starts by itself once the answer is given. Being short of what it takes keeps no answer from being picked.",
+        "properties": {
+          "cost": {
+            "description": "What one stage of it takes.",
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Cost",
+            "type": "array"
+          },
+          "stage_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: it has no last one.",
+            "title": "Stage Count"
+          }
+        },
+        "required": [
+          "cost",
+          "stage_count"
+        ],
+        "title": "Starts",
         "type": "object"
       },
       "Store": {
