@@ -145,7 +145,7 @@
 {"record": "i-5/herd", "foot": [923, 250], "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "six deer together, fewer by stage"}
 {"record": "i-5/deer_prints", "foot": [60, 440], "layer": "ground", "day": "deer", "night": null, "fit": "best", "wants": null}
 {"record": "i-5/cellar_stock", "foot": [120, 84], "day": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "night": [{"when": "cellar_use=cold", "state": "kind_1"}, {"when": "cellar_use=roots", "state": "kind_2"}, {"when": "always", "state": null}], "fit": "best", "wants": null}
-{"record": "i-5/door_lamp_up", "day": [{"when": "seen:first_list", "state": "dark_aside"}, {"when": "always", "state": "dark"}], "night": [{"when": "seen:first_list & door_lamp=lit & !no_fat", "state": "lit_aside"}, {"when": "seen:first_list", "state": "dark_aside"}, {"when": "door_lamp=lit & !no_fat", "state": "lit"}, {"when": "always", "state": "dark"}], "fit": "best", "wants": null}
+{"record": "i-5/door_lamp_up", "day": [{"when": "seen:first_list", "state": "dark_aside"}, {"when": "always", "state": "door_dark"}], "night": [{"when": "seen:first_list & door_lamp=lit & !no_fat", "state": "lit_aside"}, {"when": "seen:first_list", "state": "dark_aside"}, {"when": "door_lamp=lit & !no_fat", "state": "door_lit"}, {"when": "always", "state": "door_dark"}], "fit": "best", "wants": null, "foot": [696, 224]}
 {"record": "i-5/night_frost", "foot": [480, 448], "layer": "ground", "day": null, "morning": [{"when": "seen:T5", "state": "ring"}, {"when": "always", "state": "ground"}], "night": [{"when": "seen:T5", "state": "ring"}, {"when": "always", "state": "ground"}], "fit": "near", "wants": "frost on the roofs"}
 {"record": "i-5/ridge_row", "day": "row", "night": null, "fit": "best", "wants": null}
 {"record": "i-5/melt_strip", "foot": [922, 398], "layer": "laid", "day": [{"when": "done:hunt_deer", "state": "cut"}, {"when": "always", "state": "green"}], "night": [{"when": "done:hunt_deer", "state": "cut"}, {"when": "always", "state": "green"}], "fit": "best", "wants": null}
@@ -270,7 +270,7 @@
 {"record": "ii-5/reed_bundles", "day": "frame", "night": "frame", "fit": "best", "wants": null}
 {"record": "ii-5/edith_small_house", "day": [{"when": "season=clear", "state": "stepped_frost"}, {"when": "always", "state": "stepped"}], "night": [{"when": "season=clear", "state": "stepped_frost_lit"}, {"when": "always", "state": "stepped_lit"}], "unlit": {"stepped_lit": "stepped", "stepped_frost_lit": "stepped_frost"}, "fit": "best", "wants": null}
 {"record": "ii-5/robbed_cart", "piece": "carts_and_sleds", "day": "level", "night": "level", "fit": "best", "wants": null}
-{"record": "ii-5/cart_lamps", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "a second lamp, one at each end of a cart"}
+{"record": "ii-5/cart_lamps", "piece": "road_lamps", "day": "cart_dark", "night": "cart_lit", "fit": "best", "wants": null}
 {"record": "ii-5/cart_people", "piece": "camp_hand", "day": "standing_front", "night": "standing_front", "fit": "near", "wants": "a person on the other side too, and two on each side in the Drift"}
 {"record": "ii-5/bend_stick", "foot": [68, 272], "layer": "ground", "day": [{"when": "seen:john_right", "state": "stick_passed"}, {"when": "always", "state": "stick"}], "night": [{"when": "seen:john_right", "state": "stick_passed"}, {"when": "always", "state": "stick"}], "fit": "best", "wants": null}
 {"record": "ii-5/wolves_five", "foot": [584, 590], "day": [{"when": "season=clear", "state": "ring_5_frost"}, {"when": "always", "state": "ring_5_ash"}], "night": [{"when": "season=clear", "state": "ring_5_frost"}, {"when": "always", "state": "ring_5_ash"}], "fit": "best", "wants": null}
@@ -354,7 +354,7 @@
 {"record": "ii-7/loft_empty", "foot": [376, 262], "day": "loft_rolled", "night": "loft_asleep", "fit": "best", "wants": null}
 {"record": "ii-7/ulric_box", "day": "box", "night": "box", "fit": "best", "wants": null}
 {"record": "ii-7/long_beam", "piece": "cage_and_drum", "day": "beam", "night": "beam", "fit": "best", "wants": null}
-{"record": "ii-7/gate_lamp_anne", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "the hook it hangs on"}
+{"record": "ii-7/gate_lamp_anne", "piece": "road_lamps", "day": "hooked_dark", "night": "hooked_lit", "fit": "best", "wants": null, "foot": [280, 153]}
 {"record": "iii-1/rope_spliced", "piece": "cage_and_drum", "day": "shaft", "night": "shaft", "fit": "near", "wants": "the thick new place in the rope"}
 {"record": "iii-1/floor_back", "piece": "stone_rooms", "day": "cot", "night": "cot", "fit": "near", "wants": "the pale new boards of the floor round the bed"}
 {"record": "iii-1/yard_posts", "day": "post", "night": "post", "fit": "near", "wants": "two posts together, lit and unlit"}
