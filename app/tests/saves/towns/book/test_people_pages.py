@@ -22,7 +22,7 @@ from tests.story.small import flag, line, sets, state
 WHO, PAGE = "worker", "person_worker"
 WENT, KNOWN, OTHER = StateId("went"), StateId("known"), StateId("other")
 HEADED = (Screen("ui-words", "heading:people", ALWAYS, {"kind": "heading", "text": "People"}),
-          Screen("ui-words", "page_lost", ALWAYS, {"kind": "state", "text": "Gone, of {person}."}))
+          Screen("ui-words", "state:page_lost", ALWAYS, {"kind": "state", "text": "Gone, of {person}."}))
 
 
 def _peopled(*known: Line) -> Any:
