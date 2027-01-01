@@ -202,9 +202,9 @@ class Plan:
 
     @cached_property
     def scaling(self) -> tuple[Effect, ...]:
-        """What multiplies the needs of a store, and the yields by the day that multiply what a rate brings in."""
+        """What multiplies the needs of a store, and the yields by the day or standing that multiply what a rate brings in."""
         needs = tuple(e for e in self._brought if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
-        return needs + tuple(e for e in self._brought if e.on is On.YIELD and e.op is Do.TIMES and e.per in HOURS and e.unit is None
+        return needs + tuple(e for e in self._brought if e.on is On.YIELD and e.op is Do.TIMES and e.per in (*HOURS, Per.STANDING) and e.unit is None
                              and any(shares_in(e, flow) for flow in self._flows))
 
     @cached_property
