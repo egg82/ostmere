@@ -59,7 +59,7 @@ def join(conn: Connection, token: str | None, via: Via, secret: bytes, now: date
         return NOTHING
     first = sessions.current(conn, token, now)
     held = joins.lock_accounts(conn, {there} if first is None else {there, first.account_id})
-    if there not in held:
+    if there not in held or via == "code" and not code_rows.hold(conn, secret, now):
         return NOTHING
     if first is None:
         return _used(conn, via, secret, Outcome("joined", there=there, token=sessions.issue(conn, there, now, label)))
