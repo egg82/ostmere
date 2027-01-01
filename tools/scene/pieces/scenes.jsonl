@@ -400,7 +400,7 @@
 {"record": "iii-2/bundles", "piece": "bedrolls", "day": "folded", "night": "floor", "fit": "near", "wants": "bedding rolled against the benches by day, and beds over all the floor at night"}
 {"record": "iii-2/road_fire_far", "day": null, "night": "red", "fit": "best", "wants": null}
 {"record": "iii-2/road_fire_near", "day": null, "night": "fire", "fit": "near", "wants": "the thread of smoke by day, and three shadows"}
-{"record": "iii-2/gate_lamp_high", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "the lamp at the top of its post, higher than before"}
+{"record": "iii-2/gate_lamp_high", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "the lamp at the top of its post, higher than before", "foot": [328, 112]}
 {"record": "iii-2/pot_stone", "piece": "crocks_and_pots", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "the lid on the pot, and the flat stone under it"}
 {"record": "iii-2/crate", "day": [{"when": "met", "state": "whole"}, {"when": "always", "state": "broken"}], "night": [{"when": "met", "state": "whole"}, {"when": "always", "state": "broken"}], "fit": "best", "wants": null}
 {"record": "iii-2/ploughshare", "day": "blade", "night": "blade", "fit": "best", "wants": null}
