@@ -29,9 +29,8 @@ from .hands.mixes import order_now
 from .hands.people import hands_now
 from .plan import plan_of
 from .settling.alike import Known, Settled, rested
-from .settling.instant import Instant as Instant
+from .settling.instant import Instant as Instant, counted, instant_of, written
 from .settling.moving import after as after, crossings, finishes_at
-from .settling.standing import counted, instant_of, written
 from .shares import Worker
 from .state import Economy, Finished, Queued, Trip
 from .bill.prices import at_once
