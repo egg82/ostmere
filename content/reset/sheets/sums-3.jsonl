@@ -221,7 +221,7 @@
 {"stretch": "after-the-ending", "from": "work_hh of worst_lesson", "source": "work:worst_lesson"}
 {"stretch": "ii-5", "from": "sweep_dust's makes after the rates on it, moth dust", "source": "now:sweep_dust.dust"}
 {"stretch": "iii-1", "from": "r_pot_yield_plain, or the picked pot's: r_pot_yield_fat, _smoke or _stew", "source": [{"when": "o_kitchen=renderer", "source": "rate:iii-1/r_pot_yield_fat"}, {"when": "o_kitchen=smokehouse", "source": "rate:iii-1/r_pot_yield_smoke"}, {"when": "o_kitchen=stewpot", "source": "rate:iii-1/r_pot_yield_stew"}, {"when": "always", "source": "rate:iii-1/r_pot_yield_plain"}]}
-{"stretch": "iii-4", "from": "r_quiet_rob", "source": "rate:iii-4/r_quiet_rob"}
+{"stretch": "iii-4", "from": "r_quiet_rob, as a percent more", "source": "rate:iii-4/r_quiet_rob / rate:ii-5/r_raid_takes * 100"}
 {"stretch": "iii-4", "from": "r_at_forge", "source": "rate:iii-4/r_at_forge"}
 {"stretch": "iii-4", "from": "r_at_gallery", "source": "rate:iii-4/r_at_gallery"}
 {"stretch": "iii-4", "from": "r_at_beds, as a percent more", "source": "(rate:iii-4/r_at_beds - 1) * 100"}
@@ -248,8 +248,7 @@
 {"stretch": "v-6", "from": "r_lost_beds, without its sign", "source": "abs(rate:v-6/r_lost_beds)"}
 {"stretch": "iii-4", "from": "r_feed_3", "source": "rate:iii-4/r_feed_3"}
 {"stretch": "iii-5", "from": "r_yard_dark, as a percent more", "source": "(rate:iii-5/r_yard_dark - 1) * 100"}
-{"stretch": "iii-5", "from": "r_greens_early, as a percent more", "source": "(rate:iii-5/r_greens_early - 1) * 100"}
-{"stretch": "iii-8", "from": "r_fed_hides_low", "source": "rate:iii-8/r_fed_hides_low"}
+{"stretch": "iii-8", "from": "r_fed_hides_low, in weeks for one", "source": "1 / rate:iii-8/r_fed_hides_low", "as": "words"}
 {"stretch": "iv-1", "from": "r_clerk_bed", "source": "rate:iv-1/r_clerk_bed"}
 {"stretch": "iv-3", "from": "r_need_bedstones_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_bedstones_clear_lesser"}, {"when": "season=drift", "source": "rate:iv-3/r_need_bedstones_drift_lesser"}, {"when": "always", "source": "rate:iv-3/r_need_bedstones_still_lesser"}]}
 {"stretch": "iv-3", "from": "r_need_watchlamp_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_watchlamp_clear_lesser"}, {"when": "season=drift", "source": "rate:iv-3/r_need_watchlamp_drift_lesser"}, {"when": "always", "source": "rate:iv-3/r_need_watchlamp_still_lesser"}]}

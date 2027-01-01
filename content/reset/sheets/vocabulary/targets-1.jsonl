@@ -8,6 +8,7 @@
 {"field": "for", "phrase": "bed with no pelt", "kind": "card", "ids": ["v-1/clear_beds"]}
 {"field": "for", "phrase": "bound_lamp", "kind": "state", "ids": ["lamps_bound"]}
 {"field": "for", "phrase": "bound_lamp_more_than_last", "kind": "state", "ids": ["lamps_bound"]}
+{"field": "for", "phrase": "brush_section", "kind": "state", "ids": ["laid_bundles"]}
 {"field": "for", "phrase": "build, once", "kind": "tag", "ids": ["build"]}
 {"field": "for", "phrase": "bundle", "kind": "event", "ids": ["game:clerk_walk_bundle"]}
 {"field": "for", "phrase": "cairn searched", "kind": "event", "ids": ["game:cairn_searched"]}

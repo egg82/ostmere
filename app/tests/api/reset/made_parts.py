@@ -47,7 +47,7 @@ def amount(store: int, items: float) -> Amount:
 
 
 def price(store: int, need: float, have: float) -> Price:
-    return Price(store=STORES[store].id, name=STORES[store].name, need_units=int(need * Q), have_units=int(have * Q), laid_units=0, one=ONE.get(STORES[store].id))
+    return Price(store=STORES[store].id, name=STORES[store].name, need_units=int(need * Q), have_units=int(have * Q), laid_units=0, gathering=None, one=ONE.get(STORES[store].id))
 
 
 def link(to: LinkTo, thing: Thing, words: str | None = None) -> w.Link:

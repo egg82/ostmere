@@ -1,4 +1,5 @@
 """Whether a card can be put into Next, and when it could start (SC22)."""
+import math
 from collections.abc import Mapping
 from fractions import Fraction
 
@@ -25,6 +26,7 @@ from ....economy.stages import under_way
 from ....economy.state import Day, OnStore
 from ....economy.stores import Town
 from ....engine.core.ids import CardId, StoreId
+from ....engine.core.units import RATE_SCALE
 from ...actions import Why
 from ...work import Queueing, queues_as
 from ..desk import Desk
@@ -77,6 +79,12 @@ def _paid_at(d: Desk, takes: Mapping[StoreId, int], card: CardId | None = None) 
     return max(known) if known and len(known) == len(times) else None
 
 
+def gathered_at(d: Desk, card: CardId, takes: Mapping[StoreId, int], laid: Mapping[StoreId, int]) -> dict[StoreId, tuple[int, int | None]]:
+    """For each store that is short and fills the card's pile, what comes in to the two in a second and when they will hold what is asked of it. None: nobody can say."""
+    return {store: (math.floor(_comes_in(d, store, card) * RATE_SCALE), _there(d, store, n - laid.get(store, 0), card)) for store, n in takes.items()
+            if (card, store) in d.at.table.piles and n - laid.get(store, 0) > spare(d.at.town, store)}
+
+
 def step_ends_at(d: Desk, card: Card, ready: Mapping[CardId, int]) -> int | None:
     """When the player's hands leave the job that a tap, Next or a rule has them on."""
     if runs(d.at.town, PLAYER).card != card.id:
@@ -94,6 +102,11 @@ def _done_at(d: Desk, card: CardId | None, ready: Mapping[CardId, int]) -> int |
     return soonest(ready.get(card) if end is None else end, hands_leave(d, town.plan.catalogue.cards[card]))
 
 
+def _comes_in(d: Desk, store: StoreId, card: CardId | None) -> Fraction:
+    """To the store, and to the card's pile of it."""
+    return d.at.table.rates.get(store, Fraction(0)) + (d.at.table.piles.get((card, store), Fraction(0)) if card else 0)
+
+
 def _there(d: Desk, store: StoreId, takes: int, card: CardId | None = None) -> int | None:
     """When the store can pay that. None: it doesn't rise, has no room for it, or a rule that is on lets go of it before then."""
     town, cap = d.at.town, d.at.caps.get(store)
@@ -104,5 +117,5 @@ def _there(d: Desk, store: StoreId, takes: int, card: CardId | None = None) -> i
     on = [(rule, when) for i, rule in enumerate(day.rules) if rule_holds(town, day, i) for when in waits_of(rule)]
     if any(isinstance(w, OnStore) and w.store == store and not w.over and freed_at(town, store, lines(town, rule, w)[1]) < need for rule, w in on):
         return None
-    when = reaches(d.at.table.rates.get(store, Fraction(0)) + (d.at.table.piles.get((card, store), Fraction(0)) if card else 0), d.save.economy.time, takes - spare(town, store))
+    when = reaches(_comes_in(d, store, card), d.save.economy.time, takes - spare(town, store))
     return None if when is not None and need > cap_at(town, d.at.table, store, when) else when

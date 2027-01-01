@@ -77,7 +77,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -265,7 +266,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 7200000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      },
      {
       "store": "s05",
@@ -273,7 +275,8 @@
       "one": null,
       "need_units": 7200000,
       "have_units": 7200000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -372,7 +375,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -476,7 +480,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -566,7 +571,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -750,7 +756,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -854,7 +861,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -958,7 +966,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1052,7 +1061,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1151,7 +1161,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1245,7 +1256,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1339,7 +1351,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1433,7 +1446,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1527,7 +1541,8 @@
       "one": "sheet of hand-pressed blotting paper",
       "need_units": 43200000,
       "have_units": 0,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      },
      {
       "store": "s01",
@@ -1535,7 +1550,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1714,7 +1730,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1808,7 +1825,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1902,7 +1920,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -1996,7 +2015,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -2090,7 +2110,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": [
@@ -2414,7 +2435,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -2508,7 +2530,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -2602,7 +2625,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -2696,7 +2720,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -2790,7 +2815,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -2884,7 +2910,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,
@@ -2978,7 +3005,8 @@
       "one": null,
       "need_units": 21600000,
       "have_units": 32400000,
-      "laid_units": 0
+      "laid_units": 0,
+      "gathering": null
      }
     ],
     "price_if_tapped": null,

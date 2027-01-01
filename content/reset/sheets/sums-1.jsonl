@@ -382,8 +382,8 @@
 {"stretch": "iii-1", "from": "r_ore_lit", "source": "rate:iii-1/r_ore_lit"}
 {"stretch": "iii-1", "from": "r_peat", "source": "rate:iii-1/r_peat"}
 {"stretch": "iii-1", "from": "r_post_wash, or r_post_wash_smoke", "source": [{"when": "o_kitchen=smokehouse", "source": "rate:iii-1/r_post_wash_smoke"}, {"when": "always", "source": "rate:iii-1/r_post_wash"}]}
-{"stretch": "iii-1", "from": "r_sack_hers", "source": "abs(rate:iii-1/r_sack_hers)"}
-{"stretch": "iii-1", "from": "r_sack_town", "source": "abs(rate:iii-1/r_sack_town)"}
+{"stretch": "iii-1", "from": "r_sack_hers", "source": "rate:iii-1/r_sack_hers", "as": "words"}
+{"stretch": "iii-1", "from": "r_sack_town", "source": "abs(rate:iii-1/r_sack_town) * 2"}
 {"stretch": "iii-1", "from": "stages of flats_drain, a day each", "source": "stages:flats_drain"}
 {"stretch": "iii-1", "from": "the days Sybil and Ralph walked", "source": "16", "as": "words"}
 {"stretch": "iii-1", "from": "the wards this season's bill paid for, each by its laid_ word", "source": "game:wards_paid"}
@@ -425,7 +425,7 @@
 {"stretch": "iii-2", "from": "r_axe_wood", "source": "rate:iii-2/r_axe_wood"}
 {"stretch": "iii-2", "from": "r_cage_chitin", "source": "rate:iii-2/r_cage_chitin"}
 {"stretch": "iii-2", "from": "r_cage_unfed, as a percent less", "source": "(1 - rate:iii-2/r_cage_unfed) * 100"}
-{"stretch": "iii-2", "from": "r_crowd_sleep, as a percent", "source": "rate:iii-2/r_crowd_sleep * 100"}
+{"stretch": "iii-2", "from": "r_crowd_sleep", "source": "rate:iii-2/r_crowd_sleep", "as": "words"}
 {"stretch": "iii-2", "from": "r_face_hands, in words", "source": "rate:iii-1/r_face_hands"}
 {"stretch": "iii-2", "from": "r_cage_feed", "source": "abs(rate:iii-2/r_cage_feed)"}
 {"stretch": "iii-2", "from": "r_forge_late, in days", "source": "rate:iii-2/r_forge_late / 24", "as": "noun:day"}
@@ -466,7 +466,7 @@
 {"stretch": "iii-3", "from": "r_air_shut, as a percent", "source": "rate:iii-3/r_air_shut * 100"}
 {"stretch": "iii-3", "from": "r_anchor_hours", "source": "rate:iii-3/r_anchor_hours"}
 {"stretch": "iii-3", "from": "r_anchor_stone", "source": "rate:iii-3/r_anchor_stone"}
-{"stretch": "iii-3", "from": "r_giles_carts, as a percent less", "source": "(1 - rate:iii-3/r_giles_carts) * 100"}
+{"stretch": "iii-3", "from": "r_giles_carts, as a percent less", "source": "abs(rate:iii-3/r_giles_carts) / rate:ii-5/r_raid_takes * 100"}
 {"stretch": "iii-3", "from": "r_giles_gate", "source": "rate:iii-3/r_giles_gate"}
 {"stretch": "iii-3", "from": "r_lampway_fat", "source": "abs(rate:iii-3/r_lampway_fat)"}
 {"stretch": "iii-3", "from": "r_lampway_fat for one lamp, in words", "source": "abs(rate:iii-3/r_lampway_fat)"}
@@ -500,11 +500,10 @@
 {"stretch": "iii-4", "from": "r_moves", "source": "rate:iii-4/r_moves"}
 {"stretch": "iii-4", "from": "r_newt_shelf", "source": "abs(rate:iii-4/r_newt_shelf)"}
 {"stretch": "iii-4", "from": "r_paper_room", "source": "rate:iii-4/r_paper_room"}
-{"stretch": "iii-4", "from": "r_quick_wound", "source": "rate:iii-4/r_quick_wound", "as": "noun:day"}
 {"stretch": "iii-4", "from": "r_tired_ash", "source": "rate:iii-4/r_tired_ash"}
 {"stretch": "iii-4", "from": "the days in deep_down", "source": "2", "as": "words"}
-{"stretch": "iii-4", "from": "the days in r_house_leak", "source": "4", "as": "words"}
-{"stretch": "iii-4", "from": "the days in r_house_leak, less those gone", "source": "max(1, 4 - days:nest_roof)", "as": "words"}
+{"stretch": "iii-4", "from": "the days until the roof leaks", "source": "4", "as": "words"}
+{"stretch": "iii-4", "from": "the days until the roof leaks, less those gone", "source": "max(1, 4 - days:nest_roof)", "as": "words"}
 {"stretch": "iii-4", "from": "the feeds in rates", "source": "3", "as": "words"}
 {"stretch": "iii-4", "from": "the loads in deep_again's pays", "source": "pays:deep_again.ruddle"}
 {"stretch": "iii-4", "from": "the loads in deep_walk's pays", "source": "pays:deep_walk.ruddle"}
@@ -539,8 +538,8 @@
 {"stretch": "iii-5", "from": "nights_left with one cart fewer", "source": "max(0, nights_left - 1)", "as": "words"}
 {"stretch": "iii-5", "from": "people on the ridge", "source": "game:people_ridge"}
 {"stretch": "iii-5", "from": "r_ash_next", "source": "rate:iii-5/r_ash_next"}
-{"stretch": "iii-5", "from": "r_cart_drivers", "source": "abs(rate:iii-5/r_cart_drivers)"}
-{"stretch": "iii-5", "from": "r_cart_drivers_two", "source": "abs(rate:iii-5/r_cart_drivers_two)"}
+{"stretch": "iii-5", "from": "r_cart_drivers", "source": "rate:iii-5/r_cart_drivers"}
+{"stretch": "iii-5", "from": "r_cart_drivers_two", "source": "rate:iii-5/r_cart_drivers_two"}
 {"stretch": "iii-5", "from": "r_cart_one", "source": "rate:iii-5/r_cart_one"}
 {"stretch": "iii-5", "from": "r_cart_one or r_cart_peat, over what the post burns a night", "source": [{"when": "season=clear & fuel_way=peat", "source": "rate:iii-5/r_cart_peat / -rate:iii-5/r_post_burn_clear"}, {"when": "season=clear", "source": "rate:iii-5/r_cart_one / -rate:iii-5/r_post_burn_clear"}, {"when": "fuel_way=peat", "source": "rate:iii-5/r_cart_peat / -rate:iii-5/r_post_burn"}, {"when": "always", "source": "rate:iii-5/r_cart_one / -rate:iii-5/r_post_burn"}], "as": "noun:night"}
 {"stretch": "iii-5", "from": "r_cart_one over burn_charcoal's makes, in hours", "source": "round(rate:iii-5/r_cart_one / makes:burn_charcoal.charcoal)", "as": "words"}
@@ -548,8 +547,7 @@
 {"stretch": "iii-5", "from": "r_cart_two", "source": "rate:iii-5/r_cart_two"}
 {"stretch": "iii-5", "from": "r_claim_back", "source": "rate:iii-5/r_claim_back"}
 {"stretch": "iii-5", "from": "r_home_clamp", "source": "rate:iii-5/r_home_clamp"}
-{"stretch": "iii-5", "from": "r_home_pool over r_home_clamp less r_home_regrow, in weeks", "source": "round(rate:iii-5/r_home_pool / (rate:iii-5/r_home_clamp - rate:iii-5/r_home_regrow) / 7)", "as": "words"}
-{"stretch": "iii-5", "from": "r_home_regrow", "source": "rate:iii-5/r_home_regrow"}
+{"stretch": "iii-5", "from": "r_home_pool over r_home_clamp, in weeks", "source": "round(rate:iii-5/r_home_pool / rate:iii-5/r_home_clamp / 7)", "as": "words"}
 {"stretch": "iii-5", "from": "r_join_greens_clear_lesser", "source": "rate:iii-5/r_join_greens_clear_lesser"}
 {"stretch": "iii-5", "from": "r_join_greens_clear_whole", "source": "rate:iii-5/r_join_greens_clear_whole"}
 {"stretch": "iii-5", "from": "r_join_greens_drift_lesser", "source": "rate:iii-5/r_join_greens_drift_lesser"}
@@ -650,7 +648,7 @@
 {"stretch": "iii-6", "from": "r_join_small_clear_whole", "source": "rate:iii-6/r_join_small_clear_whole"}
 {"stretch": "iii-6", "from": "r_join_small_still_lesser", "source": "rate:iii-6/r_join_small_still_lesser"}
 {"stretch": "iii-6", "from": "r_join_small_still_whole", "source": "rate:iii-6/r_join_small_still_whole"}
-{"stretch": "iii-6", "from": "r_kin_bed_hours", "source": "round(-2 * rate:iii-6/r_kin_bed_hours) / 2", "as": "words"}
+{"stretch": "iii-6", "from": "r_kin_bed_hours", "source": "round(2 * rate:iii-6/r_kin_bed_hours) / 2", "as": "words"}
 {"stretch": "iii-6", "from": "r_kin_mouths, r_nets_mouths and r_denis_mouths", "source": [{"when": "seen:nets_in & denis_in", "source": "rate:iii-6/r_kin_mouths + rate:iii-6/r_nets_mouths + rate:iii-6/r_denis_mouths"}, {"when": "seen:nets_in", "source": "rate:iii-6/r_kin_mouths + rate:iii-6/r_nets_mouths"}, {"when": "denis_in", "source": "rate:iii-6/r_kin_mouths + rate:iii-6/r_denis_mouths"}, {"when": "always", "source": "rate:iii-6/r_kin_mouths"}], "as": "words"}
 {"stretch": "iii-6", "from": "r_lamp_glass", "source": "rate:iii-6/r_lamp_glass", "as": "fraction"}
 {"stretch": "iii-6", "from": "r_lamp_glass_pick", "source": "rate:iii-6/r_lamp_glass_pick", "as": "fraction"}
@@ -701,7 +699,7 @@
 {"stretch": "iii-7", "from": "r_need_stones_lesser", "source": "rate:iii-7/r_need_stones_lesser"}
 {"stretch": "iii-7", "from": "r_need_stones_whole", "source": "rate:iii-7/r_need_stones_whole"}
 {"stretch": "iii-7", "from": "r_oil_legs", "source": "abs(rate:iii-7/r_oil_legs)"}
-{"stretch": "iii-7", "from": "r_pool_full less the nine in the bucket", "source": "rate:iii-7/r_pool_full - 9"}
+{"stretch": "iii-7", "from": "r_pool_full less the nine in the bucket", "source": "rate:ii-1/r_pool_holds * rate:iii-7/r_pool_full / rate:ii-1/r_fish_back - 9"}
 {"stretch": "iii-7", "from": "r_retie", "source": "abs(rate:iii-7/r_retie)"}
 {"stretch": "iii-7", "from": "r_snare_hides", "source": "rate:iii-7/r_snare_hides"}
 {"stretch": "iii-7", "from": "r_still_bread", "source": "rate:iii-7/r_still_bread"}

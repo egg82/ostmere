@@ -44,13 +44,13 @@ def job_over(town: Town, card: Card) -> bool:
             or not town.facts.holds(card.when) and any(town.facts.holds(s.ends) for s in town.plan.catalogue.stretches if s.id == card.stretch))
 
 
-def goes_on_with(town: Town, rule: TapRule) -> CardId | None:
-    """The job it names from here on. Where another has that one's place by what the player did, that is the other, but only if it does for
+def goes_on_with(town: Town, rule: Rule, job: CardId) -> CardId | None:
+    """The job that a rule on `job` goes on with from here on. Where another has that one's place by what the player did, that is the other, but only if it does for
     the rule what the old one did (1183). None: it doesn't, and the rule is over."""
     from ..hands.mixes import stops, took_place  # deferred: mixes -> here
-    if not stops(town, rule.card):
-        return rule.card
-    old, new = (town.plan.catalogue.cards[card] for card in (rule.card, took_place(town, rule.card)[-1]))
+    if not stops(town, job):
+        return job
+    old, new = (town.plan.catalogue.cards[card] for card in (job, took_place(town, job)[-1]))
     waits = waits_of(rule)
     asked = [when for when in waits if isinstance(when, OnStore | NeedIs)] or waits   # a season beside a store only says when
     return new.id if any(_serves(town, when, old, new) for when in asked) else None
@@ -82,6 +82,6 @@ def _runs_nothing(town: Town, rule: Rule) -> bool:
     """Its job is over or gave its place to one that doesn't do what it is there for, or all of its mix's jobs are over. A mix that was emptied is the player's idle day, and is not over."""
     from ..hands.mixes import saved_shares  # deferred: mixes -> here
     cards = (rule.card,) if isinstance(rule, TapRule) else tuple(saved_shares(town, rule.mix))
-    if isinstance(rule, TapRule) and goes_on_with(town, rule) is None:
+    if isinstance(rule, TapRule) and goes_on_with(town, rule, rule.card) is None:
         return True
     return bool(cards) and all(job_over(town, town.plan.catalogue.cards[card]) for card in cards)
