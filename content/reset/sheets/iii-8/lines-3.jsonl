@@ -35,7 +35,7 @@
 {"id": "the_gate.14", "in": "the_gate", "seq": 14, "who": "telling", "when": "message_went=ivo", "text": "Nobody answers him. He runs off to look in the barrel.", "from": "new"}
 {"id": "the_gate.14.v2", "in": "the_gate", "seq": 14, "who": "telling", "when": "always", "text": "Hugh looks to see where the frog is.", "from": "new"}
 {"id": "the_gate.15", "in": "the_gate", "seq": 15, "who": "isabella", "when": "always", "text": "We have a blanket. We'll sit here while you decide.", "from": "new"}
-{"id": "bar_lifted.1", "in": "bar_lifted", "seq": 1, "who": "telling", "when": "always", "text": "The bar's off the gate this morning, and leaning against the wall. Isabella and Hugh are just inside, beside two folded blankets. Nobody will say who lifted it.", "from": "new"}
+{"id": "bar_lifted.1", "in": "bar_lifted", "seq": 1, "who": "telling", "when": "always", "text": "The bar's off the gate, and leaning against the wall. Isabella and Hugh are just inside, beside two folded blankets. Nobody will say who lifted it.", "from": "new"}
 {"id": "bar_lifted.2", "in": "bar_lifted", "seq": 2, "who": "hugh", "when": "always", "text": "Are we allowed in? Sorry. Nobody said.", "from": "path"}
 {"id": "bar_lifted.3", "in": "bar_lifted", "seq": 3, "who": "telling", "when": "always", "text": "Sorrel took a bowl out to them last night. Now Sorrel's come with two more.", "from": "new"}
 {"id": "bar_lifted.4", "in": "bar_lifted", "seq": 4, "who": "isabella", "when": "always", "text": "Thank you. Whose are you?", "from": "new"}

@@ -120,7 +120,7 @@
 {"id": "more_beds_2.2", "in": "more_beds@2", "seq": 1, "who": "telling", "when": "always", "text": "Two new beds are planted. Beside them you can still see what the first hard frost killed.", "from": "new"}
 {"id": "more_beds_3", "in": "more_beds@3", "seq": 1, "who": "telling", "when": "always", "text": "Three new beds are planted.", "from": "new"}
 {"id": "more_beds_4", "in": "more_beds@4", "seq": 1, "who": "mary", "when": "always", "text": "That's all four. Nothing in them will be ready before the next Clear.", "from": "new"}
-{"id": "cart_ask.1", "in": "cart_ask", "seq": 1, "who": "telling", "when": "always", "text": "In the morning Anne is at the gate with a stick, drawing the old road in the ash. She marks a place on it with a cross.", "from": "new"}
+{"id": "cart_ask.1", "in": "cart_ask", "seq": 1, "who": "telling", "when": "always", "text": "Anne is at the gate with a stick, drawing the old road in the ash. She marks a place on it with a cross.", "from": "new"}
 {"id": "cart_ask.2", "in": "cart_ask", "seq": 2, "who": "anne", "when": "always", "text": "There's a handcart here, on its side by the road. The axle is broken and both wheels are good. Follow the old road until you see a signpost with no boards on it. The cart is just before that.", "from": "new"}
 {"id": "cart_ask.3", "in": "cart_ask", "seq": 3, "who": "john", "when": "always", "text": "That's ours. We had to leave it there. I could find it again.", "from": "new"}
 {"id": "cart_ask.4", "in": "cart_ask", "seq": 4, "who": "lucy", "when": "always", "text": "Somebody has to go back for it, so the road crew stops carrying stone in their arms.", "from": "path"}

@@ -15,7 +15,7 @@ none of them met. Before that, a few players who always look in after the same g
 |---|---|---|
 | `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits`, `drops_waiting`, `second_day` |
 | `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `waits`, `waits_word`; `odd`, `nightly`, `on_board`, `mark_of`, `ash`; `read_later` (stretch ids) |
-| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears`, `bill_from`, `heard` |
+| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `light_only`, `clears`, `bill_from`, `heard` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `lands`, `again`, `takes_over`, `heat`, `crosses`, `street`, `hours_out`, `source` |
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck`, `after_scene`, `mark` |
@@ -100,7 +100,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 ## Beats
 
 - `lands` is `visit` (the next time the player looks in), `light` (the first visit after a night has passed) or
-  `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
+  `card:<id>@<stage>` (that stage was just finished). A `light` scene that nothing but the player's being out kept back on such a visit
+  lands on the first visit that finds them at home, if its `when` holds then too. If it doesn't, the scene waits for the next light. A build stops at a stage a beat lands on until the beat has been seen.
   A scene that lands on a stage stays pending from the moment the stage is finished, and plays on the first visit its `when` holds.
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
   waits for the next visit, unless it is marked `at_once`. A visit after three days away plays the coming-home scene. If the player is
@@ -110,6 +111,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   A scene that has started is finished: what is left unread of it is shown at the next visit, before anything new and in the order picked, whatever its `when` says by then. Only the coming-home scene comes before it. What has been read never comes back, even if the word of it was lost on the way: the page sends it again with the next.
 - A beat with `"at_once": true` plays on the same visit as the scene that opens it: once the visit's other scenes have played, every such
   beat that can play does, one at a time in file order, looking again after each. It counts towards neither the three nor the one.
+- `"light_only": true` is for a `light` scene that is only right as the day begins. Being out never keeps it for later: it plays at a light that finds the player at home, or not at all. So nothing may wait for it or for a state that it sets.
 - `"says": "<state>"` gives a scene the lines whose `in` is that state's value as the scene starts, in place of its own id. Every one of
   the state's `values` needs lines, and with no value the scene is silent. No value may be a beat's id, in any sheet.
 - `"repeats": true` is for a scene that plays each time its `when` comes to hold, however often it has played. Its `when` must stop holding once it has, unless it lands on a card's stage: then it plays at most once each time that stage is finished.
