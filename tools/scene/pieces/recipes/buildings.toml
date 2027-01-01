@@ -30,6 +30,10 @@ low_whole = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.7
 # The Clear's frost along the top edges of a new roof, and on the roof alone.
 camp_frost = ["_house", "_cut_thatch | dust frost 2"]
 low_frost = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.74 0.62 | dust frost 2"]
+low_lit = ["low_whole", "rect 17 19 ember1 | lit | fade 0.5 | at 48 96", "rect 9 15 flame | lit | fade 0.6 | at 52 100"]
+low_frost_lit = ["low_frost", "rect 17 19 ember1 | lit | fade 0.5 | at 48 96", "rect 9 15 flame | lit | fade 0.6 | at 52 100"]
+camp_lit = ["camp_whole", "rect 17 19 ember1 | lit | fade 0.5 | at 48 96", "rect 9 15 flame | lit | fade 0.6 | at 52 100"]
+camp_frost_lit = ["camp_frost", "rect 17 19 ember1 | lit | fade 0.5 | at 48 96", "rect 9 15 flame | lit | fade 0.6 | at 52 100"]
 under_earth = "clay_heap.heap"
 loft_timber = ["pole_bridge.planks", "roof_props.prop | turn | ramp wetwood | each 2,-7 6,-3"]
 hall_posts = ["_cut_posts", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
@@ -78,6 +82,8 @@ stockade_round = ["_run", "_run | at 70 0", "_side | each 0,14 203,14", "wall_2 
 rising_1 = ["wall_1", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
 rising_2 = ["wall_2", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
 raised_roof = ["roof", "rect 1 1 ink | fade 0.004 | each 0,0 86,73"]
+store_lit = ["store", "rect 40 2 ember1 | lit | fade 0.5 | at 23 50", "rect 6 3 flame | lit | each 30,49 51,49"]
+raised_lit = ["raised_roof", "rect 40 2 ember1 | lit | fade 0.5 | at 23 50", "rect 6 3 flame | lit | each 30,49 51,49"]
 _post = ["3 | sub 117 0 8 5 | mul 0.72 0.74 0.8", "3 | sub 117 34 8 13 | mul 0.72 0.74 0.8 | at 0 5"]
 _earth = "oval 9 4 earth1 | fade 0.8"
 stakes_2 = ["_earth | each 3,25 0,29", "_post | each 4,10 1,14", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
@@ -92,6 +98,7 @@ stakes_18 = ["_earth | each 26,16 36,16 17,18 45,18 9,21 53,21 3,25 59,25 0,29 6
 stakes_20 = ["_earth | each 26,16 36,16 17,18 45,18 9,21 53,21 3,25 59,25 0,29 62,29 62,35 0,35 59,39 3,39 53,43 9,43 45,46 17,46 36,48 26,48", "_post | each 27,1 37,1 18,3 46,3 10,6 54,6 4,10 60,10 1,14 63,14 63,20 1,20 60,24 4,24 54,28 10,28 46,31 18,31 37,33 27,33", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
 _footing = ["cut_stones.one | size 8 6 | mul 0.62 0.62 0.66 | each 63,34 1,34 60,38 4,38 54,42 10,42 46,45 18,45 37,47 27,47"]
 footed = ["stakes_20", "_footing", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+footed_lit = ["footed", "ring 7 7 ember1 | lit | fade 0.6 | at 33 23", "rect 3 3 flame | lit | at 35 25", "rect 1 1 glow | lit | at 36 26"]
 _cap = "5 | sub 0 3 8 8 | drop green | ramp bone"
 _caps = "5 | sub 12 0 14 12 | drop green | ramp bone"
 fungus_1 = ["_caps | each 2,49 73,32", "_cap | each 76,8 34,55", "stakes_4", "rect 1 1 ink | fade 0.004 | each -12,0 87,62"]
@@ -149,6 +156,7 @@ _shelf = ["rect 18 2 woodlight | at 40 14", "oval 7 6 linen | at 45 9", "rect 7 
 end_bay_open = ["_boards", "cellar_open | at 6 6", "_shelf"]
 end_bay_shut = ["_boards", "latched | at 6 6", "_shelf"]
 corded = ["barred", "rect 2 7 cord2 | each 17,24 20,24 26,24", "rect 1 7 cord3 | each 17,24 20,24 26,24", "line 15 24 29 31 cord1", "line 15 31 29 24 cord2", "rect 1 5 cord2 | each 22,30 24,30"]
+corded_lit = ["corded", "rect 16 1 flame | lit | at 14 40", "rect 20 2 ember1 | lit | fade 0.4 | at 12 41"]
 bar_off = ["_larder", "_brackets | at 12 25", "_bar | turn | at 36 16"]
 nailed = ["burned", "_bar | each 10,18 10,34", "_bar | slope 5 | at 10 24", "rect 1 1 iron3 | each 12,19 33,19 12,36 33,36 12,25 33,30"]
 latched_larder = ["_rebuilt", "rect 14 2 iron1 | each 15,20 15,33", "rect 14 1 iron3 | each 15,20 15,33", "rect 4 4 iron0 | each 27,19 27,32", "rect 2 2 iron3 | each 28,20 28,33"]
@@ -191,6 +199,8 @@ wide_8 = ["_cut_wide", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 
 camp_fire = "opened_fire._from_above | trim | size 22 20 | lit"
 stepped = ["fresh", "_step | at 28 54"]
 stepped_frost = ["fresh_frost", "_step | at 28 54"]
+stepped_lit = ["stepped", "rect 14 18 ember1 | lit | fade 0.5 | at 32 36", "rect 6 14 flame | lit | fade 0.6 | at 36 40"]
+stepped_frost_lit = ["stepped_frost", "rect 14 18 ember1 | lit | fade 0.5 | at 32 36", "rect 6 14 flame | lit | fade 0.6 | at 36 40"]
 
 [reeds_and_frame]
 _wall = ["small_huts._wide | at 7 27"]
@@ -218,6 +228,9 @@ _line = ["rect 3 1 cord0 | at 17 5", "line 20 2 46 27 cord0", "line 20 1 46 26 c
 head_roped = ["_pit | at 2 38", "_line", "_gallows", "rect 3 9 cord2 | at 17 4", "rect 1 9 cord3 | at 17 4", "_lift_cage | at 6 11", "_wound_drum | at 40 26"]
 head_wound = ["_pit | at 2 38", "_line", "_gallows", "_lift_cage | at 6 5", "_wound_drum | at 40 26"]
 head_parted = ["head_wound", "line 33 13 37 10 cord3", "line 37 10 39 12 cord2", "line 34 14 38 18 cord2"]
+_hung = ["rect 1 5 iron1 | at 4 -5", "rect 5 1 iron1 | at 0 -5", "road_lamps.lit"]
+head_wound_lamp = ["head_wound", "_hung | at 52 8"]
+head_parted_lamp = ["head_parted", "_hung | at 52 8"]
 
 [timber_house]
 _wall = "steep_roofs._wall"

@@ -56,7 +56,7 @@ _rough = "_poles | sub 5 8 28 6 | size 34 4 | mul 0.72 0.72 0.76"
 _prop = "_poles | sub 0 0 5 34 | size 4 30 | mul 0.72 0.72 0.76"
 far = ["_prop | lean 4 | at 0 0", "_prop | lean -4 | at 30 0", "_rough | slope 2 | at 2 3", "_rough | slope -2 | at 1 12"]
 _black = "_strips | ramp char"
-far_lit = ["oval 28 8 soot | fade 0.6 | at 5 25", "oval 18 5 ember1 | fade 0.8 | at 10 26", "long_fire._sticks | sub 0 6 24 12 | ramp char | size 22 8 | at 8 22", "rect 2 1 ember2 | each 12,27 18,28 24,26 21,24", "far", "_black | row 2 12 | each 7,5 6,14"]
+far_lit = ["oval 28 8 soot | fade 0.6 | at 5 25", "oval 34 11 ember1 | lit | fade 0.25 | at 2 23", "oval 18 5 ember1 | lit | fade 0.8 | at 10 26", "long_fire._sticks | sub 0 6 24 12 | ramp char | size 22 8 | at 8 22", "rect 2 1 ember2 | lit | each 12,27 18,28 24,26 21,24", "far", "_black | row 2 12 | each 7,5 6,14"]
 far_out = ["oval 28 8 soot | fade 0.6 | at 5 25", "oval 20 4 ash1 | fade 0.7 | at 9 27", "far"]
 far_leaning = ["far | lean 5", "rect 1 1 ink | fade 0.004"]
 
