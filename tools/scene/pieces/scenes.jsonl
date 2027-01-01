@@ -246,7 +246,7 @@
 {"record": "ii-4/hall_frame", "day": [{"when": "stage:hall_steep>=3", "state": "half_thatch"}, {"when": "always", "state": "thatch_walls"}], "night": [{"when": "stage:hall_steep>=3", "state": "half_thatch"}, {"when": "always", "state": "thatch_walls"}], "fit": "near", "wants": "stages of the two flat roofs"}
 {"record": "ii-4/hall_new", "day": [{"when": "hall_kind=steep", "state": "camp_whole"}, {"when": "always", "state": "low_whole"}], "night": [{"when": "hall_kind=steep", "state": "camp_whole"}, {"when": "always", "state": "low_whole"}], "fit": "near", "wants": "the floor hatch, the row of small windows, and the door lit at night"}
 {"record": "ii-4/salvage_heap", "day": "old_poles", "night": "old_poles", "fit": "best", "wants": null}
-{"record": "ii-4/hall_door_off", "piece": "larder_doors", "day": "latched", "night": "latched", "fit": "near", "wants": "a hall door with no iron latches, leaning on the wall, with the chalked list on it"}
+{"record": "ii-4/hall_door_off", "piece": "larder_doors", "day": "hall_door", "night": "hall_door", "fit": "best", "wants": null}
 {"record": "ii-4/board_out", "piece": "tally_boards", "day": "tally", "night": "tally", "fit": "near", "wants": "the names cut in it when names_way=cut"}
 {"record": "ii-4/supper_logs", "day": "ring", "night": "ring", "fit": "best", "wants": null}
 {"record": "ii-4/roof_beds", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "a second bed, a stool, and a lamp by night"}
@@ -263,7 +263,7 @@
 {"record": "ii-5/trunk_moths", "day": "swarm", "night": "swarm", "fit": "near", "wants": "several moths all flat on the bark"}
 {"record": "ii-5/dust_crock", "piece": "lidded_tub", "day": "tub", "night": "tub", "fit": "near", "wants": "three more crocks when dust_full"}
 {"record": "ii-5/larder_bar", "day": "barred", "night": "barred", "fit": "best", "wants": null}
-{"record": "ii-5/larder_bar_off", "piece": "larder_doors", "day": null, "night": "barred", "fit": "near", "wants": "the bar leaning upright beside the door by day"}
+{"record": "ii-5/larder_bar_off", "piece": "larder_doors", "day": "bar_off", "night": "barred", "fit": "best", "wants": null}
 {"record": "ii-5/caps_basket", "day": "basket", "night": "basket", "fit": "best", "wants": null}
 {"record": "ii-5/reed_bundles", "day": "frame", "night": "frame", "fit": "near", "wants": "the cut reed bundles beside the frame"}
 {"record": "ii-5/edith_small_house", "day": "fresh", "night": "fresh", "fit": "near", "wants": "the stone step, and the door lit at night"}
@@ -288,13 +288,13 @@
 {"record": "ii-5/chopping_block", "day": "block", "night": "block", "fit": "best", "wants": null}
 {"record": "ii-5/ash_line", "day": "scraped", "night": "scraped", "fit": "best", "wants": null}
 {"record": "ii-5/coat_pegs", "day": "row", "night": "row", "fit": "best", "wants": null}
-{"record": "ii-6/bar_cord", "piece": "larder_doors", "day": "barred", "night": "barred", "fit": "near", "wants": "cord wound round the bar, and a line of light under the door by night"}
-{"record": "ii-6/larder_black", "day": "burned", "night": "burned", "fit": "near", "wants": "the door nailed up"}
+{"record": "ii-6/bar_cord", "piece": "larder_doors", "day": "corded", "night": "corded", "fit": "near", "wants": "a line of light under the door by night"}
+{"record": "ii-6/larder_black", "day": [{"when": "larder_kind=nailed", "state": "nailed"}, {"when": "always", "state": "burned"}], "night": [{"when": "larder_kind=nailed", "state": "nailed"}, {"when": "always", "state": "burned"}], "fit": "best", "wants": null}
 {"record": "ii-6/larder_smoke", "day": "inside_walls", "night": "inside_walls", "fit": "near", "wants": "the low flame at one end, and the red glow at night"}
 {"record": "ii-6/all_covered", "piece": "covered_stores", "day": "covered", "night": "covered", "fit": "near", "wants": "a much longer row"}
-{"record": "ii-6/larder_poles", "day": "half_rebuilt", "night": "half_rebuilt", "fit": "near", "wants": "four black walls with new poles across the top"}
-{"record": "ii-6/larder_iron", "day": "latched", "night": "latched", "fit": "near", "wants": "the black walls and new roof round the latched door"}
-{"record": "ii-6/larder_warded", "day": "warded", "night": "warded", "fit": "near", "wants": "the black walls and new roof round the door"}
+{"record": "ii-6/larder_poles", "day": "half_rebuilt", "night": "half_rebuilt", "fit": "best", "wants": null}
+{"record": "ii-6/larder_iron", "day": "latched_larder", "night": "latched_larder", "fit": "best", "wants": null}
+{"record": "ii-6/larder_warded", "day": "warded", "night": "warded", "fit": "best", "wants": null}
 {"record": "ii-6/dug_hole", "day": [{"when": "stage:dig_store>=2", "state": "dig_walled"}, {"when": "always", "state": "dig_hole"}], "night": [{"when": "stage:dig_store>=2", "state": "dig_walled"}, {"when": "always", "state": "dig_hole"}], "fit": "best", "wants": null}
 {"record": "ii-6/dug_store", "day": "slab", "night": "slab", "fit": "near", "wants": "the pole beside the slab"}
 {"record": "ii-6/ridge_cat", "day": "big", "night": null, "fit": "best", "wants": null}
