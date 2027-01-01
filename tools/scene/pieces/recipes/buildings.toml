@@ -258,6 +258,8 @@ half_walls = ["_wall | sub 0 0 44 16 | at 0 14 | at 4 90", "_wall | sub 0 0 38 1
 walls = ["steep_roofs._house | mul 0.74 0.72 0.76", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 whole = ["steep_roofs._house | mul 0.74 0.72 0.76", "steep_roofs._thatched | mul 0.66 0.66 0.72", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 whole_lit = ["whole", "small_huts._window | at 22 100"]
+# The same, lit for the ill in their beds inside: they are no figures, so nothing else would light it.
+whole_abed = ["whole_lit"]
 
 [gallery_board]
 _board = "1"
