@@ -139,5 +139,5 @@ def names(row: Record, key: str) -> tuple[str, ...]:
     return tuple(str(x) for x in found)
 
 
-def read_rows(text: str) -> list[Record]:
+def read_rows(text: str) -> list[dict[str, Any]]:
     return [json.loads(line) for line in text.splitlines() if line.strip()]

@@ -3,7 +3,7 @@ from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import fields, is_dataclass, replace
 from fractions import Fraction
 from functools import cache
-from typing import Any, TypeGuard, cast
+from typing import Any, TypeGuard
 
 from ..cards import AddTo, SetTo, Standing
 from ..catalogue import Catalogue
@@ -47,8 +47,8 @@ def conditions(value: Any) -> list[tuple[Condition, bool]]:
 
 def _gather(value: object, later: bool, found: list[tuple[Condition, bool]]) -> None:
     kind = type(value)
-    if kind is Atom or kind is Not or kind is Join:
-        found.append((cast(Condition, value), later))
+    if isinstance(value, (Atom, Not, Join)):
+        found.append((value, later))
     elif (parts := _parts(kind)) is not None:
         own = value.__dict__
         for name in parts:
