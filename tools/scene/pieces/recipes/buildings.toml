@@ -81,7 +81,13 @@ holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23
 _side = "wall_1 | each 0,10 0,34"
 _run = "wall_3 | row 2 56"
 stockade_side = ["_old", "rect 1 1 ink | fade 0.004 | each 0,0 218,37"]
-stockade_round = ["_old", "_old | at 70 0", "_side | mul 0.62 0.66 0.72 | each 0,14 203,14", "wall_2 | mul 0.62 0.66 0.72 | each 0,72 102,72 149,72 172,72", "larder_doors.wide_gate | size 55 40 | at 47 70"]
+_gpost = ["rect 6 42 ink", "rect 4 41 wood0 | at 1 1", "rect 1 41 wood1 | at 1 1"]
+_tpost = ["rect 6 44 ink", "rect 4 43 wood0 | at 1 1", "rect 1 43 wood1 | at 1 1"]
+_rawpost = ["rect 6 44 ink", "rect 4 43 wood | at 1 1", "rect 1 43 woodlight | fade 0.5 | at 1 1", "rect 1 40 tan2 | fade 0.6 | at 4 3"]
+_gate = ["_old | sub 0 2 30 34 | at 5 6", "rect 1 34 ink | at 20 6", "_gpost | each 0,0 34,0", "rect 40 5 ink | at 0 18", "rect 40 3 wood1 | at 0 19"]
+_wide_gate = ["_old | sub 0 2 46 36 | at 5 7", "rect 1 36 ink | at 28 7", "_tpost", "_rawpost | at 50 0", "rect 45 5 ink | at 5 20", "rect 45 3 wood1 | at 5 21"]
+_wide_gate_shut = ["_wide_gate", "rect 56 6 ink | at 0 19", "rect 54 4 wood1 | at 1 20", "rect 54 1 wood2 | at 1 20", "rect 2 2 black | each 2,21 51,21"]
+stockade_round = ["_old", "_old | at 70 0", "_side | mul 0.62 0.66 0.72 | each 0,14 203,14", "wall_2 | mul 0.62 0.66 0.72 | each 0,72 102,72 149,72 172,72", "wall_1 | mul 0.62 0.66 0.72 | each 40,72 94,72", "_gate | at 55 66"]
 rising_1 = ["wall_1", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
 rising_2 = ["wall_2", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
 raised_roof = ["roof", "rect 1 1 ink | fade 0.004 | each 0,0 86,73"]
@@ -130,8 +136,8 @@ _beam = "ruin_beams._beam"
 hall = ["hall_inside._boards | sub 0 0 120 44 | at 3 28", "_back", "_beam | turn | sub 0 0 6 33 | size 6 50 | each 24,18 58,18 104,18", "_front | at 0 66", "_planks | at 31 66", "_planks | sub 0 0 12 28 | at 60 66"]
 
 [larder_doors]
-_log = "4 | sub 0 30 96 100 | halve | mul 0.54 0.6 0.68"
-wide_gate = ["_log | sub 0 0 48 44 | size 56 44"]
+wide_gate = ["stake_rings._wide_gate"]
+wide_gate_shut = ["stake_rings._wide_gate_shut"]
 latched = "1"
 _plain = "1 | swap grey+blue+green wood"
 _stones = "opened_larder.built | trim | halve | sub 0 6 28 9"
@@ -204,7 +210,7 @@ wide_1 = ["_one", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_3 = ["_two", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_5 = ["_three", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_8 = ["_mouth_w", "_three", "carts_and_sleds.whole | mul 0.6 0.6 0.66 | at 166 35", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
-camp_fire = ["bedrolls.bedroll | trim | size 10 20 | mul 0.85 0.85 0.9 | each 1,10 47,8", "bedrolls.bedroll | trim | size 10 18 | turn | mul 0.85 0.85 0.9 | at 18 1", "_stones", "oval 14 7 ember0 | lit | at 22 21", "round_hearth._flame | trim | size 11 13 | lit | at 23 13"]
+camp_fire = ["_stones", "oval 14 7 ember0 | lit | at 22 21", "round_hearth._flame | trim | size 11 13 | lit | at 23 13", "rect 1 1 ink | fade 0.004 | each 0,0 55,32"]
 stepped = ["fresh", "_step | at 28 54"]
 stepped_frost = ["fresh_frost", "_step | at 28 54"]
 # A room with a small fire somewhere inside, not the fire: dim, and a little warmer towards the floor.
@@ -252,6 +258,8 @@ half_walls = ["_wall | sub 0 0 44 16 | at 0 14 | at 4 90", "_wall | sub 0 0 38 1
 walls = ["steep_roofs._house | mul 0.74 0.72 0.76", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 whole = ["steep_roofs._house | mul 0.74 0.72 0.76", "steep_roofs._thatched | mul 0.66 0.66 0.72", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 whole_lit = ["whole", "small_huts._window | at 22 100"]
+# The same, lit for the ill in their beds inside: they are no figures, so nothing else would light it.
+whole_abed = ["whole_lit"]
 
 [gallery_board]
 _board = "1"
@@ -262,7 +270,8 @@ _daub = "stake_rings.wall_3 | ramp ash"
 walls = ["_daub", "_daub | speck ash2 1.0 | fade 0.72 | clear 0 0 100 3", "rect 92 1 ash1 | at 0 35"]
 whole = ["walls | sub 2 8 72 30 | at 8 44", "stake_rings.store | sub 35 45 18 29 | at 35 45", "stake_rings.roof | sub 0 0 88 49"]
 _ash_hut = "whole | mul 0.64 0.64 0.7 | dust ash1 2 | speck ash1 0.07"
-ashed = ["_ash_hut", "charcoal_clamp.clamp | mul 0.8 0.8 0.85 | dust ash1 2 | speck ash1 0.1 | at 92 50"]
+_ash_deep = "whole | mul 0.56 0.58 0.68 | dust ash1 18 | speck stone1 0.22 | speck stone2 0.06 2 | rim ink"
+ashed = ["_ash_deep", "charcoal_clamp.clamp | mul 0.75 0.75 0.82 | dust ash1 9 | speck stone1 0.18 | rim ink | at 92 50"]
 swept = ["_ash_hut", "ring 52 18 mud | at 86 62", "charcoal_clamp.clamp | at 92 50", "line 131 44 123 66 wooddark", "line 132 44 124 66 wood", "rect 5 2 straw | at 121 66", "rect 7 6 thatch2 | at 120 68", "rect 1 5 thatch0 | each 122,69 124,69"]
 elk = ["whole", "deer_and_elk.elk_standing | at -26 22", "deer_and_elk.elk_standing | flip | at 66 26", "deer_and_elk.elk_standing | at 98 20", "oval 7 5 white | fade 0.6 | each -12,26 -8,19 -11,12 98,24 102,17 99,10 124,28 128,21 125,14"]
 elk_lying = ["whole", "deer_and_elk.elk_lying | at -30 24", "deer_and_elk.elk_lying | flip | at 69 26", "deer_and_elk.elk_lying | at 96 22", "oval 7 5 white | fade 0.6 | each -12,26 -8,19 -11,12 98,24 102,17 99,10 124,28 128,21 125,14"]

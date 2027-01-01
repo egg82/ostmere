@@ -1434,6 +1434,7 @@
 {"piece": "thompson_old", "state": "sitting_paper", "file": "sitting_paper_front", "frames": null, "ms": null}
 {"piece": "thompson_old", "state": "standing", "file": "standing_front", "frames": null, "ms": null}
 {"piece": "thompson_old", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "timber_house", "state": "whole_abed", "file": "whole_abed", "frames": null, "ms": null, "flames": "whole_abed_flames"}
 {"piece": "timber_house", "state": "whole_lit", "file": "whole_lit", "frames": null, "ms": null, "flames": "whole_lit_flames"}
 {"piece": "toby", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "toby", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
@@ -1444,6 +1445,7 @@
 {"piece": "toby", "state": "standing", "file": "standing_front", "frames": null, "ms": null}
 {"piece": "toby", "state": "standing_pail", "file": "standing_pail_front", "frames": null, "ms": null}
 {"piece": "toby", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "towers_and_gatehouse", "state": "far_row", "file": "far_row", "frames": null, "ms": null, "flames": "far_row_flames"}
 {"piece": "towers_and_gatehouse", "state": "tower_lit", "file": "tower_lit", "frames": null, "ms": null, "flames": "tower_lit_flames"}
 {"piece": "town_guard", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "town_guard", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
