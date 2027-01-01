@@ -8,7 +8,6 @@ from ...design.ids import PLAYER, PersonId
 from ..cards import set_now, state_of
 from ..skills.learning import skill_of
 from ..skills.tops import NEW, reach
-from ..stages import stays_put
 from ..state import Me, PartyRule, Pick
 from ..stores import Town
 from ..went import HOME
@@ -31,12 +30,12 @@ class Unfilled(Enum):
 
 
 def rule_for(town: Town, card: Card) -> PartyRule | None:
-    """The player's rule, where it picks for this card now: a job with one place that doesn't wait for the player to send somebody.
-    None where the player picks."""
+    """The player's rule, where it picks for this card now: a job with one place whose `waits` doesn't hold. It can pick the player
+    too, as far as they let it. None where the player picks."""
     rule, doer = town.economy.orders.party, card.doer
     if rule is None or rule.who is Pick.HAND or not isinstance(doer, ByParty) or card.at_share or card.at_dawn:
         return None
-    return rule if first(doer.slots, town.facts.holds) == 1 and not stays_put(town.plan.catalogue, card, town.facts) else None
+    return rule if first(doer.slots, town.facts.holds) == 1 and not town.facts.holds(doer.waits) else None
 
 
 def fills(town: Town, card: Card, rule: PartyRule, can: tuple[PersonId, ...], turns: bool) -> PersonId | Unfilled:

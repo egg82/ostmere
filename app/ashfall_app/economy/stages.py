@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from ..design.cards import Again, ByCrew, ByParty, Card
 from ..design.catalogue import Catalogue
-from ..design.conditions import ALWAYS, Fact, Facts, atoms_of
+from ..design.conditions import ALWAYS, Fact, Facts
 from ..design.effects import Per, PersonTarget
 from ..design.evaluate import first
 from ..design.ids import OPENING, PLAYER, PersonId, PlaceId
@@ -56,12 +56,11 @@ def between(state: CardState, card: Card) -> bool:
     return not under_way(state) and not finished(state, card)
 
 
-def stays_put(catalogue: Catalogue, card: Card, facts: Facts) -> bool:
-    """Nobody goes unsent: its `waits` holds, or a question's answer opens it and its own party has the player in it. An answer never sends the
-    player out (SC81), so it waits whether or not they are free."""
+def stays_put(card: Card, facts: Facts) -> bool:
+    """Nobody goes unsent: its `waits` holds, or its own party has the player in it, whom nothing but their press, their rule or their entry in
+    Next sends out (SC81)."""
     doer = card.doer
-    return isinstance(doer, ByParty) and (facts.holds(doer.waits) or PLAYER in doer.if_empty and any(
-        atom.fact is Fact.STATE and atom.name in catalogue.questions for atom in atoms_of(card.when)))
+    return isinstance(doer, ByParty) and (PLAYER in doer.if_empty or facts.holds(doer.waits))
 
 
 def sent_by_next(economy: Economy, card: Card) -> bool:

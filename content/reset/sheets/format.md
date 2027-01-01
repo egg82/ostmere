@@ -304,7 +304,8 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   `fill` names the crew whose people, with no name, take any place that nobody in `if_empty` can, when the crew goes by itself. The player can't pick one.
   Whoever leads is the player if they went, or else the first of those sent, in the order of `from`.
   `waits` is a condition: while it holds, nobody goes until the player sends somebody. After that the town sends `if_empty`,
-  as many of them as there are slots, the first named first.
+  as many of them as there are slots, the first named first. With the player in `if_empty` nobody ever goes unsent (SC81), and no `waits` is
+  needed for it: it then says only who is picked first on the board.
   A job that takes something from the stores has `waits`, unless an answer of the player's picked it: nobody spends what the player has without being told to. One that was picked, or that takes nothing, has none, and whoever does it goes by themselves.
   A card with `outcomes` waits until the player sends somebody, unless its text says that somebody goes anyway.
   A job somebody has gone on isn't closed when its `when` stops holding. An answer that turns one job into another does close it where it stands, and whoever was on it is free. So does the end of what a job at home was for: its `when` stops holding once work on it has begun. It leaves the hands and Next in that moment, what comes next runs on, what the stage under way was paid comes back whole, past the room if need be, and the work on that stage is lost. What was set aside for a later stage comes back too. An entry of Next that hasn't begun waits on, until its card is shut for good. If the player's own hands were on the job, the strip says so once (`job_over`).
