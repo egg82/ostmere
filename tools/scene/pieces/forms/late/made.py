@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 
 from draw import kit
 from pieces.forms.drawn import painted
-from pieces.ops import CLEAR, remap, swap, trim
+from pieces.ops import CLEAR, mul, remap, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
 
@@ -27,6 +27,11 @@ def _figure() -> Image.Image:
     img = kit.load(sheet).crop(box)
     img = remap(img, lambda x, y, p: (p[0], p[1], p[2], 255 if p[3] > 200 else 0))
     return swap(trim(img), "any", "stone")
+
+
+SHAPES_CUT = (("ooo.", "o.o.", "o.o.", "ooo.", "ooo."), (".o..", ".o..", "ooo.", "o.o.", "o.o."), ("oooo", "..o.", ".o..", "o...", "oooo"),
+              ("o..o", "o..o", ".oo.", "o..o", "o..o"), (".oo.", "o..o", "o...", "o..o", ".oo."))
+"""The five small shapes over the low door, no letters anybody knows."""
 
 
 def _on_shadow(body: Image.Image) -> Image.Image:
@@ -129,16 +134,23 @@ def pot_on_the_post(_: Sequence[Image.Image]) -> States:
 
 
 def struck_door(_: Sequence[Image.Image]) -> States:
-    """iii-3's low door, shut, and one line cut through all the shapes over it."""
-    door = _borrowed("stone_and_iron_doors", "_rock", "_set", "stone_carved")["stone_carved"]
-    box = door.getchannel("A").getbbox()
-    assert box is not None
-    img = door.crop(box)
-    draw = ImageDraw.Draw(img)
-    mid, y = img.width // 2, 21
-    draw.line((mid - 10, y + 1, mid + 10, y - 1), fill=(*INKS["black"], 255))
-    draw.line((mid - 10, y, mid + 10, y - 2), fill=(*RAMPS["stone"][3], 255))
-    return {"door_struck": img}
+    """iii-3's low door in the gallery's grey, shut, the row of shapes over it and one line cut through the shapes."""
+    door = _borrowed("stone_and_iron_doors", "_rock", "_set", "stone_shut")["stone_shut"]
+    door = mul(swap(trim(door), "any", "stone"), 0.72, 0.72, 0.75)
+    out = Image.new("RGBA", (door.width, door.height + 10), CLEAR)
+    out.alpha_composite(door, (0, 10))
+    draw = ImageDraw.Draw(out)
+    dark, face, cut, light = ((*tone, 255) for tone in RAMPS["stone"])
+    left = door.width // 2 - 16
+    draw.rectangle((left, 0, left + 32, 10), fill=face, outline=dark)
+    for i, rows in enumerate(SHAPES_CUT):
+        for y, row in enumerate(rows):
+            for x, mark in enumerate(row):
+                if mark == "o":
+                    draw.point((left + 3 + i * 6 + x, 3 + y), fill=dark)
+    draw.line((left + 2, 5, left + 30, 5), fill=light)
+    draw.line((left + 2, 6, left + 30, 6), fill=dark)
+    return {"door_struck": out}
 
 
 ALL: dict[str, Callable[[Sequence[Image.Image]], States]] = {
