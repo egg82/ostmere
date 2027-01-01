@@ -2818,15 +2818,6 @@
             "title": "Rules Over",
             "type": "array"
           },
-          "jobs_over": {
-            "default": [],
-            "description": "Of `rules_over`, those whose job is gone, for a page that was open before the field was there. It goes with the release after 1163's.",
-            "items": {
-              "type": "integer"
-            },
-            "title": "Jobs Over",
-            "type": "array"
-          },
           "passed": {
             "description": "The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run.",
             "items": {

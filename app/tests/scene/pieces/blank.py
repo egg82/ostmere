@@ -63,6 +63,17 @@ def states(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, 
 
     def worn(who: figures.Figure, chain: str, *asked: object) -> figures.Figure:
         return who   # a wear changes pixels, not names
+
+    def common(who: figures.Figure, cover: str) -> recipe.States:
+        if who.marked:
+            return every(who, cover)
+        if not poses:
+            poses.update(every(who, cover))
+        return dict(poses)   # everybody has the same ones
+    every, poses = figures.common, recipe.States()
+
+    def one_colour(width: int, height: int, dot: object) -> Image.Image:
+        return Image.new("RGBA", (width, height), (200, 60, 30, 255))   # a flame's red: a light is refused without it
     blank_art(monkeypatch)
     for name in ("layer", "stack", "drawing"):
         monkeypatch.setattr(recipe, name, painted)
@@ -71,6 +82,9 @@ def states(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, 
     monkeypatch.setattr(beds, "bedroll", bedroll)
     monkeypatch.setattr(figures, "thing", thing)
     monkeypatch.setattr(figures, "worn", worn)
+    monkeypatch.setattr(figures, "common", common)
+    for module in [m for name, m in sys.modules.items() if name.startswith("pieces.forms") and hasattr(m, "painted")]:
+        monkeypatch.setattr(module, "painted", one_colour)
     book, table = build.recipes(), {r["id"]: r for r in build.rows()}
     done: dict[str, Any] = {}
     pieces = sorted(set(wanted) - set(build.not_made()["missing"]))
