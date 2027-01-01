@@ -86,6 +86,14 @@ export function moveRule(list: List, id: number, to: number): void {
   send(list, moved(list.now!.day.rules, at.n, there.n));
 }
 
+/** What the button that shuts the open rule does: the new one's Back, or another's close. */
+export function shutOpen(list: List): void {
+  if (list.open === null) return;
+  const hooks = rowHooks(list, list.open);
+  if (list.open === DRAFT) hooks.back();
+  else hooks.toggle(false);
+}
+
 /** What one row can ask for. */
 export function rowHooks(list: List, id: number): Hooks {
   const rule = (): Draft => (id === FALLBACK ? otherwise(list.now!.day.active) : found(list, id)!.rule);
