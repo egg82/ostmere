@@ -1,6 +1,6 @@
 // The rows of an open card, one for each store that the job takes or gives: now and after, and how the store goes (SC23).
 import { el, only } from "../../../ui/dom";
-import { given, storeOf, taken } from "../../head/moves";
+import { allLaid, given, storeOf, taken } from "../../head/moves";
 import { lasts, rateOf } from "../../head/rates";
 import { storeLine } from "../../mixes/editor/does";
 import { fill } from "../../places/townsrow";
@@ -18,7 +18,7 @@ interface Move { key: string; id: string; name: string; says: (Node | string)[];
  * but to a load that goes in whole, which says nothing of it (847). */
 export function movesOf(ctx: ScreenContext, view: View, card: Card): Move[] {
   const takes = card.price.map((p, at): Move => ({
-    key: `${at}/${p.store}`, id: p.store, name: p.name, says: [taken(ctx, view, p)], goes: storeOf(view, p.store), there: shortBy(p) > 0 ? 1 - shortBy(p) / p.need_units : null, misses: shortBy(p) > 0 ? p.need_units - p.laid_units : undefined }));
+    key: `${at}/${p.store}`, id: p.store, name: p.name, says: [taken(ctx, view, p)], goes: allLaid(p) ? undefined : storeOf(view, p.store), there: shortBy(p) > 0 ? 1 - shortBy(p) / p.need_units : null, misses: shortBy(p) > 0 ? p.need_units - p.laid_units : undefined }));
   const gives = madeBy(view, card).map((s): Move => {
     const full = fullFor(ctx, card, s), into = full && card.laid_for ? [ctx.word("laid_by", { card: card.laid_for.name })] : null;
     return { key: `to/${s.store}`, id: s.store, name: s.name, says: into ?? (full ? [] : given(ctx, view, card, s) ?? []), goes: into || takes.some((t) => t.id === s.store) ? undefined : s.row, there: null, whole: card.makes_whole.includes(s.store) };
