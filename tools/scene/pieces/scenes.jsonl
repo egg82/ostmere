@@ -572,7 +572,7 @@
 {"record": "iii-9/stiff_cloths", "piece": "marker_stakes", "day": "stiff", "night": "stiff", "fit": "best", "wants": null}
 {"record": "iii-9/raced_road", "day": "two_heights", "night": "two_heights", "fit": "best", "wants": null}
 {"record": "iii-9/raced_piece", "piece": "causeways", "layer": "ground", "day": "raced_one", "night": "raced_one", "fit": "best", "wants": null}
-{"record": "iii-9/raced_heaps", "day": "heap", "night": "heap", "fit": "near", "wants": "two heaps side by side, one higher"}
+{"record": "iii-9/raced_heaps", "day": [{"when": "days:one_long_leg>=3", "state": "heap_two_level"}, {"when": "always", "state": "heap_two"}], "night": [{"when": "days:one_long_leg>=3", "state": "heap_two_level"}, {"when": "always", "state": "heap_two"}], "fit": "best", "wants": null, "foot": [72, 240]}
 {"record": "iii-9/end_lamp", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "best", "wants": null}
 {"record": "iii-9/under_sacking", "day": "shape", "night": "shape", "fit": "best", "wants": null}
 {"record": "iii-9/great_cart_yard", "day": "long", "night": "long", "fit": "near", "wants": "iron tyres, and the coats and blanket"}
@@ -584,7 +584,7 @@
 {"record": "iii-9/dig_hole", "day": [{"when": "stage:dig>=3", "state": "ladder_3"}, {"when": "stage:dig>=2", "state": "ladder_2"}, {"when": "always", "state": "ladder_1"}], "night": [{"when": "stage:dig>=3", "state": "ladder_3"}, {"when": "stage:dig>=2", "state": "ladder_2"}, {"when": "always", "state": "ladder_1"}], "fit": "near", "wants": "the props, and the ladder lying on the grass"}
 {"record": "iii-9/fallen_bank", "day": "bank", "night": "bank", "fit": "best", "wants": null}
 {"record": "iii-9/dig_stools", "day": "stool", "night": "stool", "fit": "near", "wants": "a leaning stool, and more of them as they come"}
-{"record": "iii-9/dig_quarry", "day": "heap", "night": "heap", "fit": "near", "wants": "the barrow"}
+{"record": "iii-9/dig_quarry", "day": "heap_barrow", "night": "heap_wide", "fit": "best", "wants": null, "foot": [76, 196]}
 {"record": "iii-9/dig_tools", "day": "tool_board", "night": "tool_board", "fit": "best", "wants": null}
 {"record": "iii-9/key_nail", "day": "key", "night": "key", "fit": "near", "wants": "the chalked count beside the key"}
 {"record": "iii-9/far_door", "piece": "larder_doors", "day": "latched", "night": "latched", "fit": "near", "wants": "the man standing beside the door by day"}
