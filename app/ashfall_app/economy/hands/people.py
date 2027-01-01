@@ -19,6 +19,7 @@ from ..placing.on_crew import Crews
 from .line_runs import held_line
 from .mixes import Runs, Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
 from .pace import abilities, cannot, fit, skill_pace
+from ..noting.reads import ByReads
 from ..settling.once import by_facts
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..stages import finished, under_way
@@ -260,8 +261,7 @@ def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], froze
     return folk.of_crews, folk.of_crews.get(folk.crew_of.get(PLAYER, CrewId("")), frozenset())
 
 
-def hands_now(town: Town) -> tuple[Worker, ...]:
-    """Everybody who works, those who spend their time alike together. Whoever rests for a part of it is there twice."""
+def _hands(town: Town) -> tuple[Worker, ...]:
     folk, cards = folk_of(town), town.plan.catalogue.cards
     out: dict[Alike, list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
@@ -271,6 +271,10 @@ def hands_now(town: Town) -> tuple[Worker, ...]:
                 paces = {card: by for plan in plans for card in plan if (by := skill_pace(town, who, cards[card])) != WHOLE}
                 out.setdefault((tuple(tuple(plan.items()) for plan in plans), on, tuple(paces.items())), []).append((who, able * part))
     return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims, dict(paces)) for (plans, claims, paces), people in out.items())
+
+
+hands_now = ByReads(_hands).of
+"""Everybody who works, those who spend their time alike together. Whoever rests for a part of it is there twice."""
 
 
 def crews_by(town: Town) -> Mapping[PersonId, CrewId]:
