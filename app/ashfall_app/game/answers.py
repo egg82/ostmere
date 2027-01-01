@@ -38,9 +38,12 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
     refusal = Refusal(Why.GONE) if choice is None else refused(choice, seam.known(save.economy, catalogue), facts)
     if refusal is not None:
         return refusal
-    told = steps.answer(save.story, catalogue, facts, action.question, action.answer, since(save.calendar),
-                        blanks.numbers(save, catalogue, seam))
     assert choice is not None
+    return _given(save, catalogue, question, choice, facts, seam)
+
+
+def _given(save: Save, catalogue: Catalogue, question: Question, choice: Choice, facts: KeptFacts, seam: Seam) -> Given:
+    told = steps.answer(save.story, catalogue, facts, question.id, choice.answer.id, since(save.calendar), blanks.numbers(save, catalogue, seam))
     after = taken_in(_unpicked(save, catalogue, question, facts, seam), catalogue, told, seam)[1]
     return Given(_queued(_named(after, save, catalogue, seam, choice), choice), told.lines)
 

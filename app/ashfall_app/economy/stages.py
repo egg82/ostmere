@@ -59,9 +59,12 @@ def between(state: CardState, card: Card) -> bool:
 def stays_put(catalogue: Catalogue, card: Card, facts: Facts) -> bool:
     """Nobody goes unsent: its `waits` holds, or a question's answer opens it and its own party has the player in it. An answer never sends the
     player out (SC81), so it waits whether or not they are free."""
-    doer = card.doer
-    return isinstance(doer, ByParty) and (facts.holds(doer.waits) or PLAYER in doer.if_empty and any(
-        atom.fact is Fact.STATE and atom.name in catalogue.questions for atom in atoms_of(card.when)))
+    return isinstance(card.doer, ByParty) and (facts.holds(card.doer.waits) or opens_with_player(catalogue, card))
+
+
+def opens_with_player(catalogue: Catalogue, card: Card) -> bool:
+    return isinstance(card.doer, ByParty) and PLAYER in card.doer.if_empty and any(
+        atom.fact is Fact.STATE and atom.name in catalogue.questions for atom in atoms_of(card.when))
 
 
 def sent_by_next(economy: Economy, card: Card) -> bool:
