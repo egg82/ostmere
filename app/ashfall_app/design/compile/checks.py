@@ -4,7 +4,7 @@ from fractions import Fraction
 from itertools import product
 
 from ...engine.core.ids import StoreId
-from ..cards import ByCrew, Card
+from ..cards import ByCrew, ByParty, Card
 from ..catalogue import Catalogue
 from ..conditions import Atom, Condition, Fact, Name, Not, Value
 from ..effects import CardTarget, CrewTarget, PersonTarget, PlaceTarget, StateTarget, StoreTarget
@@ -186,16 +186,34 @@ def hurt(made: Catalogue) -> Iterator[str]:
 
 
 def queued(made: Catalogue) -> Iterator[str]:
-    """Only the opening has a queue (463), and it holds the player's own cards."""
+    """The opening's hold the player's own cards (463), and a later answer's a party that it leaves nobody to pick for (SC81)."""
     for q in made.questions.values():
         for a in (*q.answers, *q.changes):
-            if a.queues and q.stretch != OPENING:
-                yield f"{q.stretch}/{q.id}: {a.id} queues a card, which only an answer of the opening can"
             for name in a.queues:
                 card = made.cards.get(name)
+                if q.stretch != OPENING:
+                    if card is None or card.stretch == OPENING or card.stages is None or not _names_all(card):
+                        yield f"{q.stretch}/{q.id}: {a.id} queues {name}, which is no card with stages whose whole party is settled without a pick or the player"
+                    continue
                 mine = card is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
                 if card is None or card.stretch != OPENING or card.stages is None or not mine:
                     yield f"{q.stretch}/{q.id}: {a.id} queues {name}, which is no card with stages for the player's hands in the opening"
+
+
+def _names_all(card: Card) -> bool:
+    """Whoever the card leaves out, never more could go than it must have, and as many do by themselves."""
+    doer = card.doer
+    if not isinstance(doer, ByParty) or card.at_share or card.at_dawn or PLAYER in (*doer.come, *doer.if_empty) or any(m.who == PersonTarget(PLAYER) for m in doer.along):
+        return False
+    named = [m for m in doer.leaves_out if isinstance(m.who, PersonTarget)]
+    full = False
+    for held in _ways({a for when in (*(m.when for m in named), *(c.when for c in doer.slots)) for a in checks_names.atoms(when)}):
+        out = {m.who.person for m in named if isinstance(m.who, PersonTarget) and _true(m.when, held)}
+        could, goes = {*doer.come, *doer.if_empty} - out, {*doer.if_empty} - out
+        if first(doer.slots, lambda when: _true(when, held)) != doer.least or len(could) > doer.least:
+            return False
+        full = full or len(goes) == doer.least
+    return full
 
 
 def whole(made: Catalogue) -> Iterator[str]:
@@ -212,21 +230,27 @@ def _runs(card: Card) -> Iterator[list[Mapping[StoreId, Fraction]]]:
     """Each stage's inputs, for every way the other things they read can stand."""
     mine: Name = (Fact.STAGE, card.id)
     leaves = {a for c in card.inputs for a in checks_names.atoms(c.when) if (a.fact, a.name) != mine}
-    listed = sorted(leaves, key=repr)
-    for ways in product((True, False), repeat=len(listed)):
-        held = dict(zip(listed, ways, strict=True))
+    for held in _ways(leaves):
         yield [_stage(card, n, held) for n in range(card.stages or 1)]
 
 
-def _stage(card: Card, done: int, held: Mapping[Atom, bool]) -> Mapping[StoreId, Fraction]:
-    def true(when: Condition) -> bool:
-        if isinstance(when, Atom):
-            return held[when] if when in held else holds(when, lambda _: done)
-        if isinstance(when, Not):
-            return not true(when.part)
-        return (all if when.every else any)(true(p) for p in when.parts)
+def _ways(atoms: Collection[Atom]) -> Iterator[Mapping[Atom, bool]]:
+    """Every way these can stand."""
+    listed = sorted(atoms, key=repr)
+    return (dict(zip(listed, ways, strict=True)) for ways in product((True, False), repeat=len(listed)))
 
-    return first(card.inputs, true) or {}
+
+def _stage(card: Card, done: int, held: Mapping[Atom, bool]) -> Mapping[StoreId, Fraction]:
+    return first(card.inputs, lambda when: _true(when, held, done)) or {}
+
+
+def _true(when: Condition, held: Mapping[Atom, bool], done: int = 0) -> bool:
+    """With so many stages done, which is all that isn't in `held`."""
+    if isinstance(when, Atom):
+        return held[when] if when in held else holds(when, lambda _: done)
+    if isinstance(when, Not):
+        return not _true(when.part, held, done)
+    return (all if when.every else any)(_true(p, held, done) for p in when.parts)
 
 
 def worded(made: Catalogue) -> Iterator[str]:

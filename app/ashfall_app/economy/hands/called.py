@@ -2,7 +2,7 @@
 from collections.abc import Iterable
 from dataclasses import replace
 
-from ...design.cards import Card
+from ...design.cards import ByParty, Card
 from ...design.conditions import Atom, Condition, Fact, Facts, Join, Not, Op
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
@@ -25,7 +25,7 @@ from .claims import claim_of, going, step_to
 from .cut_in import begin, given_back, tap_it
 from ..needs import helps
 from .days import credited, one_off, only
-from .heads import away, gone, mix_jobs, tappable
+from .heads import away, gone, keeps_from_next, mix_jobs, tappable
 from .line_runs import bar_now, barless, begin_turns, can_begin, left, let_go, rest_of, running, tapped, untapped
 from .mixes import Runs, before_next, controlling, retired, rule_holds, runs
 from .pace import paced
@@ -111,6 +111,8 @@ def _stage_off(town: Town, queue: tuple[Queued, ...], n: int) -> tuple[Queued, .
         claim = claim_of(town.economy, entry)
         ended = claim is not None and entry.to is not None and claim.work.start_value >= entry.to
         return (*queue[:n], replace(entry, to=None), *queue[n + 1:]) if ended else queue
+    if isinstance(entry, QueuedTap) and isinstance(town.plan.catalogue.cards[entry.card].doer, ByParty):
+        return one_off(queue, n) if state_of(town.economy, entry.card).trip else queue
     if not isinstance(entry, QueuedTap) or entry.began is None:
         return queue
     if of_loads(town, entry):
@@ -216,7 +218,7 @@ def _laid_next(town: Town) -> Economy:
             return begin(town, entry).economy
         if town.cant_start(town, entry):
             continue
-        if not by_load(card) and tappable(town, card) and not away(town, card):
+        if not by_load(card) and tappable(town, card) and not keeps_from_next(town, card):
             return tap_it(begin(town, entry), card.id)
         if can_lay(town, card):
             return _laid(town, card)

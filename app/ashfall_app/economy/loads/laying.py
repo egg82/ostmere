@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
 
-from ...design.cards import Card
+from ...design.cards import ByParty, Card
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.floors import spare
@@ -63,9 +63,12 @@ def of_loads(town: Town, entry: Queued) -> bool:
 
 
 def beside(town: Town, entry: Queued) -> bool:
-    """An entry of Next that wants no hands, so that it starts whatever stands above it and stops nothing under it: a load, or a job that only
-    takes something (1101)."""
-    return of_loads(town, entry) or isinstance(entry, QueuedTap) and only_takes(town.plan.catalogue.cards[entry.card], town.facts)
+    """An entry of Next that wants no hands, so that it starts whatever stands above it and stops nothing under it: a load, a job that only
+    takes something (1101), or a party that an answer sends (SC81)."""
+    if not isinstance(entry, QueuedTap):
+        return False
+    card = town.plan.catalogue.cards[entry.card]
+    return by_load(card) or only_takes(card, town.facts) or isinstance(card.doer, ByParty)
 
 
 def lay_turns(town: Town) -> list[tuple[StoreId, int]]:

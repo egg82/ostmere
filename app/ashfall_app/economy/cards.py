@@ -27,7 +27,7 @@ from .nights.sheets import to_set
 from .placing import turns
 from .limits.runs import spent_on
 from .settling.once import once
-from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, own_days, passes_in, players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, taps
+from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, own_days, passes_in, players_start, runs_by_tap, sent_by_next, started_once, takes_hands, takes_to_begin, taps
 from .state import UNTOUCHED, CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .needs.cures import idle_need
@@ -90,7 +90,7 @@ def lacking(town: Town, card: Card) -> tuple[StoreId, ...]:
 
 
 def _untapped(town: Town, card: Card) -> bool:
-    return (taps(card, town.facts) or takes_to_begin(card)) and not state_of(town.economy, card.id).tapped and not by_share(town, card)
+    return (taps(card, town.facts) or takes_to_begin(card) or sent_by_next(town.economy, card)) and not state_of(town.economy, card.id).tapped and not by_share(town, card)
 
 
 def _day_taken(town: Town, card: Card) -> bool:
