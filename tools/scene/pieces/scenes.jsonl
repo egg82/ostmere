@@ -260,7 +260,7 @@
 {"record": "ii-4/post_roofed", "day": [{"when": "stage:post_roof>=4", "state": "store"}, {"when": "always", "state": "raised_roof"}], "night": [{"when": "stage:post_roof>=4", "state": "store"}, {"when": "always", "state": "raised_roof"}], "fit": "best", "wants": null}
 {"record": "ii-4/marian_clamp", "piece": "charcoal_clamp", "day": "clamp", "night": "opened", "fit": "near", "wants": "smoke off the mound"}
 {"record": "ii-5/gate_moth", "day": null, "night": "large", "fit": "near", "wants": "the large moth opening and shutting its wings"}
-{"record": "ii-5/trunk_moths", "day": "swarm", "night": "swarm", "fit": "near", "wants": "several moths all flat on the bark"}
+{"record": "ii-5/trunk_moths", "foot": [240, 250], "day": "bark", "night": "bark", "fit": "best", "wants": null}
 {"record": "ii-5/dust_crock", "piece": "lidded_tub", "day": "tub", "night": "tub", "fit": "near", "wants": "three more crocks when dust_full"}
 {"record": "ii-5/larder_bar", "day": "barred", "night": "barred", "fit": "best", "wants": null}
 {"record": "ii-5/larder_bar_off", "piece": "larder_doors", "day": null, "night": "barred", "fit": "near", "wants": "the bar leaning upright beside the door by day"}
@@ -316,7 +316,7 @@
 {"record": "ii-6/house_map", "day": "lit_lines", "night": "lit_lines", "fit": "best", "wants": null}
 {"record": "ii-6/post_rime", "day": "edge", "night": "edge", "fit": "near", "wants": "rime along every log of the walls"}
 {"record": "ii-6/post_daubed", "day": "walls", "night": "walls", "fit": "best", "wants": null}
-{"record": "ii-6/cellar_moths", "day": "swarm", "night": "swarm", "fit": "near", "wants": "moths so close that the ceiling looks furred"}
+{"record": "ii-6/cellar_moths", "foot": [400, 112], "day": "furred", "night": "furred", "fit": "best", "wants": null}
 {"record": "ii-6/antlers_hall", "day": "wall", "night": "wall", "fit": "best", "wants": null}
 {"record": "ii-6/antlers_store", "piece": "antlers", "day": "ground", "night": "ground", "fit": "near", "wants": "a hide over them, with only the points showing"}
 {"record": "ii-6/iron_heap", "day": null, "night": null, "fit": "none", "wants": "a heap of brown iron bars and straps"}

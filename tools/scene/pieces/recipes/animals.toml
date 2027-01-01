@@ -140,7 +140,15 @@ stand = ["_bone | sub 65 0 65 66", "_brass | mul 0.88 0.85 0.85 | sub 83 30 26 2
 walk_2 = ["_bone | sub 130 0 65 66", "_brass | mul 0.88 0.85 0.85 | sub 148 30 26 22 | at 18 30", "_ribs | at 18 41"]
 sitting = ["_sit | ramp bone", "_sit | ramp brass | mul 0.88 0.85 0.85 | sub 18 10 14 14 | at 18 10", "_ribs | sub 0 0 15 9 | slope 5 | at 17 14"]
 lying = ["_lie | ramp bone", "_lie | ramp brass | mul 0.88 0.85 0.85 | sub 18 5 26 13 | at 18 5", "_ribs | at 18 7"]
-ribs = "lying | mul 0.68 0.68 0.72"
+_rib = { o = "brass0", a = "brass1", b = "brass2", c = "brass3", d = "brass4", rows = """
+.......ooooooooo.......
+....ooobcccddccbooo....
+..oobccbbbbbbbbbccboo..
+.obcbbaaooooooaaabbcbo.
+obcbaoo........ooaabcbo
+obaoo............ooabao
+.oo................ooo.""" }
+ribs = ["oval 30 6 ink | fade 0.5 | at -2 15", "_rib | mul 0.72 0.72 0.76 | at 2 0", "_rib | mul 0.86 0.86 0.88 | at 0 4", "_rib | at 3 8", "_rib | at 1 12", "rect 4 14 cord0 | at 11 0", "rect 2 14 cord2 | at 12 0", "rect 2 1 cord3 | each 12,1 12,5 12,9", "line 15 12 18 16 cord1"]
 
 [hanging_deer]
 _hung = { rows = "...........ommddo......... ...........ommddo......... ...........ommddo......... ...........ommddo......... ..........ommoddo......... ..........ommoddo......... ..........ommoddo......... ..........ommoddo......... ..........ommoddo......... ...........ommoddo........ ...........ommoddo........ ..........oommoddmo....... .........ommmmmmmmmo...... .........ommmmmmmddooo.... .........ommmmmmmmmmppo... .........oppmmmmmmddopo... .........oppmmmmmmmmmppo.. .........oppmmmmmmmddopo.. .........oppmmmmmmmddoppo. .........oppmmmmmmmddooo.. .........oppmmmmmmmddo.... .........oppmmmmmmmddo.... ........oppmmmmmmmmddo.... ........oppmmmmmmmmddo.... ........oppmmmmmmmmddo.... .......oppmmmmmmmmmddo.... .......oppmmmmmmmmddo..... .......oppmmmmmmmmddo..... .......oppmmmmmmmmddo..... .......oppmmmmmmmmddo..... ........oppmmmmmmmddo..... ........oppmmmmmmmddo..... ........oppmmmmmmmmddo.... .......oppmmmmmmmmmddo.... .......oppmmmmmmmmmddo.... ......oppmmmmmmmmmmddo.... ......oppooppmmmmmmddo.o.. .....omddoomddmmmmmddoodo. .....oddo..oddmmmmmddodoo. .....oddo..oddommmmmddoodo ......ommo.odoommmmmdoddo. ......ommooddoommmmmmdoo.. ......ommooddoommmmmmmo... ......ommooddo.ommmmmmo... .......oomoddo.ommommmo... .......oomoddo.ommmmmmo... ........oo.oddoommmmmmo... ...........oodoommmmmo.... ...........oodo.ommmmo.... ............oo..ommmo..... ................ooooo..... .................ooo......", o = "deer0", d = "deer1", m = "deer2", p = "deer3" }
