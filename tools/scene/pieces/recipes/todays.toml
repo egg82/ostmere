@@ -6,9 +6,9 @@ line = { today = "grounds.far_off.track walls" }
 furrows = { today = "grounds.far_off.field walls" }
 
 [clay_hearth]
-stage_1 = { today = "day_three.daythree_pieces.hearth 1" }
-stage_2 = { today = "day_three.daythree_pieces.hearth 2" }
-stage_3 = { today = "day_three.daythree_pieces.hearth 3" }
+stage_1 = { today = "day_three.daythree_pieces.hearth 1", flames = "flames_1" }
+stage_2 = { today = "day_three.daythree_pieces.hearth 2", flames = "flames_2" }
+stage_3 = { today = "day_three.daythree_pieces.hearth 3", flames = "flames_3" }
 cold_1 = { today = "day_three.daythree_pieces.cold 1" }
 cold_2 = { today = "day_three.daythree_pieces.cold 2" }
 cold_3 = { today = "day_three.daythree_pieces.cold 3" }
@@ -78,7 +78,7 @@ evening_backed = { today = "draw.parts.firelight 0.55 + draw.parts.firelight 0.2
 
 [opened_fire]
 laid = { today = "pieces.forms.camp.camp_fire laid" }
-lit = { today = "pieces.forms.camp.camp_fire lit" }
+lit = { today = "pieces.forms.camp.camp_fire lit", flames = "flames" }
 flames = { today = "pieces.forms.camp.camp_fire flames" }
 _from_above = { today = "day_one.dayone_pieces.flames" }
 

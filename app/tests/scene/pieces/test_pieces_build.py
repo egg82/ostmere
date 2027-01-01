@@ -105,7 +105,7 @@ def recipe_problems(piece: str, recipe: build.Recipe, n_parts: int, drawn: bool,
             elif first[0] not in seen and not drawn:
                 out.append(f"{piece}/{name}: {first[0]} is not an earlier state")
             for op, *words in steps:
-                if op != "at":
+                if op not in ("at", "lit", "unlit"):
                     words_for(OPS[op], words)
         seen.add(name)
     return out

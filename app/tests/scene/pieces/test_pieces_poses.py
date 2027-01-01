@@ -52,7 +52,7 @@ def made_states() -> dict[str, set[str]]:
 def states(monkeypatch: pytest.MonkeyPatch) -> dict[str, set[str]]:
     held = things.Thing(Image.new("RGBA", (3, 9), "red"), (1, 4), "one")
 
-    def thing(name: str) -> things.Thing:
+    def thing(name: str, marked: bool = False) -> things.Thing:
         return held
 
     def worn(who: figures.Figure, chain: str, *asked: object) -> figures.Figure:

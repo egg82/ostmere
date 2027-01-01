@@ -1,6 +1,7 @@
 """Every piece made from blank parts with the painting left out: what its drawings are called, without any bought art."""
 import sys
 from collections.abc import Iterable
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +22,14 @@ def stones(size: tuple[int, int], recipe: object) -> Image.Image:
 
 def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, set[str]]:
     """The files the build writes for each of these pieces, without their `.png`."""
+    done = states(monkeypatch, wanted)
+    return {p: {n for n in names if not n.startswith("_")} | {
+        build.flames_name(n.removeprefix(recipe.MARK), build.loops(names)) for n in names if n.startswith(recipe.MARK) and not n.startswith(f"{recipe.MARK}_")}
+        for p, names in done.items()}
+
+
+def states(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, recipe.States]:
+    """Every state of each of these pieces, its steps and marks too."""
     blank = Image.new("RGBA", (78, 144), (40, 60, 200, 255))
     held = things.Thing(Image.new("RGBA", (3, 9), "red"), (1, 4), "one")
 
@@ -34,8 +43,11 @@ def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str
     def painted(*asked: object) -> Image.Image:
         return blank
 
-    def thing(name: str) -> things.Thing:
-        return held
+    def mark(*asked: object) -> Image.Image:
+        return Image.new("RGBA", blank.size, recipe.BURNS)
+
+    def thing(name: str, marked: bool = False) -> things.Thing:
+        return replace(held, art=Image.new("RGBA", held.art.size, recipe.BURNS)) if marked and things.burns(name) else held
 
     def worn(who: figures.Figure, chain: str, *asked: object) -> figures.Figure:
         return who   # a wear changes pixels, not names
@@ -43,6 +55,7 @@ def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str
     monkeypatch.setattr(build.kit, "load", sheet)
     for name in ("layer", "stack", "drawing"):
         monkeypatch.setattr(recipe, name, painted)
+    monkeypatch.setattr(recipe, "mark", mark)
     monkeypatch.setattr(today, "scene", painted)
     monkeypatch.setattr(figures, "thing", thing)
     monkeypatch.setattr(figures, "worn", worn)
@@ -51,4 +64,4 @@ def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str
     pieces = sorted(set(wanted) - set(build.not_made()["missing"]))
     for piece in build.in_order(pieces, book):
         done[piece] = build.make(table[piece], book, Path("no-packs"), done)
-    return {p: {n for n in done[p] if not n.startswith("_")} for p in pieces}
+    return {p: done[p] for p in pieces}

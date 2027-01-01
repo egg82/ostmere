@@ -170,6 +170,9 @@
 {"piece": "charles", "state": "sitting", "file": "sitting_front", "frames": null, "ms": null}
 {"piece": "charles", "state": "standing", "file": "standing_front", "frames": null, "ms": null}
 {"piece": "charles", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "clay_hearth", "state": "stage_1", "file": "stage_1", "frames": null, "ms": null, "flames": "flames_1"}
+{"piece": "clay_hearth", "state": "stage_2", "file": "stage_2", "frames": null, "ms": null, "flames": "flames_2"}
+{"piece": "clay_hearth", "state": "stage_3", "file": "stage_3", "frames": null, "ms": null, "flames": "flames_3"}
 {"piece": "clear_night_sky", "state": "camp_stars", "file": "camp_stars", "frames": 8, "ms": 160}
 {"piece": "clear_night_sky", "state": "few_stars", "file": "few_stars", "frames": 8, "ms": 160}
 {"piece": "clear_night_sky", "state": "stars", "file": "stars", "frames": 8, "ms": 160}
@@ -992,6 +995,7 @@
 {"piece": "oliver", "state": "standing_knife", "file": "standing_knife_front", "frames": null, "ms": null}
 {"piece": "oliver", "state": "standing_lamp", "file": "standing_lamp_front", "frames": null, "ms": null}
 {"piece": "oliver", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "opened_fire", "state": "lit", "file": "lit", "frames": null, "ms": null, "flames": "flames"}
 {"piece": "owen", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "owen", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "owen", "state": "crouching", "file": "crouching_right", "frames": null, "ms": null}
@@ -1156,6 +1160,7 @@
 {"piece": "robert", "state": "standing_axe", "file": "standing_axe_front", "frames": null, "ms": null}
 {"piece": "robert", "state": "standing_lamp", "file": "standing_lamp_front", "frames": null, "ms": null}
 {"piece": "robert", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "small_huts", "state": "camp_fire", "file": "camp_fire", "frames": null, "ms": null, "flames": "camp_fire_flames"}
 {"piece": "sorrel", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "sorrel", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "sorrel", "state": "bending_wood", "file": "bending_wood_right", "frames": null, "ms": null}
