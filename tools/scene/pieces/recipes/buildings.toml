@@ -30,10 +30,11 @@ low_whole = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.7
 # The Clear's frost along the top edges of a new roof, and on the roof alone.
 camp_frost = ["_house", "_cut_thatch | dust frost 2"]
 low_frost = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.74 0.62 | dust frost 2"]
-low_lit = ["low_whole", "rect 17 19 ember1 | lit | fade 0.5 | at 48 96", "rect 9 15 flame | lit | fade 0.6 | at 52 100"]
-low_frost_lit = ["low_frost", "rect 17 19 ember1 | lit | fade 0.5 | at 48 96", "rect 9 15 flame | lit | fade 0.6 | at 52 100"]
-camp_lit = ["camp_whole", "rect 17 19 ember1 | lit | fade 0.5 | at 48 96", "rect 9 15 flame | lit | fade 0.6 | at 52 100"]
-camp_frost_lit = ["camp_frost", "rect 17 19 ember1 | lit | fade 0.5 | at 48 96", "rect 9 15 flame | lit | fade 0.6 | at 52 100"]
+_doorway = "rect 17 19 ember1 | hearth fire | lit"
+low_lit = ["low_whole", "_doorway | at 48 96"]
+low_frost_lit = ["low_frost", "_doorway | at 48 96"]
+camp_lit = ["camp_whole", "_doorway | at 48 96"]
+camp_frost_lit = ["camp_frost", "_doorway | at 48 96"]
 under_earth = "clay_heap.heap"
 loft_timber = ["pole_bridge.planks", "roof_props.prop | turn | ramp wetwood | each 2,-7 6,-3"]
 hall_posts = ["_cut_posts", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
@@ -199,8 +200,9 @@ wide_8 = ["_cut_wide", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 
 camp_fire = "opened_fire._from_above | trim | size 22 20 | lit"
 stepped = ["fresh", "_step | at 28 54"]
 stepped_frost = ["fresh_frost", "_step | at 28 54"]
-stepped_lit = ["stepped", "rect 14 18 ember1 | lit | fade 0.5 | at 32 36", "rect 6 14 flame | lit | fade 0.6 | at 36 40"]
-stepped_frost_lit = ["stepped_frost", "rect 14 18 ember1 | lit | fade 0.5 | at 32 36", "rect 6 14 flame | lit | fade 0.6 | at 36 40"]
+_doorway = "rect 14 18 ember1 | hearth fire | lit"
+stepped_lit = ["stepped", "_doorway | at 32 36"]
+stepped_frost_lit = ["stepped_frost", "_doorway | at 32 36"]
 
 [reeds_and_frame]
 _wall = ["small_huts._wide | at 7 27"]
