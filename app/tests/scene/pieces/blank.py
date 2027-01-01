@@ -34,17 +34,23 @@ def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str
         for p, names in done.items()}
 
 
-def states(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, recipe.States]:
-    """Every state of each of these pieces, its steps and marks too."""
-    blank = Image.new("RGBA", (78, 144), (40, 60, 200, 255))
-    held = things.Thing(Image.new("RGBA", (3, 9), "red"), (1, 4), "one")
-
+def blank_art(monkeypatch: pytest.MonkeyPatch) -> None:
+    """In place of every bought sheet: one of a single colour."""
     def cut(part: build.Row, packs: Path) -> Image.Image:
         _, _, width, height = part.get("box") or (0, 0, 256, 256)
         return Image.new("RGBA", (width, height), (40, 60, 200, 255))
 
     def sheet(rel: str) -> Image.Image:
         return Image.new("RGBA", (256, 256), (150, 90, 40, 255))   # an animal's brown: a recolour refuses a sheet without it
+
+    monkeypatch.setattr(build, "cut", cut)
+    monkeypatch.setattr(build.kit, "load", sheet)
+
+
+def states(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, recipe.States]:
+    """Every state of each of these pieces, its steps and marks too."""
+    blank = Image.new("RGBA", (78, 144), (40, 60, 200, 255))
+    held = things.Thing(Image.new("RGBA", (3, 9), "red"), (1, 4), "one")
 
     def painted(*asked: object) -> Image.Image:
         return blank
@@ -57,8 +63,7 @@ def states(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, 
 
     def worn(who: figures.Figure, chain: str, *asked: object) -> figures.Figure:
         return who   # a wear changes pixels, not names
-    monkeypatch.setattr(build, "cut", cut)
-    monkeypatch.setattr(build.kit, "load", sheet)
+    blank_art(monkeypatch)
     for name in ("layer", "stack", "drawing"):
         monkeypatch.setattr(recipe, name, painted)
     monkeypatch.setattr(recipe, "mark", mark)

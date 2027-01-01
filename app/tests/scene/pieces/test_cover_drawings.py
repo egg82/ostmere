@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from tests.scene.pieces.blank import SCENE, build
+from tests.scene.pieces.blank import SCENE, blank_art, build
 from tests.scene.pieces.test_pieces_scenes import records, rows
 from pieces import forms   # tools/scene, on the path blank puts it on
 
@@ -21,7 +21,8 @@ def test_the_covers_are_the_pictures_that_lie_over_the_whole() -> None:
 
 
 @pytest.mark.parametrize("name", sorted(OVER_ALL))
-def test_every_cover_is_as_large_as_its_picture_in_every_state_and_stands_at_its_bottom_middle(name: str) -> None:
+def test_every_cover_is_as_large_as_its_picture_in_every_state_and_stands_at_its_bottom_middle(name: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    blank_art(monkeypatch)
     spot_at = {str(r["id"]): str(r["picture"]) for r in lines("spots.jsonl")}
     size = {str(r["picture"]): tuple(int(n) for n in str(r["size"]).split(";")[0].split(" x ")) for r in lines("pictures.jsonl")
             if " x " in str(r["size"])}
