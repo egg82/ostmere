@@ -1,7 +1,7 @@
 """The town picture: what is in each picture and who stands where, from the catalogue, the facts and the clock. Pure.
 `picture` is the way in."""
 import re
-from collections.abc import Collection
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import replace
 from ...design.catalogue import Catalogue
 from ...design.conditions import ALWAYS, Case, Facts
@@ -10,6 +10,7 @@ from ...design.evaluate import first
 from ...design.ids import PLAYER, PersonId, PlaceId
 from ...design.records import Screen, Stretch
 from ...design.sides import TOWN, cases, point, words
+from ...design.until_change.same import Same
 from ...economy.plan import NIGHTFALL
 from ...economy.settling.by_facts import read_by
 from ...engine.core.ids import CardId
@@ -19,7 +20,7 @@ from .ash import ash_in
 from .company import Placed
 from .figures import (Seated, Stand, abed_of, beds_of, burns_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of, up_at_work,
                       whereabouts)
-from .files import files_of
+from .files import Files, files_of
 from .guests import Staged, anchor, at_table, awake, guests, sleeps
 from .not_counted import not_counted
 from .now import Now, focus
@@ -28,6 +29,8 @@ from .pieces import drawn_as, fire_of, lit_as, shown
 _SIZE = re.compile(r"(\d+) x (\d+)(;.*)?")
 """`size` in pictures.jsonl. The map's says it has none of its own."""
 
+_KINDS, _FILES = Same[Mapping[str, Sequence[Screen]]](keeps=2), Same[Files](keeps=2)
+"""By a catalogue, which one picture reads some ten times over."""
 
 _HALF = 28
 """Half of somebody standing. Whose foot is no further than this below the part that shows is seen, cut by its edge."""
@@ -62,8 +65,8 @@ def _said(value: object, facts: Facts) -> str | None:
     return first(words(value), facts.holds)
 
 
-def _of(catalogue: Catalogue, kind: str) -> list[Screen]:
-    return [s for s in catalogue.screens if s.kind == kind]
+def _of(catalogue: Catalogue, kind: str) -> Sequence[Screen]:
+    return _KINDS.of(catalogue, lambda: {k: [s for s in catalogue.screens if s.kind == k] for k in {s.kind for s in catalogue.screens}}).get(kind, ())
 
 
 def town_name(catalogue: Catalogue, facts: Facts) -> str:
@@ -168,7 +171,7 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
         elif next_to is not None:
             beside = guests(catalogue, facts, missing, "", next_to, hurt, asleep)
     seats, placed = there.figures, place(there, beside)
-    files = files_of(_of(catalogue, "files"))
+    files = _FILES.of(catalogue, lambda: files_of(_of(catalogue, "files")))
 
     pieces = tuple(files.piece(p) for p in placed.pieces())
     looks, posed = looks_of(catalogue.screens)
