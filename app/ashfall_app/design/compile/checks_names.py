@@ -3,7 +3,7 @@ from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import fields, is_dataclass, replace
 from fractions import Fraction
 from functools import cache
-from typing import Any, TypeGuard
+from typing import Any, TypeGuard, cast
 
 from ..cards import AddTo, SetTo, Standing
 from ..catalogue import Catalogue
@@ -32,8 +32,9 @@ def _held(value: Any) -> Iterable[Any]:
 
 
 @cache
-def _parts(kind: type) -> tuple[str, ...]:
-    return tuple(f.name for f in fields(kind))
+def _parts(kind: type) -> tuple[str, ...] | None:
+    """A record's fields, and None for a type that is no record. Asked once a type, since the walk meets each one often."""
+    return tuple(f.name for f in fields(kind)) if is_dataclass(kind) else None
 
 
 def conditions(value: Any) -> list[tuple[Condition, bool]]:
@@ -46,10 +47,10 @@ def conditions(value: Any) -> list[tuple[Condition, bool]]:
 
 def _gather(value: object, later: bool, found: list[tuple[Condition, bool]]) -> None:
     kind = type(value)
-    if isinstance(value, (Atom, Not, Join)):
-        found.append((value, later))
-    elif is_dataclass(value):
-        for name in _parts(kind):
+    if kind is Atom or kind is Not or kind is Join:
+        found.append((cast(Condition, value), later))
+    elif (parts := _parts(kind)) is not None:
+        for name in parts:
             held = getattr(value, name)
             if held and type(held) not in PLAIN:
                 _gather(held, later or kind is Standing and name in ("retired_by", "share_to"), found)

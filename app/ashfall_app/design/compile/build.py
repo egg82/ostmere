@@ -171,5 +171,6 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects), maps=maps_of(src),
                    presses=presses_of(src, made.cards.values()),
                    abilities=abilities_of(src, made.people, made.cards.values(), effects.values()))
-    made = replace(made, awaited=frozenset(CardId(a.name) for when, _ in conditions(made) for a in atoms(when) if a.fact is Fact.BEGUN))
+    asked = {id(when): when for when, _ in conditions(made)}.values()
+    made = replace(made, awaited=frozenset(CardId(a.name) for when in asked for a in atoms(when) if a.fact is Fact.BEGUN))
     return made, tuple(src.problems)
