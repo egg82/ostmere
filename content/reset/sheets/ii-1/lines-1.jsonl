@@ -5,7 +5,8 @@
 {"id": "I1.5", "in": "I1", "seq": 5, "who": "lucy", "when": "always", "text": "Anybody going into the Ashwood takes smoked food, and doesn't go alone. It's a day there and back.", "from": "new"}
 {"id": "I1.6", "in": "I1", "seq": 6, "who": "thomasina", "when": "always", "text": "Thank you, Lucy. We'll have the bags ready by the door.", "from": "new"}
 {"id": "card_still.1", "in": "card:still_here", "seq": 1, "who": "telling", "when": "always", "text": "The Still", "from": "new"}
-{"id": "card_still.2", "in": "card:still_here", "seq": 2, "who": "telling", "when": "always", "text": "Fog, no wind, and ash in the air. Wood dries 50% slower, and nobody can see the pack coming.", "from": "new"}
+{"id": "card_still.2", "in": "card:still_here", "seq": 2, "who": "telling", "when": "!done:rack_roof & fog_way!=cover", "text": "Fog, no wind, and ash in the air. Wood dries 50% slower, and nobody can see the pack coming.", "from": "new"}
+{"id": "card_still.2.2", "in": "card:still_here", "seq": 2, "who": "telling", "when": "always", "text": "Fog, no wind, and ash in the air. Nobody can see the pack coming.", "from": "new"}
 {"id": "card_elk.1", "in": "card:walked_elk", "seq": 1, "who": "telling", "when": "always", "text": "A walked elk", "from": "new"}
 {"id": "card_elk.2", "in": "card:walked_elk", "seq": 2, "who": "telling", "when": "always", "text": "This elk died, and then it got up again with fungus growing in it. It's walking toward warm ground. People call that a walked elk.", "from": "path"}
 {"id": "card_walk_1.1", "in": "card:walk_1", "seq": 1, "who": "telling", "when": "always", "text": "Walk into the Ashwood", "from": "new"}

@@ -6,7 +6,8 @@
 {"id": "T10.6", "in": "T10", "seq": 6, "who": "mary", "when": "always", "text": "People will be going a long way down that road, and they'll have to eat when they get there. I can make a kitchen of my end of the hall, but it'll only do one thing well. Would you think about which?", "from": "new"}
 {"id": "card_sign.1", "in": "card:sign", "seq": 1, "who": "telling", "when": "always", "text": "The Still is coming back", "from": "new"}
 {"id": "card_sign.2", "in": "card:sign", "seq": 2, "who": "telling", "when": "always", "text": "Three days at most, and then the fog will come in and sit.", "from": "new"}
-{"id": "card_sign.3", "in": "card:sign", "seq": 3, "who": "telling", "when": "always", "text": "In fog, wood dries 50% slower, and nobody can see the pack coming.", "from": "new"}
+{"id": "card_sign.3", "in": "card:sign", "seq": 3, "who": "telling", "when": "!done:rack_roof & fog_way!=cover", "text": "In fog, wood dries 50% slower, and nobody can see the pack coming.", "from": "new"}
+{"id": "card_sign.3.2", "in": "card:sign", "seq": 3, "who": "telling", "when": "always", "text": "In fog, nobody can see the pack coming.", "from": "new"}
 {"id": "card_cooking_top.1", "in": "card:cooking_top", "seq": 1, "who": "telling", "when": "always", "text": "Cooking can go {n} levels higher than before.", "from": "new", "fills": {"n": {"from": "r_cooking_top", "example": "3"}}}
 {"id": "card_kitchen", "in": "card:o_kitchen", "seq": 1, "who": "telling", "when": "always", "text": "Pick how the kitchen cooks from now on. You can only pick once.", "from": "path"}
 {"id": "card_kitchen_told", "in": "card:o_kitchen", "seq": 2, "who": "telling", "when": "always", "text": "The plain stew card goes, whichever you pick, and a new pot card takes its place.", "from": "new"}
