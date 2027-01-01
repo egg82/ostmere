@@ -1,0 +1,72 @@
+"""The packs' round puffs, thinned, going up and fading out; and the fog that lies at knee height."""
+from __future__ import annotations
+
+import math
+import random
+from collections.abc import Callable, Sequence
+
+from PIL import Image
+
+from draw import kit, smoke
+from pieces.forms.drawn import loop, painted
+from pieces.ops import CLEAR, mul, remap
+from pieces.palette import RAMPS, Rgb
+from pieces.recipe import States
+
+Frame = Callable[[float], Image.Image]
+PALE = (0.92, 0.9, 0.9)
+"""Steam: the pack's blue-white brought down to the grey of what stands round it."""
+GREY = (0.62, 0.62, 0.66)
+"""Smoke."""
+
+
+def rising(size: tuple[int, int], feet: Sequence[tuple[int, int]], tall: int, sizes: tuple[int, int], alpha: float,
+           tint: tuple[float, float, float], count: int = 8) -> Frame:
+    """Puffs from each of `feet`, `tall` pixels up, growing and fading. A loop lifts each by four places and every fourth
+    is alike, so the last frame runs into the first."""
+    own = [mul(p, *tint) for p in smoke.puffs()]
+
+    def frame(t: float) -> Image.Image:
+        whole = Image.new("RGBA", size, CLEAR)
+        for n, (x, foot) in enumerate(feet):
+            for i in reversed(range(-4, count)):
+                up = (i + 4 * t) / count
+                if not 0 <= up < 1:
+                    continue
+                wide = round(sizes[0] + (sizes[1] - sizes[0]) * up)
+                puff = kit.resize(own[min(int(up * 3), 2)], (wide, max(round(wide * 0.7), 2)))
+                fade = alpha * min(1.0, 0.4 + up * 4) * (1 - up) ** 0.8
+                puff = remap(puff, lambda _x, _y, p, f=fade: (p[0], p[1], p[2], round(p[3] * f)))
+                side = (-1, 1, 0, 2)[(i + n) % 4] * (0.5 + up)
+                whole.alpha_composite(puff, (max(round(x + side - wide / 2), 0), max(round(foot - up * tall - puff.height), 0)))
+        return whole
+    return frame
+
+
+def knee_fog(size: tuple[int, int], thick: int, seed: int) -> Image.Image:
+    """A low bank with no edge anywhere: broad soft lumps, gone at both ends, above and below."""
+    rng, (w, h) = random.Random(seed), size
+    lumps = [(rng.randrange(w), rng.randrange(h // 3, h - 2), rng.randrange(12, 34), rng.randrange(4, 10)) for _ in range(34)]
+    grey = RAMPS["ash"]
+
+    def dot(x: int, y: int) -> tuple[Rgb, int]:
+        held = sum(max(0.0, 1 - math.hypot((x - a) / b, (y - c) / d)) for a, c, b, d in lumps)
+        edge = min(1.0, x / 48, (w - 1 - x) / 48, y / 8, (h - 1 - y) / 5)
+        level = min(held * 0.75, 1.0) * max(edge, 0.0)
+        return grey[1 if level < 0.55 else 2], round(thick * level / 16) * 16
+    return painted(w, h, dot)
+
+
+def hot_pool() -> States:
+    """The ground has the pool: only what goes up off it."""
+    return loop("pool", rising((48, 50), ((16, 46), (32, 43)), 30, (10, 22), 0.5, PALE, 12))
+
+
+def steam() -> States:
+    flat = rising((96, 10), tuple((x, 10 - n % 3) for n, x in enumerate((9, 17, 31, 42, 49, 66, 73, 87))), 4, (7, 17), 0.65, PALE, 4)
+    return (loop("flat", flat) | loop("logs", rising((48, 22), ((9, 22), (24, 20), (38, 22)), 18, (4, 9), 0.6, PALE))
+            | {"_wisps": rising((58, 56), ((10, 55), (30, 52), (47, 55)), 50, (5, 12), 0.55, PALE)(0.25)})
+
+
+def thin_smoke() -> States:
+    return loop("thin", rising((12, 52), ((5, 51),), 47, (4, 9), 0.75, GREY, 12))

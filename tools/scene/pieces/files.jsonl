@@ -1303,6 +1303,11 @@
 {"piece": "stone_keepers", "state": "bundles_lit", "file": "bundles_lit", "frames": null, "ms": null, "flames": "bundles_lit_flames"}
 {"piece": "stone_keepers", "state": "door_pair_lit", "file": "door_pair_lit", "frames": null, "ms": null, "flames": "door_pair_lit_flames"}
 {"piece": "stone_keepers", "state": "lantern_head", "file": "lantern_head", "frames": null, "ms": null, "flames": "lantern_head_flames"}
+{"piece": "stone_keepers", "state": "loaded_one", "file": "loaded_one", "frames": null, "ms": null, "flames": "loaded_one_flames"}
+{"piece": "stone_keepers", "state": "loaded_two", "file": "loaded_two", "frames": null, "ms": null, "flames": "loaded_two_flames"}
+{"piece": "stone_keepers", "state": "rows", "file": "rows", "frames": null, "ms": null, "flames": "rows_flames"}
+{"piece": "stone_keepers", "state": "sitting", "file": "sitting", "frames": null, "ms": null, "flames": "sitting_flames"}
+{"piece": "stone_keepers", "state": "three", "file": "three", "frames": null, "ms": null, "flames": "three_flames"}
 {"piece": "stone_keepers", "state": "yard_lit", "file": "yard_lit", "frames": null, "ms": null, "flames": "yard_lit_flames"}
 {"piece": "stone_rooms", "state": "sickbed_lamp", "file": "sickbed_lamp", "frames": null, "ms": null, "flames": "sickbed_lamp_flames"}
 {"piece": "stone_wall_stages", "state": "lit_lines", "file": "lit_lines", "frames": null, "ms": null, "flames": "lit_lines_flames"}

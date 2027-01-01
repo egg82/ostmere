@@ -109,23 +109,32 @@ omwmooammaoomwo
 pelt = ["rect 3 27 wooddark | each 0,0 27,0", "rect 1 27 wood | each 1,0 28,0", "rect 32 3 wooddark | at -1 1", "rect 32 1 woodlight | at -1 1", "_skin | at 8 0"]
 
 [stone_keepers]
-_grey = "1 | ramp stone"
-standing = "_grey"
-lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green stone | lit red+brown+yellow | at 1 -2"]
-sitting = ["_grey | sub 0 0 16 15 | at 0 4", "_grey | sub 0 19 16 6 | size 16 4 | at 0 18"]
-rows = "standing | each 0,0 40,0 4,14 36,14 8,28 32,28"
+# `_body` and `_seat` are drawn whole, without a head (forms/late/made.py). A state ending `_lit` or not named for a
+# lantern that is out has it burning.
+# A lantern the size of a head: a ring, a peaked cap, glass on three bars. `lit` is the flame behind them.
+_burning = { rows = "....ooo.... ...o...o... ...ooooo... ..ommmmmo.. .ommnnnmmo. ooooooooooo .oggogoggo. .ogaaoaago. .oaabobaao. .oaabobaao. .ogaaoaago. ooooooooooo .ommmmmmmo. ..ooooooo..", o = "blackiron0", m = "blackiron2", n = "blackiron3", g = "ember1", a = "ember2", b = "flame", lit = "gab" }
+_dark = { rows = "....ooo.... ...o...o... ...ooooo... ..ommmmmo.. .ommnnnmmo. ooooooooooo .oggogoggo. .ogaaoaago. .oaabobaao. .oaabobaao. .ogaaoaago. ooooooooooo .ommmmmmmo. ..ooooooo..", o = "blackiron0", m = "blackiron2", n = "blackiron3", g = "slate0", a = "slate0", b = "slate1" }
+standing = ["_body", "_dark | at 4 0"]
+lantern_head = ["_body", "_burning | at 4 0"]
+sitting = ["_seat", "_burning | at 4 0"]
+sitting_out = ["_seat", "_dark | at 4 0"]
+# Held at the side, dull as the gallery: a scratch or two hardly shows on it.
+_slated = ["lantern_head", "rect 6 8 slate0 | at 13 22", "rect 4 6 slate1 | at 14 23", "rect 2 1 slate2 | at 15 24", "rect 1 1 slate2 | at 16 27", "rect 2 2 stone2 | at 12 25"]
+three = ["lantern_head", "_slated | at 26 0", "lantern_head | at 52 0"]
+rows = "lantern_head | each 0,0 40,0 4,18 36,18 8,36 32,36"
 yard = "standing | row 3 24"
 yard_lit = "lantern_head | row 3 24"
-_stone = "cut_stones.one"
-_bundle = ["rect 16 12 ink", "rect 14 10 bone | at 1 1", "rect 14 1 hide3 | each 1,4 1,7", "rect 2 12 wooddark | at 7 0", "rect 16 1 wooddark | at 0 6"]
-blocks = ["standing | row 3 34", "_stone | each 4,18 38,18 72,18"]
-blocks_lit = ["lantern_head | row 3 34", "_stone | each 4,18 38,18 72,18"]
-bundles = ["standing | row 3 34", "_bundle | each 4,17 38,17 72,17"]
-bundles_lit = ["lantern_head | row 3 34", "_bundle | each 4,17 38,17 72,17"]
+_stone = ["rect 15 12 ink", "cut_stones.one | size 13 10 | mul 0.72 0.72 0.74 | at 1 1"]
+_bundle = ["rect 13 11 ink", "rect 11 9 bone2 | at 1 1", "rect 11 1 hide0 | each 1,3 1,7", "rect 1 9 hide0 | at 6 1"]
+_hands = "rect 2 3 stone2 | each 3,23 14,23"
+blocks = ["standing | row 3 34", "_stone | each 2,19 36,19 70,19", "_hands | row 3 34"]
+blocks_lit = ["lantern_head | row 3 34", "_stone | each 2,19 36,19 70,19", "_hands | row 3 34"]
+bundles = ["standing | row 3 34", "_bundle | each 3,20 37,20 71,20", "_hands | row 3 34"]
+bundles_lit = ["lantern_head | row 3 34", "_bundle | each 3,20 37,20 71,20", "_hands | row 3 34"]
 door_pair = "standing | each 0,0 56,0"
 door_pair_lit = "lantern_head | each 0,0 56,0"
 _load = "road_lamps.dark | size 12 15"
-_loaded = ["_load | at 8 4", "standing"]
+_loaded = ["_load | at 13 9", "lantern_head"]
 loaded_two = "_loaded | each 0,0 36,0"
 loaded_one = "_loaded"
 
