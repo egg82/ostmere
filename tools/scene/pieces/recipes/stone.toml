@@ -1,14 +1,14 @@
 [holes_and_pits]
-_hole = ["rect 24 16 wood0", "rect 22 14 earth2 | at 1 1", "rect 20 12 ink | at 2 2", "rect 20 3 earth0 | at 2 2"]
+_hole = ["oval 24 16 earth1 | speck earth2 0.25 | speck earth0 0.2 2", "oval 20 12 earth0 | at 2 2", "oval 18 8 ink | at 3 6", "oval 14 4 black | at 5 9", "rect 3 2 stone1 | each 0,8 20,2 7,0", "rect 2 1 stone2 | each 1,8 21,2"]
 _heap = "2 | sub 15 0 12 9 | ramp earth | size 18 12"
 hole = ["_hole", "_heap | at 27 4"]
-trench = ["rect 68 14 wood0", "rect 66 12 earth2 | at 1 1", "rect 64 10 ink | at 2 2", "rect 64 3 earth0 | at 2 2", "_heap | each 4,-10 20,-8 38,-10"]
+trench = ["oval 40 14 earth1 | speck earth2 0.25 | each 0,0 28,0", "oval 34 11 earth1 | speck earth0 0.25 | at 17 1", "oval 35 9 earth0 | each 3,2 30,2", "oval 58 7 ink | at 5 4", "oval 30 5 black | at 18 5", "rect 3 2 stone1 | each 1,6 16,11 47,0 62,9", "_heap | each 4,-10 20,-8 38,-10", "rect 1 1 ink | fade 0.004 | each 0,0 67,13"]
 _ladder = "3"
 ladder_1 = ["_hole", "_ladder | sub 0 0 15 26 | at 5 -14", "rect 1 1 ink | fade 0.004 | each 0,-14 23,15"]
 ladder_2 = ["_hole", "_ladder | sub 0 0 15 19 | at 5 -7", "rect 1 1 ink | fade 0.004 | each 0,-14 23,15"]
 ladder_3 = ["_hole", "_ladder | sub 0 0 15 13 | at 5 -1", "rect 1 1 ink | fade 0.004 | each 0,-14 23,15"]
 slab = ["rect 26 16 stonedark", "rect 24 13 stone | at 1 1", "rect 24 1 stone3 | at 1 1", "rect 1 1 stonedark | each 6,5 17,8 9,11 20,4"]
-boarded = ["rect 30 20 soot", "rect 26 16 ink | at 2 2", "rect 36 6 wood | at -3 7", "rect 36 1 woodlight | at -3 7", "rect 36 1 wooddark | at -3 12", "rect 1 1 ink | each -1,9 30,9"]
+boarded = ["oval 32 20 earth1 | speck earth2 0.25 | speck earth0 0.2 2 | at -1 0", "oval 27 15 ink | at 2 3", "rect 34 5 greywood1 | at -2 5", "rect 33 1 greywood2 | at -2 5", "rect 32 4 greywood1 | at 0 12", "rect 32 1 greywood2 | at 0 12", "rect 1 1 black | each 1,7 27,7 3,13 29,13", "rect 1 1 ink | fade 0.004 | each -3,0 32,19"]
 _pit = ["rect 34 24 earth1", "rect 32 22 earth2 | speck earth1 0.2 | speck earth3 0.1 2 | at 1 1", "rect 28 18 earth0 | at 3 3", "rect 28 8 earth1 | speck earth0 0.3 | speck earth2 0.1 2 | at 3 3", "rect 26 9 ink | at 4 11"]
 _spoil = ["2 | sub 15 0 12 9 | ramp earth | size 22 15"]
 dig_hole = ["_pit", "_spoil | at 35 9", "rect 1 1 ink | fade 0.004 | each 0,-2 57,25"]
