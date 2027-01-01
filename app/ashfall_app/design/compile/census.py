@@ -132,8 +132,13 @@ def _unknown(kind: str, record: Json) -> list[str]:
     known = _known(kind)
     found: dict[str, None] = {}
     _paths(record, "", found)
-    return [p for p in found if p not in known and not any(
-        k.endswith(".*") and p.startswith(k[:-1]) for k in known) and not _empty(p, known)]
+    return [p for p in found if p not in known and not p.startswith(_open(kind)) and not _empty(p, known)]
+
+
+@cache
+def _open(kind: str) -> tuple[str, ...]:
+    """What a field's path starts with when any name under it is carried."""
+    return tuple(k[:-1] for k in _known(kind) if k.endswith(".*"))
 
 
 def _empty(path: str, known: frozenset[str]) -> bool:
