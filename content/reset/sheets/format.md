@@ -252,7 +252,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `cart_days` is the carts that a need ties up. `unit` is what `amount` is counted in, and it counts: 24 hand-hours are a day's work, and a percentage is of what the rate acts on.
 - A rate that is `per: season` on another rate's number acts at each turn after its `when` first held.
 - A number that is a fraction and no exact decimal is written as one, `"1/3"` or `"2/3"`, here and in a card's `work_hh` and `odds`, and is worked exactly. Every other number is exact as it stands.
-- A store opens with a cap of 36, unless it is a find, and its cap is never less than the largest single cost asked of it while it is open. All that the season's bill can take from it at one time counts as a single cost.
+- A store opens with a cap of 36, unless it is a find, and its cap is never less than the largest single cost asked of it while it is open. The cost of changing an answer is asked for as long as it can be changed. All that the season's bill can take from it at one time counts as a single cost.
   `"no_cap": true` on the rate that opens a store means that it has none and holds whatever is put in: Constance's two reserves.
 
 ## Cards
