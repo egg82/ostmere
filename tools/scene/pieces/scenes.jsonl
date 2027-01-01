@@ -383,7 +383,7 @@
 {"record": "iii-1/sump_wet", "day": "gallery", "night": "gallery", "fit": "best", "wants": null}
 {"record": "iii-1/sump_dry", "piece": "ore", "day": "face", "night": "face", "fit": "near", "wants": "the channel along the foot of the wall"}
 {"record": "iii-1/flats_cut", "day": "drain", "night": "drain", "fit": "near", "wants": "the line of pegs, and a longer drain for each stage"}
-{"record": "iii-1/second_lamp_hung", "piece": "lamp_rack", "day": "lamp", "night": "lamp", "fit": "near", "wants": "a second lamp beside the first once done:second_lamp"}
+{"record": "iii-1/second_lamp_hung", "piece": "lamp_rack", "day": "lamp_hung", "night": "lamp_hung", "fit": "near", "wants": "a second lamp beside the first once done:second_lamp"}
 {"record": "iii-1/keeper_one", "day": "lantern_head", "night": "lantern_head", "fit": "best", "wants": null}
 {"record": "iii-1/keepers_three", "piece": "stone_keepers", "day": "standing", "night": "standing", "fit": "near", "wants": "three keepers together, one with a slate"}
 {"record": "iii-1/bed_john", "piece": "pole_cot", "day": "pelt", "night": "pelt", "fit": "near", "wants": "the foot of the bed toward the door, and a lamp beside it at night"}
@@ -418,7 +418,7 @@
 {"record": "iii-3/low_board", "day": "across", "night": "across", "fit": "best", "wants": null}
 {"record": "iii-3/draught_furnace", "day": "furnace", "night": "furnace", "fit": "near", "wants": "smoke from the chimney and the red mouth at night"}
 {"record": "iii-3/hall_work", "piece": "steep_roofs", "day": [{"when": "hall_next=steep", "state": "frame"}, {"when": "hall_next=under", "state": "under_earth"}, {"when": "always", "state": "loft_timber"}], "night": [{"when": "hall_next=steep", "state": "frame"}, {"when": "hall_next=under", "state": "under_earth"}, {"when": "always", "state": "loft_timber"}], "fit": "near", "wants": "the plain roof under the steep poles, a smaller heap once it is lined, and the planks and poles inside a door"}
-{"record": "iii-3/count_wall", "day": "chalked", "night": "chalked", "fit": "near", "wants": "rows of chalk marks"}
+{"record": "iii-3/count_wall", "day": "chalk_board", "night": "chalk_board", "fit": "near", "wants": "rows of chalk marks"}
 {"record": "iii-3/three_pins", "day": "pins", "night": "pins", "fit": "best", "wants": null}
 {"record": "iii-3/half_anvil", "day": "broken", "night": "broken", "fit": "best", "wants": null}
 {"record": "iii-3/anvil_two", "day": "anvil", "night": "anvil", "fit": "near", "wants": "the cloth over the second anvil"}
@@ -426,7 +426,7 @@
 {"record": "iii-3/pane_one", "day": "panes_lit", "night": "panes_dark", "fit": "near", "wants": "one small pane alone"}
 {"record": "iii-3/stair_lamps", "piece": "lamp_rack", "day": [{"when": "stage:lampway>=3", "state": "stairs_3"}, {"when": "stage:lampway>=2", "state": "stairs_2"}, {"when": "always", "state": "stairs_1"}], "night": [{"when": "stage:lampway>=3", "state": "stairs_3"}, {"when": "stage:lampway>=2", "state": "stairs_2"}, {"when": "always", "state": "stairs_1"}], "fit": "best", "wants": null}
 {"record": "iii-3/stair_rope", "day": "strung", "night": "strung", "fit": "near", "wants": "the iron pin, and the rope running down"}
-{"record": "iii-3/last_lamp", "piece": "lamp_rack", "day": "lamp", "night": "lamp", "fit": "best", "wants": null}
+{"record": "iii-3/last_lamp", "piece": "lamp_rack", "day": "lamp_hung", "night": "lamp_hung", "fit": "best", "wants": null}
 {"record": "iii-3/low_dog", "piece": "brass_dog", "day": "lying", "night": "lying", "fit": "best", "wants": null}
 {"record": "iii-3/low_door_first", "day": "stone_carved", "night": "stone_carved", "fit": "near", "wants": "keepers standing on both sides"}
 {"record": "iii-3/low_keepers", "piece": "stone_keepers", "day": "rows", "night": "rows", "fit": "best", "wants": null}
@@ -447,7 +447,7 @@
 {"record": "iii-4/post_swept", "piece": "daubed_post", "day": "swept", "night": "swept", "fit": "near", "wants": "a broom of its own drawing, leaning on the clamp"}
 {"record": "iii-4/post_cord", "day": "coiled", "night": "strung", "fit": "best", "wants": null}
 {"record": "iii-4/clamp_burnt", "piece": "charcoal_clamp", "day": "burnt", "night": "burnt", "fit": "best", "wants": null}
-{"record": "iii-4/bar_wall", "day": "chalked", "night": "chalked", "fit": "near", "wants": "a row for each bar, in two hands"}
+{"record": "iii-4/bar_wall", "day": "chalk_board", "night": "chalk_board", "fit": "near", "wants": "a row for each bar, in two hands"}
 {"record": "iii-4/bar_warm", "day": "half_glowing", "night": "glowing", "fit": "best", "wants": null}
 {"record": "iii-4/bar_collar", "day": "collar", "night": "collar", "fit": "near", "wants": "a thick collar with a crack that reads at this size"}
 {"record": "iii-4/anchor_stone", "day": [{"when": "brought=stone", "state": "carved"}, {"when": "always", "state": "in_floor"}], "night": [{"when": "brought=stone", "state": "carved"}, {"when": "always", "state": "in_floor"}], "fit": "near", "wants": "the iron collar round the stone, and the faint light at night"}
@@ -565,7 +565,7 @@
 {"record": "iii-8/salt_pans", "day": "wide", "night": "wide", "fit": "near", "wants": "two pans over stones, steaming, and the low fire"}
 {"record": "iii-8/isabella_still", "day": "still", "night": "still", "fit": "best", "wants": null}
 {"record": "iii-8/camp_ore", "piece": "ore", "day": "home", "night": "home", "fit": "near", "wants": "dark ore of its own, and the split face of the lump"}
-{"record": "iii-8/name_on_rock", "day": "scratched", "night": "scratched", "fit": "best", "wants": null}
+{"record": "iii-8/name_on_rock", "day": "rock_scratched", "night": "rock_scratched", "fit": "best", "wants": null}
 {"record": "iii-8/trade_roots", "piece": "greens", "layer": "ground", "day": "trade", "night": [{"when": "fed_trade=whole & fifth_is=bed", "state": "trade_warm"}, {"when": "always", "state": "trade"}], "fit": "near", "wants": "root tops in the bed"}
 {"record": "iii-8/second_anchor", "piece": "cut_stones", "day": "one", "night": "one", "fit": "best", "wants": null}
 {"record": "iii-8/two_notches_pole", "piece": "notched_pole", "day": "two_top", "night": "two_top", "fit": "best", "wants": null}
