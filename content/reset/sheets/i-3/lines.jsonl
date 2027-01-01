@@ -296,7 +296,8 @@
 {"id": "card_drift_does", "in": "card:season_drift", "seq": 2, "who": "telling", "when": "always", "text": "Hunting and digging bring in 50% less, and the roofs need the ash shovelled off them.", "from": "new"}
 {"id": "card_season_still", "in": "card:season_still", "who": "telling", "from": "new", "seq": 1, "when": "season=still", "text": "The season with no wind."}
 {"id": "card_season_still.2", "in": "card:season_still", "who": "telling", "from": "new", "seq": 1, "when": "always", "text": "The Still is coming: the season with no wind. Days left: {n}.", "fills": {"n": {"from": "days left on the sign; it stays at 1 while a scene it waits for hasn't played", "example": "2"}}}
-{"id": "card_season_still_does", "in": "card:season_still", "who": "telling", "from": "new", "seq": 2, "when": "always", "text": "Fog comes in and stays, and wood dries 50% slower in it."}
+{"id": "card_season_still_does", "in": "card:season_still", "who": "telling", "from": "new", "seq": 2, "when": "!done:rack_roof & fog_way!=cover", "text": "Fog comes in and stays, and wood dries 50% slower in it."}
+{"id": "card_season_still_does.2", "in": "card:season_still", "who": "telling", "from": "new", "seq": 2, "when": "always", "text": "Fog comes in and stays."}
 {"id": "card_season_clear", "in": "card:season_clear", "who": "telling", "from": "new", "seq": 1, "when": "season=clear", "text": "The season of frost."}
 {"id": "card_season_clear.2", "in": "card:season_clear", "who": "telling", "from": "new", "seq": 1, "when": "always", "text": "The Clear is coming: the season of frost. Days left: {n}.", "fills": {"n": {"from": "days left on the sign; it stays at 1 while a scene it waits for hasn't played", "example": "2"}}}
 {"id": "card_season_clear_does", "in": "card:season_clear", "who": "telling", "from": "new", "seq": 2, "when": "always", "text": "No ash falls. There's frost every night, so the beds have to be kept warm."}

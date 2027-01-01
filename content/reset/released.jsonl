@@ -6816,6 +6816,7 @@
 {"id": "line/card_season_still", "at": "i-3 card:season_still 1"}
 {"id": "line/card_season_still.2", "at": "i-3 card:season_still 1"}
 {"id": "line/card_season_still_does", "at": "i-3 card:season_still 2"}
+{"id": "line/card_season_still_does.2", "at": "i-3 card:season_still 2"}
 {"id": "line/card_second_baldwin", "at": "iii-1 card:card_second_baldwin 1"}
 {"id": "line/card_second_baldwin.v2", "at": "iii-1 card:card_second_baldwin 1"}
 {"id": "line/card_second_baldwin.v3", "at": "iii-1 card:card_second_baldwin 1"}
@@ -6885,6 +6886,7 @@
 {"id": "line/card_sign.1", "at": "i-7 card:sign 1"}
 {"id": "line/card_sign.2", "at": "i-7 card:sign 2"}
 {"id": "line/card_sign.3", "at": "i-7 card:sign 3"}
+{"id": "line/card_sign.3.2", "at": "i-7 card:sign 3"}
 {"id": "line/card_sing_out", "at": "ii-6 card:card_sing_out 1"}
 {"id": "line/card_sing_told", "at": "ii-6 card:o_sing 2"}
 {"id": "line/card_sing_yes", "at": "ii-6 card:card_sing_yes 1"}
@@ -7015,6 +7017,7 @@
 {"id": "line/card_steep_roofs.2", "at": "i-3 card:steep_roofs 2"}
 {"id": "line/card_still.1", "at": "ii-1 card:still_here 1"}
 {"id": "line/card_still.2", "at": "ii-1 card:still_here 2"}
+{"id": "line/card_still.2.2", "at": "ii-1 card:still_here 2"}
 {"id": "line/card_stir.1", "at": "ii-1 card:stir_air 1"}
 {"id": "line/card_stir.2", "at": "ii-1 card:stir_air 2"}
 {"id": "line/card_stockade", "at": "iii-8 card:stockade 1"}
@@ -14330,6 +14333,7 @@
 {"id": "line/o_fetch.2.v2", "at": "iii-5 card:o_fetch 2"}
 {"id": "line/o_fetch.3", "at": "iii-5 card:o_fetch 3"}
 {"id": "line/o_fetch.3.v2", "at": "iii-5 card:o_fetch 3"}
+{"id": "line/o_fetch.3.v3", "at": "iii-5 card:o_fetch 3"}
 {"id": "line/o_fetch.4", "at": "iii-5 card:o_fetch 4"}
 {"id": "line/o_fetch.4.v2", "at": "iii-5 card:o_fetch 4"}
 {"id": "line/o_fetch.5", "at": "iii-5 card:o_fetch 5"}
@@ -23028,6 +23032,7 @@
 {"id": "seq/card_season_clear_does=2"}
 {"id": "seq/card_season_still.2=1"}
 {"id": "seq/card_season_still=1"}
+{"id": "seq/card_season_still_does.2=2"}
 {"id": "seq/card_season_still_does=2"}
 {"id": "seq/card_second_baldwin.v2=1"}
 {"id": "seq/card_second_baldwin.v3=1"}
@@ -23097,6 +23102,7 @@
 {"id": "seq/card_side_told=2"}
 {"id": "seq/card_sign.1=1"}
 {"id": "seq/card_sign.2=2"}
+{"id": "seq/card_sign.3.2=3"}
 {"id": "seq/card_sign.3=3"}
 {"id": "seq/card_sing_out=1"}
 {"id": "seq/card_sing_told=2"}
@@ -23227,6 +23233,7 @@
 {"id": "seq/card_steep_roofs.1=1"}
 {"id": "seq/card_steep_roofs.2=2"}
 {"id": "seq/card_still.1=1"}
+{"id": "seq/card_still.2.2=2"}
 {"id": "seq/card_still.2=2"}
 {"id": "seq/card_stir.1=1"}
 {"id": "seq/card_stir.2=2"}
@@ -30542,6 +30549,7 @@
 {"id": "seq/o_fetch.2.v2=2"}
 {"id": "seq/o_fetch.2=2"}
 {"id": "seq/o_fetch.3.v2=3"}
+{"id": "seq/o_fetch.3.v3=3"}
 {"id": "seq/o_fetch.3=3"}
 {"id": "seq/o_fetch.4.v2=4"}
 {"id": "seq/o_fetch.4=4"}
