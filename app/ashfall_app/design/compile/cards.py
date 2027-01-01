@@ -54,9 +54,13 @@ def stage_hours(effect: Effect) -> CardId | None:
     return effect.each[0].card if isinstance(effect.each[0], CardTarget) else None
 
 
-def more_hours(card: CardId, effects: Iterable[Effect]) -> Cases[Fraction]:
-    found = [effect for effect in effects if stage_hours(effect) == card]
-    return tuple(Case(e.when, e.amount) for e in found if isinstance(e.amount, Fraction))
+def more_hours(effects: Iterable[Effect]) -> Mapping[CardId, Cases[Fraction]]:
+    """By card, what its rates add to every stage, in the order of the rates."""
+    found: dict[CardId, list[Case[Fraction]]] = {}
+    for effect in effects:
+        if (card := stage_hours(effect)) is not None and isinstance(effect.amount, Fraction):
+            found.setdefault(card, []).append(Case(effect.when, effect.amount))
+    return {card: tuple(cases) for card, cases in found.items()}
 
 
 def choices(values: list[Value]) -> tuple[Value, ...]:
@@ -66,6 +70,7 @@ def choices(values: list[Value]) -> tuple[Value, ...]:
 class Cards:
     def __init__(self, src: Source, effects: Mapping[EffectId, Effect]) -> None:
         self.src, self.effects = src, effects
+        self.more = more_hours(effects.values())
 
     def card(self, at: str, r: Json) -> Card:
         src, name, again = self.src, r["id"], r.get("again")
@@ -97,7 +102,7 @@ class Cards:
             r.get("at_share", False), src.cases(r["spot"], "spot", src.spot) if "spot" in r else (), r.get("lesson", False),
             self.left(r), told(r["pays"]), r.get("passes", False), r.get("glows", False),
             self.practice(r), r.get("on_tasks", False), home_between=r.get("home_between", False),
-            more_hh=more_hours(CardId(name), self.effects.values()) if r["stages"] else ())
+            more_hh=self.more.get(CardId(name), ()) if r["stages"] else ())
         ends_in_time(made)
         return made
 

@@ -48,8 +48,9 @@ def digest(files: Mapping[str, str]) -> str:
 
 def _bare(targets: tuple[Target, ...]) -> tuple[Target, ...]:
     """The table names a card or a scene as `<stretch>/<id>`. No two share an id, so everything else has it bare."""
-    return tuple(replace(t, card=_card(t.card)) if isinstance(t, CardTarget)
-                 else replace(t, beat=BeatId(t.beat.rpartition("/")[2])) if isinstance(t, SceneTarget) else t for t in targets)
+    return tuple(replace(t, card=_card(t.card)) if isinstance(t, CardTarget) and "/" in t.card
+                 else replace(t, beat=BeatId(t.beat.rpartition("/")[2])) if isinstance(t, SceneTarget) and "/" in t.beat else t
+                 for t in targets) if targets else targets
 
 
 def _card(name: str) -> CardId:
@@ -58,9 +59,12 @@ def _card(name: str) -> CardId:
 
 def _bared(e: Effect) -> Effect:
     walkers = e.walkers
-    if walkers and walkers.most:
+    if walkers and walkers.most and "/" in walkers.most.card:
         walkers = replace(walkers, most=replace(walkers.most, card=_card(walkers.most.card)))
-    return replace(e, reaches=_bare(e.reaches), within=_bare(e.within), each=_bare(e.each), walkers=walkers)
+    reaches, within, each = _bare(e.reaches), _bare(e.within), _bare(e.each)
+    if reaches == e.reaches and within == e.within and each == e.each and walkers is e.walkers:
+        return e
+    return replace(e, reaches=reaches, within=within, each=each, walkers=walkers)
 
 
 def _effects(src: Source, sheets: Sheets) -> dict[EffectId, Effect]:
