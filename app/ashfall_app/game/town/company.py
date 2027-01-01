@@ -24,6 +24,11 @@ TURNS = 60
 type Point = tuple[int, int]
 
 
+def step_of(picture: Screen, people: str) -> int:
+    """How far to one side a person is drawn from what they are next to: `STEP`, or the picture's `day_step` by day."""
+    return int(str(picture.fields.get("day_step", STEP))) if people == "day" else STEP
+
+
 @dataclass
 class Placed:
     facts: Facts
@@ -63,7 +68,7 @@ class Placed:
     who: Collection[PersonId]
     """The playing scene's."""
     step: int
-    """How far to one side a person is drawn from what they are next to: `STEP`, or a picture's `day_step` by day."""
+    """`step_of` the picture."""
     _beside: Counter[Point] = field(default_factory=Counter[Point])
     _found: dict[Company, Point | None] = field(default_factory=dict[Company, Point | None])
     """By whom or what: a person or a piece. None: it isn't in this picture, or goes with itself."""

@@ -17,7 +17,7 @@ from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import FigureView, Layer, Light, Picture, PieceView
 from .ash import ash_in
-from .company import STEP, Placed
+from .company import Placed, step_of
 from .figures import (Seated, Stand, abed_of, beds_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of, up_at_work,
                       whereabouts)
 from .files import Files, files_of
@@ -157,15 +157,13 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     cold = {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, catalogue.effects, now.out)}
     files = _FILES.of(catalogue, lambda: files_of(_of(catalogue, "files")))
 
-    step = int(str(record.fields.get("day_step", STEP))) if theirs == "day" else STEP
-
     def place(there: Seated, beside: dict[PersonId, Stand]) -> Placed:
         return Placed(facts, name, at, instead, catalogue.cards, things,
                       {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded, **beside},
                       here | {p: (Case(ALWAYS, True),) for p in (*beside, *there.crowded)}, {f.person: (f.x, f.y) for f in there.figures},
                       states_of(rows), feet_of(rows, side), grounds_of(spots),
                       layers_of(rows), files.flames, side, anybodys, cold,
-                      unlit_of(rows), over_of(rows), inside, staged.who if staged else (), step)
+                      unlit_of(rows), over_of(rows), inside, staged.who if staged else (), step_of(record, theirs))
 
     beds, abed = {spot: bed for spot, bed in beds_of(rows, things).items() if spot in at}, abed_of(_of(catalogue, "poses"))
     there, beside = seated(everyone, name, now.scene, spots, table=table, beds=beds, abed=abed, last=lodgers, side=theirs), dict[PersonId, Stand]()
