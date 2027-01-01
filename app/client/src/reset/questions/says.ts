@@ -73,7 +73,7 @@ export function takes(a: Cost): string[] {
 /** The cost in one line, no more of it than the line has room for. Empty: there is none to say. */
 export function costLine(ctx: ScreenContext, a: Answer): string {
   const count = a.starts ? countOf(ctx, a.starts) : "", goods = a.starts ? takes({ ...NOTHING, cost: a.starts.cost }) : [];
-  const all = [...takes(a), ...goods.map((g, i) => (i === 0 && count ? `${count} ${g}` : g))];
+  const all = [...takes(a), ...goods.map((g, i) => (i === 0 && count ? `${count.replaceAll(" ", "\u00a0")}, ${g}` : g))];
   return all.length <= MOST_IN_LINE ? listed(all) : `${all.slice(0, MOST_IN_LINE).join(", ")} +${all.length - MOST_IN_LINE}`;
 }
 
