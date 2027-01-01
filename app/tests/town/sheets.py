@@ -48,9 +48,9 @@ def shows(record: str, day: str | list[str] | list[Json] | None, night: str | li
     return {"record": record, "day": day, "night": night, "fit": "best", "wants": None}
 
 
-def file(piece: str, state: str, name: str, frames: int | None = None, ms: int | None = None) -> Json:
+def file(piece: str, state: str, name: str, frames: int | None = None, ms: int | None = None, **more: str) -> Json:
     """A row of files.jsonl."""
-    return {"piece": piece, "state": state, "file": name, "frames": frames, "ms": ms}
+    return {"piece": piece, "state": state, "file": name, "frames": frames, "ms": ms, **more}
 
 
 def one(name: str, size: str = "960 x 832; the views below are its top left corner") -> Json:

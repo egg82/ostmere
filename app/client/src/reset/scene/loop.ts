@@ -20,7 +20,8 @@ export function frameAt({ frames, ms }: Loop, now: number): number {
   return Math.floor(now / ms) % frames;
 }
 
-/** The loops of one picture. `show` is given anew each time it is drawn, and a loop ends with the picture it was in. */
+/** The loops of one picture. `show` is given anew each time it is drawn, and a loop ends with the picture it was in. `turned`: one has
+    another frame. */
 export class Loops {
   private turns: ((now: number) => number | null)[] = [];
 
@@ -28,11 +29,12 @@ export class Loops {
     return reducedMotion();
   }
 
-  show(running: { loop: Loop; frames: Frame[] }[]): void {
+  show(running: { loop: Loop; frames: Frame[] }[], turned: () => void = () => undefined): void {
     this.turns.forEach(leave);
     this.turns = running.map(({ loop, frames }) => (now) => {
       const clock = Date.now(), at = frameAt(loop, clock);
       frames.forEach((frame, n) => { frame.style.visibility = n === at ? "" : "hidden"; });
+      turned();
       return frames[0]?.isConnected ? now + loop.ms - clock % loop.ms : null;
     });
     this.turns.forEach((turn) => { turn(performance.now()); join(turn); });

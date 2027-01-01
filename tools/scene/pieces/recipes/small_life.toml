@@ -37,6 +37,16 @@ obwwwwbboo..oB
 ....oooo......""" }
 large = ["_half", "_half | flip | at 13 0"]
 swarm = ["rest | each 4,14 40,2 58,22", "open | each 20,0 0,30 30,18 52,38", "rest | each 22,36 72,8"]
+_small = { o = "hide0", b = "birch1", w = "birch3", e = "birch0", rows = """
+..o.o..
+..obo..
+.obwbo.
+obwbwbo
+obebebo
+.oo.oo.""" }
+_turned = "_small | turn"
+bark = ["_small | each 118,36 125,45 116,53 124,60 118,69 126,74", "_turned | each 121,47 128,56 117,66", "_small | each 2,58 6,72 224,98 229,112 167,22 168,33 93,18"]
+furred = ["_small | mul 0.72 0.72 0.75 | each 32,19 39,18 44,18 22,14 41,13 47,13 51,10 57,10 64,9 48,5 73,5 22,4 13,1 26,0 32,0 50,0", "_small | each 61,42 66,35 58,30 68,26 55,24 7,19 64,19 69,19 25,18 50,18 58,18 29,14 53,14 60,14 72,14 36,13 67,13 14,10 26,10 39,10 45,10 70,10 20,9 32,9 29,5 36,5 54,5 66,5 41,4 60,4 44,1 57,1 63,1 19,0 38,0 69,0"]
 
 [woodlice]
 _shell = { o = "chitin0", a = "chitin2", b = "chitin3", c = "chitin4", d = "chitin5", e = "chitin5", rows = """
@@ -56,7 +66,7 @@ yard = ["still | each 0,0 34,4 70,-2 14,18 52,20 88,16", "still | flip | each 4,
 shells = ["_shell | each 0,0 40,12", "_shell | upend | ramp stone | at 23 3", "_shell | upend | flip | ramp stone | at 12 14"]
 _bars = "1 | clear 32 30 16 2 | trim | ramp iron"
 pen = ["2 | trim | each 0,4 58,4", "_bars | at 11 0", "2 | trim | each -4,14 62,14", "_bars | sub 0 16 48 16 | at 11 16"]
-_pane_lit = { o = "bark", a = "brass1", b = "brass2", c = "wood3", d = "brass4", rows = """
+_pane_lit = { lit = "abcd", o = "bark", a = "brass1", b = "brass2", c = "wood3", d = "brass4", rows = """
 ooooooooooooo
 oabbccdccbbao
 oabccdddccbao
@@ -73,7 +83,7 @@ oaaaabbbaaaao
 ooooooooooooo""" }
 _wall = ["4 | row 5 16", "3 | at 16 0"]
 panes_lit = ["_wall | at 0 14", "4 | sub 0 0 16 16 | row 5 16 | at 0 0", "_pane_lit | each 20,1 34,1 48,1"]
-panes_dark = ["_wall | at 0 14", "4 | sub 0 0 16 16 | row 5 16 | at 0 0", "_pane_lit | ramp char | each 20,1 34,1 48,1"]
+panes_dark = ["_wall | at 0 14", "4 | sub 0 0 16 16 | row 5 16 | at 0 0", "_pane_lit | unlit | ramp char | each 20,1 34,1 48,1"]
 
 [sealed_book]
 shut = "1"

@@ -49,7 +49,7 @@ class Placed:
     layers: Mapping[str, tuple[Layer, ...]]
     """`figures.layers_of` them."""
     burns: Mapping[tuple[str, str], str]
-    """`figures.burns_of` them."""
+    """`Files.flames`: by a piece and its state."""
     side: str
     work: str | None
     cold: Collection[str]
@@ -131,7 +131,9 @@ class Placed:
             over_all = laid[0] is Layer.COVER or spot_of(record, self.facts, self.work) == "whole" and record.fields.get("small_view") is True
             if at is None or not over_all and not self.inside(*at) or dark and laid[0] in (Layer.LIGHT, Layer.GROUND_LIGHT):
                 continue
-            foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
+            spot, own = spot_of(record, self.facts, self.work), self.feet.get(ident)
+            # A follower has no place of its own, so its row's foot is a step from where following puts it.
+            foot = (at[0] + own[0], at[1] + own[1]) if own and spot == "follows" else own or self.grounds.get(spot or "", at)
             names = listed(record.fields["piece"]) or (record.fields["piece"],)
             for n, name in reversed([*enumerate(names)]):   # the first named lies on top
                 cases = self.states.get((ident, f"{self.side}.{n}" if n else self.side))
@@ -140,7 +142,7 @@ class Placed:
                     state = self.unlit.get((ident, state), state)
                 if cases is None or state is not None:
                     seen = PieceView(str(name), state, *foot, layer=laid[min(n, len(laid) - 1)])
-                    flames = None if state is None or dark else self.burns.get((ident, state))
+                    flames = None if state is None or dark or seen.layer is Layer.LIGHT else self.burns.get((str(name), state))
                     made = [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
                     out += [(ident in self.over, view) for view in made]
         ranked = sorted(out, key=lambda o: (order.index(o[1].layer), *((0, 0) if o[1].layer is Layer.GROUND else (o[1].y, o[1].x, o[0]))))

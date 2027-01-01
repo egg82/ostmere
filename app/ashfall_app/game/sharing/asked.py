@@ -6,6 +6,7 @@ from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy import orders
 from ...economy.cards import state_of
+from ...economy.hands.days import waits_of
 from ...economy.hands.people import crews_now, day_key
 from ...economy.placing.on_crew import in_town
 from ...economy.limits.asked import rule_fits, until_fits
@@ -70,14 +71,18 @@ def _uncounted(entry: Queued) -> Queued:
 
 
 def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
+    """What a saved rule of that day names already is never refused in a changed one, so that one that is over in two things can be mended in
+    one of them at a time (1163)."""
     who = day_key(town, action.who)
     was = town.economy.days.get(who)
-    new = added(action.rules, was.rules if was else ())
+    saved = was.rules if was else ()
+    new = added(action.rules, saved)
     if not here(town, action.who) or not all(isinstance(rule, TapRule) or has(town, rule.mix) for rule in new):
         return Refusal(Why.GONE)
-    if why := next((why for rule in new if isinstance(rule, TapRule) and (why := _unnamed(town, who, rule.card))), None):
+    named, known = {rule.card for rule in saved if isinstance(rule, TapRule)}, {when for rule in saved for when in waits_of(rule)}
+    if why := next((why for rule in new if isinstance(rule, TapRule) and rule.card not in named and (why := _unnamed(town, who, rule.card))), None):
         return Refusal(why)
-    if not all(rule_fits(town, rule) for rule in new):
+    if not all(rule_fits(town, rule, known) for rule in new):
         return Refusal(Why.BAD_SHAPE)
     return orders.RulesSet(who, action.rules)
 

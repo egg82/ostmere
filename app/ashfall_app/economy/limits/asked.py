@@ -1,4 +1,5 @@
 """Whether what a rule waits on, or what ends an entry of the queue, is something the game has."""
+from collections.abc import Set
 from math import inf
 
 from ...design.ids import StateId
@@ -23,8 +24,9 @@ def _takes(town: Town, store: StoreId, *marks: Mark) -> bool:
     return store in town.plan.catalogue.shown_stores - town.plan.catalogue.finds and (has_room(town, store) or not any(isinstance(m, ShareMark) for m in marks))
 
 
-def rule_fits(town: Town, rule: Rule) -> bool:
-    return all(_waits_fit(town, when) for when in waits_of(rule)) and (rule.and_when is None or _two_fit(rule, rule.and_when))
+def rule_fits(town: Town, rule: Rule, known: Set[RuleKind] = frozenset()) -> bool:
+    """`known`: what the day's rules wait on already, which fits whatever it is."""
+    return all(when in known or _waits_fit(town, when) for when in waits_of(rule)) and (rule.and_when is None or _two_fit(rule, rule.and_when))
 
 
 def _two_fit(rule: Rule, second: Waits) -> bool:

@@ -16,8 +16,8 @@ from pieces.people.beds import asleep, covered, lying, on_side, propped
 from pieces.people.body import FEET, SIDE, Figure, moved, only_rows, shadow, square
 from pieces.dress import FACINGS
 from pieces.ops import flip, light
-from pieces.recipe import State, States, stack, states
-from pieces.things import Thing, thing
+from pieces.recipe import MARK, State, States, is_marked, stack, states
+from pieces.things import Thing, burns, thing
 
 LINE = (22, 18, 20, 255)
 HANDS = {"one": ((6, 10), (-4, 10)), "both": ((0, 12), (-7, 12))}
@@ -130,12 +130,12 @@ def doing(who: Figure, how: str, what: str) -> States:
     """The body in one way of holding itself, with a thing in hand, for the facings it can be seen from. "walking" is the
     walk's twelve frames, the thing held instead of what is otherwise carried."""
     if how == "walking":
-        return {f"{what}_{f}_{i + 1}": held(who.frame(f, i), thing(what), f, 0 if i == 1 else 1)
+        return {f"{what}_{f}_{i + 1}": held(who.frame(f, i), thing(what, who.marked), f, 0 if i == 1 else 1)
                 for f in FACINGS for i in range(3)}
     seen = ("front", "left", "right", "back") if how in ("standing", "sitting") else ("left", "right")
-    held_thing, body = thing(what), {f: BODY[how](who, f) for f in seen}
+    held_thing, body = thing(what, who.marked), {f: BODY[how](who, f) for f in seen}
     if how == "sitting" and held_thing.seated:   # worked at on the knees, the head over it
-        held_thing, body = thing(held_thing.seated), {f: _bowed(who, i, f, 1) for f, i in body.items()}
+        held_thing, body = thing(held_thing.seated, who.marked), {f: _bowed(who, i, f, 1) for f, i in body.items()}
     return {f"{how}_{what}_{f}": held(body[f], held_thing, f, LOW[how], AHEAD[how] if f in ("left", "right") else 0, how == "sitting")
             for f in seen}
 
@@ -163,12 +163,21 @@ def worn(who: Figure, chain: str, wears: Mapping[str, Mapping[str, State]], own:
         for where, img in states(recipe, [], {}).items():
             before = on.get(f"_{where}")
             on[f"_{where}"] = stack([(before, 0, 0), (img, 0, 0)]) if before is not None else img
-    return Figure(sheet, on, foot_out)
+    return Figure(sheet, on, foot_out, who.marked)
 
 
-def poses(made: States, person: Person, wears: Mapping[str, Mapping[str, State]]) -> States:
+def marks(made: States, person: Person, wears: Mapping[str, Mapping[str, State]]) -> States:
+    """The marks of the poses with something in them that burns: every pose again, with the marks for what is worn and held."""
+    worn_marks = {name.removeprefix(MARK): img for name, img in made.items() if name.startswith(MARK)}
+    if not worn_marks and not any(burns(does.split()[1]) for does in person.get("does", [])):
+        return {}
+    return {f"{MARK}{name}": img for name, img in poses(made | worn_marks, person, wears, True).items()
+            if any(isinstance(p, tuple) and is_marked((p[0], p[1], p[2], p[3])) for _, p in img.getcolors(SIDE * SIDE) or ())}
+
+
+def poses(made: States, person: Person, wears: Mapping[str, Mapping[str, State]], marked: bool = False) -> States:
     """Every picture of one person, by name: "<pose>", "<how>_<thing>_<facing>", and "<wear>_<pose>" for what they wear."""
-    who, cover = Figure(made["_sheet"], made), person.get("cover", "linen")
+    who, cover = Figure(made["_sheet"], made, marked=marked), person.get("cover", "linen")
     own = {"coat": person.get("coat", "bear"), "scarf": person.get("scarf", "hide")}
     out = common(who, cover)
     for how, what in (d.split() for d in person.get("does", [])):

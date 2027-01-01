@@ -8,7 +8,7 @@ from functools import cached_property
 from ...design.cards import ByParty, Card
 from ...design.effects import CrewTarget, Do
 from ...design.ids import PLAYER, CrewId, PersonId
-from ...design.until_change.same import Same
+from ...design.until_change.same import Same, both
 from ...engine.core.ids import CardId
 from ..cardlife.hurts import off_work
 from ..cardlife.own_jobs import firsts, makers, rounds
@@ -21,6 +21,7 @@ from .mixes import Runs, Shares, idle_by_choice, keeps_to_mix, retired, runs, sh
 from .pace import abilities, cannot, fit, skill_pace
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..stages import finished, under_way
+from ..state import Day
 from ..stores import Town, acts
 
 type Alike = tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...], tuple[tuple[CardId, Fraction], ...]]
@@ -116,8 +117,12 @@ class Folk(Crews):
         return tuple(self.can(who, self.crew_of.get(who)) for who in people) or (None,)
 
     def runs_of(self, whose: PersonId | CrewId) -> tuple[Runs, ...]:
-        """What is on for each of those whose day it is."""
-        return tuple(runs(self.town, whose, able) for able in self.ables(whose))
+        """What is on for each of those whose day it is, once where it is the same for all."""
+        return tuple(runs(self.town, whose, able) for able in self.asked_of(whose, self.town.economy.days.get(whose, Day(None))))
+
+    def asked_of(self, whose: PersonId | CrewId, day: Day) -> tuple[frozenset[CardId] | None, ...]:
+        """`ables`, where `runs` reads it: for a rule on that day of anybody's but the player. Else each of them has the same on, and one stands for all."""
+        return self.ables(whose) if day.rules and whose != PLAYER else (None,)
 
     def now_of(self, whose: PersonId | CrewId) -> Runs:
         """What is on for that day: the first of its rules that has something any of them can do."""
@@ -209,11 +214,7 @@ class Folk(Crews):
         return now.mix is not None or now.card is not None
 
 
-def _one(was: object, now: object) -> bool:
-    return isinstance(was, tuple) and isinstance(now, tuple) and was[0] is now[0] and was[1] is now[1]
-
-
-_FOLK = Same[Folk](6, _one)
+_FOLK = Same[Folk](6, both)
 
 
 def folk_of(town: Town) -> Folk:

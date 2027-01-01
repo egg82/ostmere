@@ -12,7 +12,7 @@ from ..design.conditions import Atom, Condition, Fact, Op
 from ..design.effects import CrewTarget, Do, Effect, On, Per, StoreTarget, Target
 from ..design.facts import KeptFacts
 from ..design.ids import PLAYER, ConsumerId, EffectId, PersonId
-from ..design.until_change.same import Same
+from ..design.until_change.same import Same, Stands
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
@@ -34,7 +34,7 @@ from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
 from .stages import between
-from .state import CardState, Economy, Queued, Trip
+from .state import UNTOUCHED, Economy, Queued, Trip
 
 OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
@@ -76,7 +76,7 @@ class Town:
     cant_start: Callable[["Town", Queued], bool]
     takes: Callable[["Town", Card], Mapping[StoreId, Fraction]]
     goes_to: Callable[["Town", Mapping[tuple[CardId, StoreId], int], StoreId], CardId | None]
-    made_at: object = field(init=False, repr=False, compare=False)
+    made_at: Stands = field(init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "made_at", self.facts.stands)
@@ -96,7 +96,7 @@ class Town:
     def builds(self) -> tuple[Card, ...]:
         """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
         return tuple(c for c in self.plan.builds if c.id in self.at_hand
-                     and between(self.economy.cards.get(c.id, CardState()), c) and not shut(self, c))
+                     and between(self.economy.cards.get(c.id, UNTOUCHED), c) and not shut(self, c))
 
     @cached_property
     def stopped(self) -> frozenset[str]:

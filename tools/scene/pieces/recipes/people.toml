@@ -26,7 +26,7 @@ _load_back = "_axe | at 1 21"
 
 [anne]
 _sheet = "1 | dress green slate 14 34 | dress brown+red ginger 6 18 | soften 0.85"
-_lamp = "2 | size 6 7"
+_lamp = "2 | size 6 7 | lit yellow+light"
 _load_front = "_lamp | at 7 24"
 _load_left = "_lamp | at 12 24"
 _load_back = "_lamp | at 14 24"
@@ -105,7 +105,7 @@ _sheet = "1 | dress blue+pale rust 19 31 | soften 0.8"
 
 [bedesman]
 _sheet = "1 | dress brown+yellow iron 20 33 9 17 | soften 0.6"
-_lamp = "2 | size 7 9"
+_lamp = "2 | size 7 9 | lit brown+yellow+light"
 _load_front = "_lamp | at 17 25"
 _load_left = "_lamp | at 5 25"
 _under_back = "_lamp | at 2 25"

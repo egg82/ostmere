@@ -17,7 +17,7 @@ from ..economy.bill.lines import stopped
 from ..economy.cardlife.parties import busy_with
 from ..economy.loop import Over
 from ..economy.saying.numbers import TownNumbers
-from ..economy.state import CardState, Economy
+from ..economy.state import UNTOUCHED, Economy
 from ..economy.steps import Change, Dawn, Step
 from ..economy.stores import Town
 from ..engine.core.ids import CardId, StoreId
@@ -107,7 +107,7 @@ class FromEconomy(NothingKnown):
         if name[0] is Fact.UNPAID:
             return name[1] in self.economy.unpaid
         fact, card = name[0], CardId(name[1])
-        state, stages = self.economy.cards.get(card, CardState()), self.catalogue.cards[card].stages if card in self.catalogue.cards else None
+        state, stages = self.economy.cards.get(card, UNTOUCHED), self.catalogue.cards[card].stages if card in self.catalogue.cards else None
         if card in self._stopped:
             state = replace(state, stage=0)
         done = stages is not None and state.stage >= stages
@@ -153,10 +153,11 @@ class Seam:
 
 
 class Rest:
-    """The calendar's words, and the economy for everything else. `counts` is what `known` measured."""
+    """The calendar's words, and the economy for everything else. `counts` is what `known` measured, by the facts `bare`."""
 
-    def __init__(self, calendar: Calendar, known: Known, counts: Mapping[StateId, Value] | None = None) -> None:
+    def __init__(self, calendar: Calendar, known: Known, counts: Mapping[StateId, Value] | None = None, bare: KeptFacts | None = None) -> None:
         self._known = known
+        self.uncounted = None if bare is None or counts is None else (bare, counts)
         self._words: dict[Name, Value] = {(Fact.STATE, str(s)): v for s, v in (counts or {}).items()}
         self._words |= {AWAY: calendar.away, JUST_BACK: calendar.just_back}
 

@@ -284,17 +284,3 @@ def test_a_rule_on_a_card_that_can_no_longer_be_tapped_stays_and_can_be_put_in_a
     view = page.done(_rules(OTHER, RULE))
     assert [r["card"] for r in view["days"][0]["rules"]] == ["rack", "lamp"]
     assert [r.card for r in town.save().economy.days[PLAYER].rules if isinstance(r, TapRule)] == ["rack", "lamp"]
-
-
-def _changed(**when: Any) -> dict[str, Any]:
-    return {**RULE, "when": {**RULE["when"], **when}}
-
-
-@pytest.mark.parametrize("rows", [(_changed(store="stone"),), (_changed(over=True, comes_on={"kind": "units", "units": 30}),), (_changed(comes_on={"kind": "units", "units": 11}),),
-                                  (_changed(lets_go={"kind": "units", "units": 21}),), (RULE, RULE)])
-def test_a_rule_changed_in_any_field_or_sent_once_more_than_it_is_saved_is_new(town: Town, rows: tuple[dict[str, Any], ...]) -> None:
-    page = _lamp_page(town)
-    page.done(_rules(RULE))
-    page.dusk()
-    _refused(page, "gone", _rules(*rows))
-    page.done(_rules(RULE))

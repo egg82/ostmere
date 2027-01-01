@@ -1,15 +1,19 @@
 """Whom the player has met (SC52): nobody else is named to them anywhere."""
-from collections.abc import Iterator, Set
+from collections.abc import Iterator, Mapping, Set
 from dataclasses import replace
 from math import inf
 
 from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, PersonId
+from ...design.until_change.same import Same
 from ...engine.core.ids import LineKey
 from ...story.state import Said, Story
 from ..drawn import Picture
 from ..page import Page
 from .telling import next_scene, waits
+
+_SAID_BY = Same[Mapping[LineKey, PersonId]](keeps=2)
+"""By a catalogue: who says each line that has words."""
 
 
 def met(story: Story, page: Page, was: Story, catalogue: Catalogue, town: Picture | None, on_screen: bool = True) -> frozenset[PersonId]:
@@ -62,4 +66,5 @@ def _playing(story: Story, page: Page) -> Iterator[Said]:
 
 def _speakers(catalogue: Catalogue, heard: Set[LineKey]) -> set[PersonId]:
     """A line with no words was never heard, though the story counts it as said (ruling 427)."""
-    return {PersonId(x.who) for lines in catalogue.lines.values() for x in lines if x.id in heard and x.text and x.who in catalogue.people}
+    by = _SAID_BY.of(catalogue, lambda: {x.id: PersonId(x.who) for lines in catalogue.lines.values() for x in lines if x.text and x.who in catalogue.people})
+    return {by[line] for line in heard if line in by}

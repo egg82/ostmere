@@ -26,7 +26,7 @@ _roof_cold = ["_roof", "rect 40 16 wooddark | at 55 9", "_pane | ramp ice | mul 
 _open = ["rect 150 40 ink", "rect 150 12 earth1 | at 0 28", "rect 5 40 wood | each 0,0 48,0 97,0 145,0", "rect 1 40 wooddark | each 4,0 52,0 101,0 149,0"]
 _wheel = ["oval 13 13 stone0", "oval 11 11 stone2 | at 1 1", "oval 7 7 stone1 | at 3 3", "rect 3 3 wooddark | at 5 5", "rect 2 9 wood | each -1,6 12,6", "rect 16 1 wooddark | at -1 14"]
 _wheels = "_wheel | row 3 48 | at 29 20"
-_sparks = "rect 1 1 flame | each 0,2 2,0 3,3 5,1 1,5 4,-2"
+_sparks = "rect 1 1 flame | lit | each 0,2 2,0 3,3 5,1 1,5 4,-2"
 _seat = "7"
 _sit = ["_c1 | sub 0 0 26 24", "_c1 | sub 0 30 26 4 | at 0 24"]
 _sit_2 = ["_c2 | sub 0 0 26 24", "_c2 | sub 0 30 26 4 | at 0 24"]
@@ -67,11 +67,11 @@ deep_sit = ["oval 140 90 ember1 | fade 0.25 | at -11 -4", "_line", "_line | at 0
 [shut_road_lamps]
 unlit = ["1", "1 | sub 5 7 4 4 | ramp blackiron | at 5 7"]
 shuttered = ["unlit", "rect 3 5 iron1 | each 4,6 7,6", "rect 1 5 iron0 | each 3,6 7,6 10,6"]
-shut_in = ["shuttered", "rect 1 1 white | at 7 8"]
+shut_in = ["shuttered", "rect 1 1 white | lit | at 7 8"]
 
 [low_lamp_house]
 _night = "stone_house.small_lit | mul 0.42 0.48 0.66"
-night = ["_night", "rect 10 10 ember0 | at 9 67", "rect 4 4 flame | each 9,73 14,73", "rect 2 2 glow | at 11 75", "rect 1 10 ink | at 13 67", "rect 10 1 ink | at 9 71"]
+night = ["_night", "rect 10 10 ember0 | lit | at 9 67", "rect 4 4 flame | lit | each 9,73 14,73", "rect 2 2 glow | lit | at 11 75", "rect 1 10 ink | at 13 67", "rect 10 1 ink | at 9 71"]
 
 [far_unpaid]
 _night = "1 | mul 0.42 0.44 0.52"

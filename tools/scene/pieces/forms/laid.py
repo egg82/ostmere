@@ -85,5 +85,11 @@ def pole_bridge(_: Sequence[Image.Image]) -> States:
     return {"_way": way, "_pale_way": _starlit(way)}
 
 
+def stone_rooms(_: Sequence[Image.Image]) -> States:
+    """The stone of the walls of the ground `hill_house`, and the floor of the room under it."""
+    return {"_face": _ground((124, 48), [{"of": "masonry", "box": [0, -24, 124, 44], "built": True}]),
+            "_flags": _ground((124, 84), [{"of": "hearthstone", "box": [0, 0, 124, 84], "built": True}])}
+
+
 def melt() -> States:
     return {"green": _melt()}

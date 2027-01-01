@@ -5,7 +5,7 @@ from fractions import Fraction
 from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ..stages import goes_again, under_way
-from ..state import CardState, Economy
+from ..state import UNTOUCHED, CardState, Economy
 
 DAY = 86_400
 LAPSE = 7 * DAY
@@ -20,7 +20,7 @@ def stamped(economy: Economy) -> Economy:
 
 def not_yet(economy: Economy, catalogue: Catalogue, card: Card) -> bool:
     """It goes by itself, and its days aren't over, or it has been too long since a visit."""
-    state = economy.cards.get(card.id, CardState())
+    state = economy.cards.get(card.id, UNTOUCHED)
     if not goes_again(state, card):
         return False
     visit = economy.tallies.get(SEEN_AT)
@@ -34,12 +34,12 @@ def called_off(state: CardState, card: Card) -> bool:
 
 def puts_by(economy: Economy, catalogue: Catalogue, card: Card) -> bool:
     """Its pile may fill now: neither between two goes, nor lapsed, nor stopped."""
-    return not not_yet(economy, catalogue, card) and not called_off(economy.cards.get(card.id, CardState()), card)
+    return not not_yet(economy, catalogue, card) and not called_off(economy.cards.get(card.id, UNTOUCHED), card)
 
 
 def goes_at(economy: Economy, catalogue: Catalogue, card: Card) -> int | None:
     """When it next goes by itself (EN89). None for one that doesn't, is out, has had its days or is stopped."""
-    state = economy.cards.get(card.id, CardState())
+    state = economy.cards.get(card.id, UNTOUCHED)
     if not goes_again(state, card) or state.trip or called_off(state, card):
         return None
     return due if (due := _due(catalogue, card, state)) > economy.time else None

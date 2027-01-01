@@ -11,7 +11,8 @@ from ...engine.core.ids import CardId, MixId
 from ..shares import NONE, WHOLE
 from ..state import CardShare, Day, Economy, Mix, MixShare, Part, TapRule
 from ..stores import Town
-from .mixes import parts_in, retired
+from .days import parts_in
+from .mixes import retired
 
 ALL = 10_000
 CREW_STARTS = {CrewId("n1"): CardId("n1_forage")}

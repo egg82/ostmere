@@ -5,6 +5,12 @@
 
 `{ today = "..." }` is what today's scene code draws (today.py).
 
+What burns or gives light itself is marked where it is cut, by kind (ops.of) and, if need be, in a box: `| lit yellow+red`,
+`| lit any 2 0 4 6`. The mark goes wherever the layer is used from then on, in other pieces and in people's hands too, until
+`| unlit`. A drawing says `lit = "ab"`, its letters, and a picture of today's scene `lit = "yellow"`, its kinds, or
+`flames = "state"`, the state that has only what burns in it. The night doesn't dim what is marked: build.py writes it once more
+by itself, as <state>_flames.
+
 A drawing's rows are parted by spaces or line ends: a letter is a pixel of the ink the table gives it, a dot is clear.
 
 Positions count from the state's own corner, clear edges and all (a layer
@@ -23,7 +29,7 @@ from PIL import Image, ImageDraw
 from draw import kit
 from pieces import today
 from pieces.dress import OPS
-from pieces.ops import corner
+from pieces.ops import CLEAR, Px, corner, of, remap
 from pieces.palette import INKS, RAMPS
 
 States = dict[str, Image.Image]
@@ -32,6 +38,13 @@ Placed = tuple[Image.Image, int, int]
 NAMES = {"ink": INKS, "ramp": RAMPS}
 """What an operation's word may be, by the name of its parameter."""
 SHAPES = ("rect", "oval", "ring", "line")
+MARK = "_burns_"
+"""Before a state's name: the step that is its picture with what burns in BURNS and all else black."""
+BURNS: Px = (255, 0, 255, 255)
+BLACK: Px = (0, 0, 0, 255)
+SOLID = 192
+IN_PLACE = frozenset({"swap", "ramp", "drop", "mul", "fade", "speck", "dust", "rim", "dots", "dress", "cloth", "ink", "soften", "weathered"})
+"""The operations that move no pixel, so a mark takes only the shape they leave."""
 
 
 def shape(words: list[str]) -> Placed:
@@ -76,8 +89,50 @@ def words_for(op: Callable[..., Image.Image], words: Sequence[str]) -> list[int 
     return [int(w) if t is int else float(w) if t is float else w for w, t in zip(words, types, strict=False)]
 
 
-def layer(text: str, find: Callable[[str], Image.Image]) -> Placed:
+def lit(img: Image.Image, mark: Image.Image | None, kinds: str = "any", *box: str) -> Image.Image:
+    """`mark` with the pixels of these kinds in it too. None: nothing was marked yet. A haze round a light isn't what burns."""
+    x0, y0, w, h = map(int, box or (0, 0, *img.size))
+    before, hits = mark.load() if mark else None, 0
+
+    def change(x: int, y: int, p: Px) -> Px:
+        nonlocal hits
+        hit = x0 <= x < x0 + w and y0 <= y < y0 + h and p[3] >= SOLID and of(kinds, p)
+        hits += hit
+        return (*(BURNS if hit else kit.rgba(before, x, y) if before else BLACK)[:3], p[3])
+    out = remap(img, change)
+    if not hits:
+        raise ValueError(f"no {kinds} pixels to mark as lit")
+    return out
+
+
+def flames(img: Image.Image, mark: Image.Image) -> Image.Image:
+    """Only what burns in a picture, on a canvas of its size."""
+    marked = mark.load()
+    assert marked is not None
+    return remap(img, lambda x, y, p: p if is_marked(kit.rgba(marked, x, y)) else CLEAR)
+
+
+def is_marked(p: Px) -> bool:
+    return p[3] > 0 and min(p[0], p[2]) - p[1] > 127
+
+
+def burns_in(text: str, mark: Callable[[str], Image.Image | None]) -> bool:
+    """Whether a layer has anything marked in it, by what it says and not by its pixels."""
     first, *steps = (s.split() for s in text.split("|"))
+    on = first[0] not in (*SHAPES, "made") and mark(" ".join(first)) is not None
+    for name, *_ in steps:
+        on = name == "lit" or on and name != "unlit"
+    return on
+
+
+def layer(text: str, find: Callable[[str], Image.Image]) -> Placed:
+    return marked_layer(text, find, lambda name: None)[0]
+
+
+def marked_layer(text: str, find: Callable[[str], Image.Image], mark_of: Callable[[str], Image.Image | None]) -> tuple[Placed, Placed]:
+    """A layer and its mark, which is black where nothing burns."""
+    first, *steps = (s.split() for s in text.split("|"))
+    mark = None if first[0] in (*SHAPES, "made") else mark_of(" ".join(first))
     if first[0] in SHAPES:
         img, x, y = shape(first)
     else:
@@ -85,11 +140,18 @@ def layer(text: str, find: Callable[[str], Image.Image]) -> Placed:
     for name, *words in steps:
         if name == "at":
             x, y = x + int(words[0]), y + int(words[1])
+        elif name == "lit":
+            mark = lit(img, mark, *words)
+        elif name == "unlit":
+            mark = None
         else:
             if name == "each":
                 x, y = x + corner(words)[0], y + corner(words)[1]
-            img = OPS[name](img, *words_for(OPS[name], words))
-    return img, x, y
+            args = words_for(OPS[name], words)
+            img, mark = OPS[name](img, *args), mark and (mark.copy() if name in IN_PLACE else OPS[name](mark, *args))
+            if mark:
+                mark.putalpha(img.getchannel("A"))
+    return (img, x, y), (mark or remap(img, lambda x, y, p: (0, 0, 0, p[3])), x, y)
 
 
 def stack(layers: Sequence[Placed]) -> Image.Image:
@@ -111,9 +173,29 @@ def states(recipe: Mapping[str, State], parts: Sequence[Image.Image], others: Ma
             return parts[int(name) - 1]
         piece, _, state = name.rpartition(".")
         return others[piece][state] if piece else done[name]
-    for name, layers in recipe.items():
-        if isinstance(layers, Mapping):
-            done[name] = today.scene(layers["today"]) if "today" in layers else drawing(layers)
+
+    def mark_of(name: str) -> Image.Image | None:
+        piece, _, state = name.rpartition(".")
+        return None if name.isdigit() else (others[piece] if piece else done).get(MARK + state)
+    for name, said in recipe.items():
+        texts = [said] if isinstance(said, str) else said
+        if isinstance(texts, Mapping):
+            done[name] = today.scene(texts["today"]) if "today" in texts else drawing(texts)
+            burns = "lit" in texts
         else:
-            done[name] = stack([layer(t, find) for t in ([layers] if isinstance(layers, str) else layers)])
+            done[name] = stack([layer(t, find) for t in texts])
+            burns = any(burns_in(t, mark_of) for t in texts)
+        if burns:
+            done[MARK + name] = mark(texts, done[name], find, mark_of)
     return done
+
+
+def mark(said: Sequence[str] | Mapping[str, str], img: Image.Image, find: Callable[[str], Image.Image],
+         mark_of: Callable[[str], Image.Image | None]) -> Image.Image:
+    """The mark of a state that is drawn already."""
+    if not isinstance(said, Mapping):
+        return stack([marked_layer(t, find, mark_of)[1] for t in said])
+    if "today" in said:
+        return lit(img, None, said["lit"])
+    letters = said["rows"].split()
+    return remap(img, lambda x, y, p: BURNS if letters[y][x] in said["lit"] else BLACK)

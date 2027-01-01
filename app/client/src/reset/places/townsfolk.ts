@@ -11,11 +11,11 @@ import { dayButton, fill, fillDay, TownsTile, type Day, type Person } from "./to
 import { opens } from "../sound/press";
 
 /** The groups of those in no crew, and of those on a mix of their own. No crew has either id. */
-const NONE = "", OWN = "own_mix";
+const NONE = "", OWN = "own_mix", AWAY = "no_work";
 
-/** Over the groups, in this order. */
-type Kind = "none" | "town" | "crew" | "own";
-const ORDER: readonly Kind[] = ["none", "town", "crew", "own"];
+/** The groups of the list, in this order. "away" is whoever has no work for now and is in no group. */
+type Kind = "none" | "town" | "crew" | "own" | "away";
+const ORDER: readonly Kind[] = ["none", "town", "crew", "own", "away"];
 interface Group { readonly key: string; readonly kind: Kind; readonly name: string | null; readonly people: Person[] }
 
 /** The days of others that the player sets: each is a person's page, a crew's or a town mix's. */
@@ -27,7 +27,8 @@ const rowOf = (day: Day): string => day.person ?? day.owner;
  *  there are only crews. A crew of one is nobody's head (SC72). */
 function groupOf(view: View, p: Person): { key: string; kind: Kind; name: string | null } {
   const at = partOpen(view, "mix") ? p.in_group : null;
-  const own = { key: OWN, kind: "own" as const, name: null }, none = { key: NONE, kind: "none" as const, name: null };
+  const own = { key: OWN, kind: "own" as const, name: null };
+  const none = p.no_work ? { key: AWAY, kind: "away" as const, name: null } : { key: NONE, kind: "none" as const, name: null };
   if (at?.kind === "own_mix") return own;
   if (at?.kind === "town_mix") return { key: at.owner, kind: "town", name: at.name };
   const crew = at?.owner ?? p.in_crew?.id;
@@ -171,7 +172,7 @@ export class Townsfolk {
     this.nobody.hidden = groups.length > 0;
   }
 
-  /** Each town mix and crew of several keeps its head with nobody in it. In a group the idle come first, then the pinned, and those with no work for now last. */
+  /** Each town mix and crew of several keeps its head with nobody in it. In a group the idle come first, then the pinned, and those with no work for now last, pinned or not. */
   private groups(view: View, shown: readonly Person[], days: ReadonlyMap<string, Day>, typed: string, pins: ReadonlySet<string>): Group[] {
     const groups = new Map<string, Group>();
     const group = (of: Omit<Group, "people">): Group => {
@@ -185,7 +186,7 @@ export class Townsfolk {
       const of = groupOf(view, p), day = days.get(of.key);
       group(day && of.kind !== "own" ? headOf(day) : of).people.push(p);
     }
-    const rank = (p: Person): number => (p.stands_idle ? 0 : pins.has(p.person) ? 1 : p.no_work ? 3 : 2);
+    const rank = (p: Person): number => (p.stands_idle ? 0 : p.no_work ? 3 : pins.has(p.person) ? 1 : 2);
     for (const g of groups.values()) g.people.sort((a, b) => rank(a) - rank(b));
     return Array.from(groups.values()).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
   }

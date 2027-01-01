@@ -1,8 +1,9 @@
-"""Lines of paw prints in the ash."""
+"""Lines in the ash: paw prints, and what was dragged or scraped along it."""
 from __future__ import annotations
 
 import math
 import random
+from collections.abc import Sequence
 
 from PIL import Image, ImageDraw
 
@@ -10,8 +11,9 @@ from day_four.dayfour_world import KILL, KILL_PRINTS, RING_AT, RING_R, downed_do
 from day_one.dayone_world import PRINTS, behind
 from draw import kit
 from draw.place import canvas
+from pieces.forms.drawn import painted
 from pieces.ops import fade, turn, upend
-from pieces.palette import INKS
+from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import drawing
 
 type Path = list[tuple[float, float]]
@@ -41,6 +43,22 @@ def trail(path: Path, seed: int) -> Image.Image:
             side, at = -side, at + STRIDE * rng.uniform(0.8, 1.15)
         at -= length
     return out
+
+
+def scraped(w: int, h: int, line: Sequence[tuple[int, int]], wide: float, seed: int, going: bool = False) -> Image.Image:
+    """A groove in the ash along a line: bare ground down its middle, and what was pushed out of it lying pale along its lower
+    side, in heaps. `going` is fainter the further right it gets."""
+    rng = random.Random(seed)
+    run = [(x0 + (x1 - x0) * k / 40, y0 + (y1 - y0) * k / 40) for (x0, y0), (x1, y1) in zip(line, line[1:]) for k in range(40)]
+    heaps = [rng.uniform(0.2, 1) for _ in range(w // 4 + 1)]
+
+    def dot(x: int, y: int) -> tuple[Rgb, int] | None:
+        near = min(run, key=lambda p: math.hypot(x - p[0], (y - p[1]) * 1.3))
+        d, k = math.hypot(x - near[0], (y - near[1]) * 1.3) + rng.uniform(-0.4, 0.4), 1 - 0.85 * x / w if going else 1
+        if d <= wide:
+            return RAMPS["mud"][2 if rng.random() < 0.7 else 3], round(190 * k)
+        return (RAMPS["ash"][2 if rng.random() < 0.6 else 1], round(170 * k)) if y > near[1] and d < wide + 2.4 * heaps[x // 4] else None
+    return painted(w, h, dot)
 
 
 def first() -> Image.Image:

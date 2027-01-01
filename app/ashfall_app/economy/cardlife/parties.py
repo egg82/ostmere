@@ -16,6 +16,7 @@ from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ..cards import base, leaves_out, set_now, state_of
 from ..settling.by_facts import lives_at, people_in
+from ..settling.once import once
 from ..skills.tops import paced
 from ..stages import TOWN, goes_again, only_read, price
 from ..state import Economy, Trip
@@ -128,6 +129,7 @@ def comes_in(town: Town, card: Card, person: PersonId) -> bool:
     return card.place == TOWN and isinstance(card.doer, ByParty) and {*card.doer.come, *card.doer.if_empty} == {person} and lives_at(town.facts, person) == "post"
 
 
+@once
 def party_now(town: Town, card: Card) -> Party:
     """Those the player picked, whole or not at all, but for the dead and whoever has gone, whose places stand empty (answer 393). With nobody picked, as many of the card's own as there are places for, once
     nobody has to be sent, or whoever the player's rule picks (EN44)."""

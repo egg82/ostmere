@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from tests.scene.pieces.blank import SCENE, build, drawings
+from tests.scene.pieces.blank import SCENE, build, drawings, states
 from charts import build as charts   # tools/scene, on the path from blank.py
 from pieces import files   # tools/scene, on the path from blank.py
 
@@ -18,11 +18,18 @@ def made() -> dict[str, set[str]]:
         return drawings(patch, [r["id"] for r in build.rows()])
 
 
-def test_the_table_is_what_the_builds_drawings_give(made: dict[str, set[str]]):
+@pytest.fixture(scope="module")
+def burning() -> dict[str, dict[str, str]]:
+    book = build.recipes()
+    with pytest.MonkeyPatch.context() as patch:
+        return {piece: build.burning(book.get(piece, {}), names) for piece, names in states(patch, [r["id"] for r in build.rows()]).items()}
+
+
+def test_the_table_is_what_the_builds_drawings_give(made: dict[str, set[str]], burning: dict[str, dict[str, str]]):
     people = {r["id"] for r in build.rows() if r["kind"] == "person"}
     table = [json.loads(line) for line in (SCENE / "pieces/files.jsonl").read_text().splitlines()]
     assert len(made) > 250 and len(people) > 60
-    assert table == files.rows(made, people, build.todays()["uses"]) + charts.rows()
+    assert table == files.rows(made, people, build.todays()["uses"], burning) + charts.rows()
 
 
 def test_every_state_the_other_tables_name_is_a_file(made: dict[str, set[str]]):
