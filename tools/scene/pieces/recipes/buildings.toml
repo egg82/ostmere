@@ -27,6 +27,9 @@ _low_top = ["1 | sub 2 14 22 16 | at 0 55", "1 | sub 8 14 34 16 | row 2 34 | at 
 _low_eave = ["1 | sub 2 54 22 25 | at 0 71", "1 | sub 8 54 34 25 | row 2 34 | at 22 71", "1 | sub 24 54 22 25 | at 89 71"]
 _low_roof = ["_low_top", "_low_eave"]
 low_whole = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.74 0.62"]
+# The Clear's frost along the top edges of a new roof, and on the roof alone.
+camp_frost = ["_house", "_cut_thatch | dust frost 2"]
+low_frost = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.74 0.62 | dust frost 2"]
 under_earth = "clay_heap.heap"
 loft_timber = ["pole_bridge.planks", "roof_props.prop | turn | ramp wetwood | each 2,-7 6,-3"]
 hall_posts = ["_cut_posts", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
@@ -161,6 +164,7 @@ _wide = ["_left | sub 0 0 24 29", "_door | at 24 0", "_right | sub 7 0 24 29 | a
 larger = ["_wide | at 7 27", "_straw | size 80 36"]
 _step = ["rect 24 5 stone0", "rect 22 3 stone2 | at 1 1", "rect 22 1 stone3 | at 1 1"]
 fresh = ["_wide | at 7 27", "_straw | size 80 36 | mul 1.12 1.1 0.95"]
+fresh_frost = ["_wide | at 7 27", "_straw | size 80 36 | mul 1.12 1.1 0.95 | dust frost 2"]
 lane = ["_wide | sub 3 0 60 29 | at 5 25", "_straw | size 70 33"]
 _long_wall = ["_left", "_right | sub 0 0 16 27 | row 2 16 | at 31 0", "_door | at 63 0", "_right | sub 0 0 16 27 | row 4 16 | at 81 0", "_right | at 145 0"]
 _long_roof = ["_straw | sub 0 0 45 47", "_straw | sub 36 0 20 47 | row 5 20 | at 45 0", "_straw | sub 47 0 45 47 | at 143 0"]
