@@ -45,23 +45,26 @@ def job_over(town: Town, card: Card) -> bool:
 
 
 def goes_on_with(town: Town, rule: TapRule) -> CardId | None:
-    """The job it names from here on. Where another has that one's place by what the player did, that is the other, but only if it does what
-    the rule is there for: it fills a store that the rule waits on, or ends such a need (1183). None: it doesn't, and the rule is over."""
+    """The job it names from here on. Where another has that one's place by what the player did, that is the other, but only if it does for
+    the rule what the old one did (1183). None: it doesn't, and the rule is over."""
     from ..hands.mixes import stops, took_place  # deferred: mixes -> here
     if not stops(town, rule.card):
         return rule.card
-    new = town.plan.catalogue.cards[took_place(town, rule.card)[-1]]
-    return new.id if any(_serves(town, when, new) for when in waits_of(rule)) else None
+    old, new = (town.plan.catalogue.cards[card] for card in (rule.card, took_place(town, rule.card)[-1]))
+    return new.id if any(_serves(town, when, old, new) for when in waits_of(rule)) else None
 
 
-def _serves(town: Town, when: RuleKind, card: Card) -> bool:
+def _serves(town: Town, when: RuleKind, old: Card, new: Card) -> bool:
+    """A low store the new job fills, a high one it uses up, a need it ends. On anything else it gives something the old one gave."""
     match when:
+        case OnStore(over=False):
+            return gives(new, when.store, town.facts.holds)
         case OnStore():
-            return gives(card, when.store, town.facts.holds)
+            return new.standing is not None and any(store == when.store for store, _ in new.standing.takes)
         case NeedIs():
-            return any(state == when.state and cures(town, need, card) for state, need in opened(town))
+            return any(state == when.state and cures(town, need, new) for state, need in opened(town))
         case _:
-            return False
+            return any(gives(old, s, town.facts.holds) and gives(new, s, town.facts.holds) for s in town.plan.catalogue.named_stores)
 
 
 def _need_gone(town: Town, when: NeedIs) -> bool:

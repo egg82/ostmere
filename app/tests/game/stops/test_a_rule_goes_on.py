@@ -1,12 +1,13 @@
-"""SC43: a saved rule on a job whose place another took names that one from then on, if it does what the rule is there for. It is written
-into the save, so a wrong move can't be taken back."""
+"""SC43: a saved rule on a job whose place another took names that one from then on, if it does for the rule what the old one did. It is
+written into the save, so a wrong move can't be taken back."""
 from dataclasses import replace
+from fractions import Fraction
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER, PersonId, StateId
 from ashfall_app.economy.needs.rules_over import Gone, over_by
-from ashfall_app.economy.state import Day, NeedIs, SeasonIs, TapRule
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.economy.state import Day, NeedIs, OnStore, SeasonIs, TapRule
+from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.game.joint import settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
@@ -25,21 +26,38 @@ def ruled(save: Save, made: Catalogue, *rules: TapRule) -> list[tuple[str, Gone 
     got = now.economy.days[PLAYER]
     assert now.economy.days[other] == got and decode(encode(now)) == now
     assert replace(got, rules=tuple(replace(rule, card=was.card) for rule, was in zip(got.rules, rules, strict=True) if isinstance(rule, TapRule))) == day
-    return [(rule.card, over_by(town_of(now, made), rule)) for rule in got.rules if isinstance(rule, TapRule)]
+    town = town_of(now, made)
+    return [(rule.card, over_by(town, rule)) for rule in got.rules if isinstance(rule, TapRule)]
 
 
-def test_a_rule_goes_on_with_the_new_job_only_if_that_does_what_it_is_there_for(after: Save, made: Catalogue) -> None:
+def high(store: str) -> OnStore:
+    return replace(at_most(store, 9, 5), over=True)
+
+
+def giving(made: Catalogue, card: str, store: str) -> Catalogue:
+    """The sheets, but that the card gives that store alone. No job that took another's place gives nothing that the old one did."""
+    was = made.cards[CardId(card)]
+    assert was.standing is not None
+    return replace(made, cards={**made.cards, was.id: replace(was, standing=replace(was.standing, makes=((StoreId(store), Fraction(1)),)))})
+
+
+def test_a_rule_goes_on_with_the_new_job_only_if_that_does_for_it_what_the_old_one_did(after: Save, made: Catalogue) -> None:
     for old, by in JOBS.items():
         if (work := made.cards[CardId(old)].standing) is None:
             continue
         fills = at_most(work.makes[0][0], 5, 9)
-        rules = TapRule(fills, CardId(old)), TapRule(SEASON, CardId(old)), TapRule(SEASON, CardId(old), fills)
+        rules = TapRule(fills, CardId(old)), TapRule(SEASON, CardId(old)), TapRule(COLD, CardId(old), fills)
         was = before(after, old)
         assert ruled(was, made, *rules) == [(old, None)] * 3, old
-        assert ruled(gone(was, old), made, *rules) == [(by.new, None), (old, Gone.JOB), (by.new, None)], old
+        assert ruled(gone(was, old), made, *rules) == [(by.new, None)] * 3, old
     pot, roast = CardId("cook_pot"), CardId("cook_roots")
     cooks = gone(stood(after, ("clay_hearth", "hang_pot")), pot)
     assert ruled(cooks, made, TapRule(HUNGRY, roast), TapRule(COLD, pot)) == [("pot_stew", None), (pot, Gone.JOB)], "through two, and a need it doesn't end"
+    on_stores = TapRule(high("roots"), pot), TapRule(high("meals"), pot), TapRule(at_most("roots", 5, 9), pot)
+    assert ruled(cooks, made, *on_stores) == [("pot_stew", None), (pot, Gone.JOB), (pot, Gone.JOB)], "a high store it uses, one it only fills, a low one it only uses"
+    dress = CardId("dress_stone")
+    walls = gone(before(after, dress), dress)
+    assert ruled(walls, giving(made, "cut_walls", "timber"), TapRule(SEASON, dress), TapRule(high("stones"), dress)) == [(dress, Gone.JOB)] * 2, "nothing that the old one gave, and a high store it no longer uses"
     dug = stood(after, seen=("K1",))
     dug = replace(dug, economy=replace(dug.economy, stores={**dug.economy.stores, **{s: replace(a, start_value=0) for s, a in dug.economy.stores.items() if s == "heap"}}))
     assert ruled(dug, made, TapRule(at_most("stones", 5, 9), STONES)) == [(STONES, Gone.JOB)], "the heap ran out, and no choice gave its place away"
