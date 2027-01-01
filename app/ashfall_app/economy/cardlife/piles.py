@@ -3,11 +3,13 @@ from collections.abc import Mapping
 
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..settling.once import once
 from ..state import CardState
 from ..stores import Town
 from .comes_round import puts_by
 
 
+@once
 def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
     """What each open build's pile still wants of its next stage, in engine units."""
     out: dict[tuple[CardId, StoreId], int] = {}

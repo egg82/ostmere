@@ -9,6 +9,7 @@ from ...engine.core.ids import CardId, StoreId
 from ..hands.days import only
 from ..hands.mixes import shares_now
 from ..limits.floors import spare
+from ..settling.once import once
 from ..stages import goes_on
 from ..state import CardState, Day, Economy, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, put
@@ -29,22 +30,24 @@ def _alone(town: Town) -> Mapping[StoreId, tuple[CardId, ...]]:
 
 
 def on_the_way(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
-    """Those tapped, or with a share in a mix that is on, or that comes on again after the one round of a line that has the hands. The
-    lines and loads of rules and of Next are left out: whether one can begin asks for its room, and that asks here. Asked of all the cards at once:
-    everybody's shares are worked out for it."""
+    """Those tapped, or `_shared`."""
+    tapped = frozenset(card for card in cards if town.economy.cards.get(card, CardState()).tapped)
+    return tapped if len(tapped) == len(set(cards)) else tapped | _shared(town).intersection(cards)
+
+
+@once
+def _shared(town: Town) -> frozenset[CardId]:
+    """Those with a share in a mix that is on, or that comes on again after the one round of a line that has the hands. The
+    lines and loads of rules and of Next are left out: whether one can begin asks for its room, and that asks here."""
     from ..hands.people import folk_of  # deferred: people -> cards -> ... -> here
     economy = town.economy
-    tapped = frozenset(card for card in cards if economy.cards.get(card, CardState()).tapped)
-    if len(tapped) == len(set(cards)):
-        return tapped
     queue = tuple(entry for entry in economy.orders.queue
                   if not (isinstance(entry, QueuedRun | QueuedTap) and town.plan.catalogue.cards[entry.card].standing))
     days = {who: _without_lines(town, each) for who, each in economy.days.items()}
     if PLAYER in days:
         days[PLAYER] = replace(days[PLAYER], tap=None)
     after = replace(town, economy=replace(economy, days=days, orders=replace(economy.orders, queue=queue)))
-    shared = {card for who in days for able in folk_of(town).ables(who) for card, share in shares_now(after, who, able).items() if share > 0}
-    return tapped | shared.intersection(cards)
+    return frozenset(card for who in days for able in folk_of(town).ables(who) for card, share in shares_now(after, who, able).items() if share > 0)
 
 
 def _without_lines(town: Town, day: Day) -> Day:
