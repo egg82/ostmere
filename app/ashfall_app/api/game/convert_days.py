@@ -1,5 +1,4 @@
 """Mixes, rules, claims and the bill, from the view to the wire."""
-from ...economy.needs.rules_over import Gone
 from ...economy.state import QueuedHours, QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, StoreAt, StoreShare, TapRule, Until, Waits
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
@@ -101,7 +100,7 @@ OF_KIND = {DayKind.PERSON: Named.PERSON, DayKind.CREW: Named.CREW, DayKind.TOWN_
 def day(n: Names, d: DayView) -> days.Day:
     return days.Day(
         owner=d.who, name=n(Named.PERSON, d.person) if d.person else n(OF_KIND[d.kind], d.who), kind=d.kind, person_ids=list(d.people), idle=d.idle_bp, person=d.person, active=d.active, own_mix=d.own_mix, running=d.running, job=d.job,
-        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), rules_over=[days.RuleOver(rule=n, over_by=why) for n, why in d.rules_over], jobs_over=[n for n, why in d.rules_over if why is Gone.JOB], stands_idle=d.idle, day_off=d.day_off, cannot=list(d.cannot), rule_on=d.on, holding=list(d.holding), background_on=list(d.background_on), and_waits=list(d.and_waits), may_add=list(d.may_add), job_parts=[days.JobPart(card=card, share=share) for card, share in d.job_parts], claims=[_claim(n, c) for c in d.claims], crew_has=d.crew_has, mix_has=d.mix_has, job_has=d.job_has,
+        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), rules_over=[days.RuleOver(rule=n, over_by=why) for n, why in d.rules_over], stands_idle=d.idle, day_off=d.day_off, cannot=list(d.cannot), rule_on=d.on, holding=list(d.holding), background_on=list(d.background_on), and_waits=list(d.and_waits), may_add=list(d.may_add), job_parts=[days.JobPart(card=card, share=share) for card, share in d.job_parts], claims=[_claim(n, c) for c in d.claims], crew_has=d.crew_has, mix_has=d.mix_has, job_has=d.job_has,
         line_waits=[days.LineWait(card=card, blocked=b) for card, why in d.line_waits if (b := block(n, why))],
         full=[days.Waste(card=c, store=s, name=n(Named.STORE, s), one=n.maybe(Named.ONE_OF, s), wasted=rate) for c, s, rate in d.full],
     )
