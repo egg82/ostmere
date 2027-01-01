@@ -253,11 +253,12 @@ def across(there: Mapping[PersonId, Stand], first_row: Screen, second_row: Scree
 
 def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Collection[PersonId],
            spots: Sequence[Screen], after: Mapping[PersonId, Stand] | None = None, table: Sequence[FigureView] = (),
-           beds: Mapping[str, tuple[int, int, int]] = {}, abed: Mapping[tuple[str, str], str] = {}) -> Seated:
+           beds: Mapping[str, tuple[int, int, int]] = {}, abed: Mapping[tuple[str, str], str] = {}, last: Collection[PersonId] = ()) -> Seated:
     """Whoever is in the scene is seated first, then those not at work there, then those at work, each in the order given. A
     seat is taken once, so a row counted from another's other end gets what that one has left. `after` take what is left, in
     their order. `table` have their places before anybody. The first to sleep at a spot with a bed (`beds_of`) lies on it, and
-    keeps their seat from the rest. Whoever sleeps at a `closed` spot is inside, unless the scene has them (1113)."""
+    keeps their seat from the rest. Whoever sleeps at a `closed` spot is inside, unless the scene has them (1113).
+    `last` get what everybody else leaves, and no bed (1165)."""
     closed = {spot.id for spot in spots if spot.fields.get("closed")}
     places = {spot.id: seats_of(spot.fields) for spot in spots if spot.fields["picture"] == picture}
     taken = {(f.x, f.y) for f in table}
@@ -267,8 +268,9 @@ def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Colle
     there = [(person, got) for person, got in everyone.items() if isinstance(got, Stand) and got.spot in places
              and (got.spot not in closed or got.pose != ASLEEP or person in scene)]
     empty = dict(beds)
-    for person, got in (*sorted(there, key=lambda one: (one[0] not in scene, one[1].at_work)), *(after or {}).items()):
-        seat = next((s for s in places[got.spot] if s not in taken), None)
+    for person, got in (*sorted(there, key=lambda one: (one[0] not in scene, one[0] in last, one[1].at_work)), *(after or {}).items()):
+        bed = got.spot in empty and (got.piece, got.pose) in abed
+        seat = None if bed and person in last else next((s for s in places[got.spot] if s not in taken), None)
         if seat is None:
             if got.at_work or person in (after or {}):
                 crowded[person] = got
@@ -277,7 +279,7 @@ def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Colle
             continue
         taken.add(seat)
         state, at = got.pose, seat
-        if got.spot in empty and (got.piece, got.pose) in abed:
+        if bed:
             x, y, past = empty.pop(got.spot)
             state, at = abed[got.piece, got.pose], (x, y)
             places[got.spot] = tuple((sx + past, sy) for sx, sy in places[got.spot] if (sx, sy) not in taken)

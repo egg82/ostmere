@@ -21,7 +21,7 @@ from .figures import (Seated, Stand, abed_of, beds_of, burns_of, face_of, feet_o
                       whereabouts)
 from .files import files_of
 from .guests import Staged, anchor, at_table, awake, guests, sleeps
-from .not_counted import not_counted
+from .not_counted import from_post, in_for_now, not_counted
 from .now import Now, focus
 from .pieces import drawn_as, fire_of, lit_as, shown
 
@@ -110,9 +110,9 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     theirs = "night" if light is Light.NIGHT else "day"
     spots = _of(catalogue, "spots")
     hurt = read_by(catalogue, facts, now.up)
-    here = whereabouts(catalogue) | {person: (Case(ALWAYS, True),) for person in (*hurt, *not_counted(catalogue, facts, now.met))}
-    spot_by = {person: work_spot(catalogue, facts, cards) for person, cards in now.running.items()}
-    work = {person: spot for person, spot in spot_by.items() if spot is not None}
+    lodgers = from_post(catalogue, facts, now.met) if name in TOWN else frozenset[PersonId]()
+    here = whereabouts(catalogue) | {person: (Case(ALWAYS, True),) for person in (*hurt, *not_counted(catalogue, facts, now.met), *lodgers)}
+    work = {person: spot for person, cards in now.running.items() if (spot := work_spot(catalogue, facts, cards)) is not None}
     heard = staged.heard if staged else ()
     table = at_table(catalogue, facts, staged, spots)
     sitting = {f.person for f in table}
@@ -150,7 +150,7 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
                       unlit_of(rows), over_of(rows), inside, staged.who if staged else ())
 
     beds, abed = beds_of(rows, things), abed_of(_of(catalogue, "poses"))
-    there, beside = seated(everyone, name, now.scene, spots, table=table, beds=beds, abed=abed), dict[PersonId, Stand]()
+    there, beside = seated(everyone, name, now.scene, spots, table=table, beds=beds, abed=abed, last=lodgers), dict[PersonId, Stand]()
     if staged is not None and not isinstance(staged.seats, tuple):
         first_look = place(there, {})
         placed_now = {p for p in (PLAYER, *staged.who) if first_look.person(p) is not None}
@@ -175,8 +175,8 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     figures = tuple(replace(files.figure(f), face=face_of(f.person, looks.get(f.person, ()), posed, facts))
                     for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
-    return Picture(name, _shows(catalogue, told or facts, record, page), *size, light,
-                   pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), *ash_in(record, facts, size, catalogue.states.values()))
+    return Picture(name, _shows(catalogue, told or facts, record, page), *size, light, pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]),
+                   *ash_in(record, facts, size, catalogue.states.values()), in_for_now(lodgers, everyone, spots, name, figures))
 
 
 def picture(catalogue: Catalogue, facts: KeptFacts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:
