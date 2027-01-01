@@ -58,6 +58,7 @@ def test_a_rule_goes_on_with_the_new_job_only_if_that_does_for_it_what_the_old_o
     dress = CardId("dress_stone")
     walls = gone(before(after, dress), dress)
     assert ruled(walls, giving(made, "cut_walls", "timber"), TapRule(SEASON, dress), TapRule(high("stones"), dress)) == [(dress, Gone.JOB)] * 2, "nothing that the old one gave, and a high store it no longer uses"
+    assert ruled(walls, made, TapRule(at_most("stones", 5, 9), dress, SEASON)) == [(dress, Gone.JOB)], "a season beside a store doesn't move it"
     dug = stood(after, seen=("K1",))
     dug = replace(dug, economy=replace(dug.economy, stores={**dug.economy.stores, **{s: replace(a, start_value=0) for s, a in dug.economy.stores.items() if s == "heap"}}))
     assert ruled(dug, made, TapRule(at_most("stones", 5, 9), STONES)) == [(STONES, Gone.JOB)], "the heap ran out, and no choice gave its place away"

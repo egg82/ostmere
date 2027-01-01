@@ -51,7 +51,9 @@ def goes_on_with(town: Town, rule: TapRule) -> CardId | None:
     if not stops(town, rule.card):
         return rule.card
     old, new = (town.plan.catalogue.cards[card] for card in (rule.card, took_place(town, rule.card)[-1]))
-    return new.id if any(_serves(town, when, old, new) for when in waits_of(rule)) else None
+    waits = waits_of(rule)
+    asked = [when for when in waits if isinstance(when, OnStore | NeedIs)] or waits   # a season beside a store only says when
+    return new.id if any(_serves(town, when, old, new) for when in asked) else None
 
 
 def _serves(town: Town, when: RuleKind, old: Card, new: Card) -> bool:
