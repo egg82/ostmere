@@ -2,6 +2,7 @@
 import hashlib
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, replace
+from functools import cache
 
 from ...engine.core.ids import CardId, StoreId
 from ..catalogue import Catalogue, CatalogueError, Sum
@@ -12,7 +13,7 @@ from ..effects import CardTarget, Effect, Meant, SceneTarget, Target
 from ..ids import BUILT, BeatId, EffectId, SumId
 from ..sum_index import Bad, Index
 from ..sum_language import parse as parse_sum
-from ..targets import Targets
+from ..targets import Targets, read_rows
 from . import checks, story
 from .cards import Cards, abilities_of
 from .carried import carries
@@ -144,8 +145,9 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     """What did compile, and every fault. A record with a fault is left out, so only a test may use a catalogue that has any.
     The order the files come in makes no difference: records keep the order of their paths."""
     files = {path: files[path] for path in sorted(files, key=lambda path: path.split("/"))}
-    rows = read(files)
-    sheets = by_kind(files)
+    decode = cache(read_rows)  # both readers hold the same records, and neither changes one
+    rows = read(files, decode)
+    sheets = by_kind(files, decode)
     src = Source(rows, Targets((r for _, r in rows["targets"]), known(sheets)))
     src.problems += census(rows)
     for kind in ("states", "beats", "offers", "play", "lines", "town-needs"):
