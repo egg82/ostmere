@@ -218,6 +218,9 @@ suite still runs in seconds.
   about 115 ms (create its database 26 ms, drop it 38 ms, boot the app 85 ms). Tried and left out: caching the opening per
   session (7-8%, inside the box's ~20% run-to-run noise) and one reused database truncated between tests (no gain, and
   three tests rename a table).
+- **No test's set-up compiles the sheets in CI.** Each shard compiles them in a step before pytest (`app/tests/design/prebuilt.py`),
+  and `compiled()` reads that file only while the sheets and the compiling code are the ones that made it; without it, as on a
+  workstation, it compiles. Tests of altered sheets compile their own.
 - **`tests` runs as parallel shards**, dealt by measured time so each takes about the same; `app/tools/shards.py` says which
   paths each has. Shard b is everything else, as an `--ignore` of those paths, so a new test directory lands in b. The `shards-cover` job fails
   unless they together collect exactly what one run does. Each job's pytest should stay under about 5 minutes on a slow runner
