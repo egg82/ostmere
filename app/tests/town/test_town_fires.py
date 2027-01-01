@@ -16,7 +16,7 @@ from ashfall_app.story.steps import begin
 from tests.design.design_sheets import compiled
 from tests.economy.small import begun, rate, small
 from tests.economy.towns import holding
-from tests.town.sheets import look, shows, spot, thing, town
+from tests.town.sheets import file, look, shows, spot, thing, town
 
 ONE, TWO = "i-1/r_one", "i-1/r_two"
 """The second burns only once `second` is done."""
@@ -27,8 +27,8 @@ def camp() -> Catalogue:
     return town(spots=[spot("yard", 1, (40, 60))], rates={ONE: ALWAYS, TWO: Atom(Fact.DONE, "second")},
                 scene=[thing("glow", "yard", fire_of=[ONE, TWO]), thing("pit", "yard", fire_of=[ONE]), thing("rack", "yard", fire_of=[TWO])],
                 scenes=[shows("i-1/glow", "warm", "warm") | {"layer": "light"},
-                        shows("i-1/pit", "lit", "lit") | {"burns": [{"state": "lit", "flames": "up"}], "unlit": {"lit": "laid"}},
-                        shows("i-1/rack", "smoking", "smoking") | {"unlit": {"smoking": "bare"}}])
+                        shows("i-1/pit", "lit", "lit") | {"unlit": {"lit": "laid"}},
+                        shows("i-1/rack", "smoking", "smoking") | {"unlit": {"smoking": "bare"}}], files=[file("pit", "lit", "lit", flames="up")])
 
 
 def seen(out: tuple[str, ...], second: bool) -> set[tuple[str, str | None]]:

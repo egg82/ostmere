@@ -48,7 +48,7 @@ drying = ["rect 2 5 wooddark | each 2,14 46,14", "_table", "_sheet | each 3,1 23
 _row = "1 | halve"
 rows = ["_row", "_row | mul 0.92 0.92 0.94 | at 0 36"]
 _burned = "_row | ramp char"
-burned = ["_burned | sub 0 0 32 31", "_burned | sub 32 8 34 23 | at 32 8", "_burned | sub 66 0 30 31 | clear 8 0 9 14 | clear 4 0 14 6 | at 66 0", "_burned | sub 96 14 30 17 | clear 0 0 6 4 | clear 20 0 10 7 | at 96 14", "rect 2 1 ember1 | each 14,29 72,28 110,30"]
+burned = ["_burned | sub 0 0 32 31", "_burned | sub 32 8 34 23 | at 32 8", "_burned | sub 66 0 30 31 | clear 8 0 9 14 | clear 4 0 14 6 | at 66 0", "_burned | sub 96 14 30 17 | clear 0 0 6 4 | clear 20 0 10 7 | at 96 14", "rect 2 1 ember1 | lit | each 14,29 72,28 110,30"]
 
 [oilcloth_parcel]
 parcel = ["1 | ramp blackiron", "1 | drop red+brown+purple+dark+blue | ramp cord"]

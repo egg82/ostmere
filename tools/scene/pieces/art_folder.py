@@ -54,7 +54,7 @@ def asked() -> Asked:
                 out |= {(p, state) for p, said in zip(piece, side or (), strict=False) for state in _named(said)}
                 continue
             states = _named(side)
-            out |= {(str(piece), state) for state in (*states, *(b["flames"] for b in row.get("burns", ())), *row.get("unlit", {}).values()) if state}
+            out |= {(str(piece), state) for state in (*states, *row.get("unlit", {}).values()) if state}
     return out
 
 
@@ -64,7 +64,7 @@ def missing(pieces: Path, wanted: Asked, files: Iterable[Mapping[str, Any]]) -> 
     for piece, state in sorted(wanted):
         row = rows.get((piece, state), {"file": state, "frames": None})
         ends = [f"_{n + 1}" for n in range(row["frames"])] + ["_still"] if row["frames"] else [""]
-        out += [name for end in ends if not (pieces / (name := f"{piece}/{row['file']}{end}.png")).exists()]
+        out += [name for shown in (row["file"], row.get("flames")) if shown for end in ends if not (pieces / (name := f"{piece}/{shown}{end}.png")).exists()]
     return out
 
 

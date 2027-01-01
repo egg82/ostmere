@@ -120,11 +120,6 @@ def over_of(rows: Sequence[Screen]) -> frozenset[str]:
     return frozenset(r.id for r in rows if r.fields.get("over"))
 
 
-def burns_of(rows: Sequence[Screen]) -> dict[tuple[str, str], str]:
-    """By a row of `scenes` and a state of its drawing: the state that has only what burns in it, which is drawn over it."""
-    return {(r.id, str(b["state"])): str(b["flames"]) for r in rows for b in map(parts, listed(r.fields.get("burns")))}
-
-
 def unlit_of(rows: Sequence[Screen]) -> dict[tuple[str, str], str]:
     """By a row of `scenes` and a state of its drawing: the state it shows while its fire is out."""
     return {(r.id, str(lit)): str(cold) for r in rows for lit, cold in parts(r.fields.get("unlit")).items()}
