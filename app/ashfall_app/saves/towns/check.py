@@ -1,6 +1,6 @@
 """Every town's save decoded and written nowhere, at start (`main.wire`), so that a build that can't read one never turns ready.
-One of a later format is not this build's to read (a rollback), and is counted apart. A town has no catalogue to be checked
-against: what a save names is held by content/reset/released.jsonl (design/compile/released.py)."""
+One of a later format is not this build's to read (a rollback), and is counted apart. One that names what only a later build's catalogue
+has is counted as read, since it stops nothing for the others: whoever asks for it is told to ask again (stored.py)."""
 import logging
 import time
 from dataclasses import dataclass

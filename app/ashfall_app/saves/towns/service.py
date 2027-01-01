@@ -19,7 +19,7 @@ from ...design.catalogue import Catalogue
 from ...engine.core.ids import CardId
 from ...game import api, calendar
 from ...game.actions import Action, Refusal, Why
-from ...game.save import Save, SaveFormatError, decode, encode
+from ...game.save import Save, SaveFormatError, encode
 from ...game.show.happened.record import Kept
 from ...game.show.seen import card_looks, pages_there, people_drawn
 from ...game.told import DaySpoken
@@ -27,6 +27,7 @@ from ..wall import game_now, wall_budget
 from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, Timed, Tried, TownUnavailable
 from . import record
 from .phases import log, phase, who
+from .stored import read
 
 TRIES = 6
 """Every try that loses is another request that landed. Two pages, each with an open, an act and a look under way, are six."""
@@ -203,7 +204,7 @@ class PgTowns:
                 raise NoTown(f"account {who(account_id)} has no town")
             told |= {"rev": row.rev, "chars": len(row.state)}
             try:
-                save = decode(row.state)
+                save = read(row.state, self._catalogue)
             except SaveFormatError as ex:
                 raise TownUnavailable("this build can't read the save") from ex
         return row, Read(save, game_now(row.started_at, self._clock(), save.economy.time))

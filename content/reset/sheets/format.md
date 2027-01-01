@@ -137,7 +137,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `leaves_out` is a list of `{"person", "when"}`, as on a card: somebody of the beat's `who` who isn't there while the `when` holds, such as whoever wasn't sent.
   They aren't drawn in its picture, `waits_for` doesn't wait for them, nor does the scene wait for the player. Whoever speaks in the version that plays is there
   all the same. It counts as meeting those it can leave out only if they speak. Its `when` reads only what stays as it is once the scene has been picked,
-  since the picture is drawn again each time the scene is opened. `sent:` of a card with an `again` is gone by then: such a card's `marks` keep who went,
+  since the picture is drawn again each time the scene is opened. It may read something that still
+  changes, such as how a hurt person is, where the worst that comes of it is that they are drawn. `sent:` of a card with an `again` is gone by then: such a card's `marks` keep who went,
   each with `!seen:<the scene>`.
 - Somebody who never gives a name has a `name` in `people.jsonl`, which is what the screen calls them.
 - `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
