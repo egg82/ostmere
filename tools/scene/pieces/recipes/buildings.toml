@@ -60,11 +60,6 @@ _pegs = ["rect 50 1 wooddark", "rect 1 2 woodlight | row 5 11 | at 2 0", "pegged
 hall = ["_boards | at 0 26", "_wall", "hearth | at 59 12", "_pegs | each 5,5 106,5", "bench | row 2 51 | at 29 54", "table | at 32 67", "bench | row 2 51 | at 29 96"]
 
 [stake_rings]
-_stake = "1 | sub 2 0 4 12"
-_back = "_stake | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8"
-_front = "_stake | each 3,13 9,16 16,17 23,16 30,13"
-ring = ["_back", "_front"]
-ring_sack = ["_back", "2 | at 12 -1", "_front"]
 _pales = ["3 | sub 13 0 47 26", "3 | sub 13 54 47 12 | at 0 26"]
 wall_1 = "_pales | sub 0 0 16 38"
 wall_2 = "_pales"
@@ -79,14 +74,41 @@ stockade_side = ["_run", "rect 1 1 ink | fade 0.004 | each 0,0 218,37"]
 stockade_round = ["_run", "_run | at 70 0", "_side | each 0,14 203,14", "wall_2 | at 0 72", "wall_2 | at 102 72", "wall_2 | at 149 72", "wall_2 | at 172 72", "wall_gate.shut | trim | size 55 36 | at 47 72"]
 rising_1 = ["wall_1", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
 rising_2 = ["wall_2", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
-staked = ["holes | at 0 9", "rect 1 1 ink | fade 0.004 | each 0,1 39,28"]
 raised_roof = ["roof", "rect 1 1 ink | fade 0.004 | each 0,0 86,73"]
+_post = ["3 | sub 117 0 8 5 | mul 0.72 0.74 0.8", "3 | sub 117 34 8 13 | mul 0.72 0.74 0.8 | at 0 5"]
+_earth = "oval 9 4 earth1 | fade 0.8"
+stakes_2 = ["_earth | each 3,25 0,29", "_post | each 4,10 1,14", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+stakes_4 = ["_earth | each 17,18 9,21 3,25 0,29", "_post | each 18,3 10,6 4,10 1,14", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+stakes_6 = ["_earth | each 26,16 36,16 17,18 9,21 3,25 0,29", "_post | each 27,1 37,1 18,3 10,6 4,10 1,14", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+stakes_8 = ["_earth | each 26,16 36,16 17,18 45,18 9,21 53,21 3,25 0,29", "_post | each 27,1 37,1 18,3 46,3 10,6 54,6 4,10 1,14", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+stakes_10 = ["_earth | each 26,16 36,16 17,18 45,18 9,21 53,21 3,25 59,25 0,29 62,29", "_post | each 27,1 37,1 18,3 46,3 10,6 54,6 4,10 60,10 1,14 63,14", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+stakes_12 = ["_earth | each 26,16 36,16 17,18 45,18 9,21 53,21 3,25 59,25 0,29 62,29 62,35 59,39", "_post | each 27,1 37,1 18,3 46,3 10,6 54,6 4,10 60,10 1,14 63,14 63,20 60,24", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+stakes_14 = ["_earth | each 26,16 36,16 17,18 45,18 9,21 53,21 3,25 59,25 0,29 62,29 62,35 59,39 53,43 45,46", "_post | each 27,1 37,1 18,3 46,3 10,6 54,6 4,10 60,10 1,14 63,14 63,20 60,24 54,28 46,31", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+stakes_16 = ["_earth | each 26,16 36,16 17,18 45,18 9,21 53,21 3,25 59,25 0,29 62,29 62,35 59,39 53,43 45,46 36,48 26,48", "_post | each 27,1 37,1 18,3 46,3 10,6 54,6 4,10 60,10 1,14 63,14 63,20 60,24 54,28 46,31 37,33 27,33", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+stakes_18 = ["_earth | each 26,16 36,16 17,18 45,18 9,21 53,21 3,25 59,25 0,29 62,29 62,35 59,39 53,43 9,43 45,46 17,46 36,48 26,48", "_post | each 27,1 37,1 18,3 46,3 10,6 54,6 4,10 60,10 1,14 63,14 63,20 60,24 54,28 10,28 46,31 18,31 37,33 27,33", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+stakes_20 = ["_earth | each 26,16 36,16 17,18 45,18 9,21 53,21 3,25 59,25 0,29 62,29 62,35 0,35 59,39 3,39 53,43 9,43 45,46 17,46 36,48 26,48", "_post | each 27,1 37,1 18,3 46,3 10,6 54,6 4,10 60,10 1,14 63,14 63,20 1,20 60,24 4,24 54,28 10,28 46,31 18,31 37,33 27,33", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+_footing = ["cut_stones.one | size 8 6 | mul 0.62 0.62 0.66 | each 63,34 1,34 60,38 4,38 54,42 10,42 46,45 18,45 37,47 27,47"]
+footed = ["stakes_20", "_footing", "rect 1 1 ink | fade 0.004 | each 0,0 71,53"]
+_caps = ["5 | sub 1 0 11 10 | ramp bone", "5 | sub 12 2 16 14 | ramp bone | at 11 3"]
+_pale_back = ["_caps | each 12,20 40,16"]
+_pale_front = ["_caps | each -5,40 24,46 52,42"]
+fungus_1 = ["_pale_back", "stakes_4", "_pale_front", "rect 1 1 ink | fade 0.004 | each -5,0 78,62"]
+fungus_2 = ["_pale_back", "stakes_10", "_pale_front", "rect 1 1 ink | fade 0.004 | each -5,0 78,62"]
+fungus_3 = ["_pale_back", "stakes_14", "_pale_front", "rect 1 1 ink | fade 0.004 | each -5,0 78,62"]
+fungus_4 = ["_pale_back", "stakes_20", "_pale_front", "rect 1 1 ink | fade 0.004 | each -5,0 78,62"]
+_crossed = ["_post | sub 0 0 8 5 | each 4,-26 28,-26", "_post | sub 0 5 8 12 | each 4,-21 28,-21 4,-10 28,-10 4,0 28,0", "rect 30 4 wood0 | at 5 -22", "rect 30 2 wood1 | at 5 -22", "rect 1 5 cord2 | at 20 -19"]
+_hung_sack = ["2 | mul 0.7 0.67 0.66"]
+cached = ["oval 54 22 earth1 | fade 0.75 | at -7 8", "oval 40 14 earth0 | fade 0.5 | at 0 12", "_post | each 0,4 7,1 27,1 34,4", "_crossed | at 4 -26", "_hung_sack | at 13 -15", "_post | each 0,8 7,11 14,13 20,13 27,11 34,8"]
 
 [charcoal_clamp]
 clamp = "1 | sub 0 0 80 44 | size 40 24 | ramp mud"
-opened = ["clamp", "oval 12 8 ink | at 14 15", "rect 2 1 flame | each 17,20 21,19"]
+_mound = ["1 | sub 0 0 80 44 | size 46 30 | ramp mud | speck mud3 0.05 | speck dead1 0.05 2", "oval 5 3 mud0 | at 20 1"]
+_thread = "2 | trim"
+_smoke = ["_thread | fade 0.9", "_thread | flip | at 2 -15 | fade 0.6", "_thread | fade 0.35 | at 1 -29"]
+opened = ["_mound", "oval 13 8 ink | at 15 19", "rect 2 1 flame | each 18,24 23,23", "_smoke | at 21 -42"]
 burnt = "clamp | ramp char | clear 22 0 18 4 | clear 24 4 16 3 | clear 25 7 15 3 | clear 27 10 13 2 | clear 28 12 12 3 | clear 31 15 9 2 | clear 34 17 6 2"
 frosted = "clamp | ramp char | dust frost 6 | speck frost 0.04"
+smoking = ["_mound", "_smoke | at 21 -42"]
 
 [roofless_hall]
 _back = "1 | sub 0 0 126 30"
@@ -138,6 +160,7 @@ _left = "_right | flip"
 _straw = "_roof | sub 0 0 92 47"
 _wide = ["_left | sub 0 0 24 29", "_door | at 24 0", "_right | sub 7 0 24 29 | at 42 0"]
 larger = ["_wide | at 7 27", "_straw | size 80 36"]
+_step = ["rect 24 5 stone0", "rect 22 3 stone2 | at 1 1", "rect 22 1 stone3 | at 1 1"]
 fresh = ["_wide | at 7 27", "_straw | size 80 36 | mul 1.12 1.1 0.95"]
 lane = ["_wide | sub 3 0 60 29 | at 5 25", "_straw | size 70 33"]
 _long_wall = ["_left", "_right | sub 0 0 16 27 | row 2 16 | at 31 0", "_door | at 63 0", "_right | sub 0 0 16 27 | row 4 16 | at 81 0", "_right | at 145 0"]
@@ -161,15 +184,13 @@ wide_5 = ["_three", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 wide_8 = ["_cut_wide", "_three", "carts_and_sleds.whole | at 204 35", "rect 1 1 ink | fade 0.004 | each 0,0 239,57"]
 camp_fire = "opened_fire._from_above | trim | size 22 20"
 camp_flames = "opened_fire._from_above | trim | size 22 20"
+stepped = ["fresh", "_step | at 28 54"]
 
 [reeds_and_frame]
-_stack = "1 | swap any dead"
-bundle = ["_stack | turn", "rect 2 20 cord0 | at 11 3", "rect 1 20 cord2 | at 11 3"]
-bundles = ["bundle | each 0,0 22,2 10,12"]
-_wall = "2 | sub 0 64 126 32 | clear 30 0 33 32"
-_plain = "2 | sub 0 64 30 28"
-_pole = "steep_roofs._pole"
-frame = ["_pole | each 2,-36 60,-52 118,-36", "line 5 -34 63 -50 wood", "line 5 -33 63 -49 wooddark", "line 63 -50 121 -34 wood", "line 63 -49 121 -33 wooddark", "_plain | sub 4 0 26 28 | each 28,0 40,0", "_wall"]
+_wall = ["small_huts._wide | at 7 27"]
+_rafters = ["line 24 2 4 30 wood0", "line 25 2 5 30 wood2", "line 26 2 6 30 wood1", "line 36 2 16 30 wood0", "line 37 2 17 30 wood2", "line 38 2 18 30 wood1", "line 48 2 28 30 wood0", "line 49 2 29 30 wood2", "line 50 2 30 30 wood1", "line 56 2 76 30 wood0", "line 55 2 75 30 wood2", "line 54 2 74 30 wood1", "line 44 2 64 30 wood0", "line 43 2 63 30 wood2", "line 42 2 62 30 wood1", "line 32 2 52 30 wood0", "line 31 2 51 30 wood2", "line 30 2 50 30 wood1", "rect 40 4 wood0 | at 20 0", "rect 40 2 wood2 | at 20 1", "rect 78 4 wood0 | at 1 28", "rect 78 2 wood2 | at 1 29"]
+_sheaf = ["1 | swap any dead | mul 1.15 1.12 1", "rect 11 2 cord0 | at 7 9", "rect 11 1 cord2 | at 7 9"]
+frame = ["_wall", "_rafters", "_sheaf | each 3,33 54,33 64,36"]
 
 [cage_and_drum]
 cage = "1 | sub 11 0 43 76"
