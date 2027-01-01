@@ -76,6 +76,15 @@ def _soaked(patch: Image.Image) -> Image.Image:
     return remap(patch, dot)
 
 
+def trampled(w: int, h: int, of: str, seed: int, scatter: int) -> Image.Image:
+    """Ash that feet or bodies have pressed: it has no edge, but goes out in single pixels as the town's paths do."""
+    return _patch(w, h, of, _round(w, h, seed, 0.8), built=True, scatter=scatter)
+
+
+def wolf_low(_: Sequence[Image.Image]) -> States:
+    return {f"_place_{n}": trampled(36, 18, "trodden", 10 + n, 8) for n in (1, 2, 3)} | {"_deep": trampled(26, 12, "dark", 17, 6)}
+
+
 def fine_ash(_: Sequence[Image.Image]) -> States:
     dust = _patch(44, 26, "pale", _round(44, 26, 7), built=True, scatter=4)
     hand = mul(_patch(26, 18, "pale", _round(26, 18, 7), built=True, scatter=2), 0.88, 0.88, 0.9)
@@ -97,4 +106,4 @@ def _heap() -> Image.Image:
     return painted(18, 7, dot)
 
 
-ALL: dict[str, Callable[[Sequence[Image.Image]], States]] = {f.__name__: f for f in (clean_ground_ring, wet_ground, fine_ash)}
+ALL: dict[str, Callable[[Sequence[Image.Image]], States]] = {f.__name__: f for f in (clean_ground_ring, wet_ground, fine_ash, wolf_low)}

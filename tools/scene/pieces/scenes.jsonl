@@ -192,7 +192,7 @@
 {"record": "ii-1/far_rack", "day": "plain", "night": "plain", "fit": "near", "wants": "a rough rack over a low fire with black strips, and its glow"}
 {"record": "ii-1/walked_sack", "day": "marked", "night": "marked", "fit": "near", "wants": "the red string round the neck"}
 {"record": "ii-1/film", "day": "film", "night": "film", "fit": "best", "wants": null}
-{"record": "ii-1/fish_pool", "day": [{"when": "done:fish_all", "state": "pool_calm"}, {"when": "always", "state": "pool_2"}], "night": "pool_calm", "fit": "best", "wants": null}
+{"record": "ii-1/fish_pool", "foot": [838, 412], "layer": "ground", "day": [{"when": "done:fish_all", "state": "pool_calm"}, {"when": "always", "state": "pool_2"}], "night": "pool_calm", "fit": "best", "wants": null}
 {"record": "ii-1/fish_line", "day": "rod", "night": "rod", "fit": "best", "wants": null}
 {"record": "ii-1/still_beds", "piece": "turned_beds", "foot": null, "day": [{"when": "stage:warm_ground>=2", "state": "stage_2"}, {"when": "stage:warm_ground>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:warm_ground>=2", "state": "stage_2"}, {"when": "stage:warm_ground>=1", "state": "stage_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "two beds a stage and two more on bag_way=sow, steaming, and green from the fourth day"}
 {"record": "ii-1/rinsed_bowl", "day": "upturned", "night": "upturned", "fit": "near", "wants": "the bowl full and steaming"}
@@ -305,7 +305,7 @@
 {"record": "ii-6/ward_line_post", "piece": "hair_wards", "day": "line", "night": "line", "fit": "near", "wants": "a line of pale ash right round the post, with grey hairs along it"}
 {"record": "ii-6/beds_ashed", "piece": "turned_beds", "foot": null, "day": "stage_2", "night": "stage_2", "fit": "near", "wants": "the earth dark and wet, with frost all round the edge"}
 {"record": "ii-6/steam_far", "day": "column", "night": "column", "fit": "best", "wants": null}
-{"record": "ii-6/herd_back", "piece": "deer_and_elk", "foot": [296, 146], "day": [{"when": "herd_left=some", "state": "herd_6"}, {"when": "always", "state": "herd_12"}], "night": [{"when": "herd_left=some", "state": "herd_6_lying"}, {"when": "always", "state": "herd_12_lying"}], "fit": "best", "wants": null}
+{"record": "ii-6/herd_back", "piece": "deer_and_elk", "foot": [290, 152], "day": [{"when": "herd_left=some", "state": "herd_6"}, {"when": "always", "state": "herd_12"}], "night": [{"when": "herd_left=some", "state": "herd_6_lying"}, {"when": "always", "state": "herd_12_lying"}], "fit": "best", "wants": null}
 {"record": "ii-6/bend_stump", "day": "bare", "night": "bare", "fit": "best", "wants": null}
 {"record": "ii-6/bend_stake", "piece": "marker_stakes", "day": "cloth", "night": "cloth", "fit": "best", "wants": null}
 {"record": "ii-6/bend_lamp", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "best", "wants": null}
@@ -321,10 +321,10 @@
 {"record": "ii-6/antlers_store", "piece": "antlers", "day": "ground", "night": "ground", "fit": "near", "wants": "a hide over them, with only the points showing"}
 {"record": "ii-6/iron_heap", "day": "iron_heap", "night": "iron_heap", "fit": "best", "wants": null}
 {"record": "ii-6/post_bulls", "foot": [372, 176], "day": "bulls_pressed", "night": "bulls_lying", "fit": "best", "wants": null}
-{"record": "ii-6/rut_ring", "day": "locked", "night": "locked", "fit": "best", "wants": null}
+{"record": "ii-6/rut_ring", "foot": [108, 170], "day": "locked", "night": "locked", "fit": "best", "wants": null}
 {"record": "ii-7/black_door", "foot": [179, 143], "day": "black_in_rock", "night": "black_in_rock", "fit": "best", "wants": null}
-{"record": "ii-7/black_door_wedged", "piece": "stone_and_iron_doors", "foot": [180, 142], "day": "wedged", "night": "wedged", "fit": "best", "wants": null}
-{"record": "ii-7/black_door_dead", "piece": "stone_and_iron_doors", "foot": [180, 142], "day": [{"when": "done:wedge", "state": "open_scorched"}, {"when": "always", "state": "open_frost"}], "night": [{"when": "done:wedge", "state": "open_scorched_lamp"}, {"when": "always", "state": "open_frost"}], "fit": "best", "wants": null}
+{"record": "ii-7/black_door_wedged", "piece": "stone_and_iron_doors", "foot": [179, 143], "day": "wedged", "night": "wedged", "fit": "best", "wants": null}
+{"record": "ii-7/black_door_dead", "piece": "stone_and_iron_doors", "foot": [179, 143], "day": [{"when": "done:wedge", "state": "open_scorched"}, {"when": "always", "state": "open_frost"}], "night": [{"when": "done:wedge", "state": "open_scorched_lamp"}, {"when": "always", "state": "open_frost"}], "fit": "best", "wants": null}
 {"record": "ii-7/bent_bar", "foot": [240, 160], "day": "bent_bar", "night": "bent_bar", "fit": "best", "wants": null}
 {"record": "ii-7/door_steam", "piece": "steam", "day": "column", "night": "column", "fit": "near", "wants": "the crack in the rock that it comes from"}
 {"record": "ii-7/room_sound", "foot": [366, 160], "layer": "ground", "day": [{"when": "door_way=keep", "state": "room_stores"}, {"when": "always", "state": null}], "night": [{"when": "door_way=keep", "state": "room_stores"}, {"when": "always", "state": null}], "fit": "best", "wants": null}
