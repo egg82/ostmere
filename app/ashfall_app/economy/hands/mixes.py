@@ -17,10 +17,10 @@ from ..needs.rules_over import over_by
 from ..settling.free import free
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import (UNSET, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, TapRule)
+from ..state import (UNSET, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun,
+                     Rule, RuleKind, SeasonIs, TapRule)
 from ..stores import Town
-from ..saying.mix_names import parts_in
-from .days import only, waits_of
+from .days import only, parts_in, waits_of
 from .line_runs import can_begin, waits_to_fill
 
 type Shares = Mapping[CardId, Fraction]

@@ -58,7 +58,7 @@ def drop_seed_part(doc: dict[str, Json]) -> dict[str, Json]:
 
 
 def test_a_step_that_loses_something_is_seen_unless_it_says_so():
-    doc = kept_doc() | {"format": 1}
+    doc = kept_doc()
     silent, honest = Step(drop_seed_part, ()), Step(drop_seed_part, ("actions", "added"))
     new = upgraded(doc, {1: silent}, 2)
     assert new["format"] == 2 and doc["format"] == 1

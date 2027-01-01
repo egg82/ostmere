@@ -23,8 +23,9 @@ from ..stores import Town
 from .by_share import lent
 from .claims import claim_of, going
 from .cut_in import begin, given_back, tap_it
+from ..answered import credit, step_over, to_the_rules
 from ..needs import helps
-from .days import credited, one_off, only, turned
+from .days import one_off, only
 from .heads import away, gone, keeps_from_next, mix_jobs, tappable
 from .line_runs import bar_now, barless, begin_turns, can_begin, left, let_go, rest_of, running, tapped, untapped
 from .mixes import Runs, before_next, controlling, retired, rule_holds, runs
@@ -97,6 +98,7 @@ def _left(town: Town) -> Economy:
         n = queue.index(head)
         queue = (*queue[:n], *queue[n + 1:])
     free = untapped(economy) if now and (ended or _gone(town, now[1])) else economy
+    free = to_the_rules(free) if step_over(economy.orders.queue, queue) else free
     return given_back(replace(town, economy=replace(free, orders=replace(economy.orders, queue=queue), tallies={**free.tallies, **unstarted})), economy.orders.queue)
 
 
@@ -114,7 +116,7 @@ def _stage_off(town: Town, queue: tuple[Queued, ...], n: int) -> tuple[Queued, .
     if isinstance(entry, QueuedHours):
         claim = claim_of(town.economy, entry)
         ended = entry.to is not None and (claim is None or claim.work.start_value >= entry.to)
-        return turned((*queue[:n], replace(entry, to=None), *queue[n + 1:]), True) if ended else queue
+        return (*queue[:n], replace(entry, to=None), *queue[n + 1:]) if ended else queue
     if isinstance(entry, QueuedTap) and isinstance(town.plan.catalogue.cards[entry.card].doer, ByParty):
         return one_off(queue, n) if state_of(town.economy, entry.card).trip else queue
     if not isinstance(entry, QueuedTap) or entry.began is None:
@@ -134,9 +136,7 @@ def _bar_full(town: Town) -> Economy:
     if now is None or left(town, now) and not _gone(town, now):
         return town.economy
     economy = barless(town.economy, now.card)
-    if left(town, now):
-        return economy
-    return replace(economy, orders=replace(economy.orders, queue=credited(economy.orders.queue, economy.days[PLAYER], now.card)))
+    return economy if left(town, now) else credit(economy, now.card)
 
 
 def _queued(town: Town, queue: tuple[Queued, ...]) -> Town:

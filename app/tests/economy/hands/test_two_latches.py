@@ -4,8 +4,7 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.hands.days import only
-from ashfall_app.economy.needs.rules_over import stores_on
+from ashfall_app.economy.hands.days import only, stores_on
 from ashfall_app.economy.hands.mixes import delete_mix, rule_holds
 from ashfall_app.economy.orders import RulesSet, ordered
 from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, Otherwise, TapRule

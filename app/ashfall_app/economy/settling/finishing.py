@@ -14,12 +14,13 @@ from ..shares import NONE
 from ..state import Day, Economy, NeedIs, Queued, QueuedHours, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from ..hands import line_runs
-from ..hands.days import begun, credited, picked, turned, waits_of
+from ..answered import credit, had_turn, picked, rules_turn
+from ..hands.days import begun, credited, waits_of
 from ..hands.heads import away, tappable
 from ..hands.line_runs import Each, can_begin, length, put_in, rate_of, run_now, running, whole
 from ..hands.mixes import Runs, before_next, retired, rule_holds, ruled, runs, waiting
 from ..hands.times import OF, TIMES, WORKED, cut_rounds, round_on
-from .notch import next_notch
+from .notch import mark_after
 from .spans import moved, reaches
 
 
@@ -117,8 +118,7 @@ def first_picked(town: Town) -> QueuedTap | QueuedHours | None:
 def _mix_turn(town: Town, each: Each) -> tuple[Fraction, int] | None:
     """The round that a rule's mix has before the next step of what an answer picked: the pace of the job that has the most of the player's hands, and
     what is left of its round, or of its step. No pace, and nothing left, where none of its jobs has a round. None: no mix has such a turn now."""
-    first = first_picked(town)
-    if first is None or not first.rule_first or going(town.economy) or town.economy.days.get(PLAYER, Day(None)).tap is not None:
+    if not rules_turn(town.economy) or first_picked(town) is None or going(town.economy) or town.economy.days.get(PLAYER, Day(None)).tap is not None:
         return None
     if (now := runs(town, PLAYER)).mix is None or now.by is None:
         return None
@@ -127,7 +127,8 @@ def _mix_turn(town: Town, each: Each) -> tuple[Fraction, int] | None:
         job = town.plan.catalogue.cards[card]
         if (on := round_on(town, each, job)) is not None:
             return rate_of(town, each, card), on[1] - on[0]
-        work, end = state_of(town.economy, card).work, next_notch(town, job)
+        work = state_of(town.economy, card).work
+        end = mark_after(town, job, work.start_value) if work else None
         pace = paces(town, {card: sum((of.get(card, NONE) for of in each.values()), NONE)}).get(card)
         if work is not None and end is not None and pace is not None and pace[0] > 0:
             return pace[0], end - work.start_value
@@ -162,7 +163,7 @@ def _asked_line(economy: Economy) -> CardId | None:
     if line is None or run_now(economy):
         return None
     queue = economy.orders.queue
-    return None if credited(queue, economy.days.get(PLAYER, Day(None)), line) == queue else line
+    return line if rules_turn(economy) or credited(queue, economy.days.get(PLAYER, Day(None)), line) != queue else None
 
 
 def _still(town: Town, line: CardId) -> int:
@@ -183,18 +184,16 @@ def counted(town: Town, each: Each, to: int) -> Economy:
     """As line_runs.counted, and with the entry of Next that such a rule's round is, once that is over (951)."""
     economy = town.economy
     if (turn := _mix_turn(town, each)) and moved(turn[0], economy.time, to) >= turn[1]:
-        return replace(economy, orders=replace(economy.orders, queue=turned(economy.orders.queue, False)))
+        return had_turn(economy)
     if (line := _asked_line(economy)) is None or put_in(town, each, line, to) < _still(town, line):
         return line_runs.counted(town, each, to)
-    queue = credited(economy.orders.queue, economy.days[PLAYER], line)
-    return replace(economy, orders=replace(economy.orders, queue=queue))
+    return credit(economy, line)
 
 
-def cut_asked(town: Town, each: Each) -> tuple[Queued, ...]:
-    """The queue once the need is over that such a rule's round is for: the round counts as done (941), for its entry too. A rule's mix that has no
+def cut_asked(town: Town, each: Each) -> Economy:
+    """The town's economy once the need is over that such a rule's round is for: the round counts as done (941), for its entry too. A rule's mix that has no
     round to do keeps nothing that an answer picked waiting."""
     if (turn := _mix_turn(town, each)) and not turn[1]:
-        return turned(town.economy.orders.queue, False)
+        return had_turn(town.economy)
     line = _asked_line(town.economy)
-    queue = town.economy.orders.queue
-    return queue if line is None or WORKED + line + TIMES not in cut_rounds(town) else credited(queue, town.economy.days[PLAYER], line)
+    return town.economy if line is None or WORKED + line + TIMES not in cut_rounds(town) else credit(town.economy, line)

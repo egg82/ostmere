@@ -20,15 +20,7 @@ class Step:
     """Places, as `economy.cards.*.stage`. What is under one is covered by it."""
 
 
-def _hours_in_turn(doc: dict[str, Json]) -> dict[str, Json]:
-    """The hours that an answer costs take turns with the rules (1202): in a save from before, the first turn is theirs."""
-    if not (isinstance(economy := doc.get("economy"), dict) and isinstance(orders := economy.get("orders"), dict) and isinstance(queue := orders.get("queue"), list)):
-        return doc
-    told: list[Json] = [{**e, "rule_first": False} if isinstance(e, dict) and e.get("is") == "queued_hours" else e for e in queue]
-    return {**doc, "economy": {**economy, "orders": {**orders, "queue": told}}}
-
-
-STEPS: Mapping[int, Step] = {1: Step(_hours_in_turn, ("economy.orders.queue",))}
+STEPS: Mapping[int, Step] = {}
 """By the format each one starts from."""
 
 SAVE_FORMAT = 1 + len(STEPS)
@@ -156,7 +148,7 @@ def _hours_listed(economy: dict[str, Json]) -> dict[str, Json]:
     for claim in claims:
         if isinstance(claim, dict) and claim.get("who") == PLAYER and claim.get("words") and claim.get("done_at") is None \
                 and isinstance(work := claim.get("work"), dict) and (claim.get("source"), work.get("start")) not in had:
-            owed.append({"is": "queued_hours", "source": claim.get("source"), "since": work.get("start"), "to": None, "rule_first": False})
+            owed.append({"is": "queued_hours", "source": claim.get("source"), "since": work.get("start"), "to": None})
     return {**economy, "orders": {**orders, "queue": [*owed, *there]}} if owed else economy
 
 

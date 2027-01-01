@@ -1,7 +1,7 @@
 """How one person's or crew's time is saved: the mixes, the rules over them and the tap that has the hands."""
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
-from typing import TypeIs
+from fractions import Fraction
 
 from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
@@ -127,7 +127,7 @@ class QueuedTap:
     """It waits in the one place before the rules, that a tap takes while a rule has the hands (914). None is there once it starts."""
     rule_first: bool = field(default=False, kw_only=True)
     """It waits there since another tap's round was under way: the rule has a round before it. On an entry with no such place: a rule's round
-    of the job was under way as it was added, and that one is none of its times (952). On one that an answer picked: as a QueuedHours'."""
+    of the job was under way as it was added, and that one is none of its times (952)."""
     taps: int = field(default=0, kw_only=True)
     """How many of its times the player tapped for, which are its first. "Add to Next" put in the others. The game's own."""
 
@@ -193,8 +193,6 @@ class QueuedHours:
     """With `source`, which claim: when it was owed."""
     to: int | None = field(default=None, kw_only=True)
     """Where the step under way ends, in thousandths of a hand-second. None: it waits."""
-    rule_first: bool = field(default=False, kw_only=True)
-    """A step of what an answer picked is over: a rule that is due has a round before the next one. All such entries say so alike (1202)."""
 
 
 type Queued = QueuedTap | QueuedMix | QueuedRun | QueuedHours
@@ -203,9 +201,6 @@ type Queued = QueuedTap | QueuedMix | QueuedRun | QueuedHours
 def one_off(queue: tuple[Queued, ...], n: int, by: int = 1) -> tuple[Queued, ...]:
     """With so many done of the entry at `n`, which waits again, or is gone with its last."""
     entry = queue[n]
-    if picked(entry):
-        queue = turned(queue, True)
-        entry = queue[n]
     if isinstance(entry, QueuedMix | QueuedHours) or entry.times <= by:
         return (*queue[:n], *queue[n + 1:])
     times, taps = entry.times - by, max(0, entry.taps - by)
@@ -223,25 +218,13 @@ def credited(queue: tuple[Queued, ...], day: "Day", card: CardId) -> tuple[Queue
     """The queue once a round or a step that a rule had of the card is over. It is the entry's too where one asks for the job and stood as it
     started (952), and its count goes down (951). One before the rules has its own round after this one (914). A round of an entry's own is
     counted where it ends."""
-    if begun(queue, card) is not None:
-        return queue
-    queue = turned(queue, False)
     asks = [entry for entry in queue if isinstance(entry, QueuedTap | QueuedRun) and entry.card == card and not entry.before_rules]
-    if not asks:
+    if not asks or begun(queue, card) is not None:
         return queue
     if any(entry.rule_first for entry in asks):
         return tuple(replace(entry, rule_first=False) if isinstance(entry, QueuedTap | QueuedRun) and entry in asks else entry for entry in queue)
     ruled = any(isinstance(rule, TapRule) and rule.card == card for rule in day.rules)
-    return turned(one_off(queue, queue.index(asks[0])), False) if ruled else queue
-
-
-def picked(entry: Queued) -> TypeIs[QueuedTap | QueuedHours]:
-    """An answer put it there (SC81)."""
-    return isinstance(entry, QueuedHours) or isinstance(entry, QueuedTap) and entry.answered
-
-
-def turned(queue: tuple[Queued, ...], rule_first: bool) -> tuple[Queued, ...]:
-    return tuple(replace(entry, rule_first=rule_first) if picked(entry) else entry for entry in queue)
+    return one_off(queue, queue.index(asks[0])) if ruled else queue
 
 
 def placed(queue: tuple[Queued, ...]) -> int | None:
@@ -290,6 +273,23 @@ class Day:
 
 
 UNSET = Day(None)
+
+
+def parts_in(mixes: Mapping[MixId, tuple[CardShare | MixShare, ...]], mix: MixId | None, of: Fraction,
+             inside: tuple[MixId, ...]) -> list[tuple[CardId, Fraction]]:
+    if mix is None or mix in inside:
+        return []
+    out = list[tuple[CardId, Fraction]]()
+    for part in mixes.get(mix, ()):
+        share = of * Fraction(part.share_bp, 10_000)
+        out += [(part.card, share)] if isinstance(part, CardShare) else parts_in(mixes, part.mix, share, (*inside, mix))
+    return out
+
+
+def stores_on(day: Day, n: int) -> bool:
+    """Every store that the rule waits on has set it off. A need or a season among them isn't asked."""
+    rule = day.rules[n]
+    return (n in day.on or not isinstance(rule.when, OnStore)) and (n in day.and_on or not isinstance(rule.and_when, OnStore))
 
 
 def only(day: Day, kept: Sequence[int]) -> Day:

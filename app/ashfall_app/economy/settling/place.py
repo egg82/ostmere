@@ -5,6 +5,7 @@ from dataclasses import replace
 
 from ...design.ids import PLAYER
 from ..cards import all_day, waits
+from ..answered import rules_turn
 from ..hands.cut_in import add_first, begin, tap_it
 from ..hands.days import placed
 from ..hands.heads import away, tappable
@@ -47,7 +48,7 @@ def takes_turns(town: Town, called: Callable[[Town], Economy]) -> Economy:
         return economy
     if (line := ruled_round(economy)) is not None and (kept := kept_on(town, line)) != economy:
         return kept
-    if entry.rule_first:
+    if rules_turn(economy):
         return _to_the_rule(town, called)
     if isinstance(entry, QueuedHours):
         return next_step(town, entry)

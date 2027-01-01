@@ -19,7 +19,6 @@ from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.game.calendar import DAY, Asks, Calendar, dawn, next_dawn
 from ashfall_app.game.known import NothingKnown, Seam
 from ashfall_app.game.save import Save
-from ashfall_app.game.versions import SAVE_FORMAT
 from ashfall_app.game.visits import LookedIn, visit
 from ashfall_app.story.state import Finish
 from ashfall_app.story.steps import begin
@@ -140,7 +139,7 @@ class World(NothingKnown):
 
 
 def new(book: Catalogue) -> Save:
-    return Save(SAVE_FORMAT, 1, "", 0, Calendar(DAY), new_economy(book, DAY), begin(book))
+    return Save(1, 1, "", 0, Calendar(DAY), new_economy(book, DAY), begin(book))
 
 
 def look(save: Save, book: Catalogue, days: int = 0, world: World | None = None, read: bool = True) -> LookedIn:
