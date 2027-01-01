@@ -40,14 +40,15 @@ export class FeedbackPart {
   }
 
   private async submit(): Promise<void> {
-    const words = this.field.value.trim();
+    const typed = this.field.value, words = typed.trim();
     if (this.sending || words === "") return;
     this.sending = true;
     this.said = null;
     this.draw();
     const kept = await this.post(words).then(() => true, () => false);
     this.sending = false;
-    if (kept) this.field.value = "";
+    // only what was sent: what has been typed after it since stays
+    if (kept && this.field.value.startsWith(typed)) this.field.value = this.field.value.slice(typed.length).trimStart();
     this.said = kept ? "feedback_thanks" : "feedback_later";
     this.draw();
     this.changed();

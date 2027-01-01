@@ -130,6 +130,18 @@ assert.equal(part("textarea").value, "Kept.");
 assert.equal(send().disabled, false);
 assert.equal(rowSays(), word("unsent"));
 
+// what is typed while one is on its way stays: the answer clears only what was sent
+let heard = (): void => undefined;
+p = await page(["quiet"], (server) => { server.feedback = () => new Promise((done) => { heard = () => { done(undefined as never); }; }); });
+openMore(p.root, "feedback");
+type("One.");
+send().click();
+await wait(5);
+type("One. Two.");
+heard();
+await until(() => line() === word("feedback_thanks"));
+assert.equal(part("textarea").value, "Two.");
+
 // a wide page: the rail holds Settings, Feedback and Sound, and Settings opens the rows beside itself, without Feedback
 p = await page(["quiet"], () => { Object.assign(window, { matchMedia: () => ({ matches: true, addEventListener: () => undefined }) }); });
 const up = (): string[] => sheet()?.children.map((k) => k.className) ?? [];
