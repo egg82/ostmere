@@ -74,7 +74,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     go: (page, id) => {
       tapFeedback();
       made.leaving?.();
-      ctx.goTo({ page, id });
+      ctx.goTo({ page, id, open: page === "card" });
     },
   };
 

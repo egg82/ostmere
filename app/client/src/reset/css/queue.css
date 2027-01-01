@@ -15,6 +15,7 @@ button.tq-pick { grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: .5rem
 .tq-pick > i { font-style: normal; color: var(--ink-dim); }
 .tq-words { display: block; min-width: 0; }
 button.tq-words { width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tq-row button.tq-words:focus-visible { outline-offset: 3px; }   /* it has no padding: inside, the ring crosses its words */
 .tq-full { margin-left: .25em; color: var(--ink); }
 .tq-pick small { display: block; font-size: var(--t-meta); color: var(--ink); }
 .tq-pick small > span { display: inline-block; margin-right: .7em; }
