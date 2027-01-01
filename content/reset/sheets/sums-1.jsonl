@@ -491,7 +491,7 @@
 {"stretch": "iii-4", "from": "r_claim", "source": "rate:iii-4/r_claim"}
 {"stretch": "iii-4", "from": "r_collar", "source": "abs(rate:iii-4/r_collar)"}
 {"stretch": "iii-4", "from": "r_cradle_oliver", "source": "rate:iii-4/r_cradle_oliver"}
-{"stretch": "iii-4", "from": "r_deep_paper", "source": "rate:iii-4/r_deep_paper"}
+{"stretch": "iii-4", "from": "r_deep_paper", "source": "pays:deep_walk.old_paper"}
 {"stretch": "iii-4", "from": "r_feed_1", "source": "rate:iii-4/r_feed_1"}
 {"stretch": "iii-4", "from": "r_feed_cost", "source": "abs(rate:iii-4/r_feed_cost)"}
 {"stretch": "iii-4", "from": "r_greens_share", "source": "rate:iii-4/r_greens_share"}
@@ -506,11 +506,11 @@
 {"stretch": "iii-4", "from": "the days in r_house_leak", "source": "4", "as": "words"}
 {"stretch": "iii-4", "from": "the days in r_house_leak, less those gone", "source": "max(1, 4 - days:nest_roof)", "as": "words"}
 {"stretch": "iii-4", "from": "the feeds in rates", "source": "3", "as": "words"}
-{"stretch": "iii-4", "from": "the loads in deep_again's pays", "source": "pays:deep_again.deep_again"}
-{"stretch": "iii-4", "from": "the loads in deep_walk's pays", "source": "pays:deep_walk.deep_walk"}
+{"stretch": "iii-4", "from": "the loads in deep_again's pays", "source": "pays:deep_again.ruddle"}
+{"stretch": "iii-4", "from": "the loads in deep_walk's pays", "source": "pays:deep_walk.ruddle"}
 {"stretch": "iii-4", "from": "the name of whoever is in deep_down", "source": "game:deep_down_name"}
 {"stretch": "iii-4", "from": "the places on the job", "source": "slots:deep_walk", "as": "words"}
-{"stretch": "iii-4", "from": "the rest of the loads", "source": "pays:deep_walk.deep_walk - rate:iii-4/r_deep_paper"}
+{"stretch": "iii-4", "from": "the rest of the loads", "source": "pays:deep_walk.ruddle"}
 {"stretch": "iii-4", "from": "what clamp_burns takes", "source": "takes:clamp_burns.charcoal"}
 {"stretch": "iii-4", "from": "what lewis_red gives", "source": "gives:lewis_red.ruddle"}
 {"stretch": "iii-4", "from": "what martin_one takes", "source": "takes:martin_one.iron", "as": "words"}
@@ -736,15 +736,15 @@
 {"stretch": "iii-8", "from": "r_camp_ruddle", "source": "rate:iii-8/r_camp_ruddle"}
 {"stretch": "iii-8", "from": "r_claim_2", "source": "rate:iii-8/r_claim_2"}
 {"stretch": "iii-8", "from": "r_haul_arch", "source": "rate:iii-8/r_haul_arch"}
-{"stretch": "iii-8", "from": "r_haul_arch_red", "source": "abs(rate:iii-8/r_haul_arch_red)"}
+{"stretch": "iii-8", "from": "r_haul_arch_red", "source": "rate:iii-8/r_haul_arch_red"}
 {"stretch": "iii-8", "from": "r_haul_melt", "source": "rate:iii-8/r_haul_melt"}
-{"stretch": "iii-8", "from": "r_haul_melt_red", "source": "abs(rate:iii-8/r_haul_melt_red)"}
+{"stretch": "iii-8", "from": "r_haul_melt_red", "source": "rate:iii-8/r_haul_melt_red"}
 {"stretch": "iii-8", "from": "r_haul_salv", "source": "rate:iii-8/r_haul_salv"}
-{"stretch": "iii-8", "from": "r_haul_salv_red", "source": "abs(rate:iii-8/r_haul_salv_red)"}
+{"stretch": "iii-8", "from": "r_haul_salv_red", "source": "rate:iii-8/r_haul_salv_red"}
 {"stretch": "iii-8", "from": "r_lamps", "source": "abs(rate:iii-8/r_lamps)"}
 {"stretch": "iii-8", "from": "r_lamps_chitin", "source": "rate:iii-8/r_lamps_chitin"}
 {"stretch": "iii-8", "from": "r_lamps_still", "source": "abs(rate:iii-8/r_lamps_still)"}
-{"stretch": "iii-8", "from": "r_look_ruddle", "source": "abs(rate:iii-8/r_look_ruddle)"}
+{"stretch": "iii-8", "from": "r_look_ruddle", "source": "rate:iii-8/r_look_ruddle"}
 {"stretch": "iii-8", "from": "r_mine_hugh", "source": "rate:iii-8/r_mine_hugh"}
 {"stretch": "iii-8", "from": "r_mine_ralph", "source": "rate:iii-8/r_mine_ralph"}
 {"stretch": "iii-8", "from": "r_need_bed_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_bed_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-8/r_need_bed_drift_lesser"}, {"when": "always", "source": "rate:iii-8/r_need_bed_still_lesser"}]}
