@@ -8,7 +8,7 @@ from collections.abc import Callable, Sequence
 from PIL import Image, ImageDraw
 
 from draw import kit
-from pieces.forms.drawn import painted
+from pieces.forms.drawn import glow, over, painted
 from pieces.ops import CLEAR, remap, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
@@ -64,7 +64,8 @@ def sick_fire_ring(_: Sequence[Image.Image]) -> States:
     out.alpha_composite(painted(18, 10, coal), (6, 7))
     for x, y in sorted(((15 + 12 * math.cos(a * math.pi / 6), 11 + 7 * math.sin(a * math.pi / 6)) for a in range(12)), key=lambda p: p[1]):
         out.alpha_composite(stone, (max(round(x - stone.width / 2), 0), max(min(round(y - stone.height / 2), 22 - stone.height), 0)))
-    return {"_ring": out}
+    soft = glow(30, 20, (hot[2], hot[1]), 90, 0)(0)
+    return {"_ring": out, "sick_fire_glow": over((soft, 14, 16), size=(58, 42))}
 
 
 def warm_bed(_: Sequence[Image.Image]) -> States:
