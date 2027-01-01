@@ -567,7 +567,7 @@
 {"record": "iii-8/camp_ore", "piece": "ore", "day": "home", "night": "home", "fit": "near", "wants": "dark ore of its own, and the split face of the lump"}
 {"record": "iii-8/name_on_rock", "day": "rock_scratched", "night": "rock_scratched", "fit": "best", "wants": null}
 {"record": "iii-8/trade_roots", "piece": "greens", "layer": "ground", "day": "trade", "night": [{"when": "fed_trade=whole & fifth_is=bed", "state": "trade_warm"}, {"when": "always", "state": "trade"}], "fit": "near", "wants": "root tops in the bed"}
-{"record": "iii-8/second_anchor", "layer": "cover", "foot": [-62, 10], "piece": "cut_stones", "day": "squared", "night": "squared", "fit": "best", "wants": null}
+{"record": "iii-8/second_anchor", "foot": [-91, 14], "piece": "cut_stones", "day": "squared", "night": "squared", "fit": "best", "wants": null}
 {"record": "iii-8/two_notches_pole", "piece": "notched_pole", "day": "two_top", "night": "two_top", "fit": "best", "wants": null}
 {"record": "iii-9/stiff_cloths", "piece": "marker_stakes", "day": "stiff", "night": "stiff", "fit": "best", "wants": null}
 {"record": "iii-9/raced_road", "day": "two_heights", "night": "two_heights", "fit": "best", "wants": null}
