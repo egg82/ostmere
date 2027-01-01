@@ -192,19 +192,20 @@ class Folk(Crews):
         if work and crew and not mine and not idle and (also := rounds(self.town, who, self.own(who))):
             work = self.work_of(crew, also, cant, off)
         unset = who != PLAYER and not idle and not keeps_to_mix(self.town, who, crew, can)
-        made = alike(self._makers(who, (*open_, *theirs))) if unset else ()
+        made = alike(self._makers(who, (*open_, *theirs), picked=not unset))
         now = (*own, *work) if crew and crew == self.town_mix_of.get(who) else (*work, *own)
         return (*alike(firsts(self.town, who, self.own(who))), *made, *now, *(alike(open_) if unset else ()))
 
-    def _makers(self, who: PersonId, could: tuple[CardId, ...]) -> tuple[CardId, ...]:
-        return makers(self.town, who, lambda named: self._is(named, who), could)
+    def _makers(self, who: PersonId, could: tuple[CardId, ...], picked: bool) -> tuple[CardId, ...]:
+        return makers(self.town, who, lambda named: self._is(named, who), could, picked) if who != PLAYER else ()
 
     def times_of(self, who: PersonId, off: Set[CardId]) -> Iterable[split.Timed]:
         """Their time in parts. `off`: what a hurt keeps them from."""
         claims, mix, cant = self.claims_of(who), self.crew_of.get(who), self.cant_of(who)
         open_ = tuple(card for card in (*self.for_all, *self.own(who)) if card not in cant)
         if mix and mix == self.town_mix_of.get(who) and not self._that_can(shares_now(self.town, who, self.can(who)), {*open_}):
-            return split.split(self.town, mix, without(alike(firsts(self.town, who, self.own(who))), off), open_, off, claims)
+            first = (*alike(firsts(self.town, who, self.own(who))), *alike(self._makers(who, open_, picked=True)))
+            return split.split(self.town, mix, without(first, off), open_, off, claims)
         day = without(self.day_of(who), off)
         return ((WHOLE, after_claims(day, claims, self.in_order(who)) if claims else day, claims),)
 
