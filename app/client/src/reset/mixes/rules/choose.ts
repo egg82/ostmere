@@ -39,6 +39,7 @@ export function chooser(className: string, picked: (value: string) => void): Cho
   /** `then` runs once a tile is picked, and not if the sheet is only shut. */
   const open = (then?: () => void): void => {
     after = then;
+    button.focus({ preventScroll: true });   // the sheet, shut, gives the focus back to it, and not to what opened it, which may be gone
     sheet.showModal();
     back.set(true);
     lists.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus();
@@ -59,7 +60,6 @@ export function chooser(className: string, picked: (value: string) => void): Cho
       const next = after;
       after = undefined;
       shut();
-      button.focus();
       if (c.id !== value) picked(c.id);
       next?.();
     });
