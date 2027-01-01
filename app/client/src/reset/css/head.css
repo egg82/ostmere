@@ -33,6 +33,7 @@ button.goal-line, .head-tile { cursor: pointer; }
 .need-panel[hidden], .need-panel > section[hidden], .need-panel :is(.rate-go, .need-line, .need-new)[hidden] { display: none; }
 .need-panel { padding-bottom: .5rem; }
 .need-line { margin: 0; padding: 0 1rem; }
+.need-panel .price { padding: 0 1rem; }
 .need-panel .rule-row { display: block; }
 .need-rule > .need-new { margin: .5rem 1rem 0; }
 

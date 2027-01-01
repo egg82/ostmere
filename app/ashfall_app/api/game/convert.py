@@ -11,7 +11,7 @@ from .day import days
 from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row, tap_rule
 from .convert_drawn import people, picture, places, press, sheet, sound
-from .convert_work import answers, card, setting
+from .convert_work import answers, card, priced, setting
 from .convert_words import beside, book_marks, chapter, end, ended, home_line, line, link, note, revision, scene, talk_line
 from .names import Names
 from .picture import Down
@@ -42,6 +42,7 @@ def wire_view(v: View) -> view.View:
 
 def _felt(n: Names, f: FeltView) -> around.Felt:
     return around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone, need_out=f.need_out, brought=_felt_out(f.brought), ends_at=f.ends_at,
+                       ends_holding=priced(n, [f.ends_holding])[0] if f.ends_holding else None,
                        helps=list(f.helps), waiting=list(f.waiting), new_rule=None if f.new_rule is None else tap_rule(n, f.new_rule))
 
 
