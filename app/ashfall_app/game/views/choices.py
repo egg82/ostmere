@@ -201,8 +201,8 @@ class CardView:
     """The stores on screen that it makes."""
     laid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """How much of `inputs` lies in the pile already, and won't come out of the store."""
-    gathered_at: Mapping[StoreId, int | None] = field(default_factory=dict[StoreId, int | None])
-    """For each short store of `inputs` that fills the pile, when it will have enough. None: nobody can say."""
+    gathered_at: Mapping[StoreId, tuple[int, int | None]] = field(default_factory=dict[StoreId, tuple[int, int | None]])
+    """For each short store of `inputs` that fills the pile, the rate of the two together and when there will be enough. None: nobody can say."""
     makes: tuple[tuple[StoreId, int], ...] = ()
     """What the round puts in those, in engine units, where that is sure as things are now, before there is room for it or not."""
     makes_whole: tuple[StoreId, ...] = ()

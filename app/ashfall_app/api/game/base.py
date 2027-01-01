@@ -51,6 +51,8 @@ class Amount(Counted):
 class Gathering(Wire):
     """A store that fills the job's pile while it is short."""
 
+    rate: Rate
+    """What comes in to the store and the pile together."""
     enough_at: At | None
     """When the pile and the store will hold what is asked, as things go now. Null: nobody can say."""
 

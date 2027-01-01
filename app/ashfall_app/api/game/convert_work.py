@@ -53,9 +53,13 @@ def _answer(n: Names, a: AnswerView) -> questions.Answer:
     )
 
 
-def priced(n: Names, rows: Iterable[tuple[str, int, int | None]], laid: Mapping[StoreId, int] = MappingProxyType({}), gathered_at: Mapping[StoreId, int | None] = MappingProxyType({})) -> list[work.Price]:
+def _gathering(seen: tuple[int, int | None] | None) -> Gathering | None:
+    return None if seen is None else Gathering(rate=seen[0], enough_at=seen[1])
+
+
+def priced(n: Names, rows: Iterable[tuple[str, int, int | None]], laid: Mapping[StoreId, int] = MappingProxyType({}), gathered_at: Mapping[StoreId, tuple[int, int | None]] = MappingProxyType({})) -> list[work.Price]:
     """Rows of a store, what is needed and what there is, and what is laid by of it."""
-    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have, laid_units=laid.get(StoreId(s), 0), gathering=Gathering(enough_at=gathered_at[StoreId(s)]) if s in gathered_at else None, one=n.maybe(Named.ONE_OF, s)) for s, need, have in rows]
+    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have, laid_units=laid.get(StoreId(s), 0), gathering=_gathering(gathered_at.get(StoreId(s))), one=n.maybe(Named.ONE_OF, s)) for s, need, have in rows]
 
 
 def _odds(n: Names, odds: Odds | None) -> work.Odds | None:

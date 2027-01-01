@@ -1295,6 +1295,8 @@ export interface components {
          * @description A store that fills the job's pile while it is short.
          */
         Gathering: {
+            /** @description What comes in to the store and the pile together. */
+            rate: components["schemas"]["Rate"];
             /** @description When the pile and the store will hold what is asked, as things go now. Null: nobody can say. */
             enough_at: components["schemas"]["At"] | null;
         };

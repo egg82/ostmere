@@ -3674,6 +3674,10 @@
         "additionalProperties": false,
         "description": "A store that fills the job's pile while it is short.",
         "properties": {
+          "rate": {
+            "$ref": "#/components/schemas/Rate",
+            "description": "What comes in to the store and the pile together."
+          },
           "enough_at": {
             "anyOf": [
               {
@@ -3687,6 +3691,7 @@
           }
         },
         "required": [
+          "rate",
           "enough_at"
         ],
         "title": "Gathering",
