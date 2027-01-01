@@ -30,7 +30,7 @@ assert.deepEqual([8, 9].map((i) => p.lines()[i]!.querySelector(".name")!.textCon
 box().click();
 await wait();
 assert.deepEqual(p.server.asked, [{ after: 312, action: shown("scene_shown", long.scene_id) }]);
-assert.deepEqual(p.root.querySelectorAll(".moved > li").map((n) => n.textContent), ["Out of the stores: 4 red paint", "Into the stores: 12 buttons"]);
+assert.deepEqual(p.root.querySelectorAll(".moved > li > .heard-only").map((n) => n.textContent), ["Into the stores: 12 buttons", "Out of the stores: 4 red paint"]);
 assert.equal(p.main().textContent, "Close");
 assert.equal(p.lines().length, 45, "the next view waits for the player");
 p.main().click();
@@ -90,4 +90,4 @@ assert.ok(gift);
 p = await page(["scene_45_lines"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), (v) =>
   ({ ...v, scene: { ...v.scene!, lines: v.scene!.lines.slice(0, 1), moved: [{ ...gift, units: 0 }, { ...gift, units: 1 }, gift] } })); });
 await wait();
-assert.deepEqual(p.root.querySelectorAll(".moved > li").map((n) => n.textContent), ["Into the stores: 12 buttons"]);
+assert.deepEqual(p.root.querySelectorAll(".moved > li > .heard-only").map((n) => n.textContent), ["Into the stores: 12 buttons"]);

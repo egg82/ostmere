@@ -6,9 +6,12 @@ from ..design.catalogue import Catalogue
 from ..design.cards import Sets
 from ..design.ids import StateId
 from ..design.records import Beat
+from ..engine.core.ids import StoreId
 from ..economy.bill.first_day import began
 from ..economy.bill.paying import unsettled
 from ..economy.fires import Firing
+from ..economy.loads import brought
+from ..economy.nights.jars import JARS
 from ..economy.loop import Over
 from ..economy.state import Finished
 from ..economy.steps import Dawn, Step, Stop, Watched
@@ -91,13 +94,17 @@ def stopped_short(save: Save) -> bool:
 
 def kept(save: Save, catalogue: Catalogue, step: Step, seam: Seam) -> Save:
     """What the economy stopped for, or a dawn or a visit brought, taken into the story."""
+    had = save.economy
     if done := step.finished:
         told = steps.card_done(save.story, catalogue, facts_of(save, catalogue, seam), Finish(done.card, done.stage, done.outcome, done.at, done.pays),
                                since(save.calendar), went(done.card, done.trip, done.settings))
         save = taken_in(save, catalogue, told, seam)[1]
     for sets in step.sets:
         save = put(save, catalogue, sets, seam)
-    return landed(settled(save, catalogue, seam), catalogue, seam)
+    save = settled(save, catalogue, seam)
+    if done:   # jars are counted by the story and poured as the town settles
+        save = replace(save, economy=brought.gained(had, save.economy, catalogue.cards[done.card], StoreId(JARS)))
+    return landed(save, catalogue, seam)
 
 
 def put(save: Save, catalogue: Catalogue, sets: Sets, seam: Seam) -> Save:

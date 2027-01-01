@@ -1,10 +1,20 @@
 // What plays next, and how far one press takes it. Pure.
 import type { Wire } from "../../api/reset";
+import { gains, type Gain } from "../shell/amounts";
 import type { WordId } from "../shell/words";
 
 type Line = Wire["Line"];
 type View = Wire["View"];
 type Ended = Wire["Ended"];
+
+/** A line, with what the trip it ends brought under it. */
+export type Said = Line & { readonly brought?: readonly Gain[] };
+
+/** What a job said as it ended, what it brought under the last of it. */
+export function wordsOf(view: View, e: Ended): readonly Said[] {
+  const brought = gains(view.stores, e.gained);
+  return brought.length === 0 ? e.lines : e.lines.map((l, i) => i === e.lines.length - 1 ? { ...l, brought } : l);
+}
 
 /** The heading over each part of the coming home. The opener has none. */
 const PART_HEADS: Partial<Record<Wire["HomePart"], WordId>> = { finished: "heading/finished", waiting: "heading/still_waiting", lost: "heading/lost" };
@@ -44,7 +54,7 @@ export function playOf(view: View, past: ReadonlySet<string>, fits: Fits, stood:
   if (!scene || !toCome(scene, past)) return null;
   const before = owedBy(view, past).filter((e) => !stood(e)), earlier = before.filter((e) => e.at !== scene.at);
   if (earlier.length > 0) return endsPlay(view, earlier, true);
-  const words = before.flatMap((e) => e.lines);
+  const words = before.flatMap((e) => wordsOf(view, e));
   return { ...scenePlay(scene), lines: [...words, ...scene.lines], first: words.length + 1, ends: before.map(endKey), heard: idsOf(words) };
 }
 
@@ -52,7 +62,7 @@ export function playOf(view: View, past: ReadonlySet<string>, fits: Fits, stood:
  * One with more to tell after it isn't: the server sends that as soon as it hears of the scene, and it could cover the strip or push the lines out unread. */
 export function shortScene(view: View, past: ReadonlySet<string>, drawing: string | null, holds: (lines: readonly Line[]) => boolean): Play | null {
   const { scene } = view;
-  if (!scene || !toCome(scene, past) || ownScreen(view, past, (ends) => holds(ends.flatMap((e) => e.lines)))) return null;
+  if (!scene || !toCome(scene, past) || ownScreen(view, past, (ends) => holds(ends.flatMap((e) => wordsOf(view, e))))) return null;
   if (scene.more || scene.lines.length > 2 || scene.lines.some((l) => l.tap !== null)) return null;
   const here = scene.picture === null || scene.picture.drawing === drawing;
   return here && holds(scene.lines) ? scenePlay(scene) : null;
@@ -68,7 +78,7 @@ function ownScreen(view: View, past: ReadonlySet<string>, fits: Fits): Play | nu
 }
 
 function endsPlay(view: View, ends: readonly Ended[], whole: boolean): Play {
-  const lines = ends.flatMap((e) => e.lines), keys = ends.map(endKey);
+  const lines = ends.flatMap((e) => wordsOf(view, e)), keys = ends.map(endKey);
   return { key: keys.join(" "), whole, first: whole ? lines.length : 1, sceneId: null, lines, heads: new Map(), picture: view.picture, moved: [], ends: keys, heard: idsOf(lines), more: false };
 }
 

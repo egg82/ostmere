@@ -3,12 +3,13 @@ from collections.abc import Iterable
 from dataclasses import replace
 from fractions import Fraction
 
-from ...engine.core.ids import LineKey
+from ...engine.core.ids import CardId, LineKey
 from ...design.conditions import Facts
 from ...design.ids import PLAYER, PersonId
 from ...design.records import HOME_SEQ, Beat, HomePart
 from ...design.sides import point
 from ...economy.cards import state_of
+from ...economy.loads import brought
 from ...economy.loop import Loop
 from ...economy.stages import finished, unlisted
 from ...story.lines import called as story_called
@@ -117,6 +118,7 @@ def home(d: Desk, on: OnScreen) -> tuple[HomeSpoken, ...]:
 def ended(d: Desk) -> tuple[EndedView, ...]:
     """One that ended after a scene nobody has read is told after it (EN22). A card the page never lists is here for its words alone."""
     owed, out = set(d.real.page.unheard), list[EndedView]()
+    given = set[tuple[CardId, int]]()   # what a trip brought is said once, under the newest words of its end
     for e in reversed(d.real.page.last.ended):   # an outcome's line is said each time, and is the newest one's to show
         if waits(d.real.page, e, d.real.story.unshown):
             continue
@@ -128,9 +130,12 @@ def ended(d: Desk) -> tuple[EndedView, ...]:
         card = d.catalogue.cards.get(e.result.finish.card)
         if not card or not (e.result.lines or not unlisted(card)):
             continue
+        finish = (e.result.finish.card, e.result.finish.at)
+        got = () if finish in given else tuple(x for x in brought.of(d.save.economy.tallies, *finish) if x[0] in d.catalogue.shown_stores)
+        given.add(finish)
         out.append(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
                              tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts), e.replaced,
-                             e.at, bool(owed & lines), card.stages is not None and not finished(state_of(d.save.economy, card.id), card)))
+                             e.at, bool(owed & lines), card.stages is not None and not finished(state_of(d.save.economy, card.id), card), got))
         owed -= lines
     return tuple(reversed(out))
 
