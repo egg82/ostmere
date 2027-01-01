@@ -16,9 +16,10 @@ from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .cardlife.comes_round import not_yet
 from .cardlife.odds import odds_now, parts
-from .changes import admitted, ends, shift
+from .changes import ends
 from .fires import between_loads, taken_along
 from .food import fed, noted, spared
+from .loads import brought as brought_in
 from .hands.by_share import by_share
 from .answered import credit
 from .hands.mixes import has_share
@@ -254,9 +255,7 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
         economy = replace(credit(economy, card.id) if state.tapped else economy, days={**economy.days, PLAYER: replace(day, tap=None if started_once(card) else day.tap, step=None)})
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
-    for store, n in brought.items():
-        town = replace(town, economy=shift(town, store, admitted(town, store, n, card.comes_again)))
-    return town.economy, Finished(card.id, stage, economy.time, last, trip, None, state.settings, brought, state.pays)
+    return brought_in.taken(town, card, brought), Finished(card.id, stage, economy.time, last, trip, None, state.settings, brought, state.pays)
 
 
 def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:

@@ -3400,6 +3400,14 @@
             "$ref": "#/components/schemas/At",
             "description": "When it ended. With the card, which end this is."
           },
+          "brought": {
+            "description": "What the trip put in the stores, said under its words. Empty: nothing, or a job that is no trip.",
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Brought",
+            "type": "array"
+          },
           "unheard": {
             "description": "In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).",
             "title": "Unheard",
@@ -3419,6 +3427,7 @@
           "hurts",
           "replaced",
           "at",
+          "brought",
           "unheard",
           "left_undone"
         ],

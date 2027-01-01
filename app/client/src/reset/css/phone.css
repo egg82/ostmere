@@ -14,7 +14,7 @@
   .strip, .strip .words, .strip .who > .name { font-size: var(--t-body); line-height: 1.35; }
   .strip .said + .said { margin-top: 0; }
   .strip .who > .face { --side: calc(1.35 * var(--t-body) / var(--ts, 1)); margin: 0 .4rem 0 0; --face-text: var(--t-body); }
-  .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
+  .strip > .lines > .said:not(:last-child) :is(.words, .moved) { color: var(--ink-dim); }
 
 
   /* the season is on Tasks and on Town */

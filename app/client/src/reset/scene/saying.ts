@@ -6,7 +6,8 @@ import type { ScreenContext, View } from "../shell/screen";
 import type { WordId } from "../shell/words";
 import { leads, linked } from "../talk/leads";
 import { face } from "./face";
-import { sameVoice } from "./play";
+import type { Gain } from "../shell/amounts";
+import { sameVoice, type Said } from "./play";
 import { opens } from "../sound/press";
 
 type Line = Wire["Line"];
@@ -52,10 +53,9 @@ export class Saying {
   }
 
   /** What went in the stores and what came out, after the last line. */
-  moved(amounts: readonly { text: string; out: boolean }[]): void {
+  moved(amounts: readonly Gain[]): void {
     if (amounts.length === 0) return;
-    const list = el("ul", "moved");
-    list.append(...amounts.map((a) => el("li", a.out ? "out" : "in", a.text)));
+    const list = movedList(this.ctx, amounts);
     const more = this.moreBelow();   // lines still to be read: they stay where they are
     this.part.append(list);
     if (!more) this.node.scrollTop = this.node.scrollHeight;
@@ -81,8 +81,20 @@ export class Saying {
 
 }
 
-/** One line, with who says it over it unless the line before was theirs too. */
-export function lineNode(ctx: ScreenContext, line: Line, same: boolean, following: Following | null = null): HTMLElement {
+function movedList(ctx: ScreenContext, amounts: readonly Gain[]): HTMLElement {
+  const list = el("ul", "moved");
+  list.append(...amounts.map((a) => el("li", a.out ? "out" : "in", ctx.word(a.out ? "spent" : "gained", { n: a.n, item: a.item }))));
+  return list;
+}
+
+/** One line, with who says it over it unless the line before was theirs too, and what was brought under it. */
+export function lineNode(ctx: ScreenContext, line: Said, same: boolean, following: Following | null = null): HTMLElement {
+  const node = saidNode(ctx, line, same, following);
+  if (line.brought) node.append(movedList(ctx, line.brought));
+  return node;
+}
+
+function saidNode(ctx: ScreenContext, line: Line, same: boolean, following: Following | null): HTMLElement {
   const node = el("div", `said ${line.voice}`);
   node.dataset.line = line.line;
   if (!same) node.append(whoSays(ctx, line));

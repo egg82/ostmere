@@ -10,7 +10,7 @@ import { page, payload, changed, type Page } from "../../page";
 import { at, send, type Card, type View } from "../tiles";
 
 const end = (card: string, when: number): Wire["Ended"] =>
-  ({ card, name: `the ${card}`, result: null, lines: [], hurts: [{ person: "p", name: "Nan", bed_until: 9e9, work_until: 9e9 }], left_undone: false, replaced: false, at: when, unheard: false });
+  ({ card, name: `the ${card}`, result: null, lines: [], hurts: [{ person: "p", name: "Nan", bed_until: 9e9, work_until: 9e9 }], brought: [], left_undone: false, replaced: false, at: when, unheard: false });
 const OPENED = payload<Wire["Shown"]>("thirty_cards").view.at;
 const other: Partial<Card> = { group: "could_start" };
 const quiet = at([other]);

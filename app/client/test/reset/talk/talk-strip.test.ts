@@ -21,7 +21,7 @@ Object.defineProperties(FakeEl.prototype, {
 const line = (id: string): Line => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}` });
 const talk = (...ids: string[]): View["talk"] => ids.map((id, i) => ({ ...base.talk[i % 3]!, line: id, text: `said ${id}`, reply: false, unheard: true }));
 const replies = (...ids: string[]): View["talk"] => talk(...ids).map((l) => ({ ...l, reply: true }));
-const end = (card: string, ...ids: string[]): Ended => ({ card, name: card, at: base.at - 5, result: null, replaced: false, unheard: true, lines: ids.map(line), hurts: [], left_undone: false });
+const end = (card: string, ...ids: string[]): Ended => ({ card, name: card, at: base.at - 5, result: null, replaced: false, unheard: true, lines: ids.map(line), hurts: [], brought: [], left_undone: false });
 const view = (more: Partial<View> = {}): View => ({ ...base, opened: null, home: [], ended: [], scene: null, top_line: null, notes: [], questions: [], talk: talk("t1", "t2"), ...more });
 
 let skipped = 0;
