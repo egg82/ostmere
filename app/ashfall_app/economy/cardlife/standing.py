@@ -8,6 +8,7 @@ from ...design.ids import PLAYER, PersonId
 from ..cards import set_now, state_of
 from ..skills.learning import skill_of
 from ..skills.tops import NEW, reach
+from ..stages import stays_put
 from ..state import Me, PartyRule, Pick
 from ..stores import Town
 from ..went import HOME
@@ -35,7 +36,7 @@ def rule_for(town: Town, card: Card) -> PartyRule | None:
     rule, doer = town.economy.orders.party, card.doer
     if rule is None or rule.who is Pick.HAND or not isinstance(doer, ByParty) or card.at_share or card.at_dawn:
         return None
-    return rule if first(doer.slots, town.facts.holds) == 1 and not town.facts.holds(doer.waits) else None
+    return rule if first(doer.slots, town.facts.holds) == 1 and not stays_put(town.plan.catalogue, card, town.facts) else None
 
 
 def fills(town: Town, card: Card, rule: PartyRule, can: tuple[PersonId, ...], turns: bool) -> PersonId | Unfilled:
