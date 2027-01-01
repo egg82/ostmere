@@ -14,8 +14,9 @@ from ..cardlife.on_it import on_it
 from ..state import Economy
 
 def _beds(economy: Economy) -> int:
-    there = economy.stores.get(StoreId("beds"))
-    return there.start_value // QUANTITY_SCALE if there else 0
+    """The town's own beds and those of the kin that stand."""
+    there, kin = economy.stores.get(StoreId("beds")), economy.cards.get(CardId("kin_beds"))
+    return (there.start_value // QUANTITY_SCALE if there else 0) + (kin.stage if kin else 0)
 
 
 COUNTS: Mapping[Target, Callable[[Economy], int]] = {Measured("game:dark_now"): lambda economy: int(economy.time >= economy.dusk),

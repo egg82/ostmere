@@ -67,7 +67,7 @@
 23. What was true only while thin_still held, and what it says once the turn clears it:
    iii-6: third_short, fed_floor, fed_reading, fed_small and pushed go back to the full source; r_thin_beds, r_thin_source and thin_still_sign stop.
    iii-7: pot_short, went_cold, fourth_short, fed_sick and sick_n are unset, so no line here may lean on them. pool_fish, sick_stones, sick_lamps, sick_bed and sit_sick leave the board, done or not. o_sickbeds, o_sickfire, o_bowls, o_oil and o_hoard can't open.
-   iii-7's rates that stop: the six r_need_* of the sick's own thing, r_sick_hands, r_gums_slow, r_liver, r_fire_coal, r_fire_carer, r_pool_full, r_hoard_draw. People still ill on that day have no rate at all.
+   iii-7's rates that stop: the six r_need_* of the sick's own thing, r_gums_slow, r_liver, r_fire_coal, r_fire_carer, r_pool_full, r_hoard_draw. People still ill on that day have no rate at all.
    Proposed: whoever is still ill is up within the days they had left, and the real game counts them.
    Ruled (design session 25): yes.
 
