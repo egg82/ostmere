@@ -40,8 +40,11 @@ def works(made: Catalogue) -> Iterator[str]:
 
 
 def light_only(made: Catalogue) -> Iterator[str]:
-    """Nothing reads that such a scene has played, or a state it sets: it may never play for a player who is out at every light."""
-    beats = {b.id: b for b in made.beats.values() if b.light_only}
+    """From the first stretch with a card that `keeps_player_out`, nothing may read that such a scene has played, or a state it sets.
+    That is: it comes again, and its party can take the player, for any time at any place, or it leaves them on the road."""
+    order = {s.id: s.order for s in made.stretches}
+    out = min((order[c.stretch] for c in made.cards.values() if c.keeps_player_out), default=len(order) + 1)
+    beats = {b.id: b for b in made.beats.values() if b.light_only and order[b.stretch] >= out}
     if not beats:
         return
     sets = {state: b.id for b in beats.values() for group in (b.sets, *(line.sets for line in made.lines.get(b.id, ()))) for state in group}
