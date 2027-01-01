@@ -141,7 +141,7 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     if handover.due(save, catalogue):
         moved = handover.hand_over(save, catalogue, lambda now: seam.town(now.economy, catalogue, facts_of(now, catalogue, seam)))
         return settled(moved, catalogue, seam)
-    save = handover.names_heirs(handover.chosen_late(save, catalogue), catalogue, lambda save: seam.town(save.economy, catalogue, now.facts))
+    save = handover.chosen_late(save, catalogue)
     if MIX_NAMES not in save.story.since:   # before the crews' jobs go, while each mix still has what it was named for
         mixes = mix_names.unnamed(save.economy.mixes, lambda card: {line.text for line in catalogue.lines.get(f"card:{card}", ()) if line.text})
         story = replace(save.story, since={**save.story.since, MIX_NAMES: since(save.calendar)})
@@ -152,5 +152,7 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
             economy = crews_mixes.mended(seam.town(economy, catalogue, facts_of(save, catalogue, seam)))
         story = replace(save.story, since={**save.story.since, CREWS_JOBS: since(save.calendar)})
         save = replace(save, economy=economy, story=story)
+    # after the names that an old save was given are taken out, as a mix that the player named stays as it is
+    save = handover.names_heirs(save, catalogue, lambda save: seam.town(save.economy, catalogue, now.facts))
     level = seam.known(save.economy, catalogue).arcana()
     return replace(save, economy=arcana.keep_level(save.economy, arcana.COUNTS_FROM in story.opened, level))

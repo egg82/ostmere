@@ -6,8 +6,8 @@ from fractions import Fraction
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER, PersonId, StateId
 from ashfall_app.economy.needs.rules_over import Gone, over_by
-from ashfall_app.economy.state import Day, NeedIs, OnStore, SeasonIs, TapRule
-from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, NeedIs, OnStore, Part, SeasonIs, TapRule
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game.joint import settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
@@ -28,6 +28,14 @@ def ruled(save: Save, made: Catalogue, *rules: TapRule) -> list[tuple[str, Gone 
     assert replace(got, rules=tuple(replace(rule, card=was.card) for rule, was in zip(got.rules, rules, strict=True) if isinstance(rule, TapRule))) == day
     town = town_of(now, made)
     return [(rule.card, over_by(town, rule)) for rule in got.rules if isinstance(rule, TapRule)]
+
+
+def held(save: Save, made: Catalogue, mix: Mix, when: NeedIs = HUNGRY, active: MixId | None = None) -> tuple[Part, ...]:
+    """What a mix that a rule runs holds once the save is settled. The rule and the day are as they were."""
+    day = Day(active, (MixRule(when, mix.id),), made=(0,))
+    now = settled(replace(save, economy=replace(save.economy, mixes=(mix,), days={PLAYER: day})), made, Seam())
+    assert now.economy.days[PLAYER] == day and decode(encode(now)) == now
+    return next(m.parts for m in now.economy.mixes if m.id == mix.id)
 
 
 def high(store: str) -> OnStore:
@@ -53,6 +61,11 @@ def test_a_rule_goes_on_with_the_new_job_only_if_that_does_for_it_what_the_old_o
     pot, roast = CardId("cook_pot"), CardId("cook_roots")
     cooks = gone(stood(after, ("clay_hearth", "hang_pot")), pot)
     assert ruled(cooks, made, TapRule(HUNGRY, roast), TapRule(COLD, pot)) == [("pot_stew", None), (pot, Gone.JOB)], "through two, and a need it doesn't end"
+    one = Mix(MixId("cook_roots.1"), "", (CardShare(roast, 6000),))
+    assert held(cooks, made, one) == (CardShare(CardId("pot_stew"), 6000),), "a mix of that job alone is a rule on it"
+    two = replace(one, parts=(*one.parts, CardShare(pot, 4000)))
+    for mix, when, active in (replace(one, name="Mine"), HUNGRY, None), (two, HUNGRY, None), (one, HUNGRY, one.id), (one, COLD, None):
+        assert held(cooks, made, mix, when, active) == mix.parts, (mix, when, active)
     on_stores = TapRule(high("roots"), pot), TapRule(high("meals"), pot), TapRule(at_most("roots", 5, 9), pot)
     assert ruled(cooks, made, *on_stores) == [("pot_stew", None), (pot, Gone.JOB), (pot, Gone.JOB)], "a high store it uses, one it only fills, a low one it only uses"
     dress = CardId("dress_stone")
