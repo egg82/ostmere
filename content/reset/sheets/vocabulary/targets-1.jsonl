@@ -654,7 +654,6 @@
 {"field": "scope", "phrase": "bait", "kind": "when", "ids": ["bait_now=out"]}
 {"field": "scope", "phrase": "bait_first", "kind": "card", "ids": ["iii-1/bait_first"]}
 {"field": "scope", "phrase": "baldwin", "kind": "person", "ids": ["baldwin"]}
-{"field": "scope", "phrase": "barley ripening", "kind": "when", "ids": ["sixth_is=barley"]}
 {"field": "scope", "phrase": "barley, frost", "kind": "when", "ids": ["sixth_is=barley"]}
 {"field": "scope", "phrase": "barley_rest", "kind": "when", "ids": ["barley_rest=kept"]}
 {"field": "scope", "phrase": "bear_went", "kind": "state", "ids": ["bear_went"]}

@@ -138,8 +138,8 @@ def none_comes_back(effect: Effect) -> bool:
 
 
 def shares_in(share: Effect, rate: Effect) -> bool:
-    """A yield by the day multiplies what a rate brings into a store that both reach, where both name the same scope."""
-    return ((rate.on is On.STORE or share.id in (HER_SHARE, FROSTED) and rate.on is On.YIELD) and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
+    """A yield multiplies what a rate brings into a store that both reach, by the store or as a yield, where both name the same scope."""
+    return (rate.on in (On.STORE, On.YIELD) and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
             and bool(set(town_stores(share)) & set(town_stores(rate))))
 
 
