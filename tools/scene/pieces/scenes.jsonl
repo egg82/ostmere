@@ -185,8 +185,8 @@
 {"record": "ii-1/door_cord", "day": "strung", "night": "strung", "fit": "best", "wants": null}
 {"record": "ii-1/shelf_fungus", "day": "fungus", "night": "fungus", "fit": "near", "wants": "one piece as wide as a table with smaller pieces stacked beside it, off the trunk"}
 {"record": "ii-1/trunk_line", "day": "trunks", "night": null, "fit": "near", "wants": "the dragged line in the ash"}
-{"record": "ii-1/elk_walking", "day": "elk_walk_1", "night": null, "fit": "near", "wants": "shelf fungus on the elk and dragging back feet"}
-{"record": "ii-1/elk_lying", "day": "elk_lying", "night": "elk_lying", "fit": "near", "wants": "the fungus, and the handcart beside it"}
+{"record": "ii-1/elk_walking", "day": "elk_walked", "night": null, "fit": "best", "wants": null}
+{"record": "ii-1/elk_lying", "day": "elk_lying", "night": "elk_lying", "fit": "near", "wants": "the handcart beside it"}
 {"record": "ii-1/elk_ring", "day": "burnt_ring", "night": "burnt_ring", "fit": "near", "wants": "the glow on the first night"}
 {"record": "ii-1/elk_line", "day": "dragged", "night": "dragged", "fit": "best", "wants": null}
 {"record": "ii-1/far_rack", "day": "plain", "night": "plain", "fit": "near", "wants": "a rough rack over a low fire with black strips, and its glow"}
@@ -305,7 +305,7 @@
 {"record": "ii-6/ward_line_post", "piece": "hair_wards", "day": "line", "night": "line", "fit": "near", "wants": "a line of pale ash right round the post, with grey hairs along it"}
 {"record": "ii-6/beds_ashed", "piece": "turned_beds", "foot": null, "day": "stage_2", "night": "stage_2", "fit": "near", "wants": "the earth dark and wet, with frost all round the edge"}
 {"record": "ii-6/steam_far", "day": "column", "night": "column", "fit": "best", "wants": null}
-{"record": "ii-6/herd_back", "piece": "deer_and_elk", "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "twelve deer together, or twice what was left when herd_left=some"}
+{"record": "ii-6/herd_back", "piece": "deer_and_elk", "foot": [296, 146], "day": [{"when": "herd_left=some", "state": "herd_6"}, {"when": "always", "state": "herd_12"}], "night": [{"when": "herd_left=some", "state": "herd_6_lying"}, {"when": "always", "state": "herd_12_lying"}], "fit": "best", "wants": null}
 {"record": "ii-6/bend_stump", "day": "bare", "night": "bare", "fit": "best", "wants": null}
 {"record": "ii-6/bend_stake", "piece": "marker_stakes", "day": "cloth", "night": "cloth", "fit": "best", "wants": null}
 {"record": "ii-6/bend_lamp", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "best", "wants": null}
@@ -320,8 +320,8 @@
 {"record": "ii-6/antlers_hall", "day": "wall", "night": "wall", "fit": "best", "wants": null}
 {"record": "ii-6/antlers_store", "piece": "antlers", "day": "ground", "night": "ground", "fit": "near", "wants": "a hide over them, with only the points showing"}
 {"record": "ii-6/iron_heap", "day": null, "night": null, "fit": "none", "wants": "a heap of brown iron bars and straps"}
-{"record": "ii-6/post_bulls", "day": null, "night": "elk_lying", "fit": "near", "wants": "pressed places along the wall by day"}
-{"record": "ii-6/rut_ring", "day": "locked", "night": "locked", "fit": "near", "wants": "the trampled ring of ash"}
+{"record": "ii-6/post_bulls", "foot": [372, 176], "day": "bulls_pressed", "night": "bulls_lying", "fit": "best", "wants": null}
+{"record": "ii-6/rut_ring", "day": "locked", "night": "locked", "fit": "best", "wants": null}
 {"record": "ii-7/black_door", "day": "black", "night": "black", "fit": "near", "wants": "frost all round the door and none on it"}
 {"record": "ii-7/black_door_wedged", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the black door jammed open with a bent bar, and the rock round it scorched brown"}
 {"record": "ii-7/black_door_dead", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the black door standing open with frost on it, the bent bar and brown rock when done:wedge, and a lamp inside by night"}
