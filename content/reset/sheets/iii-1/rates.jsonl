@@ -52,3 +52,4 @@
 {"id": "r_cap_timber", "when": "seen:first_shift", "what": "timber the store holds", "amount": 96, "source": "A cart load", "acts": {"on": "cap", "of": "timber", "op": "set", "per": null}}
 {"id": "r_cap_ore", "when": "done:first_face", "what": "ore the store holds", "amount": 96, "source": "A cart load", "acts": {"on": "cap", "of": "ore", "op": "set", "per": null}}
 {"id": "r_ore_day", "when": "done:first_face & colony_way!=lit", "what": "times the ore from every face, with the lift working only by day", "amount": 0.5, "source": "card_colony_dark, half as much ore: r_ore_dark's 6 over r_ore_lit's 12", "acts": {"on": "yield", "of": "ore", "op": "times", "per": null, "scope": "every face"}}
+{"id": "r_room_ruddle", "when": "seen:B28", "what": "loads of ruddle the store has room for", "amount": 72, "source": "ruled (1198): 72 from where ruddle first comes in", "acts": {"on": "cap", "of": "ruddle", "op": "set", "per": null}}
