@@ -157,6 +157,7 @@ _paved = ["_face | grid 3 2 21 15"]
 _squared = ["rect 24 18 stone0", "rect 22 16 stone2 | speck stone1 0.03 | at 1 1", "rect 22 1 stone3 | mul 0.94 0.94 0.94 | at 1 1", "rect 1 16 stone3 | mul 0.86 0.86 0.86 | at 1 1", "rect 22 2 stone1 | at 1 15", "rect 1 16 stone1 | at 22 1"]
 _laid = ["_paved | clear 0 0 4 2 | clear 0 0 2 5 | clear 0 13 2 5 | clear 0 27 3 3 | clear 12 29 5 1 | clear 36 0 6 1 | clear 57 0 6 2 | clear 61 2 2 4 | clear 62 19 1 6 | clear 58 27 5 3", "rect 1 1 ink | fade 0.004 | each 0,0 63,30"]
 in_floor = ["_laid", "_squared | at 20 6"]
+squared = "_squared"
 laid_floor = "_laid"
 _loaf = ["rect 8 6 stone0 | clear 0 0 2 1 | clear 6 0 2 1 | clear 0 1 1 1 | clear 7 1 1 1 | clear 0 5 1 1 | clear 7 5 1 1", "rect 4 1 white3 | mul 0.93 0.91 0.84 | at 2 1", "rect 6 3 white2 | mul 1.0 0.97 0.88 | at 1 2", "rect 2 1 white3 | mul 0.93 0.91 0.84 | at 2 2", "rect 6 1 white1 | at 1 4"]
 pale_1 = ["_loaf | each 0,2", "rect 1 1 ink | fade 0.004 | each 0,0 52,8"]
