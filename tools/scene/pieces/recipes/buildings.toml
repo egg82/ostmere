@@ -75,8 +75,7 @@ wall_3 = "_pales | row 2 46"
 _old = "wall_3 | row 2 56 | mul 0.62 0.66 0.72"
 wall_1 = "_pales | sub 0 0 16 38"
 wall_2 = "_pales"
-# The thatch as dull as the same straw is by the later camp (small_huts._camp_hut).
-_dome = "4 | sub 4 0 88 55 | clear 0 0 3 24 | clear 81 0 7 24 | mul 0.7 0.68 0.72"
+_dome = "4 | sub 4 0 88 55 | clear 0 0 3 24 | clear 81 0 7 24"
 roof = "_dome"
 store = ["wall_3 | sub 2 8 72 30 | at 8 44", "4 | sub 21 55 18 29 | at 35 45", "_dome"]
 holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23,16 30,13"
@@ -204,9 +203,8 @@ _straw = "_roof | sub 0 0 92 47"
 _wide = ["_left | sub 0 0 24 29", "_door | at 24 0", "_right | sub 7 0 24 29 | at 42 0"]
 larger = ["_wide | at 7 27", "_straw | size 80 36"]
 _step = ["rect 24 5 stone0", "rect 22 3 stone2 | at 1 1", "rect 22 1 stone3 | at 1 1"]
-# Its straw as dull as the later camp's, so that a roof keeps its colour from act to act.
-fresh = ["_wide | at 7 27", "_straw | size 80 36 | mul 0.7 0.68 0.72"]
-fresh_frost = ["_wide | at 7 27", "_straw | size 80 36 | mul 0.7 0.68 0.72 | dust frost 2", "_straw | size 80 36 | mul 0.7 0.68 0.72 | sub 0 24 80 12 | at 0 24"]
+fresh = ["_wide | at 7 27", "_straw | size 80 36 | mul 1.12 1.1 0.95"]
+fresh_frost = ["_wide | at 7 27", "_straw | size 80 36 | mul 1.12 1.1 0.95 | dust frost 2", "_straw | size 80 36 | mul 1.12 1.1 0.95 | sub 0 24 80 12 | at 0 24"]
 lane = ["_wide | sub 3 0 60 29 | at 5 25", "_straw | size 70 33"]
 _long_wall = ["_left", "_right | sub 0 0 16 27 | row 2 16 | at 31 0", "_door | at 63 0", "_right | sub 0 0 16 27 | row 4 16 | at 81 0", "_right | at 145 0"]
 _long_roof = ["_straw | sub 0 0 45 47", "_straw | sub 36 0 20 47 | row 5 20 | at 45 0", "_straw | sub 47 0 45 47 | at 143 0"]
