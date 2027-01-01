@@ -339,7 +339,7 @@
 {"record": "ii-7/rope_road", "foot": [138, 224], "layer": "ground", "day": "laid_out", "night": "laid_out", "fit": "best", "wants": null}
 {"record": "ii-7/lift_done", "piece": "cage_and_drum", "foot": [376, 138], "day": "head_roped", "night": "head_roped", "fit": "best", "wants": null}
 {"record": "ii-7/lift_used", "piece": "cage_and_drum", "foot": [376, 138], "day": [{"when": "rope_parted", "state": "head_parted"}, {"when": "always", "state": "head_wound"}], "night": [{"when": "rope_parted", "state": "head_parted_lamp"}, {"when": "always", "state": "head_wound_lamp"}], "fit": "best", "wants": null}
-{"record": "ii-7/the_dog", "day": "sitting", "night": "lying", "fit": "best", "wants": null}
+{"record": "ii-7/the_dog", "foot": [56, 0], "day": "sitting", "night": "lying", "fit": "best", "wants": null}
 {"record": "ii-7/dog_ribs", "day": "ribs", "night": "ribs", "fit": "best", "wants": null}
 {"record": "ii-7/warm_stone_small", "day": "fist", "night": "fist", "fit": "best", "wants": null}
 {"record": "ii-7/tree_taken", "piece": "tree_taken", "foot": [57, 400], "layer": "ground", "day": "bare", "night": "bare", "fit": "best", "wants": null}
