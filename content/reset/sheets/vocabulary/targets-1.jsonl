@@ -728,7 +728,6 @@
 {"field": "scope", "phrase": "dig_cellar", "kind": "card", "ids": ["i-4/dig_cellar"]}
 {"field": "scope", "phrase": "dig_ore", "kind": "card", "ids": ["iii-1/dig_ore"]}
 {"field": "scope", "phrase": "dig_store", "kind": "card", "ids": ["ii-6/dig_store"]}
-{"field": "scope", "phrase": "dig_way=quarry", "kind": "when", "ids": ["dig_way=quarry"]}
 {"field": "scope", "phrase": "digging", "kind": "card", "ids": ["i-1/dig_roots"]}
 {"field": "scope", "phrase": "dog_hurt_now", "kind": "when", "ids": ["dog_hurt_now"]}
 {"field": "scope", "phrase": "dog_went", "kind": "when", "ids": ["dog_went=killed"]}
