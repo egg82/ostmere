@@ -310,7 +310,7 @@
 {"record": "ii-6/bend_stake", "piece": "marker_stakes", "day": "cloth", "night": "cloth", "fit": "best", "wants": null}
 {"record": "ii-6/bend_lamp", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "best", "wants": null}
 {"record": "ii-6/bend_cloth", "piece": "marker_stakes", "day": "cloth", "night": "cloth", "fit": "near", "wants": "the second cloth alone, tied low, with no stake of its own"}
-{"record": "ii-6/stone_house", "day": "whole", "night": "whole", "fit": "near", "wants": "steam behind the house"}
+{"record": "ii-6/stone_house", "foot": [145, 232], "day": "door_shut", "night": "door_shut", "fit": "near", "wants": "steam behind the house"}
 {"record": "ii-6/house_room", "foot": [345, 100], "day": "hearth", "night": "hearth", "fit": "best", "wants": null}
 {"record": "ii-6/house_loads", "day": null, "night": null, "fit": "none", "wants": "charwood stacked higher with each load, and bedding at the last"}
 {"record": "ii-6/house_map", "day": "lit_lines", "night": "lit_lines", "fit": "best", "wants": null}

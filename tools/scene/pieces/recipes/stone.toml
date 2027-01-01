@@ -44,6 +44,10 @@ _pane = ["rect 18 16 wooddark", "rect 14 12 ink | at 2 2", "rect 1 12 wood | at 
 _board = "hall_inside.table | trim | size 42 14"
 post_read = ["stage_3 | at 4 20", "_flatroof | at 0 4", "_pane | at 80 32", "_board | at 12 50"]
 post_read_lamp = ["stage_3 | at 4 20", "_flatroof | at 0 4", "_pane | at 80 32", "leaded_lamp.lamp | size 10 13 | at 84 34", "_board | at 12 50"]
+_jamb = ["rect 10 9 stone0", "rect 9 8 stone1", "rect 9 1 stone2"]
+_slab_door = ["rect 26 32 ink", "rect 24 31 stone0 | at 1 1", "rect 23 30 stone1 | speck stone2 0.03 | at 1 1", "rect 23 1 stone2 | at 1 1", "rect 1 30 stone2 | at 1 1"]
+_doorway = ["rect 50 42 stone0", "_jamb | each 1,1 11,1 21,1 31,1 40,1 1,10 40,10 1,18 40,18 1,26 40,26 1,34 40,34", "_slab_door | at 12 10"]
+door_shut = "_doorway | mul 0.72 0.76 0.8"
 
 [stone_rooms]
 _wall = "2 | sub 0 146 128 26 | ramp stone"
