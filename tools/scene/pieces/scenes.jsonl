@@ -411,7 +411,7 @@
 {"record": "iii-2/thompson_tub", "day": "upturned", "night": "upturned", "fit": "best", "wants": null}
 {"record": "iii-2/water_butt", "day": "butt", "night": "butt", "fit": "near", "wants": "a lid on the butt"}
 {"record": "iii-2/bed_stool", "day": "stool", "night": "stool", "fit": "best", "wants": null}
-{"record": "iii-2/pot_gatepost", "day": "pot_gatepost", "night": "pot_gatepost", "fit": "best", "wants": null}
+{"record": "iii-2/pot_gatepost", "foot": [330, 93], "day": "pot_gatepost", "night": "pot_gatepost", "fit": "best", "wants": null}
 {"record": "iii-2/spear_iron_head", "day": "head", "night": "head", "fit": "near", "wants": "the old ploughshare beside it"}
 {"record": "iii-3/smoke_leaning", "piece": "thin_smoke", "day": "slant", "night": "leaning_red", "fit": "near", "wants": "the slanting smoke moving, as the upright smoke does"}
 {"record": "iii-3/steam_lid", "day": "flat", "night": "flat", "fit": "best", "wants": null}

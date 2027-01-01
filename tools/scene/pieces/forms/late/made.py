@@ -11,7 +11,7 @@ from draw import kit
 from pieces.forms.drawn import painted
 from pieces.ops import CLEAR, mul, remap, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
-from pieces.recipe import States
+from pieces.recipe import States, drawing
 
 HOODED = ("timefantasy_characters/timefantasy_characters/sheets/chara4.png", (26, 144, 52, 180))
 """The hooded one of the fourth sheet, facing us: a standing figure with no wings."""
@@ -120,17 +120,9 @@ def _borrowed(piece: str, *names: str) -> States:
 
 
 def pot_on_the_post(_: Sequence[Image.Image]) -> States:
-    """The town's big pot, scrubbed, upside down on a post, with a word in soot on its bottom in nobody's letters."""
-    pot = swap(trim(_borrowed("crocks_and_pots", "big_pot")["big_pot"]), "any", "iron").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-    out = Image.new("RGBA", (pot.width, pot.height + 16), CLEAR)
-    draw = ImageDraw.Draw(out)
-    left = pot.width // 2 - 3
-    draw.rectangle((left, pot.height - 4, left + 5, out.height - 1), fill=(*INKS["wood"], 255), outline=(*INKS["outline"], 255))
-    out.alpha_composite(pot, (0, 0))
-    mid = pot.width // 2
-    for x0, y0, x1, y1 in ((-8, 6, -6, 2), (-6, 2, -4, 6), (-2, 2, -2, 6), (-2, 4, 1, 2), (3, 2, 6, 6), (3, 6, 6, 3), (8, 2, 8, 5)):
-        draw.line((mid + x0, y0, mid + x1, y1), fill=(*INKS["soot"], 255))
-    return {"pot_gatepost": out}
+    """The town's pot, scrubbed to a dull metal, upside down for the gate's own post, a mark in soot on its bottom."""
+    rows = "..ooooo.. .onnnnno. .onsnsno. .onnsnno. .ooooooo. .olnmmmo. .olnmmmo. oolnmmmoo onnnnmmmo ooooooooo"
+    return {"pot_gatepost": drawing({"rows": rows, "o": "lead0", "m": "lead1", "n": "lead2", "l": "lead3", "s": "soot"})}
 
 
 def struck_door(_: Sequence[Image.Image]) -> States:
