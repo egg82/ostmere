@@ -284,7 +284,7 @@
 {"record": "ii-5/clear_white", "piece": "frost_and_rime", "day": "edge", "night": "edge", "fit": "near", "wants": "ice on the trough, stars by night, and no white on the new buildings"}
 {"record": "ii-5/plain_hall", "day": "low_whole", "night": "low_whole", "fit": "near", "wants": "the door lit at night"}
 {"record": "ii-5/covered_food", "piece": "covered_stores", "day": "covered", "night": "covered", "fit": "best", "wants": null}
-{"record": "ii-5/book_bench", "piece": "sewn_book", "day": "book", "night": "book", "fit": "best", "wants": null}
+{"record": "ii-5/book_bench", "piece": "sewn_book", "foot": [410, 173], "day": "on_bench", "night": "on_bench", "fit": "best", "wants": null}
 {"record": "ii-5/chopping_block", "day": "block", "night": "block", "fit": "best", "wants": null}
 {"record": "ii-5/ash_line", "day": "scraped", "night": "scraped", "fit": "best", "wants": null}
 {"record": "ii-5/coat_pegs", "day": "row", "night": "row", "fit": "best", "wants": null}

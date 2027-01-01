@@ -36,6 +36,7 @@ cut = ["_small | sub 0 0 18 24", "rect 1 20 white3 | at 18 2", "rect 1 20 linen2
 
 [sewn_book]
 book = ["1 | sub 0 0 16 9", "1 | sub 0 11 16 5 | at 0 9", "rect 2 1 outline | each 4,5 4,8"]
+on_bench = ["book | trim | size 11 8 | ramp hide", "rect 9 1 pale | at 1 7", "rect 1 1 pale | each 1,2 1,4", "rect 1 1 ink | fade 0.004 | at 5 15"]
 
 [drying_papers]
 _top = "1 | sub 17 2 14 15 | ramp wood"
