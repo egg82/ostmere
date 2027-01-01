@@ -147,10 +147,10 @@ def _lasts(work: int, pace: Fraction) -> int:
 
 
 def run_takes(town: Town, entry: QueuedRun) -> int | None:
-    """What is left of all the whole rounds of a run, in seconds at the pace a tap would have now. None while the player can't work."""
+    """What is left of a run's round, the first of them, in seconds at the pace a tap would have now. None while the player can't work."""
     card = town.plan.catalogue.cards[entry.card]
     pace = _by_tap(town)(card)
-    return _lasts(left(town, entry) + (entry.times - 1) * whole(town, card), pace) if pace > 0 else None
+    return _lasts(left(town, entry), pace) if pace > 0 else None
 
 
 def tap_takes(town: Town, cards: Iterable[Card]) -> Mapping[CardId, Takes]:
