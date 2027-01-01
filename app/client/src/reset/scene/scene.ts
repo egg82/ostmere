@@ -3,7 +3,7 @@
 // by the thing it is about. The end of each scene is reported at its own last line; a reload starts that scene from its first again.
 import { el, pulse, setText, tapFeedback } from "../../ui/dom";
 import { cues } from "../sound/cues";
-import { itemsNeeded, itemsStored, nameFor } from "../shell/amounts";
+import { gains } from "../shell/amounts";
 import type { Column, Screen, ScreenContext, View } from "../shell/screen";
 import { lightWord, Pictured } from "./picture";
 import { pastWith, playOf, restOf, type Play } from "./play";
@@ -169,10 +169,7 @@ class SceneScreen implements Screen {
 
   /** Its last line is on screen. */
   private ends(play: Play): void {
-    this.saying.moved(play.moved.flatMap((a) => {
-      const n = a.units < 0 ? itemsNeeded(a.units) : itemsStored(this.view?.stores.find((s) => s.store === a.store), a.units);
-      return n === "0" ? [] : [{ out: a.units < 0, text: this.ctx.word(a.units < 0 ? "spent" : "gained", { n, item: nameFor(a, n) }) }];
-    }));
+    this.saying.moved(gains(this.view?.stores ?? [], play.moved));
     this.reported = this.report(play);
   }
 

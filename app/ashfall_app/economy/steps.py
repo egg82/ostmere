@@ -36,6 +36,7 @@ from .placing.record import NO_TOWN_MIXES
 from .state import Economy, Finished, Orders, RaidState
 from .stores import Town, stocked
 from .limits import pelts
+from .loads import brought
 from .limits.runs import first_goods, first_load
 
 
@@ -181,7 +182,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                     after, went = first_goods(replace(town, economy=after), CardId("trade_run"), went, move)
             case Effect():
                 after, went = pay(town, change)
-                after = paying.answered(replace(town, economy=after), change)
+                after = brought.paid(catalogue, paying.answered(replace(town, economy=after), change), change.id, went)
             case Reopen(card):
                 after = replace(town.economy, cards={**town.economy.cards, card: afresh(state_of(town.economy, card))})
                 names += [(Fact.BEGUN, card), (Fact.STAGE, card), (Fact.SENT, card)]
