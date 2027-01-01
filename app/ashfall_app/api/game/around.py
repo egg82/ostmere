@@ -2,7 +2,7 @@
 from ...design.opening.needs import Tone
 from ...design.opening.opens import PagePart
 from ...game.work import ScreenKind
-from .base import Amount, At, HandSeconds, Id, Motion, Rate, Share, Thing, Units, Wire, Words
+from .base import Amount, At, HandSeconds, Id, Motion, Price, Rate, Share, Thing, Units, Wire, Words
 from .day.days import TapRule
 from .words import Beside
 from .work import Setting
@@ -203,6 +203,8 @@ class Felt(Wire):
     """Opened, under "Why". Null: nothing to say of what brought it on."""
     ends_at: At | None
     """Under "Why" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said."""
+    ends_holding: Price | None
+    """Under "Why" too, as a row of a price: the amount of a store that the need ends at (`need_units`). Null: it ends at none, or it isn't known."""
     helps: list[Id]
     """The cards of "What helps", in order: those of the need's `met_by` in `rule_needs` that can help now. Their tiles are in `cards`."""
     waiting: list[int]

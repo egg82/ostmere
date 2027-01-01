@@ -226,6 +226,8 @@ class FeltView:
     """What brought it on and where that line leads (SC83). None: no word of the sheets is true of it now."""
     ends_at: int | None = None
     """When it is over at the rate of now (SC83). None: there is nothing to say."""
+    ends_holding: tuple[StoreId, int, int] | None = None
+    """The store it ends at an amount of, that amount and what is there (SC83)."""
     helps: tuple[CardId, ...] = ()
     """The jobs that end it, as RuleNeedView has them."""
     waiting: tuple[int, ...] = ()
