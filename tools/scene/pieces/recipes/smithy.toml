@@ -1,11 +1,11 @@
 [forge]
 _stone = ["rect 36 14 stone0 | at 2 1", "rect 40 9 stone0 | at 0 4", "rect 34 11 stone2 | at 3 2", "rect 38 6 stone2 | at 1 5", "rect 29 2 stone3 | at 6 2", "rect 4 2 stone3 | at 2 5", "rect 36 2 stone1 | at 2 11", "line 24 4 29 8 stone1", "line 29 8 27 11 stone1", "line 8 9 13 6 stone1", "rect 2 1 stone3 | each 16,7 32,8 9,5"]
 stone_cold = "_stone"
-stone_hot = "_stone | ramp hot | lit"
+stone_hot = ["rect 28 10 outline", "rect 26 8 stone0 | at 1 1", "rect 26 2 stone1 | at 1 1", "rect 18 4 hot0 | at 5 4", "rect 14 2 hot1 | lit | at 7 5", "line 3 3 8 5 hot0 | lit", "line 20 5 24 7 hot0 | lit"]
 _pleats = ["rect 4 8 hide0 | at 11 9", "rect 3 6 hide2 | at 11 10", "rect 5 12 hide0 | at 15 7", "rect 3 10 hide2 | at 15 8", "rect 5 15 hide0 | at 20 5", "rect 3 13 hide2 | at 20 6", "rect 5 18 hide0 | at 25 4", "rect 3 16 hide2 | at 25 5", "rect 1 5 hide3 | at 12 10", "rect 1 8 hide3 | at 16 9", "rect 1 10 hide3 | at 21 7", "rect 1 13 hide3 | at 26 6"]
 _blower = ["_pleats", "rect 24 3 wood2 | slope -6 | at 9 2", "rect 24 1 wood3 | slope -6 | at 9 2", "rect 24 3 wood1 | slope 6 | at 9 15", "rect 24 1 wood2 | slope 6 | at 9 15", "rect 3 7 iron1 | at 8 9", "rect 9 3 iron1 | at 0 11", "rect 9 1 iron3 | at 0 11"]
 _pole = "2 | sub 1 0 6 48"
-bellows = ["_pole | each 7,-22 32,-22", "line 12 -16 12 9 cord", "line 30 -16 30 3 cord", "_blower", "rect 34 3 wood1 | at 5 -20", "rect 34 1 wood2 | at 5 -20", "_pole | each 1,-17 38,-17"]
+bellows = ["rect 4 9 wooddark | each 15,17 31,20", "_blower", "rect 7 3 wood1 | each 33,0 33,20"]
 bellows_old = "bellows | ramp greywood"
 _bay = "3 | ramp stone | sub 0 0 24 10"
 _course = ["_bay | row 2 24", "rect 48 1 stone3"]
@@ -32,13 +32,13 @@ head = "2 | sub 7 0 9 9 | ramp iron"
 [iron_bars]
 _bars = "1 | trim | ramp iron"
 bars = "_bars"
-_hot = "1 | trim | ramp hot | lit"
-glowing = ["_hot"]
-half_glowing = ["_bars", "_hot | sub 0 0 48 6"]
-collar = { a = "iron1", b = "iron3", rows = ".bb. b..a b..a .aa." }
+_rod = ["rect 46 6 outline", "rect 44 4 iron1 | at 1 1", "rect 44 1 iron2 | at 1 1"]
+glowing = ["_rod", "rect 20 4 hot1 | lit | at 25 1", "rect 10 2 hot2 | lit | at 34 2"]
+half_glowing = ["_rod", "rect 12 4 hot0 | lit | at 33 1", "rect 6 2 hot1 | lit | at 38 2"]
+collar = ["ring 14 11 outline", "ring 12 9 iron3 | at 1 1", "ring 10 7 iron2 | at 2 2", "ring 8 5 outline | at 3 3", "rect 2 4 outline | at 10 1"]
 
 [small_furnace]
-furnace = "1 | clear 0 0 5 3 | clear 15 0 9 3"
+furnace = ["1 | ramp stone | mul 0.9 0.88 0.86", "rect 18 4 hot0 | lit | at 10 31", "rect 12 2 hot1 | lit | at 13 33", "rect 4 1 hot2 | lit | at 17 34"]
 
 [iron_seal]
 seal = ["1 | ramp iron", "rect 1 5 iron0 | each 7,6", "rect 5 1 iron0 | each 5,8", "rect 1 1 iron0 | each 5,6 9,10"]

@@ -1246,6 +1246,7 @@
 {"piece": "round_hearth", "state": "reading", "file": "reading", "frames": null, "ms": null, "flames": "reading_flames"}
 {"piece": "round_hearth", "state": "reading_lamp", "file": "reading_lamp", "frames": null, "ms": null, "flames": "reading_lamp_flames"}
 {"piece": "shut_road_lamps", "state": "shut_in", "file": "shut_in", "frames": null, "ms": null, "flames": "shut_in_flames"}
+{"piece": "small_furnace", "state": "furnace", "file": "furnace", "frames": null, "ms": null, "flames": "furnace_flames"}
 {"piece": "small_huts", "state": "camp_fire", "file": "camp_fire", "frames": null, "ms": null, "flames": "camp_fire_flames"}
 {"piece": "small_huts", "state": "stepped_frost_lit", "file": "stepped_frost_lit", "frames": null, "ms": null, "flames": "stepped_frost_lit_flames"}
 {"piece": "small_huts", "state": "stepped_lit", "file": "stepped_lit", "frames": null, "ms": null, "flames": "stepped_lit_flames"}
