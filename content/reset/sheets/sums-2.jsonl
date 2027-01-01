@@ -263,8 +263,6 @@
 {"stretch": "iv-4", "from": "work and crossing of lens_strip as one sum", "source": "out:lens_strip / 24"}
 {"stretch": "iv-5", "from": "beside_is", "source": "game:beside_name"}
 {"stretch": "iv-5", "from": "bowls on the table tonight", "source": "game:bowls_tonight"}
-{"stretch": "iv-5", "from": "cost:o_birth_lamp.both.lamp_nights", "source": "cost:o_birth_lamp.both.lamp_nights"}
-{"stretch": "iv-5", "from": "cost:o_birth_lamp.both.nights_of_wood", "source": "cost:o_birth_lamp.both.nights_of_wood"}
 {"stretch": "iv-5", "from": "crossing of row_cellar, with every live rate on the crossing, in words with the unit", "source": "flats:row_cellar / 24", "as": "days"}
 {"stretch": "iv-5", "from": "crossing of row_loft, with every live rate on the crossing, in words with the unit", "source": "flats:row_loft / 24", "as": "days"}
 {"stretch": "iv-5", "from": "crossing of row_sealing, with every live rate on the crossing, in words with the unit", "source": "flats:row_sealing / 24", "as": "days"}

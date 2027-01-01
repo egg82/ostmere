@@ -156,6 +156,7 @@
 {"id": "goal_iv4_oil", "in": "goal", "seq": 1, "who": "telling", "when": "he_coughs & ambrose_is=town", "text": "The Still is three days off at most. Put some oil by before the fog comes in", "from": "new"}
 {"id": "goal_iv4_burning", "in": "goal", "seq": 1, "who": "telling", "when": "ambrose_is=dead & !ambrose_buried", "text": "Get the wood in for Ambrose's burning", "from": "new"}
 {"id": "goal_iv4_drawer", "in": "goal", "seq": 1, "who": "telling", "when": "ambrose_buried & !seen:B41", "text": "Go through the last cupboard in the Tallyhouse with Kate", "from": "new"}
+{"id": "goal_iv4_left_stamp_case", "in": "goal", "seq": 1, "who": "telling", "when": "street_way=break & first_case=warm & !party:stamp_case>=1", "text": "Break the anchor in the stamp office street.", "leads": {"card": "stamp_case"}, "from": "new"}
 {"id": "goal_iv4_roof", "in": "goal", "seq": 1, "who": "telling", "when": "seen:B41 & !done:watch_room", "text": "Roof the reading room at the gatehouse", "from": "new"}
 {"id": "goal_iv4_hearth_fire", "in": "goal", "seq": 1, "who": "telling", "when": "seen:B41 & stage:watch_hearth>=2 & !done:watch_hearth", "text": "Finish the hearth in the reading room, and light it", "from": "new"}
 {"id": "goal_iv4_hearth_flue", "in": "goal", "seq": 1, "who": "telling", "when": "seen:B41 & stage:watch_hearth>=1 & !done:watch_hearth", "text": "Build the back and sides of the hearth in the reading room", "from": "new"}

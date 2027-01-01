@@ -63,6 +63,7 @@
 {"id": "goal_iv3_stone.3", "in": "goal", "seq": 1, "who": "telling", "when": "seen:stone_found & ward_is=shut", "text": "Say how the stone heron should be opened.", "from": "new"}
 {"id": "goal_iv3_door", "in": "goal", "seq": 1, "who": "telling", "when": "seen:ward_opens & ward_is=shut", "text": "Open the iron door at the back of the gatehouse.", "from": "path"}
 {"id": "goal_iv3_roof", "in": "goal", "seq": 1, "who": "telling", "when": "ward_is!=shut & !done:watch_room", "text": "Put a roof on the reading room.", "from": "path"}
+{"id": "goal_iv3_left_stamp_case", "in": "goal", "seq": 1, "who": "telling", "when": "street_way=break & first_case=warm & !party:stamp_case>=1", "text": "Break the anchor in the stamp office street.", "leads": {"card": "stamp_case"}, "from": "new"}
 {"id": "goal_iv3_gate", "in": "goal", "seq": 1, "who": "telling", "when": "!done:gate_day", "text": "Find the gatehouse. There's still room on the list for the walk.", "from": "new"}
 {"id": "goal_iv3_tag", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:ward_opens", "text": "Hear what Kate makes of the tag from the iron door.", "from": "new"}
 {"id": "goal_iv3_read", "in": "goal", "seq": 1, "who": "telling", "when": "ward_is!=shut & !seen:B40", "text": "Read the registry.", "from": "new"}
