@@ -22,6 +22,7 @@ from ..hands.times import THEIRS, WORKED
 from ..limits import cellar
 from ..limits.floors import floor, gathers_from
 from ..limits.levels import practice
+from ..limits.pools import MADE
 from ..limits.rooms import room_turns
 from ..needs.town import LEFT
 from ..live import LiveFacts
@@ -29,14 +30,14 @@ from ..measures import FULL, WEEK, Seen, turns
 from ..plan import POST_FUEL, Plan
 from ..skills.tops import reach
 from ..state import CardState, Economy, Learned, QueuedTap
-from ..stores import MEALS, amount_in, open_backings
+from ..stores import MEALS, MEAT, amount_in, cellar_room, open_backings
 from .instant import Instant, an_hour, noted
 from .notch import ends as notch_end
 
 KEEPS = 12
 """How many a loop holds at once, more than the stops of any round there is."""
-BY_AMOUNT = (*cellar.BOTH, MEALS, StoreId("heap"), StoreId("near_roots"), POST_FUEL)
-"""Stores whose very amount is read: caps that move with each other, a day's food, the post's nights, and the heaps, which are counted in whole things."""
+BY_AMOUNT = (MEALS, StoreId("heap"), StoreId("near_roots"), POST_FUEL)
+"""Stores whose very amount is read: a day's food, the post's nights, and the heaps, which are counted in whole things."""
 
 
 @dataclass(eq=False)
@@ -64,6 +65,11 @@ class Known:
                  *(load.lands_at for load in economy.loads), *coming(economy, self.ways[0][1].town.plan.catalogue), *(state.ends for state in economy.cards.values() if state.ends is not None),
                  *(since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL))]
         return min((when for when in times if when > economy.time), default=economy.time)
+
+    @cached_property
+    def by_amount(self) -> tuple[StoreId, ...]:
+        """With a cellar to share, the two that share it too: their caps move with each other."""
+        return (*cellar.BOTH, *BY_AMOUNT) if any(cellar_room(at.town, MEAT) for _, at in self.ways) else BY_AMOUNT
 
     @cached_property
     def lines(self) -> Mapping[StoreId, tuple[int, ...]]:
@@ -136,7 +142,7 @@ def _same_sides(known: Known, was: Economy, now: Economy) -> bool:
         return False
     for store, there in was.stores.items():
         a, b = there.start_value, now.stores[store].start_value
-        if a != b and (store in BY_AMOUNT or bisect_right(lines := known.lines.get(store, ()), a) != bisect_right(lines, b)):
+        if a != b and (store in known.by_amount or bisect_right(lines := known.lines.get(store, ()), a) != bisect_right(lines, b)):
             return False
     return True
 
@@ -196,11 +202,11 @@ def _same_learned(plan: Plan, a: Learned, b: Learned, marks: list[int]) -> bool:
 
 
 def _same_tallies(was: Economy, now: Economy) -> bool:
-    """What hands have put in, or others have made since, is read by nobody but the screen. When a store became full is read a week on, which is a time to stop at."""
+    """What hands have put in, or they or others have made since, is read by nobody but the screen. When a store became full is read a week on, which is a time to stop at."""
     a, b = was.tallies, now.tallies
     if a.keys() != b.keys():
         return False
-    return all(n == b[name] or name.startswith((WORKED, THEIRS)) or name.startswith(LEFT) and bool(n) == bool(b[name]) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
+    return all(n == b[name] or name.startswith((WORKED, THEIRS, MADE)) or name.startswith(LEFT) and bool(n) == bool(b[name]) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
 
 
 @dataclass(eq=False)

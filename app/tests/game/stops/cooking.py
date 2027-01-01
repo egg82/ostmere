@@ -12,6 +12,7 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget, SkillTarget
 from ashfall_app.design.ids import OPENING, PLAYER, EffectId, StateId
 from ashfall_app.design.opening.needs import Need
+from ashfall_app.design.parts.kept import Holder
 from ashfall_app.design.parts.levels import Level, Measures
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy import loop
@@ -88,6 +89,15 @@ def over_a_line() -> Made:
 def running_out() -> Made:
     made = cooking(cooked=pot({"roots": 3, "salt": 1}), stores=("salt",))
     return made, begun(made, salt=20)
+
+
+def smoking(shared: bool) -> Made:
+    """Meat and strips, each over its own store's room and on the move, with a cellar to share or none."""
+    cellar = replace(rate("cellar", On.CAP, "meat", 48, Per.STANDING, Do.SET), held_in=Holder.CELLAR)
+    caps = [rate(f"cap_{s}", On.CAP, s, n, Per.STANDING, Do.SET) for s in ("meat", "smoked_strips") for n in ([10] if shared else [90])]
+    moves = rate("smoked", On.STORE, "smoked_strips", 20), rate("used", On.STORE, "meat", -20)
+    made = cooking(*caps, *moves, *([cellar] if shared else []), stores=("meat", "smoked_strips"))
+    return made, begun(made, meat=30, smoked_strips=20)
 
 
 def learning() -> Made:

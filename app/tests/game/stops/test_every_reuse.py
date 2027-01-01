@@ -17,7 +17,7 @@ from ashfall_app.game.save import Save
 from tests.design.design_sheets import compiled
 from tests.game.shown.random_saves import random_save
 from tests.game.stops.checked import check_every_reuse
-from tests.game.stops.cooking import CHOP, ROOTS, SPAN, Made, at_dusk, crossing_a_mark, learning, mix, over_a_line, pot, running_out
+from tests.game.stops.cooking import CHOP, ROOTS, SPAN, Made, at_dusk, crossing_a_mark, learning, mix, over_a_line, pot, running_out, smoking
 from tests.game.stops.made_up import made_up
 
 REAL = {2: (120, 12), 28: (120, 12), 14: (180, 12), 19: (120, 12), 108: (120, 12), 31: (240, 12)}
@@ -49,6 +49,14 @@ def test_a_made_up_town_is_reused_only_as_it_would_settle(town: Callable[[], Mad
     checked = check_every_reuse(monkeypatch)
     api.advance(save, small, SPAN)
     assert checked["town"] >= reused and checked["still"]
+
+
+@pytest.mark.parametrize(("shared", "fewest", "most"), [(False, 30, 10_000), (True, 0, 0)])
+def test_two_stores_are_read_by_their_amounts_only_where_they_share_a_cellar(shared: bool, fewest: int, most: int, monkeypatch: pytest.MonkeyPatch) -> None:
+    small, save = smoking(shared)
+    checked = check_every_reuse(monkeypatch)
+    api.advance(save, small, SPAN)
+    assert fewest <= checked["town"] <= most
 
 
 @pytest.mark.parametrize("seed", REAL)
