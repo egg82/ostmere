@@ -25,6 +25,7 @@ from ....economy.settling.instant import Instant
 from ....economy.settling.moving import after as settled
 from ....economy.settling.spans import moved, reaches
 from ....economy.shares import NONE
+from ....economy.stages import started_once
 from ....economy.state import Day, Economy, QueuedHours
 from ....economy.stores import Town, amount_in, cap, put
 from ....engine.core.ids import CardId, MixId, StoreId
@@ -164,7 +165,7 @@ def _who(town: Town) -> Hands:
     if hours := going(town.economy):
         return None, replace(hours, to=None)
     now = runs(town, PLAYER)
-    return now.card if rules_turn(town.economy) else town.economy.days.get(PLAYER, Day(None)).tap, now.mix
+    return now.card, now.mix
 
 
 def _paid(before: Town, after: Town) -> set[StoreId]:
@@ -177,6 +178,8 @@ def _freed(town: Town, last: bool) -> Economy:
     economy = town.economy
     card = economy.days[PLAYER].tap
     assert card is not None
+    if (state := economy.cards.get(card)) and state.tapped and not started_once(town.plan.catalogue.cards[card]):
+        economy = replace(economy, cards={**economy.cards, card: replace(state, tapped=False)})
     queue = economy.orders.queue
     if (now := running(economy)) and not last:
         n = now[0]
@@ -205,7 +208,9 @@ def _round(at: Instant) -> tuple[int | None, int | None]:
     bar = running(town.economy)
     entry = bar[1] if bar else bar_now(town.economy)
     if entry is None:
-        return notch.ends_at(town, paces(town, at.table.hands)), None
+        at_work = paces(town, at.table.hands)
+        stage = reaches(at_work[tap][0], now, at_work[tap][1]) if tap in at_work else None   # a bar with no steps
+        return notch.ends_at(town, at_work) or stage, None
     pace = rate_of(town, at.table.each, tap)
     whole = length(town, replace(entry, done=0, of=0))
     return reaches(pace, now, left(town, entry)), (reaches(pace, now, whole) or now) - now or None
@@ -231,11 +236,7 @@ def _hands(at: Instant) -> Iterable[tuple[int, set[StoreId]]]:
         return _who(after), _paid(freed, after), {card for card in loads if amount_in(after.economy, count_of(card)) > amount_in(freed.economy, count_of(card))}
 
     def stirred(*hands: Hands, paid: set[StoreId]) -> set[StoreId]:
-        if any(isinstance(mix, QueuedHours) for _, mix in hands):   # none of the mix's jobs has a line of the player's during the hours
-            mixes = [card for _, mix in hands if not isinstance(mix, QueuedHours) for card in shares_of(town, mix)]
-        else:
-            mixes = [job.id for _, mix in hands if mix for job in town.plan.catalogue.cards.values()
-                     if job.standing and any(line.source == job.id for line in at.table.lines)]
+        mixes = [card for _, mix in hands if mix and not isinstance(mix, QueuedHours) for card in shares_of(town, mix)]
         return paid | _moved(at, (*(card for card, _ in hands if card), *mixes))
 
     was = _who(town)
