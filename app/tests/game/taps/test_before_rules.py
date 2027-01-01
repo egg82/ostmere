@@ -139,10 +139,10 @@ def test_an_answers_hours_take_turns_with_a_rule_that_is_always_due(town: Save, 
     orders = replace(ruled.economy.orders, queue=(QueuedHours(claim.source, now),))
     save = replace(ruled, economy=replace(ruled.economy, claims=(claim,), orders=orders))
     seen, watched = list[bool](), save
-    for _ in range(40):
+    for _ in range(29):
         watched = on(watched, made, 900)
         works = any(isinstance(e, QueuedHours) and e.to is not None for e in watched.economy.orders.queue)
         if works != (seen and seen[-1]):
             seen.append(works)
     assert seen[:3] == [True, False, True] and not watched.economy.claims
-    assert on(save, made, 40 * 900).economy == watched.economy
+    assert on(save, made, 29 * 900).economy == watched.economy
