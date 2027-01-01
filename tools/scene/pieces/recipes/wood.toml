@@ -174,7 +174,8 @@ _whole = ["1 | sub 0 0 48 26", "1 | sub 0 50 48 16 | at 0 26"]
 fallen = "_whole | turn"
 
 [pit_props]
-props = "1 | lit red+brown+yellow 19 38 9 8"
+_post = "1 | sub 0 7 6 49"
+props = ["_post | each 2,7 37,7 72,7", "1 | sub 0 0 40 7 | row 2 40", "line 8 18 18 8 wooddark", "line 71 18 61 8 wooddark", "line 8 19 19 8 wooddark", "line 71 19 60 8 wooddark", "1 | sub 19 38 9 8 | lit red+brown+yellow | at 34 7", "rect 1 1 ink | fade 0.004 | each 0,0 79,55"]
 
 [lamp_rack]
 rack = "1 | sub 46 16 52 16 | lit red+brown+yellow 0 7 52 9"
