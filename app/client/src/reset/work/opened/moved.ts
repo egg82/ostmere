@@ -5,7 +5,7 @@ import { allLaid, given, storeOf, taken } from "../../head/moves";
 import { lasts, rateOf, writeRate } from "../../head/rates";
 import { change, storeLine } from "../../mixes/editor/does";
 import { fill } from "../../places/townsrow";
-import { heldAt } from "../../shell/amounts";
+import { heldAt, underWritten } from "../../shell/amounts";
 import { span } from "../../shell/clock";
 import type { ScreenContext, View } from "../../shell/screen";
 import { ledTo, named } from "../../talk/leads";
@@ -58,7 +58,7 @@ export function moveRow(ctx: ScreenContext, view: View, m: Move, row: HTMLElemen
     const under = m.misses !== undefined ? m.gathering ? gatheredIn(ctx, m.gathering) : enoughIn(ctx, m.goes, m.misses) : m.whole && lasts(ctx, m.goes)?.shape === "full" ? [] : line.under ?? [];
     const goes = el("span", "price-goes");
     // while it gathers, the rate is the one that the time is made of: what comes in to the store and the pile
-    const rate = m.gathering?.rate ?? m.goes.now.rate, comes = m.gathering ? [change(ctx, null, writeRate(rate)), ` ${ctx.word("heading/an_hour")}`] : right;
+    const rate = m.gathering?.rate ?? m.goes.now.rate, comes = m.gathering ? underWritten(rate * 3600) ? [] : [change(ctx, null, writeRate(rate)), ` ${ctx.word("heading/an_hour")}`] : right;
     for (const said of [under, rate === 0 ? [] : comes].filter((s) => s.length > 0)) {
       const part = el("span");
       part.append(...said);
