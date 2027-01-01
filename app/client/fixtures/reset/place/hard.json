@@ -3522,7 +3522,7 @@
     "mix_has": null,
     "job_has": null,
     "rules": [],
-    "jobs_over": [],
+    "rules_over": [],
     "passed": [],
     "rule_on": null,
     "holding": [],
@@ -3552,7 +3552,7 @@
     "mix_has": null,
     "job_has": null,
     "rules": [],
-    "jobs_over": [],
+    "rules_over": [],
     "passed": [],
     "rule_on": null,
     "holding": [],
@@ -3582,7 +3582,7 @@
     "mix_has": null,
     "job_has": null,
     "rules": [],
-    "jobs_over": [],
+    "rules_over": [],
     "passed": [],
     "rule_on": null,
     "holding": [],
@@ -3612,7 +3612,7 @@
     "mix_has": null,
     "job_has": null,
     "rules": [],
-    "jobs_over": [],
+    "rules_over": [],
     "passed": [],
     "rule_on": null,
     "holding": [],
@@ -6355,6 +6355,14 @@
    {
     "word": "rule_job_over",
     "text": "This job is over."
+   },
+   {
+    "word": "rule_need_over",
+    "text": "You don't have to watch for this any more."
+   },
+   {
+    "word": "rule_store_over",
+    "text": "This store is gone."
    },
    {
     "word": "rule_on",

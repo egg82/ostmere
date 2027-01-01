@@ -2809,13 +2809,13 @@
             "title": "Rules",
             "type": "array"
           },
-          "jobs_over": {
+          "rules_over": {
             "default": [],
-            "description": "The positions in `rules`, from 0, of those that can never run again, because their job is over: `rule_job_over`.",
+            "description": "Those of `rules` that can never run again, each with what is gone. They keep their places, and are neither `passed` nor `holding`.",
             "items": {
-              "type": "integer"
+              "$ref": "#/components/schemas/RuleOver"
             },
-            "title": "Jobs Over",
+            "title": "Rules Over",
             "type": "array"
           },
           "passed": {
@@ -6904,6 +6904,33 @@
           "met_by"
         ],
         "title": "RuleNeed",
+        "type": "object"
+      },
+      "RuleOver": {
+        "additionalProperties": false,
+        "description": "A rule that can never run again. It stays in its place until the player takes it out or changes it.",
+        "properties": {
+          "rule": {
+            "description": "Its position in `rules`, from 0.",
+            "title": "Rule",
+            "type": "integer"
+          },
+          "why": {
+            "description": "What is gone: `rule_need_over`, `rule_store_over`, `rule_job_over`. Where it is more than one of them, the first in this order.",
+            "enum": [
+              "need",
+              "store",
+              "job"
+            ],
+            "title": "Why",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "why"
+        ],
+        "title": "RuleOver",
         "type": "object"
       },
       "RunEntry": {

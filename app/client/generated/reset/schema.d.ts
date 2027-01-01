@@ -971,11 +971,11 @@ export interface components {
             /** Rules */
             rules: components["schemas"]["Rule"][];
             /**
-             * Jobs Over
-             * @description The positions in `rules`, from 0, of those that can never run again, because their job is over: `rule_job_over`.
+             * Rules Over
+             * @description Those of `rules` that can never run again, each with what is gone. They keep their places, and are neither `passed` nor `holding`.
              * @default []
              */
-            jobs_over: number[];
+            rules_over: components["schemas"]["RuleOver"][];
             /**
              * Passed
              * @description The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run.
@@ -2517,6 +2517,23 @@ export interface components {
              * @description The cards that meet it now and that a rule can tap. A rule on this need takes no other card.
              */
             met_by: components["schemas"]["Thing"][];
+        };
+        /**
+         * RuleOver
+         * @description A rule that can never run again. It stays in its place until the player takes it out or changes it.
+         */
+        RuleOver: {
+            /**
+             * Rule
+             * @description Its position in `rules`, from 0.
+             */
+            rule: number;
+            /**
+             * Why
+             * @description What is gone: `rule_need_over`, `rule_store_over`, `rule_job_over`. Where it is more than one of them, the first in this order.
+             * @enum {string}
+             */
+            why: "need" | "store" | "job";
         };
         /**
          * RunEntry

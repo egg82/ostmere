@@ -79,6 +79,14 @@ class TapRule(Wire):
 type Rule = Annotated[MixRule | TapRule, Field(discriminator="kind")]
 
 
+class RuleOver(Wire):
+    """A rule that can never run again. It stays in its place until the player takes it out or changes it."""
+    rule: int
+    """Its position in `rules`, from 0."""
+    why: Literal["need", "store", "job"]
+    """What is gone: `rule_need_over`, `rule_store_over`, `rule_job_over`. Where it is more than one of them, the first in this order."""
+
+
 class RuleNeed(Wire):
     """A need that a rule can wait on, whether it is felt now or not."""
 
@@ -210,8 +218,8 @@ class Day(Wire):
     job_has: int | None
     """What `job` has of the day beside claims, in basis points. Null: no job, or no claims."""
     rules: list[Rule]
-    jobs_over: list[int] = []
-    """The positions in `rules`, from 0, of those that can never run again, because their job is over: `rule_job_over`."""
+    rules_over: list[RuleOver] = []
+    """Those of `rules` that can never run again, each with what is gone. They keep their places, and are neither `passed` nor `holding`."""
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
     rule_on: int | None
