@@ -335,8 +335,8 @@
 {"id": "try_again", "kind": "button", "text": "Try again", "where": "beside no_answer", "serves": "SC55", "from": "new"}
 {"id": "lost_line", "kind": "state", "text": "{n} {item}: {why}", "where": "coming home", "serves": "SC55 SC56", "from": "new"}
 {"id": "struck", "kind": "state", "text": "crossed out: {text}", "where": "screen reader", "serves": "SC9", "from": "new"}
-{"id": "gained", "kind": "state", "text": "Into the stores: {n} {item}", "where": "end of a scene", "serves": "SC14", "from": "new"}
-{"id": "spent", "kind": "state", "text": "Out of the stores: {n} {item}", "where": "end of a scene", "serves": "SC14", "from": "new"}
+{"id": "gained", "kind": "state", "text": "Into the stores: {items}", "where": "end of a scene", "serves": "SC14", "from": "new"}
+{"id": "spent", "kind": "state", "text": "Out of the stores: {items}", "where": "end of a scene", "serves": "SC14", "from": "new"}
 {"id": "doing", "kind": "state", "text": "{person}: {job}", "where": "town picture", "serves": "SC60", "from": "new"}
 {"id": "cant_send", "kind": "state", "text": "{person} can't be sent now: {why}", "where": "town picture", "serves": "SC60", "from": "new"}
 {"id": "see_page", "kind": "state", "text": "See {person}'s page", "where": "town picture", "serves": "SC60", "from": "new"}

@@ -46,9 +46,9 @@ assert.equal(p.lines().length, 1, "no reply");
 p.main().click();
 await until(() => rows(p).length === 2);
 assert.deepEqual(rows(p), ["q2", "q3"], "not back on the list it was opened from");
-like(one(p, ".given").textContent, /^Out of the stores: 4 buttons/);
+like(one(p, ".given .heard-only").textContent, /^Out of the stores: 4 buttons/);
 one(p, ".foot-bar > .quiet-button").click();
-like(one(p, ".given").textContent, /^Out of the stores: 4 buttons/);
+like(one(p, ".given .heard-only").textContent, /^Out of the stores: 4 buttons/);
 
 // answered from the Book, it is told there and not on Tasks
 p = await page(["questions", "book/visit_words", "asked/reply", "asked/answered"]);

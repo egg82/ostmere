@@ -55,7 +55,7 @@ export class Saying {
   /** What went in the stores and what came out, after the last line. */
   moved(amounts: readonly Gain[]): void {
     if (amounts.length === 0) return;
-    const list = movedList(this.ctx, amounts);
+    const list = goodsList(this.ctx, "goods moved", amounts);
     const more = this.moreBelow();   // lines still to be read: they stay where they are
     this.part.append(list);
     if (!more) this.node.scrollTop = this.node.scrollHeight;
@@ -81,16 +81,25 @@ export class Saying {
 
 }
 
-function movedList(ctx: ScreenContext, amounts: readonly Gain[]): HTMLElement {
-  const list = el("ul", "moved");
-  list.append(...amounts.map((a) => el("li", a.out ? "out" : "in", ctx.word(a.out ? "spent" : "gained", { n: a.n, item: a.item }))));
+/** What went in the stores on one row, and what came out on another. Which is which a screen reader is told in words. */
+export function goodsList(ctx: ScreenContext, cls: string, amounts: readonly Gain[]): HTMLElement {
+  const list = el("ul", cls);
+  for (const out of [false, true]) {
+    const items = amounts.filter((a) => a.out === out).map((a) => `${a.n} ${a.item}`).join(", ");
+    if (!items) continue;
+    const seen = el("span", "", items);
+    seen.setAttribute("aria-hidden", "true");
+    const row = el("li", out ? "out" : "in");
+    row.append(seen, el("span", "heard-only", ctx.word(out ? "spent" : "gained", { items })));
+    list.append(row);
+  }
   return list;
 }
 
 /** One line, with who says it over it unless the line before was theirs too, and what was brought under it. */
 export function lineNode(ctx: ScreenContext, line: Said, same: boolean, following: Following | null = null): HTMLElement {
   const node = saidNode(ctx, line, same, following);
-  if (line.brought) node.append(movedList(ctx, line.brought));
+  if (line.brought) node.append(goodsList(ctx, "goods moved", line.brought));
   return node;
 }
 

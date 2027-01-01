@@ -40,11 +40,14 @@
 .said.journal + .said.journal.same { margin-top: 0; padding-top: 0; }
 .words > s { text-decoration-thickness: 2px; }
 
-.moved { list-style: none; margin: 1rem 0 0; padding: .6rem 0 0; border-top: 1px solid var(--rule); color: var(--ink-hi); font-variant-numeric: tabular-nums; }
-.moved > li { display: flex; gap: .5rem; padding: .15rem 0; }
-.moved > li::before { flex: none; width: 1ch; text-align: center; font-weight: 500; }
-.moved > .in::before { content: "+"; }
-.moved > .out::before { content: "−"; }
+/* goods into the stores and out of them, wherever they are told */
+.goods { list-style: none; margin: 0; padding: 0; color: var(--ink-hi); font-style: normal; font-variant-numeric: tabular-nums; }
+.goods > li { position: relative; display: flex; gap: .5rem; padding: .15rem 0; }
+.goods > li::before { flex: none; width: 1ch; text-align: center; font-weight: 500; }
+.goods > .in::before { content: "+"; }
+.goods > .out::before { content: "−"; }
+.moved { margin: 1rem 0 0; padding: .6rem 0 0; border-top: 1px solid var(--rule); }
+ul.moved { max-height: none; }   /* never cut: the height is for the question's bar (css/questions.css) */
 .strip > .lines > .said .moved > li { margin-top: 0; color: inherit; }   /* not a line of today's strip (css/head.css), which dims all but the last */
 
 .scene-bar { flex: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: .6rem 1rem calc(.75rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }

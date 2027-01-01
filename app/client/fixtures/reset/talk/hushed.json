@@ -1365,11 +1365,11 @@
    },
    {
     "word": "gained",
-    "text": "Into the stores: {n} {item}"
+    "text": "Into the stores: {items}"
    },
    {
     "word": "spent",
-    "text": "Out of the stores: {n} {item}"
+    "text": "Out of the stores: {items}"
    },
    {
     "word": "telling",
