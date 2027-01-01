@@ -8,8 +8,8 @@
    Proposed: a card's `setting`: {"state", "values"}, changed at any light. `play` leaves it at its start.
    Ruled (design session 20): yes. The build reads `setting`; format.md gets it, and `slots` as a list, with the tool's next change.
    Done (design session 22): deep_load is the setting on deep_walk and deep_again, feeds the setting on anchor. `play` leaves each at its start.
-4. FORMAT: a job that can be done again can't roll odds. deep_again is the second walk and stands for every later one.
-   Proposed: the real game repeats it with one name and one text for both cards, as II-6's hunts. deep_hurt_2 is then the latest.
+4. deep_again is the one card for every later walk: one stage, sent again from the dawn after it is home, and it rolls its odds each time.
+   deep_hurt_2 is the latest hurt. walk_again plays once, on the visit after a later walk is home, and again_who holds who went (1200).
    Ruled (design session 20): yes.
 5. The standing order for the walks (who fills each place, never the same person twice running) is the real game's.
    Proposed: one screen line after the first walk, screen.deep_rota.
@@ -115,8 +115,8 @@
 39. A walk the player sends on the visit Lewis would have gone turns lewis_goes false before lewis_red plays. It needs three days away first, when one scene plays and crusts takes it.
    Proposed: the walk wins, and its own ruddle comes home.
    Ruled (design session 24): yes.
-40. deep_down is one person, and days:walk_again starts again with every later walk, hurt or whole.
-   Proposed: the later of two torn arms is the one shown. again_hurt says whether the latest walk hurt anybody. The real game binds each person's arm for two days from the walk that tore it.
+40. deep_down is one person, for two days from the walk that tore the arm. While it holds, arm_torn keeps the next later walk from being sent,
+   so a second arm can't be torn meanwhile. again_hurt says whether the latest later walk hurt anybody, and deep_hurt_2 keeps the name.
    Ruled (design session 24): yes.
 41. The two days Martin's iron waits are counted from the stop, by nails, which plays on the next visit. nails plays once, so a bar stopped again after a change counts from its own question.
    Proposed: the real game counts each stop.
