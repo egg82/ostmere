@@ -1284,6 +1284,16 @@
 {"piece": "spirit_lamp", "state": "lamp", "file": "lamp", "frames": null, "ms": null, "flames": "lamp_flames"}
 {"piece": "stake_rings", "state": "footed_lit", "file": "footed_lit", "frames": null, "ms": null, "flames": "footed_lit_flames"}
 {"piece": "stake_rings", "state": "raised_lit", "file": "raised_lit", "frames": null, "ms": null, "flames": "raised_lit_flames"}
+{"piece": "stake_rings", "state": "stakes_10_lit", "file": "stakes_10_lit", "frames": null, "ms": null, "flames": "stakes_10_lit_flames"}
+{"piece": "stake_rings", "state": "stakes_12_lit", "file": "stakes_12_lit", "frames": null, "ms": null, "flames": "stakes_12_lit_flames"}
+{"piece": "stake_rings", "state": "stakes_14_lit", "file": "stakes_14_lit", "frames": null, "ms": null, "flames": "stakes_14_lit_flames"}
+{"piece": "stake_rings", "state": "stakes_16_lit", "file": "stakes_16_lit", "frames": null, "ms": null, "flames": "stakes_16_lit_flames"}
+{"piece": "stake_rings", "state": "stakes_18_lit", "file": "stakes_18_lit", "frames": null, "ms": null, "flames": "stakes_18_lit_flames"}
+{"piece": "stake_rings", "state": "stakes_20_lit", "file": "stakes_20_lit", "frames": null, "ms": null, "flames": "stakes_20_lit_flames"}
+{"piece": "stake_rings", "state": "stakes_2_lit", "file": "stakes_2_lit", "frames": null, "ms": null, "flames": "stakes_2_lit_flames"}
+{"piece": "stake_rings", "state": "stakes_4_lit", "file": "stakes_4_lit", "frames": null, "ms": null, "flames": "stakes_4_lit_flames"}
+{"piece": "stake_rings", "state": "stakes_6_lit", "file": "stakes_6_lit", "frames": null, "ms": null, "flames": "stakes_6_lit_flames"}
+{"piece": "stake_rings", "state": "stakes_8_lit", "file": "stakes_8_lit", "frames": null, "ms": null, "flames": "stakes_8_lit_flames"}
 {"piece": "stake_rings", "state": "store_lit", "file": "store_lit", "frames": null, "ms": null, "flames": "store_lit_flames"}
 {"piece": "steam", "state": "column", "file": "column", "frames": 8, "ms": 160}
 {"piece": "steam", "state": "crack", "file": "crack", "frames": 8, "ms": 160}
