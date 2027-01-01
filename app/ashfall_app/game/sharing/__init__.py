@@ -24,7 +24,7 @@ from ..known import Seam
 from ..save import Save
 from ..show.desk import desk
 from ..show.tasks.everyday import everyday
-from .asked import has, here
+from .asked import has, here, room_for
 
 type Do = Callable[[Save, Catalogue, Action, Seam], Given | Refusal]
 
@@ -99,6 +99,8 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
     every = action.card in everyday(desk(save, catalogue, seam))
     if card is None or not (every or asks_share(town, card)) or not _takes(save.economy, running, action.mix):
         return Refusal(Why.GONE)
+    if not room_for(save.economy, action.mix):
+        return Refusal(Why.BAD_SHAPE)
     if not every and not any(isinstance(p, CardShare) and p.card == card.id for p in action.parts):
         return Refusal(Why.BAD_SHAPE)
     if not every and (short := short_of(town, card)):
@@ -146,6 +148,8 @@ def saved_own(save: Save, catalogue: Catalogue, action: SaveOwn, seam: Seam, do:
     town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
     if not has(town, action.shared) or has(town, action.mix) or not here(town, action.who):
         return Refusal(Why.GONE)
+    if not room_for(save.economy, action.mix):
+        return Refusal(Why.BAD_SHAPE)
     steps = (SaveMix(action.mix, action.parts, action.name), RunMix(action.who, action.mix))
     given = _each(Given(_copied(save, action.shared, action.mix), ()), catalogue, steps, seam, do)
     if isinstance(given, Refusal):
