@@ -31,6 +31,12 @@ def over_by(town: Town, rule: Rule) -> Gone | None:
     return Gone.JOB if _runs_nothing(town, rule) else None
 
 
+def stores_on(day: Day, n: int) -> bool:
+    """Every store that the rule waits on has set it off. A need or a season among them isn't asked."""
+    rule = day.rules[n]
+    return (n in day.on or not isinstance(rule.when, OnStore)) and (n in day.and_on or not isinstance(rule.and_when, OnStore))
+
+
 def live_taps(town: Town) -> list[tuple[int, CardId]]:
     """The job of each of the player's rules that names one and isn't over, by the rule's position, whether or not it holds."""
     rules = town.economy.days.get(PLAYER, Day(None)).rules

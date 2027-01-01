@@ -8,7 +8,8 @@ from ..design.facts import KeptFacts
 from ..design.records import Question
 from ..economy.hands.claims import unlisted_hours
 from ..economy.hands.cut_in import unpicked
-from ..economy.state import QueuedHours, QueuedTap
+from ..economy.hands.days import picked
+from ..economy.state import QueuedTap
 from ..story import questions, steps
 from ..story.questions import Choice
 from ..story.reading import Working
@@ -56,10 +57,9 @@ def _queued(save: Save, choice: Choice) -> Save:
     """Its hours and then its jobs, under what earlier answers put there, over everything else (SC81). An entry that is there already
     stays where it is."""
     economy, queue = save.economy, save.economy.orders.queue
-    picked = [isinstance(entry, QueuedHours) or isinstance(entry, QueuedTap) and entry.answered for entry in queue]
     there = {entry.card for entry in queue if isinstance(entry, QueuedTap) and entry.answered}
     first = (*unlisted_hours(economy), *(QueuedTap(card, answered=True) for card in choice.answer.queues if card not in there))
-    at = max((n + 1 for n, one in enumerate(picked) if one), default=0)
+    at = max((n + 1 for n, entry in enumerate(queue) if picked(entry)), default=0)
     return replace(save, economy=replace(economy, orders=replace(economy.orders, queue=(*queue[:at], *first, *queue[at:])))) if first else save
 
 

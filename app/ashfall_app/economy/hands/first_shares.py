@@ -11,7 +11,7 @@ from ...engine.core.ids import CardId, MixId
 from ..shares import NONE, WHOLE
 from ..state import CardShare, Day, Economy, Mix, MixShare, Part, TapRule
 from ..stores import Town
-from .days import parts_in
+from ..saying.mix_names import parts_in
 from .mixes import retired
 
 ALL = 10_000

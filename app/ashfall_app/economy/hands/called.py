@@ -15,16 +15,16 @@ from ..settling.closed import closed
 from ..settling.finishing import counted as counted, finishing, full_at as full_at
 from ..settling.free import start_turns
 from ..settling.notch import stepped
-from ..settling.place import goes_first
+from ..settling.place import goes_first, next_step, takes_turns
 from ..shares import Table
 from ..stages import finished, only_takes, runs_by_tap, started_once, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
-from .claims import claim_of, going, step_to
+from .claims import claim_of, going
 from .cut_in import begin, given_back, tap_it
 from ..needs import helps
-from .days import credited, one_off, only
+from .days import credited, one_off, only, turned
 from .heads import away, gone, keeps_from_next, mix_jobs, tappable
 from .line_runs import bar_now, barless, begin_turns, can_begin, left, let_go, rest_of, running, tapped, untapped
 from .mixes import Runs, before_next, controlling, retired, rule_holds, runs
@@ -40,7 +40,7 @@ MIX_GONE = "mix_gone:"
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (paced, stepped, _left, closed, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _laid_next, _next):
+    for step in (paced, stepped, _left, closed, _bar_full, let_go, _handed, _goes_first, _takes_turns, _finishing, set_aside, started, called, _laid_next, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -48,6 +48,10 @@ def begins(town: Town) -> Economy:
 
 def _goes_first(town: Town) -> Economy:
     return goes_first(town, called)
+
+
+def _takes_turns(town: Town) -> Economy:
+    return takes_turns(town, called)
 
 
 def _finishing(town: Town) -> Economy:
@@ -109,8 +113,8 @@ def _stage_off(town: Town, queue: tuple[Queued, ...], n: int) -> tuple[Queued, .
     entry = queue[n]
     if isinstance(entry, QueuedHours):
         claim = claim_of(town.economy, entry)
-        ended = claim is not None and entry.to is not None and claim.work.start_value >= entry.to
-        return (*queue[:n], replace(entry, to=None), *queue[n + 1:]) if ended else queue
+        ended = entry.to is not None and (claim is None or claim.work.start_value >= entry.to)
+        return turned((*queue[:n], replace(entry, to=None), *queue[n + 1:]), True) if ended else queue
     if isinstance(entry, QueuedTap) and isinstance(town.plan.catalogue.cards[entry.card].doer, ByParty):
         return one_off(queue, n) if state_of(town.economy, entry.card).trip else queue
     if not isinstance(entry, QueuedTap) or entry.began is None:
@@ -199,11 +203,7 @@ def _next(town: Town) -> Economy:
 def _next_step(town: Town, head: QueuedHours) -> Economy:
     """The next step of an answer's hours begins once the player is back or up, with their hands free."""
     now = _without_own(town, before_next(town, town.economy.days.get(PLAYER, Day(None))))
-    claim = claim_of(town.economy, head)
-    if now.mix is not None or now.card is not None or claim is None or gone(town):
-        return town.economy
-    queue = tuple(replace(head, to=step_to(claim)) if e == head else e for e in town.economy.orders.queue)
-    return _queued(town, queue).economy
+    return town.economy if now.mix is not None or now.card is not None or gone(town) else next_step(town, head)
 
 
 def _laid_next(town: Town) -> Economy:

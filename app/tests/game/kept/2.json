@@ -1,0 +1,2328 @@
+{
+ "format": 2,
+ "seed": 9223372036854775807,
+ "made_under": "digest",
+ "actions": 12345,
+ "calendar": {
+  "first_dawn": 20000,
+  "dawns": 400,
+  "days": 400,
+  "resumed": null,
+  "visits": 900,
+  "visited_days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "last_seen": 34559940,
+  "away": 1,
+  "just_back": false,
+  "kept": null
+ },
+ "economy": {
+  "time": 34560000,
+  "stores": {
+   "store_0": {
+    "start": 34560000,
+    "start_value": 1000000000000,
+    "rate": -1000000,
+    "limit": 0
+   },
+   "store_1": {
+    "start": 34560000,
+    "start_value": 1000000000001,
+    "rate": -1000001,
+    "limit": 0
+   },
+   "store_10": {
+    "start": 34560000,
+    "start_value": 1000000000010,
+    "rate": -1000010,
+    "limit": 0
+   },
+   "store_11": {
+    "start": 34560000,
+    "start_value": 1000000000011,
+    "rate": -1000011,
+    "limit": 0
+   },
+   "store_12": {
+    "start": 34560000,
+    "start_value": 1000000000012,
+    "rate": -1000012,
+    "limit": 0
+   },
+   "store_13": {
+    "start": 34560000,
+    "start_value": 1000000000013,
+    "rate": -1000013,
+    "limit": 0
+   },
+   "store_14": {
+    "start": 34560000,
+    "start_value": 1000000000014,
+    "rate": -1000014,
+    "limit": 0
+   },
+   "store_15": {
+    "start": 34560000,
+    "start_value": 1000000000015,
+    "rate": -1000015,
+    "limit": 0
+   }
+  },
+  "skills": {
+   "skill_0": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000000,
+     "rate": -1000000,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_0_0",
+     "i-1/lift_0_1",
+     "i-1/lift_0_2",
+     "i-1/lift_0_3",
+     "i-1/lift_0_4",
+     "i-1/lift_0_5"
+    ],
+    "saved": 0,
+    "ahead": 0,
+    "old": 0,
+    "part": 0,
+    "spent": false
+   },
+   "skill_1": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000001,
+     "rate": -1000001,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_1_0",
+     "i-1/lift_1_1",
+     "i-1/lift_1_2",
+     "i-1/lift_1_3",
+     "i-1/lift_1_4",
+     "i-1/lift_1_5"
+    ],
+    "saved": 1,
+    "ahead": 1,
+    "old": 1,
+    "part": 0,
+    "spent": false
+   },
+   "skill_10": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000010,
+     "rate": -1000010,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_10_0",
+     "i-1/lift_10_1",
+     "i-1/lift_10_2",
+     "i-1/lift_10_3",
+     "i-1/lift_10_4",
+     "i-1/lift_10_5"
+    ],
+    "saved": 10,
+    "ahead": 10,
+    "old": 10,
+    "part": 0,
+    "spent": false
+   },
+   "skill_11": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000011,
+     "rate": -1000011,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_11_0",
+     "i-1/lift_11_1",
+     "i-1/lift_11_2",
+     "i-1/lift_11_3",
+     "i-1/lift_11_4",
+     "i-1/lift_11_5"
+    ],
+    "saved": 11,
+    "ahead": 11,
+    "old": 11,
+    "part": 0,
+    "spent": false
+   },
+   "skill_2": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000002,
+     "rate": -1000002,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_2_0",
+     "i-1/lift_2_1",
+     "i-1/lift_2_2",
+     "i-1/lift_2_3",
+     "i-1/lift_2_4",
+     "i-1/lift_2_5"
+    ],
+    "saved": 2,
+    "ahead": 2,
+    "old": 2,
+    "part": 0,
+    "spent": false
+   },
+   "skill_3": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000003,
+     "rate": -1000003,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_3_0",
+     "i-1/lift_3_1",
+     "i-1/lift_3_2",
+     "i-1/lift_3_3",
+     "i-1/lift_3_4",
+     "i-1/lift_3_5"
+    ],
+    "saved": 3,
+    "ahead": 3,
+    "old": 3,
+    "part": 0,
+    "spent": false
+   },
+   "skill_4": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000004,
+     "rate": -1000004,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_4_0",
+     "i-1/lift_4_1",
+     "i-1/lift_4_2",
+     "i-1/lift_4_3",
+     "i-1/lift_4_4",
+     "i-1/lift_4_5"
+    ],
+    "saved": 4,
+    "ahead": 4,
+    "old": 4,
+    "part": 0,
+    "spent": false
+   },
+   "skill_5": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000005,
+     "rate": -1000005,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_5_0",
+     "i-1/lift_5_1",
+     "i-1/lift_5_2",
+     "i-1/lift_5_3",
+     "i-1/lift_5_4",
+     "i-1/lift_5_5"
+    ],
+    "saved": 5,
+    "ahead": 5,
+    "old": 5,
+    "part": 0,
+    "spent": false
+   },
+   "skill_6": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000006,
+     "rate": -1000006,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_6_0",
+     "i-1/lift_6_1",
+     "i-1/lift_6_2",
+     "i-1/lift_6_3",
+     "i-1/lift_6_4",
+     "i-1/lift_6_5"
+    ],
+    "saved": 6,
+    "ahead": 6,
+    "old": 6,
+    "part": 0,
+    "spent": false
+   },
+   "skill_7": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000007,
+     "rate": -1000007,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_7_0",
+     "i-1/lift_7_1",
+     "i-1/lift_7_2",
+     "i-1/lift_7_3",
+     "i-1/lift_7_4",
+     "i-1/lift_7_5"
+    ],
+    "saved": 7,
+    "ahead": 7,
+    "old": 7,
+    "part": 0,
+    "spent": false
+   },
+   "skill_8": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000008,
+     "rate": -1000008,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_8_0",
+     "i-1/lift_8_1",
+     "i-1/lift_8_2",
+     "i-1/lift_8_3",
+     "i-1/lift_8_4",
+     "i-1/lift_8_5"
+    ],
+    "saved": 8,
+    "ahead": 8,
+    "old": 8,
+    "part": 0,
+    "spent": false
+   },
+   "skill_9": {
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000009,
+     "rate": -1000009,
+     "limit": 0
+    },
+    "lifts": [
+     "i-1/lift_9_0",
+     "i-1/lift_9_1",
+     "i-1/lift_9_2",
+     "i-1/lift_9_3",
+     "i-1/lift_9_4",
+     "i-1/lift_9_5"
+    ],
+    "saved": 9,
+    "ahead": 9,
+    "old": 9,
+    "part": 0,
+    "spent": false
+   }
+  },
+  "cards": {
+   "card_number_0": {
+    "stage": 0,
+    "pile": {
+     "wood": 0
+    },
+    "work": null,
+    "ends": null,
+    "whole_day": false,
+    "settings": {},
+    "fell": [],
+    "tapped": false,
+    "owed": false,
+    "harmed": false,
+    "trip": null,
+    "last_trip": {
+     "people": [
+      "person_0",
+      "person_1",
+      "person_2",
+      "person_3",
+      "person_4"
+     ],
+     "along": [
+      "person_5",
+      "person_6"
+     ],
+     "left_at": 34551000,
+     "back_at": 34569000,
+     "settings": {
+      "n": 3,
+      "setting": "deep"
+     }
+    },
+    "paid": {},
+    "pays": null,
+    "given": 0,
+    "before": {},
+    "due": false,
+    "holding": false,
+    "lit": false,
+    "away_since": null,
+    "away_takes": 0,
+    "chances": [],
+    "turns": 0,
+    "held": false,
+    "first_shown": null,
+    "next_party": []
+   },
+   "card_number_1": {
+    "stage": 0,
+    "pile": {},
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000001,
+     "rate": -1000001,
+     "limit": 0
+    },
+    "ends": null,
+    "whole_day": false,
+    "settings": {},
+    "fell": [],
+    "tapped": false,
+    "owed": false,
+    "harmed": false,
+    "trip": {
+     "people": [
+      "person_0",
+      "person_1",
+      "person_2",
+      "person_3",
+      "person_4"
+     ],
+     "along": [
+      "person_5",
+      "person_6"
+     ],
+     "left_at": 34551000,
+     "back_at": 34569000,
+     "settings": {
+      "n": 3,
+      "setting": "deep"
+     }
+    },
+    "last_trip": null,
+    "paid": {},
+    "pays": null,
+    "given": 0,
+    "before": {},
+    "due": false,
+    "holding": false,
+    "lit": false,
+    "away_since": null,
+    "away_takes": 0,
+    "chances": [],
+    "turns": 0,
+    "held": true,
+    "first_shown": 34560000,
+    "next_party": [
+     "person_0",
+     "person_1"
+    ]
+   },
+   "card_number_10": {
+    "stage": 4,
+    "pile": {
+     "wood": 10000000
+    },
+    "work": null,
+    "ends": null,
+    "whole_day": false,
+    "settings": {},
+    "fell": [],
+    "tapped": false,
+    "owed": false,
+    "harmed": false,
+    "trip": null,
+    "last_trip": {
+     "people": [
+      "person_0",
+      "person_1",
+      "person_2",
+      "person_3",
+      "person_4"
+     ],
+     "along": [
+      "person_5",
+      "person_6"
+     ],
+     "left_at": 34551000,
+     "back_at": 34569000,
+     "settings": {
+      "n": 3,
+      "setting": "deep"
+     }
+    },
+    "paid": {},
+    "pays": null,
+    "given": 0,
+    "before": {},
+    "due": false,
+    "holding": false,
+    "lit": false,
+    "away_since": null,
+    "away_takes": 0,
+    "chances": [],
+    "turns": 10,
+    "held": false,
+    "first_shown": null,
+    "next_party": []
+   },
+   "card_number_100": {
+    "stage": 4,
+    "pile": {
+     "wood": 100000000
+    },
+    "work": null,
+    "ends": null,
+    "whole_day": false,
+    "settings": {},
+    "fell": [],
+    "tapped": false,
+    "owed": false,
+    "harmed": false,
+    "trip": null,
+    "last_trip": {
+     "people": [
+      "person_0",
+      "person_1",
+      "person_2",
+      "person_3",
+      "person_4"
+     ],
+     "along": [
+      "person_5",
+      "person_6"
+     ],
+     "left_at": 34551000,
+     "back_at": 34569000,
+     "settings": {
+      "n": 3,
+      "setting": "deep"
+     }
+    },
+    "paid": {},
+    "pays": null,
+    "given": 0,
+    "before": {},
+    "due": false,
+    "holding": false,
+    "lit": false,
+    "away_since": null,
+    "away_takes": 0,
+    "chances": [],
+    "turns": 100,
+    "held": false,
+    "first_shown": null,
+    "next_party": []
+   },
+   "card_number_101": {
+    "stage": 5,
+    "pile": {
+     "wood": 101000000
+    },
+    "work": null,
+    "ends": null,
+    "whole_day": false,
+    "settings": {},
+    "fell": [],
+    "tapped": false,
+    "owed": false,
+    "harmed": false,
+    "trip": null,
+    "last_trip": {
+     "people": [
+      "person_0",
+      "person_1",
+      "person_2",
+      "person_3",
+      "person_4"
+     ],
+     "along": [
+      "person_5",
+      "person_6"
+     ],
+     "left_at": 34551000,
+     "back_at": 34569000,
+     "settings": {
+      "n": 3,
+      "setting": "deep"
+     }
+    },
+    "paid": {},
+    "pays": null,
+    "given": 0,
+    "before": {},
+    "due": false,
+    "holding": false,
+    "lit": false,
+    "away_since": null,
+    "away_takes": 0,
+    "chances": [],
+    "turns": 101,
+    "held": false,
+    "first_shown": null,
+    "next_party": []
+   },
+   "card_number_102": {
+    "stage": 0,
+    "pile": {
+     "wood": 102000000
+    },
+    "work": null,
+    "ends": null,
+    "whole_day": false,
+    "settings": {},
+    "fell": [],
+    "tapped": false,
+    "owed": false,
+    "harmed": false,
+    "trip": null,
+    "last_trip": {
+     "people": [
+      "person_0",
+      "person_1",
+      "person_2",
+      "person_3",
+      "person_4"
+     ],
+     "along": [
+      "person_5",
+      "person_6"
+     ],
+     "left_at": 34551000,
+     "back_at": 34569000,
+     "settings": {
+      "n": 3,
+      "setting": "deep"
+     }
+    },
+    "paid": {},
+    "pays": null,
+    "given": 0,
+    "before": {},
+    "due": false,
+    "holding": false,
+    "lit": false,
+    "away_since": null,
+    "away_takes": 0,
+    "chances": [],
+    "turns": 102,
+    "held": false,
+    "first_shown": null,
+    "next_party": []
+   },
+   "card_number_103": {
+    "stage": 1,
+    "pile": {
+     "wood": 103000000
+    },
+    "work": null,
+    "ends": null,
+    "whole_day": false,
+    "settings": {},
+    "fell": [],
+    "tapped": false,
+    "owed": false,
+    "harmed": false,
+    "trip": null,
+    "last_trip": {
+     "people": [
+      "person_0",
+      "person_1",
+      "person_2",
+      "person_3",
+      "person_4"
+     ],
+     "along": [
+      "person_5",
+      "person_6"
+     ],
+     "left_at": 34551000,
+     "back_at": 34569000,
+     "settings": {
+      "n": 3,
+      "setting": "deep"
+     }
+    },
+    "paid": {},
+    "pays": null,
+    "given": 0,
+    "before": {},
+    "due": false,
+    "holding": false,
+    "lit": false,
+    "away_since": null,
+    "away_takes": 0,
+    "chances": [],
+    "turns": 103,
+    "held": false,
+    "first_shown": null,
+    "next_party": []
+   },
+   "card_number_104": {
+    "stage": 2,
+    "pile": {
+     "wood": 104000000
+    },
+    "work": null,
+    "ends": null,
+    "whole_day": false,
+    "settings": {},
+    "fell": [],
+    "tapped": false,
+    "owed": false,
+    "harmed": false,
+    "trip": null,
+    "last_trip": {
+     "people": [
+      "person_0",
+      "person_1",
+      "person_2",
+      "person_3",
+      "person_4"
+     ],
+     "along": [
+      "person_5",
+      "person_6"
+     ],
+     "left_at": 34551000,
+     "back_at": 34569000,
+     "settings": {
+      "n": 3,
+      "setting": "deep"
+     }
+    },
+    "paid": {},
+    "pays": null,
+    "given": 0,
+    "before": {},
+    "due": false,
+    "holding": false,
+    "lit": false,
+    "away_since": null,
+    "away_takes": 0,
+    "chances": [],
+    "turns": 104,
+    "held": false,
+    "first_shown": null,
+    "next_party": []
+   }
+  },
+  "mixes": [
+   {
+    "id": "mix 0",
+    "name": "Mix 0",
+    "parts": [
+     {
+      "is": "card",
+      "card": "card_number_0",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_1",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_2",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_3",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_4",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_5",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_6",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_7",
+      "share_bp": 900
+     }
+    ]
+   },
+   {
+    "id": "mix 1",
+    "name": "Mix 1",
+    "parts": [
+     {
+      "is": "card",
+      "card": "card_number_0",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_1",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_2",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_3",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_4",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_5",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_6",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_7",
+      "share_bp": 900
+     }
+    ]
+   },
+   {
+    "id": "mix 2",
+    "name": "Mix 2",
+    "parts": [
+     {
+      "is": "card",
+      "card": "card_number_0",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_1",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_2",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_3",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_4",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_5",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_6",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_7",
+      "share_bp": 900
+     }
+    ]
+   },
+   {
+    "id": "mix 3",
+    "name": "Mix 3",
+    "parts": [
+     {
+      "is": "card",
+      "card": "card_number_0",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_1",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_2",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_3",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_4",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_5",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_6",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_7",
+      "share_bp": 900
+     }
+    ]
+   },
+   {
+    "id": "mix 4",
+    "name": "Mix 4",
+    "parts": [
+     {
+      "is": "card",
+      "card": "card_number_0",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_1",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_2",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_3",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_4",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_5",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_6",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_7",
+      "share_bp": 900
+     }
+    ]
+   },
+   {
+    "id": "mix 5",
+    "name": "Mix 5",
+    "parts": [
+     {
+      "is": "card",
+      "card": "card_number_0",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_1",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_2",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_3",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_4",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_5",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_6",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_7",
+      "share_bp": 900
+     }
+    ]
+   },
+   {
+    "id": "mix 6",
+    "name": "Mix 6",
+    "parts": [
+     {
+      "is": "card",
+      "card": "card_number_0",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_1",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_2",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_3",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_4",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_5",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_6",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_7",
+      "share_bp": 900
+     }
+    ]
+   },
+   {
+    "id": "mix 7",
+    "name": "Mix 7",
+    "parts": [
+     {
+      "is": "card",
+      "card": "card_number_0",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_1",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_2",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_3",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_4",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_5",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_6",
+      "share_bp": 900
+     },
+     {
+      "is": "card",
+      "card": "card_number_7",
+      "share_bp": 900
+     }
+    ]
+   }
+  ],
+  "days": {
+   "crew": {
+    "active": null,
+    "rules": [],
+    "on": [],
+    "tap": null,
+    "bars": {},
+    "slowed": null,
+    "slower": 0,
+    "step": null,
+    "made": [],
+    "and_on": [],
+    "given": false,
+    "own": null
+   },
+   "person_0": {
+    "active": "evening",
+    "rules": [
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "store",
+       "store": "wood",
+       "over": false,
+       "at": {
+        "is": "amount",
+        "units": 1000000000
+       },
+       "until": {
+        "is": "amount",
+        "units": 2000000000
+       }
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "season",
+       "season": "wet"
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "otherwise"
+      },
+      "mix": "evening",
+      "and_when": null
+     }
+    ],
+    "on": [
+     0
+    ],
+    "tap": null,
+    "bars": {},
+    "slowed": null,
+    "slower": 0,
+    "step": null,
+    "made": [],
+    "and_on": [],
+    "given": false,
+    "own": null
+   },
+   "person_1": {
+    "active": "evening",
+    "rules": [
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "store",
+       "store": "wood",
+       "over": false,
+       "at": {
+        "is": "amount",
+        "units": 1000000000
+       },
+       "until": {
+        "is": "amount",
+        "units": 2000000000
+       }
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "season",
+       "season": "wet"
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "otherwise"
+      },
+      "mix": "evening",
+      "and_when": null
+     }
+    ],
+    "on": [
+     0
+    ],
+    "tap": null,
+    "bars": {},
+    "slowed": null,
+    "slower": 0,
+    "step": null,
+    "made": [],
+    "and_on": [],
+    "given": false,
+    "own": null
+   },
+   "person_10": {
+    "active": "evening",
+    "rules": [
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "store",
+       "store": "wood",
+       "over": false,
+       "at": {
+        "is": "amount",
+        "units": 1000000000
+       },
+       "until": {
+        "is": "amount",
+        "units": 2000000000
+       }
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "season",
+       "season": "wet"
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "otherwise"
+      },
+      "mix": "evening",
+      "and_when": null
+     }
+    ],
+    "on": [
+     0
+    ],
+    "tap": null,
+    "bars": {},
+    "slowed": null,
+    "slower": 0,
+    "step": null,
+    "made": [],
+    "and_on": [],
+    "given": false,
+    "own": null
+   },
+   "person_11": {
+    "active": "evening",
+    "rules": [
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "store",
+       "store": "wood",
+       "over": false,
+       "at": {
+        "is": "amount",
+        "units": 1000000000
+       },
+       "until": {
+        "is": "amount",
+        "units": 2000000000
+       }
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "season",
+       "season": "wet"
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "otherwise"
+      },
+      "mix": "evening",
+      "and_when": null
+     }
+    ],
+    "on": [
+     0
+    ],
+    "tap": null,
+    "bars": {},
+    "slowed": null,
+    "slower": 0,
+    "step": null,
+    "made": [],
+    "and_on": [],
+    "given": false,
+    "own": null
+   },
+   "person_12": {
+    "active": "evening",
+    "rules": [
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "store",
+       "store": "wood",
+       "over": false,
+       "at": {
+        "is": "amount",
+        "units": 1000000000
+       },
+       "until": {
+        "is": "amount",
+        "units": 2000000000
+       }
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "season",
+       "season": "wet"
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "otherwise"
+      },
+      "mix": "evening",
+      "and_when": null
+     }
+    ],
+    "on": [
+     0
+    ],
+    "tap": null,
+    "bars": {},
+    "slowed": null,
+    "slower": 0,
+    "step": null,
+    "made": [],
+    "and_on": [],
+    "given": false,
+    "own": null
+   },
+   "person_13": {
+    "active": "evening",
+    "rules": [
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "store",
+       "store": "wood",
+       "over": false,
+       "at": {
+        "is": "amount",
+        "units": 1000000000
+       },
+       "until": {
+        "is": "amount",
+        "units": 2000000000
+       }
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "season",
+       "season": "wet"
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "otherwise"
+      },
+      "mix": "evening",
+      "and_when": null
+     }
+    ],
+    "on": [
+     0
+    ],
+    "tap": null,
+    "bars": {},
+    "slowed": null,
+    "slower": 0,
+    "step": null,
+    "made": [],
+    "and_on": [],
+    "given": false,
+    "own": null
+   },
+   "person_14": {
+    "active": "evening",
+    "rules": [
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "store",
+       "store": "wood",
+       "over": false,
+       "at": {
+        "is": "amount",
+        "units": 1000000000
+       },
+       "until": {
+        "is": "amount",
+        "units": 2000000000
+       }
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "season",
+       "season": "wet"
+      },
+      "mix": "evening",
+      "and_when": null
+     },
+     {
+      "is": "mix_rule",
+      "when": {
+       "is": "otherwise"
+      },
+      "mix": "evening",
+      "and_when": null
+     }
+    ],
+    "on": [
+     0
+    ],
+    "tap": null,
+    "bars": {},
+    "slowed": null,
+    "slower": 0,
+    "step": null,
+    "made": [],
+    "and_on": [],
+    "given": false,
+    "own": null
+   }
+  },
+  "pauses": [
+   {
+    "runner": "card_number_1",
+    "store": "wood",
+    "resume_at": 1000000000
+   }
+  ],
+  "hurts": [
+   {
+    "person": "person_0",
+    "cause": "i-1/r",
+    "since": 34559995,
+    "bed_until": 34560005,
+    "work_until": 34560010,
+    "work": null,
+    "up": false,
+    "clears": []
+   }
+  ],
+  "cases": [
+   {
+    "kind": "fever",
+    "person": null,
+    "ends": 34560007,
+    "had_liver": false
+   },
+   {
+    "kind": "gums",
+    "person": "person_2",
+    "ends": 34560007,
+    "had_liver": true
+   }
+  ],
+  "claims": [
+   {
+    "source": "i-1/r",
+    "who": "person_3",
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000003,
+     "rate": -1000003,
+     "limit": 0
+    },
+    "whole": 3,
+    "done_at": 34560000,
+    "words": ""
+   },
+   {
+    "source": "i-2/r",
+    "who": null,
+    "work": {
+     "start": 34560000,
+     "start_value": 1000000000004,
+     "rate": -1000004,
+     "limit": 0
+    },
+    "whole": 5,
+    "done_at": null,
+    "words": ""
+   }
+  ],
+  "placed": {
+   "person_0": "crew",
+   "person_1": "crew",
+   "person_10": "crew",
+   "person_11": "crew",
+   "person_12": "crew",
+   "person_13": "crew",
+   "person_14": "crew",
+   "person_15": "crew"
+  },
+  "town_mixes": {
+   "rows": [
+    {
+     "id": "town_2",
+     "name": "Second"
+    }
+   ],
+   "newest": 2
+  },
+  "orders": {
+   "chain": [
+    "fire"
+   ],
+   "chain_in_force": [
+    "fire",
+    "lamp"
+   ],
+   "carts": [
+    "post"
+   ],
+   "bill": [
+    "salt"
+   ],
+   "party": {
+    "who": "rested",
+    "twice": false,
+    "me": "never"
+   },
+   "splits": {
+    "wood": {
+     "game:fire": 2500
+    }
+   },
+   "placed": null,
+   "feeds_asked": 0,
+   "feeds_paid": 0,
+   "fed": {},
+   "queue": []
+  },
+  "loads": [
+   {
+    "place": "post",
+    "store": "wood",
+    "amount": 5,
+    "sent_at": 34559999,
+    "lands_at": 34560001
+   }
+  ],
+  "raids": {
+   "due_part": {
+    "post": 999999
+   },
+   "spent_guards": [
+    "guard"
+   ],
+   "untold": [
+    [
+     "post",
+     "wood",
+     7
+    ],
+    [
+     "post",
+     null,
+     0
+    ]
+   ],
+   "last": null
+  },
+  "unpaid": [
+   "cloth",
+   "salt"
+  ],
+  "spent": {
+   "iv-0/r_effect_0": 0,
+   "iv-0/r_effect_105": 105,
+   "iv-0/r_effect_112": 112,
+   "iv-0/r_effect_119": 119,
+   "iv-0/r_effect_126": 126,
+   "iv-0/r_effect_133": 133,
+   "iv-0/r_effect_14": 14,
+   "iv-0/r_effect_140": 140
+  },
+  "tallies": {
+   "hours:person_0": 1000000000,
+   "hours:person_1": 1000000000,
+   "hours:person_10": 1000000000,
+   "hours:person_11": 1000000000,
+   "hours:person_12": 1000000000,
+   "hours:person_13": 1000000000,
+   "hours:person_14": 1000000000,
+   "hours:person_15": 1000000000
+  },
+  "dusk": 34580000,
+  "arcana_from": 7,
+  "parted": [
+   "wood"
+  ],
+  "last_work": null,
+  "worths": {}
+ },
+ "story": {
+  "states": {
+   "state_name_0": true,
+   "state_name_1": null,
+   "state_name_10": "some_value",
+   "state_name_100": true,
+   "state_name_1000": true,
+   "state_name_1001": null,
+   "state_name_1002": "some_value",
+   "state_name_1003": 1003
+  },
+  "fixed": {
+   "fixed_0": "drift",
+   "fixed_1": "drift",
+   "fixed_10": "drift",
+   "fixed_11": "drift",
+   "fixed_12": "drift",
+   "fixed_13": "drift",
+   "fixed_14": "drift",
+   "fixed_15": "drift"
+  },
+  "seen": {
+   "B0": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "B1": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "B10": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "B100": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "B1000": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "B1001": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "B1002": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "B1003": {
+    "dawn": 311,
+    "visited": 290
+   }
+  },
+  "unshown": [
+   {
+    "beat": "B1095",
+    "lines": [
+     {
+      "line": "l_0",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_1",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_2",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_3",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_4",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_5",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_6",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_7",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     }
+    ],
+    "moved": {
+     "wood": -5
+    },
+    "first": true,
+    "piled": {},
+    "was": {},
+    "unset": []
+   }
+  ],
+  "owed": [
+   {
+    "card": "card_number_2",
+    "stage": 1,
+    "outcome": null,
+    "at": 34560000,
+    "pays": null
+   }
+  ],
+  "asked": {
+   "o_new": {
+    "first": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "again": false,
+    "seen": null,
+    "last_visit": false
+   },
+   "o_old": {
+    "first": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "again": true,
+    "seen": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "last_visit": false
+   }
+  },
+  "answered": {
+   "o_question_0": {
+    "answer": "room",
+    "reply": "yes",
+    "at": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "changed": false,
+    "asked_again": false
+   },
+   "o_question_1": {
+    "answer": "room",
+    "reply": "yes",
+    "at": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "changed": false,
+    "asked_again": false
+   },
+   "o_question_10": {
+    "answer": "room",
+    "reply": "yes",
+    "at": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "changed": false,
+    "asked_again": false
+   },
+   "o_question_100": {
+    "answer": "room",
+    "reply": "yes",
+    "at": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "changed": false,
+    "asked_again": false
+   },
+   "o_question_101": {
+    "answer": "room",
+    "reply": "yes",
+    "at": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "changed": false,
+    "asked_again": false
+   },
+   "o_question_102": {
+    "answer": "room",
+    "reply": "yes",
+    "at": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "changed": false,
+    "asked_again": false
+   },
+   "o_question_103": {
+    "answer": "room",
+    "reply": "yes",
+    "at": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "changed": false,
+    "asked_again": false
+   },
+   "o_question_104": {
+    "answer": "room",
+    "reply": "yes",
+    "at": {
+     "dawn": 311,
+     "visited": 290
+    },
+    "changed": false,
+    "asked_again": false
+   }
+  },
+  "since": {
+   "card_number_0": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "card_number_1": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "card_number_10": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "card_number_100": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "card_number_101": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "card_number_102": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "card_number_103": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "card_number_104": {
+    "dawn": 311,
+    "visited": 290
+   }
+  },
+  "stages": {
+   "c1@1": {
+    "dawn": 3,
+    "visited": 2
+   }
+  },
+  "said": [
+   "l_said_once_0",
+   "l_said_once_1",
+   "l_said_once_10",
+   "l_said_once_100",
+   "l_said_once_1000",
+   "l_said_once_1001",
+   "l_said_once_1002",
+   "l_said_once_1003"
+  ],
+  "journal": [
+   {
+    "line": "l_journal_0",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_journal_1",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_journal_2",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_journal_3",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_journal_4",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_journal_5",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_journal_6",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_journal_7",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   }
+  ],
+  "season": {
+   "turned": {
+    "dawn": 311,
+    "visited": 290
+   },
+   "ends_dawn": 403,
+   "phase": "counting",
+   "turns": 9,
+   "looked_in": 399
+  },
+  "last_return": "l_return_3",
+  "opened": [
+   "iv-0",
+   "iv-1",
+   "iv-10",
+   "iv-11",
+   "iv-12",
+   "iv-13",
+   "iv-14",
+   "iv-15"
+  ],
+  "ended": [
+   "iv-1"
+  ],
+  "dropped": [],
+  "raid_turns": {},
+  "raid_waits": null,
+  "landed": [
+   {
+    "beat": "B0",
+    "lines": [
+     {
+      "line": "l_0",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_1",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_2",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_3",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_4",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_5",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_6",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     },
+     {
+      "line": "l_7",
+      "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+      "dawn": 400
+     }
+    ],
+    "moved": {
+     "wood": -5
+    },
+    "first": true,
+    "piled": {},
+    "was": {},
+    "unset": []
+   }
+  ],
+  "worded": []
+ },
+ "last_action": "0123456789abcdef",
+ "page": {
+  "looked": {
+   "screens": [
+    "book",
+    "work"
+   ],
+   "places": [
+    "post"
+   ],
+   "sheets": [
+    "flats"
+   ],
+   "stores": [
+    "wood"
+   ],
+   "questions": [
+    "o_new"
+   ],
+   "read": [
+    "l_journal_0",
+    "l_journal_1",
+    "l_journal_10",
+    "l_journal_100",
+    "l_journal_101",
+    "l_journal_102",
+    "l_journal_103",
+    "l_journal_104"
+   ],
+   "cards": {
+    "card_number_0": {
+     "stage": 0,
+     "price": {
+      "wood": 1000000000
+     },
+     "could_start": true
+    },
+    "card_number_1": {
+     "stage": 1,
+     "price": {
+      "wood": 1000000000
+     },
+     "could_start": true
+    },
+    "card_number_10": {
+     "stage": 4,
+     "price": {
+      "wood": 1000000000
+     },
+     "could_start": true
+    },
+    "card_number_100": {
+     "stage": 4,
+     "price": {
+      "wood": 1000000000
+     },
+     "could_start": true
+    },
+    "card_number_101": {
+     "stage": 5,
+     "price": {
+      "wood": 1000000000
+     },
+     "could_start": true
+    },
+    "card_number_102": {
+     "stage": 0,
+     "price": {
+      "wood": 1000000000
+     },
+     "could_start": true
+    },
+    "card_number_103": {
+     "stage": 1,
+     "price": {
+      "wood": 1000000000
+     },
+     "could_start": true
+    },
+    "card_number_104": {
+     "stage": 2,
+     "price": {
+      "wood": 1000000000
+     },
+     "could_start": true
+    }
+   },
+   "people": [
+    "person_0",
+    "person_1",
+    "person_10",
+    "person_11",
+    "person_12",
+    "person_13",
+    "person_14",
+    "person_15"
+   ],
+   "known": {},
+   "ends": [],
+   "used": [
+    "card_number_0",
+    "card_number_1",
+    "card_number_10",
+    "card_number_100",
+    "card_number_101",
+    "card_number_102",
+    "card_number_103",
+    "card_number_104"
+   ]
+  },
+  "notes": [
+   {
+    "said": {
+     "line": "l_note_0",
+     "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+     "dawn": 400
+    },
+    "dismissed": true
+   },
+   {
+    "said": {
+     "line": "l_note_1",
+     "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+     "dawn": 400
+    },
+    "dismissed": true
+   },
+   {
+    "said": {
+     "line": "l_note_2",
+     "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+     "dawn": 400
+    },
+    "dismissed": true
+   },
+   {
+    "said": {
+     "line": "l_note_3",
+     "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+     "dawn": 400
+    },
+    "dismissed": true
+   },
+   {
+    "said": {
+     "line": "l_note_4",
+     "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+     "dawn": 400
+    },
+    "dismissed": true
+   },
+   {
+    "said": {
+     "line": "l_note_5",
+     "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+     "dawn": 400
+    },
+    "dismissed": true
+   },
+   {
+    "said": {
+     "line": "l_note_6",
+     "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+     "dawn": 400
+    },
+    "dismissed": true
+   },
+   {
+    "said": {
+     "line": "l_note_7",
+     "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+     "dawn": 400
+    },
+    "dismissed": true
+   }
+  ],
+  "last": {
+   "coming_home": [
+    {
+     "line": "l_home",
+     "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+     "dawn": 400
+    }
+   ],
+   "ended": [
+    {
+     "result": {
+      "is": "result",
+      "finish": {
+       "card": "card_number_3",
+       "stage": 2,
+       "outcome": null,
+       "at": 34560000,
+       "pays": null
+      },
+      "lines": [
+       {
+        "line": "l_end",
+        "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+        "dawn": 400
+       }
+      ],
+      "after": null
+     },
+     "hurts": [
+      {
+       "person": "person_1",
+       "cause": "i-1/r",
+       "since": 34560000,
+       "bed_until": 34560005,
+       "work_until": 34560010,
+       "work": null,
+       "up": false,
+       "clears": []
+      }
+     ],
+     "replaced": true
+    }
+   ],
+   "talk": [
+    {
+     "line": "l_talk",
+     "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+     "dawn": 400
+    }
+   ]
+  },
+  "unheard": [],
+  "unseen": [],
+  "top_line": {
+   "line": "l_top",
+   "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+   "dawn": 400
+  },
+  "unkept": [],
+  "happened": {},
+  "days": [],
+  "stood": [
+   {
+    "line": "l_stood_0",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_stood_1",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_stood_2",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_stood_3",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_stood_4",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_stood_5",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_stood_6",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   },
+   {
+    "line": "l_stood_7",
+    "text": "A line of the usual length, with a few numbers such as 17 in it, as the sheets' own journal has them. ",
+    "dawn": 400
+   }
+  ],
+  "spoke": {},
+  "met_order": null,
+  "had_used": true
+ }
+}

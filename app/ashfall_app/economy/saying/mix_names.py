@@ -1,14 +1,25 @@
 """What a mix that the player hasn't named is called, from what is in it (SC37, design 86), and which names of an old save the game gave."""
-from collections.abc import Callable, Collection, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
+from fractions import Fraction
 from itertools import count
 
 from ...engine.core.ids import CardId, MixId
 from ..shares import WHOLE
-from ..state import CardShare, Mix
-from ..hands.days import parts_in
+from ..state import CardShare, Mix, MixShare
 
 MOST = 40
 """The longest name that is given."""
+
+
+def parts_in(mixes: Mapping[MixId, tuple[CardShare | MixShare, ...]], mix: MixId | None, of: Fraction,
+             inside: tuple[MixId, ...]) -> list[tuple[CardId, Fraction]]:
+    if mix is None or mix in inside:
+        return []
+    out = list[tuple[CardId, Fraction]]()
+    for part in mixes.get(mix, ()):
+        share = of * Fraction(part.share_bp, 10_000)
+        out += [(part.card, share)] if isinstance(part, CardShare) else parts_in(mixes, part.mix, share, (*inside, mix))
+    return out
 
 
 def _joined(words: Sequence[str]) -> str:

@@ -14,7 +14,7 @@ from ..limits.floors import spare
 from ..limits.rooms import CROWDED, has_begun, has_room, room_turns
 from ..loads.lying import count_of
 from ..needs.cures import idle_need
-from ..needs.rules_over import live_taps
+from ..needs.rules_over import live_taps, stores_on
 from ..settling.once import once
 from ..settling.spans import moved, reaches
 from ..shares import NONE
@@ -22,7 +22,7 @@ from ..skills.tops import faster
 from ..stages import runs_by_tap, held_word
 from ..state import UNSET, Economy, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town, amount_in, line_use
-from .days import credited, one_off, placed, same_job, stores_on
+from .days import credited, one_off, placed, same_job
 
 HOUR = 3600
 SHORTEST = 300

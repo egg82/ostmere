@@ -75,7 +75,7 @@ def noted(at: Instant) -> Economy:
     tallies |= lacking(at.town)
     tallies |= spent_kept(economy, lambda store: an_hour(at, store) if store in at.caps else 0)
     tallies |= town_needs.met(at.town, at.table, lambda store: an_hour(at, store) if store in at.caps else 0)
-    return replace(economy, orders=replace(economy.orders, queue=cut_asked(at.town)), pauses=tuple(short), tallies=tallies, days=latched(at.town), parted=frozenset(parted), cards={**economy.cards, **cards})
+    return replace(economy, orders=replace(economy.orders, queue=cut_asked(at.town, at.table.each)), pauses=tuple(short), tallies=tallies, days=latched(at.town), parted=frozenset(parted), cards={**economy.cards, **cards})
 
 
 def an_hour(at: Instant, store: StoreId) -> int:
