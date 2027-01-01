@@ -2,6 +2,7 @@
 import type { View } from "../shell/screen";
 import type { Wire } from "../../api/reset";
 import { apportion, percents } from "../../game/mixes/mix";
+import { jobsOf, summed } from "./inside";
 
 export type Part = Wire["SaveMix"]["parts"][number];
 export type Ref = { kind: Part["kind"]; id: string };
@@ -29,12 +30,9 @@ export function wholes(parts: readonly { share: number }[]): { parts: number[]; 
   return { parts: out.slice(0, parts.length), idle: out[parts.length] ?? 0 };
 }
 
-/** A card's share of a mix, inside other mixes too. */
-export function shareIn(mixes: readonly Wire["Mix"][], mix: string | null, card: string, seen: readonly string[] = []): number {
-  if (mix === null || seen.includes(mix)) return 0;
-  return (mixes.find((m) => m.mix === mix)?.parts ?? []).reduce((sum, p) =>
-    sum + (p.kind === "card" ? (p.card === card ? p.share : 0) : p.kind === "mix" ? (p.share * shareIn(mixes, p.mix, card, [...seen, mix])) / WHOLE : 0), 0);
-}
+/** A card's share of a mix, inside other mixes too. `way`: the mixes that one is inside, which add nothing in it. */
+export const shareIn = (mixes: readonly Wire["Mix"][], mix: string | null, card: string, way: readonly string[] = []): number => mix === null ? 0
+  : summed(mixes, 0, (parts, of) => parts.reduce((sum, p) => sum + (p.kind === "card" ? (p.card === card ? p.share : 0) : (p.share * of(p.mix)) / WHOLE), 0))(mix, way);
 
 /** What each of these gives of `lacks`. The largest gives until it is level with the next, then those two give alike, and so on down: so no
  * run of presses goes back and forth between two of about a size. What doesn't divide falls to the first of them. */
@@ -148,20 +146,16 @@ export function alike(a: readonly Part[], b: readonly Part[]): boolean {
 }
 
 /** Whether `mix` is `inside` or holds it at any depth: adding it there would go round in a ring. */
-export function holds(mixes: readonly Wire["Mix"][], mix: string, inside: string, seen: readonly string[] = []): boolean {
-  if (mix === inside) return true;
-  if (seen.includes(mix)) return false;
-  return (mixes.find((m) => m.mix === mix)?.parts ?? []).some((p) => p.kind === "mix" && holds(mixes, p.mix, inside, [...seen, mix]));
+export function holds(mixes: readonly Wire["Mix"][], mix: string, inside: string): boolean {
+  const seen = new Set<string>();
+  jobsOf(mixes, mix, seen);
+  return seen.has(inside);
 }
 
 /** Whether the row can take the mix: no job in it, straight or through another, is a crew's or a person's that isn't the row's to take
  * (economy/crews_mixes.py). */
-export function mayRun(view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["Day"], mix: string, seen: readonly string[] = []): boolean {
-  if (seen.includes(mix)) return true;
-  return (view.mixes.find((m) => m.mix === mix)?.parts ?? []).every((p) => p.kind === "mix"
-    ? mayRun(view, day, p.mix, [...seen, mix])
-    : !anothers(view, day, p.card));
-}
+export const mayRun = (view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["Day"], mix: string): boolean =>
+  jobsOf(view.mixes, mix).every((p) => !anothers(view, day, p.card));
 
 export const anothers = (view: Pick<Wire["View"], "cards">, day: Wire["Day"], card: string): boolean =>
   view.cards.some((c) => c.card === card && (c.crews_job || !!c.theirs)) && !day.may_add.includes(card);

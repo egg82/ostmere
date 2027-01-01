@@ -6,6 +6,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { waitLines } from "../shell/refusal";
 import { worked } from "../work/facts";
 import { el } from "../../ui/dom";
+import { jobsIn, summed } from "./inside";
 import { idleOf, keyOf, refOf, shareIn, wholes, WHOLE, type Part, type Ref } from "./shares";
 
 type Moving = { rate: number; fills_at: number | null; empties_at: number | null };
@@ -107,13 +108,13 @@ export function nameOf(view: View, mix: Wire["Mix"], r: Ref): string {
  * server hasn't said how this mix runs, and with nothing empty what is idle is what the mix leaves. */
 export function idleIn(view: View, bar: Wire["DayBar"] | null, parts: readonly Part[]): { empty: boolean[]; idle: number; some: boolean } {
   const none = bar?.empty ?? [];
-  const inside = (p: Part, seen: readonly string[]): boolean => {
-    if (p.kind === "card") return none.includes(p.card);
-    const held = seen.includes(p.mix) ? [] : view.mixes.find((m) => m.mix === p.mix)?.parts.filter((q) => q.share > 0) ?? [];
-    return held.length > 0 && held.every((q) => inside(q, [...seen, p.mix]));
-  };
+  const empty = (p: Part): boolean => (p.kind === "card" ? none.includes(p.card) : mixEmpty(p.mix));
+  const mixEmpty = summed(view.mixes, false, (held, of) => {
+    const some = held.filter((q) => q.share > 0);
+    return some.length > 0 && some.every((q) => (q.kind === "card" ? empty(q) : of(q.mix)));
+  });
   const some = bar !== null && none.length > 0;
-  return { empty: parts.map((p) => inside(p, [])), idle: some ? bar.idle : idleOf(parts), some };
+  return { empty: parts.map(empty), idle: some ? bar.idle : idleOf(parts), some };
 }
 
 /** The idle time of `idleIn` in the percents of the rows: where it is the mix's own and that of its empty jobs, what those say. */
@@ -130,7 +131,7 @@ export function rowSaid(mixes: readonly Wire["Mix"][], mix: string | null, card:
 
 /** No job in it, nor in a mix that it holds: the day it is on is idle (789, 802). */
 export const emptied = (view: View, parts: readonly Part[]): boolean =>
-  parts.every((p) => p.kind === "mix" && emptied(view, view.mixes.find((m) => m.mix === p.mix)?.parts ?? []));
+  jobsIn(view.mixes, parts).length === 0;
 
 export interface Span { key: string; from: number; share: number; order: number }
 
