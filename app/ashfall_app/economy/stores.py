@@ -111,8 +111,8 @@ def shut(town: Town, card: Card) -> bool:
 
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
     """How many there are now of what a rate counts."""
-    from .placing.on_crew import Crews  # deferred: on_crew -> town_mixes -> mixes -> stores
-    return sum((Fraction(len(hauling(town.economy, town.plan.catalogue)) if t == HAULERS else Crews(town).heads(t.crew) if isinstance(t, CrewTarget)
+    from .placing.on_crew import heads_of  # deferred: on_crew -> town_mixes -> mixes -> stores
+    return sum((Fraction(len(hauling(town.economy, town.plan.catalogue)) if t == HAULERS else heads_of(town, t.crew) if isinstance(t, CrewTarget)
                          else count_of(t, town.economy, town.facts)) for t in each), NONE) if each else WHOLE
 
 

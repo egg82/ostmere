@@ -19,6 +19,7 @@ from ..placing.on_crew import Crews
 from .line_runs import held_line
 from .mixes import Runs, Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
 from .pace import abilities, cannot, fit, skill_pace
+from ..settling.once import by_facts
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..stages import finished, under_way
 from ..state import Day
@@ -98,18 +99,38 @@ class Folk(Crews):
 
     def own(self, who: PersonId) -> tuple[CardId, ...]:
         """The cards that name nobody else."""
-        return tuple(card.id for card in self.open if card.at_share and who == PLAYER
-                     or not isinstance(card.doer, ByParty) and card.doer.crew is not None and self._is(card.doer.crew, who))
+        return self._own.get(who, ())
+
+    @cached_property
+    def _own(self) -> Mapping[object, tuple[CardId, ...]]:
+        out: dict[object, list[CardId]] = {}
+        for card in self.open:
+            named = None if isinstance(card.doer, ByParty) or card.doer.crew is None else self._named(card.doer.crew)
+            for who in {named, PLAYER} if card.at_share else (named,):
+                out.setdefault(who, []).append(card.id)
+        return {who: tuple(cards) for who, cards in out.items()}
 
     def cant_of(self, who: PersonId) -> frozenset[CardId]:
         """The cards of a skill that they can't do."""
-        of = abilities(self.town, who)
-        return frozenset(card.id for card in self.open if cannot(self.town, who, card)) if of and of.cant else frozenset()
+        if who not in self._cant:
+            of = abilities(self.town, who)
+            self._cant[who] = frozenset(card.id for card in self.open if cannot(self.town, who, card)) if of and of.cant else frozenset()
+        return self._cant[who]
+
+    @cached_property
+    def _cant(self) -> dict[PersonId, frozenset[CardId]]:
+        return {}
 
     def can(self, who: PersonId, crew: CrewId | None = None) -> frozenset[CardId]:
         """The jobs that a rule on their day, or on this crew's of theirs, has them on. Past any other they go on with the mix."""
-        theirs = (card.id for card in self.for_crew.get(crew, ())) if crew else ()
-        return frozenset((*self.for_all, *self.own(who), *theirs)) - self.cant_of(who) - off_work(self.town, who)
+        if (who, crew) not in self._can:
+            theirs = (card.id for card in self.for_crew.get(crew, ())) if crew else ()
+            self._can[who, crew] = frozenset((*self.for_all, *self.own(who), *theirs)) - self.cant_of(who) - off_work(self.town, who)
+        return self._can[who, crew]
+
+    @cached_property
+    def _can(self) -> dict[tuple[PersonId, CrewId | None], frozenset[CardId]]:
+        return {}
 
     def ables(self, whose: PersonId | CrewId) -> tuple[frozenset[CardId] | None, ...]:
         """What each of those whose day it is can do. One None where it is nobody's."""
@@ -200,12 +221,7 @@ class Folk(Crews):
     def quick(self, who: PersonId, card: Card | None = None) -> Fraction:
         """What the rates on their crew's speed make an hour of theirs worth, and on a `card` what their skill makes it."""
         crew, by = self.crew_of.get(who), skill_pace(self.town, who, card) if card else WHOLE
-        if crew is None:
-            return by
-        for effect in self.town.plan.catalogue.speeds:
-            if effect.op is Do.TIMES and CrewTarget(crew) in effect.reaches and isinstance(effect.amount, Fraction) and acts(self.town, effect):
-                by *= effect.amount
-        return by
+        return by if crew is None else by * by_facts(self.town, _QUICK, crew, lambda: _quick(self.town, crew))
 
     def in_order(self, who: PersonId) -> bool:
         """What they do first is a mix that somebody has set, not equal parts."""
@@ -214,7 +230,16 @@ class Folk(Crews):
         return now.mix is not None or now.card is not None
 
 
+def _quick(town: Town, crew: CrewId) -> Fraction:
+    by, target = WHOLE, CrewTarget(crew)
+    for effect in town.plan.catalogue.speeds:
+        if effect.op is Do.TIMES and target in effect.reaches and isinstance(effect.amount, Fraction) and acts(town, effect):
+            by *= effect.amount
+    return by
+
+
 _FOLK = Same[Folk](6, both)
+_QUICK = Same[dict[object, Fraction]]()
 
 
 def folk_of(town: Town) -> Folk:

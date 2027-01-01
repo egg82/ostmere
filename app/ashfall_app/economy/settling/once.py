@@ -8,31 +8,41 @@ from ...design.until_change.same import Same
 from ..state import Economy
 
 if TYPE_CHECKING:
+    from ..plan import Plan
     from ..stores import Town
 
 
 KEPT = 6
 """Economies by the same facts."""
-_ANSWERS = Same[list[tuple[Economy, dict[object, Any]]]]()
+_ANSWERS = Same[list[tuple["Plan", Economy, dict[object, Any]]]]()
 
 
 def _of(town: "Town") -> dict[object, Any]:
-    known = _ANSWERS.of(town.made_at, list[tuple[Economy, dict[object, Any]]])
-    for economy, found in tuple(known):
-        if economy is town.economy:
+    known = _ANSWERS.of(town.made_at, list[tuple["Plan", Economy, dict[object, Any]]])
+    for plan, economy, found in tuple(known):
+        if plan is town.plan and (economy is town.economy or economy == town.economy):
             return found
     found = dict[object, Any]()
-    known.insert(0, (town.economy, found))
+    known.insert(0, (town.plan, town.economy, found))
     del known[KEPT:]
     return found
 
 
 def answers(town: "Town") -> dict[object, Any]:
-    """All that was worked out of this very economy by the facts it was made over, whichever `Town` asked."""
+    """All that was worked out of this economy by the facts it was made over, whichever `Town` asked. Settling goes to and fro, and comes back to
+    an equal economy in another object."""
     kept = town.__dict__.get("answers")
     if kept is None:
         kept = town.__dict__["answers"] = _of(town)
     return kept
+
+
+def by_facts[T](town: "Town", known: Same[dict[object, T]], of: object, work: Callable[[], T]) -> T:
+    """An answer that goes by the facts and by which lines of the bill are unpaid, and by nothing else of the economy."""
+    kept, key = known.of(town.facts.stands, dict[object, T]), (town.economy.unpaid, of)
+    if key not in kept:
+        kept[key] = work()
+    return kept[key]
 
 
 def once[**P, T](work: Callable[Concatenate["Town", P], T]) -> Callable[Concatenate["Town", P], T]:

@@ -30,7 +30,7 @@ from .pieces import fire_of, lit_as
 _SIZE = re.compile(r"(\d+) x (\d+)(;.*)?")
 """`size` in pictures.jsonl. The map's says it has none of its own."""
 
-_KINDS, _FILES = Same[Mapping[str, Sequence[Screen]]](keeps=2), Same[Files](keeps=2)
+_KINDS, _FILES, _LIT = Same[Mapping[str, Sequence[Screen]]](keeps=2), Same[Files](keeps=2), Same[dict[Light, list[Screen]]](keeps=2)
 """By a catalogue, which one picture reads some ten times over."""
 
 _HALF = 28
@@ -68,6 +68,13 @@ def _said(value: object, facts: Facts) -> str | None:
 
 def _of(catalogue: Catalogue, kind: str) -> Sequence[Screen]:
     return _KINDS.of(catalogue, lambda: {k: [s for s in catalogue.screens if s.kind == k] for k in {s.kind for s in catalogue.screens}}).get(kind, ())
+
+
+def _lit(catalogue: Catalogue, light: Light) -> list[Screen]:
+    known = _LIT.of(catalogue, dict[Light, list[Screen]])
+    if light not in known:
+        known[light] = lit_as(_of(catalogue, "scenes"), light)
+    return known[light]
 
 
 def town_name(catalogue: Catalogue, facts: Facts) -> str:
@@ -152,7 +159,7 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     if PLAYER in asleep and (idle := awake((by_day.get(PLAYER),), at, inside)) is not None:
         everyone[PLAYER] = idle
     instead = {spot.id: spot.instead for spot in spots}
-    rows = lit_as(_of(catalogue, "scenes"), light)
+    rows = _lit(catalogue, light)
     rows, things = set_out(catalogue, facts, staged, hurt, everyone, side, rows)
     cold = {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, catalogue.effects, now.out)}
     files = _FILES.of(catalogue, lambda: files_of(_of(catalogue, "files")))

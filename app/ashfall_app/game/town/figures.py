@@ -3,6 +3,7 @@ from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
 from enum import Enum
 from ...design.catalogue import Catalogue
+from ...design.until_change.same import Same
 from ...design.compile.page import WHERE
 from ...design.conditions import ALWAYS, Case, Cases, Facts
 from ...design.evaluate import first
@@ -68,10 +69,17 @@ def moved(spot: str, instead: Mapping[str, Cases[str]], facts: Facts) -> str:
     return spot if to is None else moved(to, instead, facts)
 
 
+_STATES = Same[States](keeps=4)
+
+
 def states_of(rows: Sequence[Screen]) -> States:
     """The art's two tables, read one way: the state for each piece's pose (`poses`), and for each side of a scene record
     (`scenes`). No case that holds: nothing is drawn. A row for a list of pieces lists a state for each, and the second on are
-    under the side's name with its number."""
+    under the side's name with its number. Nobody changes `rows`, which the catalogue's are read from once."""
+    return _STATES.of(rows, lambda: _states_of(rows))
+
+
+def _states_of(rows: Sequence[Screen]) -> States:
     return {(r.id, str(r.fields["pose"])): words(r.fields["state"]) for r in rows if r.kind == "poses"} | {
         (r.id, f"{side}.{n}" if n else side): words(state) for r in rows if r.kind == "scenes" for side in ("day", "night")
         for n, state in enumerate(each(r.fields[side]))}

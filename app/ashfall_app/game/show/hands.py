@@ -275,7 +275,7 @@ def full_waste(d: Desk, *who: PersonId, of: Set[CardId] | None = None) -> tuple[
         card = CardId(line.source)
         if card in shown and line.store == first.get(card) and line.store in full and line.want > line.gets and table.wasted.get(card) and (of is None or card in of):
             mine = sum((table.each.get(p, {}).get(card, NONE) for p in who), NONE)
-            wasted = math.floor((line.want - line.gets) * mine / table.hands[card] * lost_share(d, line.store) * RATE_SCALE)
+            wasted = 0 if not mine else math.floor((line.want - line.gets) * mine / table.hands[card] * lost_share(d, line.store) * RATE_SCALE)
             if wasted >= SAID:
                 out.append((card, line.store, wasted))
     return tuple(out)

@@ -1,12 +1,14 @@
 """The Book (SC51 to SC53): the chronicle, whose lines are asked for a day at a time (api/game/routes.py), the journal, the finished
 cards and the town's long work over them, the people, the notes that have been on screen, and "Waiting on you", whose rows are the questions."""
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from fractions import Fraction
 from hashlib import sha256
 
 from ...design.ids import LONG_WORK, LONG_WORK_ROWS, BeatId
 from ...design.parts.marks import PageMark
 from ...design.records import Slot
+from ...design.until_change.same import Same
+from ...engine.core.ids import LineKey
 from ...story.lines import versions
 from ...story.questions import shown
 from ...story.state import Said
@@ -50,11 +52,14 @@ def _pages(d: Desk) -> Iterator[PageView]:
             yield PageView(page, _title(d, dawn + 2), page not in d.real.page.looked.read, lines, None, None, (), stains=page_marks(d, dawn))
 
 
+_MARKS = Same[Mapping[LineKey, PageMark]](keeps=2)
+
+
 def page_marks(d: Desk, dawn: int) -> tuple[PageMark, ...]:
     """A journal page's marks (design 84): a line's `mark`, drawn by the roll of the town, the day and the kind, and on a page
     whose first line brings none, sometimes the charcoal's own. Nothing is kept: the same save draws the same. The first line alone says whether the page is one with no mark, so that a day that gets another line loses none."""
     day = [said for said in d.real.story.journal if said.dawn == dawn]
-    authored = {x.id: PageMark(x.mark.value) for x in d.catalogue.lines.get(Slot.JOURNAL, ()) if x.mark}
+    authored = _MARKS.of(d.catalogue, lambda: {x.id: PageMark(x.mark.value) for x in d.catalogue.lines.get(Slot.JOURNAL, ()) if x.mark})
 
     def drawn(mark: PageMark) -> bool:
         number = int.from_bytes(sha256(f"{d.real.seed}:{dawn}:{mark.value}:mark".encode()).digest()[:8])
