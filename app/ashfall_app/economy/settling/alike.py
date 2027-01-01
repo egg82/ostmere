@@ -6,6 +6,7 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field, replace
 from functools import cached_property
 from itertools import pairwise
+from operator import attrgetter
 
 from ...design.cards import Again
 from ...design.conditions import Facts, Value
@@ -119,7 +120,7 @@ def _pile(economy: Economy, card: CardId) -> Mapping[StoreId, int]:
 
 _MOVE = frozenset(("time", "stores", "skills", "cards", "tallies"))
 _REST = tuple(name for name in Economy.__dataclass_fields__ if name not in _MOVE)
-_CARD_REST = tuple(name for name in CardState.__dataclass_fields__ if name not in ("work", "pile", "stage"))
+_card_rest = attrgetter(*(name for name in CardState.__dataclass_fields__ if name not in ("work", "pile", "stage")))
 
 
 def _alike(known: Known, was: Economy, now: Economy) -> bool:
@@ -160,7 +161,7 @@ def _same_card(plan: Plan, card: CardId, was: CardState, now: CardState, economy
         return False
     if was.stage != now.stage and not _past_count(plan, card, min(was.stage, now.stage), economy):
         return False
-    return all(getattr(was, name) == getattr(now, name) for name in _CARD_REST)
+    return _card_rest(was) == _card_rest(now)
 
 
 def _past(economy: Economy, card: CardId, state: CardState) -> bool:
