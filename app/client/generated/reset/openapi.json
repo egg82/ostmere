@@ -9426,6 +9426,7 @@
             "description": "The mix that has stopped, while the page says what to do with one, as nobody has dealt with one yet (SC43)."
           },
           "own_words": {
+            "description": "Empty where the request names this build in X-Ashfall-Words: the page holds them already.",
             "items": {
               "$ref": "#/components/schemas/Word"
             },

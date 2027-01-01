@@ -71,7 +71,7 @@ async function open(world: World): Promise<{ asked: Asked; el: (id: string) => F
       if (world.begins) return Promise.resolve(json({ code: "rate_limited", message: "" }, world.begins));
       town = { town: "Somewhere", goal_text: null };
       signedIn = world.keeps !== false;
-      return Promise.resolve(json({ kind: "view", view: {} }));
+      return Promise.resolve(json({ kind: "view", view: { own_words: [] } }));
     }
     return Promise.resolve(new Response("", { status: 404 }));   // no scene art
   } });

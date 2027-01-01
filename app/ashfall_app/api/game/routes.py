@@ -32,6 +32,8 @@ from .names import Names
 from .picture import Credit, Credits
 from .requests import ActRequest, BeginRequest, DayRequest, LookRequest, OpenRequest, PartyRequest, PreviewRequest, TimesRequest
 
+WORDS_HEADER = "X-Ashfall-Words"
+"""From the page: the build whose fixed words it holds (`own_words`), as X-Ashfall-Build named it."""
 _SETTINGS = Beside(LinkTo.PART, "settings")
 
 type _Errors = dict[int | str, dict[str, object]]
@@ -130,7 +132,7 @@ def add_town_routes(router: APIRouter) -> None:
         """The game as it is now. `catching_up`: ask the same again at once."""
         (account, row), s = session.account_and_town(request), services.of(request)
         with _answered():
-            return _reply(s.towns.open(account, sent.arriving, row), s.towns.catalogue(), account, s.accounts)
+            return _once(request, _reply(s.towns.open(account, sent.arriving, row), s.towns.catalogue(), account, s.accounts))
 
     @router.post("/town/act", response_model=answers.Reply, operation_id="act_in_town", responses=_ACT)
     def act(request: Request, sent: ActRequest) -> answers.Reply:
@@ -138,7 +140,7 @@ def add_town_routes(router: APIRouter) -> None:
         (account, row), s = session.account_and_town(request), services.of(request)
         with _answered():
             catalogue = s.towns.catalogue()
-            return _reply(s.towns.act(account, asked.action(sent.action, catalogue), sent.after, row), catalogue, account, s.accounts)
+            return _once(request, _reply(s.towns.act(account, asked.action(sent.action, catalogue), sent.after, row), catalogue, account, s.accounts))
 
     @router.post("/town/book", response_model=answers.BookReply, operation_id="read_town_book", responses=_ERRORS)
     def book(request: Request) -> answers.BookReply:
@@ -204,6 +206,17 @@ def _reply(got: Now | Behind | Refused, catalogue: Catalogue, account: int, acco
     if isinstance(got, Now):
         return answers.Shown(kind="view", view=wire_view(_for_account(_view(got.save, catalogue, account), accounts, account)))
     return _not_now(got, catalogue, account, accounts)
+
+
+def _once(request: Request, got: answers.Reply) -> answers.Reply:
+    """Without the page's fixed words where the page says that it holds this build's: they are the same in every answer of one build, and a
+    fourth or more of its bytes. A page of another build, or one that says nothing, gets them."""
+    build = getattr(request.app.state, "build", "dev")
+    if build == "dev" or request.headers.get(WORDS_HEADER) != build:
+        return got
+    if isinstance(got, answers.CatchingUp):
+        return got.model_copy(update={"own_words": []})
+    return got if got.view is None else got.model_copy(update={"view": got.view.model_copy(update={"own_words": []})})
 
 
 def _not_now(got: Behind | Refused, catalogue: Catalogue, account: int, accounts: Accounts) -> answers.CatchingUp | answers.Refused:

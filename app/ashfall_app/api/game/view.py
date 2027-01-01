@@ -102,3 +102,4 @@ class View(Wire):
     stop_lesson: Id | None
     """The mix that has stopped, while the page says what to do with one, as nobody has dealt with one yet (SC43)."""
     own_words: list[Word]
+    """Empty where the request names this build in X-Ashfall-Words: the page holds them already."""
