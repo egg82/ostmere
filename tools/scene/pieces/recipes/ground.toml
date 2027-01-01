@@ -313,6 +313,8 @@ two_boards = ["_stem | at 13 0", "_board | at 6 2", "_board | at 6 15"]
 two_boards_lamp = ["oval 40 36 glow | fade 0.3 | at -4 -4", "two_boards"]
 
 [salt_pan]
+_ring = "1 | drop green+yellow"
+pan = ["_ring", "oval 40 28 white1 | at 4 5", "oval 38 25 white3 | at 5 7", "rect 3 1 white2 | each 12,12 24,16 31,11 17,22 28,25", "_ring | sub 0 0 48 5"]
 wide = ["oval 70 30 mud | fade 0.7 | at 8 4", "oval 46 22 mud | fade 0.7 | at 0 12", "oval 40 24 mud | fade 0.7 | at 52 10", "oval 66 26 ash1 | at 10 6", "oval 40 18 ash1 | at 4 14", "oval 34 20 ash1 | at 54 12", "oval 30 11 ash2 | fade 0.7 | at 20 10", "oval 24 10 ash2 | fade 0.7 | at 52 19", "oval 14 6 ash2 | fade 0.6 | at 12 23", "line 22 14 36 20 ash0", "line 36 20 52 18 ash0", "line 36 20 40 30 ash0", "line 52 18 66 24 ash0", "line 52 18 58 10 ash0", "rect 1 1 ink | fade 0.004 | each 0,0 91,37"]
 
 [stone_well]
