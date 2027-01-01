@@ -186,7 +186,7 @@
 {"record": "ii-1/shelf_fungus", "day": "fungus", "night": "fungus", "fit": "near", "wants": "one piece as wide as a table with smaller pieces stacked beside it, off the trunk"}
 {"record": "ii-1/trunk_line", "day": "trunks", "night": null, "fit": "near", "wants": "the dragged line in the ash"}
 {"record": "ii-1/elk_walking", "day": "elk_walked", "night": null, "fit": "best", "wants": null}
-{"record": "ii-1/elk_lying", "day": "elk_lying", "night": "elk_lying", "fit": "near", "wants": "the handcart beside it"}
+{"record": "ii-1/elk_lying", "day": "elk_walked_lying", "night": "elk_walked_lying", "fit": "near", "wants": "the handcart beside it"}
 {"record": "ii-1/elk_ring", "day": "burnt_ring", "night": "burnt_ring", "fit": "near", "wants": "the glow on the first night"}
 {"record": "ii-1/elk_line", "day": "dragged", "night": "dragged", "fit": "best", "wants": null}
 {"record": "ii-1/far_rack", "day": "plain", "night": "plain", "fit": "near", "wants": "a rough rack over a low fire with black strips, and its glow"}

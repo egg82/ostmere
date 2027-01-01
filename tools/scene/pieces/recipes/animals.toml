@@ -50,7 +50,7 @@ deer_walk_2 = "_coat | sub 50 0 50 46"
 deer_walk_3 = "_coat | sub 100 0 50 46"
 deer_grazing = ["_doe | clear 0 0 20 30 | clear 20 0 6 29", "_low_head | at 7 28"]
 deer_lying = ["oval 30 4 ink | fade 0.5 | at 12 37", "_doe | sub 14 26 27 9 | at 12 29", "rect 22 1 ink | at 15 38", "rect 20 1 deer1 | at 16 37", "rect 9 2 deer2 | at 11 37", "rect 9 1 ink | at 11 39", "rect 2 2 ink | at 9 37", "rect 8 2 deer2 | at 27 36", "rect 8 1 deer1 | at 27 35", "_doe | sub 8 15 14 16 | at 6 19"]
-elk_lying = ["oval 58 6 ink | fade 0.5 | at 4 58", "_elk | sub 16 34 38 16 | at 14 43", "rect 32 2 deer0 | at 19 59", "_leg | at 21 57", "_leg | at 43 58", "_elk | sub 0 0 32 40 | at -5 21", "_shelf | each 24,41 30,42 36,42 42,43 47,46"]
+elk_lying = ["oval 48 6 ink | fade 0.5 | at 8 58", "_elk | sub 16 34 38 16 | at 14 43", "rect 32 2 deer0 | at 19 59", "_folded | at 9 58", "oval 15 9 deer0 | at 37 52", "oval 13 7 deer2 | at 38 53", "_folded | at 31 58", "_elk | sub 0 0 32 46 | at -2 9"]
 elk_grazing = ["_elk | clear 0 0 32 33 | clear 0 30 16 12", "_elk | sub 0 20 24 20 | lean -3 | at -4 40", "_elk | sub 16 32 10 14 | at 12 34", "_elk | sub 5 2 27 22 | lean -8 | at -10 22"]
 locked = ["_churn | speck ash 0.05 | rim ash 3 | fade 0.6 | at -9 46", "_elk | flip", "_elk | at 49 1"]
 standing_12 = ["green | at -4 8", "deer_standing | each 14,2 40,2 66,2 92,2 118,2 144,2 27,16 53,16 79,16 105,16 131,16 157,16"]
@@ -67,9 +67,9 @@ herd_12 = ["_h_deer_grazing | at 44 0", "_h_deer_standing_r | at 84 -3", "_h_dee
 herd_12_lying = ["_h_deer_lying | at 44 0", "_h_deer_lying_r | at 84 -3", "_h_deer_lying | at 12 6", "_h_deer_standing | at 118 4", "_h_deer_lying_r | at 62 12", "_h_deer_lying | at 28 20", "_h_deer_lying | at 98 16", "_h_deer_lying_r | at 136 18", "_h_deer_standing_r | at 0 27", "_h_deer_lying_r | at 74 28", "_h_deer_lying | at 46 33", "_h_deer_lying | at 112 32"]
 herd_6 = ["_h_deer_standing_r | at 84 -3", "_h_deer_standing | at 12 6", "_h_deer_grazing_r | at 62 12", "_h_deer_standing | at 98 16", "_h_deer_grazing | at 46 33", "_h_deer_grazing | at 112 32"]
 herd_6_lying = ["_h_deer_lying_r | at 84 -3", "_h_deer_lying | at 12 6", "_h_deer_lying_r | at 62 12", "_h_deer_standing | at 98 16", "_h_deer_lying | at 46 33", "_h_deer_lying | at 112 32"]
-elk_resting = ["oval 48 6 ink | fade 0.5 | at 8 58", "_elk | sub 16 34 38 16 | at 14 43", "rect 32 2 deer0 | at 19 59", "_folded | at 9 58", "oval 15 9 deer0 | at 37 52", "oval 13 7 deer2 | at 38 53", "_folded | at 31 58", "_elk | sub 0 0 32 46 | at -2 9"]
+elk_walked_lying = ["oval 58 6 ink | fade 0.5 | at 4 58", "_elk | sub 16 34 38 16 | at 14 43", "rect 32 2 deer0 | at 19 59", "_leg | at 21 57", "_leg | at 43 58", "_elk | sub 0 0 32 40 | at -5 21", "_shelf | each 24,41 30,42 36,42 42,43 47,46"]
 elk_walked = ["elk_walk_3", "_shelf | each 24,31 30,33 36,33 42,34 47,37"]
-bulls_lying = ["elk_resting | at 32 -8", "elk_resting | flip | at 0 2", "elk_resting | at 54 6"]
+bulls_lying = ["elk_lying | at 32 -8", "elk_lying | flip | at 0 2", "elk_lying | at 54 6"]
 bulls_pressed = ["_bed | at 40 0", "_bed | at 4 10", "_bed | at 62 14"]
 
 [grey_cats]
