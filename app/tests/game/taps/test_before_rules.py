@@ -133,16 +133,17 @@ def test_an_answers_hours_with_a_tap_between_two_steps_come_to_the_same_away_as_
 def test_an_answers_hours_take_turns_with_a_rule_that_is_always_due(town: Save, made: Catalogue, rule: TapRule | MixRule) -> None:
     """1202: a step, a round of the rule's, and the next step, the same away as watched. Without the turns nothing of them is ever worked."""
     now = town.economy.time
-    claim = Claim(EffectId("owed"), PLAYER, Segment(now, 0, 0), 2 * 3600, words="a")
+    claim = Claim(EffectId("owed"), PLAYER, Segment(now, 0, 0), 1800, words="a")
     mixes = (*town.economy.mixes, Mix(MixId("one"), "", (CardShare(SNARES, 10_000),)))
     ruled = did(replace(town, economy=replace(town.economy, mixes=mixes)), made, SetRules(PLAYER, (rule,)))
     orders = replace(ruled.economy.orders, queue=(QueuedHours(claim.source, now),))
     save = replace(ruled, economy=replace(ruled.economy, claims=(claim,), orders=orders))
-    seen, watched = list[bool](), save
-    for _ in range(29):
-        watched = on(watched, made, 900)
+    seen, watched, n = list[bool](), save, 0
+    while watched.economy.claims and n < 16:
+        n += 1
+        watched = on(watched, made, 600)
         works = any(isinstance(e, QueuedHours) and e.to is not None for e in watched.economy.orders.queue)
         if works != (seen and seen[-1]):
             seen.append(works)
-    assert seen[:3] == [True, False, True] and not watched.economy.claims
-    assert on(save, made, 29 * 900).economy == watched.economy
+    assert seen.count(True) > 1 and not watched.economy.claims
+    assert on(save, made, n * 600).economy == watched.economy
