@@ -77,4 +77,4 @@ def told(record: Screen, side: str, field: str) -> tuple[str | None, Cases[str |
     below = parts(says.get("before")).get(field)
     if below is not None:
         return str(below), ()
-    return None, (*words(says[field]), NOBODY)
+    return None, (*(Case[str | None](case.when, case.value) for case in words(says[field])), NOBODY)
