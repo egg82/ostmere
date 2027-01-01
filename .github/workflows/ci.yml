@@ -66,7 +66,7 @@ jobs:
           echo "code=$code" >> "$GITHUB_OUTPUT"; echo "code=$code"
 
   # A docs-only pull request: the tests that read docs/ (citations of code, of decisions and of canon ids, the gates
-  # table against gates.sh, text size, the journal's sketch scripts) and the household-names guard, which reads every
+  # table against gates.sh, text size, directory width, the journal's sketch scripts) and the household-names guard, which reads every
   # tracked file.
   docs:
     needs: changes
@@ -85,7 +85,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r app/requirements.txt -r app/requirements-dev.txt
       - working-directory: app
-        run: python -m pytest -q tests/gates/test_doc_citations.py tests/gates/test_decision_citations.py tests/gates/test_gates_command.py tests/gates/test_household_names.py tests/gates/test_text_size.py tests/gates/test_canon_ids.py tests/rules/content/drawn/test_journal_sketches.py
+        run: python -m pytest -q tests/gates/test_doc_citations.py tests/gates/test_decision_citations.py tests/gates/test_gates_command.py tests/gates/test_household_names.py tests/gates/test_text_size.py tests/gates/test_canon_ids.py tests/gates/test_dir_width.py tests/rules/content/drawn/test_journal_sketches.py
 
   # Ten shards (app/tools/shards.py), dealt by measured time: a is tests/saves (less catching_up) and web; c is
   # tests/rules, harness and api/wire; d is catching_up, api_contract, reminders, db and accounts; e to j are the new game's
