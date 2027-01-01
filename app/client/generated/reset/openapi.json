@@ -3400,12 +3400,12 @@
             "$ref": "#/components/schemas/At",
             "description": "When it ended. With the card, which end this is."
           },
-          "brought": {
+          "gained": {
             "description": "What the trip put in the stores, said under its words. Empty: nothing, or a job that is no trip.",
             "items": {
               "$ref": "#/components/schemas/Amount"
             },
-            "title": "Brought",
+            "title": "Gained",
             "type": "array"
           },
           "unheard": {
@@ -3427,7 +3427,7 @@
           "hurts",
           "replaced",
           "at",
-          "brought",
+          "gained",
           "unheard",
           "left_undone"
         ],

@@ -1202,10 +1202,10 @@ export interface components {
             /** @description When it ended. With the card, which end this is. */
             at: components["schemas"]["At"];
             /**
-             * Brought
+             * Gained
              * @description What the trip put in the stores, said under its words. Empty: nothing, or a job that is no trip.
              */
-            brought: components["schemas"]["Amount"][];
+            gained: components["schemas"]["Amount"][];
             /**
              * Unheard
              * @description In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).

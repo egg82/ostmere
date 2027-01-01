@@ -12,7 +12,7 @@ export type Said = Line & { readonly brought?: readonly Gain[] };
 
 /** What a job said as it ended, what it brought under the last of it. */
 export function wordsOf(view: View, e: Ended): readonly Said[] {
-  const brought = gains(view.stores, e.brought);
+  const brought = gains(view.stores, e.gained);
   return brought.length === 0 ? e.lines : e.lines.map((l, i) => i === e.lines.length - 1 ? { ...l, brought } : l);
 }
 
