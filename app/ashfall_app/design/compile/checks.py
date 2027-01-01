@@ -206,21 +206,27 @@ def _runs(card: Card) -> Iterator[list[Mapping[StoreId, Fraction]]]:
     """Each stage's inputs, for every way the other things they read can stand."""
     mine: Name = (Fact.STAGE, card.id)
     leaves = {a for c in card.inputs for a in checks_names.atoms(c.when) if (a.fact, a.name) != mine}
-    listed = sorted(leaves, key=repr)
-    for ways in product((True, False), repeat=len(listed)):
-        held = dict(zip(listed, ways, strict=True))
+    for held in _ways(leaves):
         yield [_stage(card, n, held) for n in range(card.stages or 1)]
 
 
-def _stage(card: Card, done: int, held: Mapping[Atom, bool]) -> Mapping[StoreId, Fraction]:
-    def true(when: Condition) -> bool:
-        if isinstance(when, Atom):
-            return held[when] if when in held else holds(when, lambda _: done)
-        if isinstance(when, Not):
-            return not true(when.part)
-        return (all if when.every else any)(true(p) for p in when.parts)
+def _ways(atoms: Collection[Atom]) -> Iterator[Mapping[Atom, bool]]:
+    """Every way these can stand."""
+    listed = sorted(atoms, key=repr)
+    return (dict(zip(listed, ways, strict=True)) for ways in product((True, False), repeat=len(listed)))
 
-    return first(card.inputs, true) or {}
+
+def _stage(card: Card, done: int, held: Mapping[Atom, bool]) -> Mapping[StoreId, Fraction]:
+    return first(card.inputs, lambda when: _true(when, held, done)) or {}
+
+
+def _true(when: Condition, held: Mapping[Atom, bool], done: int = 0) -> bool:
+    """With so many stages done, which is all that isn't in `held`."""
+    if isinstance(when, Atom):
+        return held[when] if when in held else holds(when, lambda _: done)
+    if isinstance(when, Not):
+        return not _true(when.part, held, done)
+    return (all if when.every else any)(_true(p, held, done) for p in when.parts)
 
 
 def worded(made: Catalogue) -> Iterator[str]:
