@@ -178,18 +178,21 @@ _post = "1 | sub 0 7 6 49"
 props = ["_post | each 2,7 37,7 72,7", "1 | sub 0 0 40 7 | row 2 40", "line 8 18 18 8 wooddark", "line 71 18 61 8 wooddark", "line 8 19 19 8 wooddark", "line 71 19 60 8 wooddark", "1 | sub 19 38 9 8 | lit red+brown+yellow | at 34 7", "rect 1 1 ink | fade 0.004 | each 0,0 79,55"]
 
 [lamp_rack]
-rack = "1 | sub 46 16 52 16 | lit red+brown+yellow 0 7 52 9"
-lamp = "1 | sub 3 10 11 11 | lit red+brown+yellow"
-stairs_1 = ["lamp", "rect 1 1 ink | fade 0.004 | each 1,2 25,32"]
-stairs_2 = ["lamp | each 0,0 9,12", "rect 1 1 ink | fade 0.004 | each 1,2 25,32"]
-stairs_3 = ["lamp | each 0,0 9,12 18,24", "rect 1 1 ink | fade 0.004 | each 1,2 25,32"]
+_lamp = "1 | sub 3 10 11 11 | lit red+brown+yellow | trim"
+_post = ["rect 2 24 wooddark", "rect 1 24 wood | at 0 0", "rect 8 1 wooddark | at 0 1", "rect 1 2 blackiron2 | at 6 2", "rect 5 2 soot | at -2 23"]
+_bracket = ["rect 1 8 wooddark", "rect 7 1 wood | at 0 0", "rect 1 2 blackiron2 | at 5 1", "_lamp | at 2 3"]
+rack = ["rect 2 23 wooddark | each 1,3 49,3", "rect 1 23 wood | each 1,3 49,3", "1 | sub 46 16 52 16 | lit red+brown+yellow 0 7 52 9"]
+lamp = ["_post", "_lamp | at 3 4"]
+stairs_1 = ["_bracket", "rect 1 1 ink | fade 0.004 | each 0,0 24,33"]
+stairs_2 = ["_bracket | each 0,0 9,12", "rect 1 1 ink | fade 0.004 | each 0,0 24,33"]
+stairs_3 = ["_bracket | each 0,0 9,12 18,24", "rect 1 1 ink | fade 0.004 | each 0,0 24,33"]
 low = "rack | mul 0.6 0.55 0.55"
 _glass = ["ring 9 10 frost | fade 0.8", "rect 1 3 white | at 2 3"]
 glassed = ["rack", "_glass | each 4,3 20,3 36,3"]
 six = "lamp | each 0,0 17,0 34,0 51,0 68,0 85,0"
 six_low = "six | mul 0.6 0.55 0.55"
 six_out = "six | unlit | mul 0.3 0.3 0.36"
-held_line = ["line 10 8 60 24 cord", "rect 3 5 hide2 | at 0 7", "lamp | at 1 0"]
+held_line = ["line 16 8 60 24 cord", "lamp | at 8 0"]
 
 [lamp_post]
 post = ["2 | sub 0 4 16 12 | ramp stone | each -6,33 6,33 0,36", "1 | swap blue+green blackiron | lit red+brown+yellow 0 4 14 8"]
