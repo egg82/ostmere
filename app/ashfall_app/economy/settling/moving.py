@@ -16,7 +16,7 @@ from ..needs.pool import pool_at, pool_turns
 from ..nights.sheets import clearing, clears_at
 from ..shares import NONE
 from ..skills.learning import practised, turns_at
-from ..state import CardState, Economy
+from ..state import UNTOUCHED, Economy
 from ..stores import amount_in, open_backings, put
 from . import notch
 from .instant import Instant, an_hour
@@ -70,7 +70,7 @@ def after(at: Instant, to: int) -> Economy:
     tallies |= theirs_at(at.town, at.table.each, at.table.lines, to) | clearing(at.town, to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
-        state = cards.get(card, CardState())
+        state = cards.get(card, UNTOUCHED)
         more = min(at.wants[card, store], moved(rate, economy.time, to))
         cards[card] = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + more})
     for card, (hands, left) in paces(at.town, at.table.hands).items():

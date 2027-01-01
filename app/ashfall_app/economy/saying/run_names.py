@@ -13,7 +13,7 @@ from ...engine.core.ids import CardId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.runs import CLAY, DAY, loads_in, price_of, worth
 from ..stages import price, under_way
-from ..state import CardState
+from ..state import UNTOUCHED
 from .asked import TownAsked, amount
 
 RUN = CardId("trade_run")
@@ -42,7 +42,7 @@ def _ahead(town: TownAsked) -> Fraction:
     next goes. With none, the next goes at a tap: this run's loads off, and then the days between won back."""
     apart = next(e for e in town.catalogue.effects.values() if e.on is On.TIME and e.unit == "days" and CardTarget(RUN) in e.reaches)
     between, economy = int(amount(apart) * DAY), town.at.town.economy
-    state = economy.cards.get(RUN, CardState())
+    state = economy.cards.get(RUN, UNTOUCHED)
     if under_way(state):
         assert state.trip is not None
         return _worth(town, before=max(0, state.trip.left_at + between - economy.time))

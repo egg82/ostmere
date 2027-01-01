@@ -13,7 +13,7 @@ from ..loads.lying import by_load
 from ..plan import town_stores
 from ..shares import Use, Worker
 from ..stages import finished, runs_by_tap
-from ..state import CardState, Day
+from ..state import UNSET, UNTOUCHED
 from ..cardlife.piles import wanting
 from ..stores import Town, amount_in, cap, line_use, uses
 from .cellar import packed
@@ -66,7 +66,7 @@ def _any_room(town: Town, card: Card, made: frozenset[StoreId], begun: bool = Fa
 
 def has_begun(town: Town, card: CardId) -> bool:
     """A tap or a rule has all of the player's hands on the line."""
-    return town.economy.days.get(PLAYER, Day(None)).tap == card or RULED + card in town.economy.tallies
+    return town.economy.days.get(PLAYER, UNSET).tap == card or RULED + card in town.economy.tallies
 
 
 def room_turns(town: Town, card: Card) -> list[tuple[StoreId, int]]:
@@ -77,7 +77,7 @@ def room_turns(town: Town, card: Card) -> list[tuple[StoreId, int]]:
 def running_now(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     """`uses`, in which the line that has all of the hands isn't slowed: it goes on while there is room, and then lets them go."""
     ruled = next((CardId(name.removeprefix(RULED)) for name in town.economy.tallies if name.startswith(RULED)), None)
-    tap = town.economy.days.get(PLAYER, Day(None)).tap or ruled
+    tap = town.economy.days.get(PLAYER, UNSET).tap or ruled
     card = None if tap is None else town.plan.catalogue.cards[tap]
     running = uses(town, workers)
     if card is None or not card.standing or not has_room(town, card):
@@ -117,6 +117,6 @@ def room_now(town: Town, workers: tuple[Worker, ...]) -> Mapping[CardId, Fractio
         doer = town.plan.catalogue.cards[card].doer
         if not isinstance(doer, ByParty) and doer.slots is not None:
             each = FACES[doer.per.place] if isinstance(doer.per, PlaceTarget) else ()
-            opened = sum(finished(town.economy.cards.get(c, CardState()), town.plan.catalogue.cards[c]) for c in each) if each else 1
+            opened = sum(finished(town.economy.cards.get(c, UNTOUCHED), town.plan.catalogue.cards[c]) for c in each) if each else 1
             out[card] = Fraction(doer.slots * opened)
     return out

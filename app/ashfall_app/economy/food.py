@@ -14,7 +14,7 @@ from .limits.floors import spare
 from .limits.kinds import fewer_fed
 from .plan import town_stores
 from .settling.signs import signed
-from .state import CardState, Economy, Trip
+from .state import UNTOUCHED, Economy, Trip
 from .stores import Town, acts, scaled
 from .went import acts_on, as_it_went, walkers
 
@@ -57,7 +57,7 @@ def spared(town: Town, card: CardId, price: Mapping[StoreId, int]) -> Mapping[St
     """The price, in engine units by store, with what each `instead_of` rate's own store has, in the pile or to spare, standing in one
     for one for the stores that it spares."""
     out = dict(price)
-    pile = town.economy.cards.get(card, CardState()).pile
+    pile = town.economy.cards.get(card, UNTOUCHED).pile
     for rate in _SPARING.of(town.plan.catalogue, lambda: _sparing(town.plan.catalogue)):
         if CardTarget(card) in rate.each and acts(town, rate):
             own = town_stores(rate)[0]

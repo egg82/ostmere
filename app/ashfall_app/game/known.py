@@ -17,7 +17,7 @@ from ..economy.bill.lines import stopped
 from ..economy.cardlife.parties import busy_with
 from ..economy.loop import Over
 from ..economy.saying.numbers import TownNumbers
-from ..economy.state import CardState, Economy
+from ..economy.state import UNTOUCHED, Economy
 from ..economy.steps import Change, Dawn, Step
 from ..economy.stores import Town
 from ..engine.core.ids import CardId, StoreId
@@ -107,7 +107,7 @@ class FromEconomy(NothingKnown):
         if name[0] is Fact.UNPAID:
             return name[1] in self.economy.unpaid
         fact, card = name[0], CardId(name[1])
-        state, stages = self.economy.cards.get(card, CardState()), self.catalogue.cards[card].stages if card in self.catalogue.cards else None
+        state, stages = self.economy.cards.get(card, UNTOUCHED), self.catalogue.cards[card].stages if card in self.catalogue.cards else None
         if card in self._stopped:
             state = replace(state, stage=0)
         done = stages is not None and state.stage >= stages

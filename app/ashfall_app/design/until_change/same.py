@@ -12,6 +12,11 @@ class Stands:
         self.kept: dict[object, Any] = {}
 
 
+def both(was: object, now: object) -> bool:
+    """For `alike`, of a stamp of two objects."""
+    return isinstance(was, tuple) and isinstance(now, tuple) and was[0] is now[0] and was[1] is now[1]
+
+
 class Same[T]:
     """The work may read nothing but the facts and what never changes: not the economy's stores, trips, time or tallies. `stamp` is the facts'
     `stands`, which is another one after every change."""
