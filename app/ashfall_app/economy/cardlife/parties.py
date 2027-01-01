@@ -143,7 +143,7 @@ def party_now(town: Town, card: Card) -> Party:
     asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
     kept_from = [c for p in asked if (c := why_not(town, card, p))]
     alone = doer.least == 0 and state.tapped and state.next_party is not None
-    by_itself = state.next_party == () and not alone and (not stays_put(town.plan.catalogue, card, town.facts) or sent_by_next(town.economy, card))
+    by_itself = state.next_party == () and not alone and (not stays_put(card, town.facts) or sent_by_next(town.economy, card))
     rule = rule_for(town, card) if not picked and not alone and state.next_party is not None else None
     ruled = fills(town, card, rule, tuple(p for p in could if p not in cant), len(_ever(town, card, could)) > 1) if rule else None
     unfilled = ruled if isinstance(ruled, Unfilled) else None
