@@ -369,7 +369,6 @@
 {"stretch": "iii-1", "from": "make_lamps's makes, lamps", "source": "makes:make_lamps.lamps"}
 {"stretch": "iii-1", "from": "make_lamps's takes, clay", "source": "uses:make_lamps.clay"}
 {"stretch": "iii-1", "from": "people living here, the player among them", "source": "people:town"}
-{"stretch": "iii-1", "from": "planks for both stages of cold_store", "source": "input:cold_store.planks*all"}
 {"stretch": "iii-1", "from": "push_gallery's odds with this party", "source": "odds:push_gallery.the_far_gallery_is_reached"}
 {"stretch": "iii-1", "from": "r_chitin_pane", "source": "rate:iii-1/r_chitin_pane"}
 {"stretch": "iii-1", "from": "r_colony_chitin", "source": "rate:iii-1/r_colony_chitin"}
@@ -397,24 +396,19 @@
 {"stretch": "iii-2", "from": "dig_stone's makes, stones, or the rate that sets it now", "source": "now:dig_stone.stones"}
 {"stretch": "iii-2", "from": "fell_timber_iron's makes, timber", "source": "makes:fell_timber_iron.timber"}
 {"stretch": "iii-2", "from": "iii-1's r_colony_fat after r_yard_panes, or r_cage_first", "source": "-rate:iii-1/r_colony_fat"}
-{"stretch": "iii-2", "from": "input:cage_gate.iron", "source": "input:cage_gate.iron"}
 {"stretch": "iii-2", "from": "input:cage_gate.iron times r_iron_charcoal", "source": "abs(input:cage_gate.iron * rate:iii-2/r_iron_charcoal)"}
 {"stretch": "iii-2", "from": "input:cage_gate.iron times r_iron_ore", "source": "abs(input:cage_gate.iron * rate:iii-2/r_iron_ore)"}
 {"stretch": "iii-2", "from": "input:forge.timber, all the stages together", "source": "input:forge.timber*all"}
-{"stretch": "iii-2", "from": "input:iron_axes.iron", "source": "input:iron_axes.iron"}
 {"stretch": "iii-2", "from": "input:iron_axes.iron times r_iron_charcoal", "source": "abs(input:iron_axes.iron * rate:iii-2/r_iron_charcoal)"}
 {"stretch": "iii-2", "from": "input:iron_axes.iron times r_iron_ore", "source": "abs(input:iron_axes.iron * rate:iii-2/r_iron_ore)"}
-{"stretch": "iii-2", "from": "input:iron_nails.iron", "source": "input:iron_nails.iron"}
 {"stretch": "iii-2", "from": "input:iron_nails.iron times r_iron_charcoal", "source": "abs(input:iron_nails.iron * rate:iii-2/r_iron_charcoal)"}
 {"stretch": "iii-2", "from": "input:iron_nails.iron times r_iron_ore", "source": "abs(input:iron_nails.iron * rate:iii-2/r_iron_ore)"}
-{"stretch": "iii-2", "from": "input:iron_picks.iron", "source": "input:iron_picks.iron"}
 {"stretch": "iii-2", "from": "input:iron_picks.iron times r_iron_charcoal", "source": "abs(input:iron_picks.iron * rate:iii-2/r_iron_charcoal)"}
 {"stretch": "iii-2", "from": "input:iron_picks.iron times r_iron_ore", "source": "abs(input:iron_picks.iron * rate:iii-2/r_iron_ore)"}
 {"stretch": "iii-2", "from": "input:iron_pins.iron times r_iron_charcoal", "source": "input:iron_pins.iron * rate:iii-2/r_iron_charcoal"}
 {"stretch": "iii-2", "from": "input:iron_pins.iron times r_iron_ore", "source": "input:iron_pins.iron * rate:iii-2/r_iron_ore"}
 {"stretch": "iii-2", "from": "input:iron_pins.iron, in a Clear", "source": [{"when": "season=clear", "source": "input:iron_pins.iron"}, {"when": "always", "source": "input:iron_pins.iron * 2"}]}
 {"stretch": "iii-2", "from": "input:iron_pins.iron, in words", "source": "input:iron_pins.iron"}
-{"stretch": "iii-2", "from": "input:iron_pins.iron, not in a Clear", "source": [{"when": "season=clear", "source": "input:iron_pins.iron / 2"}, {"when": "always", "source": "input:iron_pins.iron"}]}
 {"stretch": "iii-2", "from": "input:meet_walk.smoked_strips", "source": "input:meet_walk.smoked_strips"}
 {"stretch": "iii-2", "from": "input:second_house.timber, all the stages together", "source": "input:second_house.timber*all"}
 {"stretch": "iii-2", "from": "iron that the ore and charcoal in store would make, in words", "source": "game:iron_could_make"}
@@ -622,7 +616,6 @@
 {"stretch": "iii-6", "from": "ii-4's r_boil_fuel", "source": "rate:ii-4/r_boil_fuel"}
 {"stretch": "iii-6", "from": "ii-4's r_clamp_tally", "source": [{"when": "patch_terms=lapsed", "source": "2 / 5"}, {"when": "always", "source": "1 / 3"}], "as": "in every"}
 {"stretch": "iii-6", "from": "ii-4's r_filter_coal", "source": "rate:ii-4/r_filter_coal"}
-{"stretch": "iii-6", "from": "input:lamp_glass.sand", "source": "input:lamp_glass.sand"}
 {"stretch": "iii-6", "from": "input:reading_room.iron at stage 4", "source": "input:reading_room.iron@stage=3"}
 {"stretch": "iii-6", "from": "lamp_glass's work_hh", "source": "work:lamp_glass"}
 {"stretch": "iii-6", "from": "one less r_lamp_glass, as a fraction in digits", "source": "1 - rate:iii-6/r_lamp_glass", "as": "over"}
