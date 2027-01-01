@@ -36,6 +36,14 @@ def answers(town: "Town") -> dict[object, Any]:
     return kept
 
 
+def by_facts[T](town: "Town", known: Same[dict[object, T]], of: object, work: Callable[[], T]) -> T:
+    """An answer that goes by the facts and by which lines of the bill are unpaid, and by nothing else of the economy."""
+    kept, key = known.of(town.facts.stands, dict[object, T]), (town.economy.unpaid, of)
+    if key not in kept:
+        kept[key] = work()
+    return kept[key]
+
+
 def once[**P, T](work: Callable[Concatenate["Town", P], T]) -> Callable[Concatenate["Town", P], T]:
     """For work over a town that changes nothing and gives what nobody changes. Of a card, the catalogue's own is meant.
     A town whose facts have changed since it was made holds answers from before that, so it is asked anew each time."""
