@@ -270,7 +270,7 @@
 {"record": "ii-5/reed_bundles", "day": "frame", "night": "frame", "fit": "best", "wants": null}
 {"record": "ii-5/edith_small_house", "day": [{"when": "season=clear", "state": "stepped_frost"}, {"when": "always", "state": "stepped"}], "night": [{"when": "season=clear", "state": "stepped_frost_lit"}, {"when": "always", "state": "stepped_lit"}], "unlit": {"stepped_lit": "stepped", "stepped_frost_lit": "stepped_frost"}, "fit": "best", "wants": null}
 {"record": "ii-5/robbed_cart", "piece": "carts_and_sleds", "day": "level", "night": "level", "fit": "best", "wants": null}
-{"record": "ii-5/cart_lamps", "piece": "road_lamps", "day": "cart_dark", "night": "cart_lit", "fit": "best", "wants": null}
+{"record": "ii-5/cart_lamps", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "a second lamp, one at each end of a cart"}
 {"record": "ii-5/cart_people", "piece": "camp_hand", "day": "standing_front", "night": "standing_front", "fit": "near", "wants": "a person on the other side too, and two on each side in the Drift"}
 {"record": "ii-5/bend_stick", "foot": [68, 272], "layer": "ground", "day": [{"when": "seen:john_right", "state": "stick_passed"}, {"when": "always", "state": "stick"}], "night": [{"when": "seen:john_right", "state": "stick_passed"}, {"when": "always", "state": "stick"}], "fit": "best", "wants": null}
 {"record": "ii-5/wolves_five", "foot": [584, 590], "day": [{"when": "season=clear", "state": "ring_5_frost"}, {"when": "always", "state": "ring_5_ash"}], "night": [{"when": "season=clear", "state": "ring_5_frost"}, {"when": "always", "state": "ring_5_ash"}], "fit": "best", "wants": null}
