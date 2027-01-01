@@ -340,9 +340,10 @@
 {"record": "ii-7/the_dog", "day": "sitting", "night": "lying", "fit": "best", "wants": null}
 {"record": "ii-7/dog_ribs", "day": "ribs", "night": "ribs", "fit": "best", "wants": null}
 {"record": "ii-7/warm_stone_small", "day": "fist", "night": "fist", "fit": "best", "wants": null}
+{"record": "ii-7/tree_taken", "piece": "tree_taken", "foot": [57, 400], "layer": "ground", "day": "bare", "night": "bare", "fit": "best", "wants": null}
 {"record": "ii-7/palisade_down", "foot": [32, 330], "day": "fallen", "night": "fallen", "fit": "best", "wants": null}
-{"record": "ii-7/wall_up", "foot": [46, 530], "day": [{"when": "stage:wall_stone>=4", "state": "wall_4"}, {"when": "stage:wall_stone>=3", "state": "low_3"}, {"when": "stage:wall_stone>=2", "state": "low_2"}, {"when": "always", "state": "low_1"}], "night": [{"when": "stage:wall_stone>=4", "state": "wall_4"}, {"when": "stage:wall_stone>=3", "state": "low_3"}, {"when": "stage:wall_stone>=2", "state": "low_2"}, {"when": "always", "state": "low_1"}], "fit": "best", "wants": null}
-{"record": "ii-7/hedge_in", "foot": [34, 566], "day": "sets", "night": "sets", "fit": "best", "wants": null}
+{"record": "ii-7/wall_up", "foot": [32, 330], "day": [{"when": "stage:wall_stone>=4", "state": "wall_4"}, {"when": "stage:wall_stone>=3", "state": "low_3"}, {"when": "stage:wall_stone>=2", "state": "low_2"}, {"when": "always", "state": "low_1"}], "night": [{"when": "stage:wall_stone>=4", "state": "wall_4"}, {"when": "stage:wall_stone>=3", "state": "low_3"}, {"when": "stage:wall_stone>=2", "state": "low_2"}, {"when": "always", "state": "low_1"}], "fit": "best", "wants": null}
+{"record": "ii-7/hedge_in", "foot": [32, 330], "day": "sets", "night": "sets", "fit": "best", "wants": null}
 {"record": "ii-7/stakes_new", "piece": "stake_rings", "foot": [32, 330], "day": "wall_3", "night": "wall_3", "fit": "near", "wants": "pale new stakes, with a line of grey hair along the foot"}
 {"record": "ii-7/floor_up", "day": null, "night": null, "fit": "none", "wants": "bare joist holes with the hearth room below"}
 {"record": "ii-7/post_bare", "day": "holes", "night": "holes", "fit": "best", "wants": null}
