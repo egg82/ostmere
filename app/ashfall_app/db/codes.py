@@ -3,7 +3,7 @@ live code per account). In the caller's transaction; wall times are the caller's
 
 from datetime import datetime
 
-from sqlalchemy import Connection, delete, select
+from sqlalchemy import Connection, Select, delete, select
 from sqlalchemy.dialects.postgresql import insert
 
 from .tables import transfer_codes
@@ -29,12 +29,19 @@ def delete_expired(conn: Connection, now: datetime, limit: int) -> int:
 
 
 def holder(conn: Connection, code_hash: bytes, now: datetime) -> int | None:
-    """The account a live code joins, its row held until the transaction ends (a second redeem waits, then finds
-    nothing once the first used it)."""
-    found = conn.execute(select(transfer_codes.c.account_id)
-                         .where(transfer_codes.c.code_hash == code_hash, transfer_codes.c.expires_at > now)
-                         .with_for_update()).scalar_one_or_none()
+    """The account a live code joins. Nothing is held: hold the account's row, then ask `hold`."""
+    found = conn.execute(_live(code_hash, now)).scalar_one_or_none()
     return None if found is None else int(found)
+
+
+def hold(conn: Connection, code_hash: bytes, now: datetime) -> bool:
+    """Holds a live code's row until the transaction ends; False once another redeem has used it or a new code replaced it.
+    Only under its account's row: a new code takes the two in that order, and the other order deadlocks with it."""
+    return conn.execute(_live(code_hash, now).with_for_update()).first() is not None
+
+
+def _live(code_hash: bytes, now: datetime) -> Select[tuple[int]]:
+    return select(transfer_codes.c.account_id).where(transfer_codes.c.code_hash == code_hash, transfer_codes.c.expires_at > now)
 
 
 def use(conn: Connection, code_hash: bytes) -> None:
