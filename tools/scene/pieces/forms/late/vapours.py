@@ -7,12 +7,12 @@ import tomllib
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
 from draw import kit, smoke
 from pieces.forms.drawn import loop, painted
 from pieces.figures import sitting
-from pieces.ops import CLEAR, mul, remap
+from pieces.ops import CLEAR, mul, recolour, remap
 from pieces.people.body import FEET, Figure
 from pieces.palette import RAMPS, Rgb
 from pieces.recipe import States
@@ -63,7 +63,7 @@ def knee_fog(thick: int, sun: bool) -> Image.Image:
     return painted(w, h, dot)
 
 
-SPRING = (103, 98)
+SPRING = (75, 66)
 """Where the top left of the hot pool's canvas is in the spring's picture: its foot is the bottom of its spot's box."""
 
 
@@ -80,9 +80,10 @@ def _water(size: tuple[int, int]) -> Image.Image:
     return out.filter(ImageFilter.MinFilter(5))
 
 
-def _sitter(sheet: str, n: int) -> Image.Image:
-    """One of the packs' people sat down facing left, thin in colour and with bare feet."""
-    img = kit.load(f"timefantasy_characters/timefantasy_characters/sheets/{sheet}.png")
+def _sitter(n: int) -> Image.Image:
+    """One of the packs' old people sat down facing left: made thin by a column out of each side, in dull colour, with bare
+    feet."""
+    img = kit.load("tf_monsters_assetpack/tf_monsters_assetpack/TimeFantasy_Monsters/1x/npc5.png")
     w, h = img.width // 4, img.height // 2
     who = sitting(Figure(img.crop((n % 4 * w, n // 4 * h, n % 4 * w + w, n // 4 * h + h))), "left")
     for x in range(FEET[0] - 10, FEET[0] - 4):
@@ -91,18 +92,37 @@ def _sitter(sheet: str, n: int) -> Image.Image:
             assert isinstance(p, tuple)
             if p[3] == 255 and max(p[:3]) > 70:
                 who.putpixel((x, y), (*RAMPS["tan"][3], 255))
-    return mul(who, 0.78, 0.74, 0.72)
+    thin = Image.new("RGBA", who.size, CLEAR)
+    left, right = FEET[0] - 2, FEET[0] + 2
+    thin.paste(who.crop((0, 0, left, who.height)), (1, 0))
+    thin.paste(who.crop((left + 1, 0, right, who.height)), (left + 1, 0))
+    thin.paste(who.crop((right + 1, 0, who.width, who.height)), (right, 0))
+    dull = ImageEnhance.Color(thin.convert("RGB")).enhance(0.45).convert("RGBA")
+    dull.putalpha(thin.getchannel("A"))
+    return mul(dull, 0.74, 0.72, 0.72)
+
+
+def _supper() -> Image.Image:
+    """A fish cooking on a flat stone, both the packs'."""
+    stone = kit.load("elements_castlecatacomb_4.6.25/recolor_timefantasy/RPGMAKER/1X/tilesets/tileB_cc1.png").crop((80, 0, 96, 16))
+    fish = kit.load("tf_farmandfort/IconSet/tf_icon_16.png").crop((128, 256, 144, 272))
+    out = Image.new("RGBA", (20, 16), CLEAR)
+    out.alpha_composite(mul(kit.resize(recolour(stone.crop(stone.getbbox()), "stone"), (20, 12)), 0.72, 0.72, 0.76), (0, 4))
+    out.alpha_composite(mul(fish.crop(fish.getbbox()), 0.58, 0.58, 0.6), (4, 2))
+    return out
 
 
 def hot_pool() -> States:
-    """The ground has the pool and the crack: low steam on the water, and two people sat by the crack."""
-    size = (162, 56)
+    """The ground has the pool and the crack: low steam on the water, two people sat beside the crack, further back than
+    whoever stands at it, and their fish."""
+    size = (190, 72)
     steaming = rising(size, [_canvas(x, y) for x, y in ((232, 172), (250, 158), (262, 184), (280, 164), (296, 180), (316, 170), (346, 196), (392, 212))], 10, (7, 15), 0.26, GREY, 12)
     water, people = _water(size), Image.new("RGBA", size, CLEAR)
-    for sheet, n, x, y in (("npc1", 0, 122, 134), ("npc2", 2, 140, 160)):
+    for n, x, y in ((4, 132, 104), (0, 102, 112)):
         at, layer = _canvas(x, y), Image.new("RGBA", size, CLEAR)
-        layer.paste(_sitter(sheet, n), (at[0] - FEET[0], at[1] - FEET[1]))
+        layer.paste(_sitter(n), (at[0] - FEET[0], at[1] - FEET[1]))
         people.alpha_composite(layer)
+    people.alpha_composite(_supper(), _canvas(142, 94))
 
     def frame(t: float) -> Image.Image:
         steam_up = steaming(t)
