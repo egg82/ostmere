@@ -20,6 +20,9 @@ SLEEPS = frozenset({ASLEEP, "asleep_side", "asleep_sitting", "bound_arm_asleep",
 """The pose table's drawings of somebody asleep. `covered` is left out: it also lies over somebody ill."""
 LIES = SLEEPS | {"first_lying"}
 """Those of somebody whose hands have nothing to do by night: asleep, or where the player first lay."""
+LYING = SLEEPS - {"asleep_sitting"} | {"asleep_bare", "covered", "lying", "bound_arm_lying", "bound_foot_lying", "bound_hand_lying",
+                                       "propped", "bound_arm_propped", "bound_foot_propped"}
+"""The pose table's drawings that are as wide as a bed. `first_lying`, the opening's own, is no wider than somebody sitting."""
 
 
 class Lost(Enum):
@@ -255,6 +258,11 @@ def across(there: Mapping[PersonId, Stand], first_row: Screen, second_row: Scree
                  for row, pose, people in zip(rows, poses, (order[:half], order[half:][::-1])) for n, person in enumerate(people))
 
 
+def indoors(got: Stand, shut: Collection[str], side: str) -> bool:
+    """In a finished house and out of sight: whoever sleeps there, and by night whoever lies there at all (1218)."""
+    return got.spot in shut and (got.pose in SLEEPS or side == "night" and got.pose in LYING)
+
+
 def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Collection[PersonId],
            spots: Sequence[Screen], after: Mapping[PersonId, Stand] | None = None, table: Sequence[FigureView] = (),
            beds: Mapping[str, tuple[int, int, int]] = {}, abed: Mapping[tuple[str, str], str] = {}, last: Collection[PersonId] = (), side: str = "",
@@ -270,7 +278,7 @@ def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Colle
     unseated: list[tuple[PersonId, str]] = []
     crowded: dict[PersonId, Stand] = {}
     there = [(person, got) for person, got in everyone.items() if isinstance(got, Stand) and got.spot in places
-             and (got.spot not in shut or got.pose not in SLEEPS or person in scene)]
+             and (person in scene or not indoors(got, shut, side))]
     empty = dict(beds)
     for person, got in (*sorted(there, key=lambda one: (one[0] not in scene, one[0] in last, one[1].at_work)), *(after or {}).items()):
         bed = got.spot in empty and (got.piece, got.pose) in abed

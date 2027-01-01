@@ -10,7 +10,7 @@ from ...design.ids import EffectId, PersonId
 from ...design.records import Screen
 from ...design.sides import listed, words
 from ..drawn import Light
-from .figures import SLEEPS, Lost, Stand
+from .figures import Lost, Stand, indoors
 
 
 def is_condition(value: object) -> TypeGuard[Condition]:
@@ -40,9 +40,9 @@ def shut_of(spots: Sequence[Screen], facts: Facts) -> frozenset[str]:
 
 
 def dark(things: Mapping[str, Screen], facts: Facts, effects: Mapping[EffectId, Effect], out: Collection[str], shut: Collection[str],
-         everyone: Mapping[PersonId, Stand | Lost], unlit: Mapping[tuple[str, str], str], work: str | None) -> set[str]:
-    """The things that show their `unlit` state: one whose fire is out, and a house's window with nobody asleep inside."""
-    empty = set(shut) - {got.spot for got in everyone.values() if isinstance(got, Stand) and got.pose in SLEEPS}
+         everyone: Mapping[PersonId, Stand | Lost], unlit: Mapping[tuple[str, str], str], work: str | None, side: str) -> set[str]:
+    """The things that show their `unlit` state: one whose fire is out, and a house's window with nobody inside for the night."""
+    empty = set(shut) - {got.spot for got in everyone.values() if isinstance(got, Stand) and indoors(got, shut, side)}
     windows = {ident for ident, _ in unlit}
     return {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, effects, out)
             or ident in windows and spot_of(thing, facts, work) in empty}

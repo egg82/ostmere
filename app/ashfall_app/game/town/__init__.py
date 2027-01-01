@@ -166,7 +166,7 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
         everyone[PLAYER] = idle
     rows = _lit(catalogue, light)
     rows, things = set_out(catalogue, facts, staged, hurt, everyone, side, rows)
-    cold = dark(things, facts, catalogue.effects, now.out, shut, everyone, unlit_of(rows), anybodys)
+    cold = dark(things, facts, catalogue.effects, now.out, shut, everyone, unlit_of(rows), anybodys, theirs)
     files = _FILES.of(catalogue, lambda: files_of(_of(catalogue, "files")))
 
     def place(there: Seated, beside: dict[PersonId, Stand]) -> Placed:
@@ -203,7 +203,7 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     figures = tuple(replace(files.figure(f), face=face_of(f.person, looks.get(f.person, ()), posed, facts)) for f in stood)
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
     return Picture(name, _shows(catalogue, told or facts, record, page), *size, light, pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]),
-                   *ash_in(record, facts, size, catalogue.states.values()), in_for_now(lodgers, everyone, spots, name, figures, shut))
+                   *ash_in(record, facts, size, catalogue.states.values()), in_for_now(lodgers, everyone, spots, name, figures, shut, theirs))
 
 
 def picture(catalogue: Catalogue, facts: KeptFacts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:
