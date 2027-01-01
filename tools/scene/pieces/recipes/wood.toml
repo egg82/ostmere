@@ -104,7 +104,7 @@ bare = "_grey"
 _shelf = ["1 | sub 0 1 9 7 | ramp tallow | sub 0 0 9 4 | size 18 8 | ramp clay", "rect 14 1 bone | at 2 7"]
 _trunk = "trunk_line._bole | size 16 40"
 fungus = ["_trunk", "_shelf | at 8 14"]
-_cap = ["oval 36 26 outline | sub 0 0 36 14", "oval 34 24 hide3 | sub 0 0 34 13 | at 1 1", "oval 32 20 clay2 | sub 0 0 32 11 | at 2 3", "oval 28 17 clay1 | sub 0 0 28 9 | at 4 5", "oval 24 12 clay2 | sub 0 0 24 6 | at 6 8 | mul 0.82 0.82 0.82", "oval 18 8 clay0 | sub 0 0 18 4 | at 9 10", "rect 34 2 tallow2 | at 1 13", "rect 30 1 tallow1 | at 3 14", "rect 30 1 outline | at 3 15", "rect 2 1 outline | each 1,15 33,15", "rect 1 2 outline | each 0,12 35,12"]
+_cap = ["oval 36 26 outline | sub 0 0 36 14", "oval 34 24 hide3 | sub 0 0 34 13 | at 1 1", "oval 32 20 clay2 | sub 0 0 32 11 | at 2 3", "oval 26 16 clay2 | sub 0 0 26 9 | mul 0.88 0.87 0.86 | at 5 5", "oval 22 13 clay2 | sub 0 0 22 7 | at 7 7", "oval 15 9 clay2 | sub 0 0 15 5 | mul 0.88 0.87 0.86 | at 10 9", "oval 11 6 clay2 | sub 0 0 11 3 | at 12 11", "rect 34 2 tallow2 | at 1 13", "rect 30 1 tallow1 | at 3 14", "rect 30 1 outline | at 3 15", "rect 2 1 outline | each 1,15 33,15", "rect 1 2 outline | each 0,12 35,12"]
 _slab = "_cap | size 19 9"
 stacked = ["oval 62 9 ink | fade 0.35 | at 0 18", "_cap | size 42 23 | at 0 2", "_slab | each 42,17 44,11 41,5", "_slab | size 14 7 | at 45 0"]
 
@@ -148,7 +148,8 @@ _tuft = ["line 0 5 7 0 straw", "line 1 6 9 2 woodlight", "line 3 7 11 4 straw", 
 left = ["_tuft | flip", "_tuft | flip | at -3 6"]
 right = ["_tuft", "_tuft | at 3 6"]
 _ends = { rows = "h......... .h...l.... .lh..h.... ..hl.lh... ..dhh.hl.. o..dhhlhd. .hd.dhhhd. ..hhddhhdo", h = "thatch2", l = "thatch3", d = "thatch1", o = "thatch0" }
-hall_ends = ["_ends | each 0,0 6,2 -3,9", "_ends | flip | each 104,0 98,2 107,9", "_ends | each 22,2 40,3 73,2 | fade 1.0", "_ends | flip | each 31,3 56,2 86,3", "rect 1 1 ink | fade 0.004 | each -3,0 116,71"]
+hall_ends = ["_ends | each 0,0 6,2 -3,9", "_ends | flip | each 104,0 98,2 107,9", "_ends | each 22,2 40,3 73,2 | fade 1.0", "_ends | flip | each 31,3 56,2 86,3", "rect 1 1 ink | fade 0.004 | each -3,-37 116,71"]
+steep_ends = ["_ends | each 1,30 11,27 21,22 30,16 39,8", "_ends | flip | each 101,30 91,27 81,22 72,16 63,8", "rect 1 1 ink | fade 0.004 | each -4,1 115,109"]
 
 [logs_and_buckets]
 _bucket = "1 | swap blue+light+grey wood | upend"

@@ -203,7 +203,7 @@
 {"record": "ii-1/folded_blanket", "day": "folded", "night": "folded", "fit": "near", "wants": "the blanket spread over a sleeper"}
 {"record": "ii-2/map_pebble", "day": "pebble", "night": "pebble", "fit": "best", "wants": null}
 {"record": "ii-2/flat_stone", "day": "bare", "night": "bare", "fit": "near", "wants": "the things laid on the stone"}
-{"record": "ii-2/gate_rope", "day": "hanging", "night": "hanging", "fit": "best", "wants": null}
+{"record": "ii-2/gate_rope", "foot": [303, 151], "day": "hanging", "night": "hanging", "fit": "best", "wants": null}
 {"record": "ii-2/sorrel_bucket", "piece": "pail_and_ladle", "day": "pail", "night": null, "fit": "near", "wants": "no ladle, and gone by noon"}
 {"record": "ii-2/bark_book", "day": "bark_book", "night": "bark_book", "fit": "best", "wants": null}
 {"record": "ii-2/door_scratches", "foot": [718, 223], "day": "post_scratched", "night": "post_scratched", "fit": "near", "wants": "one more line of writing a day"}
@@ -226,7 +226,7 @@
 {"record": "ii-3/day_pole_yard", "day": "pole", "night": "pole", "fit": "best", "wants": null}
 {"record": "ii-3/day_pole_post", "piece": "notched_pole", "day": "pole", "night": "pole", "fit": "best", "wants": null}
 {"record": "ii-3/roof_ladder", "day": "ladder", "night": "ladder", "fit": "best", "wants": null}
-{"record": "ii-3/thatch_lift", "foot": [696, 224], "day": "hall_ends", "night": "hall_ends", "fit": "best", "wants": null}
+{"record": "ii-3/thatch_lift", "foot": [696, 224], "day": [{"when": "hall_down", "state": null}, {"when": "seen:fall & hall_kind=steep", "state": "steep_ends"}, {"when": "seen:fall", "state": "hall_ends"}, {"when": "stage:hall>=8 & roof_way=steep", "state": "steep_ends"}, {"when": "stage:hall>=8", "state": "hall_ends"}, {"when": "always", "state": null}], "night": [{"when": "hall_down", "state": null}, {"when": "seen:fall & hall_kind=steep", "state": "steep_ends"}, {"when": "seen:fall", "state": "hall_ends"}, {"when": "stage:hall>=8 & roof_way=steep", "state": "steep_ends"}, {"when": "stage:hall>=8", "state": "hall_ends"}, {"when": "always", "state": null}], "fit": "best", "wants": null}
 {"record": "ii-3/caps_fire", "day": null, "night": null, "fit": "none", "wants": "a burning heap of pale caps, and its ash"}
 {"record": "ii-3/seed_sack", "day": "full", "night": "full", "fit": "near", "wants": "the half sack tied with red cord, and at which point it shows"}
 {"record": "ii-3/new_rows", "piece": "turned_beds", "foot": null, "day": [{"when": "stage:beds_all>=4 | stage:beds_six>=3 | stage:beds_half>=2 | stage:beds_two>=1", "state": "stage_2"}, {"when": "stage:beds_all>=1 | stage:beds_six>=1 | stage:beds_half>=1", "state": "stage_1"}, {"when": "always", "state": null}], "night": [{"when": "stage:beds_all>=4 | stage:beds_six>=3 | stage:beds_half>=2 | stage:beds_two>=1", "state": "stage_2"}, {"when": "stage:beds_all>=1 | stage:beds_six>=1 | stage:beds_half>=1", "state": "stage_1"}, {"when": "always", "state": null}], "fit": "near", "wants": "green from the fourth day, and steam off the rows"}
@@ -341,8 +341,8 @@
 {"record": "ii-7/dog_ribs", "day": "ribs", "night": "ribs", "fit": "best", "wants": null}
 {"record": "ii-7/warm_stone_small", "day": "fist", "night": "fist", "fit": "best", "wants": null}
 {"record": "ii-7/palisade_down", "foot": [32, 330], "day": "fallen", "night": "fallen", "fit": "best", "wants": null}
-{"record": "ii-7/wall_up", "foot": [32, 330], "day": [{"when": "stage:wall_stone>=4", "state": "wall_4"}, {"when": "stage:wall_stone>=3", "state": "low_3"}, {"when": "stage:wall_stone>=2", "state": "low_2"}, {"when": "always", "state": "low_1"}], "night": [{"when": "stage:wall_stone>=4", "state": "wall_4"}, {"when": "stage:wall_stone>=3", "state": "low_3"}, {"when": "stage:wall_stone>=2", "state": "low_2"}, {"when": "always", "state": "low_1"}], "fit": "best", "wants": null}
-{"record": "ii-7/hedge_in", "foot": [32, 330], "day": "sets", "night": "sets", "fit": "best", "wants": null}
+{"record": "ii-7/wall_up", "foot": [46, 530], "day": [{"when": "stage:wall_stone>=4", "state": "wall_4"}, {"when": "stage:wall_stone>=3", "state": "low_3"}, {"when": "stage:wall_stone>=2", "state": "low_2"}, {"when": "always", "state": "low_1"}], "night": [{"when": "stage:wall_stone>=4", "state": "wall_4"}, {"when": "stage:wall_stone>=3", "state": "low_3"}, {"when": "stage:wall_stone>=2", "state": "low_2"}, {"when": "always", "state": "low_1"}], "fit": "best", "wants": null}
+{"record": "ii-7/hedge_in", "foot": [34, 566], "day": "sets", "night": "sets", "fit": "best", "wants": null}
 {"record": "ii-7/stakes_new", "piece": "stake_rings", "foot": [32, 330], "day": "wall_3", "night": "wall_3", "fit": "near", "wants": "pale new stakes, with a line of grey hair along the foot"}
 {"record": "ii-7/floor_up", "day": null, "night": null, "fit": "none", "wants": "bare joist holes with the hearth room below"}
 {"record": "ii-7/post_bare", "day": "holes", "night": "holes", "fit": "best", "wants": null}
