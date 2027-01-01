@@ -50,8 +50,9 @@ def _gather(value: object, later: bool, found: list[tuple[Condition, bool]]) -> 
     if kind is Atom or kind is Not or kind is Join:
         found.append((cast(Condition, value), later))
     elif (parts := _parts(kind)) is not None:
+        own = value.__dict__
         for name in parts:
-            held = getattr(value, name)
+            held = own[name]
             if held and type(held) not in PLAIN:
                 _gather(held, later or kind is Standing and name in ("retired_by", "share_to"), found)
     else:
