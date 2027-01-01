@@ -37,6 +37,19 @@ a change that holds everywhere goes there first. -->
   of Four. The dos and don'ts: `docs/engineering.md`, "Patterns".
 - **The structural gates run with `app/tools/gates.sh`**; their ledgers are in `docs/engineering.md`, "Structural gates".
 
+## How sessions work here
+
+Design and build are separate sessions, each a chain that hands over; a hunt sweep joins when asked for. Measured with the `fanout-craft`
+skill (`references/session-economy.md`<!--external-->): 85% of what was re-read came from sessions, subagents and jobs waking each other.
+- **News goes in `~/scratch/ostmere/reset/NOW.md`**<!--external-->, under 3,000 characters, never in a message: what is live, open PRs with who
+  watches them, what is owed to whom, the next question and batch numbers. Change your own lines in place; read it first in a new session and
+  before each piece of work. History goes in `STATE.md` (design) and `BUILD-STATE.md` (build): search those, never read them through.
+- **Message another session only for a decision, a blocker or work handed over**, with the questions collected. No "received", no "live".
+- **One waiter for all the PRs you watch.** The owner hears what reaches their town, what they asked for and what needs them, once each.
+- **Hand over when a piece of work ends, from about 250k of context on**, not when the session is full.
+- **`tools/sheets.sh`** tries a text batch on a private copy (`try`) and shows a scene, question or card with its lines (`show`).
+- Turned down: a start-up script (15% of the opening reads are shared). Measure again after ten sessions; what didn't help goes.
+
 ## Never spoil the owner
 
 The owner plays this game, so story content must stay a surprise to them, as much as can reasonably be done. The owner gives
