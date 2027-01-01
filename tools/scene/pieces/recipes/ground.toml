@@ -218,9 +218,10 @@ _water = "1 | sub 0 0 60 3 | mul 0.75 0.8 1.1"
 drain = ["oval 16 11 earth | each 0,2 56,3", "rect 60 9 earth | at 6 3", "oval 14 5 earth | each 10,1 30,8 46,0", "rect 66 4 mud | at 3 5", "oval 12 5 mud | each 12,4 40,6", "_water | at 6 6", "rect 3 1 clay | each 9,2 30,11 52,2 20,12 63,11", "rect 1 1 ink | fade 0.004 | each 0,0 71,14"]
 
 [peat]
+_sod = ["rect 7 4 earth0", "rect 5 1 earth2 | at 1 0", "rect 1 1 earth1 | at 3 2"]
 _turf = "1 | ramp earth"
 stack = "_turf | sub 19 3 31 21"
-tall_stack = "_turf | sub 50 0 16 28"
+tall_stack = ["_sod | each 1,24 9,24", "_sod | each 0,20 8,20", "_sod | each 2,16 9,16", "_sod | each 1,12 8,12", "_sod | each 3,8 9,8", "_sod | each 5,4", "_sod | each 6,0", "rect 1 1 ink | fade 0.004 | each 0,0 15,27"]
 bank = "2 | sub 16 56 32 24 | row 2 32 | ramp earth"
 
 [greens]
