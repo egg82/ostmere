@@ -290,14 +290,14 @@ flats_8 = ["_short | row 8 19 | at 110 0", "rect 1 1 ink | fade 0.004 | each 0,0
 turned = ["_length | row 1 33", "flat_stone.stone | size 11 7 | ramp stone | mul 0.75 0.76 0.8 | at 10 5"]
 raced_one = "two_heights | sub 24 0 48 27"
 deep_1_stone = ["_length | at 0 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
-deep_1_fascines = ["brush | sub 0 0 32 16 | at 0 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
-deep_1_piles = ["timber | sub 0 0 32 40 | at 0 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_1_fascines = ["brush | sub 22 0 32 18 | at 0 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_1_piles = ["timber | sub 48 0 32 40 | at 0 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
 deep_2_stone = ["_length | at 0 0", "_length | at 40 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
-deep_2_fascines = ["_length | at 0 0", "brush | sub 0 0 32 16 | at 40 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
-deep_2_piles = ["_length | at 0 0", "timber | sub 0 0 32 40 | at 40 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_fascines = ["_length | at 0 0", "brush | sub 22 0 32 18 | at 40 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_2_piles = ["_length | at 0 0", "timber | sub 48 0 32 40 | at 40 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
 deep_3_stone = ["_length | at 0 0", "_length | at 40 0", "_length | at 80 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
-deep_3_fascines = ["_length | at 0 0", "_length | at 40 0", "brush | sub 0 0 32 16 | at 80 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
-deep_3_piles = ["_length | at 0 0", "_length | at 40 0", "timber | sub 0 0 32 40 | at 80 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_fascines = ["_length | at 0 0", "_length | at 40 0", "brush | sub 22 0 32 18 | at 80 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
+deep_3_piles = ["_length | at 0 0", "_length | at 40 0", "timber | sub 48 0 32 40 | at 80 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
 
 [pulled_stakes]
 _mud = "2 | sub 0 5 48 19"
