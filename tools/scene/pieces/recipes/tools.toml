@@ -57,6 +57,8 @@ loaded = ["long", "cut_stones.small_heap | size 22 13 | at 12 4"]
 two_tyred = "whole | each 0,0 40,0"
 papered = ["covered", "old_papers.sheets | size 14 8 | at 18 10"]
 on_side = "whole | turn | turn"
+# The guarded carts' one, in the dull wood of the bridge beside it.
+road = "whole | ramp wetwood | mul 0.82 0.8 0.8"
 sled_blanket = ["sled", "shape_under_sacking.shape | size 29 14 | at 16 -5", "line 24 0 25 8 cord", "line 36 0 37 8 cord"]
 level = ["_cart | clear 24 14 9 10 | slope 7", "_cart | sub 24 14 9 10 | at 24 19"]
 parked_row = "whole | each 0,0 27,4 54,8"

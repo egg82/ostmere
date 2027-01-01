@@ -9,6 +9,7 @@ from ...design.evaluate import first
 from ...design.compile.page import WHERE
 from ...design.facts import KeptFacts
 from ...design.ids import PersonId, StateId
+from ...design.records import Answer, Question
 from ...design.until_change.same import Same
 from ...engine.core.ids import StoreId
 from ..shares import NONE
@@ -66,14 +67,14 @@ def state_of(person: PersonId) -> StateId:
 
 
 def answers_take(catalogue: Catalogue, facts: KeptFacts) -> tuple[Mapping[StoreId, Fraction], ...]:
-    """What each answer to an open question takes of the stores."""
+    """What each answer to an open question takes of the stores, and each change that an answer given can still be put to."""
     return _COSTS.of(facts.stands, lambda: _costs(catalogue, facts))
 
 
 def _costs(catalogue: Catalogue, facts: KeptFacts) -> tuple[Mapping[StoreId, Fraction], ...]:
     out: list[Mapping[StoreId, Fraction]] = []
     for question in catalogue.questions.values():
-        for answer in question.answers if facts.value((Fact.OPEN, question.id)) else ():
+        for answer in question.answers if facts.value((Fact.OPEN, question.id)) else _changes(question, facts):
             cost: dict[StoreId, Fraction] = {}
             for effect in first(answer.cost, facts.holds) or ():
                 for target in effect.reaches:
@@ -81,3 +82,10 @@ def _costs(catalogue: Catalogue, facts: KeptFacts) -> tuple[Mapping[StoreId, Fra
                         cost[target.store] = cost.get(target.store, NONE) + effect.amount
             out.append(cost)
     return tuple(out)
+
+
+def _changes(question: Question, facts: KeptFacts) -> tuple[Answer, ...]:
+    """What the answer that stands can be changed to now. A question with changes keeps its answer in the state of its name."""
+    if not question.changes or facts.value((Fact.STATE, question.id)) is None or not facts.holds(question.until):
+        return ()
+    return tuple(answer for answer in question.changes if facts.holds(answer.when))

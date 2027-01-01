@@ -43,7 +43,7 @@ from ...story.lines import word
 from ..page import CardLook
 from ..views.choices import CardView, Hour
 from .party import if_empty
-from .picked import could_go, lacks, not_built
+from .picked import could_go, lacks, not_built, waits_to_be_sent
 from .seen import could_start
 from ..sharing import asks_share, later_stage, short_of, tapped_short
 from ..work import CardChange, CardGroup, CardTap, JobOrder, Matters, Queueing, SettingView, StageView, Named, order_of, queues_as
@@ -170,7 +170,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
         inputs=tuple((store, one_round.towards(town, state, store), n) for store, n in wants.items()), laid=laid, gathered_at=gathered_at(d, card.id, wants, laid), least=party.least if party else 0,
         most=places_of(d.at.town, card) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
-        back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, goes_at=goes_at(d.save.economy, d.catalogue, card), place=card.place, in_sight=card.on_tasks, group=_group(card, running, why, changes), changes=changes,
+        back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, goes_at=goes_at(d.save.economy, d.catalogue, card), place=card.place, in_sight=card.on_tasks, group=_group(town, card, running, why, changes), changes=changes,
         matters=_matters(running or turn is not None, Wait.PILE in why or bool(short), wants, need is not None), unmet_need=need.words if need else more, cannot_go=(lacking,) if lacking and lacking.people else cannot_go, hurts=hurts, unmet_link=need.link() if need else None, unmet_halves=need.asked if need else None, ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
@@ -244,7 +244,7 @@ def _changes(stage: int, takes: Mapping[StoreId, int], could: bool, looked: Card
     return (*need, *((CardChange.PRICE,) if dict(looked.price) != dict(takes) else ()))
 
 
-def _group(card: Card, running: bool, why: tuple[Wait, ...], changes: tuple[CardChange, ...]) -> CardGroup | None:
+def _group(town: Town, card: Card, running: bool, why: tuple[Wait, ...], changes: tuple[CardChange, ...]) -> CardGroup | None:
     if card.on_tasks:
         return CardGroup.GOAL
     if not goes(card):
@@ -253,7 +253,7 @@ def _group(card: Card, running: bool, why: tuple[Wait, ...], changes: tuple[Card
         return CardGroup.CHANGED
     if running:
         return CardGroup.UNDER_WAY
-    return CardGroup.COULD_START if not set(why) - {Wait.TAP, Wait.PILE, Wait.HELD} else None
+    return CardGroup.COULD_START if not set(why) - {Wait.TAP, Wait.PILE, Wait.HELD} or waits_to_be_sent(town, card) else None
 
 
 def _matters(running: bool, short: bool, takes: Mapping[StoreId, int], need: bool) -> Matters:

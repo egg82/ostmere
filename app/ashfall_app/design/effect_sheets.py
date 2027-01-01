@@ -1,6 +1,6 @@
 """Every effect of the sheets in one pass, and the checks that need them all: EN3, EN4, EN5, EN93, EN95, EN127."""
 import re
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -34,13 +34,13 @@ def kind_of(kind: str, stretch: str) -> str:
     return "town-needs" if kind == "needs" and not stretch else kind
 
 
-def by_kind(files: Mapping[str, str]) -> Sheets:
+def by_kind(files: Mapping[str, str], decode: Callable[[str], Iterable[Record]] = read_rows) -> Sheets:
     """Records by kind of file, each with its stretch, or "" for a file that serves them all."""
     found: dict[str, list[tuple[str, Record]]] = {}
     for path, text in files.items():
         if hit := NAME.fullmatch(path):
             at = hit["stretch"] or ""
-            found.setdefault(kind_of(hit["kind"], at), []).extend((at, r) for r in read_rows(text))
+            found.setdefault(kind_of(hit["kind"], at), []).extend((at, r) for r in decode(text))
     return found
 
 

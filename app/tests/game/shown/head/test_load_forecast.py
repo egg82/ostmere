@@ -29,8 +29,8 @@ def room(cutting: Save, made: Catalogue) -> int:
     return top // QUANTITY_SCALE
 
 
-def ruled(save: Save) -> Save:
-    rule = TapRule(OnStore(StoreId("dry_wood"), False, AmountMark(60 * QUANTITY_SCALE), AmountMark(70 * QUANTITY_SCALE)), WALL)
+def ruled(save: Save, under: int = 60) -> Save:
+    rule = TapRule(OnStore(StoreId("dry_wood"), False, AmountMark(under * QUANTITY_SCALE), AmountMark(70 * QUANTITY_SCALE)), WALL)
     days = save.economy.days
     day = replace(days.get(PLAYER, Day(None)), rules=(rule,))
     return replace(save, economy=replace(save.economy, days={**days, PLAYER: day}))
@@ -62,6 +62,14 @@ def test_a_time_that_a_load_ends_short_of_is_not_said_and_one_before_it_is(cutti
     near = idle(loaded(holding(cutting, "dry_wood", room - 0.25), made))
     store = dry(near, made)
     assert store.fills_at is not None and lands(near, made)[10_000] == store.fills_at
+
+
+def test_no_empty_is_said_of_a_store_that_a_rule_s_load_fills_first(cutting: Save, made: Catalogue) -> None:
+    bare, store = dry(cutting, made), dry(ruled(cutting, 1), made)
+    assert bare.now is not None and store.now is not None and bare.empties_at is not None and store.now.rate == bare.now.rate < 0
+    falls = bare.empties_at - cutting.economy.time
+    assert store.empties_at is None and store.rate_until is not None
+    assert abs(store.rate_until - cutting.economy.time - falls / 3) <= 2, "it holds 1.5, and the load is laid as it is under 1"
 
 
 def test_tiredness_about_to_come_leaves_a_time_said_as_it_was(cutting: Save, made: Catalogue) -> None:

@@ -198,6 +198,11 @@ def finish(img: Image.Image, lined: bool = True) -> Image.Image:
     big = kit.up(img.crop((FEET[0] - half, box[1] - 1, FEET[0] + half, box[3] + 1)))
     if not lined:
         return big
+    return lined_round(big)
+
+
+def lined_round(big: Image.Image) -> Image.Image:
+    """`big` with the dark line round what is in it."""
     out = Image.new("RGBA", big.size, LINE)
     out.putalpha(big.getchannel("A").filter(ImageFilter.MaxFilter(3)))
     out.alpha_composite(big)

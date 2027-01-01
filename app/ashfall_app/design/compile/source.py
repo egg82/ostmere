@@ -12,7 +12,7 @@ from ..effects import Bound
 from ..ids import EffectId, StateId, StretchId
 from ..parse import parse
 from ..records import Close, Move, Stretch
-from ..targets import Targets, exact, names
+from ..targets import Targets, exact, names, read_rows
 
 type Json = dict[str, Any]
 type Row = tuple[str, Json]
@@ -29,7 +29,7 @@ def story_order(stretch: str) -> tuple[int, int]:
     return LAST[stretch] if stretch in LAST else (ACTS[act], int(number))
 
 
-def read(files: Mapping[str, str]) -> dict[str, list[Row]]:
+def read(files: Mapping[str, str], decode: Callable[[str], list[Json]] = read_rows) -> dict[str, list[Row]]:
     """Every record by kind of file: by stretch in story order, then file, then line. A file of no known name is a fault."""
     found: list[tuple[tuple[int, int], int, str, str, str]] = []
     for path, text in files.items():
@@ -40,8 +40,8 @@ def read(files: Mapping[str, str]) -> dict[str, list[Row]]:
         found.append((story_order(at) if at else (0, 0), int(hit["n"] or 0), kind_of(hit["kind"], at), at, text))
     out: dict[str, list[Row]] = {}
     for _, _, kind, at, text in sorted(found):
-        rows = [text] if kind == "stretch" else [line for line in text.splitlines() if line.strip()]
-        out.setdefault(kind, []).extend((at, json.loads(line)) for line in rows)
+        rows = [json.loads(text)] if kind == "stretch" else decode(text)
+        out.setdefault(kind, []).extend((at, r) for r in rows)
     return out
 
 

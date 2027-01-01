@@ -14,7 +14,7 @@ from ..economy.cardlife.parties import party_now
 from ..economy.cards import Wait, asks, goes_now, is_open, state_of, waits
 from ..economy.hands.claims import unlisted_hours
 from ..economy.hands.cut_in import unpicked
-from ..economy.stages import between, opens_with_player, players_start, sent_by_next
+from ..economy.stages import between, players_start, sent_by_next
 from ..economy.state import QueuedHours, QueuedTap
 from ..economy.stores import Town
 from ..engine.core.ids import AnswerId, OfferId, StoreId
@@ -98,7 +98,7 @@ def _may_start(catalogue: Catalogue) -> Mapping[tuple[OfferId, AnswerId], tuple[
     priced = [card for card in catalogue.cards.values() if any(n for case in card.inputs for n in case.value.values())]
     reads = {card.id: {atom.name for of in (card.when, *card.needs.values(), card.doer.waits if isinstance(card.doer, ByParty) else ALWAYS)
                        for atom in atoms_of(of) if atom.fact is Fact.STATE}
-             for card in priced if not players_start(card) and not opens_with_player(catalogue, card)}
+             for card in priced if not players_start(card) and not (isinstance(card.doer, ByParty) and PLAYER in card.doer.if_empty)}
     any_read = {name for names in reads.values() for name in names}
     found = {(q.id, a.id): tuple(c for c in priced if c.id in a.queues or not reads.get(c.id, set()).isdisjoint(a.sets))
              for q in catalogue.questions.values() for a in (*q.answers, *q.changes) if a.queues or not any_read.isdisjoint(a.sets)}

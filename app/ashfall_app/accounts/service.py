@@ -142,6 +142,7 @@ class PgAccounts:
     def remove_device(self, account_id: int, session_id: int, asking_id: int) -> bool:
         codes = 0
         with unit.begin(self._engine) as conn:
+            rows.lock_account(conn, account_id)   # first, as a redeem does: one of the two would wait for the other's row
             removed = rows.delete_session(conn, account_id, session_id)
             if removed and session_id != asking_id:
                 codes = code_rows.delete_codes_of(conn, account_id)
