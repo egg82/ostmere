@@ -154,12 +154,13 @@ class PgAccounts:
         now = self._clock()
         with unit.begin(self._engine) as conn:
             if choice is None:
-                kept = reminder_rows.refresh_device(conn, now, account_id, sub.endpoint, (sub.p256dh, sub.auth), sub.tz)
+                kept = reminder_rows.refresh_device(conn, now, account_id, sub.endpoint, (sub.p256dh, sub.auth), sub.tz,
+                                                   sessions.PER_ACCOUNT)
             else:
                 kept = reminder_rows.keep_device(conn, now, reminder_rows.NewDevice(
                     account_id, sub.endpoint, sub.p256dh, sub.auth, choice.after_hours, sub.tz,
                     choice.send_from_hour, choice.send_until_hour, choice.hands_free, choice.story,
-                    choice.trip, choice.project, choice.needs))
+                    choice.trip, choice.project, choice.needs), sessions.PER_ACCOUNT)
         logs.info(_log, "reminder.kept", account=account_id, picked=choice is not None, on=kept is not None,
                   after_hours=None if kept is None else kept.after_hours,
                   hands_free=None if kept is None else kept.hands_free,
