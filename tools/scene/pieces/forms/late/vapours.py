@@ -43,17 +43,19 @@ def rising(size: tuple[int, int], feet: Sequence[tuple[int, int]], tall: int, si
     return frame
 
 
-def knee_fog(size: tuple[int, int], thick: int, seed: int) -> Image.Image:
-    """A low bank with no edge anywhere: broad soft lumps, gone at both ends, above and below."""
-    rng, (w, h) = random.Random(seed), size
-    lumps = [(rng.randrange(w), rng.randrange(h // 3, h - 2), rng.randrange(12, 34), rng.randrange(4, 10)) for _ in range(34)]
+def knee_fog(thick: int, sun: bool) -> Image.Image:
+    """One bank as deep as a child is tall, soft at both ends, its top frayed; `sun` is the pale patch over it."""
+    rng, (w, h) = random.Random(24), (300, 30)
+    fray = [rng.randrange(3) for _ in range(w)]
     grey = RAMPS["ash"]
 
-    def dot(x: int, y: int) -> tuple[Rgb, int]:
-        held = sum(max(0.0, 1 - math.hypot((x - a) / b, (y - c) / d)) for a, c, b, d in lumps)
-        edge = min(1.0, x / 48, (w - 1 - x) / 48, y / 8, (h - 1 - y) / 5)
-        level = min(held * 0.75, 1.0) * max(edge, 0.0)
-        return grey[1 if level < 0.55 else 2], round(thick * level / 16) * 16
+    def dot(x: int, y: int) -> tuple[Rgb, int] | None:
+        far = math.hypot((x - 66) / 7, (y - 5) / 5)
+        if sun and far < 1:
+            return grey[3], 190 if far < 0.65 else 110
+        top = 12 + round(2 * math.sin(x / 17) + math.sin(x / 7)) + fray[x] // 2
+        level = min(1.0, x / 40, (w - 1 - x) / 40, (y - top + 1) / 5, (h - y) / 4)
+        return None if level <= 0 else (grey[2 if y < top + 4 else 1], round(thick * level / 16) * 16)
     return painted(w, h, dot)
 
 
