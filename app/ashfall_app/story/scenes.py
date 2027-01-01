@@ -1,8 +1,8 @@
 """Which scenes a visit plays, and what playing one does (EN15 to EN21)."""
-from collections.abc import Callable, Container, Iterator, Mapping, Set
+from collections.abc import Callable, Container, Iterable, Iterator, Mapping, Set
 from dataclasses import dataclass, replace
 
-from ..design.conditions import Fact
+from ..design.conditions import Fact, Facts
 from ..design.effects import Effect
 from ..design.ids import PLAYER, BeatId, PersonId, StateId
 from ..design.records import Beat, Line, Move, OnInstant, OnStage, OnVisit
@@ -105,10 +105,16 @@ def kept_away(beat: Beat, work: Working, lines: tuple[Line, ...] | None = None) 
     has already picked them."""
     if not work.facts.holds(beat.hush):
         return True
-    speakers = {PersonId(line.who) for line in (_lines(beat, work) if lines is None else lines)} & set(beat.who)
-    needed = speakers | set(beat.waits_for) | ({PLAYER} & set(beat.who))
+    lines = _lines(beat, work) if lines is None else lines
+    speakers = {PersonId(line.who) for line in lines} & set(beat.who)
+    needed = (speakers | set(beat.waits_for) | ({PLAYER} & set(beat.who))) - left_out(beat, work.facts, lines)
     jobs = {card for person in needed if (card := work.facts.busy(person)) is not None}
     return any(not works_past(work.catalogue, beat, work.catalogue.cards[card], work.facts) for card in jobs)
+
+
+def left_out(beat: Beat, facts: Facts, lines: Iterable[Line]) -> frozenset[PersonId]:
+    """Those of its `who` who aren't there (ruling 1209). Whoever says one of `lines`, the scene's own, always is."""
+    return frozenset(person for person, when in beat.leaves_out if facts.holds(when)) - {PersonId(line.who) for line in lines}
 
 
 @dataclass(frozen=True)

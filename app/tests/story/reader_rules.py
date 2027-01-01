@@ -7,6 +7,7 @@ from functools import partial
 from sheet_memo import names
 from sheet_model import Record, Run, Sheet
 from sheet_play import Table
+from sheet_words import holds
 
 STORY_ORDER, HUSHED, OUT, LAST_DAY = "EN15", "EN12", "EN19", "EN63"
 RULES = (STORY_ORDER, HUSHED, OUT, LAST_DAY)
@@ -72,6 +73,7 @@ class Ruled(Table):
         where = self.run.value("state", beat["says"]) if "says" in beat else beat["id"]
         speak = {x["who"] for x in self.slot(str(where))} if where is not None else set[str]()
         needed = {*beat.get("waits_for", []), *(p for p in beat["who"] if p in speak or p == "player")}
+        needed -= {x["person"] for x in beat.get("leaves_out", []) if x["person"] not in speak and holds(x["when"], self.run)}
         return any(p in needed and not self._works_past(beat, card) for p, card in self.jobs.items())
 
     def _works_past(self, beat: Record, card: str) -> bool:

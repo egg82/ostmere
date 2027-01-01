@@ -14,6 +14,7 @@ from ...economy.loop import Loop
 from ...economy.stages import finished, unlisted
 from ...story.lines import called as story_called
 from ...story.reading import Working
+from ...story.scenes import left_out
 from ...story.state import RaidTold, Said, Scene
 from ...story.talk import ONCE_SHOWN
 from ..drawn import Light, Picture
@@ -64,9 +65,11 @@ def backdrop(d: Desk, scene: Scene) -> Picture | None:
     later = told_later(d.real.page, unread, scene)
     was, work = before(d.real, d.catalogue, d.seam, later)
     now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
-    there = drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, tuple(s for s in unread if s is scene or s in later)), replace(now, scene=beat.who, asked=(), built=()),
-                  told=d.facts, staged=Staged(beat.who, beat.seats, beat.heard, beat.stands))
-    return there and replace(there, figures=tuple(f for f in there.figures if f.person in beat.who or f.person in d.met))
+    out = left_out(beat, work.facts, tuple(line for said in scene.lines if (line := d.words.lines.get(said.line)) is not None))
+    who = tuple(person for person in beat.who if person not in out)
+    there = drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, tuple(s for s in unread if s is scene or s in later)), replace(now, scene=who, asked=(), built=()),
+                  told=d.facts, staged=Staged(who, beat.seats, (*beat.heard, *out), beat.stands))
+    return there and replace(there, figures=tuple(f for f in there.figures if f.person in who or f.person in d.met))
 
 
 def _light(d: Desk, beat: Beat, unstarted: tuple[Scene, ...]) -> Light:
