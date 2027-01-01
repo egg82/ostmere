@@ -718,6 +718,8 @@
 {"piece": "lamp_rack", "state": "stairs_1", "file": "stairs_1", "frames": null, "ms": null, "flames": "stairs_1_flames"}
 {"piece": "lamp_rack", "state": "stairs_2", "file": "stairs_2", "frames": null, "ms": null, "flames": "stairs_2_flames"}
 {"piece": "lamp_rack", "state": "stairs_3", "file": "stairs_3", "frames": null, "ms": null, "flames": "stairs_3_flames"}
+{"piece": "lamp_rack", "state": "wall_six", "file": "wall_six", "frames": null, "ms": null, "flames": "wall_six_flames"}
+{"piece": "lamp_rack", "state": "wall_six_low", "file": "wall_six_low", "frames": null, "ms": null, "flames": "wall_six_low_flames"}
 {"piece": "larder_doors", "state": "corded_lit", "file": "corded_lit", "frames": null, "ms": null, "flames": "corded_lit_flames"}
 {"piece": "lawrence", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "lawrence", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
