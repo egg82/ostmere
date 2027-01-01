@@ -562,7 +562,7 @@
 {"record": "iii-8/camp_lamps", "piece": "road_lamps", "day": "camp_unlit", "night": "camp_lit", "fit": "near", "wants": "lamps hung on poles of their own"}
 {"record": "iii-8/camp_stockade", "piece": "stake_rings", "layer": "ground", "foot": [170, 250], "day": [{"when": "done:stockade", "state": "stockade_round"}, {"when": "always", "state": "stockade_side"}], "night": [{"when": "done:stockade", "state": "stockade_round"}, {"when": "always", "state": "stockade_side"}], "fit": "near", "wants": "the sides of the ring drawn edge on"}
 {"record": "iii-8/camp_fire_theirs", "day": "shelter", "night": "shelter", "fit": "near", "wants": "the fire with a pan on it, lit at night"}
-{"record": "iii-8/gate_blanket", "foot": [374, 178], "piece": "bedrolls", "day": "folded_bowl", "night": "round_two", "fit": "near", "wants": "the two people under the blanket drawn as people"}
+{"record": "iii-8/gate_blanket", "foot": [416, 126], "piece": "bedrolls", "day": "folded_bowl", "night": "round_two", "fit": "near", "wants": "the two people under the blanket drawn as people"}
 {"record": "iii-8/salt_pans", "day": "wide", "night": "wide", "fit": "near", "wants": "two pans over stones, steaming, and the low fire"}
 {"record": "iii-8/isabella_still", "day": "still", "night": "still", "fit": "best", "wants": null}
 {"record": "iii-8/camp_ore", "piece": "ore", "day": "home", "night": "home", "fit": "near", "wants": "dark ore of its own, and the split face of the lump"}
