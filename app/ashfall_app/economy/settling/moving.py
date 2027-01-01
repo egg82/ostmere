@@ -4,6 +4,7 @@ from dataclasses import replace
 
 from ...engine.core.ids import CardId
 from ...engine.core.units import QUANTITY_SCALE
+from ..answered import RULES_TURN
 from ..cards import paces
 from ..hands.called import counted, marks, moving_turns
 from ..hands.claims import left_now, worked
@@ -82,5 +83,8 @@ def after(at: Instant, to: int) -> Economy:
     if to > economy.time and digging(at.town.plan, at.table):
         tallies[DUG] = economy.dusk
     tallies = pool_at(at, tallies, to)
-    return replace(counted(at.town, at.table.each, to), time=to, stores={s: put(n, to) for s, n in amounts.items()}, cards=cards, claims=claims,
+    now = counted(at.town, at.table.each, to)
+    if RULES_TURN not in now.tallies:
+        tallies.pop(RULES_TURN, None)
+    return replace(now, time=to, stores={s: put(n, to) for s, n in amounts.items()}, cards=cards, claims=claims,
                    skills=practised(at.town, at.table.each, to), tallies=tallies, last_work=last_work(at, to))

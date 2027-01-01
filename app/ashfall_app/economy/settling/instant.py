@@ -17,6 +17,7 @@ from ..hands.mixes import latched
 from ..hands.claims import on_owed
 from ..hands.heads import crowded, fed_lacks, queued_takes, ruled_takes
 from ..hands.times import cut_rounds
+from ..answered import had_turn, rules_turn
 from .finishing import cut_asked, ruled_tally
 from ..limits import cellar
 from ..limits.levels import kept
@@ -60,7 +61,8 @@ class Instant:
 def noted(at: Instant) -> Economy:
     """Who lives off what comes in, since when each store has been full, which states a level has set, and which rules a store has
     set off. A standing card that hands are on stands from now on: its stage is 1 and stays so (format.md, "Standing cards")."""
-    economy = at.town.economy
+    economy = cut_asked(at.town, at.table.each)
+    economy = economy if rules_turn(economy) else had_turn(economy)
     cards = {card: replace(state_of(economy, card), stage=1) for card, hands in at.table.hands.items()
              if hands and at.town.plan.catalogue.cards[card].standing and not state_of(economy, card).stage}
     short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
@@ -75,7 +77,7 @@ def noted(at: Instant) -> Economy:
     tallies |= lacking(at.town)
     tallies |= spent_kept(economy, lambda store: an_hour(at, store) if store in at.caps else 0)
     tallies |= town_needs.met(at.town, at.table, lambda store: an_hour(at, store) if store in at.caps else 0)
-    return replace(economy, orders=replace(economy.orders, queue=cut_asked(at.town)), pauses=tuple(short), tallies=tallies, days=latched(at.town), parted=frozenset(parted), cards={**economy.cards, **cards})
+    return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(at.town), parted=frozenset(parted), cards={**economy.cards, **cards})
 
 
 def an_hour(at: Instant, store: StoreId) -> int:

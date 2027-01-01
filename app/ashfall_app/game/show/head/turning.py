@@ -7,11 +7,13 @@ from dataclasses import replace
 
 from ....design.ids import PLAYER
 from ....design.parts.town_needs import FiresOut, StoreEmpty
+from ....economy.answered import credit, rules_turn, take_off
 from ....economy.cards import paces
-from ....economy.hands.called import begins, marks
+from ....economy.hands.called import begins, full_at, marks
+from ....economy.hands.claims import going, left_now, of_entry
 from ....economy.hands.line_runs import bar_now, barless, left, length, rate_of, running, untapped
-from ....economy.hands.mixes import latched, runs
-from ....economy.hands.days import begun, one_off
+from ....economy.hands.mixes import latched, runs, shares_of
+from ....economy.hands.days import begun
 from ....economy.limits.rooms import has_room, running_now
 from ....economy.loads.laying import can_lay, lay_turns, price
 from ....economy.loads.lying import by_load, count_of, lies
@@ -20,14 +22,15 @@ from ....economy.needs.town import fires_out, handed, turns
 from ....economy.plan import NIGHTFALL
 from ....economy.settling import notch
 from ....economy.settling.instant import Instant
+from ....economy.settling.moving import after as settled
 from ....economy.settling.spans import moved, reaches
 from ....economy.shares import NONE
-from ....economy.state import Day, Economy
+from ....economy.state import Day, Economy, QueuedHours
 from ....economy.stores import Town, amount_in, cap, put
-from ....engine.core.ids import CardId, StoreId
+from ....engine.core.ids import CardId, MixId, StoreId
 
-Hands = tuple[CardId | None, object]
-"""The job in hand and the mix that runs."""
+Hands = tuple[CardId | None, MixId | QueuedHours | None]
+"""The job in hand, and the mix that runs or the answer's hours that have a step under way."""
 
 
 def turning(at: Instant) -> dict[StoreId, int]:
@@ -158,8 +161,10 @@ def _takes_over(town: Town) -> Town:
 
 
 def _who(town: Town) -> Hands:
-    day = town.economy.days.get(PLAYER, Day(None))
-    return day.tap, runs(town, PLAYER).mix
+    if hours := going(town.economy):
+        return None, replace(hours, to=None)
+    now = runs(town, PLAYER)
+    return now.card if rules_turn(town.economy) else town.economy.days.get(PLAYER, Day(None)).tap, now.mix
 
 
 def _paid(before: Town, after: Town) -> set[StoreId]:
@@ -172,14 +177,23 @@ def _freed(town: Town, last: bool) -> Economy:
     economy = town.economy
     card = economy.days[PLAYER].tap
     assert card is not None
-    queue, n = economy.orders.queue, None
-    if now := running(economy):
+    queue = economy.orders.queue
+    if (now := running(economy)) and not last:
         n = now[0]
-        queue = one_off(queue, n) if last else (*queue[:n], replace(now[1], done=0, of=0), *queue[n + 1:])
-    elif bar_now(economy) is None and (n := begun(queue, card)) is not None:
-        queue = one_off(queue, n)
-    freed = barless(economy, card) if bar_now(economy) else untapped(economy)
-    return replace(freed, orders=replace(freed.orders, queue=queue))
+        economy = replace(economy, orders=replace(economy.orders, queue=(*queue[:n], replace(now[1], done=0, of=0), *queue[n + 1:])))
+    elif (n := now[0] if now else None if bar_now(economy) else begun(queue, card)) is not None:
+        economy = take_off(economy, n)
+    else:
+        economy = credit(economy, card)
+    return barless(economy, card) if bar_now(economy) else untapped(economy)
+
+
+def _turn_ends(at: Instant) -> int | None:
+    """With nothing tapped: when the step of an answer's hours is over, or the round that a rule has before the next one (1202)."""
+    economy = at.town.economy
+    if hours := going(economy):
+        return next((reaches(hands, economy.time, left_now(economy, economy.claims[n])) for n, hands in at.owed.items() if of_entry(economy.claims[n], hours)), None)
+    return full_at(at.town, at.table.each) if rules_turn(economy) else None
 
 
 def _round(at: Instant) -> tuple[int | None, int | None]:
@@ -187,7 +201,7 @@ def _round(at: Instant) -> tuple[int | None, int | None]:
     town, now = at.town, at.town.economy.time
     tap = town.economy.days.get(PLAYER, Day(None)).tap
     if tap is None:
-        return None, None
+        return _turn_ends(at), None
     bar = running(town.economy)
     entry = bar[1] if bar else bar_now(town.economy)
     if entry is None:
@@ -211,13 +225,16 @@ def _hands(at: Instant) -> Iterable[tuple[int, set[StoreId]]]:
         return when if period is None else first + -(-(when - first) // period) * period
 
     def over(of: Town, last: bool = False) -> tuple[Hands, set[StoreId]]:
-        freed = replace(of, economy=_freed(of, last)) if tap else of
+        freed = replace(of, economy=_freed(of, last)) if tap else of if first is None else _latched(replace(of, economy=settled(replace(at, town=of), first)))
         after = _takes_over(freed)
         return _who(after), _paid(freed, after)
 
     def stirred(*hands: Hands, paid: set[StoreId]) -> set[StoreId]:
-        mixes = [job.id for _, mix in hands if mix for job in town.plan.catalogue.cards.values()
-                 if job.standing and any(line.source == job.id for line in at.table.lines)]
+        if any(isinstance(mix, QueuedHours) for _, mix in hands):   # none of the mix's jobs has a line of the player's during the hours
+            mixes = [card for _, mix in hands if not isinstance(mix, QueuedHours) for card in shares_of(town, mix)]
+        else:
+            mixes = [job.id for _, mix in hands if mix for job in town.plan.catalogue.cards.values()
+                     if job.standing and any(line.source == job.id for line in at.table.lines)]
         return paid | _moved(at, (*(card for card, _ in hands if card), *mixes))
 
     was = _who(town)
