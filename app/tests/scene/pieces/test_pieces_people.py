@@ -10,8 +10,9 @@ sys.path.insert(0, str(SCENE))
 from pieces import build, figures, things   # tools/scene, on the path from the line above
 from pieces.forms import drawn, effects, frost
 from pieces.palette import RAMPS
+from pieces.people import beds
 from pieces.recipe import States, states
-from tests.scene.pieces.blank import stones
+from tests.scene.pieces.blank import bedroll, stones
 
 PUFFS = [Image.new("RGBA", size, (200, 200, 200, 255)) for size in ((9, 6), (12, 9), (14, 9))]
 """In place of `smoke.puffs`, which are cut from a pack."""
@@ -84,7 +85,8 @@ def test_planted_faults_in_a_loop_are_caught(monkeypatch: pytest.MonkeyPatch):
     assert flashes(blink, "b") / (drawn.FRAMES * drawn.MS / 1000) > 3
 
 
-def test_a_person_has_every_common_pose_and_what_their_entry_asks(sheet: Image.Image):
+def test_a_person_has_every_common_pose_and_what_their_entry_asks(sheet: Image.Image, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(beds, "bedroll", bedroll)
     person: figures.Person = {"does": ["standing spear"], "wears": ["bound_foot"]}
     who = figures.Figure(sheet)
     long = things.Thing(Image.new("RGBA", (3, 60), "red"), (1, 5), "one")

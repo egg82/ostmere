@@ -10,6 +10,7 @@ from PIL import Image
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
 from pieces import build, figures, recipe, things, today   # tools/scene, on the path from the line above
+from pieces.people import beds
 
 
 def stones(size: tuple[int, int], recipe: object) -> Image.Image:
@@ -17,6 +18,11 @@ def stones(size: tuple[int, int], recipe: object) -> Image.Image:
     mask = Image.new("L", size, 0)
     mask.paste(255, (0, size[1] // 2, size[0], size[1] * 3 // 4))
     return mask
+
+
+def bedroll() -> Image.Image:
+    """In place of `beds.bedroll`, which is cut from a pack."""
+    return Image.new("RGBA", (25, 16), (150, 90, 40, 255))
 
 
 def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, set[str]]:
@@ -44,6 +50,7 @@ def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str
     for name in ("layer", "stack", "drawing"):
         monkeypatch.setattr(recipe, name, painted)
     monkeypatch.setattr(today, "scene", painted)
+    monkeypatch.setattr(beds, "bedroll", bedroll)
     monkeypatch.setattr(figures, "thing", thing)
     monkeypatch.setattr(figures, "worn", worn)
     book, table = build.recipes(), {r["id"]: r for r in build.rows()}
