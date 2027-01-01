@@ -11,6 +11,7 @@ from ...design.ids import PLAYER, PersonId, StateId
 from ...design.records import PersonTarget, Screen
 from ..drawn import FigureView
 from .figures import SLEEPS, Lost, Stand, across, posed, states_of
+from .pieces import drawn_as, shown
 
 
 @dataclass(frozen=True)
@@ -64,12 +65,13 @@ def guests(catalogue: Catalogue, facts: Facts, who: Sequence[PersonId], spot: st
     return out
 
 
-def set_by_beat(catalogue: Catalogue, facts: Facts, staged: Staged | None, own: Mapping[PersonId, Facts],
-                everyone: dict[PersonId, Stand | Lost], things: dict[str, Screen], rows: list[Screen]) -> list[Screen]:
-    """Puts whoever the beat's `stands` names at its spot, whatever their record says. A pose it leaves out stays the record's.
-    Returns the art's rows, changed for the things it names."""
+def set_out(catalogue: Catalogue, facts: Facts, staged: Staged | None, own: Mapping[PersonId, Facts],
+            everyone: dict[PersonId, Stand | Lost], side: str, rows: list[Screen]) -> tuple[list[Screen], dict[str, Screen]]:
+    """The art's rows and the things that show. Whoever or whatever the beat's `stands` names is put at its spot, in
+    `everyone` for a person, whatever their record says. A pose it leaves out stays the record's."""
+    things = shown(facts, side, drawn_as([s for s in catalogue.screens if s.kind == "scene"], rows))
     if staged is None:
-        return rows
+        return rows, things
     states = states_of([s for s in catalogue.screens if s.kind == "poses"])
     for name, (spot, pose) in staged.stands.items():
         person = PersonId(name)
@@ -83,10 +85,10 @@ def set_by_beat(catalogue: Catalogue, facts: Facts, staged: Staged | None, own: 
         elif name in things:
             things[name] = replace(things[name], fields={**things[name].fields, "spot": spot})
             state = None if pose is None else first(states[(str(things[name].fields["piece"]), pose)], facts.holds)
-            side = {} if state is None else {"day": state, "night": state}
-            rows = [replace(r, fields={**{k: v for k, v in r.fields.items() if not k.endswith("foot")}, **side})
+            sides = {} if state is None else {"day": state, "night": state}
+            rows = [replace(r, fields={**{k: v for k, v in r.fields.items() if not k.endswith("foot")}, **sides})
                     if r.id == name and r.kind == "scenes" else r for r in rows]
-    return rows
+    return rows, things
 
 
 def at_table(catalogue: Catalogue, facts: Facts, staged: Staged | None, spots: Sequence[Screen]) -> tuple[FigureView, ...]:
