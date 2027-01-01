@@ -190,11 +190,16 @@ def lost(town: Town, person: PersonId) -> bool:
     return any(town.facts.value(state) in LOST for state in states)
 
 
+def goes_along(town: Town, doer: ByParty) -> bool:
+    """The player goes beside whoever is picked."""
+    return any(m.who == PersonTarget(PLAYER) and town.facts.holds(m.when) for m in doer.along)
+
+
 def needs_player(town: Town, card: Card) -> bool:
     """A party that can't go without them: they go with it, or too few others could ever make up the least (SC86)."""
     doer = card.doer
     assert isinstance(doer, ByParty)
-    if any(isinstance(m.who, PersonTarget) and m.who.person == PLAYER and town.facts.holds(m.when) for m in doer.along):
+    if goes_along(town, doer):
         return True
     could = {*doer.come, *doer.if_empty}
     others = [p for p in _ever(town, card, could) if p != PLAYER]

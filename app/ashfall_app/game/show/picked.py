@@ -77,9 +77,10 @@ def not_built(card: Card) -> bool:
 
 
 def waits_to_be_sent(town: Town, card: Card) -> bool:
-    """A trip the player can be on that nothing but their press and goods keeps from leaving: the largest party that is free now is asked for."""
+    """A trip the player can be on, picked or `with`, that nothing but their press and goods keeps from leaving: the largest party that is
+    free now is asked for."""
     doer = card.doer
-    if not isinstance(doer, ByParty) or card.at_share or PLAYER not in doer.come:
+    if not isinstance(doer, ByParty) or card.at_share or not (PLAYER in doer.come or parties.goes_along(town, doer)):
         return False
     why = set(waits(town, card))
     if Wait.PARTY not in why or why - {Wait.PARTY, Wait.PILE} or ordered(town, card):
