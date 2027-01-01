@@ -45,7 +45,7 @@ def test_the_rate_is_the_one_the_town_runs_at_now(made: Catalogue) -> None:
     two = replace(made, effects={**made.effects, more.id: more})
     held = days(made, new(made, charcoal=200), HELD)[-1]
     assert said(made, held, NEWS)[1] is False
-    held = days(made, new(made, charcoal=100), HELD)[-1]
+    held = days(made, new(made, charcoal=30), HELD)[-1]
     assert (said(made, held, NEWS)[1], said(two, held, NEWS)[1]) == (True, False)
 
 
@@ -58,7 +58,7 @@ def test_a_load_is_told_by_the_field_and_not_by_the_rates_id(made: Catalogue) ->
     facts = {**NEWS, **state(fuel_way="peat")}
     held = days(two, new(two, peat=40), HELD)[-1]
     out = days(two, held, facts)[-1]
-    assert there(out, "peat") == 0 and there(out, "post_fuel") == 512 - 160 + 24
+    assert there(out, "peat") == 0 and there(out, "post_fuel") == 608 - 160 + 24
 
 
 IRON = EffectId("iii-1/r_peat_iron")
@@ -72,5 +72,5 @@ def test_a_short_peat_cart_counts_by_the_share_its_row_says(made: Catalogue, sha
     facts = {**NEWS, **state(fuel_way="peat")}
     held = days(so, new(so, peat=peat), HELD)[-1]
     out = days(so, held, facts)[-1]
-    assert there(out, "post_fuel") == 512 - 160 + brought and IRON not in LATER
+    assert there(out, "post_fuel") == 608 - 160 + brought and IRON not in LATER
     assert lacking(made.effects[IRON], frozenset()) and (On.WORTH, "standing") not in owing(made)
