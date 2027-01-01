@@ -81,7 +81,13 @@ holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23
 _side = "wall_1 | each 0,10 0,34"
 _run = "wall_3 | row 2 56"
 stockade_side = ["_old", "rect 1 1 ink | fade 0.004 | each 0,0 218,37"]
-stockade_round = ["_old", "_old | at 70 0", "_side | mul 0.62 0.66 0.72 | each 0,14 203,14", "wall_2 | mul 0.62 0.66 0.72 | each 0,72 102,72 149,72 172,72", "larder_doors.wide_gate | size 55 40 | at 47 70"]
+_gpost = ["rect 6 42 ink", "rect 4 41 wood0 | at 1 1", "rect 1 41 wood1 | at 1 1"]
+_tpost = ["rect 6 44 ink", "rect 4 43 wood0 | at 1 1", "rect 1 43 wood1 | at 1 1"]
+_rawpost = ["rect 6 44 ink", "rect 4 43 wood | at 1 1", "rect 1 43 woodlight | fade 0.5 | at 1 1", "rect 1 40 tan2 | fade 0.6 | at 4 3"]
+_gate = ["_old | sub 0 2 30 34 | at 5 6", "rect 1 34 ink | at 20 6", "_gpost | each 0,0 34,0", "rect 40 5 ink | at 0 18", "rect 40 3 wood1 | at 0 19"]
+_wide_gate = ["_old | sub 0 2 46 36 | at 5 7", "rect 1 36 ink | at 28 7", "_tpost", "_rawpost | at 50 0", "rect 45 5 ink | at 5 20", "rect 45 3 wood1 | at 5 21"]
+_wide_gate_shut = ["_wide_gate", "rect 56 6 ink | at 0 19", "rect 54 4 wood1 | at 1 20", "rect 54 1 wood2 | at 1 20", "rect 2 2 black | each 2,21 51,21"]
+stockade_round = ["_old", "_old | at 70 0", "_side | mul 0.62 0.66 0.72 | each 0,14 203,14", "wall_2 | mul 0.62 0.66 0.72 | each 0,72 102,72 149,72 172,72", "wall_1 | mul 0.62 0.66 0.72 | each 40,72 94,72", "_gate | at 55 66"]
 rising_1 = ["wall_1", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
 rising_2 = ["wall_2", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
 raised_roof = ["roof", "rect 1 1 ink | fade 0.004 | each 0,0 86,73"]
@@ -130,8 +136,8 @@ _beam = "ruin_beams._beam"
 hall = ["hall_inside._boards | sub 0 0 120 44 | at 3 28", "_back", "_beam | turn | sub 0 0 6 33 | size 6 50 | each 24,18 58,18 104,18", "_front | at 0 66", "_planks | at 31 66", "_planks | sub 0 0 12 28 | at 60 66"]
 
 [larder_doors]
-_log = "4 | sub 0 30 96 100 | halve | mul 0.54 0.6 0.68"
-wide_gate = ["_log | sub 0 0 48 44 | size 56 44"]
+wide_gate = ["stake_rings._wide_gate"]
+wide_gate_shut = ["stake_rings._wide_gate_shut"]
 latched = "1"
 _plain = "1 | swap grey+blue+green wood"
 _stones = "opened_larder.built | trim | halve | sub 0 6 28 9"
