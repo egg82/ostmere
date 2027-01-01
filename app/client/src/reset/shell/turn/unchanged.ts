@@ -73,7 +73,7 @@ function question(view: View, id: string): unknown {
   const q = asked ?? view.changeable.find((x) => x.question === id);
   if (!q) return null;
   return [q.paragraphs, q.told, asked && [asked.place, asked.holds, asked.soon, asked.again],
-    q.answers.map((a) => [a.answer, a.button, a.sections, price(a.cost), a.cost_work, block(a.blocked), a.stands])];
+    q.answers.map((a) => [a.answer, a.button, a.sections, price(a.cost), a.cost_work, a.starts && [a.starts.stages_left, price(a.starts.cost)], block(a.blocked), a.stands])];
 }
 
 function mix(view: View, id: string): unknown {

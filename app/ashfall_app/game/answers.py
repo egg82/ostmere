@@ -1,14 +1,23 @@
-"""An answer to a question, or a change to one: whether it can be given, and giving it (EN30, EN32, EN33). The page shows what this
-module would say."""
+"""An answer to a question, or a change to one: whether it can be given, giving it, and the jobs that start with it (EN30, EN32, EN33). The
+page shows what this module would say."""
+from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
-from ..design.conditions import Facts
+from ..design.cards import ByParty, Card
+from ..design.conditions import ALWAYS, Fact, Facts, atoms_of
 from ..design.facts import KeptFacts
+from ..design.ids import PLAYER
 from ..design.records import Question
+from ..design.until_change.same import Same
+from ..economy.cardlife.parties import party_now
+from ..economy.cards import Wait, asks, goes_now, is_open, state_of, waits
 from ..economy.hands.claims import unlisted_hours
 from ..economy.hands.cut_in import unpicked
+from ..economy.stages import between, players_start, reached, sent_by_next
 from ..economy.state import QueuedHours, QueuedTap
+from ..economy.stores import Town
+from ..engine.core.ids import AnswerId, OfferId, StoreId
 from ..story import questions, steps
 from ..story.questions import Choice
 from ..story.reading import Working
@@ -38,11 +47,68 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
     refusal = Refusal(Why.GONE) if choice is None else refused(choice, seam.known(save.economy, catalogue), facts)
     if refusal is not None:
         return refusal
-    told = steps.answer(save.story, catalogue, facts, action.question, action.answer, since(save.calendar),
-                        blanks.numbers(save, catalogue, seam))
     assert choice is not None
+    return _given(save, catalogue, question, choice, facts, seam)
+
+
+def _given(save: Save, catalogue: Catalogue, question: Question, choice: Choice, facts: KeptFacts, seam: Seam) -> Given:
+    told = steps.answer(save.story, catalogue, facts, question.id, choice.answer.id, since(save.calendar), blanks.numbers(save, catalogue, seam))
     after = taken_in(_unpicked(save, catalogue, question, facts, seam), catalogue, told, seam)[1]
     return Given(_queued(_named(after, save, catalogue, seam, choice), choice), told.lines)
+
+
+@dataclass(frozen=True)
+class Starts:
+    """What one stage of the jobs that start with an answer takes."""
+
+    takes: Mapping[StoreId, int]
+    stages_left: int | None
+    """None: the job has no last one."""
+
+
+def starts(save: Save, catalogue: Catalogue, question: Question, choice: Choice, town: Town, seam: Seam) -> Starts | None:
+    """None: nothing starts by itself, or what does takes nothing. It is an answer that can be given, or only is short of its own cost, and `town` is the save's own. What only the stores hold back is in it."""
+    may = _MAY_START.of(catalogue, lambda: _may_start(catalogue)).get((question.id, choice.answer.id), ())
+    if not may:
+        return None
+    after = _given(save, catalogue, question, choice, facts_of(save, catalogue, seam), seam).save
+    then = seam.town(after.economy, catalogue, facts_of(after, catalogue, seam))
+    jobs = [(card, took) for card in may if not _goes_alone(town, card) and _goes_alone(then, card) and (took := asks(then, card, goes_now(then, card)))]
+    takes: dict[StoreId, int] = {}
+    for store, n in (row for _, took in jobs for row in took.items()):
+        takes[store] = takes.get(store, 0) + n
+    if not jobs:
+        return None
+    first = jobs[0][0]
+    return Starts(takes, first.stages and first.stages - reached(state_of(then.economy, first.id), first))
+
+
+def _goes_alone(town: Town, card: Card) -> bool:
+    """Its next stage starts with no press, now or once the stores and its own people are free, and doesn't take the player out."""
+    if not is_open(town, card) or not between(state_of(town.economy, card.id), card):
+        return False
+    may = {Wait.PILE, *((Wait.TAP,) if sent_by_next(town.economy, card) else ())}
+    if isinstance(card.doer, ByParty):
+        if PLAYER in ((trip := goes_now(town, card)) and trip.people or card.doer.if_empty):
+            return False
+        if not (card.at_dawn or card.at_share or party_now(town, card).unsent):
+            may.add(Wait.PARTY)
+    return may.issuperset(waits(town, card))
+
+
+def _may_start(catalogue: Catalogue) -> Mapping[tuple[OfferId, AnswerId], tuple[Card, ...]]:
+    """For each answer the jobs with a price that it puts into Next, or that read a state it sets and wait for no press of the player's."""
+    priced = [card for card in catalogue.cards.values() if any(n for case in card.inputs for n in case.value.values())]
+    reads = {card.id: {atom.name for of in (card.when, *card.needs.values(), card.doer.waits if isinstance(card.doer, ByParty) else ALWAYS)
+                       for atom in atoms_of(of) if atom.fact is Fact.STATE}
+             for card in priced if not players_start(card) and not (isinstance(card.doer, ByParty) and PLAYER in card.doer.if_empty)}
+    any_read = {name for names in reads.values() for name in names}
+    found = {(q.id, a.id): tuple(c for c in priced if c.id in a.queues or not reads.get(c.id, set()).isdisjoint(a.sets))
+             for q in catalogue.questions.values() for a in (*q.answers, *q.changes) if a.queues or not any_read.isdisjoint(a.sets)}
+    return {key: cards for key, cards in found.items() if cards}
+
+
+_MAY_START: Same[Mapping[tuple[OfferId, AnswerId], tuple[Card, ...]]] = Same()
 
 
 def _unpicked(save: Save, catalogue: Catalogue, question: Question, facts: KeptFacts, seam: Seam) -> Save:

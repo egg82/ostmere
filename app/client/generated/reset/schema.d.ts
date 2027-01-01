@@ -287,6 +287,8 @@ export interface components {
              * @description It costs hours of the player's own, which go to the top of Next. Hours that others owe don't (SC81).
              */
             hours_next: boolean;
+            /** @description Null: no job that takes something from the stores starts by itself. */
+            starts: components["schemas"]["Starts"] | null;
         };
         /**
          * AnswerQuestion
@@ -3054,6 +3056,22 @@ export interface components {
             mix: components["schemas"]["Id"];
             /** Parts */
             parts: components["schemas"]["Part"][];
+        };
+        /**
+         * Starts
+         * @description A job that starts by itself once the answer is given. Being short of what it takes keeps no answer from being picked.
+         */
+        Starts: {
+            /**
+             * Cost
+             * @description What one stage of it takes.
+             */
+            cost: components["schemas"]["Price"][];
+            /**
+             * Stages Left
+             * @description How many such stages are still to do. Null: it has no last one.
+             */
+            stages_left: number | null;
         };
         /** Store */
         Store: {

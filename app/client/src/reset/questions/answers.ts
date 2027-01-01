@@ -2,7 +2,7 @@
 import type { Wire } from "../../api/reset";
 import { el, pulse } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
-import { costNode, sharedBy, without } from "./cost";
+import { costNode, sharedBy, startedByAll, startsNode, without } from "./cost";
 import { caseOf, whyNot } from "./says";
 
 type Answer = Wire["Answer"];
@@ -81,13 +81,17 @@ class Terms {
     const shared = sharedBy(answers, stays), top = costNode(this.ctx, view, shared, "", this.open);
     top?.classList.add("shared");
     if (top) top.id = "answers-share";
-    this.over.replaceChildren(...(top ? [top] : []));
+    const all = startedByAll(answers, stays), job = startsNode(this.ctx, view, all, "", this.open);
+    job?.classList.add("shared");
+    if (job) job.id = "answers-start";
+    this.over.replaceChildren(...[top, job].filter((n) => n !== null));
     return answers.map((a) => {
       if (stays(a)) return [];
       const own = costNode(this.ctx, view, without(a, shared), a.answer, this.open);
       const next = a.picks_job ? "picked_next" : a.hours_next ? "picked_hours" : null;
       const picks = next ? [el("p", "picked-next", this.ctx.word(next))] : [];
-      return [...(own ? [own] : []), ...picks, ...whyNot(this.ctx, unsaid(a))];
+      const begins = all ? null : startsNode(this.ctx, view, a.starts, a.answer, this.open);
+      return [...(own ? [own] : []), ...(begins ? [begins] : []), ...picks, ...whyNot(this.ctx, unsaid(a))];
     });
   }
 

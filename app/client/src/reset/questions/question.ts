@@ -20,7 +20,7 @@ export function questionScreen(ctx: ScreenContext): Screen {
 /** All that the text and the answers say and lead to, but for who asks, whether it is new, and what an answer costs and lacks. */
 function shapeOf(q: Asked, view: View): string {
   return JSON.stringify([ledTo(view, isChange(q) ? [] : q.links),
-    { ...q, asks: null, asked_days: null, new: null, answers: q.answers.map((a) => ({ ...a, cost: null, blocked: null })) }]);
+    { ...q, asks: null, asked_days: null, new: null, answers: q.answers.map((a) => ({ ...a, cost: null, blocked: null, starts: null })) }]);
 }
 
 function askersOf(q: Asked, view: View): string {
@@ -32,7 +32,8 @@ function askersOf(q: Asked, view: View): string {
 /** What a pick is kept against: the answers there are, and whether the picked one can be and what it costs. */
 function sawOf(q: Asked, a: Answer): string {
   return JSON.stringify([q.answers.filter((x) => caseOf(x) !== "hidden").map((x) => [x.answer, x.button]),
-    caseOf(a), a.cost.map((c) => [c.store, c.need_units]), a.work_name, a.cost_work]);
+    caseOf(a), a.cost.map((c) => [c.store, c.need_units]), a.work_name, a.cost_work,
+    a.starts && [a.starts.stages_left, a.starts.cost.map((c) => [c.store, c.need_units])]]);
 }
 
 class QuestionScreen implements Screen {
@@ -162,7 +163,7 @@ class QuestionScreen implements Screen {
   private choose(a: Answer): void {
     this.picked = a;
     this.ctx.asking.picks.set(this.asked!.question, { answer: a.answer, saw: sawOf(this.asked!, a) });
-    const cost = costLine(a);
+    const cost = costLine(this.ctx, a);
     this.chosen.replaceChildren(el("b", "", a.button), ...(cost ? [" ", el("span", "", cost)] : []));
   }
 

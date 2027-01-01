@@ -179,7 +179,8 @@
       "blocked": null,
       "stands": false,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      },
      {
       "answer": "a5",
@@ -205,7 +206,8 @@
       "blocked": null,
       "stands": false,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      },
      {
       "answer": "a6",
@@ -231,7 +233,8 @@
       "blocked": null,
       "stands": false,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -278,7 +281,8 @@
       "blocked": null,
       "stands": true,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      },
      {
       "answer": "a8",
@@ -296,7 +300,8 @@
       "blocked": null,
       "stands": false,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -343,7 +348,8 @@
       "blocked": null,
       "stands": true,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      },
      {
       "answer": "a10",
@@ -371,7 +377,8 @@
       "blocked": null,
       "stands": false,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      }
     ],
     "told": "She'll notice.",
@@ -408,7 +415,8 @@
       "blocked": null,
       "stands": true,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      },
      {
       "answer": "a10",
@@ -436,7 +444,8 @@
       "blocked": null,
       "stands": false,
       "picks_job": false,
-      "hours_next": false
+      "hours_next": false,
+      "starts": null
      }
     ],
     "told": "She'll notice.",

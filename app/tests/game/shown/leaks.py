@@ -12,7 +12,7 @@ from ashfall_app.design.evaluate import first as chosen
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.sides import words
 from ashfall_app.design.cards import Again, Sets, SetTo
-from ashfall_app.design.conditions import Atom, Condition, Fact, Facts, Join
+from ashfall_app.design.conditions import Atom, Condition, Fact, Facts, Join, atoms_of
 from ashfall_app.design.parts.levels import Measures
 from ashfall_app.design.effects import CardTarget, On, StoreTarget
 from ashfall_app.design.evaluate import reads
@@ -94,9 +94,10 @@ def may(save: Save, catalogue: Catalogue) -> May:
     stores |= {StoreId("roots") for c in cards if c in catalogue.priced_in_points}   # EN88: its price is made up in roots
     stores |= {MEALS for c in cards if (e := catalogue.effects.get(IN_THE_POT)) and CardTarget(c) in e.each and facts.holds(e.when)}   # 839: strips as meals
     bill = [b for b in catalogue.bill if facts.holds(b.joins) and not (b.leaves and facts.holds(b.leaves))]
-    costs = [e for q in questions for a in (*catalogue.questions[OfferId(q)].answers, *catalogue.questions[OfferId(q)].changes)
-             for case in a.cost for e in case.value]
-    stores |= {t.store for e in costs for t in e.reaches if isinstance(t, StoreTarget)}
+    answers = [a for q in questions for a in (*catalogue.questions[OfferId(q)].answers, *catalogue.questions[OfferId(q)].changes)]
+    costs = [e for a in answers for case in a.cost for e in case.value]
+    stores |= {t.store for e in costs for t in e.reaches if isinstance(t, StoreTarget)} | {   # SC17: and what a job that an answer opens takes
+        s for c in catalogue.cards.values() if any(c.id in a.queues or any(x.name in a.sets for x in atoms_of(c.when)) for a in answers) for case in c.inputs for s in case.value}
     if save.story.opened == frozenset({OPENING}):   # there a store opens by its own record, held or not
         stores |= {s for s, when in catalogue.opens.stores.items() if then.holds(when)}
     if any(e.on in (On.SHARE, On.HOURS) for e in costs):
@@ -334,7 +335,7 @@ def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     out += [f"question {q.question}" for q in got.questions if q.question not in ok.questions]
     out += [f"asker of {q.question}: {p}" for q in got.questions for p in q.asks if p not in ok.people]
     out += [f"store {s.store}" for s in got.stores if s.store not in ok.stores]
-    out += [f"store of {q.question}: {s}" for q in got.questions for a in q.answers for s, _, _ in a.cost if s not in catalogue.stores]
+    out += [f"store of {q.question}: {s}" for q in got.questions for a in q.answers for s, _, _ in (*a.cost, *(a.starts.cost if a.starts else ())) if s not in catalogue.stores]
     for where, value in _strings(replace(got, people=tuple(replace(p, doing=None) for p in got.people))):   # `doing` is held above, to its own person
         if where.rsplit(".", 1)[-1] in TEXTS and (said := " ".join(value.split())) not in texts and not filled.fullmatch(said):
             out.append(f"text at {where}")

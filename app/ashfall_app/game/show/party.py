@@ -7,9 +7,9 @@ from dataclasses import replace
 from ...design.cards import ByParty, Card
 from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, PersonId
-from ...economy.cardlife import parties
+from ...economy.cardlife import one_round, parties
 from ...economy.cardlife.odds import odds_now
-from ...economy.cards import asks, set_now, state_of
+from ...economy.cards import set_now, state_of
 from ...economy.placing.party_waits import waits_home
 from ...economy.skills.tops import paced
 from ...economy.state import Trip
@@ -59,7 +59,8 @@ def _asked(d: Desk, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Re
     if isinstance(got, Refusal):
         return got
     now, takes = got.now, got.takes
-    on_top = {s: more for s, n in takes.items() if (more := n - asks(got.town, card, None).get(s, 0)) > 0}
+    row = one_round.takes(d.at.town, card)   # what the tile has already, for whoever would go by now
+    on_top = {s: more for s, n in takes.items() if (more := n - row.get(s, 0)) > 0}
     home = waits_home(d.at.town, card)   # the player can be named for when they are back (1130)
     cant = {c.person: Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in now.cant if not (home and c.person == PLAYER and c.why is parties.Why.BUSY)}
     unknown = {c.person for c in now.missing if c.person not in d.met}

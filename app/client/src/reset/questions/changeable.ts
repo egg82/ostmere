@@ -161,7 +161,7 @@ function changes(ctx: ScreenContext, c: Changing): HTMLElement[] {
   return c.answers.filter((x) => x.stands || caseOf(x) !== "hidden").map((a) => {
     const row = line(a.button, a.stands);
     if (a.stands) return row;
-    const cost = costLine(a);
+    const cost = costLine(ctx, a);
     if (cost) row.append(" ", el("span", "", cost));
     row.append(...whyNot(ctx, a));
     return row;

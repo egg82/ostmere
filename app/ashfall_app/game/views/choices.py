@@ -24,6 +24,14 @@ class Asked:
 
 
 @dataclass(frozen=True)
+class StartsView:
+    cost: tuple[tuple[StoreId, int, int], ...]
+    """What one stage takes, each with what the player has."""
+    stages_left: int | None
+    """None: it has no last one."""
+
+
+@dataclass(frozen=True)
 class AnswerView:
     answer: AnswerId
     lines: tuple[str, ...]
@@ -40,6 +48,8 @@ class AnswerView:
     """It picks a job, which goes to the top of Next (SC81)."""
     hours_next: bool = False
     """It leaves hours that the player owes, which go to the top of Next (SC81)."""
+    starts: StartsView | None = None
+    """The job that starts by itself with it, where that takes something from the stores (SC17)."""
 
 
 @dataclass(frozen=True)

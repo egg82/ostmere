@@ -10,11 +10,11 @@ from ...economy.state import Claim
 from ...engine.core.ids import LineKey, StoreId
 from ...story import questions
 from ...story.questions import Choice, Shown
-from ..actions import Refusal
-from ..answers import refused
+from ..actions import Refusal, Why
+from ..answers import refused, starts
 from ..told import Beside, LinkTo
 from ..views.book import Decided
-from ..views.choices import AnswerView, QuestionView
+from ..views.choices import AnswerView, QuestionView, StartsView
 from .desk import Desk
 
 
@@ -71,7 +71,7 @@ def _question(d: Desk, shown: Shown, there: Container[tuple[LinkTo, str]]) -> Qu
     own = questions_lines(d, f"card:{q.id}", _taken(d, q))
     first = on.first.dawn if on else d.save.story.answered[q.id].at.dawn if q.id in d.save.story.answered else 0
     return QuestionView(
-        question=q.id, lines=own, answers=tuple(_answer(d, c) for c in shown.choices), told=d.line(q.told) if q.told else None, change=on is None,
+        question=q.id, lines=own, answers=tuple(_answer(d, q, c) for c in shown.choices), told=d.line(q.told) if q.told else None, change=on is None,
         asks=tuple(p for p in q.who if p in d.met), place=q.place, beside=_stands(q, there), asked_days=d.save.calendar.days - first,
         new=q.id not in d.real.page.looked.questions, again=on is not None and on.again, holds=d.line(q.holds) if q.holds else None,
         soon=q.left is not None and q.left.soon, links=(),
@@ -90,12 +90,15 @@ def questions_lines(d: Desk, where: str, taken: set[tuple[Slot | str, Fraction]]
     return tuple(d.text(line) for line in questions.versions(d.catalogue, where, d.facts) if (where, line.seq) not in taken and line.text)
 
 
-def _answer(d: Desk, choice: Choice) -> AnswerView:
+def _answer(d: Desk, q: Question, choice: Choice) -> AnswerView:
     """One that is greyed says why, and not what it would be."""
     lines = tuple(_worded(d, key) for key in choice.answer.card)
     due = d.known.due(choice.cost, d.facts)
     cost: tuple[tuple[StoreId, int, int], ...] = tuple((store, n, d.known.store(store, d.facts).stock) for store, n in due.items())
-    return AnswerView(choice.answer.id, lines, refused(choice, d.known, d.facts), cost, _hours(d, choice.cost), () if choice.grey is not None and not choice.stands else tuple((None, x) for x in lines[1:]), choice.stands, bool(choice.answer.queues), choice.answer.claimed_by is None and any(c.who == PLAYER for c in _owed(d, choice.cost)))
+    refusal = refused(choice, d.known, d.facts)
+    begins = None if choice.stands or refusal and refusal.why is not Why.SHORT else starts(d.save, d.catalogue, q, choice, d.at.town, d.seam)
+    return AnswerView(choice.answer.id, lines, refusal, cost, _hours(d, choice.cost), () if choice.grey is not None and not choice.stands else tuple((None, x) for x in lines[1:]), choice.stands, bool(choice.answer.queues), choice.answer.claimed_by is None and any(c.who == PLAYER for c in _owed(d, choice.cost)),
+                      begins and StartsView(tuple((store, n, d.known.store(store, d.facts).stock) for store, n in begins.takes.items()), begins.stages_left))
 
 
 def _worded(d: Desk, key: LineKey) -> str:

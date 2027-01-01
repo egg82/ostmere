@@ -26,14 +26,9 @@
 {"stretch": "iii-8", "from": "r_teller_kate_cost", "source": "abs(rate:iii-8/r_teller_kate_cost)"}
 {"stretch": "iii-8", "from": "r_teller_runs", "source": "abs(rate:iii-8/r_teller_runs)"}
 {"stretch": "iii-8", "from": "salt_cask's pays", "source": "pays:salt_cask.meals"}
-{"stretch": "iii-8", "from": "section's bundles with lay_way=fascines", "source": "input:section.bundles@lay_way=fascines"}
-{"stretch": "iii-8", "from": "section's cord with lay_way=fascines", "source": "input:section.cord@lay_way=fascines"}
-{"stretch": "iii-8", "from": "section's iron with lay_way=piles", "source": "input:section.iron@lay_way=piles@forge_is=whole"}
-{"stretch": "iii-8", "from": "section's stones with lay_way=stone", "source": [{"when": "posts_way=follow & laid_here>=2", "source": "900"}, {"when": "always", "source": "1125"}], "as": "words"}
 {"stretch": "iii-8", "from": "section's stones with posts_way=follow", "source": "input:section.stones@lay_way=stone@posts_way=follow@laid_here=2"}
 {"stretch": "iii-8", "from": "section's stones with posts_way=straight", "source": "input:section.stones@lay_way=stone@posts_way=straight"}
 {"stretch": "iii-8", "from": "section's timber with lay_way=fascines", "source": "input:section.timber@lay_way=fascines"}
-{"stretch": "iii-8", "from": "section's timber with lay_way=piles", "source": "input:section.timber@lay_way=piles@forge_is=whole"}
 {"stretch": "iii-8", "from": "the days his run west takes, there and back", "source": "game:days_run_west"}
 {"stretch": "iii-8", "from": "the days since Baldwin came, less four, as a word with a capital", "source": "game:days_baldwin_came - 4", "as": "capital"}
 {"stretch": "iii-8", "from": "the days since Baldwin came, less three, as a word with a capital", "source": "game:days_baldwin_came - 3", "as": "capital"}

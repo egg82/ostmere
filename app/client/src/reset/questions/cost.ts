@@ -3,7 +3,7 @@ import { el } from "../../ui/dom";
 import { taken } from "../head/moves";
 import type { ScreenContext, View } from "../shell/screen";
 import { shortBy } from "../work/facts";
-import { type Answer, type Cost, NOTHING, workOf } from "./says";
+import { type Answer, type Cost, NOTHING, timesOf, workOf } from "./says";
 
 /** How many rows stand before the rest is a tap away, as many as a card's row has. */
 const MOST = 4;
@@ -19,15 +19,32 @@ export function sharedBy(answers: readonly Answer[], stays: (a: Answer) => boole
   return { ...work, cost: first.cost.filter((p) => others.every((a) => asks(a, p))) };
 }
 
+/** The job that starts with every one of them, where it is the same job's stage for each. */
+export function startedByAll(answers: readonly Answer[], stays: (a: Answer) => boolean): Answer["starts"] {
+  const [first = null, ...others] = answers.map((a) => (stays(a) ? null : a.starts));
+  const same = (s: Answer["starts"]): boolean => !!s && !!first && s.stages_left === first.stages_left && s.cost.length === first.cost.length
+    && s.cost.every((p) => asks({ ...NOTHING, cost: first.cost }, p));
+  return others.length > 0 && others.every(same) ? first : null;
+}
+
+/** What one stage of that job takes, and how many are to do. Being short of it stops nothing, so nothing is marked. */
+export function startsNode(ctx: ScreenContext, view: View, s: Answer["starts"], key: string, open: Set<string>): HTMLElement | null {
+  const node = s && costNode(ctx, view, { ...NOTHING, cost: s.cost }, `starts ${key}`, open, false);
+  const times = s && timesOf(ctx, s, "").trim();
+  if (node && times) node.append(el("span", "stages", times));
+  return node;
+}
+
 export function without(a: Answer, shared: Cost): Cost {
   const work = shared.work_name === null ? a : NOTHING;
   return { work_name: work.work_name, work_one: work.work_one, cost_work: work.cost_work, cost: a.cost.filter((p) => !asks(shared, p)) };
 }
 
-/** A row for each store and one for the work, those that are short first where there are too many. `open` keeps which lists were opened. */
-export function costNode(ctx: ScreenContext, view: View, c: Cost, key: string, open: Set<string>): HTMLElement | null {
+/** A row for each store and one for the work, those that are short first where there are too many. `open` keeps which lists were opened,
+ * `marked` shows which are short. */
+export function costNode(ctx: ScreenContext, view: View, c: Cost, key: string, open: Set<string>, marked = true): HTMLElement | null {
   const rows = c.cost.map((p) => {
-    const row = el("span", shortBy(p) > 0 ? "price short" : "price", `${p.name} `);
+    const row = el("span", marked && shortBy(p) > 0 ? "price short" : "price", `${p.name} `);
     row.append(taken(ctx, view, p));
     return row;
   });
