@@ -3,13 +3,17 @@ from __future__ import annotations
 
 import math
 import random
+import tomllib
 from collections.abc import Callable, Sequence
+from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from draw import kit, smoke
 from pieces.forms.drawn import loop, painted
+from pieces.figures import sitting
 from pieces.ops import CLEAR, mul, remap
+from pieces.people.body import FEET, Figure
 from pieces.palette import RAMPS, Rgb
 from pieces.recipe import States
 
@@ -59,9 +63,52 @@ def knee_fog(thick: int, sun: bool) -> Image.Image:
     return painted(w, h, dot)
 
 
+SPRING = (103, 98)
+"""Where the top left of the hot pool's canvas is in the spring's picture: its foot is the bottom of its spot's box."""
+
+
+def _canvas(x: int, y: int) -> tuple[int, int]:
+    return (x - SPRING[0]) // 2, (y - SPRING[1]) // 2
+
+
+def _water(size: tuple[int, int]) -> Image.Image:
+    """The spring's water as its ground recipe has it, in from the edge by more than the edge is ragged."""
+    ground = tomllib.loads((Path(__file__).parents[3] / "grounds/recipes/galleries.toml").read_text())["spring"]
+    area = next(s["area"] for s in ground["shapes"] if s["of"] == "warm_water")
+    out = Image.new("L", size)
+    ImageDraw.Draw(out).polygon([_canvas(x, y) for x, y in area], fill=255)
+    return out.filter(ImageFilter.MinFilter(5))
+
+
+def _sitter(sheet: str, n: int) -> Image.Image:
+    """One of the packs' people sat down facing left, thin in colour and with bare feet."""
+    img = kit.load(f"timefantasy_characters/timefantasy_characters/sheets/{sheet}.png")
+    w, h = img.width // 4, img.height // 2
+    who = sitting(Figure(img.crop((n % 4 * w, n // 4 * h, n % 4 * w + w, n // 4 * h + h))), "left")
+    for x in range(FEET[0] - 10, FEET[0] - 4):
+        for y in range(FEET[1] - 4, FEET[1] - 1):
+            p = who.getpixel((x, y))
+            assert isinstance(p, tuple)
+            if p[3] == 255 and max(p[:3]) > 70:
+                who.putpixel((x, y), (*RAMPS["tan"][3], 255))
+    return mul(who, 0.78, 0.74, 0.72)
+
+
 def hot_pool() -> States:
-    """The ground has the pool: only what goes up off it."""
-    return loop("pool", rising((48, 50), ((16, 46), (32, 43)), 30, (10, 22), 0.5, PALE, 12))
+    """The ground has the pool and the crack: low steam on the water, and two people sat by the crack."""
+    size = (162, 56)
+    steaming = rising(size, [_canvas(x, y) for x, y in ((232, 172), (250, 158), (262, 184), (280, 164), (296, 180), (316, 170), (346, 196), (392, 212))], 10, (7, 15), 0.26, GREY, 12)
+    water, people = _water(size), Image.new("RGBA", size, CLEAR)
+    for sheet, n, x, y in (("npc1", 0, 122, 134), ("npc2", 2, 140, 160)):
+        at, layer = _canvas(x, y), Image.new("RGBA", size, CLEAR)
+        layer.paste(_sitter(sheet, n), (at[0] - FEET[0], at[1] - FEET[1]))
+        people.alpha_composite(layer)
+
+    def frame(t: float) -> Image.Image:
+        steam_up = steaming(t)
+        steam_up.putalpha(ImageChops.multiply(steam_up.getchannel("A"), water))
+        return Image.alpha_composite(people, steam_up)
+    return loop("pool", frame)
 
 
 def flat_layer(t: float) -> Image.Image:
