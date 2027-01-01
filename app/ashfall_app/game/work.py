@@ -209,6 +209,7 @@ class QueueView:
     """The place in `rows` of the entry that the hands are on."""
     can: bool = False
     """An entry can start now."""
+    next: int | None = None  # the row of an answer's with a step before the rules' next round, while something else has the hands
 
 
 class ScreenKind(Enum):

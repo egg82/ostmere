@@ -5,6 +5,7 @@ from dataclasses import replace
 
 from ...design.cards import Card
 from ...design.ids import PLAYER, CrewId, PersonId
+from ...economy.answered import rules_turn
 from ...economy.bill.prices import on_list
 from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_at
 from ...economy.cardlife import one_round
@@ -24,7 +25,7 @@ from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened
 from ...economy.needs.rules_over import job_over, over_by
 from ...economy.placing.stays import stays
-from ...economy.settling.finishing import next_ruled, ruled_card
+from ...economy.settling.finishing import first_picked, next_ruled, ruled_card
 from ...economy.settling.free import kept_from
 from ...economy.shares import NONE, WHOLE
 from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
@@ -193,7 +194,10 @@ def queue(d: Desk) -> QueueView:
     kept = [n for n, entry in enumerate(entries) if _has(d, entry)]
     on, taken = _on(d), all_day(d.at.town)
     rows = tuple(QueueRow(e, all_day=True) if n == on and isinstance(e, QueuedTap) and e.card in taken else _row(d, e) for n, e in ((n, entries[n]) for n in kept))
-    return QueueView(rows, kept.index(on) if on in kept else None, controlling(d.at.town) is not None)
+    economy = d.at.town.economy
+    first = None if going(economy) or rules_turn(economy) else first_picked(d.at.town)
+    ahead = next((n for n in kept if entries[n] is first and n != on), None)
+    return QueueView(rows, kept.index(on) if on in kept else None, controlling(d.at.town) is not None, None if ahead is None else kept.index(ahead))
 
 
 def _row(d: Desk, entry: Queued) -> QueueRow:
