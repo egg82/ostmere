@@ -20,7 +20,7 @@ performance.now = () => real() + skipped;
 
 const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}` });
 const end = (card: string | null, at: number, id: string): Ended =>
-  ({ card, name: card, at, result: null, replaced: false, unheard: true, lines: [line(id)], hurts: [], left_undone: false });
+  ({ card, name: card, at, result: null, replaced: false, unheard: true, lines: [line(id)], hurts: [], gained: [], left_undone: false });
 const talk = (id: string, reply: boolean): View["talk"][number] => ({ ...line(id), unheard: true, reply });
 const scene = { ...made, scene_id: "s", lines: [line("s1"), line("s2")], picture: base.picture, moved: [] };
 const job = end("c", 5, "job"), raid = end(null, 7, "raid");

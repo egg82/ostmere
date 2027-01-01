@@ -5,7 +5,7 @@
 {"id": "frost.3.v2", "in": "frost", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "frost.4", "in": "frost", "seq": 4, "who": "richard", "when": "richard_is=town", "text": "Will a ladder stand on this?", "from": "new"}
 {"id": "frost.4.v2", "in": "frost", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "frost.5", "in": "frost", "seq": 5, "who": "lucy", "when": "always", "text": "Get the brooms out while it's dry. We can have the ash off this whole yard before dinner.", "from": "new"}
+{"id": "frost.5", "in": "frost", "seq": 5, "who": "lucy", "when": "always", "text": "Get the brooms out while it's dry. We can have the ash off this whole yard by the time the pot's hot.", "from": "new"}
 {"id": "pot_bare.1", "in": "pot_bare", "seq": 1, "who": "telling", "when": "always", "text": "The bowls have been put out for supper in a row, and every one of them is upside down. You pick yours up to turn it over.", "from": "new"}
 {"id": "pot_bare.2", "in": "pot_bare", "seq": 2, "who": "mary", "when": "always", "text": "Would you leave those bowls as they are? They stay upside down until there's enough in the pot for everyone.", "from": "path"}
 {"id": "pot_bare.3", "in": "pot_bare", "seq": 3, "who": "constance", "when": "constance_is=town & count_way=wall", "text": "There's food for {a} tonight, and there are {b} of us. I'd chalked up here that it would run short today.", "from": "path", "fills": {"a": {"from": "portions in the pot, in words", "example": "thirty-one"}, "b": {"from": "how many live in the town, in words", "example": "forty-four", "zero": "none"}}}

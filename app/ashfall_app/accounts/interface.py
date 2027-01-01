@@ -219,8 +219,9 @@ class Accounts(Protocol):
         """The account's sessions, one per browser, most recently used first; `session_id` is the asking one."""
         ...
 
-    def remove_device(self, account_id: int, session_id: int) -> bool:
-        """Ends one of the account's sessions, which signs that browser out; False when it is not this account's."""
+    def remove_device(self, account_id: int, session_id: int, asking_id: int) -> bool:
+        """Ends one of the account's sessions, which signs that browser out; False when it is not this account's.
+        Ending one other than `asking_id`, the asking session, also ends the account's live transfer code."""
         ...
 
     def keep_reminder(self, account_id: int, sub: Subscription, choice: Pick | None) -> Choice | None:
@@ -277,7 +278,7 @@ class NullAccounts:
     def devices(self, account_id: int, session_id: int) -> list[Device]:
         return []
 
-    def remove_device(self, account_id: int, session_id: int) -> bool:
+    def remove_device(self, account_id: int, session_id: int, asking_id: int) -> bool:
         return False
 
     def keep_reminder(self, account_id: int, sub: Subscription, choice: Pick | None) -> Choice | None:

@@ -118,7 +118,7 @@ def add_device_routes(router: APIRouter, public_url: str) -> None:
         """Signs one device out from any of them: its session ends and its next request has no account. Removing the
         browser asking signs it out too (its cookie is ended). Answers the devices left."""
         here = session.seen(request)
-        if not services.of(request).accounts.remove_device(here.account_id, device_id):
+        if not services.of(request).accounts.remove_device(here.account_id, device_id, here.session_id):
             raise not_found("no such device of yours")
         if device_id == here.session_id:
             cookies.clear(request, cookies.SESSION)

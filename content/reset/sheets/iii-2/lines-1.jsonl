@@ -50,8 +50,8 @@
 {"id": "fire_1.3", "in": "fire_1", "seq": 3, "who": "john", "when": "always", "text": "It could be anything. The fog makes everything look bigger.", "from": "new"}
 {"id": "fire_1.4", "in": "fire_1", "seq": 4, "who": "anne", "when": "always", "text": "It's not moving, whatever it is.", "from": "new"}
 {"id": "fire_1.5", "in": "fire_1", "seq": 5, "who": "john", "when": "elizabeth_is=town", "text": "Did Elizabeth go out today?", "from": "new", "silent": true}
-{"id": "fire_1.6", "in": "fire_1", "seq": 6, "who": "anne", "when": "elizabeth_is=town", "text": "Yes, and she was back before dark. Do you want me to fetch her?", "from": "new", "silent": true}
-{"id": "fire_1.7", "in": "fire_1", "seq": 7, "who": "john", "when": "elizabeth_is=town", "text": "No. It's late.", "from": "new", "silent": true}
+{"id": "fire_1.6", "in": "fire_1", "seq": 6, "who": "anne", "when": "elizabeth_is=town", "text": "Yes, and she's been back a good while. Do you want me to fetch her?", "from": "new", "silent": true}
+{"id": "fire_1.7", "in": "fire_1", "seq": 7, "who": "john", "when": "elizabeth_is=town", "text": "No. Let her be.", "from": "new", "silent": true}
 {"id": "fire_1.8", "in": "fire_1", "seq": 8, "who": "telling", "when": "always", "text": "When you look up the road again, you can't find the red any more.", "from": "new"}
 {"id": "strip_1.1", "in": "strip_1", "seq": 1, "who": "telling", "when": "strip_form=left", "text": "It's early. John is awake, and there's a strip of smoked meat under his left hand.", "from": "new"}
 {"id": "strip_1.1.2", "in": "strip_1", "seq": 1, "who": "telling", "when": "strip_form=leave", "text": "It's early. John is awake. There's a strip of smoked meat on the stool by his bed, with one bite gone from it.", "from": "new"}
@@ -78,8 +78,8 @@
 {"id": "fire_2.1.3", "in": "fire_2", "seq": 1, "who": "telling", "when": "always", "text": "The fire's back, and it's a lot nearer. John has had the door by his bed propped open so that he can see it. It has flames now.", "from": "new"}
 {"id": "fire_2.2", "in": "fire_2", "seq": 2, "who": "telling", "when": "always", "text": "Somebody's shadow goes across in front of it. A while later there's another one.", "from": "new"}
 {"id": "fire_2.3", "in": "fire_2", "seq": 3, "who": "john", "when": "always", "text": "That's two. Wait. There's one more, and that one's slower.", "from": "new"}
-{"id": "fire_2.4", "in": "fire_2", "seq": 4, "who": "telling", "when": "always", "text": "The gate lamp is right at the top of its post tonight. Anne is wiping the oil off her hands.", "from": "new"}
-{"id": "fire_2.5", "in": "fire_2", "seq": 5, "who": "anne", "when": "always", "text": "They'll be able to see that from where they are. Has anybody found the big pot? Mary's been looking for it since supper.", "from": "new"}
+{"id": "fire_2.4", "in": "fire_2", "seq": 4, "who": "telling", "when": "always", "text": "The gate lamp is right at the top of its post. Anne is wiping the oil off her hands.", "from": "new"}
+{"id": "fire_2.5", "in": "fire_2", "seq": 5, "who": "anne", "when": "always", "text": "They'll be able to see that from where they are. Has anybody found the big pot? Mary's been looking for it everywhere.", "from": "new"}
 {"id": "fire_2.6", "in": "fire_2", "seq": 6, "who": "telling", "when": "always", "text": "Lucy comes in out of the fog by herself.", "from": "new"}
 {"id": "fire_2.7", "in": "fire_2", "seq": 7, "who": "lucy", "when": "always", "text": "It's up the road, on the flat stone. I've left them some stew in it.", "from": "new"}
 {"id": "fire_2.8", "in": "fire_2", "seq": 8, "who": "anne", "when": "always", "text": "Did you talk to them?", "from": "new"}
@@ -96,7 +96,7 @@
 {"id": "strip_broth.3", "in": "strip_broth", "seq": 3, "who": "elizabeth", "when": "always", "text": "Here. It's broth. I can't hide broth in your coat, so you'll have to take it off me in front of everybody.", "from": "path"}
 {"id": "strip_broth.4", "in": "strip_broth", "seq": 4, "who": "telling", "when": "always", "text": "Nobody laughs. John sits up and takes the bowl.", "from": "new"}
 {"id": "strip_broth.5", "in": "strip_broth", "seq": 5, "who": "telling", "when": "always", "text": "He eats half of it and hands it back. Elizabeth sits down on the end of the bed, and finishes it.", "from": "new"}
-{"id": "pot.1", "in": "pot", "seq": 1, "who": "telling", "when": "always", "text": "It's only just light. Lucy's pot is standing on the gatepost, with its lid on.", "from": "new"}
+{"id": "pot.1", "in": "pot", "seq": 1, "who": "telling", "when": "always", "text": "Lucy's pot is standing on the gatepost, with its lid on.", "from": "new"}
 {"id": "pot.2", "in": "pot", "seq": 2, "who": "lucy", "when": "always", "text": "They've scrubbed it.", "from": "new"}
 {"id": "pot.3", "in": "pot", "seq": 3, "who": "ivo", "when": "always", "text": "It's gone silver!", "from": "new"}
 {"id": "pot.4", "in": "pot", "seq": 4, "who": "lucy", "when": "always", "text": "There was nothing wrong with it before.", "from": "new"}
@@ -110,7 +110,7 @@
 {"id": "pot.10.3", "in": "pot", "seq": 10, "who": "anne", "when": "o_meet=send", "text": "You were going to send somebody, and then you changed your mind. They've been as far as this post by themselves.", "from": "new"}
 {"id": "pot.10.4", "in": "pot", "seq": 10, "who": "anne", "when": "o_meet=left", "text": "I'd have gone out to them if anybody had asked me to. They've been as far as this post by themselves.", "from": "new"}
 {"id": "pot.10.5", "in": "pot", "seq": 10, "who": "anne", "when": "o_meet=come", "text": "You said they could come by themselves. They've been as far as this post, and they've gone back to their fire.", "from": "new", "silent": true}
-{"id": "pot.11", "in": "pot", "seq": 11, "who": "telling", "when": "always", "text": "Lucy takes the pot in, and makes breakfast in it. It sticks.", "from": "new"}
+{"id": "pot.11", "in": "pot", "seq": 11, "who": "telling", "when": "always", "text": "Lucy takes the pot in, and cooks in it. It sticks.", "from": "new"}
 {"id": "ask_o_house", "in": "card:o_house", "seq": 0, "who": "lucy", "when": "hall_down", "text": "There are people sleeping with their feet out in the wet. Do we build a second house, or does everybody move up?", "from": "new"}
 {"id": "ask_o_house.2", "in": "card:o_house", "seq": 0, "who": "lucy", "when": "always", "text": "There's no floor left in here. Do we build a second house, or does everybody move up?", "from": "new"}
 {"id": "card_house_told", "in": "card:o_house", "seq": 1, "who": "telling", "when": "always", "text": "You can change this on any day until work on the house starts.", "from": "new"}

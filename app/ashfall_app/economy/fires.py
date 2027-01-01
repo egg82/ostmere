@@ -19,6 +19,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .changes import admitted, held, shift, unlaid
 from .food import STRIPS, is_food, stewed
 from .limits.kinds import off_loads, starts
+from .loads import brought
 from .nights.bound import hauled, lifted as stones_up, lit
 from .nights.post import given_back, in_post_meals, noted_taken, sent_fuel
 from .plan import town_stores
@@ -61,8 +62,10 @@ def fired(town: Town) -> Economy:
     town = replace(town, economy=start_crews(town))
     for ident, state in tuple(town.economy.cards.items()):
         if state.owed:
+            was = town.economy
             town = _with(town, town.plan.catalogue.cards[ident], state)
             if between_loads(town, town.plan.catalogue.cards[ident], state.stage):  # the rest waits for the card's end
+                town = replace(town, economy=brought.gained(was, town.economy, town.plan.catalogue.cards[ident]))
                 town = replace(town, economy=replace(town.economy, cards={**town.economy.cards, ident: replace(town.economy.cards[ident], owed=False)}))
                 continue
             went = replace(town, facts=as_it_went(town, ident, state.last_trip, state.settings))
@@ -71,7 +74,7 @@ def fired(town: Town) -> Economy:
             town = replace(town, economy=lit(replace(went, economy=town.economy), state.settings))
             economy = hurt_on(town, ident) if state.harmed else town.economy
             cards = {**economy.cards, ident: replace(economy.cards[ident], owed=False, harmed=False)}
-            town = replace(town, economy=replace(economy, cards=cards))
+            town = replace(town, economy=brought.gained(was, replace(economy, cards=cards), town.plan.catalogue.cards[ident]))
     town = replace(town, economy=hauled(town))
     town = replace(town, economy=lit(town))
     town = replace(town, economy=combed(town))

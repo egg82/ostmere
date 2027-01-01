@@ -19,12 +19,12 @@ const opened = (names: string[], change: (view: Wire["View"]) => Wire["View"]): 
 const moved = async (...amounts: Wire["Amount"][]): Promise<string[]> => {
   const p = await opened(["scene_45_lines"], (v) => ({ ...v, scene: { ...v.scene!, moved: amounts } }));
   while (p.lines().length < 45) { if (p.lines().length === 6) p.root.querySelector(".tap-mark")!.click(); else p.root.querySelector(".saying")!.click(); }
-  return texts(p, ".moved > li");
+  return texts(p, ".moved > li > .heard-only");
 };
 
 // the search's line: 1, 3, what is held rounded down, what is taken rounded up, and a thing with no word for one
 assert.deepEqual(await moved(thing(Q), thing(3 * Q), thing(1.5 * Q), thing(-0.5 * Q), thing(-2 * Q), { ...thing(Q), one: null }), [
-  "Into the stores: 1 peg", "Into the stores: 3 pegs", "Into the stores: 1 peg", "Out of the stores: 1 peg", "Out of the stores: 2 pegs", "Into the stores: 1 pegs",
+  "Into the stores: 1 peg, 3 pegs, 1 peg, 1 pegs", "Out of the stores: 1 peg, 2 pegs",
 ]);
 
 // a card's price, a stage's, a guard's cost
@@ -40,7 +40,7 @@ const work = (cost_work: number): string[] => takes({ ...answer, cost: [], cost_
 assert.deepEqual([3600, 3599, 3601, 10800].flatMap(work), ["1 hour of work", "1 hour of work", "2 hours of work", "3 hours of work"]);
 const words = payload<Wire["Shown"]>("scene_taps").view;
 const ctx = { word: (w: Parameters<typeof wordIn>[1], fills?: Record<string, string>) => wordIn(words, w, fills), asking: { gone: false, given: answer } } as ScreenContext;
-assert.deepEqual(Array.from(givenNode(ctx)[0]!.querySelectorAll("p"), (n) => n.textContent), ["Out of the stores: 1 peg", "Out of the stores: 3 pegs"]);
+assert.deepEqual(Array.from(givenNode(ctx)[0]!.querySelectorAll(".heard-only"), (n) => n.textContent), ["Out of the stores: 1 peg, 3 pegs"]);
 
 // a full store's waste, by the rate as it is shown
 assert.equal(wastedText(ctx, { card: "c01", store: "s01", name: "pegs", one: "peg", wasted: Q / 3600 }), wordIn(words, "wasted", { n: "1", item: "peg" }));

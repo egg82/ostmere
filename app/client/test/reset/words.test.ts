@@ -18,8 +18,8 @@ const text = new Map([...rows, ...coming].flatMap((r): [string, string][] => [[r
 assert.deepEqual(WORDS.filter((w) => !text.has(w)), []);
 const { view } = payload<Wire["Shown"]>("scene_taps");
 for (const w of WORDS) assert.equal(view.own_words.find((o) => o.word === w)?.text, text.get(w), w);
-assert.equal(wordIn(view, "gained", { n: "2", item: "ropes" }), "Into the stores: 2 ropes");
-assert.throws(() => wordIn(view, "gained", { n: "2" }), /item/);
+assert.equal(wordIn(view, "gained", { items: "2 ropes" }), "Into the stores: 2 ropes");
+assert.throws(() => wordIn(view, "gained", {}), /item/);
 assert.throws(() => wordIn({ ...view, own_words: [] }, "next"), /next/);
 
 const css = readFileSync("src/reset/css/shell.css", "utf8");

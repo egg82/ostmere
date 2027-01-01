@@ -174,6 +174,8 @@ class EndedView:
     """The page hasn't said it has shown its words."""
     left_undone: bool = False
     """The job has stages still to do, so it isn't finished (SC24)."""
+    brought: tuple[tuple[StoreId, int], ...] = ()
+    """What the trip put in each store."""
 
 
 @dataclass(frozen=True)

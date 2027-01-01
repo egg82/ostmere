@@ -72,7 +72,7 @@
   /* the strip has what the picture leaves (SC77), from the picture down as today's, the newest last */
   .left > .strip { display: flex; position: relative; flex: 1 1 0; min-height: min(8.6rem, 22vh); height: auto; margin: 0; padding: .55rem 1.75rem .65rem; overflow: hidden; box-sizing: border-box; }
   .strip > .lines { flex: 1; align-self: stretch; height: 100%; overflow: hidden auto; display: flex; flex-direction: column; justify-content: flex-start; }   /* auto: at twice the text size the newest alone can be taller */
-    .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
+    .strip > .lines > .said:not(:last-child) :is(.words, .moved) { color: var(--ink-dim); }
   .strip.probe > .said { display: flow-root; }   /* as tall as its face, as a line of the column is */
   /* a line beside its face: every row starts past the face, which stands in that indent */
   .strip .person { --in: calc(2.25rem / var(--ts, 1) + .5rem); padding-left: var(--in); }
