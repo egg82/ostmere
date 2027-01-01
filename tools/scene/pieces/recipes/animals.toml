@@ -7,34 +7,103 @@ lying_frost = "lying | dust frost 2 | speck frost 0.10 5"
 sitting_ash = "sitting | dust ash 3 | speck ash 0.08"
 _pad = ["rect 3 2 print | at 0 1", "rect 1 1 print | each 0,0 2,0"]
 prints = "_pad | each 0,5 6,0 15,6 21,1 30,5 36,0 45,6"
-path = ["oval 70 9 print | fade 0.45", "_pad | each 5,2 14,5 24,1 33,5 44,2 55,5 62,3"]
 pressed_ash = ["oval 48 14 print | fade 0.5", "oval 38 9 print | fade 0.4 | at 5 2"]
+_back = ["oval 30 5 ink | fade 0.5 | at -3 27", "oval 24 12 wolf0 | at 0 18", "oval 22 10 wolf1 | at 1 19", "sitting | sub 33 29 13 7 | at 17 23", "2 | ramp wolf | sub 18 26 24 26"]
+_a = "sitting | dust ash 3 | speck ash 0.08"
+_a_left = "_a | flip"
+_a_back = "_back | speck ash 0.16 4"
+_a_young = "sitting | size 35 28 | dust ash 3 | speck ash 0.08"
+_a_young_left = "_a_young | flip"
+ring_5_ash = ["_a_left | at 0 0", "_a | at 134 0", "_a_left | at 20 31", "_a | at 114 31", "_a_back | each 78,44"]
+ring_7_ash = ["_a_left | at 0 0", "_a | at 134 0", "_a_left | at 20 31", "_a | at 114 31", "_a_back | each 56,40 100,40 78,44"]
+ring_9_ash = ["_a_left | at 0 0", "_a | at 134 0", "_a_left | at -6 16", "_a | at 140 16", "_a_left | at 20 31", "_a | at 114 31", "_a_back | each 56,40 100,40 78,44"]
+ring_11_ash = ["_a_young_left | at 24 4", "_a_young | at 121 4", "_a_left | at 0 0", "_a | at 134 0", "_a_left | at -6 16", "_a | at 140 16", "_a_left | at 20 31", "_a | at 114 31", "_a_back | each 56,40 100,40 78,44"]
+_f = "sitting | dust frost 2 | speck frost 0.10 5"
+_f_left = "_f | flip"
+_f_back = "_back | speck frost 0.16 4"
+_f_young = "sitting | size 35 28 | dust frost 2 | speck frost 0.10 5"
+_f_young_left = "_f_young | flip"
+ring_5_frost = ["_f_left | at 0 0", "_f | at 134 0", "_f_left | at 20 31", "_f | at 114 31", "_f_back | each 78,44"]
+ring_7_frost = ["_f_left | at 0 0", "_f | at 134 0", "_f_left | at 20 31", "_f | at 114 31", "_f_back | each 56,40 100,40 78,44"]
+ring_9_frost = ["_f_left | at 0 0", "_f | at 134 0", "_f_left | at -6 16", "_f | at 140 16", "_f_left | at 20 31", "_f | at 114 31", "_f_back | each 56,40 100,40 78,44"]
+ring_11_frost = ["_f_young_left | at 24 4", "_f_young | at 121 4", "_f_left | at 0 0", "_f | at 134 0", "_f_left | at -6 16", "_f | at 140 16", "_f_left | at 20 31", "_f | at 114 31", "_f_back | each 56,40 100,40 78,44"]
+path = ["oval 22 11 print | each 0,0 1,6 2,13 5,19 9,25 14,31 20,36 27,41 34,46 43,50 52,54 62,57 72,59 82,61 93,62 104,62 115,62 126,61 136,59 146,57 156,54 165,50 174,46 181,41 188,36 194,31 199,25 203,19 206,13 207,6 208,0 | speck ash 0.03 | fade 0.55", "_pad | each 12,6 6,9 14,19 10,22 21,31 19,34 32,42 32,44 46,52 48,53 64,60 67,60 84,65 87,64 105,68 109,65 127,68 131,64 148,65 151,60 168,60 170,53 186,52 186,44 200,42 199,34 211,31 208,22 218,19 212,9 220,6"]
+pressed_5 = ["oval 26 9 print | each 10,30 144,30 30,61 124,61 77,69 | rim ash 3 | fade 0.6", "oval 18 5 print | each 14,32 148,32 34,63 128,63 81,71 | fade 0.5"]
+pressed_7 = ["oval 26 9 print | each 10,30 144,30 30,61 124,61 55,65 99,65 77,69 | rim ash 3 | fade 0.6", "oval 18 5 print | each 14,32 148,32 34,63 128,63 59,67 103,67 81,71 | fade 0.5"]
+pressed_9 = ["oval 26 9 print | each 10,30 144,30 4,46 150,46 30,61 124,61 55,65 99,65 77,69 | rim ash 3 | fade 0.6", "oval 18 5 print | each 14,32 148,32 8,48 154,48 34,63 128,63 59,67 103,67 81,71 | fade 0.5"]
+pressed_11 = ["oval 26 9 print | each 30,27 124,27 10,30 144,30 4,46 150,46 30,61 124,61 55,65 99,65 77,69 | rim ash 3 | fade 0.6", "oval 18 5 print | each 34,29 128,29 14,32 148,32 8,48 154,48 34,63 128,63 59,67 103,67 81,71 | fade 0.5"]
 
 [deer_and_elk]
 _elk = "1 | swap yellow+brown+red deer"
-elk_standing = "_elk"
 _coat = "2 | mul 0.74 0.76 0.84"
 _doe = "_coat | sub 0 0 50 46"
+_low_head = { rows = "..........oooo.. .........ommmmo. ........ommmmmm. .......ommmmmmm. ...oo.ommmmmmm.. ..oddoommmmmd... ...odommmmmd.... ....oommmmmd.... ...ommmmmmdo.... ..ommemmmdo..... ..ommmmmmdo..... .ommmmmmdo...... .ommmmddo....... .oommddo........ ..oeooo.........", o = "ink", m = "deer2", d = "deer1", e = "black" }
+_shelf = { rows = ".www.. wbbbw. obbbbo .oooo.", o = "bark", b = "bone2", w = "bone3" }
+_leg = ["rect 17 4 deer0", "rect 15 2 deer2 | at 1 1", "rect 4 2 ink | at 12 1"]
+_folded = ["rect 15 4 deer0", "rect 13 2 deer2 | at 1 1", "rect 3 2 ink | at 1 1"]
+_bed = ["oval 46 11 print | rim ash 3 | fade 0.6", "oval 34 7 print | fade 0.5 | at 5 2"]
+_churn = ["oval 132 34 print", "oval 104 20 mud | at 14 7"]
+elk_standing = "_elk"
 deer_standing = "_doe"
 deer_walk_1 = "_doe"
 deer_walk_2 = "_coat | sub 50 0 50 46"
 deer_walk_3 = "_coat | sub 100 0 50 46"
-deer_grazing = ["_doe | clear 0 0 19 28 | clear 19 0 5 26", "_doe | sub 14 24 8 10 | at 13 27", "_doe | sub 8 15 14 12 | at 4 32"]
-deer_lying = ["oval 30 4 ink | fade 0.5 | at 12 37", "_doe | sub 14 26 27 9 | at 12 30", "_doe | sub 18 35 22 9 | size 22 3 | at 15 37", "_doe | sub 8 15 14 16 | at 6 20"]
-elk_lying = ["oval 42 5 ink | fade 0.5 | at 13 58", "_elk | sub 16 34 38 16 | at 14 43", "_elk | sub 18 50 36 12 | size 34 4 | at 17 57", "_elk | sub 0 0 32 46 | at -2 8"]
+deer_grazing = ["_doe | clear 0 0 20 30 | clear 20 0 6 29", "_low_head | at 7 28"]
+deer_lying = ["oval 30 4 ink | fade 0.5 | at 12 37", "_doe | sub 14 26 27 9 | at 12 29", "rect 22 1 ink | at 15 38", "rect 20 1 deer1 | at 16 37", "rect 9 2 deer2 | at 11 37", "rect 9 1 ink | at 11 39", "rect 2 2 ink | at 9 37", "rect 8 2 deer2 | at 27 36", "rect 8 1 deer1 | at 27 35", "_doe | sub 8 15 14 16 | at 6 19"]
+elk_lying = ["oval 48 6 ink | fade 0.5 | at 8 58", "_elk | sub 16 34 38 16 | at 14 43", "rect 32 2 deer0 | at 19 59", "_folded | at 9 58", "oval 15 9 deer0 | at 37 52", "oval 13 7 deer2 | at 38 53", "_folded | at 31 58", "_elk | sub 0 0 32 46 | at -2 9"]
 elk_grazing = ["_elk | clear 0 0 32 33 | clear 0 30 16 12", "_elk | sub 0 20 24 20 | lean -3 | at -4 40", "_elk | sub 16 32 10 14 | at 12 34", "_elk | sub 5 2 27 22 | lean -8 | at -10 22"]
-locked = ["_elk | flip", "_elk | at 49 1"]
+locked = ["_churn | speck ash 0.05 | rim ash 3 | fade 0.6 | at -9 46", "_elk | flip", "_elk | at 49 1"]
 standing_12 = ["green | at -4 8", "deer_standing | each 14,2 40,2 66,2 92,2 118,2 144,2 27,16 53,16 79,16 105,16 131,16 157,16"]
 standing_6 = ["green | at -4 8", "deer_standing | each 20,10 48,18 76,10 104,18 132,10 160,18"]
 lying_12 = ["green | at -4 8", "deer_lying | each 14,2 40,2 66,2 92,2 118,2 144,2 27,16 53,16 79,16 105,16 131,16 157,16"]
 lying_6 = ["green | at -4 8", "deer_lying | each 20,10 48,18 76,10 104,18 132,10 160,18"]
+_h_deer_lying = ["rect 50 46 ink | fade 0", "deer_lying"]
+_h_deer_lying_r = "_h_deer_lying | flip"
+_h_deer_grazing = ["rect 50 46 ink | fade 0", "deer_grazing"]
+_h_deer_grazing_r = "_h_deer_grazing | flip"
+_h_deer_standing = ["rect 50 46 ink | fade 0", "deer_standing"]
+_h_deer_standing_r = "_h_deer_standing | flip"
+herd_12 = ["_h_deer_grazing | at 44 0", "_h_deer_standing_r | at 84 -3", "_h_deer_standing | at 12 6", "_h_deer_grazing | at 118 4", "_h_deer_grazing_r | at 62 12", "_h_deer_grazing | at 28 20", "_h_deer_standing | at 98 16", "_h_deer_grazing_r | at 136 18", "_h_deer_grazing_r | at 0 27", "_h_deer_standing_r | at 74 28", "_h_deer_grazing | at 46 33", "_h_deer_grazing | at 112 32"]
+herd_12_lying = ["_h_deer_lying | at 44 0", "_h_deer_lying_r | at 84 -3", "_h_deer_lying | at 12 6", "_h_deer_standing | at 118 4", "_h_deer_lying_r | at 62 12", "_h_deer_lying | at 28 20", "_h_deer_lying | at 98 16", "_h_deer_lying_r | at 136 18", "_h_deer_standing_r | at 0 27", "_h_deer_lying_r | at 74 28", "_h_deer_lying | at 46 33", "_h_deer_lying | at 112 32"]
+herd_6 = ["_h_deer_standing_r | at 84 -3", "_h_deer_standing | at 12 6", "_h_deer_grazing_r | at 62 12", "_h_deer_standing | at 98 16", "_h_deer_grazing | at 46 33", "_h_deer_grazing | at 112 32"]
+herd_6_lying = ["_h_deer_lying_r | at 84 -3", "_h_deer_lying | at 12 6", "_h_deer_lying_r | at 62 12", "_h_deer_standing | at 98 16", "_h_deer_lying | at 46 33", "_h_deer_lying | at 112 32"]
+elk_walked_lying = ["oval 58 6 ink | fade 0.5 | at 4 58", "_elk | sub 16 34 38 16 | at 14 43", "rect 32 2 deer0 | at 19 59", "_leg | at 21 57", "_leg | at 43 58", "_elk | sub 0 0 32 40 | at -5 21", "_shelf | each 24,41 30,42 36,42 42,43 47,46"]
+elk_walked = ["elk_walk_3", "_shelf | each 24,31 30,33 36,33 42,34 47,37"]
+bulls_lying = ["elk_lying | at 32 -8", "elk_lying | flip | at 0 2", "elk_lying | at 54 6"]
+bulls_pressed = ["_bed | at 40 0", "_bed | at 4 10", "_bed | at 62 14"]
 
 [grey_cats]
 _cat = "1 | sub 8 17 12 18"
 cat = "_cat"
-big = "_cat | size 18 27"
+_body = "2 | ramp wolf"
+_tail = { rows = "..oooooooo.... .oammmmmmaoo.. oammmaaaammmoo oaaaooooaaaaao .ooo....ooooo.", o = "wolf0", a = "wolf1", m = "wolf2" }
+_big = ["oval 22 4 ink | fade 0.5 | at -2 24", "oval 18 11 wolf0 | at 0 15", "oval 16 9 wolf1 | at 1 16", "_body | sub 11 9 17 16 | at 1 0", "_body | sub 14 24 11 9 | at 4 15", "rect 6 7 wolf1 | at 6 14", "rect 4 6 wolf2 | at 7 14", "_tail | at 3 22"]
+big = ["_big | size 17 21 | mul 0.72 0.75 0.86", "rect 1 1 brass4 | each 6,6 10,6"]
 thin = "_cat | size 9 18"
-pelt = ["pegged_pelts._hide | size 11 16 | ramp wolf", "line 5 16 7 22 stonedark", "line 6 16 8 22 print"]
+_skin = { o = "wolf0", a = "wolf1", m = "wolf2", w = "wolf3", rows = """
+...ooooooooo...
+..ommwwwwwmmo..
+..omwwwwwwwmo..
+ooommwawawmmooo
+omwwmwwwwwmwwmo
+ommwwmwawmwwmmo
+.oooamwwwmaooo.
+...oamwawmao...
+...oamwwwmao...
+...oammwmmao...
+...oamwawmao...
+...oamwwwmao...
+..ooammwmmaoo..
+.oamwwawawwmao.
+ommwwmmwmmwwmmo
+omwmooammaoomwo
+.ooo..oamo..oo.
+......oamo.....
+......oamo.....
+......oamo.....
+......oaao.....
+.......ooo.....""" }
+pelt = ["rect 3 27 wooddark | each 0,0 27,0", "rect 1 27 wood | each 1,0 28,0", "rect 32 3 wooddark | at -1 1", "rect 32 1 woodlight | at -1 1", "_skin | at 8 0"]
 
 [stone_keepers]
 _grey = "1 | ramp stone"
@@ -71,7 +140,15 @@ stand = ["_bone | sub 65 0 65 66", "_brass | mul 0.88 0.85 0.85 | sub 83 30 26 2
 walk_2 = ["_bone | sub 130 0 65 66", "_brass | mul 0.88 0.85 0.85 | sub 148 30 26 22 | at 18 30", "_ribs | at 18 41"]
 sitting = ["_sit | ramp bone", "_sit | ramp brass | mul 0.88 0.85 0.85 | sub 18 10 14 14 | at 18 10", "_ribs | sub 0 0 15 9 | slope 5 | at 17 14"]
 lying = ["_lie | ramp bone", "_lie | ramp brass | mul 0.88 0.85 0.85 | sub 18 5 26 13 | at 18 5", "_ribs | at 18 7"]
-ribs = "lying | mul 0.68 0.68 0.72"
+_rib = { o = "brass0", a = "brass1", b = "brass2", c = "brass3", d = "brass4", rows = """
+.......ooooooooo.......
+....ooobcccddccbooo....
+..oobccbbbbbbbbbccboo..
+.obcbbaaooooooaaabbcbo.
+obcbaoo........ooaabcbo
+obaoo............ooabao
+.oo................ooo.""" }
+ribs = ["oval 30 6 ink | fade 0.5 | at -2 15", "_rib | mul 0.72 0.72 0.76 | at 2 0", "_rib | mul 0.86 0.86 0.88 | at 0 4", "_rib | at 3 8", "_rib | at 1 12", "rect 4 14 cord0 | at 11 0", "rect 2 14 cord2 | at 12 0", "rect 2 1 cord3 | each 12,1 12,5 12,9", "line 15 12 18 16 cord1"]
 
 [hanging_deer]
 _hung = { rows = "...........ommddo......... ...........ommddo......... ...........ommddo......... ...........ommddo......... ..........ommoddo......... ..........ommoddo......... ..........ommoddo......... ..........ommoddo......... ..........ommoddo......... ...........ommoddo........ ...........ommoddo........ ..........oommoddmo....... .........ommmmmmmmmo...... .........ommmmmmmddooo.... .........ommmmmmmmmmppo... .........oppmmmmmmddopo... .........oppmmmmmmmmmppo.. .........oppmmmmmmmddopo.. .........oppmmmmmmmddoppo. .........oppmmmmmmmddooo.. .........oppmmmmmmmddo.... .........oppmmmmmmmddo.... ........oppmmmmmmmmddo.... ........oppmmmmmmmmddo.... ........oppmmmmmmmmddo.... .......oppmmmmmmmmmddo.... .......oppmmmmmmmmddo..... .......oppmmmmmmmmddo..... .......oppmmmmmmmmddo..... .......oppmmmmmmmmddo..... ........oppmmmmmmmddo..... ........oppmmmmmmmddo..... ........oppmmmmmmmmddo.... .......oppmmmmmmmmmddo.... .......oppmmmmmmmmmddo.... ......oppmmmmmmmmmmddo.... ......oppooppmmmmmmddo.o.. .....omddoomddmmmmmddoodo. .....oddo..oddmmmmmddodoo. .....oddo..oddommmmmddoodo ......ommo.odoommmmmdoddo. ......ommooddoommmmmmdoo.. ......ommooddoommmmmmmo... ......ommooddo.ommmmmmo... .......oomoddo.ommommmo... .......oomoddo.ommmmmmo... ........oo.oddoommmmmmo... ...........oodoommmmmo.... ...........oodo.ommmmo.... ............oo..ommmo..... ................ooooo..... .................ooo......", o = "deer0", d = "deer1", m = "deer2", p = "deer3" }
