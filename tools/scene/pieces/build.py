@@ -89,7 +89,11 @@ def shown_as(row: Row, img: Image.Image) -> Image.Image:
         return img
     if row["kind"] == "effect":
         return kit.up(img)
-    return figures.finish(img, lined=row["id"] != "player") if on_a_person(row) and img.size == (figures.SIDE, figures.SIDE) else kit.up(trim(img))
+    if on_a_person(row) and img.size == (figures.SIDE, figures.SIDE):
+        return figures.finish(img, lined=row["id"] != "player")
+    big = kit.up(trim(img))
+    # Several of one person in one picture, beside a cart, keep the line that one alone has.
+    return figures.lined_round(big) if row["kind"] == "person" and img.width > figures.SIDE else big
 
 
 def parts(row: Row) -> list[Row]:

@@ -242,6 +242,13 @@ _load_back = "_spear | at 3 1"
 
 [camp_hand]
 _sheet = "1 | dress blue+pale olive 19 33 | dress yellow+orange hide 4 17 | soften 0.8"
+# Beside a cart's shafts and its tail board, never before its middle: the cart is columns 42 to 76, and the far pixels keep it there.
+_right = "_sheet | sub 26 72 26 36"
+_left = "_sheet | sub 26 36 26 36"
+_front = "_sheet | sub 26 0 26 36"
+_corners = "rect 1 1 ink | fade 0.004 | each 0,0 118,37"
+cart_two = ["_corners", "_right | at 20 1", "_left | at 73 1"]
+cart_four = ["_front | at 5 1", "_front | at 88 1", "cart_two"]
 
 [door_reader]
 _sheet = "1 | cloth earth 20 30 hands | soften 0.8"
