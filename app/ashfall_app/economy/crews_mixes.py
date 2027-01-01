@@ -46,6 +46,15 @@ def _breaches(economy: Economy, barred: Callable[[Who], frozenset[CardId]]) -> s
             if isinstance(part, CardShare) and part.card in barred(who)} | {(who, card) for who, card in _ruled(economy) if card in barred(who)}
 
 
+def kept_out(town: Town) -> Callable[[Who], frozenset[CardId]]:
+    """The jobs in the saved mixes for which `lends` refuses a mix on this day: not one that the day names already."""
+    if not doubtful(town.plan.catalogue, town.economy):
+        return lambda who: frozenset()
+    barred, mixed = _barred(town), frozenset(part.card for mix in town.economy.mixes for part in mix.parts if isinstance(part, CardShare))
+    has = _breaches(town.economy, barred)
+    return lambda who: frozenset(card for card in mixed & barred(who) if (who, card) not in has)
+
+
 def mended(town: Town) -> Economy:
     """Each mix that no crew's own day names, without the jobs of the crews that the player isn't in."""
     economy, theirs = town.economy, _not_over(town, anothers(town))

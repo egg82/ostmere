@@ -3,7 +3,7 @@ import { el } from "../../ui/dom";
 import { fill } from "../places/townsrow";
 import type { ScreenContext, View } from "../shell/screen";
 import { jobsIn, partsOf } from "./inside";
-import { WHOLE, type Part } from "./shares";
+import { keptOut, WHOLE, type Part } from "./shares";
 
 type Person = View["people"][number];
 
@@ -11,6 +11,12 @@ type Person = View["people"][number];
 export const savedParts = (view: View, mix: string | null | undefined): readonly Part[] => partsOf(view.mixes, mix);
 
 const MOST = 4;
+
+/** What keeps the mix off the row's day, by the jobs in it that are another's. "" where nothing does. */
+export function keptOutSaid(ctx: ScreenContext, view: View, day: View["days"][number] | undefined, mix: string): string {
+  const jobs = day ? keptOut(view, day, mix) : [];
+  return jobs.length > 0 ? ctx.word("does_not", { jobs: named(jobs.map((p) => p.name ?? "\u2014")) }) : "";
+}
 
 /** The jobs' names as a line says them: the first four, then how many more. */
 const named = (jobs: readonly string[]): string => [...jobs.slice(0, MOST), ...(jobs.length > MOST ? [`+${jobs.length - MOST}`] : [])].join(", ");

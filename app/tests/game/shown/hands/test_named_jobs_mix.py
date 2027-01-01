@@ -1,5 +1,5 @@
 """A job that names one person who isn't the player is theirs to take into a mix, and nobody else's (704, SC30): "Add job" reads it
-off `may_add` and `theirs`, and an action that would name it on another day is refused as a crew's job is, until it is done."""
+off `may_add` and `theirs`, a list of mixes off `kept_out`, and an action that would name it on another day is refused as a crew's job is, until it is done."""
 from dataclasses import replace
 from functools import cache
 
@@ -52,6 +52,7 @@ def test_no_action_puts_it_on_the_players_day(action: int) -> None:
 def test_only_their_row_may_add_it() -> None:
     got = view(holding({ANN: Day(None)}), made())
     assert {d.who: SAW in d.may_add for d in got.days} == {PLAYER: False, ANN: True}
+    assert {d.who: d.kept_out for d in got.days} == {PLAYER: (SAW,), ANN: ()}
     assert [c.theirs is not None for c in got.cards if c.card == SAW] == [True]
 
 

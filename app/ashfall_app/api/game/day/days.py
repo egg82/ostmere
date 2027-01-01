@@ -236,6 +236,9 @@ class Day(Wire):
     may_add: list[Id]
     """The crews' jobs that "Add job" may offer on this row: on a crew's, its own; on anybody else's, those of the player's crew, on
     top of every job whose card has `crews_job` false."""
+    kept_out: list[Id] = []
+    """The jobs in the saved mixes that are another crew's or person's: a mix that holds one, itself or through another mix, is refused on
+    this row. Such a job may have no card in the view; its name is in the mix."""
 
 
 class Hands(Wire):

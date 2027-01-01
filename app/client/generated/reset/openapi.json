@@ -2889,6 +2889,15 @@
             },
             "title": "May Add",
             "type": "array"
+          },
+          "kept_out": {
+            "default": [],
+            "description": "The jobs in the saved mixes that are another crew's or person's: a mix that holds one, itself or through another mix, is refused on\nthis row. Such a job may have no card in the view; its name is in the mix.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Kept Out",
+            "type": "array"
           }
         },
         "required": [

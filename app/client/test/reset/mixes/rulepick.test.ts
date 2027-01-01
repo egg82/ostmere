@@ -119,7 +119,7 @@ const others = (over: Partial<Wire["Day"]>) => (v: View): View => {
 // both mixes hold the crew's job, so only its crew is offered them
 for (const [kind, may_add, ran, fit, more] of [
   ["person", [], ["new"], ["tap c03"], ["tap c02"]], ["town_mix", [], ["new"], ["tap c03"], ["tap c02"]], ["crew", ["c09"], mixes, [], ["tap c09"]]] as const) {
-  const theirs = await rulesPage(others({ kind, may_add: [...may_add] }));
+  const theirs = await rulesPage(others({ kind, may_add: [...may_add], kept_out: kind === "crew" ? [] : ["c09"] }));
   choose(theirs, ".rules-page .head-pick", "them");
   row = make(theirs);
   assert.deepEqual(uses(row), [ran], `${kind}: no jobs before there is something to wait on`);

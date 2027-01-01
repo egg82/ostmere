@@ -5,7 +5,7 @@ import type { Wire } from "../../../../src/api/reset";
 import { Drafts } from "../../../../src/reset/mixes/drafts";
 import { Editing } from "../../../../src/reset/mixes/editing";
 import { offered } from "../../../../src/reset/mixes/editor/offered";
-import { mayRun } from "../../../../src/reset/mixes/shares";
+import { listed, mayRun, offers } from "../../../../src/reset/mixes/shares";
 import { payload } from "../../page";
 
 const base = payload<Wire["Shown"]>("first_day").view;
@@ -13,8 +13,8 @@ const card = (id: string, crews_job: boolean): Wire["Card"] => ({ ...base.cards[
 const job = (id: string, share: number) => ({ kind: "card" as const, card: id, share, name: id, finished: false });
 const inner = (mix: string, share: number) => ({ kind: "mix" as const, mix, share });
 const mix = (id: string, ...parts: Wire["Mix"]["parts"]): Wire["Mix"] => ({ mix: id, name: id, parts, retired: null });
-const player = { ...base.days[0]!, active: null, running: null, rules: [], may_add: ["ours"] };
-const hers = { ...player, owner: "n1", kind: "crew" as const, may_add: ["theirs"], active: "hers", running: "hers" };
+const player = { ...base.days[0]!, active: null, running: null, rules: [], may_add: ["ours"], kept_out: ["theirs"] };
+const hers = { ...player, owner: "n1", kind: "crew" as const, may_add: ["theirs"], kept_out: ["ours"], active: "hers", running: "hers" };
 const view = {
   ...base,
   cards: [card("any", false), card("ours", true), card("theirs", true)],
@@ -24,6 +24,11 @@ const view = {
 
 assert.deepEqual(view.mixes.map((m) => mayRun(view, player, m.mix)), [false, false, true]);
 assert.deepEqual(view.mixes.map((m) => mayRun(view, hers, m.mix)), [true, true, false]);
+
+// while her job has no card the list still has such a mix, which names the job, and nothing else offers it
+const shut = { ...view, cards: view.cards.filter((c) => c.card !== "theirs") };
+assert.deepEqual([view, shut].map((v) => v.mixes.map((m) => listed(v, player, m))), [[false, false, true], [true, true, true]]);
+assert.deepEqual(shut.mixes.map((m) => offers(shut, player, m)), [false, false, true]);
 
 // inside another mix: only those the row can take
 const empty = mix("empty");

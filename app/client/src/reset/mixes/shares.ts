@@ -152,17 +152,24 @@ export function holds(mixes: readonly Wire["Mix"][], mix: string, inside: string
   return seen.has(inside);
 }
 
-/** Whether the row can take the mix: no job in it, straight or through another, is a crew's or a person's that isn't the row's to take
- * (economy/crews_mixes.py). */
-export const mayRun = (view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["Day"], mix: string): boolean =>
-  jobsOf(view.mixes, mix).every((p) => !anothers(view, day, p.card));
+/** The jobs in the mix, straight or through another, for which the server refuses it on this row. An older build that answers while a
+ * deploy rolls names none. */
+export const keptOut = (view: Pick<Wire["View"], "mixes">, day: Wire["Day"], mix: string): ReturnType<typeof jobsOf> =>
+  jobsOf(view.mixes, mix).filter((p) => (day.kept_out ?? []).includes(p.card));
 
+export const mayRun = (view: Pick<Wire["View"], "mixes">, day: Wire["Day"], mix: string): boolean => keptOut(view, day, mix).length === 0;
+
+/** Of a job that may be in no saved mix yet. */
 export const anothers = (view: Pick<Wire["View"], "cards">, day: Wire["Day"], card: string): boolean =>
   view.cards.some((c) => c.card === card && (c.crews_job || !!c.theirs)) && !day.may_add.includes(card);
 
 /** Whether a list of mixes offers this one to the row. One with nothing in it is only the day it was saved for (790). */
-export const offers = (view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["Day"], mix: Wire["Mix"]): boolean =>
+export const offers = (view: Pick<Wire["View"], "mixes">, day: Wire["Day"], mix: Wire["Mix"]): boolean =>
   mix.parts.some((p) => p.share > 0) && mayRun(view, day, mix.mix);
+
+/** Whether the row's list has the mix: one that it offers, or one kept out by jobs that are on no page now, which the list names. */
+export const listed = (view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["Day"], mix: Wire["Mix"]): boolean =>
+  offers(view, day, mix) || mix.parts.some((p) => p.share > 0) && keptOut(view, day, mix.mix).every((p) => !view.cards.some((c) => c.card === p.card));
 
 /** A person in town, whose work is the town's while no mix is on their day (SC41). */
 export const ofTown = (view: Pick<View, "days">, day: View["days"][number]): boolean => day.kind === "person" && day.owner !== view.days[0]?.owner;
