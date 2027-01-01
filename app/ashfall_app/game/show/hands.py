@@ -10,22 +10,22 @@ from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_a
 from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule
 from ...economy.cardlife.theirs import named_alone
-from ...economy.cards import all_day, state_of
+from ...economy.cards import all_day
 from ...economy.hands.claims import claim_of, going
 from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running
-from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
+from ...economy.hands.mixes import before_next, controlling, goes_by, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, folk_of, jobs_of_crews, one_named
 from ...economy.placing.on_crew import in_town
 from ...economy.hands.times import run_takes
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened
+from ...economy.needs.rules_over import job_over, over_by
 from ...economy.placing.stays import stays
 from ...economy.settling.finishing import next_ruled, ruled_card
 from ...economy.settling.free import kept_from
 from ...economy.shares import NONE, WHOLE
-from ...economy.stages import finished
 from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
@@ -65,15 +65,10 @@ def _parts(d: Desk, mix: Mix) -> tuple[CardShare | MixShare, ...]:
     return tuple(out.values())
 
 
-def _is_over(d: Desk, card: Card) -> bool:
-    town = d.at.town
-    return ran_out(town, card.id) or card.stretch in d.save.story.ended and not d.facts.holds(card.when) or finished(state_of(town.economy, card.id), card)
-
-
 def over(d: Desk, mixes: tuple[Mix, ...]) -> frozenset[CardId]:
     """The cards in them whose job is done, whose store ran out, or that ended with their stretch: the share of each goes to the others."""
     cards = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare)}
-    return frozenset(c for c in cards if _is_over(d, d.catalogue.cards[c]))
+    return frozenset(c for c in cards if job_over(d.at.town, d.catalogue.cards[c]))
 
 
 def spare_mixes(d: Desk) -> frozenset[MixId]:
@@ -142,7 +137,7 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    tuple(c.id for c in d.cards if c.id in may_add), person,
                    on.parts, tuple(ClaimView(c.source, n, c.short > 0, c.owed is not None) for c, n in on.claims), got.crew, on.mix, on.job,
                    _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix), *([now.card] if now.card else [])}, crew and not person),
-                   jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])),
+                   rules_over=tuple((place[n], why) for n, rule in kept.items() if (why := over_by(d.at.town, rule))),
                    idle=stood[0], people=_people(d, CrewId(who)) if whose is None else (),
                    idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=background_on(d, day, place) if who == PLAYER else (),
                    own_mix=day.own if day.own in known else None, day_off=stood[1],

@@ -57,7 +57,8 @@ def with_lye() -> Save:
     looked = replace(save.page.looked, people=save.page.looked.people | {PersonId("mary")})
     seen = {**save.story.seen, BeatId("SL15"): Since(0, 0)}
     opened = save.story.opened | {StretchId("i-2"), StretchId("i-3")}
-    return replace(save, story=replace(save.story, states=states, seen=seen, opened=opened), page=replace(save.page, looked=looked))
+    days = {who: replace(day, rules=(), on=(), and_on=(), made=()) for who, day in save.economy.days.items()}   # main's, one on a store with no name
+    return replace(save, economy=replace(save.economy, days=days), story=replace(save.story, states=states, seen=seen, opened=opened), page=replace(save.page, looked=looked))
 
 
 def test_one_that_waits_for_the_player_is_on_towns_list_until_it_is_begun() -> None:

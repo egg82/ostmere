@@ -12,7 +12,7 @@ from ..design.conditions import Atom, Condition, Fact, Op
 from ..design.effects import CrewTarget, Do, Effect, On, Per, StoreTarget, Target
 from ..design.facts import KeptFacts
 from ..design.ids import PLAYER, ConsumerId, EffectId, PersonId
-from ..design.until_change.same import Same
+from ..design.until_change.same import Same, Stands
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
@@ -76,7 +76,7 @@ class Town:
     cant_start: Callable[["Town", Queued], bool]
     takes: Callable[["Town", Card], Mapping[StoreId, Fraction]]
     goes_to: Callable[["Town", Mapping[tuple[CardId, StoreId], int], StoreId], CardId | None]
-    made_at: object = field(init=False, repr=False, compare=False)
+    made_at: Stands = field(init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "made_at", self.facts.stands)

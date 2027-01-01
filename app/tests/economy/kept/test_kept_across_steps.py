@@ -8,8 +8,7 @@ import pytest
 from ashfall_app.design.conditions import Fact
 from ashfall_app.design.effects import On
 from ashfall_app.design.ids import BeatId, StateId
-from ashfall_app.economy import loop
-from ashfall_app.economy.settling import tables
+from ashfall_app.economy.settling import instant, tables
 from ashfall_app.economy.settling.balance import table
 from ashfall_app.economy.shares import Held, Use, Worker
 from ashfall_app.economy.stores import Town
@@ -102,12 +101,12 @@ def test_no_fact_is_read_from_a_part_of_the_story_that_a_measure_is_not_kept_by(
 
 def test_a_request_seconds_after_the_last_settles_nothing_anew(monkeypatch: pytest.MonkeyPatch) -> None:
     """Each request reads its save from the database, so nothing in it is the object that the last one had."""
-    worked, asked_for = list[int](), loop.running_now
+    worked, asked_for = list[int](), instant.running_now
 
     def counted(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
         worked.append(town.economy.time)
         return asked_for(town, workers)
-    monkeypatch.setattr(loop, "running_now", counted)
+    monkeypatch.setattr(instant, "running_now", counted)
     save = api.visit(start(MADE), MADE, 100, True).save
     for now in (103, 106):
         save = api.visit(decode(encode(save)), MADE, now, False).save
