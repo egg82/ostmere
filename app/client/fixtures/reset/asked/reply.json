@@ -1115,6 +1115,7 @@
     "job_has": null,
     "rules": [],
     "rules_over": [],
+    "jobs_over": [],
     "passed": [],
     "rule_on": null,
     "holding": [],
