@@ -19,7 +19,7 @@ from ..settling.by_facts import LOST, lives_at, people_in
 from ..settling.once import once
 from ..skills.tops import paced
 from ..stages import TOWN, goes_again, only_read, price, sent_by_next, stays_put
-from ..state import Economy, Trip
+from ..state import Economy, PartyRule, Trip
 from ..stores import Town, acts, number_of
 from .hurts import in_bed, off_work
 from .on_it import on_it as on_it
@@ -127,24 +127,31 @@ def comes_in(town: Town, card: Card, person: PersonId) -> bool:
     return card.place == TOWN and isinstance(card.doer, ByParty) and {*card.doer.come, *card.doer.if_empty} == {person} and lives_at(town.facts, person) == "post"
 
 
-@once
-def party_now(town: Town, card: Card) -> Party:
-    """Those the player picked, whole or not at all, but for the dead and whoever has gone, whose places stand empty (answer 393). With nobody picked, as many of the card's own as there are places for, once
-    nobody has to be sent, or whoever the player's rule picks (EN44)."""
+def _sent(town: Town, card: Card) -> tuple[tuple[PersonId, ...], bool, bool, PartyRule | None]:
+    """What sends somebody: who was picked, the player's own tap, the card by itself, or the player's rule. With none of them nobody goes."""
     doer, state = card.doer, state_of(town.economy, card.id)
     assert isinstance(doer, ByParty)
-    places = places_of(town, card)
-    could = (*doer.come, *(p for p in doer.if_empty if p not in doer.come))
-    cant = {c.person: c for p in could if (c := why_not(town, card, p))}
     named = state.next_party
     if named == () and goes_again(state, card) and state.last_trip:
         named = tuple(p for p in state.last_trip.people if p != PLAYER)
     picked = tuple(p for p in named or () if not lost(town, p) and not barred(town, card, p))
-    asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
-    kept_from = [c for p in asked if (c := why_not(town, card, p))]
     alone = doer.least == 0 and state.tapped and state.next_party is not None
     by_itself = state.next_party == () and not alone and (not stays_put(card, town.facts) or sent_by_next(town.economy, card))
-    rule = rule_for(town, card) if not picked and not alone and state.next_party is not None else None
+    return picked, alone, by_itself, rule_for(town, card) if not picked and not alone and state.next_party is not None else None
+
+
+@once
+def party_now(town: Town, card: Card) -> Party:
+    """Those the player picked, whole or not at all, but for the dead and whoever has gone, whose places stand empty (answer 393). With nobody picked, as many of the card's own as there are places for, once
+    nobody has to be sent, or whoever the player's rule picks (EN44)."""
+    doer = card.doer
+    assert isinstance(doer, ByParty)
+    places = places_of(town, card)
+    could = (*doer.come, *(p for p in doer.if_empty if p not in doer.come))
+    cant = {c.person: c for p in could if (c := why_not(town, card, p))}
+    picked, alone, by_itself, rule = _sent(town, card)
+    asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
+    kept_from = [c for p in asked if (c := why_not(town, card, p))]
     ruled = fills(town, card, rule, tuple(p for p in could if p not in cant), len(_ever(town, card, could)) > 1) if rule else None
     unfilled = ruled if isinstance(ruled, Unfilled) else None
     by_rule = () if ruled is None or isinstance(ruled, Unfilled) else (ruled,)
@@ -213,6 +220,8 @@ def _ever(town: Town, card: Card, could: Iterable[PersonId]) -> set[PersonId]:
 
 def leaves_now(town: Town, card: Card) -> Trip | None:
     """The party that goes out on a card as its stage could start, None while nobody does."""
+    if not any(_sent(town, card)):
+        return None
     party, now = party_now(town, card), town.economy.time
     return Trip(party.people, party.along, now, now + base(card, town.facts), set_now(card, town.facts)) if party.goes else None
 

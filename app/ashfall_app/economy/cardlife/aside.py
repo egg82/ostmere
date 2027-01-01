@@ -129,8 +129,8 @@ def first_started(town: Town, wants: Mapping[tuple[CardId, StoreId], int], store
 def set_aside(town: Town) -> Economy:
     """What already lies in such a store goes into the piles, and each job is written down as started while it is."""
     economy, lines = town.economy, _alone(town)
-    wants = wanting(town)
-    found = _wanted(town, wants, lines) if lines and wants else []
+    wants = wanting(town) if lines else {}
+    found = _wanted(town, wants, lines) if wants else []
     was = {name: CardId(name.removeprefix(SINCE)) for name in economy.tallies if name.startswith(SINCE)}
     still = on_the_way(town, set(was.values()))
     gone = [name for name, card in was.items() if card not in still]

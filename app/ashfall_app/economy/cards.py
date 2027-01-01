@@ -144,11 +144,18 @@ def all_day(town: Town) -> tuple[CardId, ...]:
     return tuple(c for c, s in town.economy.cards.items() if s.whole_day)
 
 
+def _can_start(town: Town, card: Card) -> bool:
+    """Nothing of WAITS holds it back. The prices are asked last, as the dearest of them to work out."""
+    return is_open(town, card) and between(state_of(town.economy, card.id), card) and not any(holds(town, card) for why, holds in WAITS if why is not Wait.PILE) and not lacking(town, card)
+
+
 def started(town: Town) -> Economy:
     """Every stage that can start does, in the order they pay. Each sees what the ones before it took."""
     at_hand = town.at_hand
+    if not any(card.id in at_hand and _can_start(town, card) for card in town.plan.jobs):
+        return town.economy
     for card in town.order(town):
-        if card.id in at_hand and is_open(town, card) and between(state_of(town.economy, card.id), card) and not any(holds(town, card) for _, holds in WAITS):
+        if card.id in at_hand and _can_start(town, card):
             before = state_of(town.economy, card.id).trip
             town = replace(town, economy=start(town, card))
             if before is None and (trip := state_of(town.economy, card.id).trip):
