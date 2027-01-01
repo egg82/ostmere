@@ -20,7 +20,7 @@
 {"id": "burst_left.6", "in": "burst_left", "seq": 6, "who": "martin", "when": "always", "text": "Leave the bellows. Do the roof first.", "from": "new"}
 {"id": "burst_left.7", "in": "burst_left", "seq": 7, "who": "sybil", "when": "caught=martin", "text": "It was your leg last time. Put that arm in here, and keep it there.", "from": "new"}
 {"id": "burst_left.7.2", "in": "burst_left", "seq": 7, "who": "sybil", "when": "always", "text": "Put that arm in here, and keep it there.", "from": "new"}
-{"id": "burst_left.8", "in": "burst_left", "seq": 8, "who": "telling", "when": "always", "text": "It's noon before the fire's out. Half of the forge is lying in the yard.", "from": "new"}
+{"id": "burst_left.8", "in": "burst_left", "seq": 8, "who": "telling", "when": "always", "text": "It's a long time before the fire's out. Half of the forge is lying in the yard.", "from": "new"}
 {"id": "burst_left.9", "in": "burst_left", "seq": 9, "who": "thompson", "when": "ash_ready & (page_supper | page_mark | page_bowl)", "text": "The seam could have been held with a page of your journal, or with the ash. It was not held. It burst at first light.", "from": "path"}
 {"id": "burst_left.9.2", "in": "burst_left", "seq": 9, "who": "thompson", "when": "page_supper | page_mark | page_bowl", "text": "The seam could have been held with a page of your journal. It was not held. It burst at first light.", "from": "path"}
 {"id": "burst_left.9.3", "in": "burst_left", "seq": 9, "who": "thompson", "when": "ash_ready", "text": "The seam could have been held with the ash. It was not held. It burst at first light.", "from": "new"}

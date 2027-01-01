@@ -39,8 +39,8 @@
 {"id": "crawlers.9", "in": "crawlers", "seq": 9, "who": "telling", "when": "always", "text": "Joan gets down. There are a dozen of them on the stones by now, and one in the town's cart, and you can walk right up to them.", "from": "new"}
 {"id": "crawlers.10", "in": "crawlers", "seq": 10, "who": "richard", "when": "always", "text": "Do we want them up here every night?", "from": "new"}
 {"id": "crawlers.11", "in": "crawlers", "seq": 11, "who": "marian", "when": "always", "text": "If the lamps are out, they'll stay down there. If the lamps are lit, somebody will have to sit up with them, and I've got a cart to take home in the morning.", "from": "new"}
-{"id": "cart_night.1", "in": "cart_night", "seq": 1, "who": "telling", "when": "(cart_slept=bed | cart_slept=bare) & season=still", "text": "It's only just light. A cart comes up to the gate out of the fog, full of ore.", "from": "new"}
-{"id": "cart_night.1b", "in": "cart_night", "seq": 1, "who": "telling", "when": "cart_slept=bed | cart_slept=bare", "text": "It's only just light. A cart comes up to the gate, full of ore.", "from": "new"}
+{"id": "cart_night.1", "in": "cart_night", "seq": 1, "who": "telling", "when": "(cart_slept=bed | cart_slept=bare) & season=still", "text": "A cart comes up to the gate out of the fog, full of ore.", "from": "new"}
+{"id": "cart_night.1b", "in": "cart_night", "seq": 1, "who": "telling", "when": "cart_slept=bed | cart_slept=bare", "text": "A cart comes up to the gate, full of ore.", "from": "new"}
 {"id": "cart_night.1c", "in": "cart_night", "seq": 1, "who": "telling", "when": "always", "text": "The cart's at the gate at last. It's full of ore.", "from": "new"}
 {"id": "cart_night.2", "in": "cart_night", "seq": 2, "who": "telling", "when": "cart_with=davy", "text": "Davy is pulling it.", "from": "new"}
 {"id": "cart_night.2b", "in": "cart_night", "seq": 2, "who": "telling", "when": "always", "text": "Baldwin is pulling it.", "from": "new"}
