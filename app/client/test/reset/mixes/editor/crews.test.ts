@@ -5,7 +5,7 @@ import type { Wire } from "../../../../src/api/reset";
 import { Drafts } from "../../../../src/reset/mixes/drafts";
 import { Editing } from "../../../../src/reset/mixes/editing";
 import { offered } from "../../../../src/reset/mixes/editor/offered";
-import { listed, mayRun, offers } from "../../../../src/reset/mixes/shares";
+import { mayRun, offers } from "../../../../src/reset/mixes/shares";
 import { payload } from "../../page";
 
 const base = payload<Wire["Shown"]>("first_day").view;
@@ -25,10 +25,9 @@ const view = {
 assert.deepEqual(view.mixes.map((m) => mayRun(view, player, m.mix)), [false, false, true]);
 assert.deepEqual(view.mixes.map((m) => mayRun(view, hers, m.mix)), [true, true, false]);
 
-// while her job has no card the list still has such a mix, which names the job, and nothing else offers it
+// the same while her job has no card, as out of its season
 const shut = { ...view, cards: view.cards.filter((c) => c.card !== "theirs") };
-assert.deepEqual([view, shut].map((v) => v.mixes.map((m) => listed(v, player, m))), [[false, false, true], [true, true, true]]);
-assert.deepEqual(shut.mixes.map((m) => offers(shut, player, m)), [false, false, true]);
+assert.deepEqual([view, shut].map((v) => v.mixes.map((m) => offers(v, player, m))), [[false, false, true], [false, false, true]]);
 
 // inside another mix: only those the row can take
 const empty = mix("empty");

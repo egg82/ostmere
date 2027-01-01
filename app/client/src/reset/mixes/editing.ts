@@ -7,7 +7,7 @@ import { Drafts, edited, fresh, type Draft } from "./drafts";
 import type { Asking } from "./editor/ask";
 import { firstTown, NEW_TOWN } from "./editor/town";
 import { nameOf } from "./facts";
-import { alike, asideOf, evenly, holds, joined, kept, keyOf, linesOf, listed, ofTown, past, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
+import { alike, asideOf, evenly, holds, joined, kept, keyOf, linesOf, ofTown, offers, past, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
 type Day = Wire["Day"];
@@ -51,7 +51,7 @@ export class Editing {
   /** A new one, or one that the day's list still offers (list/list.ts). */
   has(id: string): boolean {
     const { view, day } = this;
-    return id === "" || view.mixes.some((m) => m.mix === id && (m.mix === (day.running ?? day.active) || m.mix === day.active || listed(view, day, m)));
+    return id === "" || view.mixes.some((m) => m.mix === id && (m.mix === (day.running ?? day.active) || m.mix === day.active || offers(view, day, m)));
   }
 
   /** A town mix that isn't made yet has something set and nobody on it: Save stands dimmed (SC72). */

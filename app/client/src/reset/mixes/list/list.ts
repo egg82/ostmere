@@ -6,12 +6,12 @@ import { wishes } from "../../shell/turn/wishes";
 import { Doing } from "../../work/doing";
 import { holding, hoursOn } from "../../work/facts";
 import { drop } from "../../shell/pick/drop";
-import { bentSaid, drawBent, keptOutSaid } from "../bent";
+import { bentSaid, drawBent } from "../bent";
 import type { Drafts } from "../drafts";
 import { stoppedSaid } from "../says";
 import { noMixOn } from "../facts";
 import { afterRule, ruleAhead } from "../../queue/entries";
-import { listed, ofTown } from "../shares";
+import { offers, ofTown } from "../shares";
 import { jobsSaid } from "./jobs";
 import { personOf, placeList, placesOf } from "./places";
 import { dayHurt } from "../../party/hurt";
@@ -110,7 +110,7 @@ function mixesFor(view: View, day: View["days"][number] | undefined, drafts: Dra
   // an emptied mix is offered by what its draft has in it (808)
   const offered = view.mixes.filter((m) => {
     const held = m.parts.length === 0 ? { ...m, parts: drafts.work(m.mix) } : m;
-    return !day || m.mix === runs || m.mix === day.active || m.mix === had || listed({ cards: view.cards, mixes: view.mixes.map((x) => (x === m ? held : x)) }, day, held);
+    return !day || m.mix === runs || m.mix === day.active || m.mix === had || offers({ mixes: view.mixes.map((x) => (x === m ? held : x)) }, day, held);
   });
   const rank = (m: Mix): number => (m.mix === had ? 2 : Number(m.mix === runs));
   return offered.sort((a, b) => rank(b) - rank(a));
@@ -200,27 +200,25 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
 function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; edit(mix: string): void }): Row {
   const node = el("li", "tq-row"), pick = el("button", "tq-pick"), side = el("button", "tq-side");
   const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note"), does = jobsSaid(ctx), why = el("small", "tq-stopped"), bent = el("span", "bent");
-  let id = "", waits = false, out = false;
+  let id = "", waits = false;
   pick.type = side.type = "button";
   tick.setAttribute("aria-hidden", "true");
   words.append(name, " ", note, " ", why, " ", does.jobs, does.bar, bent);
   opens(side);
   pick.append(tick, words);
   node.append(pick, side);
-  pick.addEventListener("click", () => { if (!out) (waits ? on.edit : on.pick)(id); });
+  pick.addEventListener("click", () => { (waits ? on.edit : on.pick)(id); });
   side.addEventListener("click", () => { on.edit(id); });
   return {
     node,
     draw: (mix, view, owner, who) => {
       id = mix.mix;
+      drawBent(bent, who ? bentSaid(ctx, view, who, owner, mix.parts) : []);
       waits = mix.parts.length === 0 && drafts.work(id).length > 0;   // nothing saved to put to work: the press opens the draft
-      const day = view.days.find((d) => d.owner === owner), kept = keptOutSaid(ctx, view, day, id);
-      out = kept !== "";
-      sounds(pick, waits || out ? "silent" : null);
-      pick.setAttribute("aria-disabled", String(out));
-      drawBent(bent, who && !out ? bentSaid(ctx, view, who, owner, mix.parts) : []);
+      sounds(pick, waits ? "silent" : null);
+      const day = view.days.find((d) => d.owner === owner);
       const runs = day?.running === id, chosen = day?.active === id;
-      const stopped = stoppedSaid(ctx, mix) || kept, held = day !== undefined && holding(view, day) !== null && (day.running ?? day.active) === id, off = runs && noMixOn(day);
+      const stopped = stoppedSaid(ctx, mix), held = day !== undefined && holding(view, day) !== null && (day.running ?? day.active) === id, off = runs && noMixOn(day);
       const down = day !== undefined && dayHurt(ctx, view, day);
       node.classList.toggle("on", runs && !held && !off && !stopped && !down);
       node.classList.toggle("stopped", stopped !== "");

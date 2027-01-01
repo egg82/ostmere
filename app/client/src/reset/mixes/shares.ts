@@ -152,12 +152,10 @@ export function holds(mixes: readonly Wire["Mix"][], mix: string, inside: string
   return seen.has(inside);
 }
 
-/** The jobs in the mix, straight or through another, for which the server refuses it on this row. An older build that answers while a
- * deploy rolls names none. */
-export const keptOut = (view: Pick<Wire["View"], "mixes">, day: Wire["Day"], mix: string): ReturnType<typeof jobsOf> =>
-  jobsOf(view.mixes, mix).filter((p) => (day.kept_out ?? []).includes(p.card));
-
-export const mayRun = (view: Pick<Wire["View"], "mixes">, day: Wire["Day"], mix: string): boolean => keptOut(view, day, mix).length === 0;
+/** Whether the row can take the mix: the server keeps none of the jobs in it, straight or through another, off this row. An older build that
+ * answers while a deploy rolls names none. */
+export const mayRun = (view: Pick<Wire["View"], "mixes">, day: Wire["Day"], mix: string): boolean =>
+  jobsOf(view.mixes, mix).every((p) => !(day.kept_out ?? []).includes(p.card));
 
 /** Of a job that may be in no saved mix yet. */
 export const anothers = (view: Pick<Wire["View"], "cards">, day: Wire["Day"], card: string): boolean =>
@@ -166,10 +164,6 @@ export const anothers = (view: Pick<Wire["View"], "cards">, day: Wire["Day"], ca
 /** Whether a list of mixes offers this one to the row. One with nothing in it is only the day it was saved for (790). */
 export const offers = (view: Pick<Wire["View"], "mixes">, day: Wire["Day"], mix: Wire["Mix"]): boolean =>
   mix.parts.some((p) => p.share > 0) && mayRun(view, day, mix.mix);
-
-/** Whether the row's list has the mix: one that it offers, or one kept out by jobs that are on no page now, which the list names. */
-export const listed = (view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["Day"], mix: Wire["Mix"]): boolean =>
-  offers(view, day, mix) || mix.parts.some((p) => p.share > 0) && keptOut(view, day, mix.mix).every((p) => !view.cards.some((c) => c.card === p.card));
 
 /** A person in town, whose work is the town's while no mix is on their day (SC41). */
 export const ofTown = (view: Pick<View, "days">, day: View["days"][number]): boolean => day.kind === "person" && day.owner !== view.days[0]?.owner;
