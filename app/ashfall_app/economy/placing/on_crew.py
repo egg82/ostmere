@@ -9,21 +9,23 @@ from ...design.effects import CrewTarget, PersonTarget, Who
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId
 from ..cardlife.on_it import on_it
-from ..settling.by_facts import lives_at, people_in
+from ..settling.by_facts import off_for_good, people_in, said_hurt
 from ..settling.counts import number
 from ..settling.once import once
 from ..skills.pupils import pupil
-from ..stages import TOWN, under_way
+from ..stages import under_way
 from ..state import CardState
 from ..stores import Town
 from . import town_mixes
 
 def in_town(town: Town) -> tuple[PersonId, ...]:
     """The player first, then the roster's order, but for those out on a job that takes time and not hands. They stay out while it
-    waits between two stages. Whoever has come in from the post for a job is here until it is done."""
+    waits between two stages. Whoever is on a job that is worked by the hour is here until it is done, wherever their record has them
+    since (from the post they come in for one), but for the hurt and the lost."""
     out = on_trips(town, lambda card, state: state.ends is not None or card.hours_out is not None)
     here = people_in(town.plan.catalogue, town.facts, town.economy.hurts)
-    came = {who for who in on_trips(town, lambda card, state: card.place == TOWN) if who not in here and lives_at(town.facts, who) == "post"}
+    hurt = said_hurt(town.plan.catalogue, town.facts)
+    came = {who for who in on_trips(town) if who not in here and who not in hurt and not off_for_good(town.facts, who)}
     return tuple(who for who in (PLAYER, *(p for p in town.plan.catalogue.people if p != PLAYER and (p in here or p in came))) if who not in out)
 
 
