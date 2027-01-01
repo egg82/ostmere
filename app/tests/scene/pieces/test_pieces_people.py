@@ -12,7 +12,7 @@ from pieces.forms import drawn, effects, frost
 from pieces.palette import RAMPS
 from pieces.people import beds
 from pieces.recipe import States, states
-from tests.scene.pieces.blank import bedroll, stones
+from tests.scene.pieces.blank import bedroll, blank_art, stones
 
 PUFFS = [Image.new("RGBA", size, (200, 200, 200, 255)) for size in ((9, 6), (12, 9), (14, 9))]
 """In place of `smoke.puffs`, which are cut from a pack."""
@@ -75,6 +75,7 @@ def smoke_sheet() -> Image.Image:
 
 @pytest.mark.parametrize("name", sorted(DRAWN))
 def test_a_drawn_effect_loops_without_a_jump_or_a_flash(name: str, monkeypatch: pytest.MonkeyPatch):
+    blank_art(monkeypatch)
     monkeypatch.setattr(frost.lay, "stones", stones)
     monkeypatch.setattr(effects.smoke, "puffs", lambda: PUFFS)
     monkeypatch.setattr(effects.camp, "burned_patch", lambda: PATCH)
