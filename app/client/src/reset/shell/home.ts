@@ -40,8 +40,8 @@ export interface TabContext extends ScreenContext {
 export interface Tab extends Screen {
   /** How many new things of this view are still to be looked at, once the page has been open. `up`: it is open now. */
   fresh?(view: View, up: boolean): number;
-  /** Brings this card on screen. The tab is open. */
-  showCard?(card: string): void;
+  /** Brings this card on screen, with its sheet if `open`. The tab is open. */
+  showCard?(card: string, open?: boolean): void;
   /** Opens Next at that job. */
   showNext?(card: string): void;
   /** Brings this skill's row on screen. The tab is open. */
@@ -205,7 +205,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (to.page === "place") { fromTop(node, page, () => go("town")); if (to.part === "work_here") open()?.tab?.showWork?.(); return; }
     go(to.page === "skill" || view?.others_jobs.includes(to.id) ? "town" : "work");
     if (to.page === "skill") open()?.tab?.showSkill?.(to.id);
-    else open()?.tab?.[to.page === "next" ? "showNext" : "showCard"]?.(to.id);
+    else open()?.tab?.[to.page === "next" ? "showNext" : "showCard"]?.(to.id, to.open);
   }
 
   function go(id: TabRow["id"]): void {
