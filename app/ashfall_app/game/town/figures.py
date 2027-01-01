@@ -83,9 +83,10 @@ def each(value: object) -> tuple[object, ...]:
     return several if several and all(isinstance(s, (str, tuple)) for s in several) else (value,)
 
 
-def feet_of(rows: Sequence[Screen]) -> dict[str, tuple[int, int]]:
-    """Where the rows of `scenes` put a drawing that doesn't stand on its record's spot; for one that follows, how far off it keeps."""
-    return {r.id: point(r.fields["foot"]) for r in rows if r.fields.get("foot")}
+def feet_of(rows: Sequence[Screen], side: str) -> dict[str, tuple[int, int]]:
+    """Where the rows of `scenes` put a drawing that doesn't stand on its record's spot; for one that follows, how far off it keeps.
+    A row's `day_foot` is used instead on its day side."""
+    return {r.id: point(r.fields.get(f"{side}_foot") or r.fields["foot"]) for r in rows if r.fields.get("foot")}
 
 
 def corners(box: object) -> tuple[int, int, int, int]:
