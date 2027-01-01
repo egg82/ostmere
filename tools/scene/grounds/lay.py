@@ -120,10 +120,23 @@ def fill(size: Size, name: str, seed: int, box: Sequence[int] | None = None) -> 
         for ty in range(0, size[1], T):
             for tx in range(0, size[0], T):
                 img.paste(rng.choice(tiles), (tx, ty))
+    if "plank" in m:
+        img = _jointed(img, m["plank"], rng)
     if "calm" in m:
         img = kit.calm(img, m["calm"])
     g = m["grade"]
     return kit.grade(img, g["sat"], tuple(g["mul"]), g["bright"], g["contrast"])
+
+
+def _jointed(img: Image.Image, wide: int, rng: random.Random) -> Image.Image:
+    """The boards with each one, `wide` pixels of it, slid along by itself, so that their ends don't fall in a pattern."""
+    out = Image.new("RGBA", img.size)
+    for x in range(0, img.width, wide):
+        by = 2 * rng.randrange(T // 2)
+        board = img.crop((x, 0, x + wide, img.height))
+        out.paste(board, (x, by))
+        out.paste(board.crop((0, T - by, wide, T)), (x, 0))
+    return out
 
 
 def _slid(mask: Image.Image, dx: int, dy: int) -> Image.Image:
