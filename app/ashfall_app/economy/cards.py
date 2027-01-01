@@ -5,7 +5,7 @@ from dataclasses import replace
 from enum import Enum
 from fractions import Fraction
 
-from ..design.cards import Again, ByParty, Card, Sets, SetTo
+from ..design.cards import Again, ByParty, Card
 from ..design.conditions import Fact, Facts, Value
 from ..design.evaluate import first
 from ..design.effects import PersonTarget, StateTarget
@@ -23,8 +23,6 @@ from .loads import brought as brought_in
 from .hands.by_share import by_share
 from .answered import credit
 from .hands.mixes import has_share
-from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
-from .nights.sheets import to_set
 from .placing import turns
 from .limits.runs import spent_on
 from .settling.once import once
@@ -146,11 +144,18 @@ def all_day(town: Town) -> tuple[CardId, ...]:
     return tuple(c for c, s in town.economy.cards.items() if s.whole_day)
 
 
+def _can_start(town: Town, card: Card) -> bool:
+    """Nothing of WAITS holds it back. The prices are asked last, as the dearest of them to work out."""
+    return is_open(town, card) and between(state_of(town.economy, card.id), card) and not any(holds(town, card) for why, holds in WAITS if why is not Wait.PILE) and not lacking(town, card)
+
+
 def started(town: Town) -> Economy:
     """Every stage that can start does, in the order they pay. Each sees what the ones before it took."""
     at_hand = town.at_hand
+    if not any(card.id in at_hand and _can_start(town, card) for card in town.plan.jobs):
+        return town.economy
     for card in town.order(town):
-        if card.id in at_hand and is_open(town, card) and between(state_of(town.economy, card.id), card) and not any(holds(town, card) for _, holds in WAITS):
+        if card.id in at_hand and _can_start(town, card):
             before = state_of(town.economy, card.id).trip
             town = replace(town, economy=start(town, card))
             if before is None and (trip := state_of(town.economy, card.id).trip):
@@ -256,26 +261,6 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
     return brought_in.taken(town, card, brought), Finished(card.id, stage, economy.time, last, trip, None, state.settings, brought, state.pays)
-
-
-def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:
-    """What the economy has to tell the story before anything else moves: what `to_set` has, and a setting whose value isn't
-    offered now, which falls to the first that is. The card says so until the player changes it (EN39)."""
-    economy, healed = to_set(town)
-    sets = list(healed)
-    for card in town.plan.settable:
-        state = state_of(economy, card.id)
-        if finished(state, card) or not town.facts.holds(card.when):
-            continue
-        for setting in card.settings:
-            now, offered = town.facts.value(left_at(setting.state)), first(setting.values, town.facts.holds)
-            if setting.state == NIGHT_FACE and face_shuts(replace(town, economy=economy)):
-                offered = (SHUT,)
-            if now is not None and offered and now not in offered:
-                sets.append({setting.state: SetTo(offered[0])})
-                state = replace(state, fell=state.fell | {setting.state})
-                economy = replace(economy, cards={**economy.cards, card.id: state})
-    return economy, tuple(sets)
 
 
 def chosen(economy: Economy, card: CardId, setting: StateId) -> Economy:

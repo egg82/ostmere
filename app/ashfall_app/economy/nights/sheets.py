@@ -4,14 +4,18 @@ of one is kept while nothing comes."""
 from dataclasses import replace
 from fractions import Fraction
 
-from ...design.cards import AddTo, Sets
+from ...design.cards import AddTo, Sets, SetTo
 from ...design.conditions import Fact
+from ...design.evaluate import first
 from ...design.ids import EffectId, StateId
+from ...design.parts.worked_out import left_at
 from ...engine.core.units import QUANTITY_SCALE
 from ..cardlife.hurts import mended
 from ..settling.spans import moved, reaches
-from ..state import Economy
+from ..stages import finished
+from ..state import UNTOUCHED, Economy
 from ..stores import Town, acts
+from .lamps import NIGHT_FACE, SHUT, face_shuts
 
 R_LIT_SHEETS = EffectId("ii-6/r_lit_sheets")
 R_ONE_SHEET = EffectId("ii-6/r_one_sheet")
@@ -76,3 +80,23 @@ def _due(town: Town) -> tuple[Fraction, int] | None:
     there = town.facts.value((Fact.STATE, SHEETS))
     assert isinstance(there, int) and isinstance(rate.amount, Fraction)
     return (rate.amount / 24, MOST - there) if there < MOST else None
+
+
+def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:
+    """What the economy has to tell the story before anything else moves: what `to_set` has, and a setting whose value isn't
+    offered now, which falls to the first that is. The card says so until the player changes it (EN39)."""
+    economy, healed = to_set(town)
+    sets = list(healed)
+    for card in town.plan.settable:
+        state = economy.cards.get(card.id, UNTOUCHED)
+        if finished(state, card) or not town.facts.holds(card.when):
+            continue
+        for setting in card.settings:
+            now, offered = town.facts.value(left_at(setting.state)), first(setting.values, town.facts.holds)
+            if setting.state == NIGHT_FACE and face_shuts(replace(town, economy=economy)):
+                offered = (SHUT,)
+            if now is not None and offered and now not in offered:
+                sets.append({setting.state: SetTo(offered[0])})
+                state = replace(state, fell=state.fell | {setting.state})
+                economy = replace(economy, cards={**economy.cards, card.id: state})
+    return economy, tuple(sets)

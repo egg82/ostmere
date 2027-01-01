@@ -11,10 +11,12 @@ from ...design.cards import Card
 from ...design.conditions import ALWAYS, Fact
 from ...design.records import Move
 from ...design.ids import BeatId
+from ...design.until_change.same import Same
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.segments import Segment, value_at
 from ...engine.core.units import QUANTITY_SCALE
-from ..food import stewed
+from ..food import MEALS, STRIPS, stewed
+from ..settling.once import once
 from ..stages import price
 from ..state import Economy
 from ..stores import Town, acts, put
@@ -30,6 +32,7 @@ WORTH = frozenset({(Do.SET, "points"), (Do.TIMES, None), (Do.ADD, OF_FIRST)})
 """And on a store's: the first load, each after it, and what comes back a day."""
 WORTH_SCALE = DAY * 1000
 """A point of worth as a segment keeps it, so that a day's few hundredths of a load come back a whole number each second."""
+_RUNS, _BEDS, _LOADS = Same[tuple[Effect, ...]](), Same[tuple[Effect, ...]](), Same[tuple[Effect, ...]]()
 
 
 def of_runs(catalogue: Catalogue) -> tuple[Effect, ...]:
@@ -37,13 +40,13 @@ def of_runs(catalogue: Catalogue) -> tuple[Effect, ...]:
     def read(e: Effect, kind: type, ways: frozenset[tuple[Do, str | None]]) -> bool:
         return (e.op, e.unit) in ways and any(isinstance(t, kind) for t in e.reaches)
 
-    return tuple(e for e in catalogue.effects.values() if e.on is On.WORTH and (read(e, CardTarget, PRICE) or read(e, StoreTarget, WORTH)))
+    return _RUNS.of(catalogue, lambda: tuple(e for e in catalogue.effects.values() if e.on is On.WORTH and (read(e, CardTarget, PRICE) or read(e, StoreTarget, WORTH))))
 
 
 def of_beds(catalogue: Catalogue) -> tuple[Effect, ...]:
     """The roots that a bed brings to each run."""
-    return tuple(e for e in catalogue.effects.values() if e.on is On.YIELD and e.unit == ROOTS and e.per is Per.EACH
-                 and any(isinstance(t, CardTarget) and t.card in catalogue.priced_in_points for t in e.each))
+    return _BEDS.of(catalogue, lambda: tuple(e for e in catalogue.effects.values() if e.on is On.YIELD and e.unit == ROOTS and e.per is Per.EACH
+                                             and any(isinstance(t, CardTarget) and t.card in catalogue.priced_in_points for t in e.each)))
 
 
 def price_of(town: Town, card: CardId) -> tuple[Fraction, Fraction] | None:
@@ -89,6 +92,7 @@ def loads_in(town: Town, card: CardId, store: StoreId, taken: int) -> int:
     return taken // size if size else 0
 
 
+@once
 def takes(town: Town, card: Card) -> Mapping[StoreId, Fraction]:
     """What the next stage takes from the stores: the card's inputs, and for a card priced in points, roots for what its clay and
     its bed don't make up of the price today, rounded up once (EN88)."""
@@ -98,6 +102,12 @@ def takes(town: Town, card: Card) -> Mapping[StoreId, Fraction]:
     loads = loads_in(town, card.id, CLAY, int(out.get(CLAY, Fraction(0)) * QUANTITY_SCALE))
     roots = ceil(found[1] - _grown(town, card.id) - sum(worth(town, CLAY, loads=n) or 0 for n in range(loads)))
     return {**out, ROOTS: out.get(ROOTS, Fraction(0)) + roots} if roots > 0 else out
+
+
+def could_take(catalogue: Catalogue, card: Card) -> frozenset[StoreId]:
+    """Every store that `takes` could ever have for the card, whatever holds."""
+    stores = frozenset(store for case in card.inputs for store in case.value)
+    return stores.union([MEALS] if STRIPS in stores else [], [ROOTS] if card.id in catalogue.priced_in_points else [])
 
 
 def first_load(catalogue: Catalogue) -> Move | None:
@@ -121,8 +131,9 @@ def first_goods(town: Town, card: CardId, went: Mapping[StoreId, int],
 
 def _load(town: Town, card: CardId, store: StoreId) -> int:
     """A load in engine units, as the rate that is said `per: used` has it. 0 while none acts."""
-    for e in town.plan.catalogue.effects.values():
-        if e.on is On.SHOWN and e.per is Per.USED and CardTarget(card) in e.within and StoreTarget(store) in e.reaches and acts(town, e):
+    said = _LOADS.of(town.plan.catalogue, lambda: tuple(e for e in town.plan.catalogue.effects.values() if e.on is On.SHOWN and e.per is Per.USED))
+    for e in said:
+        if CardTarget(card) in e.within and StoreTarget(store) in e.reaches and acts(town, e):
             return int(_amount(e) * QUANTITY_SCALE)
     return 0
 
