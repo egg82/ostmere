@@ -88,11 +88,13 @@ def _foot(img: Image.Image, x: int, up: int) -> None:
     d.line((x + 3, y + 1, x + 3, y + 4), fill=INKS["linen1"])
 
 
+@cache
 def _mat(long: int, deep: int) -> Image.Image:
     """The pack's bedroll with its pillow."""
     return mul(_sized(trim(bedroll()), long, deep), 0.9, 0.9, 0.92)
 
 
+@cache
 def _blanket(long: int, deep: int, cover: str) -> Image.Image:
     """The cloth of the same bedroll in the cover's own colours, its near edge turned back."""
     roll = trim(bedroll())
