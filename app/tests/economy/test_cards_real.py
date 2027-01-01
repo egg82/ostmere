@@ -93,7 +93,7 @@ def test_every_card_a_season_brings_comes_back(made: Catalogue) -> None:
 
 def test_every_hunt_of_the_night_can_be_tried_again(made: Catalogue) -> None:
     hunts = [c for c in made.cards.values() if c.again is Again.NIGHT]
-    assert {c.id for c in hunts} == {"cat_hunt_3", "cat_alone", "hunt_rut", "dog_off_2", "dog_kill_2", "drive_elk"}
+    assert {c.id for c in hunts} == {"cat_hunt_3", "cat_alone", "hunt_rut", "dog_off_2", "dog_kill_2", "drive_elk", "deep_again"}
     for hunt in hunts:
         only, (card,) = alone(made, hunt.id)
         done = replace(holding(), cards={card.id: CardState(stage=card.stages or 0)})

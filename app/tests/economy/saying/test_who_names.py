@@ -29,7 +29,7 @@ def asked(made: Catalogue, name: str, **states: Value) -> Answer:
 
 
 def test_whoever_is_down_below_is_named(made: Catalogue) -> None:
-    assert asked(made, "deep_down_name", deep_hurt_2="ralph") == "Ralph"
+    assert asked(made, "deep_down_name", deep_hurt_2="ralph", again_hurt=True) == "Ralph"
     with pytest.raises(NoNumber):
         asked(made, "deep_down_name")
 
