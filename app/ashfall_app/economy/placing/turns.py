@@ -16,7 +16,7 @@ from ...engine.core.ids import CardId
 from ..plan import NIGHTFALL
 from ..settling.once import once
 from ..stages import under_way
-from ..state import CardState, Economy
+from ..state import UNTOUCHED, Economy
 from ..stores import Town, acts
 from .on_crew import Crews
 
@@ -57,7 +57,7 @@ def _order(town: Town, card: Card) -> tuple[CrewId, ...]:
     assert isinstance(card.doer, ByCrew) and isinstance(turns := card.doer.crew, StateTarget)
     made = town.plan.catalogue
     crews = next(tuple(t.crew for t in e.within if isinstance(t, CrewTarget)) for e in made.speeds if CardTarget(card.id) in e.reaches)
-    state, values = town.economy.cards.get(card.id, CardState()), made.states[turns.state].values
+    state, values = town.economy.cards.get(card.id, UNTOUCHED), made.states[turns.state].values
     last = crews[values.index(str(state.settings.get(turns.state, made.states[turns.state].start)))]
     return (*(c for c in crews if c != last), last)
 
@@ -65,7 +65,7 @@ def _order(town: Town, card: Card) -> tuple[CrewId, ...]:
 def had(town: Town, card: Card) -> Mapping[CrewId, int | None]:
     """The crews that have had their stage or are on it, each with when it ends: None where none was kept, which was the first of the
     order as the setting stands."""
-    state, order = town.economy.cards.get(card.id, CardState()), _order(town, card)
+    state, order = town.economy.cards.get(card.id, UNTOUCHED), _order(town, card)
     kept = {c: at for c in order if (at := town.economy.tallies.get(_tally(card.id, c))) is not None}
     older = state.stage + under_way(state) - len(kept)
     return {**dict.fromkeys([c for c in order if c not in kept][:max(0, older)]), **kept}

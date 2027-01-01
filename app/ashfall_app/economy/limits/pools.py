@@ -19,7 +19,7 @@ from ..plan import Plan
 from ..settling.counts import count_of
 from ..settling.spans import moved
 from ..shares import NONE, WHOLE, Line, Source, Use
-from ..state import CardState, Economy
+from ..state import UNTOUCHED, Economy
 from .kinds import reached, warms
 from .later import LATER, town_stores
 
@@ -162,7 +162,7 @@ def open_to(pool: Effect, pay: Effect, tallies: Mapping[str, int]) -> int:
 
 def out_of_reach(catalogue: Catalogue, card: Card, economy: Economy) -> bool:
     """Its pool holds no more than its pay leaves, however many stages are done. A party that is out on it comes home first."""
-    return economy.cards.get(card.id, CardState()).trip is None and nothing_over(catalogue, card, economy.tallies)
+    return economy.cards.get(card.id, UNTOUCHED).trip is None and nothing_over(catalogue, card, economy.tallies)
 
 
 def nothing_over(catalogue: Catalogue, card: Card, tallies: Mapping[str, int]) -> bool:

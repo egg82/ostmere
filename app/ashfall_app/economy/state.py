@@ -11,8 +11,7 @@ from ..engine.core.segments import Segment
 from ..engine.core.state import Pause
 from .hands.days import (CardShare as CardShare, Day as Day, Mix as Mix, MixRule as MixRule, MixShare as MixShare, OnStore as OnStore, AmountMark as AmountMark, Mark as Mark, ShareMark as ShareMark, NeedIs as NeedIs, Otherwise as Otherwise,
                          Part as Part, Queued as Queued, QueuedMix as QueuedMix, QueuedRun as QueuedRun, QueuedHours as QueuedHours,
-                         QueuedTap as QueuedTap,
-                         Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, SkillAt as SkillAt,
+                         QueuedTap as QueuedTap, UNSET as UNSET, Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, SkillAt as SkillAt,
                          StoreAt as StoreAt, StoreShare as StoreShare, TapRule as TapRule, Until as Until, Waits as Waits)
 from .placing.record import TownMixes
 
@@ -88,6 +87,9 @@ class CardState:
     def begun(self) -> bool:
         """A stage is built, one is under way and so paid for, or somebody is out on it."""
         return self.stage > 0 or self.work is not None or self.trip is not None
+
+
+UNTOUCHED = CardState()
 
 
 @dataclass(frozen=True)

@@ -34,7 +34,7 @@ from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
 from .stages import between
-from .state import CardState, Economy, Queued, Trip
+from .state import UNTOUCHED, Economy, Queued, Trip
 
 OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
@@ -96,7 +96,7 @@ class Town:
     def builds(self) -> tuple[Card, ...]:
         """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
         return tuple(c for c in self.plan.builds if c.id in self.at_hand
-                     and between(self.economy.cards.get(c.id, CardState()), c) and not shut(self, c))
+                     and between(self.economy.cards.get(c.id, UNTOUCHED), c) and not shut(self, c))
 
     @cached_property
     def stopped(self) -> frozenset[str]:

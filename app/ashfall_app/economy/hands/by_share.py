@@ -4,7 +4,7 @@ After it, one of anybody's day, for a job whose start is the player's (SC81) and
 from ...design.cards import Again, ByCrew, Card
 from ...design.ids import OPENING, PLAYER
 from ..stages import players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, under_way
-from ..state import CardState, Day
+from ..state import UNTOUCHED, Day
 from ..stores import Town
 from .mixes import has_share, shares_of
 
@@ -24,7 +24,7 @@ def by_share(town: Town, card: Card) -> bool:
 def lent(town: Town, card: Card) -> bool:
     """A share began its bar, or a cure cut in on it, or it is an everyday job that any hands begin (854), or a stage that the
     player's hands aren't on: a tap can still give the bar all of the hands."""
-    state = town.economy.cards.get(card.id, CardState())
+    state = town.economy.cards.get(card.id, UNTOUCHED)
     if started_once(card):
         free = town.economy.days.get(PLAYER, Day(None)).tap != card.id
     else:
