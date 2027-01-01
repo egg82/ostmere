@@ -194,9 +194,7 @@ held_line = ["line 10 8 60 24 cord", "rect 3 5 hide2 | at 0 7", "lamp | at 1 0"]
 post = ["2 | sub 0 4 16 12 | ramp stone | each -6,33 6,33 0,36", "1 | swap blue+green blackiron | lit red+brown+yellow 0 4 14 8"]
 
 [flooded_gallery]
-_frame = "1 | drop blue | clear 18 28 10 26"
-_water = "2 | sub 0 0 80 20 | mul 0.8 0.9 1.1"
-gallery = ["_frame", "_water | at 0 38", "rect 9 1 stonedark | each 3,40 38,44 60,41 20,50"]
+gallery = ["oval 70 24 mud | at 5 32", "oval 34 16 mud | at 0 38", "oval 36 18 mud | at 44 39", "oval 66 20 slate0 | at 7 34", "oval 30 12 slate0 | at 3 40", "oval 32 14 slate0 | at 45 41", "oval 34 8 slate1 | fade 0.6 | at 22 40", "rect 9 1 slate2 | each 12,43 44,49 58,40 26,52", "rect 1 1 ink | fade 0.004 | each 0,0 79,57"]
 
 [wooden_wedge]
 wedge = { rows = ".............oo .........ooollo .....ooollllllo ..oollllllmmmmo ollmmmmmmmmmmdo .oddddddddddddo ..ooooooooooooo", o = "outline", l = "wood3", m = "wood2", d = "wood1" }
