@@ -125,11 +125,11 @@ def retired_in(town: Town, mix: MixId) -> tuple[CardId, ...]:
     One that only waits, or whose store ran out, or that is finished, stops nothing."""
     known = _RETIRED.of((town.economy.mixes, town.facts.stands), dict[MixId, tuple[CardId, ...]])
     if mix not in known:
-        known[mix] = tuple(card for card in saved_shares(town, mix) if _stops(town, card))
+        known[mix] = tuple(card for card in saved_shares(town, mix) if stops(town, card))
     return known[mix]
 
 
-def _stops(town: Town, card: CardId) -> bool:
+def stops(town: Town, card: CardId) -> bool:
     return retired(town, card) and not ran_out(town, card) and share_to(town, card) is not None
 
 
@@ -161,15 +161,19 @@ def share_to(town: Town, card: CardId) -> CardId | None:
     return first(work.share_to, town.facts.holds) if work else None
 
 
+def took_place(town: Town, card: CardId) -> tuple[CardId, ...]:
+    """Those that took its place, one after another: the last of them has it now. Empty where none did."""
+    out = (card,)
+    while retired(town, out[-1]) and (new := share_to(town, out[-1])) and new not in out:
+        out = (*out, new)
+    return out[1:]
+
+
 def places_taken(town: Town) -> Mapping[CardId, tuple[CardId, ...]]:
     """Of each card that took another's place: all whose place it has, through others too (SC24)."""
-    to = {old: new for old in town.plan.catalogue.can_give_way if retired(town, old) and (new := share_to(town, old))}
     out = dict[CardId, tuple[CardId, ...]]()
-    for old in to:
-        at, passed = old, {old}
-        while (at := to.get(at, at)) not in passed:
-            passed.add(at)
-            out[at] = (*out.get(at, ()), old)
+    for old in town.plan.catalogue.can_give_way:
+        out |= {at: (*out.get(at, ()), old) for at in took_place(town, old)}
     return out
 
 

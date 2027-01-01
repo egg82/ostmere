@@ -15,7 +15,7 @@ from ...economy.hands.claims import claim_of, going
 from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running
-from ...economy.hands.mixes import before_next, controlling, goes_by, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
+from ...economy.hands.mixes import before_next, controlling, goes_by, retired_in, rule_holds, runs, shares_of, spare, took_place, waiting
 from ...economy.hands.people import day_key, folk_of, jobs_of_crews, one_named
 from ...economy.placing.on_crew import in_town
 from ...economy.hands.times import run_takes
@@ -76,10 +76,10 @@ def spare_mixes(d: Desk) -> frozenset[MixId]:
 
 
 def greyed(d: Desk) -> dict[MixId, tuple[CardId, CardId]]:
-    """Each mix that has stopped, with the job that is over and the one that took its place, once that one is open (SC43)."""
+    """Each mix that has stopped, with the job that is over and the one that has its place now, once that one is open (SC43)."""
     gone = {m.id: retired_in(d.at.town, m.id) for m in d.save.economy.mixes}
     return {mix: (cards[0], new) for mix, cards in gone.items()
-            if cards and (new := share_to(d.at.town, cards[0])) and d.facts.holds(d.catalogue.cards[new].when)}
+            if cards and d.facts.holds(d.catalogue.cards[new := took_place(d.at.town, cards[0])[-1]].when)}
 
 
 def days(d: Desk) -> tuple[DayView, ...]:

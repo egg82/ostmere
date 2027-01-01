@@ -13,6 +13,7 @@ from ...design.ids import CrewId, PersonId, StateId
 from ...economy.cards import state_of
 from ...economy.hands.days import only, waits_of
 from ...economy.hands.first_shares import ALL, fresh
+from ...economy.needs.rules_over import goes_on_with
 from ...economy.skills.tops import lift_of, reach
 from ...economy.stages import price
 from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, OnStore, Part, Rule, TapRule
@@ -48,19 +49,31 @@ def chosen_late(save: Save, catalogue: Catalogue) -> Save:
     return replace(save, story=replace(save.story, states={**save.story.states, **missing}))
 
 
-def names_heirs(save: Save, catalogue: Catalogue, facts: Facts) -> Save:
-    """A rule on a card that outlives the stretch names the card that has its share, from when the row says (ruling 1157)."""
-    if HANDED not in save.story.since:
+def names_heirs(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town]) -> Save:
+    """A rule on a card that outlives the stretch names the card that has its share, from when the row says (ruling 1157). One on a job whose
+    place another took names that one once it is open, if it does what the rule is there for (1183)."""
+    gives_way = {*catalogue.can_give_way}
+    if all(not isinstance(r, TapRule) or r.card not in gives_way for day in save.economy.days.values() for r in day.rules):
         return save
-    to = {card: heir for card, (until, heir) in catalogue.heirs.items() if facts.holds(until)}
-    days = {who: _named_anew(day, to) for who, day in save.economy.days.items() if any(isinstance(r, TapRule) and r.card in to for r in day.rules)}
+    town = town_of(save)
+    days = {who: _named_anew(day, rules) for who, day in save.economy.days.items() if (rules := tuple(_named(town, r) for r in day.rules)) != day.rules}
     return replace(save, economy=replace(save.economy, days={**save.economy.days, **days})) if days else save
 
 
-def _named_anew(day: Day, to: Mapping[CardId, CardId]) -> Day:
-    """The same conditions, place and state. Of two on that card that now wait on the same, the first stays."""
-    rules = tuple(replace(rule, card=to.get(rule.card, rule.card)) if isinstance(rule, TapRule) else rule for rule in day.rules)
-    asks = [(rule.card, frozenset(waits_of(rule))) if isinstance(rule, TapRule) and rule.card in to.values() else None for rule in rules]
+def _named(town: Town, rule: Rule) -> Rule:
+    if not isinstance(rule, TapRule):
+        return rule
+    made = town.plan.catalogue
+    if rule.card in made.heirs and town.facts.holds(made.heirs[rule.card][0]):
+        rule = replace(rule, card=made.heirs[rule.card][1])
+    new = goes_on_with(town, rule)
+    return replace(rule, card=new) if new and town.facts.holds(made.cards[new].when) else rule
+
+
+def _named_anew(day: Day, rules: tuple[Rule, ...]) -> Day:
+    """The same conditions, place and state. Of two on a card newly named that now wait on the same, the first stays."""
+    new = {rule.card for rule, was in zip(rules, day.rules) if isinstance(rule, TapRule) and rule != was}
+    asks = [(rule.card, frozenset(waits_of(rule))) if isinstance(rule, TapRule) and rule.card in new else None for rule in rules]
     return only(replace(day, rules=rules), [n for n, ask in enumerate(asks) if ask is None or ask not in asks[:n]])
 
 
