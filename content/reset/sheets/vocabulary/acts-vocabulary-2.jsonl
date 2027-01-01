@@ -218,7 +218,7 @@
 {"field": "scope", "value": "john's bed", "what": "only john's bed"}
 {"field": "scope", "value": "kate's other reading waits", "what": "only kate's other reading waits"}
 {"field": "scope", "value": "kept at home jobs until healed", "what": "only kept at home jobs until healed"}
-{"field": "scope", "value": "kin_beds, each bed", "what": "only kin beds, each bed"}
+{"field": "scope", "value": "kin_beds", "what": "the play iii-6 id"}
 {"field": "scope", "value": "kitchen", "what": "only kitchen"}
 {"field": "scope", "value": "ladle", "what": "only ladle"}
 {"field": "scope", "value": "lamp over the step", "what": "only lamp over the step"}

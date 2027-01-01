@@ -3,7 +3,7 @@ older card and takes its people on."""
 from collections.abc import Mapping
 from dataclasses import replace
 
-from ..design.cards import Again, Card, EachSeason
+from ..design.cards import Again, ByParty, Card, EachSeason
 from ..design.conditions import Fact, Name
 from ..engine.core.ids import CardId, StoreId
 from .cards import base, set_now, state_of
@@ -71,15 +71,16 @@ def returned(town: Town) -> tuple[Economy, tuple[Name, ...]]:
 
 
 def taken_over(town: Town) -> tuple[Economy, tuple[Name, ...]]:
-    """The people out on the older card go on with the newer one at once. The older stands where it was."""
+    """The people out on the older card go on with the newer one at once, or are home if no party goes on that. The older stands where it was."""
     for card in town.plan.takers:
         for when, older in card.takes_over:
             old, new = state_of(town.economy, older), state_of(town.economy, card.id)
             if old.trip and not new.trip and not finished(new, card) and town.facts.holds(when):
+                home = replace(old, work=None, ends=None, whole_day=False, held=False, lit=False, trip=None, last_trip=old.trip)
+                if not isinstance(card.doer, ByParty):
+                    return written(town.economy, {older: home})
                 went = replace(old.trip, left_at=town.economy.time, back_at=town.economy.time + base(card, town.facts), settings=set_now(card, town.facts))
-                return written(town.economy, {
-                    older: replace(old, work=None, ends=None, whole_day=False, held=False, lit=False, trip=None, last_trip=old.trip),
-                    card.id: replace(new, trip=went)})
+                return written(town.economy, {older: home, card.id: replace(new, trip=went)})
     return town.economy, ()
 
 

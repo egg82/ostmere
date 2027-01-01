@@ -32,6 +32,7 @@ ASHED, BEDDED = "ashed:", "bedded:"
 and the beds counted (EN165)."""
 _INTAKES: Same[Mapping[Source, Effect]] = Same()
 _SOWN: Same[frozenset[EffectId]] = Same()
+_STANDING: Same[frozenset[EffectId]] = Same()
 _WARMED: Same[tuple[Effect, ...]] = Same()
 BEDS, LATE_BEDS = StoreId("beds"), StateTarget(StateId("late_beds"))
 BEDS_STORE = StoreTarget(BEDS)
@@ -104,6 +105,13 @@ def of_sown(catalogue: Catalogue) -> frozenset[EffectId]:
         and StoreTarget(StoreId("meals")) in e.reaches and any(BEDS_STORE in pay.reaches for pay, _ in catalogue.cards[e.after.card].pays)))
 
 
+def of_standing(catalogue: Catalogue) -> frozenset[EffectId]:
+    """The meals a day that each stage of a card makes where it stands, with no beds of the town's among its pays (iii-6/r_kin_bed_food)."""
+    return _STANDING.of(catalogue, lambda: frozenset(
+        e.id for e in catalogue.effects.values() if e.on is On.YIELD and e.op is Do.ADD and e.per is Per.DAY and e.each and e.each == e.within
+        and all(isinstance(t, CardTarget) for t in e.each) and StoreTarget(StoreId("meals")) in e.reaches) - of_sown(catalogue))
+
+
 def ash_turned(catalogue: Catalogue, economy: Economy, facts: KeptFacts, clear: bool) -> Mapping[str, int]:
     """The tallies without the last Clear's share of ashed beds, and at a turn into the Clear with this one's."""
     out = {name: n for name, n in economy.tallies.items() if not name.startswith((ASHED, BEDDED))}
@@ -122,10 +130,13 @@ def warmed(catalogue: Catalogue) -> tuple[Effect, ...]:
 
 def of_the_beds(catalogue: Catalogue, effect: EffectId, tallies: Mapping[str, int], acting: Callable[[Effect], bool]) -> Fraction:
     """What the beds multiply a rate by, if they make it: the working's warmth, and of what each crop rate adds, the share of
-    the beds that got their full ash."""
-    if effect not in of_sown(catalogue):
+    the beds that got their full ash, which is counted of the town's own beds alone."""
+    sown = effect in of_sown(catalogue)
+    if not sown and effect not in of_standing(catalogue):
         return WHOLE
     warmth = prod((w.amount for w in warmed(catalogue) if isinstance(w.amount, Fraction) and acting(w)), start=WHOLE)
+    if not sown:
+        return warmth
     return prod((1 + (crop.amount - 1) * Fraction(tallies[ASHED + crop.id], tallies[BEDDED + crop.id])
                  for crop in crops(catalogue) if ASHED + crop.id in tallies and isinstance(crop.amount, Fraction)), start=warmth)
 
