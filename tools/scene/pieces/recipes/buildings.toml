@@ -30,11 +30,12 @@ low_whole = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.7
 # The Clear's frost along the top edges of a new roof, and on the roof alone.
 camp_frost = ["_house", "_cut_thatch | dust frost 2"]
 low_frost = ["_house", "_low_roof | swap brown+yellow+light thatch | mul 0.8 0.74 0.62 | dust frost 2"]
-_doorway = "rect 17 19 ember1 | hearth fire | lit"
-low_lit = ["low_whole", "_doorway | at 48 96"]
-low_frost_lit = ["low_frost", "_doorway | at 48 96"]
-camp_lit = ["camp_whole", "_doorway | at 48 96"]
-camp_frost_lit = ["camp_frost", "_doorway | at 48 96"]
+# By night a board stands before the door, so what shows is the light through a gap between two boards on either side.
+_gaps = ["rect 10 1 ember2 | lit | each 21,109 82,109", "rect 6 1 flame | lit | each 23,109 84,109"]
+low_lit = ["low_whole", "_gaps"]
+low_frost_lit = ["low_frost", "_gaps"]
+camp_lit = ["camp_whole", "_gaps"]
+camp_frost_lit = ["camp_frost", "_gaps"]
 under_earth = "clay_heap.heap"
 loft_timber = ["pole_bridge.planks", "roof_props.prop | turn | ramp wetwood | each 2,-7 6,-3"]
 hall_posts = ["_cut_posts", "rect 1 1 ink | fade 0.004 | each 0,12 110,119"]
