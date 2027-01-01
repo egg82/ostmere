@@ -168,6 +168,11 @@
 {"id": "gallery_stair", "picture": "gallery", "at": [60, 250], "for": "the deep stair and its lamps", "holds": 4, "row": [20, 0], "during": "from iii-3"}
 {"id": "gallery_low_door", "picture": "gallery", "at": [190, 230], "for": "the low door, with the keepers in two rows", "holds": 2, "row": [18, 0], "footprint": {"w": 36, "h": 30}, "box": [150, 194, 186, 224], "during": "from iii-3"}
 {"id": "gallery_keepers", "picture": "gallery", "at": [250, 112], "for": "stone keepers along the back wall", "holds": 3, "row": [30, 0], "during": "seen:first_keeper"}
+{"id": "gallery_middle", "picture": "gallery", "at": [230, 212], "for": "the middle of the floor, clear all round", "holds": 1, "during": "iii-1"}
+{"id": "gallery_down", "picture": "gallery", "at": [318, 196], "for": "on the floor, by the keeper", "holds": 1, "during": "iii-1"}
+{"id": "gallery_by", "picture": "gallery", "at": [58, 224], "for": "back from the middle, by the props", "holds": 3, "row": [34, 0], "during": "iii-1"}
+{"id": "gallery_dog", "picture": "gallery", "at": [424, 262], "for": "on the floor at the front right, out of the middle", "holds": 1, "during": "iii-1"}
+{"id": "gallery_out", "picture": "gallery", "at": [300, 152], "for": "a keeper out on the floor, clear of the cold door", "holds": 1, "during": "iii-1"}
 {"id": "spring_pool", "picture": "spring", "at": [220, 220], "for": "the pool, its ledge and its outflow", "holds": 3, "row": [18, 0], "footprint": {"w": 130, "h": 90}, "box": [200, 120, 330, 210], "during": "seen:B27"}
 {"id": "spring_crack", "picture": "spring", "at": [60, 170], "for": "the crack, and the line of people in front of it", "holds": 11, "row": [13, 0], "footprint": {"w": 40, "h": 90}, "box": [40, 70, 80, 160], "during": "seen:B27"}
 {"id": "low_room_cot", "picture": "low_room", "at": [100, 96], "for": "the cot, the cup and the slate", "holds": 1, "footprint": {"w": 50, "h": 40}, "box": [40, 50, 90, 90], "during": "done:low_door"}
