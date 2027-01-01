@@ -917,6 +917,7 @@
     "need_out": null,
     "brought": null,
     "ends_at": null,
+    "ends_holding": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -929,6 +930,7 @@
     "need_out": null,
     "brought": null,
     "ends_at": null,
+    "ends_holding": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -941,6 +943,7 @@
     "need_out": null,
     "brought": null,
     "ends_at": null,
+    "ends_holding": null,
     "helps": [],
     "waiting": [],
     "new_rule": null

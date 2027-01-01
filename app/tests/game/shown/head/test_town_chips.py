@@ -9,9 +9,10 @@ from ashfall_app.economy.needs.town import LEFT, NEED, RESTED, slower
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
-from ashfall_app.game.api import view
+from ashfall_app.game.api import advance, view
 from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
+from ashfall_app.game.save import Save
 from tests.game.shown.test_out_and_left import fires
 from tests.story.conftest import made
 
@@ -38,3 +39,18 @@ def test_tired_says_what_the_pool_lacks_for_each_pair_of_hands(made: Catalogue, 
     seen = view(replace(save, economy=replace(save.economy, tallies=tallies)), made)
     why = next(chip.brought for chip in seen.felt if chip.state == "tired")
     assert why is not None and why.text == f"Everybody has about {said} of work to rest off."
+
+
+def test_the_amount_that_hunger_shows_is_the_one_it_ends_at(made: Catalogue) -> None:
+    save = fires(made)
+
+    def holding(at: Save, units: int) -> Save:
+        stores = {**at.economy.stores, StoreId("meals"): Segment(at.economy.time, units, 0)}
+        economy = replace(at.economy, stores=stores, cards={**at.economy.cards, CardId("cook_pot"): CardState(1)})
+        return advance(settled(replace(at, economy=economy), made, Seam()), made, at.economy.time + 1).save
+
+    hungry = holding(save, 0)
+    shown = next(c.ends_holding for c in view(hungry, made).felt if c.state == "hungry")
+    assert shown is not None and shown[1] > 0
+    assert any(c.state == "hungry" for c in view(holding(hungry, shown[1] - 1), made).felt)
+    assert not any(c.state == "hungry" for c in view(holding(hungry, shown[1]), made).felt)
