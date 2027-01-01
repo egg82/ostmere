@@ -296,7 +296,7 @@
 {"record": "ii-6/larder_iron", "day": "latched_larder", "night": "latched_larder", "fit": "best", "wants": null}
 {"record": "ii-6/larder_warded", "day": "warded", "night": "warded", "fit": "best", "wants": null}
 {"record": "ii-6/dug_hole", "day": [{"when": "stage:dig_store>=2", "state": "dig_walled"}, {"when": "always", "state": "dig_hole"}], "night": [{"when": "stage:dig_store>=2", "state": "dig_walled"}, {"when": "always", "state": "dig_hole"}], "fit": "best", "wants": null}
-{"record": "ii-6/dug_store", "day": "slab", "night": "slab", "fit": "near", "wants": "the pole beside the slab"}
+{"record": "ii-6/dug_store", "day": "slabbed", "night": "slabbed", "fit": "best", "wants": null}
 {"record": "ii-6/ridge_cat", "day": "big", "night": null, "fit": "best", "wants": null}
 {"record": "ii-6/cat_pelt", "day": "pelt", "night": "pelt", "fit": "best", "wants": null}
 {"record": "ii-6/pelts_grey", "piece": "pegged_pelts", "day": "row", "night": "row", "fit": "near", "wants": "grey pelts, and six when hair_two"}
