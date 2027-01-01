@@ -16,7 +16,7 @@ from .cardlife.parties import lasts_now, leaves_now, repaced
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
 from .cardlife.rounds import GO_ON, Over as Over, unnoticed
 from .cardlife.comes_round import coming
-from .cards import finish, state_of, withdrawn
+from .cards import finish, state_of
 from .changes import came_home_empty, held_up, stops_short
 from .working.feeding import added
 from .fires import fired
@@ -37,6 +37,7 @@ from .bill.prices import at_once
 from .limits.floors import backings_now
 from .limits.runs import takes
 from .nights.guards import pins_down
+from .nights.sheets import withdrawn
 from .limits.pools import nothing_over
 from .skills.learning import lifted
 from .cardlife.aside import goes_to
