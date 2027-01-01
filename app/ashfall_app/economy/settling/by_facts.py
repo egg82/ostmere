@@ -14,6 +14,9 @@ from ...engine.core.ids import StoreId
 from ..shares import NONE
 from ..state import Hurt
 
+LOST = frozenset({"dead", "hollowed", "gone"})
+"""What a person's own state says of somebody who isn't coming back."""
+
 _PEOPLE, _COSTS = Same[tuple[PersonId, ...]](4), Same[tuple[Mapping[StoreId, Fraction], ...]](4)
 _HURT, _BUT_HURT = Same[tuple[PersonId, ...]](4), Same[frozenset[PersonId]](4)
 
@@ -51,6 +54,10 @@ def said_hurt(catalogue: Catalogue, facts: KeptFacts) -> tuple[PersonId, ...]:
 def lives_at(facts: KeptFacts, person: PersonId) -> Value | frozenset[str]:
     """What the person's own state says of where they are."""
     return facts.value((Fact.STATE, state_of(person)))
+
+
+def off_for_good(facts: KeptFacts, person: PersonId) -> bool:
+    return lives_at(facts, person) in LOST
 
 
 def state_of(person: PersonId) -> StateId:

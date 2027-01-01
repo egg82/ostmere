@@ -94,7 +94,7 @@
 {"id": "bench_evening.8", "in": "bench_evening", "seq": 8, "who": "telling", "when": "bench_by=robert", "text": "", "from": "new", "silent": true}
 {"id": "bench_evening.8.v2", "in": "bench_evening", "seq": 8, "who": "edward", "when": "anne_is=town", "text": "I'll have that arm now, Lucy.", "from": "new"}
 {"id": "bench_evening.8.v3", "in": "bench_evening", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "turn_clear.1", "in": "turn_clear", "seq": 1, "who": "telling", "when": "always", "text": "The whole town has walked up to the top of the ridge in the dark, in lined coats. Then it gets light, and goes on getting lighter. There's no cloud in the sky and no ash, from one side of it to the other.", "from": "new"}
+{"id": "turn_clear.1", "in": "turn_clear", "seq": 1, "who": "telling", "when": "always", "text": "The whole town has walked up to the top of the ridge, in lined coats. It's getting lighter, and it goes on getting lighter. There's no cloud in the sky and no ash, from one side of it to the other.", "from": "new"}
 {"id": "turn_clear.2.1", "in": "turn_clear", "seq": 2, "who": "telling", "when": "laid_piles=1", "text": "", "from": "new", "sets": {"shoes_due": 1}, "silent": true}
 {"id": "turn_clear.2.2", "in": "turn_clear", "seq": 2, "who": "telling", "when": "laid_piles=2", "text": "", "from": "new", "sets": {"shoes_due": 2}, "silent": true}
 {"id": "turn_clear.2.3", "in": "turn_clear", "seq": 2, "who": "telling", "when": "laid_piles=3", "text": "", "from": "new", "sets": {"shoes_due": 3}, "silent": true}
@@ -114,7 +114,7 @@
 {"id": "turn_clear.8.v3", "in": "turn_clear", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "turn_clear.9", "in": "turn_clear", "seq": 9, "who": "hugh", "when": "pair_at=town | pair_at=gate", "text": "Is it this bright every day? Sorry.", "from": "path"}
 {"id": "turn_clear.9.v2", "in": "turn_clear", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "turn_clear.10", "in": "turn_clear", "seq": 10, "who": "giles", "when": "pair_at=town | pair_at=gate", "text": "At first light, yes.", "from": "path"}
+{"id": "turn_clear.10", "in": "turn_clear", "seq": 10, "who": "giles", "when": "pair_at=town | pair_at=gate", "text": "When it's clear, yes.", "from": "path"}
 {"id": "turn_clear.10.v2", "in": "turn_clear", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "turn_clear.11", "in": "turn_clear", "seq": 11, "who": "telling", "when": "pair_at=town | pair_at=gate", "text": "The others start down, a few at a time. Hugh's still there, and his hand is at his side.", "from": "new"}
 {"id": "turn_clear.11.v2", "in": "turn_clear", "seq": 11, "who": "telling", "when": "pair_at=camp", "text": "The others start down, a few at a time. From here you can see the camp. One small figure's standing in front of it, facing the sun.", "from": "new"}
@@ -271,9 +271,9 @@
 {"id": "far_settled.11", "in": "far_settled", "seq": 11, "who": "telling", "when": "table_way=broken", "text": "Elizabeth looks into his bowl, and tells everybody what's in it. The whole near end laughs, and so does she.", "from": "new"}
 {"id": "far_settled.11.v2", "in": "far_settled", "seq": 11, "who": "telling", "when": "table_way=reserve", "text": "The whole near end laughs. Elizabeth's laughing too, and she has to put her bowl down.", "from": "new"}
 {"id": "far_settled.11.v3", "in": "far_settled", "seq": 11, "who": "telling", "when": "always", "text": "John says it. The near end laughs, and so does Ulric, and he opens the door.", "from": "new"}
-{"id": "far_morning.1", "in": "far_morning", "seq": 1, "who": "telling", "when": "constance_is=hurt", "text": "People are sweeping already. Constance is sitting up in her bed by the fire. The lamp beside her has burned out, and she hasn't slept.", "from": "new"}
-{"id": "far_morning.1.v2", "in": "far_morning", "seq": 1, "who": "telling", "when": "always", "text": "People are sweeping already. Constance stands up at the far end. The lamp beside her has burned out, and she hasn't been to bed.", "from": "new"}
-{"id": "far_morning.2", "in": "far_morning", "seq": 2, "who": "constance", "when": "always", "text": "Nobody has said we can't, so we're keeping our door and our store, and we'll stand our share of the guard. I'm saying it this morning so that nobody hears it first at the wedding.", "from": "path"}
+{"id": "far_morning.1", "in": "far_morning", "seq": 1, "who": "telling", "when": "constance_is=hurt", "text": "People are sweeping. Constance is sitting up in her bed by the fire. The lamp beside her has burned out, and she hasn't slept.", "from": "new"}
+{"id": "far_morning.1.v2", "in": "far_morning", "seq": 1, "who": "telling", "when": "always", "text": "People are sweeping. Constance stands up at the far end. The lamp beside her has burned out, and she hasn't been to bed.", "from": "new"}
+{"id": "far_morning.2", "in": "far_morning", "seq": 2, "who": "constance", "when": "always", "text": "Nobody has said we can't, so we're keeping our door and our store, and we'll stand our share of the guard. I'm saying it now so that nobody hears it first at the wedding.", "from": "path"}
 {"id": "far_morning.3.v2", "in": "far_morning", "seq": 3, "who": "telling", "when": "constance_is=hurt", "text": "The sweeping has stopped. Two people from the near end pick up a bench and start carrying it over.", "from": "new"}
 {"id": "far_morning.3", "in": "far_morning", "seq": 3, "who": "telling", "when": "always", "text": "The sweeping has stopped. Two people from the near end pick up a bench and start carrying it down.", "from": "new"}
 {"id": "far_morning.4", "in": "far_morning", "seq": 4, "who": "constance", "when": "always", "text": "I told a town once that there was enough to last the Still. It was nine days short, and they found that out from an empty shelf.", "from": "new"}

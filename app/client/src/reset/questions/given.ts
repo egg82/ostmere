@@ -1,6 +1,7 @@
 // Where the player lands after a question: what the answer just given took, or that the question has gone, until dismissed.
 import { el } from "../../ui/dom";
-import { itemsNeeded, nameFor } from "../shell/amounts";
+import { goodsList } from "../scene/saying";
+import { gains } from "../shell/amounts";
 import type { ScreenContext } from "../shell/screen";
 import { cross } from "../talk/cross";
 import { takes } from "./says";
@@ -33,10 +34,7 @@ export function givenNode(ctx: ScreenContext): HTMLElement[] {
   const a = ctx.asking.given;
   if (!a || takes(a).length === 0) return out;
   const said = el("div");
-  for (const p of a.cost) {
-    const n = itemsNeeded(p.need_units);
-    said.append(el("p", "", ctx.word("spent", { n, item: nameFor(p, n) })));
-  }
+  if (a.cost.length > 0) said.append(goodsList(ctx, "goods", gains([], a.cost.map((p) => ({ ...p, units: -p.need_units })))));
   for (const work of takes({ ...a, cost: [] })) said.append(el("p", "", work));
   out.push(dismissable(ctx, said, () => { ctx.asking.given = null; }));
   return out;

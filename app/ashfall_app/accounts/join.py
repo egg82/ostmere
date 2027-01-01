@@ -21,6 +21,7 @@ import ashfall_app
 from ..db import accounts as rows
 from ..db import codes as code_rows
 from ..db import joins
+from ..db import reminders as reminder_rows
 from ..db.joins import Holds
 from . import sessions
 
@@ -85,6 +86,7 @@ def join(conn: Connection, token: str | None, via: Via, secret: bytes, now: date
         joins.move_town(conn, here, there)
     moved = joins.move_sessions(conn, here, there)
     joins.move_reminders(conn, here, there)
+    reminder_rows.keep_newest_devices(conn, there, sessions.PER_ACCOUNT)
     rows.keep_newest_sessions(conn, there, sessions.PER_ACCOUNT)
     joins.carry_words(conn, here, there)
     joins.delete_empty_account(conn, here)

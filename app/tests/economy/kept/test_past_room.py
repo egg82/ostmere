@@ -10,6 +10,7 @@ from ashfall_app.design.ids import EffectId
 from ashfall_app.design.records import Move
 from ashfall_app.economy.changes import admitted
 from ashfall_app.economy.cards import finish
+from ashfall_app.economy.loads import brought
 from ashfall_app.economy.state import CardState
 from ashfall_app.economy.steps import Change, Firing, apply, town
 from ashfall_app.economy.stores import cap
@@ -68,6 +69,15 @@ def test_a_load_of_the_opening_that_comes_again_still_stops_at_the_room(made: Ca
     room = cap(town(holding(dry_wood=0), made, facts), StoreId("dry_wood")) // units(1)
     after = apply(holding(dry_wood=room - 2), made, facts, (nine,)).economy
     assert there(after, "dry_wood") == room
+
+
+def test_what_a_trip_is_said_to_have_brought_is_what_its_store_gained(made: Catalogue) -> None:
+    trip = made.cards[CardId("deep_again")]
+    facts = facts_of(made, {**OPEN, (Fact.STATE, "deep_load"): "ore"})
+    room = cap(town(holding(ruddle=0), made, facts), StoreId("ruddle")) // units(1)
+    after = apply(holding(ruddle=room - 10), made, facts, (trip.pays[0][0],)).economy
+    assert there(after, "ruddle") == room
+    assert brought.of(after.tallies, trip.id, after.time) == ((StoreId("ruddle"), units(10)),)
 
 
 def test_a_scene_s_gift_goes_in_whole_once_the_piles_have_theirs() -> None:

@@ -26,6 +26,9 @@ ConsumerId = NewType("ConsumerId", str)
 economy knows, such as the camp fire."""
 
 PLAYER = PersonId("player")
+PLAYER_IS = StateId("player_is")
+ON_THE_ROAD = "road"
+"""What `PLAYER_IS` says where the player stays away between jobs. On a job it goes on saying they are in town."""
 WALK_ALONE = "walk_alone"
 """The scope of a rate that counts only on a walk the player makes alone."""
 

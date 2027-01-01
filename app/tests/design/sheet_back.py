@@ -77,7 +77,7 @@ def beat(b: Beat) -> Said:
     lands = (f"card:{b.lands.card}@{b.lands.stage}" if isinstance(b.lands, OnStage) else "now" if isinstance(b.lands, OnInstant)
              else "light" if b.lands.light else "visit")
     return {"id": b.id, "when": when(b.when), "hush": when(b.hush), "lands": lands, "light": b.light, "who": list(b.who), "place": b.place,
-            "backdrop": b.backdrop, "sets": sets(b.sets), "at_once": b.at_once, "repeats": b.repeats, "says": b.says,
+            "backdrop": b.backdrop, "sets": sets(b.sets), "at_once": b.at_once, "repeats": b.repeats, "light_only": b.light_only, "says": b.says,
             "waits_for": list(b.waits_for), "reopens": [{"when": when(w), "card": c} for w, c in b.reopens],
             "clears": [{"when": when(c.when), "scene": c.scene, "states": list(c.states)} for c in b.clears],
             "bill_from": b.bill_from and when(b.bill_from), "seats": list(b.seats) if isinstance(b.seats, tuple) else b.seats, "heard": list(b.heard), **moves(b.moves),

@@ -24,6 +24,13 @@ export const itemsStored = (store: Wire["Store"] | undefined, units: number): st
 /** A thing's name beside a number, by the number as it is shown. */
 export const nameFor = (a: { name: string; one: string | null }, shown: string): string => (shown === "1" ? a.one ?? a.name : a.name);
 
+export interface Gain { readonly out: boolean; readonly n: string; readonly item: string }
+/** What has gone into the stores, or out of them, as it is said. What comes to no whole thing isn't. */
+export const gains = (stores: readonly Wire["Store"][], amounts: readonly Wire["Amount"][]): Gain[] => amounts.flatMap((a) => {
+  const n = a.units < 0 ? itemsNeeded(a.units) : itemsStored(stores.find((s) => s.store === a.store), a.units);
+  return n === "0" ? [] : [{ out: a.units < 0, n, item: nameFor(a, n) }];
+});
+
 /** A rule's level, as the player set it: it is typed and read back, parts and all. */
 export const itemsSet = (units: number): string => String(Math.ceil((units / UNITS_PER_ITEM) * 10) / 10);
 

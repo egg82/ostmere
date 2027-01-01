@@ -100,13 +100,13 @@ def _sitter(n: int) -> Image.Image:
 
 
 def _supper() -> Image.Image:
-    """A fish cooking on a flat stone, both the packs'."""
+    """A cooked fish on a flat stone, both the packs', at half their size to fit the people beside it."""
     stone = kit.load("elements_castlecatacomb_4.6.25/recolor_timefantasy/RPGMAKER/1X/tilesets/tileB_cc1.png").crop((80, 0, 96, 16))
     fish = kit.load("tf_farmandfort/IconSet/tf_icon_16.png").crop((128, 256, 144, 272))
     out = Image.new("RGBA", (20, 16), CLEAR)
     out.alpha_composite(mul(kit.resize(recolour(stone.crop(stone.getbbox()), "stone"), (20, 12)), 0.72, 0.72, 0.76), (0, 4))
-    out.alpha_composite(mul(fish.crop(fish.getbbox()), 0.58, 0.58, 0.6), (4, 2))
-    return out
+    out.alpha_composite(mul(fish.crop(fish.getbbox()), 0.46, 0.44, 0.44), (4, 2))
+    return kit.resize(out, (10, 8))
 
 
 def hot_pool() -> States:
@@ -119,7 +119,7 @@ def hot_pool() -> States:
         at, layer = _canvas(x, y), Image.new("RGBA", size, CLEAR)
         layer.paste(_sitter(n), (at[0] - FEET[0], at[1] - FEET[1]))
         people.alpha_composite(layer)
-    people.alpha_composite(_supper(), _canvas(142, 94))
+    people.alpha_composite(_supper(), _canvas(147, 102))
 
     def frame(t: float) -> Image.Image:
         steam_up = steaming(t)

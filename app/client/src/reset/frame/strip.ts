@@ -2,7 +2,7 @@
 // bottom, as many as fit whole, and between them replies and this visit's talk (talk/talk.ts). Its room is set by css/frame.css, and what it says never changes it.
 import { el } from "../../ui/dom";
 import { told } from "../party/ended";
-import { endKey, owedBy, playOf, shortScene, type Play } from "../scene/play";
+import { endKey, owedBy, playOf, shortScene, wordsOf, type Play } from "../scene/play";
 import { lineNode } from "../scene/saying";
 import { cues } from "../sound/cues";
 import type { ScreenContext, View } from "../shell/screen";
@@ -77,7 +77,7 @@ export class Strip {
 
   /** Whether what these jobs said will be read here: it fits whole with what comes after it, and the strip is one that is on the page. */
   fits(view: View, ends: readonly View["ended"][number][]): boolean {
-    const top = view.top_line, lines = ends.filter((e) => !this.stood.has(endKey(e))).flatMap((e) => e.lines);
+    const top = view.top_line, lines = ends.filter((e) => !this.stood.has(endKey(e))).flatMap((e) => wordsOf(view, e));
     if (lines.length === 0) return true;
     if (view.opened !== null) return this.holds(lines);
     if (!wide() && !phone()) return false;
@@ -93,7 +93,7 @@ export class Strip {
   short(view: View, past: ReadonlySet<string>, drawing: string | null): Play | null {
     if (!wide() && !phone()) return null;
     const owed = owedBy(view, past);
-    return shortScene(view, past, drawing, (lines) => this.holds([...lines, ...owed.flatMap((e) => e.lines).filter((l) => !lines.includes(l))]));
+    return shortScene(view, past, drawing, (lines) => this.holds([...lines, ...owed.flatMap((e) => wordsOf(view, e)).filter((l) => !lines.includes(l))]));
   }
 
   /** Says that scene. */
@@ -146,8 +146,9 @@ export class Strip {
   /** The last line of each job, or all of one that is `owed`, which had no scene. */
   private sayEnds(view: View, owed: View["ended"]): void {
     for (const e of told(view).filter((e) => (!e.replaced || (e.unheard && view.opened === null)) && e.lines.length > 0)) {
-      if (owed.includes(e)) e.lines.slice(0, -1).forEach((l, i) => { this.say(`${e.card} ${e.at} ${i}`, l); });
-      this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, e.lines.length > 1 && !owed.includes(e));
+      const lines = wordsOf(view, e);
+      if (owed.includes(e)) lines.slice(0, -1).forEach((l, i) => { this.say(`${e.card} ${e.at} ${i}`, l); });
+      this.say(`${e.card} ${e.at}`, lines.at(-1)!, lines.length > 1 && !owed.includes(e));
     }
   }
 
@@ -211,7 +212,7 @@ export class Strip {
     for (const h of this.from.values()) h.at = null;
   }
 
-  /** Above text size 1 a strip of one column is as tall as its newest line needs, so that it is never cut (SC77). */
+  /** Above text size 1, and for a line with amounts under it, a strip of one column is as tall as its newest line needs, so that it is never cut (SC77). */
   private grow(): void {
     this.node.style.height = "";
     this.node.classList.remove("tall");
@@ -219,7 +220,7 @@ export class Strip {
     const newest = this.lines.lastElementChild;
     if (!newest) return;
     this.sizes?.observe(newest);   // a change of the text's size reaches it, where the strip's own height is held
-    if (!(this.lines.clientHeight > 0) || wide() || !(Number(document.documentElement.style.getPropertyValue("--ts")) > 1)) return;
+    if (!(this.lines.clientHeight > 0) || wide() || !(Number(document.documentElement.style.getPropertyValue("--ts")) > 1 || newest.querySelector(".moved"))) return;
     const over = this.heightOf([this.from.get(newest)!.line], this.room!.wide) - this.room!.high;
     if (over <= 1) return;
     this.node.style.height = `${this.node.offsetHeight + over}px`;

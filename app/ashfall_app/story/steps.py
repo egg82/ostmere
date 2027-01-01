@@ -1,6 +1,6 @@
 """The story's entry points, called by game/ alone. Each gives a new story, what was said, and what it asks of the economy as
 `Ask` values, which game/ hands on. The story never moves a store itself."""
-from collections.abc import Callable, Iterable, Mapping, Sequence, Set
+from collections.abc import Callable, Container, Iterable, Mapping, Sequence, Set
 from dataclasses import dataclass, replace
 
 from ..design.cards import Sets
@@ -50,7 +50,9 @@ class Arrival:
     long_away: bool
     """Long enough for the coming-home scene."""
     just_back: bool
-    after_night: bool
+    light: Container[BeatId]
+    """The scenes that land at light and may play on this visit: every one on the first visit after a night, and on another those that
+    only the player's being out kept back at a light (ruling 1216)."""
     raids: tuple[tuple[PlaceId, StoreId | None, int], ...]
     """The economy's RaidState.untold, one line for them all (EN68). `game` sends RaidsTold once the line has been on screen."""
     last: int
@@ -126,7 +128,7 @@ def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
         beat = catalogue.beats[name]
         if name not in work.story.dropped and work.facts.holds(beat.when) and not scenes.kept_away(beat, work):
             return _scene(work, beat, store, replace(progress, picks=progress.picks[n + 1:], played=(*progress.played, name)), arrival)
-    opened = scenes.at_once(work, arrival.after_night, progress.played)
+    opened = scenes.at_once(work, arrival.light, progress.played)
     if opened is not None:
         return _scene(work, opened, store, replace(progress, picks=(), played=(*progress.played, opened.id)), arrival)
     told, _ = results.after(work, progress.late, frozenset())
@@ -141,7 +143,7 @@ def _opening(work: Working, arrival: Arrival) -> Told:
         picks = scenes.brought_since(work, arrival.last)
         told, late = _finishes(work, picks, arrival)
         return replace(_told(work), results=told, more=True, progress=Progress(picks, late=late))
-    picks = scenes.picks(work, arrival.after_night, arrival.just_back)
+    picks = scenes.picks(work, arrival.light, arrival.just_back)
     home = returns.coming_home(work, arrival.last) if arrival.long_away else ()
     left = questions.passed_over(work, arrival.just_back)
     told, late = _finishes(work, picks, arrival)
@@ -149,14 +151,24 @@ def _opening(work: Working, arrival: Arrival) -> Told:
 
 
 def _finishes(work: Working, picks: tuple[BeatId, ...], arrival: Arrival) -> tuple[tuple[Result, ...], tuple[Finish, ...]]:
-    return results.begin(work, scenes.to_play(work, arrival.after_night, Progress(picks)))
+    return results.begin(work, scenes.to_play(work, arrival.light, Progress(picks)))
 
 
 def _scene(work: Working, beat: Beat, store: Callable[[StoreId], Held], progress: Progress, arrival: Arrival) -> Told:
     played = scenes.play(work, beat, store)
-    told, late = results.after(played.work, progress.late, scenes.to_play(played.work, arrival.after_night, progress))
+    told, late = results.after(played.work, progress.late, scenes.to_play(played.work, arrival.light, progress))
     told = (*told, *results.finished_by(played.work, beat.id, progress.played))
     return replace(_told(played.work), scenes=(played.scene,), asks=played.asks, results=told, more=True, progress=replace(progress, late=late))
+
+
+def kept_back(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> frozenset[BeatId]:
+    """On the first visit after a night, before its scenes: those that only the player's being out keeps from landing."""
+    return scenes.kept_back(Working(story, catalogue, facts, now))
+
+
+def still_kept(story: Story, catalogue: Catalogue, facts: Facts, now: Since, kept: Set[BeatId]) -> frozenset[BeatId]:
+    """Those of them that wait on, after the visit's scenes."""
+    return scenes.still_kept(Working(story, catalogue, facts, now), kept)
 
 
 def landing(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> tuple[Beat, ...]:

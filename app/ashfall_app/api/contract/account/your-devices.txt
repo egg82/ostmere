@@ -19,4 +19,6 @@ YOUR DEVICES
     this account's sessions, another account's included, answers 404 not_found exactly as one that does not exist,
     and changes nothing. A write, so csrf.py's rules hold (403 cross_site, 415 not_json), and, like any DELETE, it does not
     renew the session. The page offers the removal on every row, this one included, and asks first for this one.
+    Removing a device other than this_device also ends the account's live transfer code (recovery words stay); removing
+    this_device keeps it.
 
