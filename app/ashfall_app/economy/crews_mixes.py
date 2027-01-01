@@ -1,6 +1,6 @@
 """Another's job in a mix: a job of a crew that the day's owner isn't in, or one that names another person. No day but that crew's or
 person's own names a mix that holds it, straight or through another mix. Which jobs are a crew's is what hands/people.py says of
-them now, and which are a person's what cardlife/theirs.py does."""
+them now, and which are a person's what cardlife/theirs.py does. One that is over is nobody's, and keeps its place in the mix."""
 from collections.abc import Callable, Iterable
 from dataclasses import replace
 
@@ -16,6 +16,7 @@ from .state import CardShare, Day, Economy, Mix, MixRule, QueuedMix, TapRule
 from .steps import Change
 from .stores import Town
 from .mixes.inside import inside
+from .needs.rules_over import job_over
 
 type Who = PersonId | CrewId
 
@@ -47,7 +48,7 @@ def lends(town: Town, change: Change) -> bool:
 
 def mended(town: Town) -> Economy:
     """Each mix that no crew's own day names, without the jobs of the crews that the player isn't in."""
-    economy, theirs = town.economy, anothers(town)
+    economy, theirs = town.economy, _not_over(town, anothers(town))
     mixes = {m.id: m.parts for m in economy.mixes}
     crews = {crew.crew for crew in town.plan.catalogue.crews}
     held = inside(mixes, (name for who, day in economy.days.items() if who in crews for name in _named(day)))
@@ -61,18 +62,23 @@ def _names_a_crew(catalogue: Catalogue, name: CardId) -> bool:
 
 def _barred(town: Town) -> Callable[[Who], frozenset[CardId]]:
     by, players = jobs_of_crews(town)
-    jobs = frozenset[CardId]().union(*by.values())
+    jobs = _not_over(town, frozenset[CardId]().union(*by.values()))
     named, sole = named_alone(town), one_named(town)
+    alone = _not_over(town, named)
 
     def barred(who: Who) -> frozenset[CardId]:
         person = sole.get(CrewId(who), who)
-        others = frozenset(card for card, people in named.items() if person not in people)
+        others = frozenset(card for card in alone if person not in named[card])
         if who == PLAYER:
             return jobs - players | others
         own = [who] if who in by else [crew for crew, people in crews_now(town).items() if who in people]
         return jobs - frozenset[CardId]().union(*(by.get(CrewId(crew), frozenset()) for crew in own)) | others
 
     return barred
+
+
+def _not_over(town: Town, jobs: Iterable[CardId]) -> frozenset[CardId]:
+    return frozenset(card for card in jobs if not job_over(town, town.plan.catalogue.cards[card]))
 
 
 def _ruled(economy: Economy) -> list[tuple[Who, CardId]]:
