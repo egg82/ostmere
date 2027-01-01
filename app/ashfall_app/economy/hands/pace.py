@@ -10,6 +10,7 @@ from ...design.conditions import Fact
 from ...design.effects import CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, SkillTarget, StateTarget, StoreTarget
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, EffectId, PersonId
+from ...design.until_change.same import Same
 from ...engine.core.ids import SkillId
 from ..cardlife.hurts import in_bed
 from ..limits.kinds import paced_cards
@@ -18,7 +19,7 @@ from ..needs.town import at_pace, slower
 from ..placing import turns
 from ..placing.on_crew import Crews
 from ..settling.by_facts import people_in
-from ..settling.once import once
+from ..settling.once import by_facts, once
 from ..state import Day, Economy
 from ..shares import NONE, WHOLE
 from ..stores import Town, acts, stands
@@ -130,9 +131,16 @@ def of_a_skill(town: Town) -> Mapping[tuple[PersonId, SkillId], Fraction]:
     return out
 
 
+_PACES = Same[dict[object, Fraction]]()
+
+
 def skill_pace(town: Town, who: PersonId, card: Card) -> Fraction:
     """What an hour of theirs on the card is worth beside the usual, by its skill: by the rates on that skill of theirs, but on a
     lesson, and by their ability at it. A rate that names them on the job stands in place of the ability."""
+    return by_facts(town, _PACES, (who, card.id), lambda: _skill_pace(town, who, card))
+
+
+def _skill_pace(town: Town, who: PersonId, card: Card) -> Fraction:
     of, theirs = abilities(town, who), of_a_skill(town)
     skill = first(card.skill, town.facts.holds) if of or theirs else None
     if skill is None:
