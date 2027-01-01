@@ -159,6 +159,7 @@
 {"id": "lift_edge", "picture": "lift_head", "at": [296, 160], "for": "at the edge of the shaft, left of the cage", "holds": 1, "during": "ii-7"}
 {"id": "lift_shift", "picture": "lift_head", "at": [321, 130], "for": "a shift going down: some in the cage, the rest beside it and below", "holds": 7, "row": [20, 0], "day_seats": [[321, 130], [280, 142], [353, 130], [202, 232], [234, 232], [452, 142], [266, 232]], "during": "from iii-1"}
 {"id": "lift_yard", "picture": "lift_head", "at": [80, 220], "for": "the yard outside: posts, cart, warm stones", "holds": 13, "row": [32, 0], "day_seats": [[80, 268], [112, 268], [144, 268], [176, 268], [208, 268], [240, 268], [272, 268], [304, 268], [336, 268], [368, 268], [400, 268], [432, 268], [464, 268]], "during": "always"}
+{"id": "lift_dog", "picture": "lift_head", "at": [150, 262], "for": "lying in front of the people in the yard or on the path", "holds": 1, "during": "iii-1"}
 {"id": "lift_shed", "picture": "lift_head", "at": [60, 150], "for": "the ore shed", "holds": 2, "row": [18, 0], "day_seats": [[60, 150], [92, 150]], "footprint": {"w": 60, "h": 52}, "box": [20, 90, 80, 142], "during": "stage:lift_yard>=2"}
 {"id": "lift_box", "picture": "lift_head", "at": [400, 150], "for": "the box by the drum", "holds": 1, "during": "from iii-1"}
 {"id": "gallery_floor", "picture": "gallery", "at": [80, 190], "for": "the first gallery", "holds": 6, "row": [22, 0], "during": "stage:lift_yard>=3"}
