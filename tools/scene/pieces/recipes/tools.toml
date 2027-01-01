@@ -58,6 +58,9 @@ two_tyred = "whole | each 0,0 40,0"
 papered = ["covered", "old_papers.sheets | size 14 8 | at 18 10"]
 on_side = "whole | turn | turn"
 sled_blanket = ["sled", "shape_under_sacking.shape | size 29 14 | at 16 -5", "line 24 0 25 8 cord", "line 36 0 37 8 cord"]
+level = ["_cart | clear 24 14 9 10 | slope 7", "_cart | sub 24 14 9 10 | at 24 19"]
+parked_row = "whole | each 0,0 27,4 54,8"
+unloading = ["covered_stores._sack | mul 0.84 0.82 0.84 | each 10,-6 20,-9", "whole", "covered_stores._sack | mul 0.84 0.82 0.84 | each 38,4 49,8"]
 
 [iron_tools]
 _plank = "4 | halve"
@@ -69,7 +72,10 @@ tool_board = ["_plank | size 44 15", "axe | sub 1 2 14 13 | at 2 -3", "pick | su
 [tally_boards]
 _board = "1 | halve | sub 0 0 28 10 | ramp wood | mul 0.9 0.9 0.92"
 bare = "_board"
-tally = "_scored"
+_slab = ["2 | sub 0 0 4 20", "2 | sub 11 0 6 20 | each 4,0 10,0 16,0 22,0", "2 | sub 19 0 4 20 | at 28 0"]
+_face = ["_slab", "rect 28 11 wood | at 2 3", "rect 28 1 wooddark | at 2 8", "rect 28 1 woodlight | at 2 3"]
+_five = ["rect 1 4 ink | each 0,0 2,0 4,0 6,0", "line -1 3 7 0 ink"]
+tally = ["_face", "_five | each 4,4 15,4", "rect 1 4 ink | each 25,4 27,4", "_five | at 4 9", "rect 1 4 ink | each 15,9 17,9"]
 second_mark = "_second"
 pegs = ["_board", "rect 1 1 ink | grid 8 2 3 3 | at 3 3", "rect 1 2 peg | each 3,2 9,2 12,5 18,2"]
 threads = ["pegs", "line 9 3 9 13 ink", "line 18 3 18 11 ink"]
@@ -89,6 +95,10 @@ pencil_blot = ["bare", "rect 9 1 iron2 | each 3,2 4,4 3,6", "rect 4 1 iron2 | ea
 named = ["pegs", "rect 12 7 bone | at 15 10", "rect 2 3 ink | each 17,12 20,12 23,12", "rect 1 2 ink | at 25 13"]
 turned = ["pegs", "rect 1 2 white | each 3,2 9,2 12,5"]
 pegs_lamp = ["pegs", "lamp_rack.lamp | at 30 0"]
+_name_a = ["rect 1 3 ink | each 0,0 3,0 6,1", "line 0 1 2 2 ink", "rect 2 1 ink | each 4,0 7,2"]
+_name_b = ["rect 1 3 ink | each 0,0 4,0 7,0", "rect 3 1 ink | each 1,2 5,1"]
+_plank = ["rect 14 13 outline", "rect 12 11 woodlight | at 1 1", "rect 12 1 wood | each 1,6 1,11"]
+names = ["_plank | each -12,2 30,2", "tally", "_name_a | each -10,4 -10,9", "_name_b | each 33,4"]
 
 [maps]
 _paper = "_28x24 | ramp sacking | mul 0.86 0.84 0.82 | speck sacking1 0.03"
@@ -113,17 +123,20 @@ cross_rocks = ["_scarps", "_dots", "oval 3 3 ink | each 19,3 23,3 21,6"]
 [cords]
 coiled = "1"
 strung = ["line 0 0 30 5 cord", "line 30 5 60 0 cord", "line 0 1 30 6 bark", "line 30 6 60 1 bark"]
-laid_out = ["line 0 4 14 1 cord", "line 14 1 30 5 cord", "line 30 5 52 2 cord", "line 0 5 14 2 bark", "line 14 2 30 6 bark", "line 30 6 52 3 bark"]
+_strand = { rows = "o32o o31o o23o o12o", o = "cord0", 1 = "cord1", 2 = "cord2", 3 = "cord3" }
+_pale = "_strand | ramp linen | turn"
+laid_out = "_pale | each 0,28 2,27 4,26 6,25 8,23 10,22 12,21 14,20 16,18 18,17 20,16 22,14 24,13 26,12 28,12 30,11 32,10 34,10 36,9 38,9 40,8 42,8 44,8 46,7 48,7 50,7 52,6 54,6 56,6 58,6 60,5 62,5 64,5 66,4 68,4 70,4 72,4 74,4 76,4 78,3 80,3 82,3 84,3 86,3 88,2 90,2 92,2 94,2 96,2 98,1 100,1 102,1 104,1 106,1"
 thick = "coiled | size 28 20"
 _hook = ["rect 3 9 iron1", "rect 8 3 iron1 | at 0 8", "rect 3 6 iron1 | at 6 3", "rect 1 8 iron2 | at 1 0", "rect 2 2 iron2 | at 6 2"]
 hooked = ["thick", "line 24 12 31 6 cord", "_hook | at 29 3"]
 sacked = ["thick", "shape_under_sacking.shape | size 26 15 | at 1 4", "line 9 4 9 19 cord", "line 19 4 19 19 cord"]
+hanging = ["_strand | each 3,0 3,4 3,8 3,12 3,16", "_strand | turn | each 1,0 5,0", "ring 10 9 cord0 | at 0 18", "ring 8 7 cord3 | at 1 19", "ring 6 5 cord1 | at 2 20"]
 
 [fiddle]
 bare = "1"
 _quiet = "1 | swap light tan"
 no_strings = "_quiet"
-wrapped = ["1", "rect 15 4 linen | slope 4 | at 0 5", "rect 15 1 bark | slope 4 | at 0 9"]
+wrapped = { rows = ".....cc..... ....c..c.... ....oooo.... ...o3221o... ...occcco... ....o21o.... ...o3221o... ..o332211o.. .o33222211o. .occcccccco. ..o322211o.. .o33222211o. o3322322211o o3222222111o .o32222111o. ..oo2211oo.. ....oooo....", o = "outline", c = "bark", 1 = "linen1", 2 = "linen2", 3 = "linen3" }
 case = ["rect 24 10 ink", "rect 22 8 bark | at 1 1", "rect 22 1 wood | at 1 4", "rect 2 2 wire | at 11 4"]
 
 [cooper_tools]
@@ -155,11 +168,13 @@ pages_1 = ["_ream | at 0 6", "_weight | at 2 1"]
 pages_2 = ["_ream | each 0,6 19,6", "_weight | at 2 1"]
 pages_3 = ["_ream | each 0,6 19,6 38,6", "_weight | at 2 1"]
 pages_4 = ["_ream | each 0,6 19,6 38,6 57,6", "_weight | at 2 1"]
+bark_book = ["5 | mul 0.68 0.75 0.85", "rect 1 1 cord3 | each 1,1 1,3 1,5 1,7"]
 
 [fish_things]
 _basket = "2"
-rod = ["1 | at 0 0", "_basket | at 15 4"]
-_pool = ["oval 46 22 stonedark", "oval 44 20 water | at 1 1", "rect 7 1 frost | each 8,6 28,14"]
+rod = ["line 0 21 17 0 outline", "line 1 21 18 0 wooddark", "line 2 21 19 0 wood", "line 19 0 19 15 linen", "rect 2 2 red | at 19 15", "rect 2 1 white | at 19 17", "_basket | at 24 9"]
+_bank = ["4 | sub 0 0 16 12 | clear 0 0 3 1 | clear 0 1 2 1 | clear 0 2 1 1", "4 | sub 8 0 14 12 | at 16 0", "4 | sub 16 0 16 12 | clear 13 0 3 1 | clear 14 1 2 1 | clear 15 2 1 1 | at 30 0", "4 | sub 0 20 16 12 | clear 0 11 3 1 | clear 0 10 2 1 | clear 0 9 1 1 | at 0 12", "4 | sub 8 20 14 12 | at 16 12", "4 | sub 16 20 16 12 | clear 13 11 3 1 | clear 14 10 2 1 | clear 15 9 1 1 | at 30 12"]
+_pool = "_bank | swap green+brown+yellow+red+dark mud | swap blue slate | mul 0.9 0.92 0.98"
 pool_1 = ["_pool", "3 | sub 0 16 16 16 | fade 0.5 | at 14 4"]
 pool_2 = ["_pool", "ring 18 8 frost | at 14 7", "3 | sub 16 16 16 16 | at 14 3"]
 pool_3 = ["_pool", "ring 26 12 frost | at 10 5", "3 | sub 32 16 16 16 | at 14 0"]
