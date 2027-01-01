@@ -8,6 +8,8 @@ from .source import Json, Row, is_list, is_record
 NOTE = "words for people"
 FROM = "where the design took it from"
 CASES = "when"
+LEAVES = frozenset({str, int, float, bool, type(None)})
+"""Values with no field inside."""
 CARRIED = {
     "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting second_day light[].when light[].light",
     "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board mark_of goes_out[].when goes_out[].rates ash.* waits waits_word",
@@ -89,17 +91,22 @@ DROPPED = {
 }
 
 
-def paths(value: Any, at: str = "") -> Iterator[str]:
+def _paths(value: Any, at: str, found: dict[str, None]) -> None:
+    """Every field's path in `value`, into `found` in the order first met."""
     if is_record(value):
         for key, inner in value.items():
-            yield from paths(inner, f"{at}.{key}" if at else key)
+            path = f"{at}.{key}" if at else key
+            if type(inner) in LEAVES:
+                found[path] = None
+            else:
+                _paths(inner, path, found)
         return
     listed = value if is_list(value) else []
     if any(isinstance(v, dict) for v in listed):
         for inner in listed:
-            yield from paths(inner, f"{at}[]" if isinstance(inner, dict) else at)
+            _paths(inner, f"{at}[]" if isinstance(inner, dict) else at, found)
     else:
-        yield at
+        found[at] = None
 
 
 def census(rows: dict[str, list[Row]]) -> Iterator[str]:
@@ -123,7 +130,9 @@ def _known(kind: str) -> frozenset[str]:
 
 def _unknown(kind: str, record: Json) -> list[str]:
     known = _known(kind)
-    return [p for p in dict.fromkeys(paths(record)) if p not in known and not any(
+    found: dict[str, None] = {}
+    _paths(record, "", found)
+    return [p for p in found if p not in known and not any(
         k.endswith(".*") and p.startswith(k[:-1]) for k in known) and not _empty(p, known)]
 
 
