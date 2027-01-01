@@ -3520,7 +3520,10 @@ export interface components {
             away_on: components["schemas"]["Id"] | null;
             /** @description The mix that has stopped, while the page says what to do with one, as nobody has dealt with one yet (SC43). */
             stop_lesson: components["schemas"]["Id"] | null;
-            /** Own Words */
+            /**
+             * Own Words
+             * @description Empty where the request names this build in X-Ashfall-Words: the page holds them already.
+             */
             own_words: components["schemas"]["Word"][];
         };
         /**

@@ -123,6 +123,7 @@ def create_app(clock: Clock = system) -> FastAPI:
     app.add_middleware(CsrfMiddleware)
     app.add_middleware(OldHostRedirect)   # outermost: the old host never reaches a route
     version = rs.build
+    app.state.build = version
     name_every_answer(app, version, "app")
     app.include_router(game_routes(game, os.environ.get("ASHFALL_PUBLIC_URL", "") or PUBLIC_URL))
     app.include_router(page_config.routes())
