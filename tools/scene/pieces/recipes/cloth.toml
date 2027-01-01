@@ -134,7 +134,7 @@ covered_long = ["covered | each 0,0 63,0"]
 [fire_and_blankets]
 _ring = "long_fire._sticks | size 14 12"
 _wood = "2 | halve"
-blankets = ["1 | turn | ramp hide | at 0 9", "1 | turn | flip | ramp bear | at 43 9", "_wood | at 26 9"]
+blankets = ["1 | turn | ramp hide | at 0 9", "1 | turn | flip | ramp bear | at 43 9", "_wood | at 26 9", "round_hearth._flame | trim | size 9 11 | lit | at 29 5"]
 
 [coat_pegs]
 _coat = { rows = ".....ooo..... ...oo000oo... ..o2200022o.. .o222101222o. .o223101322o. o22231013221o o2o2310132o1o o2o2310132o1o o2o2310132o1o o2o2310131o1o o1o2210121o1o ooo2210121ooo ..o2210121o.. ..o2210121o.. ..o1110111o.. ..o1010101o.. ..ooooooooo..", o = "outline", 0 = "hide0", 1 = "hide1", 2 = "hide2", 3 = "hide3" }

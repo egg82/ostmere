@@ -19,8 +19,9 @@ _SAID_BY = Same[Mapping[LineKey, PersonId]](keeps=2)
 def met(story: Story, page: Page, was: Story, catalogue: Catalogue, town: Picture | None, on_screen: bool = True) -> frozenset[PersonId]:
     """By one of four ways (rulings 521 and 549): a scene they are in has been read, a line of theirs has been said, a question of theirs
     has been opened, or the town's picture draws them now or has been on screen drawing them. `was` is `story` before the scenes nobody has read, and `town` the picture then.
+    Whoever a scene only hears or can leave out is met by a line alone.
     `on_screen`: with those who speak in the scene that is on screen and not yet read to its end."""
-    scenes = {who for beat in was.seen if (b := catalogue.beats.get(beat)) for who in b.who if who not in b.heard}
+    scenes = {who for beat in was.seen if (b := catalogue.beats.get(beat)) for who in b.who if who not in (*b.heard, *(p for p, _ in b.leaves_out))}
     asked = {who for offer in page.looked.questions if offer in catalogue.questions for who in catalogue.questions[offer].who}
     drawn = {f.person for f in town.figures} if town else set[PersonId]()
     return frozenset({PLAYER} | scenes | asked | _speakers(catalogue, _heard(story, page, on_screen)) | page.looked.people | drawn)

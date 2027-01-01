@@ -32,6 +32,7 @@ from ...actions import Why
 from ...work import Queueing, queues_as
 from ..desk import Desk
 from ..head.over import hands_leave, soonest
+from ..head.store import before, rate_ends
 from ..picked import held_off, lacks
 
 
@@ -109,7 +110,8 @@ def _comes_in(d: Desk, store: StoreId, card: CardId | None) -> Fraction:
 
 
 def _there(d: Desk, store: StoreId, takes: int, card: CardId | None = None) -> int | None:
-    """When the store can pay that. None: it doesn't rise, has no room for it, or a rule that is on lets go of it before then."""
+    """When the store can pay that. None: it doesn't rise, has no room for it, a rule that is on lets go of it before then, or its
+    rate ends before then (953)."""
     town, cap = d.at.town, d.at.caps.get(store)
     need = takes + floor(town, store)
     if cap is not None and need > cap:
@@ -119,4 +121,4 @@ def _there(d: Desk, store: StoreId, takes: int, card: CardId | None = None) -> i
     if any(isinstance(w, OnStore) and w.store == store and not w.over and freed_at(town, store, lines(town, rule, w)[1]) < need for rule, w in on):
         return None
     when = reaches(_comes_in(d, store, card), d.save.economy.time, takes - spare(town, store))
-    return None if when is not None and need > cap_at(town, d.at.table, store, when) else when
+    return None if when is not None and need > cap_at(town, d.at.table, store, when) else before(rate_ends(d, d.at, store), when)

@@ -121,10 +121,10 @@ class Beat:
     """What the bill of the season that this scene turns waits for. None: it is taken at the turn."""
     seats: str | tuple[str, ...] | None = None
     """A spot of its backdrop for those of `who` with none there; None: the picture's. Two: rows `who` sit in, face to face (614)."""
-    heard: tuple[PersonId, ...] = ()
-    """Those of `who` whom the scene only hears: they aren't drawn for it, and only a line of theirs meets them (SC52)."""
+    heard: tuple[PersonId, ...] = ()  # those of `who` whom the scene only hears: not drawn, and only a line of theirs meets them (SC52)
     stands: Mapping[str, tuple[str, str | None]] = field(default_factory=dict[str, tuple[str, str | None]])  # who: spot, pose; record: spot, side
     light_only: bool = False  # being out at a light never keeps it for later (ruling 1216)
+    leaves_out: tuple[tuple[PersonId, Condition], ...] = ()  # those of `who` who aren't there while it holds (story/scenes.py `left_out`, ruling 1209)
 
 
 class Slot(Enum):

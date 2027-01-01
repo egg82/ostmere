@@ -99,6 +99,16 @@ kind_2 = ["_shelf | at 0 12", "_crock | row 4 15 | at 1 -2", "_carrots | at 0 24
 dark = "1 | ramp lead"
 lit = "2 | swap blue+purple+green lead | lit yellow+brown+light"
 _frame = "rect 2 24 ink | each 0,2 14,2"
+# A lamp on its hook. The door's hangs left of the list that is later chalked there, and stands a foot row lower than it looks,
+# so that it is drawn over the hall's front: every state of it has that row clear under it.
+_hung = ["rect 1 5 ink | at 4 0", "rect 5 1 ink"]
+_under = "rect 1 1 ink | fade 0.004 | at 0 10"
+door_dark = ["dark", "_under"]
+door_lit = ["lit", "_under"]
+dark_aside = ["_hung | at -22 -5", "dark | at -22 0", "rect 1 1 ink | fade 0.004 | at 29 10"]
+lit_aside = ["_hung | at -22 -5", "lit | at -22 0", "rect 1 1 ink | fade 0.004 | at 29 10"]
+hooked_dark = ["_hung | at 0 -36", "dark | at 0 -31", "rect 1 1 ink | fade 0.004 | at 0 -1"]
+hooked_lit = ["_hung | at 0 -36", "lit | at 0 -31", "rect 1 1 ink | fade 0.004 | at 0 -1"]
 framed = ["_frame", "rect 16 2 ink", "rect 14 1 stonedark | at 1 0", "rect 1 3 stonedark | at 7 2", "lit | at 4 4"]
 caked = ["dark", "dark | sub 0 0 4 10 | ramp ash"]
 _pole_dark = ["marker_stakes._bare | at 1 4", "dark"]

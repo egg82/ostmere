@@ -1,5 +1,5 @@
 """A job that names one person who isn't the player is theirs to take into a mix, and nobody else's (704, SC30): "Add job" reads it
-off `may_add` and `theirs`, and an action that would name it on another day is refused as a crew's job is."""
+off `may_add` and `theirs`, and an action that would name it on another day is refused as a crew's job is, until it is done."""
 from dataclasses import replace
 from functools import cache
 
@@ -7,6 +7,7 @@ import pytest
 
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER, PersonId
 from ashfall_app.economy.state import CardShare, CardState, Day, Mix, MixRule, Otherwise, QueuedMix, StoreAt
@@ -24,7 +25,7 @@ from tests.game.shown.test_view_small import WOOD, begun
 def made() -> Catalogue:
     small = game(DIG, SAW)
     cards = {c: replace(small.cards[c], stretch=OPENING) for c in (DIG, SAW)}
-    cards[SAW] = replace(cards[SAW], doer=ByCrew(PersonTarget(ANN)), standing=None, stages=1)
+    cards[SAW] = replace(cards[SAW], doer=ByCrew(PersonTarget(ANN)), standing=None, stages=1, work_hh=(Case(ALWAYS, 100),))
     return replace(small, cards={**small.cards, **cards})
 
 
@@ -43,7 +44,9 @@ def answered(save: Save, who: PersonId, action: int) -> Why | None:
 
 @pytest.mark.parametrize("action", [0, 1, 2], ids=["run", "rule", "queue"])
 def test_no_action_puts_it_on_the_players_day(action: int) -> None:
-    assert answered(holding(), PLAYER, action) == Why.NOT_OFFERED
+    save = holding()
+    done = replace(save, economy=replace(save.economy, cards={SAW: CardState(stage=1)}))
+    assert (answered(save, PLAYER, action), answered(done, PLAYER, action)) == (Why.NOT_OFFERED, None)
 
 
 def test_only_their_row_may_add_it() -> None:

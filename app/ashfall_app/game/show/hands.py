@@ -20,7 +20,6 @@ from ...economy.hands.mixes import before_next, controlling, goes_by, retired_in
 from ...economy.hands.people import day_key, folk_of, jobs_of_crews, one_named
 from ...economy.placing.on_crew import in_town
 from ...economy.placing.party_waits import waits_for_press
-from ...economy.hands.times import run_takes
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened
 from ...economy.needs.rules_over import job_over, over_by
@@ -37,6 +36,7 @@ from ..told import RuleNeedView
 from ..work import DayKind, DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
 from .placing.groups import nobodys, town_mixes
+from .head.over import run_left
 from .head.store import lost_share
 from .picked import held_off, lacking_of, lacks, line_waits, mix_row
 from .tasks.day_rules import background_on, held_up
@@ -207,7 +207,7 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     if isinstance(entry, QueuedHours):
         return hours_row(d, entry)
     town, card = d.at.town, d.catalogue.cards[entry.card]
-    bar, ahead = (length(town, entry) // RATE_SCALE, run_takes(town, entry)) if isinstance(entry, QueuedRun) else (0, None)
+    bar, ahead = (length(town, entry) // RATE_SCALE, run_left(d, entry)) if isinstance(entry, QueuedRun) else (0, None)
     if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id) and not entry.before_rules:
         return QueueRow(entry, bar, ahead)
     if isinstance(entry, QueuedTap) and by_load(card):
