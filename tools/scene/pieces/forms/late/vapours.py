@@ -54,7 +54,7 @@ def knee_fog(thick: int, sun: bool) -> Image.Image:
     grey = RAMPS["ash"]
 
     def dot(x: int, y: int) -> tuple[Rgb, int] | None:
-        far = math.hypot((x - 66) / 7, (y - 5) / 5)
+        far = math.hypot((x - 210) / 7, (y - 5) / 5)
         if sun and far < 1:
             return grey[3], 190 if far < 0.65 else 110
         top = 12 + round(2 * math.sin(x / 17) + math.sin(x / 7)) + fray[x] // 2
