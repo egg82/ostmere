@@ -9,6 +9,7 @@ import type { Coming } from "./lightings";
 import { ordered } from "./layers";
 import { Lights } from "./lights";
 import { filesOf, Loops } from "./loop";
+import { Masks } from "./masks";
 import { opens } from "../sound/press";
 
 type Picture = Wire["Picture"];
@@ -45,6 +46,7 @@ export class Pictured {
   private readonly burning = el("div", "picture-drawn picture-burning");
   private readonly loops = new Loops();
   private readonly lights = new Lights();
+  private readonly masks = new Masks();
   /** Where each who has no drawing stands by the sheets: the marker may be held in from there. */
   private readonly feet = new WeakMap<HTMLElement, Spot>();
   private picture: Picture | null = null;
@@ -85,8 +87,8 @@ export class Pictured {
     this.light(picture.light);
     const still = this.loops.still();
     const stood = ordered([
-      ...picture.pieces.map((p) => ({ x: p.x, y: p.y, layer: p.layer, srcs: filesOf(p, still).map((file) => this.art.piece(p.piece, file)), loop: p.loop, who: null })),
-      ...picture.figures.map((f: Figure) => ({ x: f.x, y: f.y, layer: undefined, srcs: [this.art.figure(f.sprite, f.pose)], loop: null, who: f })),
+      ...picture.pieces.map((p) => ({ id: p.piece, x: p.x, y: p.y, layer: p.layer, srcs: filesOf(p, still).map((file) => this.art.piece(p.piece, file)), loop: p.loop, who: null })),
+      ...picture.figures.map((f: Figure) => ({ id: f.sprite, x: f.x, y: f.y, layer: undefined, srcs: [this.art.figure(f.sprite, f.pose)], loop: null, who: f })),
     ]).map((s) => {
       const { who } = s;
       return { ...s, frames: s.srcs.map((src) => {
@@ -101,7 +103,8 @@ export class Pictured {
     const lights = stood.filter((s) => s.layer === "light").flatMap((s) => s.frames);
     this.lit.replaceChildren(...lights);
     this.lights.show(lights);
-    this.loops.show(stood.flatMap(({ loop, frames }) => loop && frames.length > 1 ? [{ loop, frames }] : []));
+    this.masks.show(stood);
+    this.loops.show(stood.flatMap(({ loop, frames }) => loop && frames.length > 1 ? [{ loop, frames }] : []), () => { this.masks.turned(); });
     this.fit();
   }
 
