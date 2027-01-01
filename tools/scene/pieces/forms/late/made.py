@@ -132,7 +132,7 @@ def struck_door(_: Sequence[Image.Image]) -> States:
     out = Image.new("RGBA", (door.width, door.height + 10), CLEAR)
     out.alpha_composite(door, (0, 10))
     draw = ImageDraw.Draw(out)
-    dark, face, cut, light = ((*tone, 255) for tone in RAMPS["stone"])
+    dark, face, _, light = ((*tone, 255) for tone in RAMPS["stone"])
     left = door.width // 2 - 16
     draw.rectangle((left, 0, left + 32, 10), fill=face, outline=dark)
     for i, rows in enumerate(SHAPES_CUT):
