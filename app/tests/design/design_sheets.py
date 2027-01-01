@@ -7,7 +7,6 @@ import re
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from functools import cache
-from pathlib import Path
 from typing import Any
 
 import sheet_model
@@ -18,19 +17,14 @@ from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.conditions import Cases, Case, Condition, Value
 from ashfall_app.design.ids import StateId
 from ashfall_app.design.records import StateDef, StateKind
-from tools.compile_sheets import tables
+from tests.design.once import prebuilt
+from tests.design.once.prebuilt import files
+from tools.compile_sheets import SHEETS
 
-SHEETS = Path(__file__).resolve().parents[3] / "content" / "reset" / "sheets"
 FIELDS = ("when", "until", "opens", "ends", "fixed", "odds_known", "retired_by", "joins", "leaves", "held", "waits", "bill_from", "again", "rim_from", "rim_dunes")
 """The fields whose text is a condition."""
 AGAIN = re.compile(r"night|tap|season:\w+")
 """A card's `again` may name a time of day, a season or a tap instead."""
-
-
-@cache
-def files() -> dict[str, str]:
-    sheets = {str(p.relative_to(SHEETS)): p.read_text(encoding="utf-8") for p in SHEETS.rglob("*.json*")}
-    return sheets | tables()
 
 
 @cache
@@ -41,11 +35,13 @@ def loaded() -> tuple[sheet_model.Sheet, ...]:
 
 @cache
 def compiled_found() -> tuple[Catalogue, tuple[str, ...]]:
-    """The real sheets' one compile in a process, which every suite shares, and its faults. Nothing of it is ever garbage, and
-    the collector's walks over it are a fifth of the compile's time."""
+    """The real sheets' one catalogue in a process, which every suite shares, and its faults: read from `prebuilt`'s file, or
+    compiled here where that has none for these sheets and this code. Nothing of it is ever garbage, and the collector's walks
+    over it are a fifth of the compile's time."""
     gc.disable()
     try:
-        return compile_found(files())
+        made = prebuilt.read(files())
+        return (made, ()) if made else compile_found(files())
     finally:
         gc.freeze()
         gc.enable()
