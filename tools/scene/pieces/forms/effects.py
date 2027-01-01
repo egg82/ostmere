@@ -14,13 +14,15 @@ from draw import kit, smoke
 from pieces import today
 from pieces.forms import camp
 from pieces.forms.covers import blown_cover, fog_covers, star_cover
+from pieces.forms import drawn
 from pieces.forms.drawn import (
     blown, cracked, flame, fog, glow, loop, marks, over, pack_smoke, painted, patch, plume, ridges, silhouettes, sky, trodden,
     wave)
 from pieces.forms.frost import FIRE, STONE, film, rime
+from pieces.forms.late import made as late, vapours
 from pieces.forms.land import short_drying_wall
 from pieces.forms.tracks import scraped
-from pieces.ops import CLEAR, mul, remap, swap, trim
+from pieces.ops import CLEAR, mul, remap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import MARK, States, lit
 
@@ -119,7 +121,7 @@ def drag_marks(parts: Sequence[Image.Image]) -> States:
 
 def thin_smoke(parts: Sequence[Image.Image]) -> States:
     far = pack_smoke(parts[0], "frost", 8, 52, [(1, 4, 4, 52 - 12 * i) for i in range(4)])
-    made = loop("far", far) | loop("thin", plume(12, 52, "lead", (1, 3.4), 13, 190, 1.6, 2, 2))
+    made = loop("far", far) | vapours.thin_smoke() | {"_was": plume(12, 52, "lead", (1, 3.4), 13, 190, 1.6, 2, 2)(drawn.STILL / drawn.FRAMES)}
     for name, burning in (("inside_walls", None), ("inside_walls_flame", _low_flame), ("inside_walls_red", _red_inside)):
         made |= _burning_larder(name, parts[0], burning)
     return made
@@ -162,14 +164,15 @@ def _burning_larder(name: str, sheet: Image.Image, burning: Callable[[float], Im
 
 
 def fog_layers(_: Sequence[Image.Image]) -> States:
-    return loop("thick", fog(96, 48, 250, 23)) | loop("thin", fog(96, 40, 120, 24)) | loop("shapes", fog(96, 40, 190, 25, silhouettes())) | fog_covers()
+    return (loop("thick", fog(96, 48, 250, 23)) | loop("thin", fog(96, 40, 120, 24)) | loop("shapes", fog(96, 40, 190, 25, silhouettes())) | fog_covers()
+            | {"knee_sun": vapours.knee_fog((240, 30), 176, 24), "knee_night": vapours.knee_fog((240, 30), 144, 25)})
 
 
 def steam(parts: Sequence[Image.Image]) -> States:
     column = pack_smoke(parts[0], "white", 16, 80, ((0, 0, 8, 80), (0, 0, 7, 64), (0, 0, 9, 48), (1, 0, 8, 34), (2, 0, 8, 20)))
     rock = cracked(26, 9, 1.6, 45, [INKS["ink"]], RAMPS["stone"][0])
     return (loop("hill", plume(14, 44, "white", (1.2, 4), 12, 200, 1.5, 2, 4)) | loop("column", column) | loop("far", pack_smoke(parts[0], "white", 8, 28, ((1, 4, 4, 28), (1, 4, 4, 15)))) | loop("crack", lambda t: over((rock, 0, 76), (column(t), 5, 0), size=(26, 85)))
-            | loop("flat", fog(96, 10, 235, 26)) | loop("logs", plume(48, 22, "white", (1.5, 4), 9, 170, 9, 0, 6)))
+            | vapours.steam() | late.warm_bed(()))
 
 
 def blown_ash(_: Sequence[Image.Image]) -> States:
@@ -177,10 +180,7 @@ def blown_ash(_: Sequence[Image.Image]) -> States:
 
 
 def hot_pool(parts: Sequence[Image.Image]) -> States:
-    pool = swap(parts[0], "blue", "dullteal") if parts else Image.new("RGBA", (48, 36), CLEAR)
-    puff = plume(40, 30, "white", (1.5, 5), 10, 190, 7, 0, 7)
-    return loop("pool", lambda t: over((pool, 0, 14), (puff(t), 4, 0), size=(48, 50))) | {
-        "crack": cracked(34, 9, 1, 28, [INKS["black"]], INKS["stonedark"])}
+    return vapours.hot_pool() | {"crack": cracked(34, 9, 1, 28, [INKS["black"]], INKS["stonedark"])}
 
 
 def _lit(made: States, loop_of: str) -> States:

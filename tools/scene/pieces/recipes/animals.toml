@@ -109,23 +109,23 @@ omwmooammaoomwo
 pelt = ["rect 3 27 wooddark | each 0,0 27,0", "rect 1 27 wood | each 1,0 28,0", "rect 32 3 wooddark | at -1 1", "rect 32 1 woodlight | at -1 1", "_skin | at 8 0"]
 
 [stone_keepers]
-_grey = "1 | ramp stone"
-standing = "_grey"
-lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green stone | lit red+brown+yellow | at 1 -2"]
-sitting = ["_grey | sub 0 0 16 15 | at 0 4", "_grey | sub 0 19 16 6 | size 16 4 | at 0 18"]
-rows = "standing | each 0,0 40,0 4,14 36,14 8,28 32,28"
+# `standing` and `sitting` are drawn whole (forms/late/made.py).
+lantern_head = ["standing | clear 0 0 24 14", "2 | sub 3 9 10 10 | swap blue+green stone | lit red+brown+yellow | at 6 5"]
+_slated = ["standing", "rect 10 8 blackiron0 | at 6 20", "rect 6 1 stone2 | at 8 22", "rect 4 1 stone2 | at 8 25"]
+three = ["standing", "_slated | at 26 0", "standing | at 52 0"]
+rows = "standing | each 0,0 40,0 4,18 36,18 8,36 32,36"
 yard = "standing | row 3 24"
 yard_lit = "lantern_head | row 3 24"
 _stone = "cut_stones.one"
 _bundle = ["rect 16 12 ink", "rect 14 10 bone | at 1 1", "rect 14 1 hide3 | each 1,4 1,7", "rect 2 12 wooddark | at 7 0", "rect 16 1 wooddark | at 0 6"]
-blocks = ["standing | row 3 34", "_stone | each 4,18 38,18 72,18"]
-blocks_lit = ["lantern_head | row 3 34", "_stone | each 4,18 38,18 72,18"]
-bundles = ["standing | row 3 34", "_bundle | each 4,17 38,17 72,17"]
-bundles_lit = ["lantern_head | row 3 34", "_bundle | each 4,17 38,17 72,17"]
+blocks = ["standing | row 3 34", "_stone | each 4,36 38,36 72,36"]
+blocks_lit = ["lantern_head | row 3 34", "_stone | each 4,36 38,36 72,36"]
+bundles = ["standing | row 3 34", "_bundle | each 3,22 37,22 71,22"]
+bundles_lit = ["lantern_head | row 3 34", "_bundle | each 3,22 37,22 71,22"]
 door_pair = "standing | each 0,0 56,0"
 door_pair_lit = "lantern_head | each 0,0 56,0"
 _load = "road_lamps.dark | size 12 15"
-_loaded = ["_load | at 8 4", "standing"]
+_loaded = ["_load | at 14 12", "standing"]
 loaded_two = "_loaded | each 0,0 36,0"
 loaded_one = "_loaded"
 
