@@ -21,7 +21,12 @@ film = ["smoking_rack._row | ramp ash | fade 0.75 | each 7,3 7,12 7,21", "rect 1
 [frost_and_rime]
 # The post's own walls, white along the top of every log and nowhere else.
 _logs = "stake_rings.wall_3"
-logs = ["_logs | dust frost 2 | speck frost 0.1 | drop red+brown+yellow+purple+green+dark", "rect 1 1 ink | fade 0.004"]
+logs = ["_logs | dust frost 2 | speck frost 0.067 | drop red+brown+yellow+purple+green+dark", "rect 1 1 ink | fade 0.004"]
+# The same on each stage of the wall, so that no white lies where no log stands yet.
+_logs_2 = "stake_rings.rising_2"
+logs_2 = ["_logs_2 | dust frost 2 | speck frost 0.067 | drop red+brown+yellow+purple+green+dark", "rect 1 1 ink | fade 0.004 | each 0,0 92,37"]
+_logs_1 = "stake_rings.rising_1"
+logs_1 = ["_logs_1 | dust frost 2 | speck frost 0.067 | drop red+brown+yellow+purple+green+dark", "rect 1 1 ink | fade 0.004 | each 0,0 92,37"]
 
 [crows]
 _own = "1 | sub 3 16 13 12 | swap light soot | clear 7 1 6 4 | clear 8 5 5 1"
