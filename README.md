@@ -90,7 +90,7 @@ is down. You can skip it.
 
 ## Working on it
 
-The server is Python 3.12 and FastAPI, in `app/ashfall_app/`. The browser client is TypeScript, in `app/client/`
+The server is Python 3.14 and FastAPI, in `app/ashfall_app/`. The browser client is TypeScript, in `app/client/`
 (Node 22 or newer). The economy runs on a small discrete-event engine in `app/ashfall_app/engine/`, which imports
 nothing outside itself. The code and the cluster still say `ashfall`, the game's working title.
 
