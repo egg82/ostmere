@@ -3068,10 +3068,10 @@ export interface components {
              */
             cost: components["schemas"]["Price"][];
             /**
-             * Stage Count
-             * @description Null: it has no last one.
+             * Stages Left
+             * @description How many such stages are still to do. Null: it has no last one.
              */
-            stage_count: number | null;
+            stages_left: number | null;
         };
         /** Store */
         Store: {

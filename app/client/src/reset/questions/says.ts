@@ -56,9 +56,9 @@ export function workOf(a: Cost): string | null {
   return `${n} ${nameFor({ name: a.work_name, one: a.work_one }, n)}`;
 }
 
-/** "0/6" of a job that starts with the answer, as its tile has it. Empty for one stage, and for a job with no last one. */
-export function countOf(ctx: ScreenContext, s: NonNullable<Answer["starts"]>): string {
-  return s.stage_count !== null && s.stage_count > 1 ? ctx.word("amount", { n: "0", cap: String(s.stage_count) }) : "";
+/** What the job that starts with it takes, "18 poles ×6" where that many stages are to do, each for as much. `goods` is the last of them. */
+export function timesOf(ctx: ScreenContext, s: NonNullable<Answer["starts"]>, goods: string): string {
+  return s.stages_left !== null && s.stages_left > 1 ? ctx.word("queue_times", { card: goods, n: String(s.stages_left) }) : goods;
 }
 
 /** What it takes, one entry for each store and one for the work. */
@@ -72,8 +72,8 @@ export function takes(a: Cost): string[] {
 
 /** The cost in one line, no more of it than the line has room for. Empty: there is none to say. */
 export function costLine(ctx: ScreenContext, a: Answer): string {
-  const count = a.starts ? countOf(ctx, a.starts) : "", goods = a.starts ? takes({ ...NOTHING, cost: a.starts.cost }) : [];
-  const all = [...takes(a), ...goods.map((g, i) => (i === 0 && count ? `${count.replaceAll(" ", "\u00a0")}, ${g}` : g))];
+  const s = a.starts, goods = s ? takes({ ...NOTHING, cost: s.cost }) : [];
+  const all = [...takes(a), ...goods.map((g, i) => (s && i === goods.length - 1 ? timesOf(ctx, s, g) : g))];
   return all.length <= MOST_IN_LINE ? listed(all) : `${all.slice(0, MOST_IN_LINE).join(", ")} +${all.length - MOST_IN_LINE}`;
 }
 

@@ -27,7 +27,7 @@ class Asked:
 class StartsView:
     cost: tuple[tuple[StoreId, int, int], ...]
     """What one stage takes, each with what the player has."""
-    stages: int | None
+    stages_left: int | None
     """None: it has no last one."""
 
 

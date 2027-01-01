@@ -33,7 +33,7 @@ function askersOf(q: Asked, view: View): string {
 function sawOf(q: Asked, a: Answer): string {
   return JSON.stringify([q.answers.filter((x) => caseOf(x) !== "hidden").map((x) => [x.answer, x.button]),
     caseOf(a), a.cost.map((c) => [c.store, c.need_units]), a.work_name, a.cost_work,
-    a.starts && [a.starts.stage_count, a.starts.cost.map((c) => [c.store, c.need_units])]]);
+    a.starts && [a.starts.stages_left, a.starts.cost.map((c) => [c.store, c.need_units])]]);
 }
 
 class QuestionScreen implements Screen {

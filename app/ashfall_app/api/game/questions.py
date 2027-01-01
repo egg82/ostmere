@@ -15,8 +15,8 @@ class Starts(Wire):
 
     cost: list[Price]
     """What one stage of it takes."""
-    stage_count: int | None
-    """Null: it has no last one."""
+    stages_left: int | None
+    """How many such stages are still to do. Null: it has no last one."""
 
 
 class Answer(Wire):

@@ -98,7 +98,7 @@ def _answer(d: Desk, q: Question, choice: Choice) -> AnswerView:
     refusal = refused(choice, d.known, d.facts)
     begins = None if choice.stands or refusal and refusal.why is not Why.SHORT else starts(d.save, d.catalogue, q, choice, d.at.town, d.seam)
     return AnswerView(choice.answer.id, lines, refusal, cost, _hours(d, choice.cost), () if choice.grey is not None and not choice.stands else tuple((None, x) for x in lines[1:]), choice.stands, bool(choice.answer.queues), choice.answer.claimed_by is None and any(c.who == PLAYER for c in _owed(d, choice.cost)),
-                      begins and StartsView(tuple((store, n, d.known.store(store, d.facts).stock) for store, n in begins.takes.items()), begins.stages))
+                      begins and StartsView(tuple((store, n, d.known.store(store, d.facts).stock) for store, n in begins.takes.items()), begins.stages_left))
 
 
 def _worded(d: Desk, key: LineKey) -> str:

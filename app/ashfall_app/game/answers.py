@@ -14,7 +14,7 @@ from ..economy.cardlife.parties import party_now
 from ..economy.cards import Wait, asks, goes_now, is_open, state_of, waits
 from ..economy.hands.claims import unlisted_hours
 from ..economy.hands.cut_in import unpicked
-from ..economy.stages import between, players_start, sent_by_next
+from ..economy.stages import between, players_start, reached, sent_by_next
 from ..economy.state import QueuedHours, QueuedTap
 from ..economy.stores import Town
 from ..engine.core.ids import AnswerId, OfferId, StoreId
@@ -62,7 +62,7 @@ class Starts:
     """What one stage of the jobs that start with an answer takes."""
 
     takes: Mapping[StoreId, int]
-    stages: int | None
+    stages_left: int | None
     """None: the job has no last one."""
 
 
@@ -77,7 +77,10 @@ def starts(save: Save, catalogue: Catalogue, question: Question, choice: Choice,
     takes: dict[StoreId, int] = {}
     for store, n in (row for _, took in jobs for row in took.items()):
         takes[store] = takes.get(store, 0) + n
-    return Starts(takes, jobs[0][0].stages) if jobs else None
+    if not jobs:
+        return None
+    first = jobs[0][0]
+    return Starts(takes, first.stages and first.stages - reached(state_of(then.economy, first.id), first))
 
 
 def _goes_alone(town: Town, card: Card) -> bool:

@@ -8276,7 +8276,7 @@
             "title": "Cost",
             "type": "array"
           },
-          "stage_count": {
+          "stages_left": {
             "anyOf": [
               {
                 "type": "integer"
@@ -8285,13 +8285,13 @@
                 "type": "null"
               }
             ],
-            "description": "Null: it has no last one.",
-            "title": "Stage Count"
+            "description": "How many such stages are still to do. Null: it has no last one.",
+            "title": "Stages Left"
           }
         },
         "required": [
           "cost",
-          "stage_count"
+          "stages_left"
         ],
         "title": "Starts",
         "type": "object"
