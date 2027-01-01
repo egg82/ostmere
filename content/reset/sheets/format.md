@@ -100,7 +100,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 ## Beats
 
 - `lands` is `visit` (the next time the player looks in), `light` (the first visit after a night has passed) or
-  `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
+  `card:<id>@<stage>` (that stage was just finished). A `light` scene that nothing but the player's being out kept back on such a visit
+  lands on the first visit that finds them at home, if its `when` holds then too. If it doesn't, the scene waits for the next light. A build stops at a stage a beat lands on until the beat has been seen.
   A scene that lands on a stage stays pending from the moment the stage is finished, and plays on the first visit its `when` holds.
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
   waits for the next visit, unless it is marked `at_once`. A visit after three days away plays the coming-home scene. If the player is

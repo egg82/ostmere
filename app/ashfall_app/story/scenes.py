@@ -1,5 +1,5 @@
 """Which scenes a visit plays, and what playing one does (EN15 to EN21)."""
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Container, Iterator, Mapping, Set
 from dataclasses import dataclass, replace
 
 from ..design.conditions import Fact
@@ -10,6 +10,7 @@ from ..design.scenes.landing import works_past
 from ..design.scenes.moves import Held, come_to, of_the_whole
 from ..design.parts.worked_out import counted
 from ..engine.core.ids import CardId, StoreId
+from . import away
 from .dropping import stage_done
 from .lines import UNKNOWN, fill, versions
 from .reading import Working
@@ -24,11 +25,11 @@ type Ask = Effect | Move | CardId
 a scene or an answer, is asked for as it happens."""
 
 
-def picks(work: Working, after_night: bool, just_back: bool) -> tuple[BeatId, ...]:
+def picks(work: Working, light: Container[BeatId], just_back: bool) -> tuple[BeatId, ...]:
     """What this visit plays, in story order: every scene a card brought and the first few that were waiting, or just back from
-    days away one of them all, a card's first. Scenes that were picked and never read to the end come before these and take up
+    days away one of them all, a card's first. `light` has the scenes landing at light that may play now. Scenes that were picked and never read to the end come before these and take up
     the room."""
-    ready = [b for b in work.catalogue.beats.values() if not b.at_once and _can_play(b, work, after_night)]
+    ready = [b for b in work.catalogue.beats.values() if not b.at_once and _can_play(b, work, light)]
     brought = [b.id for b in ready if isinstance(b.lands, OnStage)]
     waiting = [b.id for b in ready if not isinstance(b.lands, OnStage)][:max(0, WAITING_SCENES - _unread(work, waiting=True))]
     plays = [*brought, *waiting][:max(0, 1 - _unread(work)) if just_back else None]
@@ -37,27 +38,42 @@ def picks(work: Working, after_night: bool, just_back: bool) -> tuple[BeatId, ..
 
 def at_light(work: Working) -> tuple[Beat, ...]:
     """The scenes that wait for nothing but the first visit after a night."""
-    return tuple(b for b in work.catalogue.beats.values() if isinstance(b.lands, OnVisit) and b.lands.light and _can_play(b, work, True))
+    return tuple(b for b in work.catalogue.beats.values() if isinstance(b.lands, OnVisit) and b.lands.light and _can_play(b, work, work.catalogue.beats))
+
+
+def kept_back(work: Working) -> frozenset[BeatId]:
+    """At a light: the scenes that would land now if the player were at home (ruling 1216)."""
+    if not away.is_out(work):
+        return frozenset()
+    return frozenset(b.id for b in at_light(away.at_home(work))) - {b.id for b in at_light(work)}
+
+
+def still_kept(work: Working, kept: Set[BeatId]) -> frozenset[BeatId]:
+    """Those of `kept_back` that go on waiting as a visit ends. The first visit at home is the one they land on, so one whose `when` has
+    ended by then waits for the next light, and one that found no room there stays."""
+    out = away.is_out(work)
+    return frozenset(name for name in kept if (beat := work.catalogue.beats.get(name)) is not None and _left(beat, work)
+                     and (out or work.facts.holds(beat.when)))
 
 
 def brought_since(work: Working, last: int) -> tuple[BeatId, ...]:
     """The scenes of what finished since `last`, in story order. What finished in that same second may be what the last request set going."""
     done = {OnStage(f.card, f.stage) for f in work.story.owed if f.at >= last}
-    return tuple(b.id for b in work.catalogue.beats.values() if not b.at_once and b.lands in done and _can_play(b, work, False))
+    return tuple(b.id for b in work.catalogue.beats.values() if not b.at_once and b.lands in done and _can_play(b, work, ()))
 
 
-def at_once(work: Working, after_night: bool, played: tuple[BeatId, ...]) -> Beat | None:
+def at_once(work: Working, light: Container[BeatId], played: tuple[BeatId, ...]) -> Beat | None:
     """The first `at_once` scene that can play now and hasn't in this visit (EN17)."""
-    return next(_at_once(work, after_night, played), None)
+    return next(_at_once(work, light, played), None)
 
 
-def to_play(work: Working, after_night: bool, progress: Progress) -> frozenset[BeatId]:
+def to_play(work: Working, light: Container[BeatId], progress: Progress) -> frozenset[BeatId]:
     """The scenes this visit still has, as far as the save tells now."""
-    return frozenset((*progress.picks, *(b.id for b in _at_once(work, after_night, progress.played))))
+    return frozenset((*progress.picks, *(b.id for b in _at_once(work, light, progress.played))))
 
 
-def _at_once(work: Working, after_night: bool, played: tuple[BeatId, ...]) -> Iterator[Beat]:
-    return (b for b in work.catalogue.beats.values() if b.at_once and b.id not in played and _can_play(b, work, after_night))
+def _at_once(work: Working, light: Container[BeatId], played: tuple[BeatId, ...]) -> Iterator[Beat]:
+    return (b for b in work.catalogue.beats.values() if b.at_once and b.id not in played and _can_play(b, work, light))
 
 
 def landing(work: Working) -> tuple[Beat, ...]:
@@ -142,17 +158,19 @@ def _counts_of_a_place(beat: Beat, work: Working) -> list[StateId]:
             if fact is Fact.STATE and counted(work.catalogue.states[state := StateId(name)])]
 
 
-def _can_play(beat: Beat, work: Working, after_night: bool) -> bool:
-    if beat.id in work.story.dropped or beat.id in work.story.seen and not beat.repeats:
-        return False
-    return _landed(beat, work, after_night) and work.facts.holds(beat.when) and not kept_away(beat, work)
+def _can_play(beat: Beat, work: Working, light: Container[BeatId]) -> bool:
+    return _left(beat, work) and _landed(beat, work, light) and work.facts.holds(beat.when) and not kept_away(beat, work)
 
 
-def _landed(beat: Beat, work: Working, after_night: bool) -> bool:
+def _left(beat: Beat, work: Working) -> bool:
+    return beat.id not in work.story.dropped and (beat.repeats or beat.id not in work.story.seen)
+
+
+def _landed(beat: Beat, work: Working, light: Container[BeatId]) -> bool:
     if isinstance(beat.lands, OnInstant):
         return False
     if not isinstance(beat.lands, OnStage):
-        return after_night or not beat.lands.light
+        return not beat.lands.light or beat.id in light
     return stage_done(work.catalogue, work.facts, work.story, beat)
 
 
