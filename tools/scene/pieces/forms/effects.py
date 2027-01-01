@@ -15,10 +15,11 @@ from pieces import today
 from pieces.forms import camp
 from pieces.forms.covers import blown_cover, fog_covers, star_cover
 from pieces.forms.drawn import (
-    blown, cracked, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, trodden,
+    blown, cracked, flame, fog, glow, loop, marks, over, pack_smoke, painted, patch, plume, ridges, silhouettes, sky, trodden,
     wave)
 from pieces.forms.frost import FIRE, STONE, film, rime
 from pieces.forms.land import short_drying_wall
+from pieces.forms.tracks import scraped
 from pieces.ops import CLEAR, mul, remap, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import MARK, States, lit
@@ -101,28 +102,73 @@ def frost_and_rime(_: Sequence[Image.Image]) -> States:
             "post": painted(5, 24, lambda x, y: (white[(x * 2 + y) % 3], 235) if y < 2 or x < 1 + (y * 7 % 3) // 2 else None)}
 
 
-def drag_marks(_: Sequence[Image.Image]) -> States:
-    return {"dragged": marks(72, 14, (3, 5, 8), ("stonedark", "ash"), 0.15, 18), "wheels": marks(96, 16, (3, 11), ("stonedark", "ash"), 0.05, 19),
-            "scraped": marks(56, 6, (2,), ("mud", "ash"), 0.0, 20), "worn": patch(96, 9, [RAMPS["ash"][1], RAMPS["ash"][0]], 150, 21),
-            "flat_place": patch(40, 20, [RAMPS["ash"][3]], 130, 22)}
+def _warm(wisps: Callable[[float], Image.Image]) -> Callable[[float], Image.Image]:
+    """Wet bare ground with steam going up from it, and the lines that were dragged to it."""
+    lines = over((scraped(34, 16, ((0, 14), (16, 8), (33, 1)), 1, 41), 46, 34), (scraped(14, 14, ((11, 0), (7, 7), (1, 13)), 1, 42), 24, 42), size=(84, 56))
+    wet = over((patch(52, 20, [RAMPS["earth"][1], RAMPS["mud"][2]], 190, 22), 16, 26), (patch(34, 11, [RAMPS["earth"][0], RAMPS["mud"][1]], 200, 23), 25, 31), size=(84, 56))
+    return lambda t: over((lines, 0, 0), (wet, 0, 0), (wisps(t), 18, 0), size=(84, 56))
 
 
-def ash_film(_: Sequence[Image.Image]) -> States:
-    grey = [RAMPS["ash"][2], RAMPS["ash"][1]]
-    return {"film": painted(48, 16, lambda x, y: (grey[(x + y * 3) % 5 == 0], 215 if y < 2 else 125))}
+def drag_marks(parts: Sequence[Image.Image]) -> States:
+    flat = patch(34, 14, [RAMPS["mud"][2], RAMPS["mud"][3], RAMPS["ash"][0]], 190, 18)
+    gone = scraped(84, 22, ((2, 17), (30, 16), (56, 10), (83, 2)), 2.8, 18, True)
+    return {"dragged": over((gone, 22, 0), (flat, 0, 11), size=(106, 24)), "wheels": marks(96, 16, (3, 11), ("stonedark", "ash"), 0.05, 19),
+            "scraped": scraped(112, 9, ((1, 4), (30, 3), (64, 5), (110, 4)), 0.9, 20), "worn": patch(96, 9, [RAMPS["ash"][1], RAMPS["ash"][0]], 150, 21),
+            } | loop("flat_place", _warm(pack_smoke(parts[0], "white", 48, 40, ((1, 4, 14, 38), (1, 4, 25, 40), (1, 4, 35, 37), (1, 4, 16, 25), (1, 4, 27, 27), (1, 4, 34, 24), (1, 4, 24, 14)))))
 
 
-def thin_smoke(_: Sequence[Image.Image]) -> States:
-    return (loop("far", plume(8, 48, "frost", (0.8, 2), 14, 150, 0.6)) | loop("thin", plume(12, 52, "lead", (1, 3.4), 13, 190, 1.6, 2, 2))
-            | loop("inside_walls", plume(44, 40, "lead", (4, 9), 11, 170, 4, 0, 3)))
+def thin_smoke(parts: Sequence[Image.Image]) -> States:
+    far = pack_smoke(parts[0], "frost", 8, 52, [(1, 4, 4, 52 - 12 * i) for i in range(4)])
+    made = loop("far", far) | loop("thin", plume(12, 52, "lead", (1, 3.4), 13, 190, 1.6, 2, 2))
+    for name, burning in (("inside_walls", None), ("inside_walls_flame", _low_flame), ("inside_walls_red", _red_inside)):
+        made |= _burning_larder(name, parts[0], burning)
+    return made
+
+
+DOORWAY = (14, 63, 17, 16)
+"""The burned larder's doorway in the pictures of its smoke, whose foot is the larder's own: as far down as nothing
+that is dug before it covers, since what burns is drawn over all that stands."""
+
+
+def _low_flame(t: float) -> Image.Image:
+    return over((flame(6, 9)(t), 11, 7), (flame(4, 6, 5)(t), 7, 10), size=DOORWAY[2:])
+
+
+def _red_inside(t: float) -> Image.Image:
+    """Embers over the floor in there, and their red on what stands behind, less the higher it is."""
+    rng, hot, k = random.Random(44), RAMPS["ember"], 0.06 * wave(t)
+
+    def dot(x: int, y: int) -> tuple[Rgb, int] | None:
+        up, roll = (DOORWAY[3] - 1 - y) / DOORWAY[3], rng.random()
+        if up < 0.1:
+            return hot[2 if roll < 0.3 + k else 1], 255
+        return (hot[1 if up < 0.22 and roll < 0.4 else 0], 255) if roll < 1.15 - 1.5 * up + k else None
+    return painted(*DOORWAY[2:], dot)
+
+
+def _burning_larder(name: str, sheet: Image.Image, burning: Callable[[float], Image.Image] | None) -> States:
+    """Smoke up through the roof and out at the top of the doorway, and what burns in there (None: nothing that shows)."""
+    roof = pack_smoke(sheet, "lead", 44, 50, ((0, 0, 12, 50), (1, 0, 31, 50), (1, 0, 20, 38), (1, 0, 33, 32), (2, 0, 24, 22), (2, 0, 34, 14)))
+    door = pack_smoke(sheet, "lead", 17, 26, ((2, 0, 9, 18),))
+    foot = painted(44, 89, lambda x, y: (INKS["ink"], 1) if y == 88 and x in (0, 43) else None)
+
+    def whole(t: float) -> Image.Image:
+        fire = burning(t) if burning else Image.new("RGBA", DOORWAY[2:], CLEAR)
+        return over((foot, 0, 0), (fire, *DOORWAY[:2]), (door(t), DOORWAY[0], 50), (roof(t), 0, 0), size=foot.size)
+    made = loop(name, whole)
+    if not burning:
+        return made
+    return _lit(made, name)
 
 
 def fog_layers(_: Sequence[Image.Image]) -> States:
     return loop("thick", fog(96, 48, 250, 23)) | loop("thin", fog(96, 40, 120, 24)) | loop("shapes", fog(96, 40, 190, 25, silhouettes())) | fog_covers()
 
 
-def steam(_: Sequence[Image.Image]) -> States:
-    return (loop("hill", plume(14, 44, "white", (1.2, 4), 12, 200, 1.5, 2, 4)) | loop("column", plume(16, 80, "white", (2.5, 5), 18, 230, 0.5, 0, 5))
+def steam(parts: Sequence[Image.Image]) -> States:
+    column = pack_smoke(parts[0], "white", 16, 80, ((0, 0, 8, 80), (0, 0, 7, 64), (0, 0, 9, 48), (1, 0, 8, 34), (2, 0, 8, 20)))
+    rock = cracked(26, 9, 1.6, 45, [INKS["ink"]], RAMPS["stone"][0])
+    return (loop("hill", plume(14, 44, "white", (1.2, 4), 12, 200, 1.5, 2, 4)) | loop("column", column) | loop("far", pack_smoke(parts[0], "white", 8, 28, ((1, 4, 4, 28), (1, 4, 4, 15)))) | loop("crack", lambda t: over((rock, 0, 76), (column(t), 5, 0), size=(26, 85)))
             | loop("flat", fog(96, 10, 235, 26)) | loop("logs", plume(48, 22, "white", (1.5, 4), 9, 170, 9, 0, 6)))
 
 
@@ -232,5 +278,5 @@ def burning_stick(_: Sequence[Image.Image]) -> States:
 
 ALL: dict[str, Callable[[Sequence[Image.Image]], States]] = {f.__name__: f for f in (
     wet_wood, straight_smoke, clear_night_sky, frost_and_rime,
-    drag_marks, ash_film, thin_smoke, fog_layers, steam, blown_ash, hot_pool, far_glows, scorch_mark, ground_crack,
+    drag_marks, thin_smoke, fog_layers, steam, blown_ash, hot_pool, far_glows, scorch_mark, ground_crack,
     ashed_causeway, round_bare_patch, crusted_ash, red_line, ash_dunes, burning_stick)}

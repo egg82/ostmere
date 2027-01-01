@@ -318,6 +318,7 @@
 {"piece": "door_reader", "state": "standing", "file": "standing_front", "frames": null, "ms": null}
 {"piece": "door_reader", "state": "standing_paper", "file": "standing_paper_front", "frames": null, "ms": null}
 {"piece": "door_reader", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "drag_marks", "state": "flat_place", "file": "flat_place", "frames": 8, "ms": 160}
 {"piece": "edith", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "edith", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "edith", "state": "bending_spear", "file": "bending_spear_right", "frames": null, "ms": null}
@@ -1265,6 +1266,8 @@
 {"piece": "sorrel_five_colours", "state": "walking", "file": "front_1", "frames": null, "ms": null}
 {"piece": "spirit_lamp", "state": "lamp", "file": "lamp", "frames": null, "ms": null, "flames": "lamp_flames"}
 {"piece": "steam", "state": "column", "file": "column", "frames": 8, "ms": 160}
+{"piece": "steam", "state": "crack", "file": "crack", "frames": 8, "ms": 160}
+{"piece": "steam", "state": "far", "file": "far", "frames": 8, "ms": 160}
 {"piece": "steam", "state": "flat", "file": "flat", "frames": 8, "ms": 160}
 {"piece": "steam", "state": "hill", "file": "hill", "frames": 8, "ms": 160}
 {"piece": "steam", "state": "logs", "file": "logs", "frames": 8, "ms": 160}
@@ -1353,6 +1356,10 @@
 {"piece": "thin_smoke", "state": "clamp_night", "file": "clamp_night", "frames": null, "ms": null, "flames": "clamp_night_flames"}
 {"piece": "thin_smoke", "state": "far", "file": "far", "frames": 8, "ms": 160}
 {"piece": "thin_smoke", "state": "inside_walls", "file": "inside_walls", "frames": 8, "ms": 160}
+{"piece": "thin_smoke", "state": "inside_walls_flame", "file": "inside_walls_flame", "frames": 8, "ms": 160, "flames": "inside_walls_flame_flames"}
+{"piece": "thin_smoke", "state": "inside_walls_flame_flames", "file": "inside_walls_flame_flames", "frames": 8, "ms": 160}
+{"piece": "thin_smoke", "state": "inside_walls_red", "file": "inside_walls_red", "frames": 8, "ms": 160, "flames": "inside_walls_red_flames"}
+{"piece": "thin_smoke", "state": "inside_walls_red_flames", "file": "inside_walls_red_flames", "frames": 8, "ms": 160}
 {"piece": "thin_smoke", "state": "leaning_red", "file": "leaning_red", "frames": null, "ms": null, "flames": "leaning_red_flames"}
 {"piece": "thin_smoke", "state": "small_light", "file": "small_light", "frames": null, "ms": null, "flames": "small_light_flames"}
 {"piece": "thin_smoke", "state": "thin", "file": "thin", "frames": 8, "ms": 160}

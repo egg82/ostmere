@@ -60,12 +60,24 @@ def flashes(made: States, name: str) -> int:
     return sum(b - a > 25 for a, b in zip(lights, lights[1:] + lights[:1], strict=True))
 
 
+PACK_SMOKE = {"drag_marks", "steam", "thin_smoke"}
+
+
+def smoke_sheet() -> Image.Image:
+    """In place of the packs' smoke: a puff in each cell, wider in every other frame."""
+    sheet = Image.new("RGBA", (192, 256))
+    for col in range(4):
+        for row in range(8):
+            sheet.paste((90, 140, 200, 255), (col * 48 + 20, row * 32 + 8, col * 48 + 24 + 3 * (row % 2), row * 32 + 28))
+    return sheet
+
+
 @pytest.mark.parametrize("name", sorted(DRAWN))
 def test_a_drawn_effect_loops_without_a_jump_or_a_flash(name: str, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(frost.lay, "stones", stones)
     monkeypatch.setattr(effects.smoke, "puffs", lambda: PUFFS)
     monkeypatch.setattr(effects.camp, "burned_patch", lambda: PATCH)
-    made = DRAWN[name]([])
+    made = DRAWN[name]([smoke_sheet()] if name in PACK_SMOKE else [])
     assert made and all(img.getchannel("A").getbbox() for img in made.values()), "a state is empty"
     assert loop_faults(made) == []
     seconds = drawn.FRAMES * drawn.MS / 1000

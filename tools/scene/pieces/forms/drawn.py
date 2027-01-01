@@ -7,7 +7,7 @@ from collections.abc import Callable, Sequence
 
 from PIL import Image, ImageDraw
 
-from pieces.ops import CLEAR
+from pieces.ops import CLEAR, remap, swap, trim
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
 
@@ -57,6 +57,27 @@ def plume(w: int, h: int, ramp: str, wide: tuple[float, float], puffs: int, stro
                         if a > found.get((x, y), (lit, 0))[1]:
                             found[x, y] = (shade, a)
         return painted(w, h, lambda x, y: found.get((x, y)))
+    return frame
+
+
+PUFF = (48, 32)
+"""A cell of the packs' smoke: thick, breaking up and nearly gone across, then the thin wisp, four frames down each."""
+
+
+def pack_smoke(sheet: Image.Image, ramp: str, w: int, h: int, column: Sequence[tuple[int, int, int, int]]) -> Callable[[float], Image.Image]:
+    """The packs' own smoke set one over another: (across, 0 for thick or 4 for thin, the middle, the foot) each, the first
+    lowest, and each a frame on from the one under it. It thins out towards the top."""
+    grey = swap(sheet, "any", ramp)
+
+    def frame(t: float) -> Image.Image:
+        whole = Image.new("RGBA", (w, h), CLEAR)
+        for i, (col, row, x, foot) in reversed(list(enumerate(column))):
+            at = (col * PUFF[0], (row + (int(t * 4) + i) % 4) * PUFF[1])
+            cell = trim(grey.crop((*at, at[0] + PUFF[0], at[1] + PUFF[1])))
+            layer = Image.new("RGBA", whole.size, CLEAR)
+            layer.paste(cell, (x - cell.width // 2, foot - cell.height))
+            whole.alpha_composite(layer)
+        return remap(whole, lambda x, y, p: (p[0], p[1], p[2], round(p[3] * min(0.9, 0.12 + 1.5 * y / h))))
     return frame
 
 

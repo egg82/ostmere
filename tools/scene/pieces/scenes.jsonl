@@ -188,7 +188,7 @@
 {"record": "ii-1/elk_walking", "day": "elk_walk_1", "night": null, "fit": "near", "wants": "shelf fungus on the elk and dragging back feet"}
 {"record": "ii-1/elk_lying", "day": "elk_lying", "night": "elk_lying", "fit": "near", "wants": "the fungus, and the handcart beside it"}
 {"record": "ii-1/elk_ring", "day": "burnt_ring", "night": "burnt_ring", "fit": "near", "wants": "the glow on the first night"}
-{"record": "ii-1/elk_line", "day": "dragged", "night": "dragged", "fit": "best", "wants": null}
+{"record": "ii-1/elk_line", "foot": [196, 326], "layer": "ground", "day": "dragged", "night": "dragged", "fit": "best", "wants": null}
 {"record": "ii-1/far_rack", "day": "plain", "night": "plain", "fit": "near", "wants": "a rough rack over a low fire with black strips, and its glow"}
 {"record": "ii-1/walked_sack", "day": "marked", "night": "marked", "fit": "near", "wants": "the red string round the neck"}
 {"record": "ii-1/film", "day": "film", "night": "film", "fit": "best", "wants": null}
@@ -214,7 +214,7 @@
 {"record": "ii-2/site_patch_stakes", "piece": "stake_rings", "day": [{"when": "stage:post_patch>=10", "state": "ring"}, {"when": "stage:post_patch>=1", "state": "staked"}, {"when": "always", "state": null}], "night": [{"when": "stage:post_patch>=10", "state": "ring"}, {"when": "stage:post_patch>=1", "state": "staked"}, {"when": "always", "state": null}], "fit": "near", "wants": "a tenth of the ring a load, a fence once left_patch, and lit a little by night"}
 {"record": "ii-2/clamp", "day": "clamp", "night": "opened", "fit": "best", "wants": null}
 {"record": "ii-2/far_smoke", "day": "far", "night": null, "fit": "best", "wants": null}
-{"record": "ii-2/warm_patch", "day": "flat_place", "night": null, "fit": "near", "wants": "steam off the bare ground with lines running to it"}
+{"record": "ii-2/warm_patch", "foot": [325, 158], "day": "flat_place", "night": null, "fit": "best", "wants": null}
 {"record": "ii-2/cache_ring", "day": "ring_sack", "night": null, "fit": "best", "wants": null}
 {"record": "ii-2/fungus_antler", "day": "antler", "night": "antler", "fit": "best", "wants": null}
 {"record": "ii-2/dug_ground", "day": "rooted", "night": null, "fit": "best", "wants": null}
@@ -281,16 +281,16 @@
 {"record": "ii-5/hair_tuft", "day": "tuft", "night": "tuft", "fit": "near", "wants": "the comb beside the tuft"}
 {"record": "ii-5/burned_elk", "day": "ground", "night": "ground", "fit": "best", "wants": null}
 {"record": "ii-5/coats_singed", "day": "singed", "night": "singed", "fit": "near", "wants": "a row of singed coats"}
-{"record": "ii-5/clear_white", "piece": "frost_and_rime", "day": "edge", "night": "edge", "fit": "near", "wants": "ice on the trough, stars by night, and no white on the new buildings"}
+{"record": "ii-5/clear_white", "piece": "ground_frost", "foot": [480, 832], "layer": "ground", "day": "white", "night": "white", "fit": "near", "wants": "ice on the trough, and white roofs on all but the new buildings"}
 {"record": "ii-5/plain_hall", "day": "low_whole", "night": "low_whole", "fit": "near", "wants": "the door lit at night"}
 {"record": "ii-5/covered_food", "piece": "covered_stores", "day": "covered", "night": "covered", "fit": "best", "wants": null}
 {"record": "ii-5/book_bench", "piece": "sewn_book", "day": "book", "night": "book", "fit": "best", "wants": null}
 {"record": "ii-5/chopping_block", "day": "block", "night": "block", "fit": "best", "wants": null}
-{"record": "ii-5/ash_line", "day": "scraped", "night": "scraped", "fit": "best", "wants": null}
+{"record": "ii-5/ash_line", "foot": [505, 346], "layer": "ground", "day": "scraped", "night": "scraped", "fit": "best", "wants": null}
 {"record": "ii-5/coat_pegs", "day": "row", "night": "row", "fit": "best", "wants": null}
 {"record": "ii-6/bar_cord", "piece": "larder_doors", "day": "barred", "night": "barred", "fit": "near", "wants": "cord wound round the bar, and a line of light under the door by night"}
 {"record": "ii-6/larder_black", "day": "burned", "night": "burned", "fit": "near", "wants": "the door nailed up"}
-{"record": "ii-6/larder_smoke", "day": "inside_walls", "night": "inside_walls", "fit": "near", "wants": "the low flame at one end, and the red glow at night"}
+{"record": "ii-6/larder_smoke", "foot": [114, 198], "day": [{"when": "stores_full", "state": "inside_walls_flame"}, {"when": "always", "state": "inside_walls"}], "night": "inside_walls_red", "fit": "best", "wants": null}
 {"record": "ii-6/all_covered", "piece": "covered_stores", "day": "covered", "night": "covered", "fit": "near", "wants": "a much longer row"}
 {"record": "ii-6/larder_poles", "day": "half_rebuilt", "night": "half_rebuilt", "fit": "near", "wants": "four black walls with new poles across the top"}
 {"record": "ii-6/larder_iron", "day": "latched", "night": "latched", "fit": "near", "wants": "the black walls and new roof round the latched door"}
@@ -304,7 +304,7 @@
 {"record": "ii-6/ward_cord", "day": "cord", "night": "cord", "fit": "near", "wants": "the long cord lying in a loop"}
 {"record": "ii-6/ward_line_post", "piece": "hair_wards", "day": "line", "night": "line", "fit": "near", "wants": "a line of pale ash right round the post, with grey hairs along it"}
 {"record": "ii-6/beds_ashed", "piece": "turned_beds", "foot": null, "day": "stage_2", "night": "stage_2", "fit": "near", "wants": "the earth dark and wet, with frost all round the edge"}
-{"record": "ii-6/steam_far", "day": "column", "night": "column", "fit": "best", "wants": null}
+{"record": "ii-6/steam_far", "foot": [286, 284], "day": "far", "night": "far", "fit": "near", "wants": "a hill under it: its backdrop shows no land beyond the house"}
 {"record": "ii-6/herd_back", "piece": "deer_and_elk", "day": "deer_grazing", "night": "deer_lying", "fit": "near", "wants": "twelve deer together, or twice what was left when herd_left=some"}
 {"record": "ii-6/bend_stump", "day": "bare", "night": "bare", "fit": "best", "wants": null}
 {"record": "ii-6/bend_stake", "piece": "marker_stakes", "day": "cloth", "night": "cloth", "fit": "best", "wants": null}
@@ -314,7 +314,7 @@
 {"record": "ii-6/house_room", "day": "hearth", "night": "hearth", "fit": "near", "wants": "the lines cut above the hearth and the stairs in the corner"}
 {"record": "ii-6/house_loads", "day": null, "night": null, "fit": "none", "wants": "charwood stacked higher with each load, and bedding at the last"}
 {"record": "ii-6/house_map", "day": "lit_lines", "night": "lit_lines", "fit": "best", "wants": null}
-{"record": "ii-6/post_rime", "day": "edge", "night": "edge", "fit": "near", "wants": "rime along every log of the walls"}
+{"record": "ii-6/post_rime", "foot": [180, 142], "day": "logs", "night": "logs", "fit": "best", "wants": null}
 {"record": "ii-6/post_daubed", "day": "walls", "night": "walls", "fit": "best", "wants": null}
 {"record": "ii-6/cellar_moths", "day": "swarm", "night": "swarm", "fit": "near", "wants": "moths so close that the ceiling looks furred"}
 {"record": "ii-6/antlers_hall", "day": "wall", "night": "wall", "fit": "best", "wants": null}
@@ -326,7 +326,7 @@
 {"record": "ii-7/black_door_wedged", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the black door jammed open with a bent bar, and the rock round it scorched brown"}
 {"record": "ii-7/black_door_dead", "piece": null, "day": null, "night": null, "fit": "none", "wants": "the black door standing open with frost on it, the bent bar and brown rock when done:wedge, and a lamp inside by night"}
 {"record": "ii-7/bent_bar", "day": null, "night": null, "fit": "none", "wants": "a bent iron bar on the ground"}
-{"record": "ii-7/door_steam", "piece": "steam", "day": "column", "night": "column", "fit": "near", "wants": "the crack in the rock that it comes from"}
+{"record": "ii-7/door_steam", "piece": "steam", "foot": [122, 128], "day": "crack", "night": "crack", "fit": "best", "wants": null}
 {"record": "ii-7/room_sound", "day": "bare", "night": "bare", "fit": "near", "wants": "sacks along one wall"}
 {"record": "ii-7/room_scorched", "piece": "stone_rooms", "day": "bare", "night": "bare", "fit": "near", "wants": "the walls scorched brown, with frost in the corners"}
 {"record": "ii-7/room_lined", "piece": "stone_rooms", "day": "bare", "night": "bare", "fit": "near", "wants": "new planks round the room, and sacks"}
