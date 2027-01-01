@@ -1219,12 +1219,15 @@
 {"piece": "road_lamps", "state": "blue_row", "file": "blue_row", "frames": null, "ms": null, "flames": "blue_row_flames"}
 {"piece": "road_lamps", "state": "blue_row_night", "file": "blue_row_night", "frames": null, "ms": null, "flames": "blue_row_night_flames"}
 {"piece": "road_lamps", "state": "camp_lit", "file": "camp_lit", "frames": null, "ms": null, "flames": "camp_lit_flames"}
+{"piece": "road_lamps", "state": "cart_lit", "file": "cart_lit", "frames": null, "ms": null, "flames": "cart_lit_flames"}
+{"piece": "road_lamps", "state": "door_lit", "file": "door_lit", "frames": null, "ms": null, "flames": "door_lit_flames"}
 {"piece": "road_lamps", "state": "far_night", "file": "far_night", "frames": null, "ms": null, "flames": "far_night_flames"}
 {"piece": "road_lamps", "state": "four", "file": "four", "frames": null, "ms": null, "flames": "four_flames"}
 {"piece": "road_lamps", "state": "four_far", "file": "four_far", "frames": null, "ms": null, "flames": "four_far_flames"}
 {"piece": "road_lamps", "state": "four_far_night", "file": "four_far_night", "frames": null, "ms": null, "flames": "four_far_night_flames"}
 {"piece": "road_lamps", "state": "four_night", "file": "four_night", "frames": null, "ms": null, "flames": "four_night_flames"}
 {"piece": "road_lamps", "state": "framed", "file": "framed", "frames": null, "ms": null, "flames": "framed_flames"}
+{"piece": "road_lamps", "state": "hooked_lit", "file": "hooked_lit", "frames": null, "ms": null, "flames": "hooked_lit_flames"}
 {"piece": "road_lamps", "state": "lit", "file": "lit", "frames": null, "ms": null, "flames": "lit_flames"}
 {"piece": "road_lamps", "state": "lit_aside", "file": "lit_aside", "frames": null, "ms": null, "flames": "lit_aside_flames"}
 {"piece": "road_lamps", "state": "low_0", "file": "low_0", "frames": null, "ms": null, "flames": "low_0_flames"}
