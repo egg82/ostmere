@@ -25,6 +25,7 @@ from .nights.post import given_back, in_post_meals, noted_taken, sent_fuel
 from .plan import town_stores
 from .settling.signs import signed
 from .shares import WHOLE
+from .stages import finished
 from .state import CardState, Economy, Trip
 from .limits.floors import spare
 from .limits.pelts import combed
@@ -79,7 +80,9 @@ def fired(town: Town) -> Economy:
     town = replace(town, economy=lit(town))
     town = replace(town, economy=combed(town))
     for ident, state in tuple(town.economy.cards.items()):
-        if (n := state.pile.get(STRIPS)) and STRIPS not in stewed(town, ident, {STRIPS: n}):
+        if state.pile and finished(state, town.plan.catalogue.cards[ident]):
+            town = replace(town, economy=unlaid(town, ident))
+        elif (n := state.pile.get(STRIPS)) and STRIPS not in stewed(town, ident, {STRIPS: n}):
             town = replace(town, economy=unlaid(town, ident, STRIPS))
     return answered(town)
 

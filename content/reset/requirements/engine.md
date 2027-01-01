@@ -65,7 +65,7 @@ screen are true, and the game opens quickly after time away.
 
 ## 6. Cards and jobs
 
-- **EN35. An open build holds its own pile, and a store's cap counts only what is spare.** The card shows what each stage takes. Serves: F "Cards", W "Rules every act keeps (Phase 2)". Carried by: Cards, Stores and caps. Checked by: scenario, a pile larger than the cap.
+- **EN35. An open build holds its own pile, and a store's cap counts only what is spare.** The card shows what each stage takes. What is left in the pile once the card is finished goes back to the stores whole, as the pile of a job that closes does (SC81). Serves: F "Cards", W "Rules every act keeps (Phase 2)". Carried by: Cards, Stores and caps. Checked by: scenario, a pile larger than the cap.
 - **EN36. Fractions of a stage's inputs add up to the whole amount.** Serves: ii-4 gap 3. Carried by: Cards. Checked by: static sum.
 - **EN37. A stage with `needs` doesn't start until its condition holds, and the card says so.** Serves: F "Cards", `lift`, `forge_plan`. Carried by: Cards. Checked by: scenario.
 - **EN38. An unlimited card repeats until the player takes its people off, with its `brings` and `marks` each time.** That holds for one that sends its own people too: with nobody on it, it stays stopped until somebody is picked or it is started again. A trip that the player was on never goes again by itself, since it takes the player away (SC81): all of them come home, and the next one goes when the player sends it. Its board opens with the same people picked, so that one press does. Serves: F "Cards", "Cards", `stream_bed`, `rim_carts`. Carried by: Cards, Mixes. Checked by: scenario, three trips and a stop.
