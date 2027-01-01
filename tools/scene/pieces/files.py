@@ -20,7 +20,8 @@ from pieces import build, poses   # the path is set on the line above
 
 SIDES = ("front", "right", "left", "back")
 """Which side is taken: nothing says yet which way somebody faces."""
-SOLID = {("charcoal_clamp", "opened"): [80, 48], ("charcoal_clamp", "smoking"): [80, 48], ("deer_and_elk", "bulls_lying"): [224, 130]}
+SOLID = {("charcoal_clamp", "opened"): [80, 48], ("charcoal_clamp", "smoking"): [80, 48], ("deer_and_elk", "bulls_lying"): [224, 130],
+         ("bedrolls", "floor_two_rows"): [164, 82]}
 """What a drawing takes that nobody can lie on or under, up from its foot: all of it, or the clamp without its smoke. A row has it
 as `size` (game/town/lying.py)."""
 

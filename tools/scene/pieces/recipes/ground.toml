@@ -142,6 +142,8 @@ patch = "_leaf | each 6,0 17,2 28,0 0,5 11,6 23,7 34,5 6,11 18,12 29,11"
 bare = "1 | trim | size 34 10 | ramp stone"
 
 [marks]
+_rock = "flat_stone.stone | size 20 16 | ramp stone | mul 0.72 0.72 0.76"
+_board = ["rect 24 18 wooddark", "rect 22 16 ink | at 1 1", "rect 22 1 soot | at 1 1", "rect 2 4 wooddark | each 2,18 20,18"]
 scratched = ["line 0 0 3 6 white", "line 4 0 2 5 white", "line 7 1 11 5 white", "line 11 1 8 6 white"]
 chalked = ["line 0 5 5 0 white", "line 5 0 10 5 white", "rect 1 3 white | at 5 3", "ring 4 4 white | at 13 1"]
 tallied = ["rect 1 5 soot | each 0,0 2,0 4,0 6,0", "line -1 4 7 0 soot", "rect 1 5 soot | each 11,0 13,0"]
@@ -151,6 +153,8 @@ list = ["rect 26 32 ink", "rect 24 30 wood1 | at 1 1", "rect 1 30 wood0 | each 6
 _post = ["rect 7 23 wood0", "rect 5 23 wood1 | at 1 0", "rect 2 23 wood2 | at 2 0"]
 post_scratched = ["_post", "rect 5 13 wood3 | at 1 4", "rect 3 1 tan0 | each 2,5 2,9 2,13", "rect 2 1 tan0 | each 2,7 3,11 2,15"]
 post_loads = ["rect 1 1 ink | fade 0.004 | at 2 29", "rect 6 13 wood3 | at 0 0", "rect 6 1 wood0 | each 0,-1 0,13", "rect 4 1 soot | each 1,1 1,3 1,5 1,7 1,9 1,11"]
+chalk_board = ["_board", "line 4 4 4 8 ash", "line 6 4 6 8 ash", "line 8 4 8 8 ash", "line 10 4 10 8 ash", "line 3 7 11 5 ash", "line 14 4 14 8 ash", "line 16 4 16 8 ash", "line 18 4 18 8 ash", "line 4 11 4 15 ash1", "line 6 11 6 15 ash1", "line 8 11 8 15 ash1"]
+rock_scratched = ["_rock", "line 4 5 6 10 ash", "line 8 5 7 10 ash", "line 10 5 12 9 ash", "line 12 5 10 9 ash", "line 14 6 16 10 ash"]
 
 [rooted_ground]
 _clod = "rect 3 2 earth"
@@ -183,7 +187,7 @@ full = ["_frame", "_sand", "_stones"]
 
 [burned_bones]
 ground = ["oval 70 22 soot | at -3 0", "oval 40 10 ink | at 8 6", "1 | at 0 3", "rect 1 1 ash | each 5,16 22,3 44,17 58,8 30,18"]
-scorched = ["oval 66 18 soot | fade 0.8", "oval 52 12 ink | at 7 3", "rect 1 1 ash | each 14,7 24,5 35,11 44,8 54,9"]
+scorched = ["oval 30 12 soot | fade 0.55 | each 0,4 20,1 34,5", "oval 22 9 soot | fade 0.55 | each 9,8 42,2", "oval 24 9 ink | fade 0.8 | each 11,4 27,6", "oval 12 6 ink | fade 0.8 | each 42,7", "rect 2 1 ash | each 14,7 24,5 35,11 44,8 54,9 3,10 62,8", "rect 1 1 ash1 | each 7,5 19,14 30,2 49,13 58,4 40,4 22,10", "rect 1 1 ink | fade 0.004 | each 0,0 65,17"]
 _scorch = ["oval 74 26 soot | fade 0.45 | at -2 -1", "oval 66 21 soot | fade 0.75 | at 1 1", "oval 24 9 soot | each -4,10 16,16 44,15 50,2 14,-1", "oval 44 12 ink | fade 0.6 | at 12 6"]
 _long = "1 | sub 0 0 16 16 | trim"
 _rib = ["line 0 8 1 3 bone2", "line 1 3 4 0 bone3", "line 4 0 7 1 bone3"]
@@ -204,24 +208,25 @@ cord_hung = ["_peg", "rect 5 2 wood3 | at 3 3", "_loop | at 3 4", "line 11 10 13
 tuft_and_comb = ["oval 15 5 ink | fade 0.4 | at 0 6", "oval 14 9 greyhair0", "oval 12 7 greyhair1 | at 1 1", "line 1 6 6 1 greyhair2", "line 4 7 9 1 greyhair3", "line 7 7 12 2 greyhair2", "line 11 7 15 3 greyhair1", "line 1 3 -1 1 greyhair1", "rect 11 3 bone1 | at 17 4", "rect 11 1 bone4 | at 17 4", "rect 11 1 bone3 | at 17 5", "rect 1 3 bone3 | each 17,7 19,7 21,7 23,7 25,7 27,7"]
 
 [ore]
-_red = "1 | mul 0.95 0.72 0.72"
-small = "_red | sub 34 2 13 14"
-middle = "_red | sub 48 0 16 16"
+small = "1 | sub 32 16 16 16 | trim | size 10 11 | ramp rust | mul 0.9 0.9 0.9"
+middle = "1 | sub 48 16 16 16 | trim | size 14 15 | ramp rust | mul 0.9 0.9 0.9"
 large = "middle | each 7,0 0,7 14,7"
-face = ["cellar._wall | sub 40 2 64 24 | ramp stone", "small | sub 0 0 13 11 | each 5,4 24,9 46,3", "middle | sub 0 0 16 13 | at 32 0"]
-home = ["large | mul 0.55 0.55 0.65", "small | sub 0 0 7 14 | mul 0.55 0.55 0.65 | at 8 -2"]
+_boulder = ["oval 16 13 ash0 | mul 0.66 0.66 0.69", "oval 14 11 ash0 | at 1 1", "oval 9 6 ash0 | mul 1.14 1.17 1.15 | at 3 2", "rect 4 1 ash0 | mul 1.3 1.33 1.32 | at 5 2", "rect 3 1 ash0 | mul 0.78 0.78 0.8 | at 7 9", "rect 2 1 ash0 | mul 0.78 0.78 0.8 | at 3 7", "rect 1 2 ash0 | mul 0.8 0.8 0.82 | at 11 4", "rect 2 1 ash0 | mul 1.14 1.17 1.15 | at 9 6"]
+face = ["_boulder | size 18 18 | at 0 6", "_boulder | size 18 17 | at 46 7", "_boulder | size 22 22 | at 10 1", "_boulder | size 22 21 | at 34 2", "_boulder | size 26 24 | at 19 0", "small | at 8 9", "middle | at 25 5", "small | at 46 10", "_boulder | size 13 10 | at 0 16", "_boulder | size 16 11 | at 7 16", "_boulder | size 13 8 | at 20 18", "_boulder | size 15 9 | at 31 17", "_boulder | size 16 11 | at 42 16", "_boulder | size 12 9 | at 53 17", "rect 1 1 ink | fade 0.004 | each 0,0 63,25"]
+home = ["large | mul 0.9 0.9 0.92", "small | mul 0.75 0.75 0.8 | at 9 0", "rect 1 1 ink | fade 0.004 | each 0,0 27,22"]
 
 [mud_footprints]
-prints = "1 | sub 0 4 48 20"
+prints = ["1 | sub 0 4 48 20 | drop brown+red+yellow | ramp mud", "rect 1 1 ink | fade 0.004 | each 0,0 47,17"]
 
 [open_drain]
-_water = "1 | sub 0 0 72 9 | mul 1.2 1.3 1.4"
-drain = ["rect 72 15 earth", "rect 72 1 clay", "rect 72 2 mud | at 0 1", "_water | at 0 3", "rect 72 1 mud | at 0 12"]
+_water = "1 | sub 0 0 60 3 | mul 0.75 0.8 1.1"
+drain = ["oval 16 11 earth | each 0,2 56,3", "rect 60 9 earth | at 6 3", "oval 14 5 earth | each 10,1 30,8 46,0", "rect 66 4 mud | at 3 5", "oval 12 5 mud | each 12,4 40,6", "_water | at 6 6", "rect 3 1 clay | each 9,2 30,11 52,2 20,12 63,11", "rect 1 1 ink | fade 0.004 | each 0,0 71,14"]
 
 [peat]
+_sod = ["rect 7 4 earth0", "rect 5 1 earth2 | at 1 0", "rect 1 1 earth1 | at 3 2"]
 _turf = "1 | ramp earth"
 stack = "_turf | sub 19 3 31 21"
-tall_stack = "_turf | sub 50 0 16 28"
+tall_stack = ["_sod | each 1,24 9,24", "_sod | each 0,20 8,20", "_sod | each 2,16 9,16", "_sod | each 1,12 8,12", "_sod | each 3,8 9,8", "_sod | each 5,4", "_sod | each 6,0", "rect 1 1 ink | fade 0.004 | each 0,0 15,27"]
 bank = "2 | sub 16 56 32 24 | row 2 32 | ramp earth"
 
 [greens]
@@ -254,33 +259,35 @@ watch_bed = ["rect 66 26 bark", "rect 66 1 woodlight", "rect 60 20 wooddark | at
 
 [frost_things]
 _bucket = "2 | sub 0 0 18 17"
-_lizard = { rows = "...hhhhhh... ..hkkyykkh.. .hykkkkkkyh. .hwwkkkkwwh. .hwikkkkiwh. .hkkkkkkkkh. .hkyyyyyykh. hykh....hkyh hkkh....hkkh", h = "blackiron3", k = "blackiron0", y = "brass4", w = "white", i = "black" }
-bucket = ["_bucket", "_lizard | at 2 -5", "rect 1 1 frost | each 4,8 14,12 5,14 11,14"]
+_lizard = "1 | sub 20 0 20 20 | trim | mul 0.42 0.4 0.5 | speck frost 0.09 3"
+bucket = ["_bucket", "_lizard | at -1 -2", "rect 1 1 frost | each 4,8 14,12 5,14 11,14", "rect 1 1 ink | fade 0.004 | each 0,0 14,19"]
 jug = "3 | sub 0 0 16 13 | trim | ramp ice | rim frost 3"
-ring = ["ring 40 18 frost | speck ice2 0.3", "ring 36 15 frost | fade 0.5 | at 2 2"]
-shelf = ["flat_stone.stone | size 16 11 | ramp stone | at 0 5", "_lizard | at 6 2", "ground_meat.meat | at 22 10"]
+ring = ["_bucket | size 13 14 | at 13 8", "ring 40 18 ice2 | speck frost 0.3 | fade 0.75", "ring 34 14 ice1 | speck frost 0.15 2 | fade 0.6 | at 3 2", "rect 1 1 frost | each 5,3 35,4 9,14 31,15 20,1"]
+shelf = ["flat_stone.stone | size 16 11 | ramp stone | mul 0.7 0.72 0.76 | at 0 5", "_lizard | at 3 4", "ground_meat.meat | size 6 5 | mul 0.7 0.7 0.7 | at 29 15", "rect 1 1 ink | fade 0.004 | each 0,0 35,20"]
 
 [frosted_post]
-post = ["1 | trim", "rect 4 1 frost", "rect 1 1 frost | each 0,1 3,1 0,2 3,3 1,5"]
+_post = "1 | trim | size 5 24"
+post = ["oval 13 5 frost | fade 0.35 | at -4 21", "_post", "rect 7 2 frost | at -1 0", "rect 5 1 ice2 | at 0 2", "rect 2 1 frost | each 0,7 3,12 0,18", "rect 1 3 ice2 | each -1,2 5,2"]
 
 [causeways]
-_planks = "1 | sub 6 4 54 40"
-timber = "_planks | row 3 46"
-_paving = ["2 | row 3 32 | at 0 0", "rect 96 5 stone1 | at 0 16", "rect 96 1 stone0 | at 0 20", "rect 1 5 stone0 | row 6 16 | at 7 16"]
+_planks = "1 | sub 6 4 54 40 | ramp greywood | mul 0.82 0.83 0.86"
+timber = ["_planks | sub 0 0 48 40 | row 2 48 | at 48 0", "rect 1 1 ink | fade 0.004 | each 0,0 144,39"]
+_paving = ["2 | row 3 32 | mul 0.73 0.74 0.765 | at 0 0", "rect 96 1 ash | at 0 0", "rect 96 5 stone1 | mul 0.77 0.77 0.79 | at 0 16", "rect 96 1 stone0 | mul 0.75 0.75 0.75 | at 0 20", "rect 1 5 stone0 | mul 0.75 0.75 0.75 | row 6 16 | at 7 16"]
 stone = "_paving"
 two_heights = ["_paving | sub 0 0 48 21 | at 48 0", "rect 48 6 stone1 | at 48 21", "rect 48 1 stone0 | at 48 26", "_paving | sub 0 0 48 21 | at 0 6"]
-_bundle = "3 | sub 0 1 14 14"
-brush = ["_bundle | row 7 13", "rect 92 1 cord2 | at 0 8", "rect 92 1 cord0 | at 0 9"]
+_bundle = "3 | sub 0 1 14 14 | turn | ramp dead | mul 0.72 0.7 0.68"
+brush = ["_bundle | row 5 14 | at 22 0", "_bundle | row 5 14 | at 21 4", "rect 1 1 ink | fade 0.004 | each 0,0 91,13"]
 _length = "_paving | sub 0 0 32 21"
-flats_1 = ["_length | row 1 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
-flats_2 = ["_length | row 2 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
-flats_3 = ["_length | row 3 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
-flats_4 = ["_length | row 4 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
-flats_5 = ["_length | row 5 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
-flats_6 = ["_length | row 6 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
-flats_7 = ["_length | row 7 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
-flats_8 = ["_length | row 8 33", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
-turned = ["_length | row 1 33", "cut_stones.one | size 11 7 | at 10 7"]
+_short = "_paving | sub 0 0 18 21"
+flats_1 = ["_short | row 1 19 | at 110 0", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_2 = ["_short | row 2 19 | at 110 0", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_3 = ["_short | row 3 19 | at 110 0", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_4 = ["_short | row 4 19 | at 110 0", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_5 = ["_short | row 5 19 | at 110 0", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_6 = ["_short | row 6 19 | at 110 0", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_7 = ["_short | row 7 19 | at 110 0", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+flats_8 = ["_short | row 8 19 | at 110 0", "rect 1 1 ink | fade 0.004 | each 0,0 262,20"]
+turned = ["_length | row 1 33", "flat_stone.stone | size 11 7 | ramp stone | mul 0.75 0.76 0.8 | at 10 5"]
 raced_one = "two_heights | sub 24 0 48 27"
 deep_1_stone = ["_length | at 0 0", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
 deep_1_fascines = ["brush | sub 0 0 32 16 | at 0 2", "rect 1 1 ink | fade 0.004 | each 0,0 111,39"]
@@ -295,7 +302,7 @@ deep_3_piles = ["_length | at 0 0", "_length | at 40 0", "timber | sub 0 0 32 40
 [pulled_stakes]
 _mud = "2 | sub 0 5 48 19"
 _stake = "1 | sub 14 0 6 16 | trim | turn"
-stakes = ["_mud", "_stake | each 3,2 20,8 32,3 9,13"]
+stakes = ["oval 8 4 mud | each 5,18 30,8", "_stake | each 0,2 24,16 33,0", "_stake | slope -4 | at 9 7", "ring 7 6 wire | each 17,0 40,10", "line 14 6 18 3 wire", "line 36 16 41 14 wire"]
 prints = "_mud"
 
 [worn_posts]
@@ -311,7 +318,7 @@ two_boards_lamp = ["oval 40 36 glow | fade 0.3 | at -4 -4", "two_boards"]
 [salt_pan]
 _ring = "1 | drop green+yellow"
 pan = ["_ring", "oval 40 28 white1 | at 4 5", "oval 38 25 white3 | at 5 7", "rect 3 1 white2 | each 12,12 24,16 31,11 17,22 28,25", "_ring | sub 0 0 48 5"]
-wide = "pan | trim | size 92 38"
+wide = ["oval 70 30 mud | fade 0.7 | at 8 4", "oval 46 22 mud | fade 0.7 | at 0 12", "oval 40 24 mud | fade 0.7 | at 52 10", "oval 66 26 ash1 | at 10 6", "oval 40 18 ash1 | at 4 14", "oval 34 20 ash1 | at 54 12", "oval 30 11 ash2 | fade 0.7 | at 20 10", "oval 24 10 ash2 | fade 0.7 | at 52 19", "oval 14 6 ash2 | fade 0.6 | at 12 23", "line 22 14 36 20 ash0", "line 36 20 52 18 ash0", "line 36 20 40 30 ash0", "line 52 18 66 24 ash0", "line 52 18 58 10 ash0", "rect 1 1 ink | fade 0.004 | each 0,0 91,37"]
 
 [stone_well]
 well = "1"

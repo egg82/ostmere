@@ -119,6 +119,7 @@
 {"piece": "bedesman", "state": "standing_lamp", "file": "standing_lamp_front", "frames": null, "ms": null, "flames": "standing_lamp_front_flames"}
 {"piece": "bedesman", "state": "standing_paper", "file": "standing_paper_front", "frames": null, "ms": null}
 {"piece": "bedesman", "state": "walking", "file": "front_1", "frames": null, "ms": null, "flames": "front_1_flames"}
+{"piece": "bedrolls", "state": "floor_two_rows", "file": "floor_two_rows", "frames": null, "ms": null, "size": [164, 82]}
 {"piece": "behind", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "behind", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "behind", "state": "crouching", "file": "crouching_right", "frames": null, "ms": null}
@@ -710,6 +711,7 @@
 {"piece": "lamp_rack", "state": "glassed", "file": "glassed", "frames": null, "ms": null, "flames": "glassed_flames"}
 {"piece": "lamp_rack", "state": "held_line", "file": "held_line", "frames": null, "ms": null, "flames": "held_line_flames"}
 {"piece": "lamp_rack", "state": "lamp", "file": "lamp", "frames": null, "ms": null, "flames": "lamp_flames"}
+{"piece": "lamp_rack", "state": "lamp_hung", "file": "lamp_hung", "frames": null, "ms": null, "flames": "lamp_hung_flames"}
 {"piece": "lamp_rack", "state": "low", "file": "low", "frames": null, "ms": null, "flames": "low_flames"}
 {"piece": "lamp_rack", "state": "rack", "file": "rack", "frames": null, "ms": null, "flames": "rack_flames"}
 {"piece": "lamp_rack", "state": "six", "file": "six", "frames": null, "ms": null, "flames": "six_flames"}
@@ -717,6 +719,8 @@
 {"piece": "lamp_rack", "state": "stairs_1", "file": "stairs_1", "frames": null, "ms": null, "flames": "stairs_1_flames"}
 {"piece": "lamp_rack", "state": "stairs_2", "file": "stairs_2", "frames": null, "ms": null, "flames": "stairs_2_flames"}
 {"piece": "lamp_rack", "state": "stairs_3", "file": "stairs_3", "frames": null, "ms": null, "flames": "stairs_3_flames"}
+{"piece": "lamp_rack", "state": "wall_six", "file": "wall_six", "frames": null, "ms": null, "flames": "wall_six_flames"}
+{"piece": "lamp_rack", "state": "wall_six_low", "file": "wall_six_low", "frames": null, "ms": null, "flames": "wall_six_low_flames"}
 {"piece": "larder_doors", "state": "corded_lit", "file": "corded_lit", "frames": null, "ms": null, "flames": "corded_lit_flames"}
 {"piece": "lawrence", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "lawrence", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
@@ -1247,6 +1251,7 @@
 {"piece": "round_hearth", "state": "reading", "file": "reading", "frames": null, "ms": null, "flames": "reading_flames"}
 {"piece": "round_hearth", "state": "reading_lamp", "file": "reading_lamp", "frames": null, "ms": null, "flames": "reading_lamp_flames"}
 {"piece": "shut_road_lamps", "state": "shut_in", "file": "shut_in", "frames": null, "ms": null, "flames": "shut_in_flames"}
+{"piece": "small_furnace", "state": "furnace", "file": "furnace", "frames": null, "ms": null, "flames": "furnace_flames"}
 {"piece": "small_huts", "state": "camp_fire", "file": "camp_fire", "frames": null, "ms": null, "flames": "camp_fire_flames"}
 {"piece": "small_huts", "state": "lane_lit", "file": "lane_lit", "frames": null, "ms": null, "flames": "lane_lit_flames"}
 {"piece": "small_huts", "state": "stepped_frost_lit", "file": "stepped_frost_lit", "frames": null, "ms": null, "flames": "stepped_frost_lit_flames"}
@@ -1298,6 +1303,11 @@
 {"piece": "stone_keepers", "state": "bundles_lit", "file": "bundles_lit", "frames": null, "ms": null, "flames": "bundles_lit_flames"}
 {"piece": "stone_keepers", "state": "door_pair_lit", "file": "door_pair_lit", "frames": null, "ms": null, "flames": "door_pair_lit_flames"}
 {"piece": "stone_keepers", "state": "lantern_head", "file": "lantern_head", "frames": null, "ms": null, "flames": "lantern_head_flames"}
+{"piece": "stone_keepers", "state": "loaded_one", "file": "loaded_one", "frames": null, "ms": null, "flames": "loaded_one_flames"}
+{"piece": "stone_keepers", "state": "loaded_two", "file": "loaded_two", "frames": null, "ms": null, "flames": "loaded_two_flames"}
+{"piece": "stone_keepers", "state": "rows", "file": "rows", "frames": null, "ms": null, "flames": "rows_flames"}
+{"piece": "stone_keepers", "state": "sitting", "file": "sitting", "frames": null, "ms": null, "flames": "sitting_flames"}
+{"piece": "stone_keepers", "state": "three", "file": "three", "frames": null, "ms": null, "flames": "three_flames"}
 {"piece": "stone_keepers", "state": "yard_lit", "file": "yard_lit", "frames": null, "ms": null, "flames": "yard_lit_flames"}
 {"piece": "stone_rooms", "state": "sickbed_lamp", "file": "sickbed_lamp", "frames": null, "ms": null, "flames": "sickbed_lamp_flames"}
 {"piece": "stone_wall_stages", "state": "lit_lines", "file": "lit_lines", "frames": null, "ms": null, "flames": "lit_lines_flames"}
@@ -1429,6 +1439,7 @@
 {"piece": "thompson_old", "state": "sitting_paper", "file": "sitting_paper_front", "frames": null, "ms": null}
 {"piece": "thompson_old", "state": "standing", "file": "standing_front", "frames": null, "ms": null}
 {"piece": "thompson_old", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "timber_house", "state": "whole_abed", "file": "whole_abed", "frames": null, "ms": null, "flames": "whole_abed_flames"}
 {"piece": "timber_house", "state": "whole_lit", "file": "whole_lit", "frames": null, "ms": null, "flames": "whole_lit_flames"}
 {"piece": "toby", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "toby", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
@@ -1439,6 +1450,7 @@
 {"piece": "toby", "state": "standing", "file": "standing_front", "frames": null, "ms": null}
 {"piece": "toby", "state": "standing_pail", "file": "standing_pail_front", "frames": null, "ms": null}
 {"piece": "toby", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "towers_and_gatehouse", "state": "far_row", "file": "far_row", "frames": null, "ms": null, "flames": "far_row_flames"}
 {"piece": "towers_and_gatehouse", "state": "tower_lit", "file": "tower_lit", "frames": null, "ms": null, "flames": "tower_lit_flames"}
 {"piece": "town_guard", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "town_guard", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
