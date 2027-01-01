@@ -50,7 +50,7 @@ def view(**over: object) -> r.Shown:
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q),
                           level_from=30 * Q, level_to=200 * Q, brings="Level 5: work 10% faster", raised_by=[])],
-        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "away_on": None, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "others_jobs": [], "stop_lesson": None, "orders": [], "party_order": None, "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [], "down": [],
+        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "queued_next": None, "away_on": None, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "others_jobs": [], "stop_lesson": None, "orders": [], "party_order": None, "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [], "down": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [], "presses": [],
         "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.RULES, ScreenKind.BOOK)],
         "own_words": own_words(),
@@ -269,10 +269,10 @@ def home_after_60_days() -> r.Shown:
               talk.home(HomePart.LOST, 4, "The damp got into twelve sheets of blotting paper.")],
         scene=w.Scene(scene_id="b3", at=NOW, more=False, lines=[line(5, LONG, Voice.PERSON, BERTRAND)], picture=picture("gate", Light.MORNING, 3), moved=[]),
         questions=questions().view.questions[2:], ended=[
-            w.Ended(card="c21", replaced=False, at=86000, unheard=False, left_undone=False, name="Hang the shutters", result=Thing(id="o2", name="One shutter short"), hurts=[
+            w.Ended(card="c21", replaced=False, at=86000, unheard=False, left_undone=False, gained=[], name="Hang the shutters", result=Thing(id="o2", name="One shutter short"), hurts=[
                 w.Hurt(person=BERTRAND.id, name=BERTRAND.name, bed_until=NOW + 2 * DAY, work_until=NOW + 5 * DAY)],
                 lines=[line(6, "It held until he let go of it.", Voice.PERSON, BERTRAND)]),
-            w.Ended(card="c22", replaced=False, at=86000, unheard=False, left_undone=False, name="Wash the brushes", result=None, lines=[line(7, "They're clean.")], hurts=[])])
+            w.Ended(card="c22", replaced=False, at=86000, unheard=False, left_undone=False, gained=[], name="Wash the brushes", result=None, lines=[line(7, "They're clean.")], hurts=[])])
 
 
 def places() -> r.Shown:

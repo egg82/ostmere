@@ -1,6 +1,6 @@
 // Next after the player's own change to it. The server keeps what only it moves where it stands: the row under way and what an answer picked.
 import { type Entry, entryOf, type Row, setQueue, stays, withCard } from "../../../queue/entries";
-import { type Card, hasHands } from "../../../work/facts";
+import { type Card, hasHands, hoursOn } from "../../../work/facts";
 import type { Action } from "../../actions";
 import type { View } from "../../screen";
 import { atOnce, byHand, byItself, counted, handsTo, taken } from "./hands";
@@ -49,10 +49,12 @@ export function tapped(view: View, card: Card, now: number): View {
     return handsTo({ ...view, queued: with1 }, card.card, now);
   }
   const job = view.cards.find((c) => c.card === day?.job);
-  if (day && day.rule_on !== null && job && !rows.some((r) => r && r.kind !== "mix" && r.before_rules)) {
+  // a step of an answer's hours holds it off as a rule's round does, and no rule's job is named then
+  const hours = hoursOn(view) !== undefined;
+  if (day && (hours || day.rule_on !== null && job) && !rows.some((r) => r && r.kind !== "mix" && r.before_rules)) {
     const row = made(view, { ...entry, before_rules: true }), at = view.queued_on === null ? 0 : view.queued_on + 1;
     if (!row) return view;
-    return counted({ ...view, queued: [...view.queued.slice(0, at), { ...row, after_job: { id: job.card, name: job.name } } as Row, ...view.queued.slice(at)] });
+    return counted({ ...view, queued: [...view.queued.slice(0, at), { ...row, after_job: hours ? null : { id: job!.card, name: job!.name } } as Row, ...view.queued.slice(at)] });
   }
   const last = withCard(view, card);
   return last ? counted(listed(view, last.queue) ?? view) : view;

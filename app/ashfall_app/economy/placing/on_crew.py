@@ -9,21 +9,35 @@ from ...design.effects import CrewTarget, PersonTarget, Who
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId
 from ..cardlife.on_it import on_it
-from ..settling.by_facts import lives_at, people_in
+from ..settling.by_facts import off_for_good, people_in, said_hurt
 from ..settling.counts import number
+from ..settling.once import once
 from ..skills.pupils import pupil
-from ..stages import TOWN, under_way
+from ..stages import under_way
 from ..state import CardState
 from ..stores import Town
 from . import town_mixes
 
 def in_town(town: Town) -> tuple[PersonId, ...]:
     """The player first, then the roster's order, but for those out on a job that takes time and not hands. They stay out while it
-    waits between two stages. Whoever has come in from the post for a job is here until it is done."""
+    waits between two stages. Whoever is on a job that is worked by the hour is here until it is done, wherever their record has them
+    since (from the post they come in for one), but for the hurt and the lost."""
     out = on_trips(town, lambda card, state: state.ends is not None or card.hours_out is not None)
     here = people_in(town.plan.catalogue, town.facts, town.economy.hurts)
-    came = {who for who in on_trips(town, lambda card, state: card.place == TOWN) if who not in here and lives_at(town.facts, who) == "post"}
+    hurt = said_hurt(town.plan.catalogue, town.facts)
+    came = {who for who in on_trips(town) if who not in here and who not in hurt and not off_for_good(town.facts, who)}
     return tuple(who for who in (PLAYER, *(p for p in town.plan.catalogue.people if p != PLAYER and (p in here or p in came))) if who not in out)
+
+
+@once
+def heads_of(town: Town, crew: CrewId) -> int:
+    """`Crews.heads`."""
+    return _crews_of(town).heads(crew)
+
+
+@once
+def _crews_of(town: Town) -> "Crews":
+    return Crews(town)
 
 
 def on_trips(town: Town, which: Callable[[Card, CardState], bool] = lambda card, state: True) -> frozenset[PersonId]:
@@ -57,7 +71,15 @@ class Crews:
         return {record.crew: first_of[record.crew] for record in held}
 
     def members(self, record: Crew, there: Iterable[PersonId]) -> tuple[PersonId, ...]:
-        return tuple(who for who in there if any(self._is(m.who, who) and self.town.facts.holds(m.when) for m in record.members))
+        names = self._members.get(id(record))
+        if names is None:
+            names = self._members[id(record)] = {self._named(m.who) for m in record.members if m.who is not None and self.town.facts.holds(m.when)}
+        return tuple(who for who in there if who in names)
+
+    @cached_property
+    def _members(self) -> dict[int, set[object]]:
+        """Whom each record of the catalogue that was asked for names now, by its `id`."""
+        return {}
 
     @cached_property
     def named(self) -> Mapping[CrewId, tuple[PersonId, ...]]:
@@ -110,8 +132,11 @@ class Crews:
         own = self.town.economy.days.get(who)
         return who if own and (own.active or own.rules) else self.sole.get(CrewId(who), who)
 
+    def _named(self, named: Who) -> object:
+        return named.person if isinstance(named, PersonTarget) else self.state_names(named)
+
     def _is(self, named: Who | None, who: PersonId) -> bool:
-        return isinstance(named, PersonTarget) and named.person == who or named is not None and who == self.state_names(named)
+        return named is not None and who == self._named(named)
 
     def state_names(self, named: Who) -> object:
         return None if isinstance(named, PersonTarget | CrewTarget) else pupil(self.town.plan.catalogue, named.state, self.town.facts.value((Fact.STATE, named.state)))

@@ -51,7 +51,7 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"entries": 1, "snares": 1},
-           On.NEED: {"hand_hours": 3, "days": 5, "people": 10, "percent": 2},
+           On.NEED: {"hand_hours": 3, "days": 5, "people": 9, "percent": 2},
            # A cost that i-2/r_mary_wall takes already.
            On.YIELD: {"percent": 2}, On.HOURS: {"claim": 14, "visit": 9}},
     "E5": {On.CAP: {"people": 4, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
@@ -61,7 +61,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E10": {On.CAP: {"season": 11, "week": 2}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 4},
             On.STORE: {"loads": 2, "fires season": 1},
             On.HOURS: {"season": 54}},
-    "S1": {On.CAP: {"carts": 2, "loads": 3, "fraction_of_load": 1, "percent": 1, "legs_guarded": 1,
+    "S1": {On.CAP: {"carts": 1, "loads": 2, "fraction_of_load": 1, "percent": 1, "legs_guarded": 1,
                     "teams": 1},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
@@ -73,7 +73,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.STORE: {"packs": 1}, On.YIELD: {"loads": 2}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
     # Ruling 1093: what `unread` finds, of the later acts.
-    "1093": {On.TIME: {"state": 26, "person": 24, "crew": 4}, On.MARK: {"mark": 10}, On.LESSER_NEED: {"lesser_need": 16},
+    "1093": {On.TIME: {"state": 25, "person": 24, "crew": 4}, On.MARK: {"mark": 10}, On.LESSER_NEED: {"lesser_need": 16},
              On.SHARE: {"times": 3}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.

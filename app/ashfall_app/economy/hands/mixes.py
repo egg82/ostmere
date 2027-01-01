@@ -17,10 +17,10 @@ from ..needs.rules_over import over_by
 from ..settling.free import free
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import (UNSET, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun,
-                     Rule, RuleKind, SeasonIs, TapRule)
+from ..state import (UNSET, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, TapRule)
 from ..stores import Town
-from .days import only, parts_in, waits_of
+from ..mixes.inside import parts_in
+from .days import only, waits_of
 from .line_runs import can_begin, waits_to_fill
 
 type Shares = Mapping[CardId, Fraction]
@@ -193,7 +193,7 @@ def saved_shares(town: Town, mix: MixId | None) -> Shares:
 
 def _saved(town: Town, mix: MixId | None) -> Shares:
     out: dict[CardId, Fraction] = {}
-    for card, share in parts_in({m.id: m.parts for m in town.economy.mixes}, mix, WHOLE, ()):
+    for card, share in parts_in(town.economy.mixes, mix).items() if mix is not None else ():
         at = goes_by(town, card)
         out[at] = out.get(at, NONE) + share
     return out

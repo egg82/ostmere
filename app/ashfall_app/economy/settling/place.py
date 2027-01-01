@@ -1,18 +1,20 @@
-"""The one place before the rules (914): a tap waits there for the end of the rule's round or step, and then the rule has the hands again."""
+"""What goes before the rules. The one place there (914): a tap waits in it for the end of the rule's round or step, and then the rule has the hands again.
+And what an answer put in Next, which takes turns with them (1202)."""
 from collections.abc import Callable
 from dataclasses import replace
 
 from ...design.ids import PLAYER
 from ..cards import all_day, waits
+from ..answered import rules_turn
 from ..hands.cut_in import add_first, begin, tap_it
 from ..hands.days import placed
 from ..hands.heads import away, tappable
 from ..hands.line_runs import tapped
-from ..hands.claims import going
-from ..state import Day, Economy, QueuedRun, QueuedTap
+from ..hands.claims import claim_of, going, step_to
+from ..state import Day, Economy, QueuedHours, QueuedRun, QueuedTap
 from ..stages import started_once, takes_hands, under_way
 from ..stores import Town
-from .finishing import kept_on, next_ruled, ruled_card, ruled_round
+from .finishing import first_picked, kept_on, next_ruled, rule_due, ruled_card, ruled_round
 
 
 def goes_first(town: Town, called: Callable[[Town], Economy]) -> Economy:
@@ -34,6 +36,29 @@ def goes_first(town: Town, called: Callable[[Town], Economy]) -> Economy:
     mine = replace(entry, before_rules=False, rule_first=False)
     there = replace(town, economy=replace(economy, orders=replace(economy.orders, queue=add_first(others, mine))))
     return tapped(there, card.id) if isinstance(mine, QueuedRun) else tap_it(begin(there, mine), card.id)
+
+
+def takes_turns(town: Town, called: Callable[[Town], Economy]) -> Economy:
+    """While a rule is due, one step of what an answer picked, then a round of the rule's, and so on, whatever the rule is about. A rule's line has its round
+    as one that was tapped, and its mix until `finishing` has counted one. With no rule due it starts as any entry does."""
+    economy, entry = town.economy, first_picked(town)
+    if entry is None or _starting(town) or going(economy) or economy.days.get(PLAYER, Day(None)).tap is not None or all_day(town):
+        return economy
+    if isinstance(entry, QueuedTap) and away(town, town.plan.catalogue.cards[entry.card]) or not rule_due(town):
+        return economy
+    if (line := ruled_round(economy)) is not None and (kept := kept_on(town, line)) != economy:
+        return kept
+    if rules_turn(economy):
+        return _to_the_rule(town, called)
+    if isinstance(entry, QueuedHours):
+        return next_step(town, entry)
+    return tap_it(begin(town, entry), entry.card) if tappable(town, town.plan.catalogue.cards[entry.card]) else economy
+
+
+def next_step(town: Town, entry: QueuedHours) -> Economy:
+    economy, claim = town.economy, claim_of(town.economy, entry)
+    queue = tuple(replace(entry, to=step_to(claim)) if e == entry and claim else e for e in economy.orders.queue)
+    return replace(economy, orders=replace(economy.orders, queue=queue))
 
 
 def _starting(town: Town) -> bool:

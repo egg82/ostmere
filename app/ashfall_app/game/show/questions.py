@@ -40,12 +40,13 @@ def decided(d: Desk, person: PersonId) -> Iterator[Decided]:
     """What this person asked and was given an answer to. While a scene is unread none says it can be changed, as in `asked`."""
     for q in d.catalogue.questions.values():
         if person in q.who and (answer := questions.given(d.work, q)):
-            yield Decided(q.id, _row(d, q), _whole(d, q), _button(d, answer.card[0]), not d.held and questions.changeable(d.work, q))
+            whole = _whole(d, q)
+            yield Decided(q.id, _row(d, q, whole), whole, _button(d, answer.card[0]), not d.held and questions.changeable(d.work, q))
 
 
-def _row(d: Desk, q: Question) -> str:
-    """The question in a closed row (SC20): what `row:<offer>` says now, else the first of the card's own."""
-    return next(iter((*d.texts(f"{ROW_OF}{q.id}"), *_whole(d, q))), "")
+def _row(d: Desk, q: Question, whole: tuple[str, ...]) -> str:
+    """The question in a closed row (SC20): what `row:<offer>` says now, else the first of the card's own, `whole`."""
+    return next(iter((*d.texts(f"{ROW_OF}{q.id}"), *whole)), "")
 
 
 def _whole(d: Desk, q: Question) -> tuple[str, ...]:
@@ -66,6 +67,7 @@ def reasons(d: Desk, refusals: Iterable[Refusal]) -> dict[LineKey, str]:
 
 def _question(d: Desk, shown: Shown, there: Container[tuple[LinkTo, str]]) -> QuestionView:
     q, on = shown.question, shown.asked
+    whole = _whole(d, q) if on is None else ()
     own = questions_lines(d, f"card:{q.id}", _taken(d, q))
     first = on.first.dawn if on else d.save.story.answered[q.id].at.dawn if q.id in d.save.story.answered else 0
     return QuestionView(
@@ -73,7 +75,7 @@ def _question(d: Desk, shown: Shown, there: Container[tuple[LinkTo, str]]) -> Qu
         asks=tuple(p for p in q.who if p in d.met), place=q.place, beside=_stands(q, there), asked_days=d.save.calendar.days - first,
         new=q.id not in d.real.page.looked.questions, again=on is not None and on.again, holds=d.line(q.holds) if q.holds else None,
         soon=q.left is not None and q.left.soon, links=(),
-        row_line=_row(d, q) if on is None else None, in_full=_whole(d, q) if on is None else ())
+        row_line=_row(d, q, whole) if on is None else None, in_full=whole)
 
 
 def _taken(d: Desk, q: Question) -> set[tuple[Slot | str, Fraction]]:

@@ -3391,6 +3391,14 @@
             "$ref": "#/components/schemas/At",
             "description": "When it ended. With the card, which end this is."
           },
+          "gained": {
+            "description": "What the trip put in the stores, said under its words. Empty: nothing, or a job that is no trip.",
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Gained",
+            "type": "array"
+          },
           "unheard": {
             "description": "In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).",
             "title": "Unheard",
@@ -3410,6 +3418,7 @@
           "hurts",
           "replaced",
           "at",
+          "gained",
           "unheard",
           "left_undone"
         ],
@@ -9158,6 +9167,17 @@
             "title": "Queued Can",
             "type": "boolean"
           },
+          "queued_next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name of what an answer put in Next that has a step before the rules' next round, while something else has the hands. Null: none has."
+          },
           "orders": {
             "items": {
               "$ref": "#/components/schemas/OrderRows"
@@ -9387,6 +9407,7 @@
           "queued",
           "queued_on",
           "queued_can",
+          "queued_next",
           "orders",
           "party_order",
           "bill",

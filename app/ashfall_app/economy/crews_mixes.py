@@ -1,7 +1,7 @@
 """Another's job in a mix: a job of a crew that the day's owner isn't in, or one that names another person. No day but that crew's or
 person's own names a mix that holds it, straight or through another mix. Which jobs are a crew's is what hands/people.py says of
 them now, and which are a person's what cardlife/theirs.py does."""
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable
 from dataclasses import replace
 
 from ..design.cards import ByParty
@@ -12,9 +12,10 @@ from .cardlife.theirs import named_alone
 from .hands.people import anothers, crews_now, jobs_of_crews, one_named
 from .orders import MixRun, MixSaved, QueueSet, RulesSet, ordered
 from .shares import shared_over
-from .state import CardShare, Day, Economy, Mix, MixRule, MixShare, QueuedMix, TapRule
+from .state import CardShare, Day, Economy, Mix, MixRule, QueuedMix, TapRule
 from .steps import Change
 from .stores import Town
+from .mixes.inside import inside
 
 type Who = PersonId | CrewId
 
@@ -35,10 +36,10 @@ def lends(town: Town, change: Change) -> bool:
     barred = _barred(town)
 
     def breaches(economy: Economy) -> set[tuple[Who, CardId]]:
-        mixes = {m.id: m for m in economy.mixes}
+        mixes = {m.id: m.parts for m in economy.mixes}
         queued = [(PLAYER, entry.mix) for entry in economy.orders.queue if isinstance(entry, QueuedMix)]
         named = [(who, mix) for who, day in economy.days.items() for mix in _named(day)] + queued
-        return {(who, part.card) for who, name in named for held in _inside(mixes, name) for part in mixes[held].parts
+        return {(who, part.card) for who, name in named for held in inside(mixes, [name]) for part in mixes[held]
                 if isinstance(part, CardShare) and part.card in barred(who)} | {(who, card) for who, card in _ruled(economy) if card in barred(who)}
 
     return bool(breaches(after) - breaches(town.economy))
@@ -47,9 +48,9 @@ def lends(town: Town, change: Change) -> bool:
 def mended(town: Town) -> Economy:
     """Each mix that no crew's own day names, without the jobs of the crews that the player isn't in."""
     economy, theirs = town.economy, anothers(town)
-    mixes = {m.id: m for m in economy.mixes}
+    mixes = {m.id: m.parts for m in economy.mixes}
     crews = {crew.crew for crew in town.plan.catalogue.crews}
-    held = {inner for who, day in economy.days.items() if who in crews for name in _named(day) for inner in _inside(mixes, name)}
+    held = inside(mixes, (name for who, day in economy.days.items() if who in crews for name in _named(day)))
     return replace(economy, mixes=tuple(m if m.id in held else _without(m, theirs) for m in economy.mixes))
 
 
@@ -82,17 +83,6 @@ def _ruled(economy: Economy) -> list[tuple[Who, CardId]]:
 def _named(day: Day) -> Iterable[MixId]:
     rules = [rule.mix for rule in day.rules if isinstance(rule, MixRule)]
     return rules if day.active is None else [day.active, *rules]
-
-
-def _inside(mixes: Mapping[MixId, Mix], name: MixId) -> set[MixId]:
-    """The mix and all those inside it."""
-    found, left = set[MixId](), [name]
-    while left:
-        at = left.pop()
-        if at in mixes and at not in found:
-            found.add(at)
-            left += [part.mix for part in mixes[at].parts if isinstance(part, MixShare)]
-    return found
 
 
 def _without(mix: Mix, jobs: frozenset[CardId]) -> Mix:

@@ -205,6 +205,9 @@ stepped_frost = ["fresh_frost", "_step | at 28 54"]
 _doorway = ["rect 14 7 broth0 | lit", "rect 14 7 tan2 | lit | at 0 7", "rect 14 4 broth1 | lit | at 0 14"]
 stepped_lit = ["stepped", "_doorway | at 33 36"]
 stepped_frost_lit = ["stepped_frost", "_doorway | at 33 36"]
+# A small lit window in the planks, two panes: what says that somebody is asleep inside. No more light than the hall's gaps.
+_window = ["rect 7 7 wood0", "rect 2 3 ember2 | lit | each 1,1 4,1", "rect 2 2 flame | lit | each 1,4 4,4"]
+lane_lit = ["lane", "_window | at 13 40"]
 
 [reeds_and_frame]
 _wall = ["small_huts._wide | at 7 27"]
@@ -242,6 +245,7 @@ footing = ["_wall | sub 0 0 103 8 | at 0 22 | at 4 90", "steep_roofs._pole | sub
 half_walls = ["_wall | sub 0 0 44 16 | at 0 14 | at 4 90", "_wall | sub 0 0 38 16 | at 65 14 | at 4 90", "steep_roofs._pole | sub 0 38 6 30 | each 0,0 97,0 40,0 63,0 | at 4 90", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 walls = ["steep_roofs._house", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
 whole = ["steep_roofs._house", "steep_roofs._thatched", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+whole_lit = ["whole", "small_huts._window | at 22 100"]
 
 [gallery_board]
 _board = "1"

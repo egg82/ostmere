@@ -11,8 +11,8 @@
 {"record": "after-the-ending/chicks", "day": "chick_left_1", "night": "hen_left_1", "fit": "near", "wants": "nine chicks together, and all under the hen"}
 {"record": "after-the-ending/young_hens", "day": "young_left", "night": "box", "fit": "near", "wants": "nine young birds, and a row of them along the box"}
 {"record": "after-the-ending/cart_mended", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "best", "wants": null}
-{"record": "after-the-ending/small_house_upper", "foot": [95, 557], "day": "lane", "night": "lane", "fit": "near", "wants": "the window lit and dark"}
-{"record": "after-the-ending/small_house_middle", "foot": [95, 623], "day": "lane", "night": "lane", "fit": "near", "wants": "the window lit and dark"}
+{"record": "after-the-ending/small_house_upper", "foot": [95, 557], "day": "lane", "night": "lane_lit", "unlit": {"lane_lit": "lane"}, "fit": "best", "wants": null}
+{"record": "after-the-ending/small_house_middle", "foot": [95, 623], "day": "lane", "night": "lane_lit", "unlit": {"lane_lit": "lane"}, "fit": "best", "wants": null}
 {"record": "after-the-ending/shut_places_after", "piece": null, "day": null, "night": null, "fit": "none", "wants": "each place nobody lives at on the map, with no smoke and no lamp"}
 {"record": "after-the-ending/road_buried_post", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
 {"record": "after-the-ending/road_buried_camp", "piece": "ash_dunes", "day": "road", "night": "road_night", "fit": "best", "wants": null}
@@ -268,7 +268,7 @@
 {"record": "ii-5/larder_bar_off", "piece": "larder_doors", "day": "bar_off", "night": "barred", "fit": "best", "wants": null}
 {"record": "ii-5/caps_basket", "day": "basket", "night": "basket", "fit": "best", "wants": null}
 {"record": "ii-5/reed_bundles", "day": "frame", "night": "frame", "fit": "best", "wants": null}
-{"record": "ii-5/edith_small_house", "day": [{"when": "season=clear", "state": "stepped_frost"}, {"when": "always", "state": "stepped"}], "night": [{"when": "season=clear", "state": "stepped_frost_lit"}, {"when": "always", "state": "stepped_lit"}], "fit": "best", "wants": null}
+{"record": "ii-5/edith_small_house", "day": [{"when": "season=clear", "state": "stepped_frost"}, {"when": "always", "state": "stepped"}], "night": [{"when": "season=clear", "state": "stepped_frost_lit"}, {"when": "always", "state": "stepped_lit"}], "unlit": {"stepped_lit": "stepped", "stepped_frost_lit": "stepped_frost"}, "fit": "best", "wants": null}
 {"record": "ii-5/robbed_cart", "piece": "carts_and_sleds", "day": "level", "night": "level", "fit": "best", "wants": null}
 {"record": "ii-5/cart_lamps", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "a second lamp, one at each end of a cart"}
 {"record": "ii-5/cart_people", "piece": "camp_hand", "day": "standing_front", "night": "standing_front", "fit": "near", "wants": "a person on the other side too, and two on each side in the Drift"}
@@ -396,7 +396,7 @@
 {"record": "iii-2/forge_lit", "day": "stone_hot", "night": "stone_hot", "fit": "near", "wants": "red fog above at night, and the dimmer banked stone"}
 {"record": "iii-2/forge_blanket", "piece": "bedrolls", "day": "folded", "night": "bedroll", "fit": "near", "wants": "the blanket with Martin under it at night"}
 {"record": "iii-2/clay_heap", "day": "heap", "night": "heap", "fit": "near", "wants": "the cover over the clay"}
-{"record": "iii-2/house_two", "day": [{"when": "done:second_house", "state": "whole"}, {"when": "stage:second_house>=3", "state": "walls"}, {"when": "stage:second_house>=2", "state": "half_walls"}, {"when": "always", "state": "footing"}], "night": [{"when": "done:second_house", "state": "whole"}, {"when": "stage:second_house>=3", "state": "walls"}, {"when": "stage:second_house>=2", "state": "half_walls"}, {"when": "always", "state": "footing"}], "fit": "near", "wants": "the hung covers, the half thatch and the lit window"}
+{"record": "iii-2/house_two", "day": [{"when": "done:second_house", "state": "whole"}, {"when": "stage:second_house>=3", "state": "walls"}, {"when": "stage:second_house>=2", "state": "half_walls"}, {"when": "always", "state": "footing"}], "night": [{"when": "done:second_house", "state": "whole_lit"}, {"when": "stage:second_house>=3", "state": "walls"}, {"when": "stage:second_house>=2", "state": "half_walls"}, {"when": "always", "state": "footing"}], "unlit": {"whole_lit": "whole"}, "fit": "near", "wants": "the hung covers and the half thatch"}
 {"record": "iii-2/bundles", "piece": "bedrolls", "day": "folded", "night": "floor", "fit": "near", "wants": "bedding rolled against the benches by day, and beds over all the floor at night"}
 {"record": "iii-2/road_fire_far", "day": null, "night": "red", "fit": "best", "wants": null}
 {"record": "iii-2/road_fire_near", "day": null, "night": "fire", "fit": "near", "wants": "the thread of smoke by day, and three shadows"}
@@ -503,7 +503,7 @@
 {"record": "iii-6/post_smoke", "piece": "thin_smoke", "day": "thin", "night": "small_light", "fit": "near", "wants": "the smoke moving"}
 {"record": "iii-6/load_post", "piece": "carts_and_sleds", "day": "tailboard_down", "night": "tailboard_down", "fit": "near", "wants": "the charcoal in the cart, and a tailboard drawn for it"}
 {"record": "iii-6/reading_room_up", "day": [{"when": "stage:reading_room>=4", "state": "frame"}, {"when": "stage:reading_room>=3", "state": "posts"}, {"when": "stage:reading_room>=2", "state": "courses"}, {"when": "always", "state": "footing"}], "night": [{"when": "stage:reading_room>=4", "state": "frame"}, {"when": "stage:reading_room>=3", "state": "posts"}, {"when": "stage:reading_room>=2", "state": "courses"}, {"when": "always", "state": "footing"}], "fit": "near", "wants": "the cover over the books at night"}
-{"record": "iii-6/reading_room_done", "day": "whole", "night": "whole", "fit": "near", "wants": "the window lit or dark at night"}
+{"record": "iii-6/reading_room_done", "day": "whole", "night": "whole_lit", "unlit": {"whole_lit": "whole"}, "fit": "near", "wants": "the window lit by the reading lamps too"}
 {"record": "iii-6/books_in", "day": "box", "night": "box", "fit": "near", "wants": "a second box, and the box up on a shelf"}
 {"record": "iii-6/pit_well_dig", "day": "hole", "night": "hole", "fit": "near", "wants": "two holes deeper at each stage, and ropes at night"}
 {"record": "iii-6/the_well", "day": "well", "night": "well", "fit": "near", "wants": "a bucket on a rope"}

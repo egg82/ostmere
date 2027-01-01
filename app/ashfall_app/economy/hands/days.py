@@ -1,7 +1,6 @@
 """How one person's or crew's time is saved: the mixes, the rules over them and the tap that has the hands."""
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
-from fractions import Fraction
 
 from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
@@ -273,17 +272,6 @@ class Day:
 
 
 UNSET = Day(None)
-
-
-def parts_in(mixes: Mapping[MixId, tuple[CardShare | MixShare, ...]], mix: MixId | None, of: Fraction,
-             inside: tuple[MixId, ...]) -> list[tuple[CardId, Fraction]]:
-    if mix is None or mix in inside:
-        return []
-    out = list[tuple[CardId, Fraction]]()
-    for part in mixes.get(mix, ()):
-        share = of * Fraction(part.share_bp, 10_000)
-        out += [(part.card, share)] if isinstance(part, CardShare) else parts_in(mixes, part.mix, share, (*inside, mix))
-    return out
 
 
 def stores_on(day: Day, n: int) -> bool:

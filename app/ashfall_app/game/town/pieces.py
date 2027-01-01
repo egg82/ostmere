@@ -6,10 +6,11 @@ from typing import TypeGuard
 from ...design.conditions import Atom, Condition, Facts, Join, Not
 from ...design.effects import Effect
 from ...design.evaluate import first
-from ...design.ids import EffectId
+from ...design.ids import EffectId, PersonId
 from ...design.records import Screen
 from ...design.sides import listed, words
 from ..drawn import Light
+from .figures import Lost, Stand, indoors
 
 
 def is_condition(value: object) -> TypeGuard[Condition]:
@@ -31,6 +32,20 @@ class Fire:
 def fire_of(record: Screen) -> Fire | None:
     named = listed(record.fields.get("fire_of"))
     return Fire(tuple(EffectId(str(name)) for name in named)) if named else None
+
+
+def shut_of(spots: Sequence[Screen], facts: Facts) -> frozenset[str]:
+    """The spots that are indoors by now (`closed` on a spot)."""
+    return frozenset(s.id for s in spots if is_condition(when := s.fields.get("closed")) and facts.holds(when))
+
+
+def dark(things: Mapping[str, Screen], facts: Facts, effects: Mapping[EffectId, Effect], out: Collection[str], shut: Collection[str],
+         everyone: Mapping[PersonId, Stand | Lost], unlit: Mapping[tuple[str, str], str], work: str | None, side: str) -> set[str]:
+    """The things that show their `unlit` state: one whose fire is out, and a house's window with nobody inside for the night."""
+    empty = set(shut) - {got.spot for got in everyone.values() if isinstance(got, Stand) and indoors(got, shut, side)}
+    windows = {ident for ident, _ in unlit}
+    return {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, effects, out)
+            or ident in windows and spot_of(thing, facts, work) in empty}
 
 
 def drawn_as(scene: Sequence[Screen], rows: Sequence[Screen]) -> list[Screen]:

@@ -29,7 +29,7 @@ from PIL import Image, ImageDraw
 from draw import kit
 from pieces import today
 from pieces.dress import OPS
-from pieces.ops import CLEAR, Px, corner, of, remap
+from pieces.ops import CLEAR, Px, corner, of, remap, remap_colours
 from pieces.palette import INKS, RAMPS
 
 States = dict[str, Image.Image]
@@ -151,7 +151,7 @@ def marked_layer(text: str, find: Callable[[str], Image.Image], mark_of: Callabl
             img, mark = OPS[name](img, *args), mark and (mark.copy() if name in IN_PLACE else OPS[name](mark, *args))
             if mark:
                 mark.putalpha(img.getchannel("A"))
-    return (img, x, y), (mark or remap(img, lambda x, y, p: (0, 0, 0, p[3])), x, y)
+    return (img, x, y), (mark or remap_colours(img, lambda p: (0, 0, 0, p[3])), x, y)
 
 
 def stack(layers: Sequence[Placed]) -> Image.Image:

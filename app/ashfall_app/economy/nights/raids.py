@@ -51,15 +51,25 @@ def raided(town: Town, seen_week: bool, visited: bool, seed: int) -> Economy:
 
 
 def _times(town: Town, seed: int) -> tuple[Town, int]:
-    """How often the raid that is due comes. Once in a Drift, a seeded one of those that a rate counts comes that many
-    times more or fewer, never below none."""
+    """How often the raid that is due comes. In a Drift with more of them, a seeded one comes that many times more. With fewer, as
+    many different ones as that, each seeded, don't come."""
     more = sum(r.amount * (-1 if r.op is Do.TAKE else 1) for r in town.plan.raiding
                if is_gate_count(r) and isinstance(r.amount, Fraction) and acts(town, r))
     if not more:
         return town, 1
     n = town.economy.tallies.get(GATE_RAIDS, 0) + 1
     town = replace(town, economy=replace(town.economy, tallies={**town.economy.tallies, GATE_RAIDS: n}))
-    return town, max(0, 1 + int(more)) if str(n) == roll(seed, CardId(GATE_RAIDS), 0, NTH) else 1
+    return town, max(0, 1 + int(more)) if str(n) in _picked(seed, max(1, -int(more))) else 1
+
+
+def _picked(seed: int, count: int) -> set[str]:
+    """So many different ones of NTH. The first is the same whatever the count."""
+    left, picked = NTH, set[str]()
+    for nth in range(min(count, len(NTH))):
+        one = roll(seed, CardId(GATE_RAIDS), nth, left)
+        picked.add(one)
+        left = tuple(x for x in left if x[0] != one)
+    return picked
 
 
 def coming(town: Town) -> tuple[Fraction, Mapping[StoreId, int]] | None:

@@ -3183,6 +3183,7 @@
   ],
   "queued_on": 1,
   "queued_can": true,
+  "queued_next": null,
   "orders": [],
   "party_order": null,
   "bill": null,
@@ -3772,11 +3773,11 @@
    },
    {
     "word": "gained",
-    "text": "Into the stores: {n} {item}"
+    "text": "Into the stores: {items}"
    },
    {
     "word": "spent",
-    "text": "Out of the stores: {n} {item}"
+    "text": "Out of the stores: {items}"
    },
    {
     "word": "telling",

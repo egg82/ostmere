@@ -50,13 +50,12 @@
 {"stretch": "iii-8", "from": "what gets less than its whole need on the list today, by name", "source": "game:short_on_list"}
 {"stretch": "iii-8", "from": "what the first load of clay is worth today, in roots", "source": "game:clay_worth_first"}
 {"stretch": "iii-8", "from": "what the second load is worth today, in roots", "source": "game:clay_worth_second"}
-{"stretch": "iii-9", "from": "an ordinary cart's load, r_two_carts", "source": "96", "as": "words"}
 {"stretch": "iii-9", "from": "cut_walls's makes, cut_stone", "source": "makes:cut_walls.cut_stone"}
 {"stretch": "iii-9", "from": "days since turn_clear", "source": "days:turn_clear"}
 {"stretch": "iii-9", "from": "days:turn_clear, less one", "source": "days:turn_clear - 1"}
 {"stretch": "iii-9", "from": "faithful_n", "source": "faithful_n"}
 {"stretch": "iii-9", "from": "fallen_n", "source": "fallen_n"}
-{"stretch": "iii-9", "from": "gate_wider's work_hh, and r_two_carts: two people", "source": "work:gate_wider / 24"}
+{"stretch": "iii-9", "from": "gate_wider's work_hh: two people", "source": "work:gate_wider / 24"}
 {"stretch": "iii-9", "from": "iii-8 r_pile_shoes", "source": "rate:iii-8/r_pile_shoes"}
 {"stretch": "iii-9", "from": "measures your working moves today", "source": "game:working_moves", "as": "words"}
 {"stretch": "iii-9", "from": "o_far_table.broken, the first of its gives, to the nearest ten", "source": "game:far_table_give"}
@@ -66,10 +65,8 @@
 {"stretch": "iii-9", "from": "r_feast_food", "source": "abs(rate:iii-9/r_feast_food)"}
 {"stretch": "iii-9", "from": "r_feast_slow: days:wedding", "source": "3", "as": "words"}
 {"stretch": "iii-9", "from": "r_floor", "source": "rate:iii-9/r_floor"}
-{"stretch": "iii-9", "from": "r_great_loads", "source": "rate:iii-9/r_great_loads"}
 {"stretch": "iii-9", "from": "r_great_loads over an ordinary cart's 96", "source": "rate:iii-9/r_great_loads / 96"}
 {"stretch": "iii-9", "from": "r_great_people", "source": "rate:iii-9/r_great_people"}
-{"stretch": "iii-9", "from": "r_great_raid and r_two_raid", "source": "rate:iii-9/r_great_raid"}
 {"stretch": "iii-9", "from": "r_grown_guard", "source": "rate:iii-9/r_grown_guard"}
 {"stretch": "iii-9", "from": "r_margin_back", "source": "rate:iii-9/r_margin_back"}
 {"stretch": "iii-9", "from": "r_need_barley_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_barley_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-9/r_need_barley_drift_lesser"}, {"when": "always", "source": "rate:iii-9/r_need_barley_still_lesser"}]}
@@ -84,11 +81,13 @@
 {"stretch": "iii-9", "from": "r_race_even: twelve people, an hour a day", "source": "abs(rate:iii-9/r_race_even) / 12"}
 {"stretch": "iii-9", "from": "r_shoes_slip", "source": "rate:iii-9/r_shoes_slip"}
 {"stretch": "iii-9", "from": "r_strings_run", "source": "abs(rate:iii-9/r_strings_run)"}
-{"stretch": "iii-9", "from": "r_two_carts", "source": "rate:iii-9/r_two_carts"}
+{"stretch": "iii-9", "from": "r_great_stone, as a percent more", "source": "(rate:iii-9/r_great_stone - 1) * 100"}
+{"stretch": "iii-9", "from": "r_two_stone, as a percent more", "source": "(rate:iii-9/r_two_stone - 1) * 100"}
 {"stretch": "iii-9", "from": "sixth_takes, by its name on the list (on_list)", "source": "game:sixth_takes_name"}
 {"stretch": "iii-9", "from": "the share of a stone section that is laid twice", "source": "rate:iii-8/r_lay_again", "as": "fraction"}
 {"stretch": "iii-9", "from": "three, less deep_n", "source": "3 - deep_n"}
 {"stretch": "iii-9", "from": "turn_clear's days:anne_frost, at most", "source": "max(1, 3 - days:anne_frost)", "as": "words"}
+{"stretch": "iii-9", "from": "r_fed_barley", "source": "rate:iii-9/r_fed_barley"}
 {"stretch": "iv-1", "from": "days:o_hugh, in words", "source": "days:o_hugh"}
 {"stretch": "iv-1", "from": "everybody who eats in town tonight, the clerk with them", "source": "people:eating"}
 {"stretch": "iv-1", "from": "how many people live in the town", "source": "people:town"}

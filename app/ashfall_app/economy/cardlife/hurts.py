@@ -114,6 +114,7 @@ def in_bed(town: Town) -> Set[PersonId]:
     return {h.person for h in town.economy.hurts if not h.up} | {PersonId(p) for p in named if isinstance(p, str) and p in town.plan.catalogue.people}
 
 
+@once
 def off_work(town: Town, person: PersonId) -> Set[CardId]:
     """The cards that a hurt keeps somebody from once they are up."""
     causes = [h.work for h in town.economy.hurts if h.person == person and h.work and not _over(h, town.economy.time)]

@@ -16,18 +16,19 @@ from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .cardlife.comes_round import not_yet
 from .cardlife.odds import odds_now, parts
-from .changes import admitted, ends, shift
+from .changes import ends
 from .fires import between_loads, taken_along
 from .food import fed, noted, spared
+from .loads import brought as brought_in
 from .hands.by_share import by_share
-from .hands.days import credited
+from .answered import credit
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
 from .nights.sheets import to_set
 from .placing import turns
 from .limits.runs import spent_on
 from .settling.once import once
-from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, own_days, passes_in, players_start, runs_by_tap, sent_by_next, started_once, takes_hands, takes_to_begin, taps
+from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, next_goers, own_days, passes_in, players_start, runs_by_tap, sent_by_next, started_once, takes_hands, takes_to_begin, taps
 from .state import UNTOUCHED, CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .needs.cures import idle_need
@@ -249,14 +250,12 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     economy = back_home(economy, (*state.trip.people, *state.trip.along)) if home and state.trip else economy
     trip = replace(state.trip, back_at=economy.time) if state.trip and (last or home) else state.trip
     after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP and not runs_by_tap(card), before=before_marks(town, card.id) if last else {}, trip=None if last or home else trip,
-                    last_trip=trip if last or home else state.last_trip, next_party=trip.people if home and trip else state.next_party, owed=last or between_loads(town, card, stage))
+                    last_trip=trip if last or home else state.last_trip, next_party=trip.people if home and trip else next_goers(card, state) if last else state.next_party, owed=last or between_loads(town, card, stage))
     if (day := economy.days.get(PLAYER, Day(None))).tap == card.id:
-        economy = replace(economy, days={**economy.days, PLAYER: replace(day, tap=None if started_once(card) else day.tap, step=None)}, orders=replace(economy.orders, queue=credited(economy.orders.queue, day, card.id)) if state.tapped else economy.orders)
+        economy = replace(credit(economy, card.id) if state.tapped else economy, days={**economy.days, PLAYER: replace(day, tap=None if started_once(card) else day.tap, step=None)})
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
-    for store, n in brought.items():
-        town = replace(town, economy=shift(town, store, admitted(town, store, n, card.comes_again)))
-    return town.economy, Finished(card.id, stage, economy.time, last, trip, None, state.settings, brought, state.pays)
+    return brought_in.taken(town, card, brought), Finished(card.id, stage, economy.time, last, trip, None, state.settings, brought, state.pays)
 
 
 def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:

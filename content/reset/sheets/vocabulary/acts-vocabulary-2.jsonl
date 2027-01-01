@@ -25,7 +25,6 @@
 {"field": "scope", "value": "bait", "what": "the scene i-3 id"}
 {"field": "scope", "value": "bait_first", "what": "the play iii-1 id"}
 {"field": "scope", "value": "baldwin", "what": "the people ii-3 id"}
-{"field": "scope", "value": "barley ripening", "what": "only barley ripening"}
 {"field": "scope", "value": "barley, frost", "what": "only barley, frost"}
 {"field": "scope", "value": "barley_rest", "what": "the states ii-3 id"}
 {"field": "scope", "value": "bear_went", "what": "the states i-4 id"}
@@ -92,7 +91,6 @@
 {"field": "scope", "value": "dig_cellar", "what": "the play i-4 id"}
 {"field": "scope", "value": "dig_roots", "what": "the play i-1 id"}
 {"field": "scope", "value": "dig_store", "what": "the play ii-6 id"}
-{"field": "scope", "value": "dig_way=quarry", "what": "a condition: it holds for this only while the condition does"}
 {"field": "scope", "value": "digging", "what": "only digging"}
 {"field": "scope", "value": "dog_hurt_now", "what": "the states ii-7 id"}
 {"field": "scope", "value": "dog_went", "what": "the states ii-7 id"}
@@ -218,7 +216,7 @@
 {"field": "scope", "value": "john's bed", "what": "only john's bed"}
 {"field": "scope", "value": "kate's other reading waits", "what": "only kate's other reading waits"}
 {"field": "scope", "value": "kept at home jobs until healed", "what": "only kept at home jobs until healed"}
-{"field": "scope", "value": "kin_beds, each bed", "what": "only kin beds, each bed"}
+{"field": "scope", "value": "kin_beds", "what": "the play iii-6 id"}
 {"field": "scope", "value": "kitchen", "what": "only kitchen"}
 {"field": "scope", "value": "ladle", "what": "only ladle"}
 {"field": "scope", "value": "lamp over the step", "what": "only lamp over the step"}

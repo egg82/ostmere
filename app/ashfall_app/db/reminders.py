@@ -104,9 +104,18 @@ def _choice(row: Row[Any]) -> Choice:
     return Choice(row.after_hours, row.send_from_hour, row.send_until_hour, row.hands_free, row.story, row.trip, row.project, row.needs)
 
 
-def keep_device(conn: Connection, now: datetime, new: NewDevice) -> Choice:
+def keep_newest_devices(conn: Connection, account_id: int, keep: int, kept_id: int | None = None) -> int:
+    """Drops all but the `keep` devices of this account visited most recently, `kept_id` always among them; how many
+    went."""
+    first = () if kept_id is None else ((rd.c.id == kept_id).desc(),)
+    newest = (select(rd.c.id).where(rd.c.account_id == account_id)
+              .order_by(*first, rd.c.visited_at.desc(), rd.c.created_at.desc(), rd.c.id.desc()).limit(keep))
+    return conn.execute(delete(rd).where(rd.c.account_id == account_id, rd.c.id.not_in(newest))).rowcount
+
+
+def keep_device(conn: Connection, now: datetime, new: NewDevice, most: int) -> Choice:
     """The device with the player's pick, visited `now`, whoever held its endpoint before (a browser has one
-    subscription, and it follows the browser's session)."""
+    subscription, and it follows the browser's session). The account keeps at most `most` devices."""
     values: dict[str, object] = dict(account_id=new.account_id, p256dh=new.p256dh, auth=new.auth, tz=new.tz,
                                      after_hours=new.after_hours, send_from_hour=new.send_from_hour,
                                      send_until_hour=new.send_until_hour, visited_at=now)
@@ -114,17 +123,22 @@ def keep_device(conn: Connection, now: datetime, new: NewDevice) -> Choice:
     q = pg_insert(rd).values(endpoint=new.endpoint, created_at=now, **values, **{k: bool(on) for k, on in kinds.items()}
                              ).on_conflict_do_update(index_elements=[rd.c.endpoint],
                                                      set_=values | {k: on for k, on in kinds.items() if on is not None})
-    return _choice(conn.execute(q.returning(*_CHOICE)).one())
+    row = conn.execute(q.returning(rd.c.id, *_CHOICE)).one()
+    keep_newest_devices(conn, new.account_id, most, row.id)
+    return _choice(row)
 
 
 def refresh_device(conn: Connection, now: datetime, account_id: int, endpoint: str, keys: tuple[str, str],
-                   tz: str) -> Choice | None:
+                   tz: str, most: int) -> Choice | None:
     """A device already on gets fresh keys and zone, is visited `now` and follows the browser to `account_id`; its
-    pick, or None when no row holds the endpoint."""
+    pick, or None when no row holds the endpoint. The account keeps at most `most` devices."""
     q = update(rd).where(rd.c.endpoint == endpoint).values(
-        account_id=account_id, p256dh=keys[0], auth=keys[1], tz=tz, visited_at=now).returning(*_CHOICE)
+        account_id=account_id, p256dh=keys[0], auth=keys[1], tz=tz, visited_at=now).returning(rd.c.id, *_CHOICE)
     row = conn.execute(q).first()
-    return None if row is None else _choice(row)
+    if row is None:
+        return None
+    keep_newest_devices(conn, account_id, most, row.id)
+    return _choice(row)
 
 
 def delete_endpoint(conn: Connection, account_id: int, endpoint: str) -> bool:

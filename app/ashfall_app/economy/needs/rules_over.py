@@ -6,6 +6,7 @@ from ...design.cards import Card
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId
 from ..hands.days import waits_of
+from ..settling.once import once
 from ..stages import finished
 from ..state import CardState, Day, NeedIs, OnStore, Rule, RuleKind, TapRule
 from ..stores import Town
@@ -31,6 +32,7 @@ def over_by(town: Town, rule: Rule) -> Gone | None:
     return Gone.JOB if _runs_nothing(town, rule) else None
 
 
+@once
 def live_taps(town: Town) -> list[tuple[int, CardId]]:
     """The job of each of the player's rules that names one and isn't over, by the rule's position, whether or not it holds."""
     rules = town.economy.days.get(PLAYER, Day(None)).rules

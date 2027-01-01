@@ -1,4 +1,5 @@
 // Somebody idle because nothing in a mix the player set can run (SC72, SC43): the first job in it that gives a reason, with the reason.
+import { jobsOf } from "../mixes/inside";
 import { reasonOf } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -15,12 +16,6 @@ export function idleDay(view: View, person: Person): Day | undefined {
   return view.days.find((d) => d.owner === crew) ?? own;
 }
 
-/** The jobs of a mix in its order: a mix inside it is read where it stands. */
-function jobsOf(view: View, id: string | null, seen: readonly string[] = []): Job[] {
-  if (id === null || seen.includes(id)) return [];
-  return (view.mixes.find((m) => m.mix === id)?.parts ?? []).flatMap((part) => (part.kind === "card" ? [part] : jobsOf(view, part.mix, [...seen, id])));
-}
-
 /** The first thing that keeps the job from running, in few words, but for one they can't do at all. */
 function whyIdle(ctx: ScreenContext, view: View, day: Day | undefined, job: Job): string | undefined {
   if (job.finished) return ctx.word("mix_finished_idle");
@@ -33,7 +28,8 @@ function whyIdle(ctx: ScreenContext, view: View, day: Day | undefined, job: Job)
 
 /** "Rest: not tired", or "Can't do: Rest" of a job that is another's, of the first job that has a reason. "idle" alone where none has. */
 export function idleSaid(ctx: ScreenContext, view: View, day: Day | undefined): string {
-  for (const job of jobsOf(view, day?.running ?? day?.active ?? null).filter((j) => j.name)) {
+  const mix = day?.running ?? day?.active;
+  for (const job of (mix ? jobsOf(view.mixes, mix) : []).filter((j) => j.name)) {
     if (day?.cannot.includes(job.card)) return ctx.word("does_not", { jobs: job.name! });
     const why = whyIdle(ctx, view, day, job);
     if (why) return `${job.name}: ${why}`;

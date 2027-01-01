@@ -5,13 +5,10 @@ from dataclasses import replace
 from ...design.conditions import Facts
 from ...design.records import Screen
 from ..drawn import FigureView, Layer
-from .figures import SLEEPS, corners
+from .figures import LYING, corners
 from .pieces import spot_of
 
 type Box = tuple[int, int, int, int]
-LYING = SLEEPS - {"asleep_sitting"} | {"asleep_bare", "covered", "lying", "bound_arm_lying", "bound_foot_lying", "bound_hand_lying",
-                                       "propped", "bound_arm_propped", "bound_foot_propped"}
-"""The pose table's drawings that are as wide as a bed. `first_lying`, the opening's own, is no wider than somebody sitting."""
 BED, PILLOW = (-31, -39, 33, 0), (-31, -37, -4, -4)
 """Of somebody lying, from their foot: the whole of them, and their face. Every one lies with the head to the left."""
 BODY, FACE = (-16, -56, 16, -2), (-12, -56, 12, -28)

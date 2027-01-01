@@ -185,7 +185,7 @@ class QueueRow:
     ready: bool = False
     """A trip of the player's own that has all it takes, and waits for their press (SC81)."""
     after: CardId | None = None
-    """The rule's job that it waits for in the place before the rules (914). None too for one there while no rule's job would run."""
+    """The rule's job that it waits for in the place before the rules (914). None too for one there while no rule's job would run, and during a step of an answer's hours."""
     waits: bool = False
     """A mix that nothing in it can run now (991)."""
     job: CardId | None = None
@@ -209,6 +209,7 @@ class QueueView:
     """The place in `rows` of the entry that the hands are on."""
     can: bool = False
     """An entry can start now."""
+    next: int | None = None  # the row of an answer's with a step before the rules' next round, while something else has the hands
 
 
 class ScreenKind(Enum):

@@ -1,6 +1,7 @@
 """PUT and DELETE /api/reminders (contract/account/reminders.txt, "Reminders") through the app, on a database of the test's own."""
 import pytest
 
+from ashfall_app.accounts import sessions
 from tests.game_client import GameClient
 from tests.reminders.wire import OFF, PUSH, WINDOW, on, rows
 
@@ -51,6 +52,19 @@ def test_a_refresh_moves_the_row_to_the_account_the_browser_now_holds(game: Game
     assert other.put("/api/reminders", json=on(window=None)).status_code == 200
     [now] = rows(game)
     assert now["account_id"] != was["account_id"]
+
+
+def test_an_account_keeps_only_its_newest_browsers(game: GameClient, monkeypatch: pytest.MonkeyPatch):
+    game.begin()
+    monkeypatch.setattr(sessions, "PER_ACCOUNT", 2)
+    other = game.stranger()
+    assert other.post("/api/saves").status_code == 200
+    assert other.put("/api/reminders", json=on(PUSH + "other")).status_code == 200
+    for name in ("one", "two", "three"):
+        assert game.client.put("/api/reminders", json=on(PUSH + name)).status_code == 200
+    assert [r["endpoint"] for r in rows(game)] == [PUSH + "other", PUSH + "two", PUSH + "three"]
+    assert game.client.put("/api/reminders", json=on(PUSH + "other", window=None)).status_code == 200   # moves here
+    assert [r["endpoint"] for r in rows(game)] == [PUSH + "other", PUSH + "three"]
 
 
 def test_put_refuses_what_does_not_fit(game: GameClient):

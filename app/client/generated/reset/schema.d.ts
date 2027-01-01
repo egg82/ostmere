@@ -1196,6 +1196,11 @@ export interface components {
             /** @description When it ended. With the card, which end this is. */
             at: components["schemas"]["At"];
             /**
+             * Gained
+             * @description What the trip put in the stores, said under its words. Empty: nothing, or a job that is no trip.
+             */
+            gained: components["schemas"]["Amount"][];
+            /**
              * Unheard
              * @description In the opening: the page hasn't said it has shown the words (LookRequest.talk_ids).
              */
@@ -3424,6 +3429,8 @@ export interface components {
              * @description An entry of the queue can start now, so Next has a turn coming.
              */
             queued_can: boolean;
+            /** @description The name of what an answer put in Next that has a step before the rules' next round, while something else has the hands. Null: none has. */
+            queued_next: components["schemas"]["Words"] | null;
             /** Orders */
             orders: components["schemas"]["OrderRows"][];
             party_order: components["schemas"]["PartyChoice"] | null;

@@ -52,13 +52,15 @@ def beat(src: Source, at: str, r: Json) -> Beat:
              else {"visit": OnVisit(False), "light": OnVisit(True), "now": OnInstant()}[lands])
     if isinstance(where, OnInstant) and (r.get("at_once") or r.get("repeats")):
         src.problems.append(f"{at}/{r['id']}: a scene that lands now can't be at_once or repeat")
+    if r.get("light_only") and lands != "light":
+        src.problems.append(f"{at}/{r['id']}: light_only is for a scene that lands at light")
     return Beat(BeatId(r["id"]), StretchId(at), src.opened(at, src.when(r["when"])), where, r["light"],
                 people(r, "who"), PlaceId(r["place"]), r["backdrop"], read_sets(r["sets"]), r.get("at_once", False),
                 r.get("repeats", False), StateId(r["says"]) if "says" in r else None, people(r, "waits_for"), src.moves(r),
                 tuple((src.when(c["when"]), CardId(c["card"])) for c in r.get("reopens", ())),
                 tuple(Clear(src.when(c["when"]), BeatId(c["scene"]), tuple(StateId(s) for s in c["states"]))
                       for c in r.get("clears", ())), both(*src.hushed.get(at, ())),
-                src.when(r["bill_from"]) if "bill_from" in r else None, seats(r), people(r, "heard"), stands(r))
+                src.when(r["bill_from"]) if "bill_from" in r else None, seats(r), people(r, "heard"), stands(r), r.get("light_only", False))
 
 
 def changed(said: Json | None) -> Changed | None:
