@@ -19,7 +19,7 @@ _ANSWERS = Same[list[tuple[Economy, dict[object, Any]]]]()
 def _of(town: "Town") -> dict[object, Any]:
     known = _ANSWERS.of(town.made_at, list[tuple[Economy, dict[object, Any]]])
     for economy, found in tuple(known):
-        if economy is town.economy:
+        if economy is town.economy or economy == town.economy:
             return found
     found = dict[object, Any]()
     known.insert(0, (town.economy, found))
@@ -28,7 +28,8 @@ def _of(town: "Town") -> dict[object, Any]:
 
 
 def answers(town: "Town") -> dict[object, Any]:
-    """All that was worked out of this very economy by the facts it was made over, whichever `Town` asked."""
+    """All that was worked out of this economy by the facts it was made over, whichever `Town` asked. Settling goes to and fro, and comes back to
+    an equal economy in another object."""
     kept = town.__dict__.get("answers")
     if kept is None:
         kept = town.__dict__["answers"] = _of(town)
