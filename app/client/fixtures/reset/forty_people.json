@@ -815,6 +815,7 @@
   "queued": [],
   "queued_on": null,
   "queued_can": false,
+  "queued_next": null,
   "orders": [],
   "party_order": null,
   "bill": null,

@@ -9170,14 +9170,13 @@
           "queued_next": {
             "anyOf": [
               {
-                "type": "string"
+                "$ref": "#/components/schemas/Words"
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The name of what an answer put in Next that has a step before the rules' next round, while something else has the hands. Null: none has.",
-            "title": "Queued Next"
+            "description": "The name of what an answer put in Next that has a step before the rules' next round, while something else has the hands. Null: none has."
           },
           "orders": {
             "items": {
