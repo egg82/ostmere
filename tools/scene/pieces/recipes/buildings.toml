@@ -188,8 +188,8 @@ stepped = ["fresh", "_step | at 28 54"]
 [reeds_and_frame]
 _wall = ["small_huts._wide | at 7 27"]
 _rafters = ["line 24 2 4 30 wood0", "line 25 2 5 30 wood2", "line 26 2 6 30 wood1", "line 36 2 16 30 wood0", "line 37 2 17 30 wood2", "line 38 2 18 30 wood1", "line 48 2 28 30 wood0", "line 49 2 29 30 wood2", "line 50 2 30 30 wood1", "line 56 2 76 30 wood0", "line 55 2 75 30 wood2", "line 54 2 74 30 wood1", "line 44 2 64 30 wood0", "line 43 2 63 30 wood2", "line 42 2 62 30 wood1", "line 32 2 52 30 wood0", "line 31 2 51 30 wood2", "line 30 2 50 30 wood1", "rect 40 4 wood0 | at 20 0", "rect 40 2 wood2 | at 20 1", "rect 78 4 wood0 | at 1 28", "rect 78 2 wood2 | at 1 29"]
-_sheaf = ["1 | swap any dead | mul 1.15 1.12 1", "rect 11 2 cord0 | at 7 9", "rect 11 1 cord2 | at 7 9"]
-frame = ["_wall", "_rafters", "_sheaf | each 3,33 54,33 64,36"]
+_sheaf = ["1 | swap any dead | mul 1.15 1.12 1 | size 17 17", "rect 7 2 cord0 | at 5 6", "rect 7 1 cord2 | at 5 6"]
+frame = ["_wall", "_rafters", "_sheaf | each 11,41 58,41 71,44", "rect 1 1 ink | fade 0.004 | at 88 60"]
 
 [cage_and_drum]
 cage = "1 | sub 11 0 43 76"
