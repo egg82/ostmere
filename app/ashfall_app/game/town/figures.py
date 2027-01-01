@@ -88,7 +88,7 @@ def feet_of(rows: Sequence[Screen]) -> dict[str, tuple[int, int]]:
     return {r.id: point(r.fields["foot"]) for r in rows if r.fields.get("foot")}
 
 
-def _corners(box: object) -> tuple[int, int, int, int]:
+def corners(box: object) -> tuple[int, int, int, int]:
     left, top, right, bottom = (int(str(n)) for n in listed(box))
     return left, top, right, bottom
 
@@ -107,7 +107,7 @@ def beds_of(rows: Sequence[Screen], things: Collection[str]) -> dict[str, tuple[
 
 def grounds_of(spots: Sequence[Screen]) -> dict[str, tuple[int, int]]:
     """The bottom middle of each spot that says what ground it covers (ruling 539)."""
-    return {s.id: ((left + right) // 2, bottom) for s in spots if s.fields.get("box") for left, _, right, bottom in [_corners(s.fields["box"])]}
+    return {s.id: ((left + right) // 2, bottom) for s in spots if s.fields.get("box") for left, _, right, bottom in [corners(s.fields["box"])]}
 
 
 def layers_of(rows: Sequence[Screen]) -> dict[str, tuple[Layer, ...]]:
