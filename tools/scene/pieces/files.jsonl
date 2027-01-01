@@ -1185,6 +1185,7 @@
 {"piece": "ralph", "state": "standing_knife", "file": "standing_knife_front", "frames": null, "ms": null}
 {"piece": "ralph", "state": "standing_lamp", "file": "standing_lamp_front", "frames": null, "ms": null, "flames": "standing_lamp_front_flames"}
 {"piece": "ralph", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "reading_room", "state": "whole_lit", "file": "whole_lit", "frames": null, "ms": null, "flames": "whole_lit_flames"}
 {"piece": "red_line", "state": "night", "file": "night", "frames": 8, "ms": 160, "flames": "night_flames"}
 {"piece": "red_line", "state": "night_flames", "file": "night_flames", "frames": 8, "ms": 160}
 {"piece": "reginald", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
@@ -1247,6 +1248,7 @@
 {"piece": "round_hearth", "state": "reading_lamp", "file": "reading_lamp", "frames": null, "ms": null, "flames": "reading_lamp_flames"}
 {"piece": "shut_road_lamps", "state": "shut_in", "file": "shut_in", "frames": null, "ms": null, "flames": "shut_in_flames"}
 {"piece": "small_huts", "state": "camp_fire", "file": "camp_fire", "frames": null, "ms": null, "flames": "camp_fire_flames"}
+{"piece": "small_huts", "state": "lane_lit", "file": "lane_lit", "frames": null, "ms": null, "flames": "lane_lit_flames"}
 {"piece": "small_huts", "state": "stepped_frost_lit", "file": "stepped_frost_lit", "frames": null, "ms": null, "flames": "stepped_frost_lit_flames"}
 {"piece": "small_huts", "state": "stepped_lit", "file": "stepped_lit", "frames": null, "ms": null, "flames": "stepped_lit_flames"}
 {"piece": "smoking_rack", "state": "far_lit", "file": "far_lit", "frames": null, "ms": null, "flames": "far_lit_flames"}
@@ -1427,6 +1429,7 @@
 {"piece": "thompson_old", "state": "sitting_paper", "file": "sitting_paper_front", "frames": null, "ms": null}
 {"piece": "thompson_old", "state": "standing", "file": "standing_front", "frames": null, "ms": null}
 {"piece": "thompson_old", "state": "walking", "file": "front_1", "frames": null, "ms": null}
+{"piece": "timber_house", "state": "whole_lit", "file": "whole_lit", "frames": null, "ms": null, "flames": "whole_lit_flames"}
 {"piece": "toby", "state": "asleep_sitting", "file": "asleep_sitting_front", "frames": null, "ms": null}
 {"piece": "toby", "state": "bending", "file": "bending_right", "frames": null, "ms": null}
 {"piece": "toby", "state": "bending_rake", "file": "bending_rake_right", "frames": null, "ms": null}

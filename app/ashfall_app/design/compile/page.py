@@ -16,7 +16,7 @@ from .source import Json, Source, both, is_list, is_record
 KEYS = {"people": "person", "pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name", "poses": "person", "scenes": "record", "files": "piece"}
 KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses", "scenes", "files")
 WHENS = ("when", "opens")
-CONDITIONS = {("scene", "until"), ("pictures", "ash")}
+CONDITIONS = {("scene", "until"), ("pictures", "ash"), ("spots", "closed")}
 SAID = {"views": "size", "reached": "text", "became": "text"}
 """What each case of a list says, where that isn't the list's own word."""
 NAMES = {"screen": ("same_as", "ends", "keeps"), "scene": ("takes_over",)}

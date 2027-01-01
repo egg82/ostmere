@@ -127,6 +127,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it. While a scene plays, the people in it are where its `picture` puts them, and
   everybody else is at their own spot in `people.jsonl`.
+- `closed` on a spot says it is indoors, and holds a condition: `always`, or the one that says the house is done (`done:second_house`). While it holds, whoever is asleep there isn't drawn, unless the scene names them. A house's window is lit only while somebody sleeps there: its row in the art's `scenes.jsonl` gives the lit state, and under `unlit` the dark one.
 - `stands` puts somebody, or a scene record, at a spot of the backdrop for that scene's picture only, whatever their own record
   says: by a person of its `who`, `{"spot", "pose"}`, and by a scene record's id (`the_dog`), `{"spot", "side"}`: it is drawn
   as its `day` or `night` drawing. Without `pose` or `side` they keep their own.
