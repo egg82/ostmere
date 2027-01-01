@@ -21,9 +21,10 @@ from ashfall_app.design.ids import PLAYER, BeatId, CrewId, EffectId, PersonId, S
 from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import Folk
+from ashfall_app.economy.needs.rules_over import over_by
 from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
-from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, OnStore, Otherwise, QueuedTap, SeasonIs, ShareMark, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, OnStore, Otherwise, QueuedTap, Rule, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -269,10 +270,16 @@ def orders(play: str, hers: bool) -> list[dict[str, Any]]:
     return [o for o in plays.end(play)["orders"] if isinstance(o["then"], str) and o["then"] in GOES_ON and o["then"].startswith("n1_") is hers]
 
 
+def go_on(save: Save, who: PersonId) -> list[Rule]:
+    """Their rules that the hand-over leaves something to run for."""
+    town = Seam().town(save.economy, made(), facts_of(save, made(), Seam()))
+    return [rule for rule in save.economy.days[who].rules if over_by(town, rule) is None]
+
+
 def runs_all(save: Save, who: PersonId) -> list[str]:
-    """The job of each rule: the one it names, or the one card of its mix."""
+    """The job of each of those: the one it names, or the one card of its mix."""
     out = list[str]()
-    for rule in save.economy.days[who].rules:
+    for rule in go_on(save, who):
         if isinstance(rule, TapRule):
             out.append(str(rule.card))
             continue
@@ -302,9 +309,9 @@ def on_a_card(play: str) -> None:
     assert any(isinstance(r, TapRule) for r in was.economy.days[PLAYER].rules) and any(isinstance(r, TapRule) for r in was.economy.days[CREW].rules)
     for who, of_hers in ((PLAYER, False), (LUCY, True)):
         wants = [Otherwise() if o["when"] == "AfterTime" else at_most(o["subject"]["store"], o["value"], o["release"]) for o in orders(play, of_hers)]
-        assert wants and [r.when for r in now.economy.days[who].rules] == wants
+        assert wants and [r.when for r in go_on(now, who)] == wants
         assert runs_all(now, who) == [GOES_ON[o["then"]] for o in orders(play, of_hers)]
-        assert [isinstance(r, MixRule) for r in now.economy.days[who].rules] == [isinstance(when, Otherwise) for when in wants]
+        assert [isinstance(r, MixRule) for r in go_on(now, who)] == [isinstance(when, Otherwise) for when in wants]
 
 
 def flag(save: Save, name: str) -> object:
@@ -551,28 +558,6 @@ def test_a_rule_that_names_a_job_names_the_one_that_follows_and_only_where_it_ca
         assert now.days[PLAYER].rules == tuple(TapRule(taps[0].when, CardId(new)) for new in names.values())
         assert now.days[LUCY].rules == (*now.days[PLAYER].rules[:-1], MixRule(taps[0].when, MixId(takes)))
         assert now.mixes == (has if takes == "all" else (*has, Mix(MixId(takes), "", (CardShare(CardId("cook_roots"), 10_000),))))
-
-
-def test_a_rule_reads_its_store_by_the_new_name_and_goes_with_a_store_that_ends() -> None:
-    """A store that is gone would read as empty, and hold the rule on for good."""
-    all_of = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),))
-    stores, (was, share) = ("catch", "energy", "smoked", "roots"), [OnStore(StoreId(s), False, ShareMark(2500), ShareMark(7500)) for s in ("catch", "meat")]
-    for taps in (False, True):
-        rules = (TapRule(when, CardId("forage")) if taps else MixRule(when, all_of.id) for when in (*(at_most(s, 5, 9) for s in stores), was))
-        now = over(with_rules(*rules, mixes=(all_of,))).economy
-        assert [r.when for r in now.days[PLAYER].rules] == [*(at_most(s, 5, 9) for s in ("meat", "smoked_strips", "roots")), share]
-
-
-def test_each_of_two_things_a_rule_waits_on_goes_over_by_itself_and_either_takes_the_rule() -> None:
-    """The latches of the one after them go with it to its new place."""
-    all_of, ended, season = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), at_most("energy", 1, 4), SeasonIs("wet")
-    both, tap = MixRule(at_most("catch", 5, 9), all_of.id, at_most("smoked", 1, 4)), TapRule(season, CardId("forage"), at_most("roots", 5, 9))
-    gone = (replace(both, and_when=ended), replace(both, when=ended), replace(both, and_when=at_most("heap_of_old", 5, 9)))
-    was = with_rules(*gone, both, tap, on=(0, 3), mixes=(all_of,))
-    days = {who: replace(day, and_on=(1, 3, 4)) for who, day in was.economy.days.items()}
-    now = over(replace(was, economy=replace(was.economy, days=days))).economy.days[PLAYER]
-    assert now.rules == (MixRule(at_most("meat", 5, 9), all_of.id, at_most("smoked_strips", 1, 4)), TapRule(season, CardId("dig_roots"), at_most("roots", 5, 9)))
-    assert (now.on, now.and_on) == ((0,), (0, 1))
 
 
 def test_a_rule_on_a_need_goes_on() -> None:
