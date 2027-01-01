@@ -158,6 +158,18 @@ beam = "_mine | sub 4 16 34 6"
 frame = "_mine | sub 0 0 63 56 | clear 20 22 8 26"
 shaft = ["rect 52 30 ink | at 6 26", "rect 52 6 earth0 | at 6 26", "frame", "line 32 4 32 40 cord"]
 drum = ["rect 4 20 bark | each 0,3 38,3", "rect 1 20 wood | each 0,3 38,3", "rect 38 10 wood1 | at 2 2", "rect 38 7 wood2 | at 2 2", "rect 38 2 wood3 | at 2 3", "rect 2 12 cord1 | row 8 2 | at 13 1", "rect 1 10 cord3 | row 8 2 | at 13 1", "rect 1 12 cord0 | each 12,1 29,1", "rect 6 2 stonedark | at 42 6", "rect 2 7 stonedark | at 46 6"]
+_lift_cage = "cage | size 24 32"
+_pit = ["rect 32 12 stone0", "rect 30 10 stone1 | at 1 1", "rect 26 8 char0 | at 3 2", "rect 26 2 char1 | at 3 2"]
+_gallows = ["post | sub 0 0 6 46 | each 0,0 30,0", "beam | each 1,0"]
+_bare_drum = ["rect 3 18 bark | each 0,2 29,2", "rect 1 18 wood | each 0,2 29,2", "rect 28 11 wood1 | at 2 2", "rect 28 8 wood2 | at 2 2", "rect 28 2 wood3 | at 2 3", "rect 28 1 wood0 | at 2 9", "rect 4 2 stonedark | at 31 6", "rect 1 6 stonedark | at 34 6"]
+_wound_drum = ["_bare_drum", "rect 2 12 cord2 | row 8 3 | at 4 1", "rect 1 12 cord3 | row 8 3 | at 4 1", "rect 1 12 cord0 | row 7 3 | at 6 1"]
+_dust = ["oval 40 7 ash1 | fade 0.7", "oval 26 4 ash2 | fade 0.8 | at 6 1"]
+head_bare = ["_pit | at 2 38", "_gallows", "_lift_cage | sub 0 0 24 28 | at 6 16", "_bare_drum | at 40 26"]
+head_dusty = ["_pit | at 2 38", "_dust | at 36 42", "_gallows", "_lift_cage | sub 0 0 24 28 | at 6 16", "_bare_drum | at 40 26"]
+_line = ["rect 3 1 cord0 | at 17 5", "line 20 2 46 27 cord0", "line 20 1 46 26 cord2", "line 20 0 46 25 cord3"]
+head_roped = ["_pit | at 2 38", "_line", "_gallows", "rect 3 9 cord2 | at 17 4", "rect 1 9 cord3 | at 17 4", "_lift_cage | at 6 11", "_wound_drum | at 40 26"]
+head_wound = ["_pit | at 2 38", "_line", "_gallows", "_lift_cage | at 6 5", "_wound_drum | at 40 26"]
+head_parted = ["head_wound", "line 33 13 37 10 cord3", "line 37 10 39 12 cord2", "line 34 14 38 18 cord2"]
 
 [timber_house]
 _wall = "steep_roofs._wall"
