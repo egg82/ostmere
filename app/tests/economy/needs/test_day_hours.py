@@ -1,10 +1,11 @@
 """The rates that give somebody more or fewer hours in their day, and those that take some of them."""
 from collections.abc import Mapping
+from dataclasses import replace
 from fractions import Fraction
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
-from ashfall_app.design.ids import PersonId
+from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.hands.pace import fit
 from ashfall_app.economy.hands.people import hands_now
 from ashfall_app.economy.placing.on_crew import in_town
@@ -58,3 +59,14 @@ def test_the_cover_takes_an_hour_of_marys_day(made: Catalogue) -> None:
     states = {"mary_is": "town", "frost_way": "covers", "working_on": False, "deer_over": False}
     assert hours(made, "mary", states, "T4") == (1, Fraction(1, 24))
     assert hours(made, "mary", states) == (1, 0)
+
+
+def test_a_rate_on_whoever_a_state_names_is_on_all_their_hours_and_what_came_back_stays(made: Catalogue) -> None:
+    def pace(back: bool = False, **more: Value) -> Fraction:
+        states = {"season": "clear", "lewis_is": "town", "taken_is": "lewis", "taken_way": "light", "retrain_way": "teach", **more}
+        facts: dict[Name, Value] = {(Fact.OPENED, "iv-1"): True, (Fact.OPENED, "iv-2"): True, (Fact.DONE, "street_back"): True}
+        facts.update({(Fact.STATE, name): value for name, value in states.items()})
+        economy = replace(holding(meals=50), spent={EffectId("iv-2/r_retrain_slow"): 1} if back else {})
+        return fit(Loop(economy, made, facts_of(made, facts)).now().town, PersonId("lewis"))
+    usual = pace(taken_is="hugh")
+    assert (pace(), pace(back=True), pace(back=True, retrained=True)) == (usual * Fraction(3, 4), usual * Fraction(7, 8), usual)

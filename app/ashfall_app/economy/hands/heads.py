@@ -21,6 +21,7 @@ from ..stores import Town
 from .by_share import lent
 from .line_runs import can_begin, has_hands, line_takes, waits_to_fill
 from .mixes import line_of, retired, retired_in, rule_holds, shares_of
+from .pace import stopped_at_home
 from ..placing.on_crew import in_town
 
 HANDS = frozenset((Wait.TAP, Wait.DAY))
@@ -139,8 +140,9 @@ def gone(town: Town) -> bool:
 
 
 def away(town: Town, card: Card) -> bool:
-    """Nothing of a later stretch is begun or paid for by an entry or a rule while the player is gone: a tap isn't taken then either."""
-    return card.stretch != OPENING and not card.passes and gone(town)
+    """Nothing of a later stretch is begun or paid for by an entry or a rule while the player is gone: a tap isn't taken then either. A job of
+    their own hands at home is none while they stay away."""
+    return card.stretch != OPENING and not card.passes and (gone(town) or card.id in stopped_at_home(town) and (runs_by_tap(card) or takes_hands(card, town.facts)))
 
 
 def keeps_from_next(town: Town, card: Card) -> bool:
