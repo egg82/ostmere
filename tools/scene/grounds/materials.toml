@@ -4,6 +4,7 @@
 # of the first rows inside its top edge. A `rim` is the edge a pack drew for the same ground, laid round any outline (rims.py),
 # and `worn` the material of a path's middle and how far in it starts. A thing's `ramp` is the few colours that its
 # own are laid on after the grade, dark to light: one for each 24 of their brightness.
+# `plank` is how wide one board is: each is slid along by itself, so that the ends of a floor's boards don't line up.
 
 [ash]
 sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
@@ -279,6 +280,64 @@ scale = 2
 kind = "floor"
 grade = { sat = 0.3, mul = [0.95, 1.0, 0.9], bright = 0.95, contrast = 0.8 }
 
+[boards]
+sheet = "TimeFantasy_TILES_6.24.17/TILESETS/inside.png"
+cells = [[1, 1]]
+scale = 2
+plank = 8
+kind = "floor"
+grade = { sat = 0.5, mul = [1.0, 0.98, 0.95], bright = 0.55, contrast = 0.65 }
+
+[boards.rim]
+sheet = "hometown_TFcolor_update_8.24/_tfrecolor_8.24/1X/tilesets/tileA2.png"
+box = [192, 114, 32, 30]
+from = [0, 2]
+deep = [2, 1]
+grade = { sat = 0.5, mul = [1.05, 0.98, 0.95], bright = 0.55, contrast = 0.65 }
+
+[hearthstone]
+sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_ext.png"
+cells = [[0, 1], [1, 1]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.35, mul = [0.95, 1.0, 1.08], bright = 0.66, contrast = 0.6 }
+
+[hearthstone.rim]
+sheet = "hometown_TFcolor_update_8.24/_tfrecolor_8.24/1X/tilesets/tileA2.png"
+box = [224, 16, 32, 32]
+from = [0, 0]
+deep = [4, 4]
+grade = { sat = 0.3, mul = [0.98, 1.0, 1.05], bright = 0.62, contrast = 0.7 }
+
+[paved]
+sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_ext.png"
+cells = [[0, 1], [1, 1]]
+scale = 2
+kind = "floor"
+grade = { sat = 0.35, mul = [0.95, 1.0, 1.08], bright = 0.66, contrast = 0.6 }
+
+[paved.rim]
+sheet = "tf_ashlands/1x/tf_A2_ashlands_1.png"
+box = [64, 16, 32, 32]
+hung = true
+from = [9, 6]
+deep = [4, 4]
+grade = { sat = 0.5, mul = [1.0, 1.0, 1.0], bright = 0.8, contrast = 0.8 }
+
+[wall_top]
+sheet = "TimeFantasy_TILES_6.24.17/TILESETS/inside.png"
+cells = [[7, 20]]
+scale = 2
+kind = "wall"
+grade = { sat = 0.3, mul = [1.0, 1.0, 1.0], bright = 0.5, contrast = 0.8 }
+
+[wall_top.rim]
+sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA2_cc.png"
+box = [128, 64, 32, 32]
+from = [0, 0]
+deep = [4, 3]
+grade = { sat = 0.35, mul = [0.95, 1.0, 1.08], bright = 0.6, contrast = 0.75 }
+
 [cliff]
 sheet = "tf_ashlands/2x_RMVX/tf_A5_ashlands_2.png"
 cells = [[1, 9], [1, 9], [1, 9], [1, 9], [1, 9], [3, 9]]
@@ -349,6 +408,12 @@ grade = { sat = 0.35, mul = [0.95, 1.0, 1.08], bright = 0.6, contrast = 0.8 }
 [things.archway]
 sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_int.png"
 box = [88, 167, 128, 206]
+scale = 2
+grade = { sat = 0.35, mul = [0.95, 1.0, 1.08], bright = 0.6, contrast = 0.8 }
+
+[things.doorway]
+sheet = "elements_castlecatacomb_4.6.25/RPGMAKER/1X/tilesets/tileA5_castle_int.png"
+box = [87, 167, 121, 206]
 scale = 2
 grade = { sat = 0.35, mul = [0.95, 1.0, 1.08], bright = 0.6, contrast = 0.8 }
 

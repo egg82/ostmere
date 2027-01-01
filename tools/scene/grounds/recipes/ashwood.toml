@@ -14,37 +14,35 @@ floor = "ash"
 far = 40
 along = 260
 shapes = [
-  { of = "trodden", line = [[-10, 270], [70, 262], [150, 240], [230, 190]], wide = 34 },
-  { of = "trodden", oval = [150, 130, 350, 222] },
-  { of = "trodden", line = [[80, 196], [180, 186]], wide = 18 },
+  { of = "track", line = [[-10, 258], [70, 254], [150, 236], [230, 190]], wide = 36, arms = [{ oval = [150, 130, 350, 222] }, { line = [[80, 196], [180, 186]], wide = 30 }] },
 ]
-things = { tree = [[30, 104], [440, 120]], stump = [[112, 92], [30, 232]], log = [[448, 204]], stones = [[232, 276]] }
+things = { tree = [[30, 104], [440, 120]], stump = [[112, 92], [30, 232]], log = [[448, 204]], stones = [[232, 276]], tuft = [[384, 122]], tuft_low = [[350, 84], [18, 236]], tufts = [[424, 276], [58, 126]], rocks = [[404, 166]] }
 turned = { tree = [[402, 84]], stump = [[462, 262]] }
 
 [hill_house]
 floor = "ash"
 shapes = [
-  { of = "planks", box = [12, 60, 480, 206], built = true },
+  { of = "track", line = [[145, 216], [146, 258], [250, 300]], wide = 44 },
+  { of = "hearthstone", box = [110, 180, 180, 240], built = true },
+  { of = "boards", box = [12, 68, 480, 200], built = true },
+  { of = "hearthstone", box = [292, 56, 398, 124], built = true },
   { of = "masonry", box = [0, 0, 480, 68], built = true },
-  { of = "flags", box = [292, 68, 398, 122], built = true },
-  { of = "masonry", box = [0, 0, 12, 206], built = true },
+  { of = "wall_top", box = [-20, 0, 14, 206], built = true },
   { of = "pit", box = [440, 100, 474, 164], built = true },
   { of = "masonry", box = [0, 196, 120, 232], built = true },
   { of = "masonry", box = [170, 196, 480, 232], built = true },
-  { of = "flags", box = [120, 196, 170, 232], built = true },
-  { of = "trodden", line = [[145, 236], [150, 258], [250, 300]], wide = 34 },
 ]
-things = { stair = [[457, 164]], stones = [[420, 272]], stump = [[34, 284]] }
+things = { stair = [[457, 164]], stones = [[420, 272]], stump = [[34, 284]], tuft_low = [[64, 286], [386, 262]], tufts = [[306, 282]] }
 
 [lift_head]
 floor = "ash"
 shapes = [
-  { of = "rock", area = [[0, 0], [480, 0], [480, 176], [276, 176], [262, 146], [130, 142], [92, 96], [0, 84]] },
+  { of = "cliff", area = [[0, 0], [480, 0], [480, 196], [290, 196], [262, 176], [256, 146], [130, 142], [92, 96], [0, 84]] },
+  { of = "track", line = [[180, 160], [180, 200], [100, 226], [-10, 250]], wide = 40, arms = [{ oval = [60, 192, 340, 250] }] },
+  { of = "paved", box = [144, 134, 280, 168] },
+  { of = "wall_top", box = [252, 26, 480, 170], built = true },
   { of = "flags", box = [262, 84, 470, 160], built = true },
+  { of = "flags", box = [250, 138, 264, 160], built = true },
   { of = "masonry", box = [262, 34, 470, 92], built = true },
-  { of = "pit", box = [156, 74, 204, 142], built = true },
-  { of = "flags", box = [156, 138, 290, 160], built = true },
-  { of = "trodden", line = [[180, 160], [180, 200], [100, 226], [-10, 250]], wide = 34 },
-  { of = "trodden", oval = [60, 192, 340, 250] },
 ]
-things = { stones = [[412, 226], [30, 280]], boulder = [[440, 262]], stump = [[374, 276]] }
+things = { doorway = [[180, 142]], stones = [[412, 226], [30, 280]], boulder = [[440, 262]], stump = [[374, 276]], tuft = [[20, 112]], tuft_low = [[296, 276], [36, 186]], tufts = [[360, 206], [78, 284]], rocks = [[56, 120]] }
