@@ -244,7 +244,7 @@
 {"record": "ii-4/hall_stores_out", "day": "covered", "night": "covered", "fit": "best", "wants": null}
 {"record": "ii-4/hall_ruin", "day": "hall", "night": "hall", "fit": "best", "wants": null}
 {"record": "ii-4/hall_frame", "day": [{"when": "stage:hall_steep>=3", "state": "half_thatch"}, {"when": "always", "state": "thatch_walls"}], "night": [{"when": "stage:hall_steep>=3", "state": "half_thatch"}, {"when": "always", "state": "thatch_walls"}], "fit": "near", "wants": "stages of the two flat roofs"}
-{"record": "ii-4/hall_new", "day": [{"when": "hall_kind=steep", "state": "camp_whole"}, {"when": "always", "state": "low_whole"}], "night": [{"when": "hall_kind=steep", "state": "camp_whole"}, {"when": "always", "state": "low_whole"}], "fit": "near", "wants": "the floor hatch, the row of small windows, and the door lit at night"}
+{"record": "ii-4/hall_new", "day": [{"when": "season=clear & hall_kind=steep", "state": "camp_frost"}, {"when": "season=clear", "state": "low_frost"}, {"when": "hall_kind=steep", "state": "camp_whole"}, {"when": "always", "state": "low_whole"}], "night": [{"when": "season=clear & hall_kind=steep", "state": "camp_frost"}, {"when": "season=clear", "state": "low_frost"}, {"when": "hall_kind=steep", "state": "camp_whole"}, {"when": "always", "state": "low_whole"}], "fit": "near", "wants": "the floor hatch, the row of small windows, and the door lit at night"}
 {"record": "ii-4/salvage_heap", "day": "old_poles", "night": "old_poles", "fit": "best", "wants": null}
 {"record": "ii-4/hall_door_off", "piece": "larder_doors", "day": "latched", "night": "latched", "fit": "near", "wants": "a hall door with no iron latches, leaning on the wall, with the chalked list on it"}
 {"record": "ii-4/board_out", "piece": "tally_boards", "day": "tally", "night": "tally", "fit": "near", "wants": "the names cut in it when names_way=cut"}
@@ -266,7 +266,7 @@
 {"record": "ii-5/larder_bar_off", "piece": "larder_doors", "day": null, "night": "barred", "fit": "near", "wants": "the bar leaning upright beside the door by day"}
 {"record": "ii-5/caps_basket", "day": "basket", "night": "basket", "fit": "best", "wants": null}
 {"record": "ii-5/reed_bundles", "day": "frame", "night": "frame", "fit": "near", "wants": "the cut reed bundles beside the frame"}
-{"record": "ii-5/edith_small_house", "day": "fresh", "night": "fresh", "fit": "near", "wants": "the stone step, and the door lit at night"}
+{"record": "ii-5/edith_small_house", "day": [{"when": "season=clear", "state": "fresh_frost"}, {"when": "always", "state": "fresh"}], "night": [{"when": "season=clear", "state": "fresh_frost"}, {"when": "always", "state": "fresh"}], "fit": "near", "wants": "the stone step, and the door lit at night"}
 {"record": "ii-5/robbed_cart", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "the cart set square along the road"}
 {"record": "ii-5/cart_lamps", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "a second lamp, one at each end of a cart"}
 {"record": "ii-5/cart_people", "piece": "camp_hand", "day": "standing_front", "night": "standing_front", "fit": "near", "wants": "a person on the other side too, and two on each side in the Drift"}
@@ -281,8 +281,8 @@
 {"record": "ii-5/hair_tuft", "day": "tuft", "night": "tuft", "fit": "near", "wants": "the comb beside the tuft"}
 {"record": "ii-5/burned_elk", "day": "ground", "night": "ground", "fit": "best", "wants": null}
 {"record": "ii-5/coats_singed", "day": "singed", "night": "singed", "fit": "near", "wants": "a row of singed coats"}
-{"record": "ii-5/clear_white", "piece": "ground_frost", "foot": [480, 832], "layer": "ground", "day": "white", "night": "white", "fit": "near", "wants": "ice on the trough, and white roofs on all but the new buildings"}
-{"record": "ii-5/plain_hall", "day": "low_whole", "night": "low_whole", "fit": "near", "wants": "the door lit at night"}
+{"record": "ii-5/clear_white", "piece": "ground_frost", "foot": [480, 832], "layer": "ground", "day": "white", "night": "white", "fit": "near", "wants": "white on the new larder's roof, and on the old roofs, which have none"}
+{"record": "ii-5/plain_hall", "day": [{"when": "season=clear", "state": "low_frost"}, {"when": "always", "state": "low_whole"}], "night": [{"when": "season=clear", "state": "low_frost"}, {"when": "always", "state": "low_whole"}], "fit": "near", "wants": "the door lit at night"}
 {"record": "ii-5/covered_food", "piece": "covered_stores", "day": "covered", "night": "covered", "fit": "best", "wants": null}
 {"record": "ii-5/book_bench", "piece": "sewn_book", "day": "book", "night": "book", "fit": "best", "wants": null}
 {"record": "ii-5/chopping_block", "day": "block", "night": "block", "fit": "best", "wants": null}
