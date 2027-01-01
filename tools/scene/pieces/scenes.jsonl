@@ -265,7 +265,7 @@
 {"record": "ii-5/larder_bar", "day": "barred", "night": "barred", "fit": "best", "wants": null}
 {"record": "ii-5/larder_bar_off", "piece": "larder_doors", "day": "bar_off", "night": "barred", "fit": "best", "wants": null}
 {"record": "ii-5/caps_basket", "day": "basket", "night": "basket", "fit": "best", "wants": null}
-{"record": "ii-5/reed_bundles", "day": "frame", "night": "frame", "fit": "near", "wants": "the cut reed bundles beside the frame"}
+{"record": "ii-5/reed_bundles", "day": "frame", "night": "frame", "fit": "best", "wants": null}
 {"record": "ii-5/edith_small_house", "day": "fresh", "night": "fresh", "fit": "near", "wants": "the stone step, and the door lit at night"}
 {"record": "ii-5/robbed_cart", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "the cart set square along the road"}
 {"record": "ii-5/cart_lamps", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "a second lamp, one at each end of a cart"}

@@ -184,13 +184,10 @@ camp_fire = "opened_fire._from_above | trim | size 22 20"
 camp_flames = "opened_fire._from_above | trim | size 22 20"
 
 [reeds_and_frame]
-_stack = "1 | swap any dead"
-bundle = ["_stack | turn", "rect 2 20 cord0 | at 11 3", "rect 1 20 cord2 | at 11 3"]
-bundles = ["bundle | each 0,0 22,2 10,12"]
-_wall = "2 | sub 0 64 126 32 | clear 30 0 33 32"
-_plain = "2 | sub 0 64 30 28"
-_pole = "steep_roofs._pole"
-frame = ["_pole | each 2,-36 60,-52 118,-36", "line 5 -34 63 -50 wood", "line 5 -33 63 -49 wooddark", "line 63 -50 121 -34 wood", "line 63 -49 121 -33 wooddark", "_plain | sub 4 0 26 28 | each 28,0 40,0", "_wall"]
+_wall = ["small_huts._wide | at 7 27"]
+_rafters = ["line 24 2 4 30 wood0", "line 25 2 5 30 wood2", "line 26 2 6 30 wood1", "line 36 2 16 30 wood0", "line 37 2 17 30 wood2", "line 38 2 18 30 wood1", "line 48 2 28 30 wood0", "line 49 2 29 30 wood2", "line 50 2 30 30 wood1", "line 56 2 76 30 wood0", "line 55 2 75 30 wood2", "line 54 2 74 30 wood1", "line 44 2 64 30 wood0", "line 43 2 63 30 wood2", "line 42 2 62 30 wood1", "line 32 2 52 30 wood0", "line 31 2 51 30 wood2", "line 30 2 50 30 wood1", "rect 40 4 wood0 | at 20 0", "rect 40 2 wood2 | at 20 1", "rect 78 4 wood0 | at 1 28", "rect 78 2 wood2 | at 1 29"]
+_sheaf = ["1 | swap any dead | mul 1.15 1.12 1", "rect 11 2 cord0 | at 7 9", "rect 11 1 cord2 | at 7 9"]
+frame = ["_wall", "_rafters", "_sheaf | each 3,33 54,33 64,36"]
 
 [cage_and_drum]
 cage = "1 | sub 11 0 43 76"
