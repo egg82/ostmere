@@ -324,6 +324,8 @@
 {"id": "goal_iv5_row.v2", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_row", "text": "Choose what's done about the chandlery's anchor.", "from": "new"}
 {"id": "goal_iv5_row.v3", "in": "goal", "seq": 1, "who": "telling", "when": "row_way=break & row_is=shut", "text": "Break the anchor in the chandlery.", "from": "new"}
 {"id": "goal_iv5_row.v4", "in": "goal", "seq": 1, "who": "telling", "when": "row_way=unpick & row_is=shut & stage:row_lift>=1", "text": "Go back over to the chandlery. Its anchor is waiting there, half out of the bench.", "from": "new"}
+{"id": "goal_iv5_left_stamp_case", "in": "goal", "seq": 1, "who": "telling", "when": "street_way=break & first_case=warm & !party:stamp_case>=1", "text": "Break the anchor in the stamp office street.", "leads": {"card": "stamp_case"}, "from": "new"}
+{"id": "goal_iv5_left_lens_case", "in": "goal", "seq": 1, "who": "telling", "when": "lens_way=break & lens_is=warm & !party:lens_case>=1", "text": "Break the anchor in the lens office.", "leads": {"card": "lens_case"}, "from": "new"}
 {"id": "goal_iv5_last", "in": "goal", "seq": 1, "who": "telling", "when": "!night_over", "text": "Keep the lamps lit through the Still, until Thomasina's baby comes.", "from": "new"}
 {"id": "goal_iv5_last.v2", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:grace_cradle", "text": "Go and see how Thomasina and Grace are.", "from": "new"}
 {"id": "goal_iv5_last.v3", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B43", "text": "Have an evening at home.", "from": "new"}
