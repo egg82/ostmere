@@ -45,7 +45,7 @@ def kept_back(work: Working) -> frozenset[BeatId]:
     """At a light: the scenes that would land now if the player were at home (ruling 1216)."""
     if not away.is_out(work):
         return frozenset()
-    return frozenset(b.id for b in at_light(away.at_home(work))) - {b.id for b in at_light(work)}
+    return frozenset(b.id for b in at_light(away.at_home(work)) if not b.light_only) - {b.id for b in at_light(work)}
 
 
 def still_kept(work: Working, kept: Set[BeatId]) -> frozenset[BeatId]:

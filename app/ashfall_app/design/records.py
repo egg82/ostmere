@@ -125,6 +125,8 @@ class Beat:
     heard: tuple[PersonId, ...] = ()
     """Those of `who` whom the scene only hears: they aren't drawn for it, and only a line of theirs meets them (SC52)."""
     stands: Mapping[str, tuple[str, str | None]] = field(default_factory=dict[str, tuple[str, str | None]])  # who: spot, pose; record: spot, side
+    light_only: bool = False
+    """Only a light will do: where the player is out at one, the scene isn't kept for when they are home (ruling 1216)."""
 
 
 class Slot(Enum):

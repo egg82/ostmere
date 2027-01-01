@@ -26,7 +26,7 @@ def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str]
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released),
             *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *told_apart(made), *after_scenes(made), *known_of(made), *row_of(made), *changes_what(made),
-            *linked(made), *placed(made), *works(made), *holding_back(made))
+            *linked(made), *placed(made), *works(made), *holding_back(made), *light_only(made))
 
 
 def works(made: Catalogue) -> Iterator[str]:
@@ -37,6 +37,19 @@ def works(made: Catalogue) -> Iterator[str]:
         yield from (f"{at}: works {card}, which isn't there" for card in crew.works if card not in made.cards)
         yield from (f"{at}: has works, and card {card.id} is its own" for card in made.cards.values()
                     if isinstance(card.doer, ByCrew) and card.doer.crew == CrewTarget(crew.crew) and order[card.stretch] <= order[crew.stretch])
+
+
+def light_only(made: Catalogue) -> Iterator[str]:
+    """Nothing reads that such a scene has played, or a state it sets: it may never play for a player who is out at every light."""
+    beats = {b.id: b for b in made.beats.values() if b.light_only}
+    if not beats:
+        return
+    sets = {state: b.id for b in beats.values() for group in (b.sets, *(line.sets for line in made.lines.get(b.id, ()))) for state in group}
+    asked = {(atom.fact, atom.name) for when, _ in checks_names.conditions(made) for atom in checks_names.atoms(when)}
+    for fact, name in sorted(asked, key=str):
+        scene = sets.get(StateId(name)) if fact in (Fact.STATE, Fact.SET) else name if name in beats else None
+        if scene is not None:
+            yield f"{scene}: light_only, and something waits for {fact.value}:{name}"
 
 
 def linked(made: Catalogue) -> Iterator[str]:
