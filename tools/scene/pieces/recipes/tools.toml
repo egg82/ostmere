@@ -167,6 +167,7 @@ _mesh = ["line 0 0 24 12 cord", "line 6 0 28 11 cord", "line 14 0 28 7 cord", "l
 net = ["_mesh | at 2 4", "rect 2 18 wood | each 0,1 31,1", "rect 1 18 bark | each 2,1 33,1"]
 eel_trap = ["oval 24 9 wood", "oval 22 7 woodlight | at 1 1", "line 6 0 6 8 bark", "line 11 0 11 8 bark", "line 16 0 16 8 bark", "line 1 4 22 4 bark", "oval 6 7 ink | at 0 1"]
 _fish = "3 | sub 0 16 16 16 | trim | size 34 22 | ramp stone"
+pool_calm = "_pool"
 
 [cord_heaps]
 small = "1 | sub 0 0 19 16"

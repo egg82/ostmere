@@ -71,6 +71,8 @@ elk_walked_lying = ["oval 58 6 ink | fade 0.5 | at 4 58", "_elk | sub 16 34 38 1
 elk_walked = ["elk_walk_3", "_shelf | each 24,31 30,33 36,33 42,34 47,37"]
 bulls_lying = ["elk_lying | at 32 -8", "elk_lying | flip | at 0 2", "elk_lying | at 54 6"]
 bulls_pressed = ["_bed | at 40 0", "_bed | at 4 10", "_bed | at 62 14"]
+_pressed = ["oval 34 13 ash | fade 0.18", "oval 30 10 print | fade 0.55 | at 2 1", "oval 20 5 print | fade 0.5 | at 7 4"]
+pressed = "_pressed | each 0,0 38,3 76,0"
 
 [grey_cats]
 _cat = "1 | sub 8 17 12 18"

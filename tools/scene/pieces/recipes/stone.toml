@@ -41,6 +41,12 @@ _pane = ["rect 18 16 wooddark", "rect 14 12 ink | at 2 2", "rect 1 12 wood | at 
 _board = "hall_inside.table | trim | size 42 14"
 post_read = ["stage_3 | at 4 20", "_flatroof | at 0 4", "_pane | at 80 32", "_board | at 12 50"]
 post_read_lamp = ["stage_3 | at 4 20", "_flatroof | at 0 4", "_pane | at 80 32", "leaded_lamp.lamp | size 10 13 | at 84 34", "_board | at 12 50"]
+_char = "_logs | trim | ramp greywood | mul 0.72 0.68 0.68"
+_loads = ["rect 1 1 ink | fade 0.004 | each 0,0 142,37", "_char | each 118,24 129,24"]
+load_1 = "_loads"
+load_2 = ["_loads", "_char | each 118,17 129,17"]
+load_3 = ["load_2", "_char | each 118,10 129,10"]
+load_4 = ["load_3", "_char | each 118,3 129,3", "bedrolls._cloth | mul 0.72 0.72 0.8 | each 0,14 18,14 36,14"]
 
 [stone_rooms]
 _wall = "2 | sub 0 146 128 26 | ramp stone"
@@ -78,6 +84,9 @@ _bare_loft = ["cage_and_drum.post | sub 0 0 6 46 | each 0,2 84,2", "cage_and_dru
 loft_rolled = ["_bare_loft", "_roll | row 3 20 | at 12 30", "_roll | mul 0.8 0.84 0.92 | row 2 20 | at 20 21"]
 _lain = ["rect 27 13 bark", "rect 25 11 hide1 | at 1 1", "oval 8 8 mud1 | at 2 3", "oval 5 5 hide2 | at 5 4", "rect 16 11 hide2 | at 10 1", "rect 1 11 hide3 | at 10 1", "rect 14 1 hide1 | each 12,4 12,8"]
 loft_asleep = ["_bare_loft", "_lain | each 1,12 31,10 61,13", "_lain | mul 0.72 0.76 0.84 | each 4,29 34,31 64,30"]
+_below = "cellar._earth | sub 0 8 32 16 | ramp stone | mul 0.42 0.42 0.48 | grid 2 2 32 16"
+_joists = ["rect 62 6 stonedark", "rect 62 1 stone", "rect 4 4 ink | grid 8 1 8 1 | at 1 1"]
+floor_up = ["rect 62 42 ink", "_below | sub 0 0 54 18 | at 4 18", "1 | halve | ramp stone | size 26 24 | mul 0.5 0.5 0.55 | at 18 4", "_joists | each 0,0 0,36"]
 
 [stone_and_iron_doors]
 _rock = "2 | trim"
@@ -95,6 +104,16 @@ _leaf = "3 | trim | ramp blackiron"
 _frosting = ["rect 30 35 frost1 | rim frost2 | speck frost3 0.3 | clear 3 3 24 32"]
 _rime = ["rect 30 2 frost0 | at 1 2", "rect 3 30 frost0 | each 1,4 28,4", "rect 2 9 frost1 | each 0,8 30,17 1,23 29,5", "rect 9 1 frost2 | each 3,1 19,2", "rect 1 6 frost2 | each 1,11 30,20 30,8 2,26", "rect 1 1 frost3 | each 0,5 31,6 0,20 31,29 7,0 15,1 24,0 2,15 29,12 1,30", "rect 4 1 frost1 | each 0,34 27,34"]
 black_in_rock = ["_rime", "rect 22 31 char0 | at 5 4", "_leaf | size 20 30 | at 6 4", "_leaf | size 20 30 | sub 3 11 8 9 | at 17 15", "oval 4 4 char0 | at 20 18", "rect 2 1 blackiron3 | at 21 21"]
+_wide_leaf = "_wide | flip | ramp blackiron"
+_half = "_ajar | flip | ramp blackiron"
+_hole = "rect 17 28 ink | at 11 6"
+_scorched = ["_set | ramp brownstone | mul 0.76 0.64 0.55", "_hole"]
+_frosty = ["_wide_leaf | dust frost1 2 | speck frost1 0.08", "rect 1 3 frost2 | each 9,4 11,5 14,3", "rect 2 1 frost2 | each 9,27 13,29"]
+bent_bar = ["line 0 6 12 6 ink", "line 12 6 21 0 ink", "line 0 9 13 9 ink", "line 13 9 23 2 ink", "rect 1 2 ink | each -1,7 23,0", "line 0 8 13 8 iron1", "line 13 8 22 2 iron1", "line 0 7 12 7 iron3", "line 12 7 22 1 iron3"]
+wedged = ["_scorched", "_half | at 12 2", "bent_bar | at 4 27"]
+open_frost = ["_set | ramp stone | mul 0.62 0.62 0.68 | dust frost2 2 | speck frost1 0.07", "_hole", "_frosty | at 12 2"]
+open_scorched = ["_scorched | dust frost1 1", "_hole", "_frosty | at 12 2", "bent_bar | at 4 27"]
+open_scorched_lamp = ["open_scorched", "oval 13 18 flame | fade 0.35 | at 11 12", "leaded_lamp.lamp | size 11 15 | at 11 13"]
 
 [cut_stones]
 one = "1 | sub 0 0 16 13 | trim | ramp stone | mul 1.25 1.25 1.22"
