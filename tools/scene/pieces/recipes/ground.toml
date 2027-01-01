@@ -204,12 +204,11 @@ cord_hung = ["_peg", "rect 5 2 wood3 | at 3 3", "_loop | at 3 4", "line 11 10 13
 tuft_and_comb = ["oval 15 5 ink | fade 0.4 | at 0 6", "oval 14 9 greyhair0", "oval 12 7 greyhair1 | at 1 1", "line 1 6 6 1 greyhair2", "line 4 7 9 1 greyhair3", "line 7 7 12 2 greyhair2", "line 11 7 15 3 greyhair1", "line 1 3 -1 1 greyhair1", "rect 11 3 bone1 | at 17 4", "rect 11 1 bone4 | at 17 4", "rect 11 1 bone3 | at 17 5", "rect 1 3 bone3 | each 17,7 19,7 21,7 23,7 25,7 27,7"]
 
 [ore]
-_red = "1 | mul 0.95 0.72 0.72"
-small = "_red | sub 34 2 13 14"
-middle = "_red | sub 48 0 16 16"
+small = "1 | sub 32 16 16 16 | trim | size 10 11 | ramp rust | mul 0.9 0.9 0.9"
+middle = "1 | sub 48 16 16 16 | trim | size 14 15 | ramp rust | mul 0.9 0.9 0.9"
 large = "middle | each 7,0 0,7 14,7"
-face = ["cellar._wall | sub 40 2 64 24 | ramp stone", "small | sub 0 0 13 11 | each 5,4 24,9 46,3", "middle | sub 0 0 16 13 | at 32 0"]
-home = ["large | mul 0.55 0.55 0.65", "small | sub 0 0 7 14 | mul 0.55 0.55 0.65 | at 8 -2"]
+face = ["flat_stone.stone | size 26 20 | ramp brownstone | mul 0.62 0.62 0.66 | each 0,3 38,4", "flat_stone.stone | size 30 22 | ramp brownstone | mul 0.7 0.7 0.74 | at 17 0", "small | each 5,9 47,10", "middle | at 25 6", "flat_stone.stone | size 12 7 | ramp brownstone | mul 0.62 0.62 0.66 | each 14,17 40,17", "rect 1 1 ink | fade 0.004 | each 0,0 63,23"]
+home = ["large | mul 0.9 0.9 0.92", "small | mul 0.75 0.75 0.8 | at 9 0", "rect 1 1 ink | fade 0.004 | each 0,0 27,22"]
 
 [mud_footprints]
 prints = ["1 | sub 0 4 48 20 | drop brown+red+yellow | ramp mud", "rect 1 1 ink | fade 0.004 | each 0,0 47,17"]
