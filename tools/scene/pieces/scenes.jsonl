@@ -200,7 +200,7 @@
 {"record": "ii-1/torn_sack", "piece": "torn_sack", "day": "torn", "night": null, "fit": "best", "wants": null}
 {"record": "ii-1/road_marker", "day": "marker", "night": "marker", "fit": "best", "wants": null}
 {"record": "ii-1/walter_bundle", "foot": [408, 42], "day": "wrapped", "night": "wrapped", "fit": "best", "wants": null}
-{"record": "ii-1/sour_leaf", "day": "patch", "night": "patch", "fit": "best", "wants": null}
+{"record": "ii-1/sour_leaf", "foot": [250, 172], "day": "patch", "night": "patch", "fit": "best", "wants": null}
 {"record": "ii-1/folded_blanket", "day": "folded", "night": "folded", "fit": "near", "wants": "the blanket spread over a sleeper"}
 {"record": "ii-2/map_pebble", "foot": [190, 46], "day": "pebble", "night": "pebble", "fit": "best", "wants": null}
 {"record": "ii-2/flat_stone", "day": "bare", "night": "bare", "fit": "near", "wants": "the things laid on the stone"}
