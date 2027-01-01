@@ -1,6 +1,5 @@
 """Whether what a rule waits on, or what ends an entry of the queue, is something the game has."""
 from collections.abc import Set
-from math import inf
 
 from ...design.ids import StateId
 from ...engine.core.ids import StoreId
@@ -12,6 +11,8 @@ from ..stores import Town
 
 WHOLE = 10_000
 SEASON = StateId("season")
+MOST_COUNTED = 2**53
+"""Past it the page's numbers aren't exact (main's api/limits.py, MAX_GAME_SECOND)."""
 
 
 def has_room(town: Town, store: StoreId) -> bool:
@@ -59,15 +60,15 @@ def _marks_fit(over: bool, at: Mark, until: Mark) -> bool:
     return type(at) is not type(until) or (until_n <= at_n if over else until_n >= at_n)
 
 
-def _within(mark: Mark) -> tuple[int, float]:
-    return (mark.share_bp, WHOLE) if isinstance(mark, ShareMark) else (mark.units, inf)
+def _within(mark: Mark) -> tuple[int, int]:
+    return (mark.share_bp, WHOLE) if isinstance(mark, ShareMark) else (mark.units, MOST_COUNTED)
 
 
 def until_fits(town: Town, until: Until) -> bool:
     match until:
         case StoreAt(store, level):
-            return store in town.plan.catalogue.shown_stores and level >= 0
+            return store in town.plan.catalogue.shown_stores and 0 <= level <= MOST_COUNTED
         case StoreShare(store, share_bp):
             return has_room(town, store) and 0 < share_bp <= WHOLE
         case SkillAt(skill, level):
-            return level > 0 and any(lift_of(effect) == skill for effect in town.plan.lifts)
+            return 0 < level <= MOST_COUNTED and any(lift_of(effect) == skill for effect in town.plan.lifts)

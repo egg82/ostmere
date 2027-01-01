@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import colorsys
 import random
+import sys
+from array import array
 from collections.abc import Callable, Sequence
 
 from PIL import Image
@@ -18,15 +20,25 @@ Change = Callable[[int, int, Px], Px]
 
 def remap(img: Image.Image, change: Change) -> Image.Image:
     """Every pixel that is not clear, through `change(x, y, pixel)`."""
-    src, out = img.load(), Image.new("RGBA", img.size)
-    dst = out.load()
-    assert src is not None and dst is not None
-    for y in range(img.height):
-        for x in range(img.width):
-            p = kit.rgba(src, x, y)
-            if p[3]:
-                dst[x, y] = change(x, y, p)
-    return out
+    assert img.mode == "RGBA"
+    src, wide = img.tobytes(), img.width
+    out = bytearray(len(src))
+    for i, a in enumerate(src[3::4]):
+        if a:
+            at = 4 * i
+            out[at:at + 4] = bytes(change(i % wide, i // wide, (src[at], src[at + 1], src[at + 2], a)))
+    return Image.frombytes("RGBA", img.size, bytes(out))
+
+
+def remap_colours(img: Image.Image, change: Callable[[Px], Px]) -> Image.Image:
+    """As `remap`, for a change that goes by the colour alone: each colour is worked out once."""
+    assert img.mode == "RGBA"
+    src = array("I", img.tobytes())
+    new: dict[int, int] = {}
+    for c in set(src):
+        r, g, b, a = c.to_bytes(4, sys.byteorder)
+        new[c] = int.from_bytes(bytes(change((r, g, b, a))), sys.byteorder) if a else 0
+    return Image.frombytes("RGBA", img.size, array("I", map(new.__getitem__, src)).tobytes())
 
 
 def light(p: Px) -> float:
@@ -53,15 +65,15 @@ def shade_of(ramp: tuple[Rgb, ...], k: float) -> Rgb:
 
 def swap(img: Image.Image, kinds: str, ramp: str) -> Image.Image:
     """Recolour the pixels of these kinds to a ramp, their own darkest to its darkest."""
-    src = img.load()
-    assert src is not None
-    colours = {kit.rgba(src, x, y) for y in range(img.height) for x in range(img.width)}
+    assert img.mode == "RGBA"
+    src = img.tobytes()
+    colours = set(zip(src[::4], src[1::4], src[2::4], src[3::4], strict=True))
     change = {p: light(p) for p in colours if p[3] and of(kinds, p)}
     if not change:
         raise ValueError(f"no {kinds} pixels to recolour")
     lo, span = min(change.values()), max(max(change.values()) - min(change.values()), 0.08)
     new: dict[Px, Px] = {p: (*shade_of(RAMPS[ramp], (k - lo) / span), p[3]) for p, k in change.items()}
-    return remap(img, lambda x, y, p: new.get(p, p))
+    return remap_colours(img, lambda p: new.get(p, p))
 
 
 def recolour(img: Image.Image, ramp: str) -> Image.Image:
@@ -70,15 +82,15 @@ def recolour(img: Image.Image, ramp: str) -> Image.Image:
 
 
 def drop(img: Image.Image, kinds: str) -> Image.Image:
-    return remap(img, lambda x, y, p: CLEAR if of(kinds, p) else p)
+    return remap_colours(img, lambda p: CLEAR if of(kinds, p) else p)
 
 
 def mul(img: Image.Image, r: float, g: float, b: float) -> Image.Image:
-    return remap(img, lambda x, y, p: (min(int(p[0] * r), 255), min(int(p[1] * g), 255), min(int(p[2] * b), 255), p[3]))
+    return remap_colours(img, lambda p: (min(int(p[0] * r), 255), min(int(p[1] * g), 255), min(int(p[2] * b), 255), p[3]))
 
 
 def fade(img: Image.Image, k: float) -> Image.Image:
-    return remap(img, lambda x, y, p: (p[0], p[1], p[2], int(p[3] * k)))
+    return remap_colours(img, lambda p: (p[0], p[1], p[2], int(p[3] * k)))
 
 
 def sub(img: Image.Image, x: int, y: int, w: int, h: int) -> Image.Image:

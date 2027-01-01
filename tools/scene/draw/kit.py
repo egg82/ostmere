@@ -7,6 +7,7 @@ from __future__ import annotations
 import os
 import random
 from collections.abc import Callable
+from functools import lru_cache
 from pathlib import Path
 from typing import Protocol, TypedDict
 
@@ -22,8 +23,14 @@ ASH_B = "tf_ashlands/2x_RMVX/tf_B_ashlands_2.png"
 FORT = "tf_farmandfort/rpgmaker_VXa/tileB_fortA.png"
 
 
+@lru_cache(maxsize=32)
+def sheet(path: Path) -> Image.Image:
+    """A bought sheet, read once and shared: cut from it or copy it, never draw on it."""
+    return Image.open(path).convert("RGBA")
+
+
 def load(rel: str) -> Image.Image:
-    return Image.open(TF / rel).convert("RGBA")
+    return sheet(TF / rel).copy()
 
 
 def made(name: str) -> Image.Image:

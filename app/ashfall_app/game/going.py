@@ -70,8 +70,8 @@ def _unnoticed(was: Save, step: Step, now: Save) -> Over | None:
 
 
 def _counted(story: Story, step: Step) -> Story:
-    """With the last of the finishes that the economy went on from, where it stopped for something else."""
-    return _with_last(story, step.earlier[-1]) if step.earlier and not step.finished else story
+    """With the last of the finishes that the economy went on from, before whatever it stopped for."""
+    return _with_last(story, step.earlier[-1]) if step.earlier else story
 
 
 def _with_last(story: Story, done: Finished) -> Story:

@@ -2,17 +2,13 @@
 import { el } from "../../ui/dom";
 import { fill } from "../places/townsrow";
 import type { ScreenContext, View } from "../shell/screen";
+import { jobsIn, partsOf } from "./inside";
 import { WHOLE, type Part } from "./shares";
 
 type Person = View["people"][number];
 
-/** The jobs of a mix, those of a mix inside it among them. */
-function jobsOf(view: View, parts: readonly Part[]): string[] {
-  return parts.flatMap((p) => (p.kind === "card" ? [p.card] : jobsOf(view, view.mixes.find((m) => m.mix === p.mix)?.parts ?? [])));
-}
-
 /** The parts of this mix as it is saved: none where there is no such mix. */
-export const savedParts = (view: View, mix: string | null | undefined): readonly Part[] => view.mixes.find((m) => m.mix === mix)?.parts ?? [];
+export const savedParts = (view: View, mix: string | null | undefined): readonly Part[] => partsOf(view.mixes, mix);
 
 const MOST = 4;
 
@@ -22,7 +18,7 @@ const named = (jobs: readonly string[]): string => [...jobs.slice(0, MOST), ...(
 /** A line for each way that jobs differ, of those that `parts` work on `owner`'s day: can't, slower, faster. What isn't set of a day works
  * that place's own. */
 export function bentSaid(ctx: ScreenContext, view: View, person: Person, owner: string, parts: readonly Part[]): string[] {
-  const set = jobsOf(view, parts), rest = parts.reduce((n, p) => n + p.share, 0) < WHOLE;
+  const set = jobsIn(view.mixes, parts).map((p) => p.card), rest = parts.reduce((n, p) => n + p.share, 0) < WHOLE;
   /** In the mix's order, and after it what its unset part works. */
   const at = (card: string): number => (set.includes(card) ? set.indexOf(card) : set.length);
   const ways = new Map<number | null, string[]>();

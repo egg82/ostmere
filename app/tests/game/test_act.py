@@ -9,7 +9,7 @@ from ashfall_app.design.effects import On, PersonTarget
 from ashfall_app.design.ids import PLAYER, BeatId, ConsumerId, EffectId, PersonId, StateId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.state import AmountMark, CardShare, MixRule, MixShare, OnStore, Otherwise, ShareMark
+from ashfall_app.economy.state import AmountMark, CardShare, Mix, MixRule, MixShare, OnStore, Otherwise, ShareMark
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, StoreId
 from ashfall_app.engine.core.units import units
@@ -176,6 +176,14 @@ def test_a_rule_on_a_store_with_no_limit_comes_on_and_lets_go_at_its_amounts(ove
 def test_a_circle_of_mixes_is_refused() -> None:
     save = done(opened(), SaveMix(A, (), "a"), SaveMix(B, (MixShare(A, 10),), "b"))
     assert why(save, SaveMix(A, (MixShare(B, 10),))) is Why.BAD_SHAPE
+
+
+def test_a_save_past_the_bounds_of_mixes_and_names_can_still_be_changed() -> None:
+    """No new one comes past them, and none that is there is stuck."""
+    save, long = opened(), "n" * 65
+    full = replace(save, economy=replace(save.economy, mixes=(Mix(A, long, ()), *(Mix(MixId(f"m{n}"), "", ()) for n in range(256)))))
+    assert why(full, SaveMix(B, (), "b")) is why(full, SaveMix(MixId("m1"), (), long)) is Why.BAD_SHAPE
+    assert done(full, SaveMix(A, (MixShare(MixId("m1"), 10),), long)).economy.mixes[0] == Mix(A, long, (MixShare(MixId("m1"), 10),))
 
 
 def test_a_setting_is_changed_and_one_that_isnt_offered_isnt() -> None:

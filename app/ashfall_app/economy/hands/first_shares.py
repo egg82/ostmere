@@ -1,6 +1,6 @@
 """What a rate on a card's first share of the player's day does to the saved mixes (rulings 394 and 395; format.md, "Rates")."""
 import math
-from collections.abc import Container, Iterator, Mapping
+from collections.abc import Container
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from itertools import count
@@ -11,7 +11,7 @@ from ...engine.core.ids import CardId, MixId
 from ..shares import NONE, WHOLE
 from ..state import CardShare, Day, Economy, Mix, MixShare, Part, TapRule
 from ..stores import Town
-from .days import parts_in
+from ..mixes.inside import inside, parts_in
 from .mixes import retired
 
 ALL = 10_000
@@ -89,16 +89,16 @@ class _Own:
             return tuple(p for p in parts if not (isinstance(p, CardShare) and p.card == self.card))
         return self._raised(parts) if mix in self.runs else parts
 
-    def _on_it(self, part: Part) -> Fraction:
+    def _on_it(self, mixes: tuple[Mix, ...], part: Part) -> Fraction:
         """How much of a part is the card's already."""
         if isinstance(part, CardShare):
             return WHOLE if part.card == self.card else NONE
-        inner = parts_in({m.id: m.parts for m in self.mixes.values()}, part.mix, WHOLE, ())
-        return sum((n for card, n in inner if card == self.card), NONE)
+        return parts_in(mixes, part.mix).get(self.card, NONE)
 
     def _raised(self, parts: tuple[Part, ...]) -> tuple[Part, ...]:
         """Idle time goes first, and then the last of the mix."""
-        out, on_it = list(parts), [self._on_it(p) for p in parts]
+        mixes = tuple(self.mixes.values())
+        out, on_it = list(parts), [self._on_it(mixes, p) for p in parts]
         wants = self.least - sum((p.share_bp * n for p, n in zip(parts, on_it, strict=True)), NONE)
         if wants <= 0:
             return parts
@@ -118,16 +118,7 @@ class _Own:
 
 def others_mixes(economy: Economy) -> frozenset[MixId]:
     """The mixes that somebody besides the player runs, by choice or by a rule, and those inside them."""
-    mixes = {m.id: m for m in economy.mixes}
-    return frozenset(inner for who, day in economy.days.items() if who != PLAYER for mix in _named(day) for inner in _inside(mixes, mix, ()))
-
-
-def _inside(mixes: Mapping[MixId, Mix], mix: MixId, outer: tuple[MixId, ...]) -> Iterator[MixId]:
-    if mix in mixes and mix not in outer:
-        yield mix
-        for part in mixes[mix].parts:
-            if isinstance(part, MixShare):
-                yield from _inside(mixes, part.mix, (*outer, mix))
+    return frozenset(inside({m.id: m.parts for m in economy.mixes}, (mix for who, day in economy.days.items() if who != PLAYER for mix in _named(day))))
 
 
 def fresh(mixes: Container[str], name: str) -> MixId:

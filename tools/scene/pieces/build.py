@@ -97,7 +97,7 @@ def parts(row: Row) -> list[Row]:
 
 
 def cut(part: Row, packs: Path) -> Image.Image:
-    img = Image.open(packs / part["pack"] / part["file"]).convert("RGBA")
+    img = kit.sheet(packs / part["pack"] / part["file"])
     x, y, w, h = part.get("box") or (0, 0, *img.size)
     if x < 0 or y < 0 or x + w > img.width or y + h > img.height:
         raise ValueError(f"{part['file']}: box {part['box']} is outside {img.size}")
