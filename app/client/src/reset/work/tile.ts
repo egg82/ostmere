@@ -4,7 +4,7 @@ import { el, setText } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
 import { shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
-import { given, taken } from "../head/moves";
+import { given, taken, allLaid } from "../head/moves";
 import { lasts } from "../head/rates";
 import { itemsRate, underWritten } from "../shell/amounts";
 import { counted, tileTime } from "../shell/clock";
@@ -64,7 +64,7 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
   const hour = card.hour?.price.filter((p) => !underWritten(p.need_units)).map((p) => hourTaken(ctx, p, done)) ?? [];
   if (handsOn(view, card) || lies(card)) return [...rows, ...hour];
   // what the job's pile holds all of is said by the opened card alone
-  const price = card.price.filter((p) => !(p.need_units > 0 && p.laid_units >= p.need_units)).map((p) => priceOf(ctx, view, p));
+  const price = card.price.filter((p) => !allLaid(p)).map((p) => priceOf(ctx, view, p));
   const next = card.stages.find((s) => s.stage === card.stage && !s.done);
   const waits = new Set(card.needs_home && card.most === 0 ? [] : [...(card.unfilled ? [ctx.word(card.unfilled)] : []), ...(card.blocked?.unfelt ? [ctx.word("rule_not", { what: card.blocked.unfelt })] : []), ...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...reasons(ctx, { blocked: null, cannot_go: keptNow(ctx, view, card, true) }), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
   const asked = [...hour, ...price, ...Array.from(waits, (w) => stepOf(ctx, card, w))];
