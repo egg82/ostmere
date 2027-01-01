@@ -29,7 +29,8 @@ steep = { today = "pieces.forms.roofs.wood_roof" }
 [ridge_watch]
 ring = { today = "pieces.forms.camp.watch_fire ring" }
 laid = { today = "pieces.forms.camp.watch_fire laid" }
-lit = { today = "pieces.forms.camp.watch_fire lit" }
+lit = { today = "pieces.forms.camp.watch_fire lit", flames = "flames" }
+flames = { today = "pieces.forms.camp.watch_fire flames" }
 
 [pole_bay]
 open = { today = "pieces.forms.shelters.bay front low" }
@@ -41,7 +42,7 @@ steep_back = { today = "pieces.forms.shelters.bay back steep" }
 white = { today = "pieces.forms.frost.over_town" }
 
 [crack_glow]
-red = { today = "day_three.daythree_world.warm_glow 146" }
+red = { today = "day_three.daythree_world.warm_glow 146", lit = "red" }
 
 [track_kill]
 kill = { today = "pieces.forms.tracks.kill walls" }
@@ -56,7 +57,7 @@ stage_2 = { today = "pieces.beds.turned 3" }
 _clods = { today = "day_four.dayfour_made.turned 1" }
 
 [ridge_light]
-lit = { today = "draw.night.ridge" }
+lit = { today = "draw.night.ridge", lit = "light" }
 
 [ridge_shapes]
 row = { today = "day_four.dayfour_world.ridge_shapes walls" }

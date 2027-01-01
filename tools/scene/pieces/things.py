@@ -47,7 +47,9 @@ def table() -> dict[str, Row]:
 def burns(name: str) -> bool:
     """Whether what is held has anything in it that burns."""
     art = table()[name].get("art", "")
-    return any(burns_in(text, lambda _: None) for text in ([art] if isinstance(art, str) else art if not isinstance(art, Mapping) else ()))
+    if isinstance(art, Mapping):
+        return "lit" in art
+    return any(burns_in(text, lambda _: None) for text in ([art] if isinstance(art, str) else art))
 
 
 @cache

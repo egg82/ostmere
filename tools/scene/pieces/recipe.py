@@ -42,6 +42,7 @@ MARK = "_burns_"
 """Before a state's name: the step that is its picture with what burns in BURNS and all else black."""
 BURNS: Px = (255, 0, 255, 255)
 BLACK: Px = (0, 0, 0, 255)
+SOLID = 192
 IN_PLACE = frozenset({"swap", "ramp", "drop", "mul", "fade", "speck", "dust", "rim", "dots", "dress", "cloth", "ink", "soften", "weathered"})
 """The operations that move no pixel, so a mark takes only the shape they leave."""
 
@@ -89,13 +90,13 @@ def words_for(op: Callable[..., Image.Image], words: Sequence[str]) -> list[int 
 
 
 def lit(img: Image.Image, mark: Image.Image | None, kinds: str = "any", *box: str) -> Image.Image:
-    """`mark` with the pixels of these kinds in it too. None: nothing was marked yet."""
+    """`mark` with the pixels of these kinds in it too. None: nothing was marked yet. A haze round a light isn't what burns."""
     x0, y0, w, h = map(int, box or (0, 0, *img.size))
     before, hits = mark.load() if mark else None, 0
 
     def change(x: int, y: int, p: Px) -> Px:
         nonlocal hits
-        hit = x0 <= x < x0 + w and y0 <= y < y0 + h and of(kinds, p)
+        hit = x0 <= x < x0 + w and y0 <= y < y0 + h and p[3] >= SOLID and of(kinds, p)
         hits += hit
         return (*(BURNS if hit else kit.rgba(before, x, y) if before else BLACK)[:3], p[3])
     out = remap(img, change)
