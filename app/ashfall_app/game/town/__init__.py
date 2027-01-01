@@ -70,6 +70,13 @@ def _of(catalogue: Catalogue, kind: str) -> Sequence[Screen]:
     return _KINDS.of(catalogue, lambda: {k: [s for s in catalogue.screens if s.kind == k] for k in {s.kind for s in catalogue.screens}}).get(kind, ())
 
 
+def _lit(catalogue: Catalogue, light: Light) -> list[Screen]:
+    known = _LIT.of(catalogue, dict[Light, list[Screen]])
+    if light not in known:
+        known[light] = lit_as(_of(catalogue, "scenes"), light)
+    return known[light]
+
+
 def town_name(catalogue: Catalogue, facts: Facts) -> str:
     """What the story calls the town by now (SC71): the `name` of the town's page."""
     name = next((_said(p.fields["name"], facts) for p in _of(catalogue, "pages") if p.id == "town"), None)
@@ -152,10 +159,7 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     if PLAYER in asleep and (idle := awake((by_day.get(PLAYER),), at, inside)) is not None:
         everyone[PLAYER] = idle
     instead = {spot.id: spot.instead for spot in spots}
-    lit = _LIT.of(catalogue, dict[Light, list[Screen]])
-    if light not in lit:
-        lit[light] = lit_as(_of(catalogue, "scenes"), light)
-    rows = lit[light]
+    rows = _lit(catalogue, light)
     rows, things = set_out(catalogue, facts, staged, hurt, everyone, side, rows)
     cold = {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, catalogue.effects, now.out)}
     files = _FILES.of(catalogue, lambda: files_of(_of(catalogue, "files")))

@@ -8,21 +8,22 @@ from ...design.until_change.same import Same
 from ..state import Economy
 
 if TYPE_CHECKING:
+    from ..plan import Plan
     from ..stores import Town
 
 
 KEPT = 6
 """Economies by the same facts."""
-_ANSWERS = Same[list[tuple[Economy, dict[object, Any]]]]()
+_ANSWERS = Same[list[tuple["Plan", Economy, dict[object, Any]]]]()
 
 
 def _of(town: "Town") -> dict[object, Any]:
-    known = _ANSWERS.of(town.made_at, list[tuple[Economy, dict[object, Any]]])
-    for economy, found in tuple(known):
-        if economy is town.economy or economy == town.economy:
+    known = _ANSWERS.of(town.made_at, list[tuple["Plan", Economy, dict[object, Any]]])
+    for plan, economy, found in tuple(known):
+        if plan is town.plan and (economy is town.economy or economy == town.economy):
             return found
     found = dict[object, Any]()
-    known.insert(0, (town.economy, found))
+    known.insert(0, (town.plan, town.economy, found))
     del known[KEPT:]
     return found
 
