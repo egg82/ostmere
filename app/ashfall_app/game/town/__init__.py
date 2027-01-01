@@ -21,7 +21,7 @@ from .company import Placed, step_of
 from .figures import (Seated, Stand, abed_of, beds_of, face_of, feet_of, grounds_of, layers_of, looks_of, over_of, seated, standing, states_of, unlit_of, up_at_work,
                       whereabouts)
 from .files import Files, files_of
-from .guests import Staged, anchor, at_table, awake, guests, sleeps
+from .guests import Staged, anchor, at_table, awake, guests, sleeps, set_by_beat
 from .lying import Box, grounds, laid, solid
 from .not_counted import from_post, in_for_now, not_counted
 from .now import Now, focus
@@ -154,6 +154,7 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
     instead = {spot.id: spot.instead for spot in spots}
     rows = lit_as(_of(catalogue, "scenes"), light)
     things = shown(facts, side, drawn_as(_of(catalogue, "scene"), rows))
+    rows = set_by_beat(catalogue, facts, staged, hurt, everyone, things, rows)
     cold = {ident for ident, thing in things.items() if (fire := fire_of(thing)) and fire.is_out(facts, catalogue.effects, now.out)}
     files = _FILES.of(catalogue, lambda: files_of(_of(catalogue, "files")))
 

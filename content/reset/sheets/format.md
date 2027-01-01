@@ -127,6 +127,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it. While a scene plays, the people in it are where its `picture` puts them, and
   everybody else is at their own spot in `people.jsonl`.
+- `stands` puts somebody, or a scene record, at a spot of the backdrop for that scene's picture only, whatever their own record
+  says: by a person of its `who` or a scene record's id (`the_dog`), `{"spot", "pose"}`. Without `pose` they keep theirs.
 - `heard` is a list of people in the beat's `who` whom the scene only hears, from somewhere else. They may speak in it and aren't drawn for it, and it counts as meeting only those who do speak.
 - Somebody who never gives a name has a `name` in `people.jsonl`, which is what the screen calls them.
 - `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
