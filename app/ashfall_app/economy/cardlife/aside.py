@@ -11,7 +11,7 @@ from ..hands.mixes import shares_now
 from ..limits.floors import spare
 from ..settling.once import once
 from ..stages import goes_on
-from ..state import CardState, Day, Economy, QueuedRun, QueuedTap, TapRule
+from ..state import UNTOUCHED, Day, Economy, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, put
 from .piles import wanting
 
@@ -31,7 +31,7 @@ def _alone(town: Town) -> Mapping[StoreId, tuple[CardId, ...]]:
 
 def on_the_way(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
     """Those tapped, or `_shared`."""
-    tapped = frozenset(card for card in cards if town.economy.cards.get(card, CardState()).tapped)
+    tapped = frozenset(card for card in cards if town.economy.cards.get(card, UNTOUCHED).tapped)
     return tapped if len(tapped) == len(set(cards)) else tapped | _shared(town).intersection(cards)
 
 
@@ -140,7 +140,7 @@ def set_aside(town: Town) -> Economy:
     for card, store in found:
         now = replace(town, economy=economy)
         if (some := min(wants[card, store], spare(now, store))) > 0:
-            state = economy.cards.get(card, CardState())
+            state = economy.cards.get(card, UNTOUCHED)
             economy = replace(economy, stores={**economy.stores, store: put(amount_in(economy, store) - some, economy.time)},
                               cards={**economy.cards, card: replace(state, pile={**state.pile, store: state.pile.get(store, 0) + some})})
     return economy

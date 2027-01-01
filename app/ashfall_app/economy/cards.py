@@ -28,7 +28,7 @@ from .placing import turns
 from .limits.runs import spent_on
 from .settling.once import once
 from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, own_days, passes_in, players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, taps
-from .state import CardState, Day, Economy, Finished, Trip
+from .state import UNTOUCHED, CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .needs.cures import idle_need
 from .skills.learning import came_back, drilled
@@ -64,7 +64,7 @@ class Wait(Enum):
 
 
 def state_of(economy: Economy, card: CardId) -> CardState:
-    return economy.cards.get(card, CardState())
+    return economy.cards.get(card, UNTOUCHED)
 
 
 def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:

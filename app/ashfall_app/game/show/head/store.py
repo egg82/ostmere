@@ -24,7 +24,7 @@ from ....economy.settling.free import held
 from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import moved, reaches
 from ....economy.shares import NONE, Line
-from ....economy.state import Day, TapRule
+from ....economy.state import UNSET, TapRule
 from ....economy.stores import MEAT, NO_CAP, STRIPS, amount_in, cap
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.segments import Segment
@@ -80,7 +80,7 @@ def _wants(d: Desk, store: StoreId, shown: set[CardId]) -> tuple[tuple[str | Non
 
 def _ruled(d: Desk) -> set[CardId]:
     """The cards that a rule of the player's lays."""
-    return {rule.card for rule in d.save.economy.days.get(PLAYER, Day(None)).rules if isinstance(rule, TapRule)}
+    return {rule.card for rule in d.save.economy.days.get(PLAYER, UNSET).rules if isinstance(rule, TapRule)}
 
 
 def next_loads(d: Desk, at: Instant, store: StoreId) -> list[tuple[str, Fraction]]:

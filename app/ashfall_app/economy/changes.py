@@ -24,7 +24,7 @@ from .hands.hours import cost_in_hours
 from .owners import kind
 from .plan import AMOUNTS, POST_MEALS, town_stores
 from .shares import Source, drawn_on, parted
-from .state import CardState, Economy
+from .state import UNTOUCHED, Economy
 from .limits.asked import SEASON
 from .limits.floors import floor, spare
 from .limits.kinds import off_loads
@@ -83,7 +83,7 @@ def shift(town: Town, store: StoreId, by: int) -> Economy:
     wants: dict[Source, Fraction] = {card: Fraction(n) for (card, s), n in wanting(town).items() if s == store}
     for source, share in parted(Fraction(over), wants, {}).items():
         card, more = CardId(source), min(over, -(-share.numerator // share.denominator))
-        state = cards.get(card, CardState())
+        state = cards.get(card, UNTOUCHED)
         cards[card] = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + more})
         over -= more
     stores = {**economy.stores, store: put(kept + max(0, over), economy.time)}
@@ -99,7 +99,7 @@ def _laid_by(town: Town, store: StoreId, by: int) -> tuple[Town, int]:
     workers = town.workers(town)
     over = max(0, by - max(0, floor(town, store) - amount_in(town.economy, store)))
     some = min(wants[card, store], over // 2 if store in drawn_on(uses(town, workers), workers) else over)
-    state = town.economy.cards.get(card, CardState())
+    state = town.economy.cards.get(card, UNTOUCHED)
     laid = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + some})
     return replace(town, economy=replace(town.economy, cards={**town.economy.cards, card: laid})), by - some
 
@@ -222,13 +222,13 @@ def ends(town: Town, card: Card, stage: int) -> tuple[bool, int]:
 
 def stops_short(town: Town, card: Card) -> bool:
     """Its last stage is done, somebody could be hurt by what comes, and no visit has let it go on (EN51)."""
-    state = town.economy.cards.get(card.id, CardState())
+    state = town.economy.cards.get(card.id, UNTOUCHED)
     last = card.stages is None or state.stage + 1 >= card.stages
     return last and not state.held and can_hurt(card, state.chances)
 
 
 def held_up(economy: Economy, card: CardId) -> Economy:
-    return replace(economy, cards={**economy.cards, card: replace(economy.cards.get(card, CardState()), held=True, lit=False)})
+    return replace(economy, cards={**economy.cards, card: replace(economy.cards.get(card, UNTOUCHED), held=True, lit=False)})
 
 
 def let_on(economy: Economy) -> Economy:
@@ -275,7 +275,7 @@ def claimed(town: Town, effect: Effect) -> Economy:
 
 def show(economy: Economy, cards: tuple[CardId, ...]) -> Economy:
     """The first visit to show a card is the one that counts."""
-    states = {card: economy.cards.get(card, CardState()) for card in cards}
+    states = {card: economy.cards.get(card, UNTOUCHED) for card in cards}
     new = {card: replace(state, first_shown=economy.time) for card, state in states.items() if state.first_shown is None}
     return replace(economy, cards={**economy.cards, **new})
 

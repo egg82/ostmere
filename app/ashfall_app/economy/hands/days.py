@@ -271,6 +271,9 @@ class Day:
     """The mix of their own that they left for a town mix or a crew, so that one press puts them back on it. The economy never reads it."""
 
 
+UNSET = Day(None)
+
+
 def stores_on(day: Day, n: int) -> bool:
     """Every store that the rule waits on has set it off. A need or a season among them isn't asked."""
     rule = day.rules[n]

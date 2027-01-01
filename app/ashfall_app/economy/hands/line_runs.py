@@ -19,7 +19,7 @@ from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
 from ..stages import runs_by_tap, held_word
-from ..state import Day, Economy, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, TapRule
+from ..state import UNSET, Economy, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, line_use
 from .days import credited, one_off, placed, same_job, stores_on
 
@@ -79,7 +79,7 @@ def bar_now(economy: Economy) -> QueuedRun | None:
 
 
 def has_hands(economy: Economy, card: CardId) -> bool:
-    return economy.days.get(PLAYER, Day(None)).tap == card
+    return economy.days.get(PLAYER, UNSET).tap == card
 
 
 def run_now(economy: Economy) -> QueuedRun | None:
@@ -98,7 +98,7 @@ def tapped(town: Town, card: CardId, ruled: bool = False) -> Economy:
     """The line has the hands, and goes on from what is done of its bar. The first entry of the queue that runs it counts that, or `Day.bars` if
     a rule asks: its round is none of the entry's times."""
     economy = town.economy
-    day = economy.days.get(PLAYER, Day(None))
+    day = economy.days.get(PLAYER, UNSET)
     n = next((n for n, entry in enumerate(economy.orders.queue) if isinstance(entry, QueuedRun) and entry.card == card), None)
     if n is None or ruled:
         bars = {**day.bars, card: rest_of(economy, card).done}
@@ -111,7 +111,7 @@ def tapped(town: Town, card: CardId, ruled: bool = False) -> Economy:
 
 def barless(economy: Economy, card: CardId, tap: CardId | None = None) -> Economy:
     """Nothing is kept of the line's bar, and `tap` has the hands."""
-    day = economy.days.get(PLAYER, Day(None))
+    day = economy.days.get(PLAYER, UNSET)
     return replace(economy, days={**economy.days, PLAYER: replace(day, tap=tap, bars={c: n for c, n in day.bars.items() if c != card})})
 
 
@@ -178,7 +178,7 @@ def _open(town: Town, entry: QueuedRun) -> bool:
 
 def rest_of(economy: Economy, card: CardId) -> QueuedRun:
     """The line's bar as `tapped` would take it up."""
-    bars = economy.days.get(PLAYER, Day(None)).bars
+    bars = economy.days.get(PLAYER, UNSET).bars
     entry = next((entry for entry in economy.orders.queue if isinstance(entry, QueuedRun) and entry.card == card), QueuedRun(card))
     return replace(entry, done=entry.done + bars.get(card, 0))
 
@@ -194,7 +194,7 @@ def held_line(town: Town, card: CardId) -> bool:
     job = town.plan.catalogue.cards[card]
     if job.standing and idle_need(town, job):
         return True
-    day = town.economy.days.get(PLAYER, Day(None))
+    day = town.economy.days.get(PLAYER, UNSET)
     on_it = has_hands(town.economy, card) or has_begun(town, card) and day.bars.get(card, 0) > 0
     return not on_it and held_word(town.plan.catalogue, town.facts, card) is not None
 
@@ -212,7 +212,7 @@ def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What each store crosses as an entry can begin, or the line of a rule that is on or goes by no store, as measures.Turn. The line that
     has the hands has begun: what its rest takes falls with the store, so its mark would be crossed each second.
     And what a job that somebody else's rule passed over crosses as there is room again."""
-    day = town.economy.days.get(PLAYER, Day(None))
+    day = town.economy.days.get(PLAYER, UNSET)
     ruled = [rule.card for n, rule in enumerate(day.rules) if isinstance(rule, TapRule) and stores_on(day, n)]
     lines = [card for card in ruled if town.plan.catalogue.cards[card].standing]
     lines += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)]
@@ -234,7 +234,7 @@ def let_go(town: Town) -> Economy:
 
 def _rested(town: Town) -> Economy:
     """A round under way of a job whose need is over is done (941): an entry counts it off, and a rule's bar is gone."""
-    economy, now, day = town.economy, running(town.economy), town.economy.days.get(PLAYER, Day(None))
+    economy, now, day = town.economy, running(town.economy), town.economy.days.get(PLAYER, UNSET)
     under_way = [(n, e) for n, e in enumerate(economy.orders.queue) if isinstance(e, QueuedRun) and (e.done or now == (n, e))]
     for card in dict.fromkeys((*(e.card for _, e in under_way), *day.bars)):
         work = town.plan.catalogue.cards[card].standing

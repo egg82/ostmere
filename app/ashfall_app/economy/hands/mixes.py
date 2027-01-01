@@ -16,8 +16,8 @@ from ..loads.lying import by_load
 from ..settling.free import free
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import (CardShare, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule,
-                     RuleKind, SeasonIs, TapRule)
+from ..state import (UNSET, CardShare, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun,
+                     Rule, RuleKind, SeasonIs, TapRule)
 from ..stores import Town
 from .days import only, waits_of
 from .line_runs import can_begin, waits_to_fill
@@ -43,7 +43,7 @@ class Runs:
 def runs(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = None) -> Runs:
     """`able`: what somebody whose day it is can do, whom a rule on any other job passes by. None: whoever it is. The player's go by `can_begin`, and
     anybody else's passes on while a store that its job takes waits to fill, or the job has no room. For a rule on a mix see `_can_run`."""
-    day = town.economy.days.get(who, Day(None))
+    day = town.economy.days.get(who, UNSET)
     passed = list[int]()
     if (tap := in_hand(town, day)) is not None:
         return Runs(None, (), tap)
@@ -233,7 +233,7 @@ def idle_by_choice(town: Town, who: PersonId, crew: CrewId | None, able: Set[Car
 def set_by_player(town: Town, whose: PersonId | CrewId, able: Set[CardId] | None = None) -> bool:
     """The mix that is on for them is one that the player set (EN81): their rule's, or the day's own unless the story gave it. It does only
     what is in it. So does a rule's job on anybody's day but the player's."""
-    now, day = runs(town, whose, able), town.economy.days.get(whose, Day(None))
+    now, day = runs(town, whose, able), town.economy.days.get(whose, UNSET)
     return now.mix is not None and not (day.given and now.by is None) or now.card is not None and whose != PLAYER
 
 
@@ -264,7 +264,7 @@ def latched(town: Town) -> Mapping[PersonId | CrewId, Day]:
 def ruled(town: Town) -> dict[str, int]:
     """The tally of the line that a rule has the player's hands on, if one does: 1 once they have put something in, and 0 until then. The
     opening's are tapped, and `Day.tap` has them."""
-    if not any(isinstance(rule, TapRule) for rule in town.economy.days.get(PLAYER, Day(None)).rules):
+    if not any(isinstance(rule, TapRule) for rule in town.economy.days.get(PLAYER, UNSET).rules):
         return {}
     now = runs(town, PLAYER)
     late = now.by is not None and now.card is not None and town.plan.catalogue.cards[now.card].stretch != OPENING
