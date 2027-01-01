@@ -458,7 +458,7 @@
 {"record": "iii-4/bowls_down", "piece": "wooden_bowls", "day": "down", "night": "down", "fit": "best", "wants": null}
 {"record": "iii-4/paper_heap", "day": "heap", "night": "heap", "fit": "best", "wants": null}
 {"record": "iii-5/spare_forge", "piece": "steam", "day": "over_wet", "night": "over_wet", "fit": "near", "wants": "the steam moving"}
-{"record": "iii-5/spare_gallery", "piece": "stone_rooms", "day": "lit", "night": "lit", "fit": "near", "wants": "the gallery's own rock face, and what lights it"}
+{"record": "iii-5/spare_gallery", "piece": "stone_rooms", "day": "lit", "night": "lit", "fit": "near", "wants": "the gallery's own rock face, and what lights it", "layer": "ground_light"}
 {"record": "iii-5/spare_beds", "piece": "ashed_causeway", "layer": "ground", "day": "way_round", "night": "way_round", "fit": "near", "wants": "a straight swept path, its edges clean"}
 {"record": "iii-5/wall_steam", "day": "logs", "night": "logs", "fit": "best", "wants": null}
 {"record": "iii-5/wall_socks", "day": "line", "night": "line", "fit": "best", "wants": null}
