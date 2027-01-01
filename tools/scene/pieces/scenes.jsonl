@@ -298,7 +298,7 @@
 {"record": "ii-6/dug_hole", "day": [{"when": "stage:dig_store>=2", "state": "dig_walled"}, {"when": "always", "state": "dig_hole"}], "night": [{"when": "stage:dig_store>=2", "state": "dig_walled"}, {"when": "always", "state": "dig_hole"}], "fit": "best", "wants": null}
 {"record": "ii-6/dug_store", "day": "slab", "night": "slab", "fit": "near", "wants": "the pole beside the slab"}
 {"record": "ii-6/ridge_cat", "day": "big", "night": null, "fit": "best", "wants": null}
-{"record": "ii-6/cat_pelt", "day": "pelt", "night": "pelt", "fit": "best", "wants": null}
+{"record": "ii-6/cat_pelt", "foot": [168, 262], "day": "pelt", "night": "pelt", "fit": "best", "wants": null}
 {"record": "ii-6/pelts_grey", "piece": "pegged_pelts", "day": "row", "night": "row", "fit": "near", "wants": "grey pelts, and six when hair_two"}
 {"record": "ii-6/ward_line_gate", "day": "line", "night": "line", "fit": "near", "wants": "pale ash with grey hairs lying along it"}
 {"record": "ii-6/ward_cord", "day": "cord", "night": "cord", "fit": "near", "wants": "the long cord lying in a loop"}

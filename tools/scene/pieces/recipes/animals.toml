@@ -75,9 +75,35 @@ bulls_pressed = ["_bed | at 40 0", "_bed | at 4 10", "_bed | at 62 14"]
 [grey_cats]
 _cat = "1 | sub 8 17 12 18"
 cat = "_cat"
-big = "_cat | size 18 27"
+_body = "2 | ramp wolf"
+_tail = { rows = "..oooooooo.... .oammmmmmaoo.. oammmaaaammmoo oaaaooooaaaaao .ooo....ooooo.", o = "wolf0", a = "wolf1", m = "wolf2" }
+_big = ["oval 22 4 ink | fade 0.5 | at -2 24", "oval 18 11 wolf0 | at 0 15", "oval 16 9 wolf1 | at 1 16", "_body | sub 11 9 17 16 | at 1 0", "_body | sub 14 24 11 9 | at 4 15", "rect 6 7 wolf1 | at 6 14", "rect 4 6 wolf2 | at 7 14", "_tail | at 3 22"]
+big = ["_big | size 17 21 | mul 0.72 0.75 0.86", "rect 1 1 brass4 | each 6,6 10,6"]
 thin = "_cat | size 9 18"
-pelt = ["pegged_pelts._hide | size 11 16 | ramp wolf", "line 5 16 7 22 stonedark", "line 6 16 8 22 print"]
+_skin = { o = "wolf0", a = "wolf1", m = "wolf2", w = "wolf3", rows = """
+...ooooooooo...
+..ommwwwwwmmo..
+..omwwwwwwwmo..
+ooommwawawmmooo
+omwwmwwwwwmwwmo
+ommwwmwawmwwmmo
+.oooamwwwmaooo.
+...oamwawmao...
+...oamwwwmao...
+...oammwmmao...
+...oamwawmao...
+...oamwwwmao...
+..ooammwmmaoo..
+.oamwwawawwmao.
+ommwwmmwmmwwmmo
+omwmooammaoomwo
+.ooo..oamo..oo.
+......oamo.....
+......oamo.....
+......oamo.....
+......oaao.....
+.......ooo.....""" }
+pelt = ["rect 3 27 wooddark | each 0,0 27,0", "rect 1 27 wood | each 1,0 28,0", "rect 32 3 wooddark | at -1 1", "rect 32 1 woodlight | at -1 1", "_skin | at 8 0"]
 
 [stone_keepers]
 _grey = "1 | ramp stone"
