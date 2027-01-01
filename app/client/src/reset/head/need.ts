@@ -1,14 +1,18 @@
-// An opened need (SC83): why and when it will be over, the tiles of the jobs that end it, as on Tasks, and the player's rules that wait on it, as the Rules page has
+// An opened need (SC83): why, the amount of a store it ends at and when it will be over, the tiles of the jobs that end it, as on Tasks, and the player's rules that wait on it, as the Rules page has
 // them at rest. A part with nothing in it has no heading.
 import { el, keyed, only, setText, tapFeedback } from "../../ui/dom";
 import { restLine, type Rest } from "../mixes/rules/rest";
 import { shownOf } from "../mixes/rules/shown";
+import { heldAt } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { leads } from "../talk/leads";
 import { CardRow } from "../work/card";
+import { shortBy } from "../work/facts";
 import { Looked } from "../work/looked";
+import { moveRow } from "../work/opened/moved";
 import { opens } from "../sound/press";
+import { storeOf, taken } from "./moves";
 
 type Need = View["felt"][number];
 interface RuleLine { node: HTMLLIElement; rest: Rest }
@@ -24,10 +28,12 @@ export class NeedPanel {
   private readonly line = el("button", "rate-go");
   private readonly said = el("p", "need-line");
   private readonly over = el("p", "need-line");
+  private readonly holds = el("ul", "price");
+  private readonly held = el("li");
   private readonly cards = el("ul", "card-list");
   private readonly rules = el("ol", "rule-list");
   private readonly make = el("button", "quiet-button need-new");
-  private readonly why = part("need-why", this.line, this.said, this.over);
+  private readonly why = part("need-why", this.line, this.said, this.holds, this.over);
   private readonly helps = part("need-helps", this.cards);
   private readonly rule = part("need-rule", this.rules, this.make);
   private readonly looked: Looked;
@@ -47,6 +53,7 @@ export class NeedPanel {
       if (this.filled) ctx.goTo({ page: "rules", id: this.owner, filled: this.filled });
     });
     this.node.hidden = true;
+    this.holds.append(this.held);
   }
 
   /** `need`: the one that is open. Null: none is. */
@@ -68,9 +75,19 @@ export class NeedPanel {
     this.line.hidden = !this.go;
     this.said.hidden = this.go !== null;
     setText(this.go ? this.line : this.said, brought?.text ?? "");
+    this.drawHolds(view, need?.ends_holding ?? null);
     const ends = need?.ends_at ?? null;
     this.over.hidden = ends === null;
     setText(this.over, ends === null ? "" : this.ctx.word("need_ends", { t: span(ends - this.ctx.now()) }));
+  }
+
+  /** What there is moves with the store's own row, and stays short until the view says that the need has gone. */
+  private drawHolds(view: View, sent: Need["ends_holding"]): void {
+    this.holds.hidden = !sent;
+    if (!sent) return;
+    const now = storeOf(view, sent.store)?.now;
+    const p = now ? { ...sent, have_units: Math.min(heldAt(now, this.ctx.now()), sent.need_units - 1) } : sent;
+    moveRow(this.ctx, view, { key: p.store, id: p.store, name: p.name, says: [taken(this.ctx, view, p)], goes: undefined, there: shortBy(p) > 0 ? 1 - shortBy(p) / p.need_units : null }, this.held);
   }
 
   private drawHelps(view: View, need: Need | null): void {
