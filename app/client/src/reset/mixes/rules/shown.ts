@@ -57,7 +57,8 @@ export function nextSays(ctx: ScreenContext, seen: Shown): string {
 }
 
 /** Of a rule that holds and isn't on: the one that runs once the round in hand is done says after what, which is the job tapped to go
- *  before the rules where one waits (914), else the job in hand (1031). A later one says which rule is first. */
+ *  before the rules where one waits (914), else the job in hand (1031). What an answer put in Next goes after both where it has the next
+ *  step (1202). A later one says which rule is first. */
 function heldSaid(ctx: ScreenContext, seen: Shown, n: number): string {
   const { view, day } = seen, then = turn(seen), on = day.rule_on;
   if (on === null && typeof then !== "number") return "";
@@ -65,8 +66,10 @@ function heldSaid(ctx: ScreenContext, seen: Shown, n: number): string {
   if (on !== null && on < n) return behind(on);
   const first = day.holding.find((m) => !day.passed.includes(m) && !day.background_on.includes(m))!;
   if (first !== n) return behind(first);
-  const tapped = day.owner === view.days[0]!.owner ? view.queued.flatMap((r, i) => (i !== view.queued_on && afterRound(r) !== null && "name" in r ? [r.name] : [])) : [];
-  const job = tapped[0] ?? jobInHand(view, day);
+  const own = day.owner === view.days[0]!.owner, hours = hoursOn(view) !== undefined;
+  const goes = (r: View["queued"][number]): boolean => afterRound(r) !== null || hours && "before_rules" in r && r.before_rules;
+  const tapped = own ? view.queued.flatMap((r, i) => (i !== view.queued_on && goes(r) && "name" in r ? [r.name] : [])) : [];
+  const job = (own ? view.queued_next : null) ?? tapped[0] ?? jobInHand(view, day);
   return job === undefined || dayHurt(ctx, view, day) ? "" : ctx.word("rule_after", { job });
 }
 

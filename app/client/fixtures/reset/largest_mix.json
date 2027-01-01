@@ -3187,6 +3187,7 @@
   ],
   "queued_on": 1,
   "queued_can": true,
+  "queued_next": null,
   "orders": [],
   "party_order": null,
   "bill": null,

@@ -5,6 +5,7 @@ from dataclasses import replace
 
 from ...design.cards import Card
 from ...design.ids import PLAYER, CrewId, PersonId
+from ...economy.answered import rules_turn
 from ...economy.bill.prices import on_list
 from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_at
 from ...economy.cardlife import one_round
@@ -24,7 +25,7 @@ from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened
 from ...economy.needs.rules_over import job_over, over_by
 from ...economy.placing.stays import stays
-from ...economy.settling.finishing import next_ruled, ruled_card
+from ...economy.settling.finishing import first_picked, next_ruled, ruled_card
 from ...economy.settling.free import kept_from
 from ...economy.shares import NONE, WHOLE
 from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
@@ -117,6 +118,8 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
     place = {n: i for i, n in enumerate(kept)}
     # a tapped job ends the walk at once: which rules can't run is asked without it, for what runs after it
     passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, key: replace(day, tap=None)})), key).passed
+    if who == PLAYER and going(d.at.town.economy):
+        now = replace(now, card=None, by=None)   # the hours have the hands, and the rule its turn after them (1202)
     job, got = day.tap or now.card or crews.whole, crews   # a rule's line has the hands with nothing tapped
     if (whose := person or (None if crew else PersonId(who))) not in (None, PLAYER):
         rows = shares_of(d.at.town, now.mix) if now.card is None else {now.card: WHOLE}
@@ -191,7 +194,10 @@ def queue(d: Desk) -> QueueView:
     kept = [n for n, entry in enumerate(entries) if _has(d, entry)]
     on, taken = _on(d), all_day(d.at.town)
     rows = tuple(QueueRow(e, all_day=True) if n == on and isinstance(e, QueuedTap) and e.card in taken else _row(d, e) for n, e in ((n, entries[n]) for n in kept))
-    return QueueView(rows, kept.index(on) if on in kept else None, controlling(d.at.town) is not None)
+    economy = d.at.town.economy
+    first = None if going(economy) or rules_turn(economy) else first_picked(d.at.town)
+    ahead = next((n for n in kept if entries[n] is first and n != on), None)
+    return QueueView(rows, kept.index(on) if on in kept else None, controlling(d.at.town) is not None, None if ahead is None else kept.index(ahead))
 
 
 def _row(d: Desk, entry: Queued) -> QueueRow:
@@ -209,7 +215,7 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
         if entry.began is not None or ahead is not None:
             return QueueRow(entry, left_s=ahead)
     lacks = lacking_of(town, card)
-    after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules else None
+    after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules and not going(town.economy) else None
     flag = held_off(town, card)
     kept = () if lacks or flag or has_hands(town.economy, card.id) else kept_from(town, entry)
     ready = not lacks and not kept and waits_for_press(town, card)

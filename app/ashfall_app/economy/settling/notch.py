@@ -1,5 +1,6 @@
 """The step of a build that the player's hands are on: a tap, an entry of Next or a rule gives them to it as far as the next notch of its
 bar (SC23). Everybody's hands bring that nearer, and the hands are free there."""
+import math
 from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
@@ -10,7 +11,8 @@ from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ..cardlife.stage_steps import notch, steps
 from ..cards import state_of, work_of
-from ..hands.days import begun, credited, one_off
+from ..answered import credit, take_off
+from ..hands.days import begun
 from ..stages import started_once, takes_hands, under_way
 from ..state import Day, Economy
 from ..stores import Town
@@ -34,6 +36,14 @@ def next_notch(town: Town, card: Card) -> int | None:
         return None
     whole, state = work_of(town, card), state_of(town.economy, card.id)
     return notch(whole, count, state.work.start_value if state.work else state.given)
+
+
+def mark_after(town: Town, card: Card, done: int) -> int | None:
+    """The first end of a step past what is done, however near: wherever it is asked from on the way there, it is the same one."""
+    if (count := steps_of(town, card)) is None:
+        return None
+    step = Fraction(whole := work_of(town, card), count)
+    return min(whole, math.ceil(step * (done // step + 1)))
 
 
 def ends(economy: Economy, card: CardId) -> int | None:
@@ -64,8 +74,6 @@ def stepped(town: Town) -> Economy:
     if state.work is None or not end <= state.work.start_value < work_of(town, card):
         return economy
     cards = economy.cards if started_once(card) else {**economy.cards, card.id: replace(state, tapped=False)}
-    queue = economy.orders.queue
-    n = begun(queue, card.id)
-    queue = credited(queue, day, card.id) if n is None else one_off(queue, n)
-    economy = replace(economy, orders=replace(economy.orders, queue=queue))
+    n = begun(economy.orders.queue, card.id)
+    economy = credit(economy, card.id) if n is None else take_off(economy, n)
     return replace(economy, cards=cards, days={**economy.days, PLAYER: replace(day, tap=None, step=None)})

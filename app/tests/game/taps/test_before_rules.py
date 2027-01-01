@@ -7,10 +7,10 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER, EffectId
 from ashfall_app.economy.limits.rooms import RULED
-from ashfall_app.economy.state import AmountMark, Claim, OnStore, Queued, QueuedHours, QueuedRun, TapRule, QueuedTap
+from ashfall_app.economy.state import AmountMark, CardShare, Claim, Mix, MixRule, OnStore, Queued, QueuedHours, QueuedRun, TapRule, QueuedTap
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.segments import Segment
-from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.game.actions import SetQueue, SetRules
 from ashfall_app.game.save import Save, decode, encode
@@ -127,3 +127,23 @@ def test_an_answers_hours_with_a_tap_between_two_steps_come_to_the_same_away_as_
     assert paid.economy.cards[FLOOR].paid and paid.economy.stores[STONES].start_value < 2 * ONE
     once = on(save, made, 9600)
     assert once.economy == on(paid, made, 7200).economy and not once.economy.claims
+
+
+@pytest.mark.parametrize("rule", (TapRule(HOLDS, FLOOR), TapRule(HOLDS, SNARES), MixRule(HOLDS, MixId("one"))), ids=("step", "round", "mix"))
+def test_an_answers_hours_take_turns_with_a_rule_that_is_always_due(town: Save, made: Catalogue, rule: TapRule | MixRule) -> None:
+    """1202: a step, a round of the rule's, and the next step, the same away as watched. Without the turns nothing of them is ever worked."""
+    now = town.economy.time
+    claim = Claim(EffectId("owed"), PLAYER, Segment(now, 0, 0), 1800, words="a")
+    mixes = (*town.economy.mixes, Mix(MixId("one"), "", (CardShare(SNARES, 10_000),)))
+    ruled = did(replace(town, economy=replace(town.economy, mixes=mixes)), made, SetRules(PLAYER, (rule,)))
+    orders = replace(ruled.economy.orders, queue=(QueuedHours(claim.source, now),))
+    save = replace(ruled, economy=replace(ruled.economy, claims=(claim,), orders=orders))
+    seen, watched, n = list[bool](), save, 0
+    while watched.economy.claims and n < 16:
+        n += 1
+        watched = on(watched, made, 600)
+        works = any(isinstance(e, QueuedHours) and e.to is not None for e in watched.economy.orders.queue)
+        if works != (seen and seen[-1]):
+            seen.append(works)
+    assert seen.count(True) > 1 and not watched.economy.claims
+    assert on(save, made, n * 600).economy == watched.economy
