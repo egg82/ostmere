@@ -5,6 +5,7 @@ from fractions import Fraction
 
 from ...engine.core.ids import CardId, LineKey
 from ...design.conditions import Facts
+from ...design.evaluate import first
 from ...design.ids import PLAYER, PersonId
 from ...design.records import HOME_SEQ, Beat, HomePart
 from ...design.sides import point
@@ -64,22 +65,25 @@ def backdrop(d: Desk, scene: Scene) -> Picture | None:
     unread = d.real.story.unread
     later = told_later(d.real.page, unread, scene)
     was, work = before(d.real, d.catalogue, d.seam, later)
+    _, start = before(d.real, d.catalogue, d.seam, tuple(s for s in unread if s is scene or s in later))
+    picture = first(beat.backdrop, start.facts.holds)
+    if picture is None:
+        return None
     now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
     out = left_out(beat, work.facts, tuple(line for said in scene.lines if (line := d.words.lines.get(said.line)) is not None))
     who = tuple(person for person in beat.who if person not in out)
-    there = drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, tuple(s for s in unread if s is scene or s in later)), replace(now, scene=who, asked=(), built=()),
+    there = drawn(d.catalogue, work.facts, picture, _light(d, beat, start.facts), replace(now, scene=who, asked=(), built=()),
                   told=d.facts, staged=Staged(who, beat.seats, (*beat.heard, *out), beat.stands))
     return there and replace(there, figures=tuple(f for f in there.figures if f.person in who or f.person in d.met))
 
 
-def _light(d: Desk, beat: Beat, unstarted: tuple[Scene, ...]) -> Light:
+def _light(d: Desk, beat: Beat, start: Facts) -> Light:
     """The beat's own, but a `day` in a stretch that lights the town itself is the town's light as the scene started, before
     what it sets itself (ruling 578)."""
     light = Light(beat.light)
     if light is not Light.DAY or not any(s.light for s in d.catalogue.stretches if s.id == beat.stretch):
         return light
-    _, work = before(d.real, d.catalogue, d.seam, unstarted)
-    return town_light(d.catalogue, work.facts, d.save.calendar, d.real.economy.time)
+    return town_light(d.catalogue, start, d.save.calendar, d.real.economy.time)
 
 
 def scene(d: Desk) -> SceneView | None:

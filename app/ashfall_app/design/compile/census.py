@@ -19,7 +19,7 @@ CARRIED = {
     "town-needs": "id on[].when on[].out on[].of on[].empty on[].worked on[].slows met_by",
     "opens": "id kind when",
     "carried": "keeps id to amount back leaves until values.* stands",
-    "beats": "id late when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
+    "beats": "id late when lands light who place backdrop backdrop[].when backdrop[].picture sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves takes[].part.of takes[].part.share says repeats at_once light_only waits_for leaves_out[].person leaves_out[].when "
              "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from seats heard stands.*",
     "offers": "id late when who place told holds pick again answers[].* change.until change.on.* change.answers[].* left.sets.* left.soon "
