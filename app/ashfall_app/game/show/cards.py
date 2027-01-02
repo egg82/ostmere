@@ -11,7 +11,7 @@ from ...design.effects import Do
 from ...design.ids import PLAYER, PersonId, StateId
 from ...design.saying.sums import NoNumber
 from ...design.parts.worked_out import left_at
-from ...economy.cardlife import one_round
+from ...economy.cardlife import one_round, same_stay
 from ...economy.cardlife.comes_round import goes_at
 from ...economy.cardlife.theirs import Named as Doers, only_one, theirs, waits_for_player
 from ...economy.cardlife.parties import comes_off, party_now, restarts, together, why_not
@@ -145,7 +145,7 @@ def _work_a_day(d: Desk) -> Mapping[CardId, int]:
 
 
 def _ready(d: Desk) -> Mapping[CardId, int]:
-    now, out = d.save.economy.time, {c: s.ends for c, s in d.save.economy.cards.items() if s.ends is not None}
+    now, out = d.save.economy.time, {c: out[0] if (out := same_stay.told_and_home(d.at.town, c)) else s.ends for c, s in d.save.economy.cards.items() if s.ends is not None}
     for card, (hands, left) in paces(d.at.town, d.at.table.hands).items():
         when = reaches(hands, now, left) if left else now
         if when is not None:
@@ -157,7 +157,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
     state, town = state_of(d.save.economy, card.id), d.at.town
     why, takes = waits(town, card), asks(town, card, None)
     turn = turn_of(d, card, state, ready)
-    running, trip = under_way(state) or state.trip is not None, state.trip
+    running, trip, (_, home) = under_way(state) or state.trip is not None, state.trip, same_stay.told_and_home(town, card.id) or (0, state.trip.back_at if state.trip else 0)
     wants, laid = dict(_amounts(d, one_round.takes(town, card))), one_round.laid(town, card)
     changes = _changes(reached(state, card), takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or card.on_tasks or d.first_day else ()
     party = card.doer if isinstance(card.doer, ByParty) and not only_read(card) and not card.at_share else None
@@ -170,7 +170,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         card=card.id, lines=(*d.card_texts(card), *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
         inputs=tuple((store, one_round.towards(town, card, store), n) for store, n in wants.items()), laid=laid, gathered_at=gathered_at(d, card, wants, laid), least=party.least if party else 0,
         most=places_of(d.at.town, card) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
-        back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, goes_at=goes_at(d.save.economy, d.catalogue, card), place=card.place, in_sight=card.on_tasks, group=_group(town, card, running, why, changes), changes=changes,
+        back_at=home if home > d.save.economy.time else None, goes_at=goes_at(d.save.economy, d.catalogue, card), place=card.place, in_sight=card.on_tasks, group=_group(town, card, running, why, changes), changes=changes,
         matters=_matters(running or turn is not None, Wait.PILE in why or bool(short), wants, need is not None), unmet_need=need.words if need else more, cannot_go=(lacking,) if lacking and lacking.people else cannot_go, hurts=hurts, unmet_link=need.link() if need else None, unmet_halves=need.asked if need else None, ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),

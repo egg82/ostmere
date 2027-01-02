@@ -5,6 +5,7 @@ from dataclasses import replace
 from ...engine.core.ids import CardId
 from ...engine.core.units import QUANTITY_SCALE
 from ..answered import RULES_TURN
+from ..cardlife.same_stay import done_there, goes_on_with
 from ..cards import paces
 from ..hands.called import counted, marks, moving_turns
 from ..hands.claims import left_now, worked
@@ -27,7 +28,7 @@ from .spans import moved, reaches
 def finishes_at(at: Instant) -> list[tuple[int, CardId]]:
     """When the stage under way of each card finishes at these rates. `steps.run` rolls for what comes of it."""
     economy = at.town.economy
-    due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None and not state.held]
+    due = [(economy.time if goes_on_with(at.town, card) else state.ends, card) for card, state in economy.cards.items() if state.ends is not None and not state.held]
     due += [(economy.time, card) for card, state in economy.cards.items() if state.held and state.lit]
     for card, (hands, left) in paces(at.town, at.table.hands).items():
         when = reaches(hands, economy.time, left) if left else economy.time
@@ -57,7 +58,7 @@ def crossings(at: Instant) -> list[int]:
         out.append(reaches(at.table.rates.get(store, NONE) + at.table.piles.get((card, store), NONE), economy.time, more))
     out += [reaches(hands, economy.time, left_now(economy, economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
-    out += [*pool_turns(at), *clears_at(at.town)]
+    out += [*pool_turns(at), *clears_at(at.town), *done_there(at.town)]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 

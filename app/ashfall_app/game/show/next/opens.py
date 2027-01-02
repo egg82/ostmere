@@ -5,6 +5,7 @@ from fractions import Fraction
 
 from ....design.cards import Card
 from ....design.ids import OPENING, PLAYER
+from ....economy.cardlife.same_stay import takes_one_more
 from ....economy.cards import Wait, asks, is_open, paces, state_of, waits
 from ....economy.hands.by_share import lent
 from ....economy.hands.claims import going
@@ -39,12 +40,15 @@ from ..picked import held_off, lacks
 def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
     """It can't be tapped now, and waits for nothing but stores or the hands. A full store is a store too. A card left under way waits for
     the hands, unless a tap would give it them now, and after the opening so does one that others are on. Never another crew's job, and nothing
-    while the player is out or in bed. A trip of theirs, only while it is short. A load can be asked for whatever lies there and whatever the stores hold."""
+    while the player is out or in bed. A trip of theirs, only while it is short, or while they are at
+    another job in its street (EN92). A load can be asked for whatever lies there and whatever the stores hold."""
     kind, lacking = queues_as(card, town.facts), lacks(town, card)
     if kind is Queueing.LOAD:
         return stands(town, card) and not away(town, card)
     if waits_for_press(town, card):
         return Wait.PILE in waits(town, card)
+    if takes_one_more(town, card):
+        return True
     if kind is None or card.id in anothers(town) or lacking and (lacking.people or lacking.why is Why.HURT):
         return False
     if kind is Queueing.RUN:

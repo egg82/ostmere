@@ -14,6 +14,7 @@ from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now, rising
 from .cardlife.parties import lasts_now, leaves_now, repaced
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
+from .cardlife.same_stay import goes_on, goes_on_with
 from .cardlife.rounds import GO_ON, Over as Over, unnoticed
 from .cardlife.comes_round import coming
 from .cards import finish, state_of
@@ -230,7 +231,12 @@ class Loop:
                 if stops_short(there, card):
                     self.economy = held_up(self.economy, card.id)
                     continue
+                then = goes_on_with(there, card.id)
                 self.economy, told = finish(there, card)
+                if then:
+                    begun = goes_on(replace(there, economy=self.economy), card, then)
+                    self._left(begun)
+                    self.economy = begun
                 self.earlier += earlier(told, ends)
                 return told
 
