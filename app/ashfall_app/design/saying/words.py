@@ -135,7 +135,7 @@ def _noun(n: Fraction, noun: str) -> str:
 SAID: dict[str, Callable[[Fraction], str]] = {
     "words": words, "capital": words, "capitals": lambda n: words(n).upper(), "fraction": fraction, "roughly": _roughly, "times": _times, "again": _again,
     "in every": _in_every, "days": _days, "ordinal": _ordinal, "over": _over, "percent": lambda n: f"{digits(n)}%",
-    "share": lambda n: "all" if n == 1 else fraction(n), "article": lambda n: "a" if n == 1 else words(n)}
+    "share": lambda n: "all" if n == 1 else fraction(n), "article": lambda n: "a" if n == 1 else words(n), "exact": digits}
 
 
 def said(answer: Answer, style: str, plain: Callable[[Fraction], str], left: str, zero: str = "") -> str:

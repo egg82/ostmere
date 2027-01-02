@@ -30,16 +30,19 @@ def on_stretch(town: Town, card: Card) -> Fraction:
     return max(NONE, _each(town, card, On.NEED, LAMP) * _lamps(town, card))
 
 
-def room(town: Town, card: Card, trip: Trip | None) -> Fraction:
-    """What the party and its one sled carry, less its food."""
-    setters = len((*trip.people, *trip.along)) if trip else 0
+def room(town: Town, card: Card, setters: int) -> Fraction:
+    """What so many of them and their one sled carry, less their food."""
     carried = _each(town, card, On.CAP, SETTER) * setters + _each(town, card, On.CAP, SLED)
     return carried * (WHOLE - _each(town, card, On.NEED, FOUR) / 4)
 
 
+def size(trip: Trip) -> int:
+    return len((*trip.people, *trip.along))
+
+
 def unplaced(town: Town, card: Card, trip: Trip | None) -> Fraction:
     """A part of a load over is a load over. None while nobody would go."""
-    return Fraction(max(0, math.ceil(on_stretch(town, card) - room(town, card, trip)))) if trip else NONE
+    return Fraction(max(0, math.ceil(on_stretch(town, card) - room(town, card, size(trip))))) if trip else NONE
 
 
 def _each(town: Town, card: Card, on: On, each: Measured | CrewTarget) -> Fraction:

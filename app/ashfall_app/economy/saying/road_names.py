@@ -4,16 +4,17 @@ from collections.abc import Callable, Mapping
 from fractions import Fraction
 
 from ...design.conditions import Fact
-from ...design.cards import Card
-from ...design.ids import EffectId, PlaceId
+from ...design.cards import ByParty, Card
+from ...design.ids import EffectId, PersonId, PlaceId
 from ...design.saying.sums import Answer, NoNumber
 from ...engine.core.ids import CardId
 from ...engine.core.units import QUANTITY_SCALE
+from ..cardlife.parties import why_not
 from ..cards import goes_now, state_of
 from ..nights.counted import CARTS_ROBBED
 from ..plan import POST_FUEL
 from ..stages import finished
-from ..walkers.road_loads import on_stretch, room
+from ..walkers.road_loads import on_stretch, room, size
 from .asked import TownAsked, amount
 
 SIXTH = 5
@@ -42,10 +43,16 @@ def _stretch(town: TownAsked) -> Card:
 
 
 def _party_room(town: TownAsked) -> Fraction:
-    card = _stretch(town)
-    return room(town.at.town, card, goes_now(town.at.town, card))
+    """Of the party that is out or would go, by itself too. While nobody would, of three, or of as many as are free (1302)."""
+    card, at = _stretch(town), town.at.town
+    if trip := goes_now(at, card):
+        return room(at, card, size(trip))
+    doer = card.doer
+    free = {p for p in (*doer.come, *doer.if_empty) if why_not(at, card, p) is None} if isinstance(doer, ByParty) else set[PersonId]()
+    return room(at, card, min(NOBODY_SET, len(free)))
 
 
+NOBODY_SET = 3
 STRETCH_CARDS = CardId("road_1"), CardId("road_2"), CardId("road_3")
 POST, ONE_CART = PlaceId("post"), EffectId("iii-5/r_cart_one")
 ROAD: Mapping[str, Callable[[TownAsked], Answer]] = {
