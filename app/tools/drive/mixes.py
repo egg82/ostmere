@@ -3,7 +3,7 @@ page has them and changed only at a visit, a share or two at a time, by what run
 from __future__ import annotations
 
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from ashfall_app.design.ids import PLAYER, CrewId
@@ -156,8 +156,9 @@ def _changed(eyes: Eyes, has: dict[CardId, int]) -> dict[CardId, int]:
             return _new(eyes)
         has = {**has, heir: has.get(heir, 0) + free}
     wanted = _wanted(eyes, has)
+    at_share = [x for x in has if eyes.visit.town.catalogue.cards[x].at_share]   # it stands still without one
     for job in wanted:
-        has = _moved(eyes, has, job, set(wanted))
+        has = _moved(eyes, has, job, {*wanted, *at_share})
     return has
 
 
@@ -168,6 +169,20 @@ def set_mixes(visit: Visit) -> None:
     town = next((d for d in view.days if d.kind is DayKind.TOWN_MIX and d.people), None)
     for who in [d.who for d in view.days if d.who == PLAYER or d is town or d.kind is DayKind.CREW]:
         _set_mix(visit, who)
+    _give_shares(visit)
+
+
+def _give_shares(visit: Visit) -> None:
+    """A job that runs at a share and asks for one gets the most that a job gets, from all the others of the mix alike, as the keys on its
+    card give it (client, work/ask.ts)."""
+    for card in [x.card for x in visit.town.view().cards if x.share_ask and visit.town.catalogue.cards[x.card].at_share]:
+        view = visit.town.view()
+        day = next(d for d in view.days if d.who == PLAYER)
+        mix = next((x for x in view.mixes if x.id == (day.running or day.active)), None)
+        had = [p for p in mix.parts if not isinstance(p, CardShare) or p.card != card] if mix else []
+        total = sum(p.share_bp for p in had)
+        rest = [replace(p, share_bp=n) for p in had if (n := p.share_bp * (WHOLE - TOP) // max(total, WHOLE - TOP))]
+        visit.act(a.StartShare(card, mix.id if mix else MixId(f"m_{PLAYER}"), (*rest, CardShare(card, TOP))))
 
 
 def _set_mix(visit: Visit, who: str) -> None:

@@ -1,6 +1,7 @@
 """Which version of a line plays (EN71), and a line as the player sees it (EN73)."""
 import re
 from collections.abc import Callable, Mapping, Sequence
+from dataclasses import replace
 from fractions import Fraction
 from functools import partial
 from itertools import groupby
@@ -28,6 +29,8 @@ FIGURED = (Slot.GOAL, Slot.SCREEN)
 """With cards and their buttons, where a plain number that voice says is in digits. Everywhere else it is in words (EN74)."""
 BY_ANSWER = frozenset({"game:last_lamp_reach"})
 """Names that differ from one of a card's answers to the next, so that an answer's own words ask them as though it were given."""
+BY_CARD = frozenset({"game:job_days_left", "game:share_days_left"})
+"""Names that are the number of the job whose card the line is on."""
 
 
 class Holds(Protocol):
@@ -108,6 +111,8 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
         def ask(ref: Ref) -> Answer:
             if ref.kind in ("gives", "takes"):
                 return _moves(work, line, ref, moved)
+            if ref.text in BY_CARD:
+                return rest(_of_card(work, line, ref))
             return work.numbers(_as_answered(work.catalogue, line, facts))(ref) if ref.text in BY_ANSWER else rest(ref)
         return ask
     body = work.catalogue.sums[which].body
@@ -120,6 +125,13 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
     if isinstance(answer, Fraction) and (isinstance(body, Ref) or not blank.style):   # Only as it is said: a sum that reckons with a store has what is there.
         answer = _whole(work.catalogue, body, answer, bool(blank.style))
     return said(_counted(line, blank, answer), blank.style, plain, before, blank.zero)
+
+
+def _of_card(work: Working, line: Line, ref: Ref) -> Ref:
+    card = str(line.where).removeprefix(CARD)
+    if CardId(card) not in work.catalogue.cards:
+        raise NoNumber(f"{line.id} is on no job")
+    return replace(ref, kind="share_days", parts=(card,))
 
 
 def _whole(catalogue: Catalogue, body: Node, answer: Fraction, styled: bool) -> Fraction:

@@ -33,7 +33,7 @@ from ashfall_app.game.blanks import GAME, OWED, SEASONS, WHO, numbers, owed, spo
 from ashfall_app.game.calendar import since
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
-from ashfall_app.story.lines import UNKNOWN, worth
+from ashfall_app.story.lines import BY_CARD, UNKNOWN, worth
 from ashfall_app.story.reading import Working
 from ashfall_app.story.state import Since
 
@@ -45,6 +45,8 @@ def refs(book: Catalogue) -> dict[str, Ref]:
 
 
 def sourced(ref: Ref) -> bool:
+    if ref.text in BY_CARD:
+        return True
     if ref.kind in ("game", "people"):
         return ref.parts[0] in ({*GAME, *SEASONS, *NAMED, *WHO} if ref.kind == "game" else HEADS)
     return ref.kind in STORY or ref.kind in KINDS

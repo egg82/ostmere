@@ -4,7 +4,8 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import PLAYER, CrewId
+from ashfall_app.design.conditions import ALWAYS
+from ashfall_app.design.ids import PLAYER, CrewId, StateId
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.hands.days import Otherwise
 from ashfall_app.economy.state import CardShare, Day, MixRule, MixShare
@@ -14,6 +15,7 @@ from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, SceneShow
 from ashfall_app.game.api import act, advance, forecast, new_save, view, visit
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
+from ashfall_app.story.lines import UNKNOWN
 from tests.economy.small import DAY, HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made
@@ -124,6 +126,29 @@ def test_a_job_started_short_in_an_older_save_asks_too_and_is_not_tapped_again(o
     assert state_of(on.economy, JOB).work is not None
     seen = card(view(on, made))
     assert not seen.share_ask and not seen.nobody_on
+
+
+def test_a_job_that_runs_at_a_share_asks_where_it_can_be_begun_and_again_only_once_the_share_is_gone(offered: Save, made: Catalogue) -> None:
+    """1263."""
+    lift = CardId("lift_short")
+    made = replace(made, cards={**made.cards, lift: replace(made.cards[lift], when=ALWAYS, needs={}, inputs=())})
+
+    def at(watch: bool) -> Save:
+        return replace(offered, story=replace(offered.story, states={**offered.story.states, StateId("at_watch"): watch}))
+
+    def days(save: Save) -> bool:
+        lines = card(view(save, made), lift).lines
+        assert not any(UNKNOWN in line for line in lines)
+        return any("a day more" in line or "days more" in line for line in lines)
+    assert not card(view(at(False), made), lift).share_ask and card(view(at(True), made), lift).share_ask and not days(at(True))
+    assert card(view(at(True), made), lift).most == 0, "nobody is picked for it, and a mix is offered it"
+    share = tuple(replace(p, card=lift) if p.card == JOB else p for p in parts(offered))
+    going = did(at(True), made, StartShare(lift, MAIN, share))
+    assert state_of(going.economy, lift).work is not None and not card(view(going, made), lift).share_ask and days(going)
+    on = advance(going, made, going.economy.time + 3 * DAY).save
+    assert state_of(on.economy, lift).stage and not card(view(on, made), lift).share_ask and days(on)
+    gone = did(on, made, SaveMix(MAIN, BEFORE, None))
+    assert card(view(gone, made), lift).share_ask and not days(gone)
 
 
 THEIR, COPY = CrewId("n1"), MixId("mix_2")
