@@ -770,7 +770,6 @@
 {"stretch": "iv-5", "from": "r_still_lamps, as a percent more", "source": "(rate:iv-4/r_still_lamps - 1) * 100"}
 {"stretch": "iv-6", "from": "r_arcana_sharper, as a percent faster", "source": "(rate:iv-2/r_arcana_sharper - 1) * 100"}
 {"stretch": "iv-6", "from": "r_mouth_alone, as a percent longer", "source": "(rate:iv-2/r_mouth_alone - 1) * 100"}
-{"stretch": "iv-6", "from": "r_nest_door, as a percent longer", "source": "(rate:iv-6/r_nest_door - 1) * 100"}
 {"stretch": "iv-6", "from": "r_pupil_metal, as a percent", "source": "rate:iv-6/r_pupil_metal * 100"}
 {"stretch": "iv-6", "from": "r_pupil_time, as a percent", "source": "rate:iv-6/r_pupil_time * 100"}
 {"stretch": "iv-6", "from": "r_worst_half, as a percent", "source": "rate:iv-6/r_worst_half * 100"}
