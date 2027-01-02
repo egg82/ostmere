@@ -3633,6 +3633,17 @@
               }
             ],
             "description": "What \"New rule\" is filled in with. Null: the Rules page isn't there, or no job can be ruled."
+          },
+          "for_mix": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeltMix"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Under the player's: the town mix that has `new_rule` too. Null: none has anybody who can do its job."
           }
         },
         "required": [
@@ -3646,9 +3657,34 @@
           "ends_holding",
           "helps",
           "waiting",
-          "new_rule"
+          "new_rule",
+          "for_mix"
         ],
         "title": "Felt",
+        "type": "object"
+      },
+      "FeltMix": {
+        "additionalProperties": false,
+        "description": "The town mix that a rule on the need is offered for as well as for the player.",
+        "properties": {
+          "owner": {
+            "$ref": "#/components/schemas/Id",
+            "description": "Whose of `days` it is."
+          },
+          "waiting": {
+            "description": "Its rules under its name: places in the `rules` of that day.",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Waiting",
+            "type": "array"
+          }
+        },
+        "required": [
+          "owner",
+          "waiting"
+        ],
+        "title": "FeltMix",
         "type": "object"
       },
       "FeltOut": {

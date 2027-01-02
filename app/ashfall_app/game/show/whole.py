@@ -44,7 +44,7 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     asked, days, bar = questions.asked(d, rows_beside(jobs, there, stores, standing, open_parts)), hands.days(d), hands.bar(d)
     skills, tabs = head.skills(d, jobs), screens(d)
     needing = hands.rule_needs(d)
-    felt = opened_up(d, head.felt(d), needing, days[0].rules, any(tab.screen is ScreenKind.RULES for tab in tabs))
+    felt = opened_up(d, head.felt(d), needing, days, any(tab.screen is ScreenKind.RULES for tab in tabs))
     on = on_screen(jobs, asked, there, tabs)
     scene, home, ended, talk, greyed = said.scene(d), said.home(d, on), said.ended(d), said.talk(d), hands.greyed(d)
     goal, lead = head.goal(d)
