@@ -3351,6 +3351,10 @@ export interface components {
              *     It can still be taken out, and the load goes on.
              */
             left_s: number | null;
+            /** @description Of a second job in one stay over there: when the one that the player is out on is done, and this one starts. Null: it is no such job. */
+            starts_at: components["schemas"]["At"] | null;
+            /** @description When they are home after it. */
+            back_at: components["schemas"]["At"] | null;
         };
         /**
          * TapRule

@@ -60,6 +60,10 @@ class TapRow(Wire):
     left_s: int | None
     """Of a job laid a load at a time, while one lies there: how long until that one is done, and with it this entry's others when it is its own.
     It can still be taken out, and the load goes on."""
+    starts_at: At | None
+    """Of a second job in one stay over there: when the one that the player is out on is done, and this one starts. Null: it is no such job."""
+    back_at: At | None
+    """When they are home after it."""
 
 
 class RunRow(Wire):

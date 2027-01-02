@@ -74,7 +74,8 @@ def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow | rows
     kept = [rows.KeptStore(kept_store=n.thing(Named.STORE, store), kept_for=n.thing(Named.CARD, job)) for store, job in r.kept]
     match r.entry:
         case QueuedTap(card):
-            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, answered=r.entry.answered, lacks=lacks, kept_stores=kept, held=held, ready=r.ready, all_day=r.all_day, left_s=r.left_s)
+            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, answered=r.entry.answered, lacks=lacks, kept_stores=kept, held=held, ready=r.ready, all_day=r.all_day, left_s=r.left_s,
+                               starts_at=r.stay and r.stay[0], back_at=r.stay and r.stay[1])
         case QueuedRun(card, done):
             return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, left_s=r.left_s, times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, lacks=lacks, kept_stores=kept, held=held)
         case QueuedHours(source):

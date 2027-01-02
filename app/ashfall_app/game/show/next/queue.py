@@ -3,7 +3,7 @@ from dataclasses import replace
 
 from ....design.ids import PLAYER
 from ....economy.answered import rules_turn
-from ....economy.cardlife import one_round
+from ....economy.cardlife import one_round, same_stay
 from ....economy.cards import all_day
 from ....economy.hands.claims import claim_of, going
 from ....economy.hands.heads import before_next, next_takes
@@ -67,7 +67,8 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     flag = held_off(town, card)
     kept = () if lacks or flag or has_hands(town.economy, card.id) else kept_from(town, entry)
     ready = not lacks and not kept and waits_for_press(town, card)
-    return QueueRow(entry, bar, ahead, lacks, one_round.laid(town, card), kept, flag, ready=ready, after=after)
+    then = same_stay.stay(town) if card.street and isinstance(entry, QueuedTap) else None
+    return QueueRow(entry, bar, ahead, lacks, one_round.laid(town, card), kept, flag, ready=ready, after=after, stay=then[1:] if then and then[0] == card.id else None)
 
 
 def _has(d: Desk, entry: Queued) -> bool:

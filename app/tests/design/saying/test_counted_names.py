@@ -56,7 +56,7 @@ def one_stage(made: Catalogue, save: Save, card: str, days: int) -> Save:
     now, name = save.economy.time, CardId(card)
     trip = Trip((PersonId("john"), PersonId("elizabeth")), (), now, now + days * DAY, {})
     before = save.economy.cards.get(name, CardState())
-    out = replace(before, work=None, trip=trip, ends=now + days * DAY)
+    out = replace(before, work=Segment(now, 0, 0), trip=trip, ends=now + days * DAY)
     gone = advance(replace(save, economy=replace(save.economy, cards={**save.economy.cards, name: out})), made, now + days * DAY + HOUR).save
     assert gone.economy.cards[name].stage == before.stage + 1
     return gone

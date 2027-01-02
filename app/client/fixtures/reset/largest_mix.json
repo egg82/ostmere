@@ -3189,7 +3189,9 @@
     "held": null,
     "ready": false,
     "all_day": false,
-    "left_s": null
+    "left_s": null,
+    "starts_at": null,
+    "back_at": null
    },
    {
     "kind": "run",
@@ -4379,6 +4381,10 @@
    {
     "word": "home_in",
     "text": "home in {t}"
+   },
+   {
+    "word": "starts_in",
+    "text": "Starts in {t}"
    },
    {
     "word": "picked_next",

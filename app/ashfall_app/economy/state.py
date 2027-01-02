@@ -18,7 +18,7 @@ from .placing.record import TownMixes
 
 @dataclass(frozen=True)
 class Trip:
-    """One party out on one job. Settings and hours are read as it leaves and don't change under it."""
+    """One party out on one job. Settings and hours are read as it leaves and don't change under it. `back_at` in a street: walkers/crossing.py, `set_out`."""
 
     people: tuple[PersonId, ...]
     """Those picked, in the order of the card's `come`. `sent:` and `party:` count these."""

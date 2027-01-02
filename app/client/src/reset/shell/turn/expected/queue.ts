@@ -14,7 +14,7 @@ function made(view: View, entry: Entry): Row | null {
   const card = entry.kind === "mix" ? undefined : view.cards.find((c) => c.card === entry.card);
   if (entry.kind === "mix" || !card) return null;
   const same = { card: card.card, name: card.name, times: entry.times, before_rules: entry.before_rules, after_job: null, lacks: [], kept_stores: [], held: null };
-  return entry.kind === "run" ? { kind: "run", ...same, done_work: 0, work: card.work, left_s: card.tap_takes } : { kind: "tap", ...same, answered: false, ready: false, all_day: false, left_s: null };
+  return entry.kind === "run" ? { kind: "run", ...same, done_work: 0, work: card.work, left_s: card.tap_takes } : { kind: "tap", ...same, answered: false, ready: false, all_day: false, left_s: null, starts_at: null, back_at: null };
 }
 
 /** Null: something in it isn't known here. */
