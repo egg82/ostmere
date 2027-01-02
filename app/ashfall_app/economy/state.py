@@ -114,7 +114,7 @@ class Ill(Enum):
 
 @dataclass(frozen=True)
 class Case:
-    """What `Economy.cases` would hold."""
+    """Nothing makes one: `Economy.cases` is always empty and unread, and stays because save format 1 has it."""
 
     kind: Ill
     person: PersonId | None
@@ -256,7 +256,6 @@ class Economy:
     pauses: tuple[Pause, ...]
     hurts: tuple[Hurt, ...]
     cases: tuple[Case, ...]
-    """Always empty and read by nothing: how many are ill is a count in the sheets. It is here because save format 1 has it."""
     claims: tuple[Claim, ...]
     """In the order they are filled, so the last goes short first."""
     placed: Mapping[PersonId, CrewId]
