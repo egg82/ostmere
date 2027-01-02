@@ -39,6 +39,13 @@ def test_a_card_does_not_take_what_is_under_the_floor() -> None:
     assert Wait.PILE not in waits(begun(holding(hair=7), made).now().town, lay)
 
 
+def test_only_a_trip_over_the_road_or_the_players_job_there_takes_what_is_under_the_floor() -> None:
+    town_job = card("lay", {"hair": 6})
+    for job, short in ((town_job, True), (replace(town_job, crosses=True), False), (replace(town_job, at_share=True), False)):
+        town = begun(holding(hair=6), small(floor(12), cards=(job,))).now().town
+        assert (Wait.PILE in waits(town, job)) is short
+
+
 def test_an_answers_cost_stops_at_the_floor() -> None:
     cost = replace(bill(), op=Do.TAKE, amount=Fraction(6))
     loop = begun(holding(hair=4), small(floor(1)))
