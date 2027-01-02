@@ -28,7 +28,7 @@ from .nights.counted import SILVER, STONE
 from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_MEALS, NIGHTS_OF_WOOD, TURNS, NO_STORE, of_other_hands, POST_SAVED, brought_home, fewer_fed, fires, is_gift, none_comes_back, spoils, starts, AMOUNTS, CAPS
 from .placing import turns
 from .plan import HOURS, plan_of, town_stores
-from .settling.counts import COUNTS, HAULERS
+from .settling.counts import COUNTS, HAULERS, SUNK_STONE
 
 RUNS = {*HOURS, Per.HAND_HOUR}
 BY_WORKS = (EffectId("i-5/r_field"), EffectId("i-5/r_road"))
@@ -55,7 +55,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            # A cost that i-2/r_mary_wall takes already.
            On.YIELD: {"percent": 2}, On.HOURS: {"claim": 6, "visit": 9}},
     "E5": {On.CAP: {"people": 4, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
-           On.STORE: {"counted": 13}, On.HOURS: {"to have": 4, "people": 7}},
+           On.STORE: {"counted": 12}, On.HOURS: {"to have": 4, "people": 7}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent": 2}},
     "E10": {On.CAP: {"season": 11, "week": 2}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 4},
@@ -117,7 +117,7 @@ def kind(effect: Effect) -> str | None:
         return "elsewhere"
     if effect.out_of is not None and effect.per is not Per.ONCE:
         return "from"
-    if any(isinstance(t, Measured) and t not in (*COUNTS, HAULERS) or isinstance(t, CrewTarget) and effect.on is On.CAP for t in effect.each):
+    if any(isinstance(t, Measured) and t not in (*COUNTS, HAULERS, SUNK_STONE) or isinstance(t, CrewTarget) and effect.on is On.CAP for t in effect.each):
         return "counted"
     if effect.op in (Do.TIMES, Do.DIVIDE) and effect.on in (On.STORE, On.YIELD) or effect.op is Do.SET and effect.on is On.STORE:
         return "level" if effect.on is On.STORE else "times"
