@@ -225,7 +225,7 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
                 yield from (case.value for case in cases) if held else (now,) if now else ()
     playing = next((x for x in save.story.unshown if x.lines), None)   # its picture's own words, for where it is told
     for s in catalogue.screens:
-        if playing and s.kind == "pictures" and s.id == catalogue.beats[playing.beat].backdrop and "name" in s.fields:
+        if playing and s.kind == "pictures" and s.id in {case.value for case in catalogue.beats[playing.beat].backdrop} and "name" in s.fields:
             yield str(s.fields["name"])
     for card in cards:
         yield from _held(catalogue, facts, f"card:{card}", held)

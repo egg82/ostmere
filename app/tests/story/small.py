@@ -47,7 +47,7 @@ def sets(**values: Value) -> Sets:
 
 def beat(name: str, when: Condition = ALWAYS, stage: tuple[str, int] | None = None, light: bool = False, **more: object) -> Beat:
     lands = OnVisit(light) if stage is None else OnStage(CardId(stage[0]), stage[1])
-    made = Beat(BeatId(name), ONE_ID, when, lands, "day", (PersonId("ann"), PersonId("bob")), PlaceId("p"), "", {})
+    made = Beat(BeatId(name), ONE_ID, when, lands, "day", (PersonId("ann"), PersonId("bob")), PlaceId("p"), (), {})
     return replace(made, **more)
 
 

@@ -55,7 +55,7 @@ def beat(src: Source, at: str, r: Json) -> Beat:
     if r.get("light_only") and lands != "light":
         src.problems.append(f"{at}/{r['id']}: light_only is for a scene that lands at light")
     return Beat(BeatId(r["id"]), StretchId(at), src.opened(at, src.when(r["when"])), where, r["light"],
-                people(r, "who"), PlaceId(r["place"]), r["backdrop"], read_sets(r["sets"]), r.get("at_once", False),
+                people(r, "who"), PlaceId(r["place"]), src.always_one(r["backdrop"], "picture", str), read_sets(r["sets"]), r.get("at_once", False),
                 r.get("repeats", False), StateId(r["says"]) if "says" in r else None, people(r, "waits_for"), src.moves(r),
                 tuple((src.when(c["when"]), CardId(c["card"])) for c in r.get("reopens", ())),
                 tuple(Clear(src.when(c["when"]), BeatId(c["scene"]), tuple(StateId(s) for s in c["states"]))

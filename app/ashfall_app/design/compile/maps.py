@@ -1,8 +1,7 @@
 """The sheets of the drawn map (maps.jsonl)."""
-from collections.abc import Callable
 from typing import Any
 
-from ..conditions import ALWAYS, Cases, Condition, Not
+from ..conditions import Condition, Not
 from ..ids import PlaceId
 from ..parts.maps import Ground, Lamps, MapMark, MapName, MapSheet, Point, Points, RimEnd, RimPart, Shape
 from .source import Json, Source, both
@@ -19,9 +18,9 @@ def _sheet(src: Source, r: Json) -> MapSheet:
     lamps = _lamps(src, r["lamps"]) if "lamps" in r else None
     rim = tuple(_rim(src, p, lamps) for p in r.get("rim", ()))
     return MapSheet(
-        r["id"], _word(src, r["title"]), src.when(r["when"]), _cases(src, r["shows"], "shows", str),
-        tuple(MapMark(_page(src, m["place"]), _when(src, m), _cases(src, m["at"], "at", _point)) for m in r["marks"]),
-        tuple(MapName(_word(src, n["text"]), _when(src, n), _cases(src, n["at"], "at", _point)) for n in r["names"]),
+        r["id"], _word(src, r["title"]), src.when(r["when"]), src.always_one(r["shows"], "shows", str),
+        tuple(MapMark(_page(src, m["place"]), _when(src, m), src.always_one(m["at"], "at", _point)) for m in r["marks"]),
+        tuple(MapName(_word(src, n["text"]), _when(src, n), src.always_one(n["at"], "at", _point)) for n in r["names"]),
         tuple(_ground(src, g) for g in r["ground"]),
         lamps, rim,
         src.when(r["rim_from"]) if "rim_from" in r else None,
@@ -47,19 +46,12 @@ def _ground(src: Source, g: Json) -> Ground:
     if len(said) != 1:
         raise ValueError(f"{g['id']} needs one of at, line and box")
     shape, = said
-    return Ground(g["id"], _when(src, g), shape, _cases(src, g[shape.value], shape.value, lambda value: _points(shape, value)))
+    return Ground(g["id"], _when(src, g), shape, src.always_one(g[shape.value], shape.value, lambda value: _points(shape, value)))
 
 
 def _when(src: Source, r: Json) -> Condition:
     """From its `when`, which may be left out, until its `until`."""
     return both(src.when(r.get("when")), *((Not(src.when(r["until"])),) if "until" in r else ()))
-
-
-def _cases[T](src: Source, value: Any, key: str, make: Callable[[Any], T]) -> Cases[T]:
-    cases = src.cases(value, key, make)
-    if cases[-1].when != ALWAYS:
-        raise ValueError(f"no {key} that always holds")
-    return cases
 
 
 def _points(shape: Shape, value: Any) -> Points:
