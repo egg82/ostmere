@@ -89,7 +89,7 @@ def days(d: Desk) -> tuple[DayView, ...]:
     jobs, players = jobs_of_crews(d.at.town)
     working = crews_days(d.at.town)
     can_move = {c.crew for c in d.catalogue.crews if c.open and d.facts.holds(c.when)} & crews - {*sole}
-    theirs = dict.fromkeys((*(w for w in rows if w in crews and w not in here and w not in sole), *(w for w in working if w in crews),
+    theirs = dict.fromkeys((*(w for w in sorted(rows) if w in crews and w not in here and w not in sole), *(w for w in working if w in crews),
                             *(crew for crew in sorted(can_move) if _people(d, crew))))
     crews, named, out = crews | {*sole}, named_alone(d.at.town), kept_out(d.at.town)
     kinds = dict.fromkeys(mixes, DayKind.TOWN_MIX) | dict.fromkeys(crews, DayKind.CREW)
