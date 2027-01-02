@@ -103,6 +103,7 @@
 {"field": "for", "phrase": "one of Prudence's lessons", "kind": "event", "ids": ["game:lesson"]}
 {"field": "for", "phrase": "one of the fevered", "kind": "event", "ids": ["game:case"]}
 {"field": "for", "phrase": "one of the sick", "kind": "event", "ids": ["game:case"]}
+{"field": "for", "phrase": "one who is ill", "kind": "state", "ids": ["sick_n"]}
 {"field": "for", "phrase": "one with sore gums, as many as there are beds of greens", "kind": "state", "ids": ["gums_n"]}
 {"field": "for", "phrase": "other home crew", "kind": "place", "ids": ["town"]}
 {"field": "for", "phrase": "paid_brush_stretch", "kind": "measured", "ids": ["game:brush_stretches_paid"]}
