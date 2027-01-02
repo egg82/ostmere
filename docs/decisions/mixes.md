@@ -237,6 +237,10 @@ the task under way ends, never mid-task, and a head that cannot act holds nothin
 waits (the entries behind it still wait inside the queue). Where the row sits is the player's alone (`Order.below_next`,
 `engine/design/`, "NEXT'S ROW"), never read off a rule's card or wording; every save starts with it at the bottom,
 which is the queue as it always was, and the why-line names Next when it is what outranks a rule.
+The new game has the row too (SC75), with the same order. A project that waits for a store stands in Next, the rule that
+gathers for it stands under, and the project has the hands again after the round in hand. Its save has how many rules
+stand under the row in a tally (`app/ashfall_app/game/save.py`) and not in a field of the day, since the image before
+refuses a field it doesn't know. Without that tally the row is under every rule.
 One queue, two ways in (owner: planning what to build next is where Plan is most useful): Next's Plan adds
 either kind of entry, cards first. It lists every card the queue takes, picked through the card's own path: steps and
 work done again and again, ready now ones included (a build planned while the hands are busy runs after the task under

@@ -22,7 +22,7 @@ export async function rulesPage(change: (view: View) => View = (v) => v, names =
       const a = body.action, was = kept!;
       kept = {
         ...was, actions: was.actions + 1,
-        days: a.kind === "set_rules" ? was.days.map((d) => (d.owner === a.owner ? { ...d, rules: a.rules } : d)) : was.days,
+        days: a.kind === "set_rules" ? was.days.map((d) => (d.owner === a.owner ? { ...d, rules: a.rules, under_next: a.under_next ?? d.under_next } : d)) : was.days,
         mixes: a.kind === "save_mix" ? [...was.mixes, { mix: a.mix, name: a.name!, parts: a.parts, retired: null }] : was.mixes,
       };
       return server.open();

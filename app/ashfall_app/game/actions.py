@@ -99,6 +99,8 @@ class RunMix:
 class SetRules:
     who: PersonId | CrewId
     rules: tuple[Rule, ...]
+    under_next: int | None = None
+    """How many of them, counted from Otherwise, are under Next's row (SC75). None: those that were."""
 
 
 @dataclass(frozen=True)

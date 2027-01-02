@@ -381,7 +381,8 @@
     "and_waits": [],
     "full": [],
     "may_add": [],
-    "kept_out": []
+    "kept_out": [],
+    "under_next": 0
    }
   ],
   "mixes": [
@@ -419,6 +420,7 @@
   "queued_on": null,
   "queued_can": false,
   "queued_next": null,
+  "queued_before": null,
   "orders": [],
   "party_order": null,
   "bill": null,

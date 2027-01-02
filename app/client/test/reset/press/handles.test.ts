@@ -125,10 +125,41 @@ const shown = (row: FakeEl): boolean => { const h = handleOf(row); return h !== 
   key(rows()[2]!, "ArrowUp");
   await wait(60);
   assert.equal(sent(), "summer spring autumn otherwise", "the keys");
+
+  // Next's row among them: what is sent is the rules with how many stand under it, and a rule that passes it changes sides
+  const at = (): string => {
+    const a = p.server.asked.at(-1)!.action;
+    return `${sent().split(" ").slice(0, 3).join(" ")}, ${String(a.kind === "set_rules" && a.under_next)}`;
+  };
+  const list = (): FakeEl[] => p.root.querySelectorAll(".rule-list > li");
+  const stands = (): number => list().findIndex((r) => r.classList.contains("rule-next"));
+  assert.ok(stands() === 3 && shown(list()[3]!));
+  key(rows()[2]!, "ArrowDown");
+  await wait(60);
+  assert.deepEqual([at(), stands()], ["summer spring autumn, 1", 2], "the last rule goes under it, by the keys");
   const asked = p.server.asked.length;
   key(rows()[2]!, "ArrowDown");
   await wait(60);
   assert.equal(p.server.asked.length, asked, "never past otherwise");
+  lay(list());
+  carry(list()[2]!, 50)();
+  await wait(60);
+  assert.deepEqual([at(), stands()], ["summer spring autumn, 3", 0], "Next dragged to the top");
+  lay(list());
+  carry(list()[2]!, 50)();
+  await wait(60);
+  assert.deepEqual([at(), stands()], ["spring summer autumn, 2", 1], "a rule dragged over it goes before it");
+  tapOn(handleOf(list()[2]!)!);
+  tapOn(buttonsOf(list()[2]!)[1]!);
+  await wait(60);
+  assert.deepEqual([at(), stands()], ["spring autumn summer, 2", 1], "two under it change places");
+  tapOn(list()[3]!.querySelector(".rule-tap")!);
+  tapOn(list()[3]!.querySelector(".rule-out")!);
+  await wait(60);
+  assert.deepEqual([at(), stands()], ["spring autumn otherwise, 1", 1], "one under it is taken away, and the other stays there");
+  key(list()[1]!, "ArrowDown");
+  await wait(60);
+  assert.deepEqual([at(), stands()], ["spring autumn otherwise, 0", 2], "back last, which is said too");
 }
 
 // a mix's jobs: their order says which build is paid first, and reaches the save

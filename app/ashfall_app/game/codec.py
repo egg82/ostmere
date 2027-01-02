@@ -1,6 +1,6 @@
 """Frozen dataclasses to and from plain JSON values, driven by their type hints, so no field can be left out by hand.
 
-Every field is written, defaults included, and reading refuses a field that is missing or unknown and a value of another type.
+Every field is written, defaults included, but one that says `written: False`, which save.py keeps in a tally. Reading refuses a field that is missing or unknown and a value of another type.
 Sets and mappings are written sorted, so a value that was read back has its mappings in that order: nothing may depend on it."""
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, fields, is_dataclass
@@ -165,7 +165,7 @@ def _enum(kind: type[Enum]) -> Codec:
 
 def _record(kind: type, tags: Tags, tag: str | None = None) -> Codec:
     hints = get_type_hints(kind)
-    parts = {f.name: codec(hints[f.name], tags) for f in fields(kind)}
+    parts = {f.name: codec(hints[f.name], tags) for f in fields(kind) if f.metadata.get("written", True)}
     head: dict[str, Json] = {} if tag is None else {TAG: tag}
     names = {*head, *parts}
 

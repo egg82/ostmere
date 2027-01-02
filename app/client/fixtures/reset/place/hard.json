@@ -3600,7 +3600,8 @@
     "and_waits": [],
     "full": [],
     "may_add": [],
-    "kept_out": []
+    "kept_out": [],
+    "under_next": 0
    },
    {
     "owner": "p01",
@@ -3631,7 +3632,8 @@
     "and_waits": [],
     "full": [],
     "may_add": [],
-    "kept_out": []
+    "kept_out": [],
+    "under_next": null
    },
    {
     "owner": "p02",
@@ -3662,7 +3664,8 @@
     "and_waits": [],
     "full": [],
     "may_add": [],
-    "kept_out": []
+    "kept_out": [],
+    "under_next": null
    },
    {
     "owner": "g1",
@@ -3693,7 +3696,8 @@
     "and_waits": [],
     "full": [],
     "may_add": [],
-    "kept_out": []
+    "kept_out": [],
+    "under_next": null
    }
   ],
   "mixes": [
@@ -3731,6 +3735,7 @@
   "queued_on": null,
   "queued_can": false,
   "queued_next": null,
+  "queued_before": null,
   "orders": [],
   "party_order": null,
   "bill": null,
