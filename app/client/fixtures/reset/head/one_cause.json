@@ -1911,6 +1911,14 @@
     "text": "{n} of {all}"
    },
    {
+    "word": "bar_says",
+    "text": "{name}'s bar is at {n} out of 100."
+   },
+   {
+    "word": "bar_adds",
+    "text": "This walk would add {n}."
+   },
+   {
     "word": "first_short",
     "text": "{place} goes short first."
    },

@@ -122,7 +122,7 @@ class Board implements Part {
     const bar = this.last?.bars?.find((b) => b.person === t.id);   // a server of the image before this one sends none
     this.rows.get(t.id)!.draw({
       name: t.name, picked, full: card.most > 1 && ids.length >= card.most, under,
-      kept: hurt ?? other?.kept ?? this.last?.cannot_go.find((k) => k.person === t.id)?.because ?? null, hurt: hurt !== null, bar: bar ? walkersBar(bar) : null,
+      kept: hurt ?? other?.kept ?? this.last?.cannot_go.find((k) => k.person === t.id)?.because ?? null, hurt: hurt !== null, bar: bar ? walkersBar(this.ctx, bar) : null,
     });
   }
 
