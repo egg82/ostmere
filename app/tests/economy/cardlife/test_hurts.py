@@ -162,7 +162,7 @@ def test_what_a_hurt_clears_is_told_at_the_visit_that_gets_them_up_after_its_day
 
 
 def test_every_hurt_on_the_sheets_is_a_number_of_days_for_somebody(made: Catalogue) -> None:
-    assert len(made.hurts) == 23
+    assert len(made.hurts) == 24
     for rate in made.hurts:
         assert rate.unit in ("days", "weeks") and rate.per is Per.ONCE and isinstance(rate.amount, Fraction) and rate.reaches, rate.id
     assert all(state in made.states for state in DOWN) and OTHER not in made.cards

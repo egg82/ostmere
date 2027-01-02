@@ -511,6 +511,9 @@
 {"id": "cause_old_oil_lamps", "kind": "cause", "text": "Lamps burning old oil", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_road_lamps", "kind": "cause", "text": "Lamps on the road", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_setters_food", "kind": "cause", "text": "Food for the setters", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_clerk_food", "kind": "cause", "text": "Food for the clerk", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_clerks_food", "kind": "cause", "text": "Food for the clerks from the stamp office", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_water_food", "kind": "cause", "text": "Food for the clerks from the water office", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_oil_balance", "kind": "cause", "text": "Town and road lamps, less the oil made", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_house_lamp", "kind": "cause", "text": "The lamp in the lamp-house", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_hearth_waits", "kind": "cause", "text": "The Hearth's fire", "where": "stores", "serves": "SC46", "from": "new"}
