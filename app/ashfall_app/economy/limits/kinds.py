@@ -14,11 +14,12 @@ from ...design.until_change.same import Same
 from ...engine.core.ids import CardId, StoreId
 from ..hands.hours import HAND_HOURS
 from ..nights.jars import in_jars as in_jars
+from ..settling.counts import COUNTED
 from ..skills.tops import OF_THE_HEAT
 from .later import town_stores
 
-IN_HOURS: Mapping[str, int] = {"hand_hours": 1, "people_days": 24}
-"""What a line of the bill takes in hours, each by its hand-hours: a person's day is 24. `crew_days` go with the counts of iv-6, which nothing works out yet."""
+IN_HOURS: Mapping[str, int] = {"hand_hours": 1, "people_days": 24, "crew_days": 48}
+"""What a line of the bill takes in hours, each by its hand-hours: a person's day is 24, and a crew's day is two people's."""
 
 CART_DAYS = StoreId("cart_days")
 NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), CART_DAYS}
@@ -230,7 +231,7 @@ def reached(effect: Effect) -> tuple[Effect, ...]:
 
 def counted(effect: Effect) -> bool:
     """False: it goes by a count, or by a part of what each section holds, that nothing works out yet."""
-    return effect.unit in (None, *IN_HOURS) and not any(isinstance(t, Measured) for t in effect.each)
+    return effect.unit in (None, *IN_HOURS) and not any(isinstance(t, Measured) and t not in COUNTED for t in effect.each)
 
 
 def spoils(effect: Effect) -> bool:

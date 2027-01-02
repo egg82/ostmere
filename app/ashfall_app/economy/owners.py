@@ -57,12 +57,12 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            # A cost that i-2/r_mary_wall takes already.
            On.YIELD: {"percent": 2}, On.HOURS: {"claim": 4, "visit": 9}},
     "E5": {On.CAP: {"people": 4, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
-           On.STORE: {"counted": 12}, On.HOURS: {"to have": 1, "people": 6}},
+           On.STORE: {"counted": 10}, On.HOURS: {"to have": 1, "people": 6}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent": 2}},
     "E10": {On.CAP: {"season": 11, "week": 2}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 4},
             On.STORE: {"loads": 2, "fires season": 1},
-            On.HOURS: {"season": 54}},
+            On.HOURS: {"season": 53}},
     "S1": {On.CAP: {"carts": 1, "loads": 2, "fraction_of_load": 1, "percent": 1, "legs_guarded": 1,
                     "teams": 1},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
