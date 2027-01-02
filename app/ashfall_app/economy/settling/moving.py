@@ -57,7 +57,7 @@ def crossings(at: Instant) -> list[int]:
         out.append(reaches(at.table.rates.get(store, NONE) + at.table.piles.get((card, store), NONE), economy.time, more))
     out += [reaches(hands, economy.time, left_now(economy, economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
-    out += [*(case.ends for case in economy.cases), *pool_turns(at), *clears_at(at.town)]
+    out += [*pool_turns(at), *clears_at(at.town)]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 

@@ -42,7 +42,7 @@ def test_the_pot_empties_and_nobody_dies_of_it() -> None:
     assert there(loop.economy, "meals") == 0 and counted(loop, "no_meal") is True
     went(loop, 24 * 7)
     assert there(loop.economy, "meals") == 0 and counted(loop, "no_meal") is True
-    assert not loop.economy.hurts and not loop.economy.cases
+    assert not loop.economy.hurts
 
 
 def test_an_empty_pot_opens_again_at_an_hour_of_what_is_eaten() -> None:

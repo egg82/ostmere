@@ -617,6 +617,7 @@
 {"field": "for", "value": "notch on Marian's sticks, on each run", "what": "each notch on Marian's sticks, on every run"}
 {"field": "for", "value": "one of the fevered", "what": "each of the sick who has a fever"}
 {"field": "for", "value": "one of the sick", "what": "each of the sick, sick_n of them"}
+{"field": "for", "value": "one who is ill", "what": "each of the ill, sick_n of them"}
 {"field": "for", "value": "one with sore gums, as many as there are beds of greens", "what": "each of the sick with sore gums, gums_n of them, but no more than there are beds of greens"}
 {"field": "for", "value": "other home crew", "what": "each crew at home but that one"}
 {"field": "for", "value": "paid_brush_stretch", "what": "each brush stretch of the causeway whose upkeep is paid for"}
