@@ -173,7 +173,7 @@ def drawn(catalogue: Catalogue, facts: KeptFacts, name: str, light: Light, now: 
         return Placed(facts, name, at, {spot.id: spot.instead for spot in spots}, catalogue.cards, things,
                       {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded, **beside},
                       here | {p: (Case(ALWAYS, True),) for p in (*beside, *there.crowded)}, {f.person: (f.x, f.y) for f in there.figures},
-                      states_of(rows), feet_of(rows, side), grounds_of(spots),
+                      states_of(rows), feet_of(rows, side, name), grounds_of(spots),
                       layers_of(rows), files.flames, side, anybodys, cold,
                       unlit_of(rows), over_of(rows), inside, staged.who if staged else (), step_of(record, theirs))
 

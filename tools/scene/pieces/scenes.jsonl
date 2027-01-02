@@ -677,7 +677,7 @@
 {"record": "iv-3/water_sitting", "piece": "warm_street", "day": "offices", "night": "offices", "fit": "near", "wants": "their hands laid flat on the desks"}
 {"record": "iv-3/ward_stone_heron", "day": "heron_side", "night": "heron_side", "fit": "near", "wants": "a small cat cut on the underneath"}
 {"record": "iv-3/hall_kettle", "piece": "crocks_and_pots", "day": "kettle_hung", "night": "kettle_hung_steam", "fit": "near", "wants": "a kettle with a spout and a handle"}
-{"record": "iv-3/registry_presses", "day": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "night": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "fit": "near", "wants": "frost on the handles, and only the nearest shelves burned through"}
+{"record": "iv-3/registry_presses", "day": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "night": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "fit": "near", "wants": "frost on the handles"}
 {"record": "iv-3/hollow_forms", "foot": [412, 166], "piece": "old_papers", "day": "forms_round", "night": "forms_round_lit", "fit": "near", "wants": "forms with ruled boxes, in squared piles"}
 {"record": "iv-3/chronicle_gap", "piece": "sealed_book", "day": "ruled_gap", "night": "closed", "fit": "near", "wants": "the chronicle's own binding"}
 {"record": "iv-3/board_top", "piece": "tally_boards", "day": "top_wiped", "night": "top_wiped", "fit": "near", "wants": "names written beside the jobs"}
@@ -723,7 +723,7 @@
 {"record": "iv-5/row_glow_after", "foot": [262, 84], "day": null, "night": "wide", "fit": "near", "wants": "grey smoke a long way off by day and above the glow at night"}
 {"record": "iv-5/row_cold", "day": "stores_burned", "night": "stores_burned", "fit": "best", "wants": null}
 {"record": "iv-5/row_slow", "day": "stores_idle", "night": "stores_idle", "fit": "near", "wants": "no light in the stores at night"}
-{"record": "iv-6/kate_stone", "foot": [28, 10], "day_foot": [-18, 14], "piece": "old_papers", "day": "stone_on_forms", "night": "stone_on_forms", "fit": "near", "wants": "the stone's own squared cut"}
+{"record": "iv-6/kate_stone", "foot": [28, 10], "day_foot": [44, 26], "hall_foot": [-38, 9], "piece": "old_papers", "day": "stone_on_forms_back", "night": "stone_on_forms", "fit": "best", "wants": null}
 {"record": "iv-6/drift_ash", "piece": "black_ash", "day": "ash_falling", "night": "ash_falling_night", "fit": "near", "wants": "the lamps clear and yellow at night"}
 {"record": "iv-6/sunk_stretches", "day": "way_round", "night": "way_round", "fit": "near", "wants": "a lamp at each end of the way round at night"}
 {"record": "iv-6/nest_over_door", "day": "over_doorway", "night": "over_doorway", "fit": "near", "wants": "lines of writing, the gap at the floor, and wasps out by day"}
