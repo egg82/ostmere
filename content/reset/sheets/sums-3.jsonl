@@ -59,7 +59,6 @@
 {"stretch": "v-4", "from": "the days looked in on before the crew digs instead: trip_2's rule", "source": "2"}
 {"stretch": "v-4", "from": "the days looked in on before the crew digs instead: trip_3's rule", "source": "4"}
 {"stretch": "v-4", "from": "the days of William's walk west and back, on the party board", "source": "game:william_walk_days"}
-{"stretch": "v-4", "from": "the season card's count", "source": "game:season_card_count"}
 {"stretch": "v-4", "from": "who went down the crack", "source": "game:crack_walker"}
 {"stretch": "v-5", "from": "away", "source": "away"}
 {"stretch": "v-5", "from": "carts that reached the watch in seven days", "source": "game:carts_watch_week"}
@@ -144,8 +143,6 @@
 {"stretch": "after-the-ending", "from": "hours_out of walk_west, in days", "source": "there:walk_west / 24", "as": "words"}
 {"stretch": "after-the-ending", "from": "hours_out of watch_back", "source": "there:watch_back", "as": "words"}
 {"stretch": "after-the-ending", "from": "names on the roll", "source": "game:roll_names"}
-{"stretch": "after-the-ending", "from": "r_hands_browns", "source": "rate:after-the-ending/r_hands_browns"}
-{"stretch": "after-the-ending", "from": "r_hands_rippons", "source": "rate:after-the-ending/r_hands_rippons"}
 {"stretch": "after-the-ending", "from": "r_lead_hall", "source": "rate:after-the-ending/r_lead_hall"}
 {"stretch": "after-the-ending", "from": "r_pot_browns, without its minus", "source": "abs(rate:after-the-ending/r_pot_browns)"}
 {"stretch": "after-the-ending", "from": "r_pot_rippons, without its minus", "source": "abs(rate:after-the-ending/r_pot_rippons)"}
