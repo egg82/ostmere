@@ -89,7 +89,7 @@ def test_the_times_that_are_not_a_trips_own_say_which(made: Catalogue) -> None:
     """Ruling 390: `in` on a `time` rate."""
     meant = {e.id: e.meant for e in made.effects.values() if e.on is On.TIME and e.meant}
     assert meant == {"iii-8/r_run_days": Meant.BETWEEN,
-                     **{i: Meant.WORK for i in ("i-6/r_cart", "i-6/r_robert_bench", "i-7/r_bread_road", "i-7/r_press_tired", "i-7/r_lead_martin")}}
+                     **{i: Meant.WORK for i in ("i-6/r_cart", "i-6/r_robert_bench", "i-7/r_bread_road", "i-7/r_press_tired", "i-7/r_lead_martin", "iv-3/r_break_lens")}}
 
 
 def test_walks_fill_a_bar_until_one_more_would_and_the_nights_at_home_empty_it(made: Catalogue) -> None:
