@@ -1,6 +1,7 @@
 """The order waits for the next light, and a feed is paid for as it is added and at each dawn (EN113, EN114)."""
 from collections.abc import Mapping
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 
@@ -194,3 +195,13 @@ def test_a_town_isnt_settled_as_one_with_another_order_or_other_feeds(made: Cata
     assert known.like(now)
     placed = {**(now.orders.placed or {}), StateId("chain_way"): way}
     assert not known.like(replace(now, orders=replace(now.orders, placed=placed, feeds_paid=feeds)))
+
+
+def test_each_keeper_at_work_takes_one_off_what_the_working_gives_and_never_below_none(made: Catalogue) -> None:
+    def moves(**says: Value) -> Fraction:
+        chain = working(Town(made, 0, keepers_way="work", **says).loop().now().town)
+        assert chain is not None
+        return chain.moves
+
+    assert [moves(keepers_out=0) - moves(keepers_out=n) for n in (0, 1, 6)] == [0, 1, 6]
+    assert moves(keepers_out=6, seam="held", anchor_at="post") == 0
