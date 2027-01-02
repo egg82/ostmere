@@ -269,8 +269,6 @@
 {"stretch": "iv-5", "from": "hours_out of row_sealing, with the live rates on it, in words with the unit", "source": "(out:row_sealing - flats:row_sealing) / 24", "as": "days"}
 {"stretch": "iv-5", "from": "hours_out of row_strip, with the live rates on it, in words with the unit", "source": "(out:row_strip - flats:row_strip) / 24", "as": "days"}
 {"stretch": "iv-5", "from": "hours_out of row_tally, with the live rates on it, in words with the unit", "source": "(out:row_tally - flats:row_tally) / 24", "as": "days"}
-{"stretch": "iv-5", "from": "nights of charcoal at the watch", "source": "store:charcoal / game:watch_sacks_night"}
-{"stretch": "iv-5", "from": "nights of charcoal in the town's woodshed", "source": "game:woodshed_nights"}
 {"stretch": "iv-5", "from": "nights the causeway and the walks would have burned the jars that were lost, at r_old_oil_burn, or at r_old_oil_burn_clear once the Still is over", "source": "game:jars_burned_nights"}
 {"stretch": "iv-5", "from": "nights the jars last, at r_old_oil_burn, or at r_old_oil_burn_clear out of the Still, with the word night or nights", "source": [{"when": "season=still", "source": "down(game:old_oil / rate:iv-5/r_old_oil_burn)"}, {"when": "always", "source": "down(game:old_oil / rate:iv-5/r_old_oil_burn_clear)"}], "as": "noun:night"}
 {"stretch": "iv-5", "from": "nights the store lasts with every face open, with the word night or nights", "source": "game:store_nights", "as": "noun:night"}
@@ -340,7 +338,6 @@
 {"stretch": "iv-6", "from": "hours_out of water_burning, with the live rates on it, in words with the unit", "source": "(out:water_burning - flats:water_burning) / 24", "as": "days"}
 {"stretch": "iv-6", "from": "hours_out of water_strip_last, with the live rates on it, in words with the unit", "source": "(out:water_strip_last - flats:water_strip_last) / 24", "as": "days"}
 {"stretch": "iv-6", "from": "iii-8 r_bundles_rot times the bundles in one brush section (input:section.bundles), rounded up", "source": "up(rate:iii-8/r_bundles_rot * input:section.bundles@lay_way=fascines)", "as": "words"}
-{"stretch": "iv-6", "from": "names found for the water office's clerks who are still there", "source": "game:clerk_names_left"}
 {"stretch": "iv-6", "from": "pays of water_strip_last", "source": "pays:water_strip_last.silver + pays:water_strip_last.old_paper + pays:water_strip_last.iron"}
 {"stretch": "iv-6", "from": "r_ash_again_cord", "source": "abs(rate:iv-6/r_ash_again_cord)"}
 {"stretch": "iv-6", "from": "r_ash_again_stone", "source": "abs(rate:iv-6/r_ash_again_stone)"}
