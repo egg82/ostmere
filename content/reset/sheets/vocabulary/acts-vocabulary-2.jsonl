@@ -668,6 +668,7 @@
 {"field": "for", "value": "stone section", "what": "each section of the causeway laid in stone"}
 {"field": "for", "value": "stretch", "what": "each stretch of a lit road"}
 {"field": "for", "value": "stretch of the road", "what": "each stretch of the lamp road"}
+{"field": "for", "value": "stretch_lamp", "what": "each lamp that the stretch the party is on will have, as its card is set"}
 {"field": "for", "value": "sunk_brush_stretch", "what": "each brush stretch under the ash: sunk_n of them, but no more than laid_bundles"}
 {"field": "for", "value": "sunk_stone_stretch", "what": "each stone stretch under the ash: sunk_n less laid_bundles, and never below none"}
 {"field": "for", "value": "sunk_stretch", "what": "each stretch under the ash, sunk_n of them"}

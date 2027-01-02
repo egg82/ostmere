@@ -4,11 +4,16 @@ from collections.abc import Callable, Mapping
 from fractions import Fraction
 
 from ...design.conditions import Fact
+from ...design.cards import Card
 from ...design.ids import EffectId, PlaceId
 from ...design.saying.sums import Answer, NoNumber
+from ...engine.core.ids import CardId
 from ...engine.core.units import QUANTITY_SCALE
+from ..cards import goes_now, state_of
 from ..nights.counted import CARTS_ROBBED
 from ..plan import POST_FUEL
+from ..stages import finished
+from ..walkers.road_loads import on_stretch, room
 from .asked import TownAsked, amount
 
 SIXTH = 5
@@ -30,8 +35,21 @@ def _fuel_carts(town: TownAsked) -> Fraction:
     return Fraction(math.ceil(Fraction(sent, QUANTITY_SCALE) / amount(town.catalogue.effects[ONE_CART])))
 
 
+def _stretch(town: TownAsked) -> Card:
+    """The first that isn't done, and the last once they all are."""
+    cards = [town.catalogue.cards[name] for name in STRETCH_CARDS]
+    return next((c for c in cards if not finished(state_of(town.at.town.economy, c.id), c)), cards[-1])
+
+
+def _party_room(town: TownAsked) -> Fraction:
+    card = _stretch(town)
+    return room(town.at.town, card, goes_now(town.at.town, card))
+
+
+STRETCH_CARDS = CardId("road_1"), CardId("road_2"), CardId("road_3")
 POST, ONE_CART = PlaceId("post"), EffectId("iii-5/r_cart_one")
 ROAD: Mapping[str, Callable[[TownAsked], Answer]] = {
     "nights_to_sixth": _nights_to_sixth, "fuel_carts_road": _fuel_carts,
     "carts_robbed": lambda town: Fraction(town.at.town.economy.tallies.get(CARTS_ROBBED, 0)),
+    "stretch_loads": lambda town: on_stretch(town.at.town, _stretch(town)), "party_loads_less_food": _party_room,
 }
