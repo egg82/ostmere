@@ -133,6 +133,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `stands` puts somebody, or a scene record, at a spot of the backdrop for that scene's picture only, whatever their own record
   says: by a person of its `who`, `{"spot", "pose"}`, and by a scene record's id (`the_dog`), `{"spot", "side"}`: it is drawn
   as its `day` or `night` drawing. Without `pose` or `side` they keep their own.
+- Somebody who is out on a job that takes them away as the scene happens isn't drawn in it, unless they speak in the version that plays, the scene lands on that job
+  or one that a later stage of it needs, or they came home from a job that it lands on or reads `sent:` of (ruling 1305). No `leaves_out` is needed for that.
 - `heard` is a list of people in the beat's `who` whom the scene only hears, from somewhere else. They may speak in it and aren't drawn for it, and it counts as meeting only those who do speak.
 - `leaves_out` is a list of `{"person", "when"}`, as on a card: somebody of the beat's `who` who isn't there while the `when` holds, such as whoever wasn't sent.
   They aren't drawn in its picture, `waits_for` doesn't wait for them, nor does the scene wait for the player. Whoever speaks in the version that plays is there
