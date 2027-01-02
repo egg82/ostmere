@@ -7,7 +7,7 @@ from ..cardlife.places import one_or_the_player, places_of
 from ..stages import own_trip
 from ..stores import Town
 
-COMES_BACK = frozenset({Why.BUSY, Why.HURT})
+COMES_BACK = frozenset({Why.BUSY, Why.HURT, Why.BAR})
 
 
 def waits_home(town: Town, card: Card) -> bool:
@@ -35,7 +35,7 @@ def goes_again_with(town: Town, card: Card) -> tuple[PersonId, ...]:
         return ()
     last, could = state_of(town.economy, card.id).last_trip, tuple(dict.fromkeys((*card.doer.come, *card.doer.if_empty)))
     people = last.people if last else could if len(could) == 1 else ()
-    kept = [c for p in people if (c := why_not(town, card, p)) and not (p == PLAYER and c.why is Why.BUSY)]
+    kept = [c for p in people if (c := why_not(town, card, p, people)) and not (p == PLAYER and c.why is Why.BUSY)]
     return people if not kept and set(people) <= set(could) and card.doer.least <= len(people) <= places_of(town, card) else ()
 
 

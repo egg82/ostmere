@@ -694,7 +694,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c01",
@@ -892,7 +893,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c02",
@@ -997,7 +999,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c03",
@@ -1102,7 +1105,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c04",
@@ -1188,7 +1192,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c05",
@@ -1273,7 +1278,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c06",
@@ -1378,7 +1384,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c07",
@@ -1483,7 +1490,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c08",
@@ -1578,7 +1586,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c09",
@@ -1678,7 +1687,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c10",
@@ -1773,7 +1783,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c11",
@@ -1868,7 +1879,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c12",
@@ -1963,7 +1975,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c13",
@@ -2058,7 +2071,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c14",
@@ -2162,7 +2176,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c15",
@@ -2247,7 +2262,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c16",
@@ -2342,7 +2358,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c17",
@@ -2437,7 +2454,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c18",
@@ -2532,7 +2550,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c19",
@@ -2627,7 +2646,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c20",
@@ -2899,7 +2919,8 @@
        "units": 10800000
       }
      ],
-     "hurts": []
+     "hurts": [],
+     "bars": []
     },
     "usual": [],
     "settings": [],
@@ -2952,7 +2973,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c21",
@@ -3047,7 +3069,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c22",
@@ -3142,7 +3165,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c23",
@@ -3237,7 +3261,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c24",
@@ -3332,7 +3357,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c25",
@@ -3427,7 +3453,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c26",
@@ -3522,7 +3549,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c27",
@@ -3617,7 +3645,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c28",
@@ -3688,7 +3717,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c29",
@@ -3804,7 +3834,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    }
   ],
   "others_jobs": [],
@@ -6586,6 +6617,14 @@
     "text": "{n} of {all}"
    },
    {
+    "word": "bar_says",
+    "text": "{name}'s bar is at {n} out of 100."
+   },
+   {
+    "word": "bar_adds",
+    "text": "This walk would add {n}."
+   },
+   {
     "word": "first_short",
     "text": "{place} goes short first."
    },
@@ -6775,7 +6814,7 @@
    },
    {
     "word": "season_next_one",
-    "text": "{season} comes next, in a day at most."
+    "text": "{season} comes next, any day now."
    },
    {
     "word": "season_open",

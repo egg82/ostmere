@@ -101,7 +101,7 @@ class Cards:
             r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False),
             r.get("at_share", False), src.cases(r["spot"], "spot", src.spot) if "spot" in r else (), r.get("lesson", False),
             self.left(r), told(r["pays"]), r.get("passes", False), r.get("glows", False),
-            self.practice(r), r.get("on_tasks", False), home_between=r.get("home_between", False),
+            self.practice(r), r.get("on_tasks", False), home_between=r.get("home_between", False), bars=r.get("bars", False),
             more_hh=self.more.get(CardId(name), ()) if r["stages"] else ())
         ends_in_time(made)
         return made

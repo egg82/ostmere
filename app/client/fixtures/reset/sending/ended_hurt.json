@@ -850,7 +850,8 @@
        "bed_until": 17193600,
        "work_until": 17539200
       }
-     ]
+     ],
+     "bars": []
     },
     "usual": [
      "p00",
@@ -901,7 +902,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c21",
@@ -974,7 +976,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c22",
@@ -1047,7 +1050,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c23",
@@ -1121,7 +1125,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c24",
@@ -1196,7 +1201,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c25",
@@ -1270,7 +1276,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c26",
@@ -1341,7 +1348,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    }
   ],
   "others_jobs": [],
@@ -3995,6 +4003,14 @@
     "text": "{n} of {all}"
    },
    {
+    "word": "bar_says",
+    "text": "{name}'s bar is at {n} out of 100."
+   },
+   {
+    "word": "bar_adds",
+    "text": "This walk would add {n}."
+   },
+   {
     "word": "first_short",
     "text": "{place} goes short first."
    },
@@ -4184,7 +4200,7 @@
    },
    {
     "word": "season_next_one",
-    "text": "{season} comes next, in a day at most."
+    "text": "{season} comes next, any day now."
    },
    {
     "word": "season_open",

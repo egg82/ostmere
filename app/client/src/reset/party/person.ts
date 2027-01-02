@@ -12,6 +12,7 @@ export interface Seen {
   hurt: boolean;
   /** There is no place for them. */
   full: boolean;
+  bar: HTMLElement | null;
   /** What stands under the name. */
   under: HTMLElement[];
 }
@@ -35,12 +36,12 @@ export class PersonRow {
     this.node.append(this.tap);
   }
 
-  draw({ name, picked, kept, hurt, full, under }: Seen): void {
+  draw({ name, picked, kept, hurt, full, bar, under }: Seen): void {
     setText(this.name, name);
     this.tap.setAttribute("aria-pressed", String(picked));
     if (!picked && (full || kept !== null)) this.tap.setAttribute("aria-disabled", "true");
     else this.tap.removeAttribute("aria-disabled");
     this.node.classList.toggle("kept", kept !== null);
-    this.under.replaceChildren(" ", ...(kept === null ? [] : [el("span", hurt ? "why-kept hurt-until" : "why-kept", kept)]), ...under);
+    this.under.replaceChildren(" ", ...(bar ? [bar, " "] : []), ...(kept === null ? [] : [el("span", hurt ? "why-kept hurt-until" : "why-kept", kept)]), ...under);
   }
 }

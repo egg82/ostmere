@@ -37,7 +37,7 @@
 {"id": "card_heard_told", "in": "card:o_heard", "seq": 1, "who": "telling", "when": "always", "text": "Constance counted forty sacks in the cellar, and she's told everybody there are thirty-four. Whatever you say to her or to Martin can't be taken back.", "from": "new"}
 {"id": "row_o_heard", "in": "row:o_heard", "seq": 1, "who": "telling", "when": "always", "text": "What do you do about Constance's count?", "from": "new"}
 {"id": "btn_heard_her", "in": "card:btn_heard_her", "seq": 1, "who": "telling", "when": "always", "text": "Tell Constance what she said", "from": "new"}
-{"id": "card_heard_her", "in": "card:card_heard_her", "seq": 1, "who": "telling", "when": "always", "text": "She hears it from you, and you don't tell the others. She'll decide what happens to the other six sacks. If she gives them up for the pot, there'll be no spare food left in the cellar later on.", "from": "new"}
+{"id": "card_heard_her", "in": "card:card_heard_her", "seq": 1, "who": "telling", "when": "always", "text": "She hears it from you, and you don't tell the others. She'll decide what happens to the food she left out. If she gives them up for the pot, there'll be no spare food left in the cellar later on.", "from": "new"}
 {"id": "btn_heard_martin", "in": "card:btn_heard_martin", "seq": 1, "who": "telling", "when": "always", "text": "Tell Martin", "from": "new"}
 {"id": "card_heard_martin", "in": "card:card_heard_martin", "seq": 1, "who": "telling", "when": "always", "text": "Martin will count the sacks himself and tell everybody at supper, so the whole town will know what there is.", "from": "new"}
 {"id": "btn_heard_keep", "in": "card:btn_heard_keep", "seq": 1, "who": "telling", "when": "always", "text": "Say nothing", "from": "new"}
