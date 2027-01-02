@@ -117,7 +117,7 @@ def kept_away(beat: Beat, work: Working, lines: tuple[Line, ...] | None = None) 
     return any(not works_past(work.catalogue, beat, work.catalogue.cards[card], work.facts) for card in jobs)
 
 
-def left_out(beat: Beat, facts: Facts, lines: Iterable[Line], out: Set[PersonId] = frozenset()) -> frozenset[PersonId]:
+def left_out(beat: Beat, facts: Facts, lines: Iterable[Line], out: frozenset[PersonId] = frozenset()) -> frozenset[PersonId]:
     """Who isn't there: those its sheet leaves out (ruling 1209), and those `out` on a job (ruling 1305), whom only its picture goes by.
     Whoever says one of `lines`, the scene's own, always is."""
     return (out | frozenset(person for person, when in beat.leaves_out if facts.holds(when))) - {PersonId(line.who) for line in lines}
