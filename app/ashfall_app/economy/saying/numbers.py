@@ -15,7 +15,6 @@ from ...design.sum_language import Ref
 from ...engine.core.ids import AnswerId, OfferId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..cardlife.odds import odds_of, percents
-from ..cardlife.parties import hours_of, with_rates
 from ..cards import base, goes_now, state_of
 from ..changes import price as price_of
 from ..hands.gives import an_hour
@@ -24,6 +23,7 @@ from ..settling.by_facts import people_in
 from ..skills.tops import faster, paced
 from ..stages import OWN_DAYS, own_days, price
 from ..stores import acts_now, amount_in, cap, cut, mouths, used_with
+from ..walkers.crossing import hours_of, with_rates
 from .asked import HOUR, TownAsked, amount, of, there
 from .named import NAMED
 from .share_days import full_days, share_days
@@ -121,12 +121,12 @@ def _makes(town: TownNumbers, ref: Ref) -> Answer:
 
 def _out(town: TownNumbers, ref: Ref) -> Answer:
     card = town.card(ref)
-    return with_rates(town.at.town, card, base(card, town.facts)) / paced(card, town.facts, town.at.town.plan.paced) / HOUR
+    return with_rates(town.at.town, card, base(card, town.facts), goes_now(town.at.town, card)) / paced(card, town.facts, town.at.town.plan.paced) / HOUR
 
 
 def _flats(town: TownNumbers, ref: Ref) -> Answer:
     card = town.card(ref)
-    return hours_of(town.at.town, card, base(card, town.facts))[1] / HOUR
+    return hours_of(town.at.town, card, base(card, town.facts), goes_now(town.at.town, card))[1] / HOUR
 
 
 def _odds(town: TownNumbers, ref: Ref) -> Answer:
