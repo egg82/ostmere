@@ -162,7 +162,7 @@
 {"stretch": "iv-3", "from": "crossing of test_heron, with every live rate on the crossing, in words with the unit", "source": "flats:test_heron / 24", "as": "days"}
 {"stretch": "iv-3", "from": "crossing of water_strip, with every live rate on the crossing, in words with the unit", "source": "flats:water_strip / 24", "as": "days"}
 {"stretch": "iv-3", "from": "crossing of water_walk, with every live rate on the crossing, in words with the unit", "source": "flats:water_walk / 24", "as": "days"}
-{"stretch": "iv-3", "from": "days at the share that is set, with the crossing", "source": "game:card_days_share"}
+{"stretch": "iv-3", "from": "days at the full share, with the crossing", "source": "game:card_days_share"}
 {"stretch": "iv-3", "from": "days left at the share that is set, with the crossing", "source": "game:job_days_left", "as": "noun:day"}
 {"stretch": "iv-3", "from": "days since the Clear began", "source": "game:days_clear_began"}
 {"stretch": "iv-3", "from": "days since the board's order was changed", "source": "game:days_order_changed"}
