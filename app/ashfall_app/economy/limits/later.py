@@ -9,16 +9,11 @@ FIRST_GOODS = EffectId("iii-8/r_first_goods")
 """Paid as its scene takes the first run's load (limits/runs.py), and never as a rate that fires."""
 
 OWED_RATES: Mapping[str, tuple[str, ...]] = {
-    "E5": ("iv-2/r_clerks_bed", "iv-3/r_water_bed", "iv-3/r_bedstones_low"),
     "S1": ("ii-7/r_post_bare", "v-3/r_ounce_turned", "v-3/r_house_turned"),
     "S2": ("ii-7/r_edward_beds",),
-    "S3": ("iv-6/r_pupil_metal", "iv-7/r_crack_lens"),
-    "S4": ("iv-1/r_sheet_load", "iv-1/r_clerk_load",
-           "iv-1/r_run_more", "iv-1/r_run_less", "iv-1/r_run_gut_more", "iv-1/r_run_gut_less", "iv-1/r_run_again",
-           "iv-3/r_water_load", "iv-4/r_letter_space", "iv-6/r_deep_trip", "iv-6/r_cold_shut",
-           "iv-1/price_run/pays/0", "iv-5/r_marian_price"),
-    "S5": ("iv-4/r_lens_crates", "iv-4/r_lens_crate",
-           "iv-6/r_cold_burn_wood"),
+    "S3": ("iv-7/r_crack_lens",),
+    "S4": ("iv-6/r_cold_shut",),
+    "S5": ("iv-6/r_cold_burn_wood",),
     "S6": ("v-2/r_gully_cauk", "v-3/r_lit_cauk", "v-5/r_house_far_cauk", "v-5/r_crock_keep", "v-5/r_crock_gone",
            "v-3/r_piece_cauk", "v-3/r_new_claim", "v-4/r_ward_cauk", "v-5/r_partner"),
     "S7": ("after-the-ending/r_lead_roof", "after-the-ending/r_rim_half"),

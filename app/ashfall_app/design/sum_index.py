@@ -131,7 +131,7 @@ class Index:
 
     def _card_only(self, kind: str, arg: str) -> None:
         card = self.card(arg)
-        if kind == "stages" and not card.get("stages"):
+        if kind in ("stages", "full_days") and not card.get("stages"):
             raise Bad(f"{arg} has no stages")
         if kind == "by_itself" and card.get("by_itself") is None:
             raise Bad(f"{arg} makes nothing by itself")
@@ -189,5 +189,5 @@ class Index:
         "work": _card_only, "stages": _card_only, "stage": _card_only, "ready": _card_only, "by_itself": _card_only,
         "makes": _per_hour, "uses": _per_hour, "now": _per_hour, "out": _out, "there": _out, "flats": _out,
         "slots": _who, "least": _who, "store": _store, "cap": _store, "lasts": _store, "stock_lasts": _store,
-        "days": _when, "visited": _when, "odds": _odds, "people": _named, "game": _named,
+        "full_days": _card_only, "days": _when, "visited": _when, "odds": _odds, "people": _named, "game": _named,
     }

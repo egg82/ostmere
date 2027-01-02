@@ -51,7 +51,6 @@
 {"name": "game:risky_jobs", "means": "how many times the player has been sent on a risky job"}
 {"name": "game:scribes_whole", "means": "whole scribes in town: Kate, Prudence, and Denis once he counts"}
 {"name": "game:beds_empty", "means": "beds in town with nobody in them"}
-{"name": "game:clerks_at_desks", "means": "clerks still at their desks in the stamp office street"}
 {"name": "game:daily_jobs", "means": "jobs that need somebody every day"}
 {"name": "game:people_free", "means": "people free to work"}
 {"name": "game:scribes_free", "means": "whole scribes with nobody sitting beside them"}
@@ -62,7 +61,6 @@
 {"name": "game:days_order_changed", "means": "days since the board's order was changed"}
 {"name": "game:fingers_lost", "means": "fingers lawrence_hand has lost to the nights outside"}
 {"name": "game:nights_out_share", "means": "nights he would be out there at the share that is set"}
-{"name": "game:card_days_share", "means": "the card's work at the share that is set, with the crossing"}
 {"name": "game:card_days_kate", "means": "the card's work for Kate's crew"}
 {"name": "game:sheets_finished", "means": "sheets he had finished when the stone was cracked"}
 {"name": "game:answer_arrives", "means": "when the answer would reach the player, by where they are (words)"}
