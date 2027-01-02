@@ -140,11 +140,12 @@ def of_the_named(town: Town) -> Mapping[object, Fraction]:
 
 
 def stopped_at_home(town: Town) -> frozenset[CardId]:
-    """The jobs at home that the player's own hands do nothing on, while a rate says so. Whoever else is on one goes on."""
+    """The jobs at home that the player's own hands do nothing on, while a rate says so. Whoever else is on one goes on, and so does the
+    player's rest: it meets a need, and that isn't work."""
     made = town.plan.catalogue
     rates = _AT_HOME.of(made, lambda: tuple(e for e in made.speeds if e.scope == OWN_AT_HOME and e.op is Do.TIMES and e.amount == 0))
     return by_facts(town, _STOPPED, OWN_AT_HOME, lambda: frozenset(
-        card.id for card in made.cards.values() if card.place not in NOT_HOME and (card.at_share or not isinstance(card.doer, ByParty))
+        card.id for card in made.cards.values() if card.place not in NOT_HOME and not (card.standing and card.standing.meets) and (card.at_share or not isinstance(card.doer, ByParty))
     ) if any(acts(town, rate) for rate in rates) else frozenset())
 
 
