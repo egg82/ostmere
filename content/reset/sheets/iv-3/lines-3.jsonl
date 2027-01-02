@@ -30,7 +30,7 @@
 {"id": "o_beds_to_home.1", "in": "o_beds>home", "seq": 1, "who": "lucy", "when": "always", "text": "You're home. Your own work's where you left it. Come and get warm.", "from": "new"}
 {"id": "card_beds", "in": "card:o_beds", "seq": 1, "who": "telling", "when": "always", "text": "Where should you sleep while there's work for you across the flats?", "from": "new"}
 {"id": "btn_beds_stay", "in": "card:o_beds.stay", "seq": 1, "who": "telling", "when": "always", "text": "Stay at the gatehouse", "from": "new"}
-{"id": "card_beds_stay", "in": "card:o_beds.stay", "seq": 2, "who": "telling", "when": "always", "text": "Once you're over, no job over there has any walking in it. Your own work at home stops, and you won't see anybody here until you come back. You can stay as long as there's food to send. You can come home on any visit.", "from": "new"}
+{"id": "card_beds_stay", "in": "card:o_beds.stay", "seq": 2, "who": "telling", "when": "always", "text": "Once you're over, a job that you do there alone has no walking in it. Your own work at home stops, and you won't see anybody here until you come back. You can stay as long as there's food to send. You can come home on any visit.", "from": "new"}
 {"id": "btn_beds_home", "in": "card:o_beds.home", "seq": 1, "who": "telling", "when": "at_watch", "text": "Go home", "from": "new"}
 {"id": "btn_beds_home.2", "in": "card:o_beds.home", "seq": 1, "who": "telling", "when": "always", "text": "Sleep at home", "from": "new"}
 {"id": "card_beds_home", "in": "card:o_beds.home", "seq": 2, "who": "telling", "when": "at_watch", "text": "Your own work at home starts again. Every job in the city has the walk there and back in it. You can go over to stay on any visit.", "from": "new"}

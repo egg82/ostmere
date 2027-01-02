@@ -200,7 +200,8 @@
 {"field": "for", "phrase": "ward_stone_seated", "kind": "event", "ids": ["game:stone_seated"]}
 {"field": "for", "phrase": "watch_crew", "kind": "measured", "ids": ["game:watch_crew"]}
 {"field": "for", "phrase": "week_hurt", "kind": "event", "ids": ["game:hurt"]}
-{"field": "for", "phrase": "working_keeper", "rates": ["iv-4/r_keeper_heat"], "kind": "state", "ids": ["keepers_out"]}
+{"field": "for", "phrase": "working_keeper", "rates": ["iv-4/r_keeper_heat", "iv-4/r_chest_draw"], "kind": "state", "ids": ["keepers_out"]}
+{"field": "for", "phrase": "hauling_keeper", "kind": "state", "ids": ["keepers_hauling"]}
 {"field": "for", "phrase": "working_keeper", "kind": "measured", "ids": ["game:keepers_working"]}
 {"field": "of", "phrase": "ambrose", "kind": "person", "ids": ["ambrose"]}
 {"field": "of", "phrase": "anchor", "kind": "card", "ids": ["iii-4/anchor"]}
