@@ -32,11 +32,14 @@ from ashfall_app.story.state import Season
 PARTS = 2
 """One save says some 1,250 lines, and half of them at a time stay well under the ceiling on a slow runner (tests/time_gate.py)."""
 
+GROWN: dict[StateId, Value] = {StateId("order_grown"): True, StateId("list_grown"): False}
+"""As the scenes set them that begin and end `thin_still`."""
+
 
 def rolled(made: Catalogue, seed: int) -> Save:
     rng, save = random.Random(seed), new_save(made, seed, 20 * 3600)
     states: dict[StateId, Value] = {s.id: rng.choice(s.values) if s.values else rng.random() < 0.5 for s in made.states.values()
-              if not s.measured and s.rule is None and (s.values or s.kind is StateKind.FLAG)}
+              if not s.measured and s.rule is None and s.id not in GROWN and (s.values or s.kind is StateKind.FLAG)}
     pages = [(q.id, a.id, name) for q in made.questions.values() for a in q.answers for name in a.sets if name in PAGES]
     paid = random.Random(seed).choice(pages)   # always one, so that what is said of it is said here
     states[StateId(paid[0])] = paid[1]
@@ -46,6 +49,7 @@ def rolled(made: Catalogue, seed: int) -> Save:
     cards |= {CardId(name): CardState(stage=made.cards[CardId(name)].stages or 1) for name in ("sick_stones", "sick_lamps", "sick_bed")}
     states[StateId("anchor_at")] = {"ember": "forge", "lamp": "gallery", "quick": "beds"}[str(states[StateId("o_hand")])]   # the sick's thing can join its list
     states[StateId("thin_still")] = True
+    states |= GROWN
     cards[CardId("smoke_walked")] = CardState(stage=1)   # once begun, somebody's meals go short, so the stock has a number of days
     cards[CardId("crack_1")] = CardState(stage=1, last_trip=Trip((PersonId("sybil"),), (), 0, 1, {}))   # crack_3's lines name who went
     states[StateId("lamps_gone")] = 2   # the cold road's card is only ever asked with a lamp dark
