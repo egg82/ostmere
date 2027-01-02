@@ -4,7 +4,7 @@ from collections import Counter
 from collections.abc import Mapping, Set
 
 from ..design.catalogue import Catalogue
-from ..design.effects import (CardTarget, CrewTarget, Do, Effect, Event, Flow, Meant, Measured, On, Per, PersonTarget, StateTarget,
+from ..design.effects import (CardTarget, CrewTarget, Do, Effect, Event, Flow, Meant, Measured, On, Per, PersonTarget, SkillTarget, StateTarget,
                               StoreTarget, Target)
 from ..design.compile.cards import stage_hours
 from ..design.compile.heaps import at_place, on_heap
@@ -28,6 +28,7 @@ from .limits.runs import of_beds, of_runs
 from .nights.counted import SILVER, STONE
 from .limits.kinds import COMB, HER_SHARE, counted, NIGHTS_OF_MEALS, NIGHTS_OF_WOOD, TURNS, NO_STORE, of_other_hands, POST_SAVED, brought_home, fewer_fed, fires, is_gift, none_comes_back, spoils, starts, AMOUNTS, CAPS
 from .placing import turns
+from .placing.scribes import clerk_rates
 from .plan import HOURS, plan_of, town_stores
 from .settling.counts import COUNTS, HAULERS, SUNK_STONE
 
@@ -54,9 +55,9 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"snares": 1},
            On.NEED: {"days": 1, "people": 8, "percent": 2},
            # A cost that i-2/r_mary_wall takes already.
-           On.YIELD: {"percent": 2}, On.HOURS: {"claim": 6, "visit": 9}},
+           On.YIELD: {"percent": 2}, On.HOURS: {"claim": 5, "visit": 9}},
     "E5": {On.CAP: {"people": 4, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
-           On.STORE: {"counted": 12}, On.HOURS: {"to have": 4, "people": 7}},
+           On.STORE: {"counted": 12}, On.HOURS: {"to have": 1, "people": 7}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent": 2}},
     "E10": {On.CAP: {"season": 11, "week": 2}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 4},
@@ -98,7 +99,8 @@ def kind(effect: Effect) -> str | None:
         if Flow.TOWN in effect.reaches:
             return "town"
         names_card = any(isinstance(t, CardTarget) for t in (*effect.reaches, *effect.within))
-        return "card" if names_card and effect.meant is not Meant.LEARNING else None
+        names_skill = any(isinstance(t, SkillTarget) for t in effect.reaches)
+        return None if effect.meant is Meant.LEARNING else "card" if names_card else "skill" if names_skill else None
     if effect.on not in (*AMOUNTS, On.CAP):
         return unread(effect)
     if isinstance(effect.amount, Measured):
@@ -148,7 +150,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     billed = {name for line in catalogue.bill for name in line.price}
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
-        e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling, *plan.spoiling,
+        e.id for e in (*plan.daily, *plan.day_changes, *clerk_rates(catalogue), *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling, *plan.spoiling,
                        *plan.raiding, *(e for rates in plan.paced.values() for e in rates), *of_pools(catalogue), *of_runs(catalogue), *of_beds(catalogue), *of_other_hands(catalogue), *(e for e in catalogue.effects.values() if brought_home(e, catalogue) != e), *intakes(catalogue).values(), *(e for e in catalogue.effects.values() if e.id in billed and counted(e)), *crops(catalogue), *warmed(catalogue), *(e for e in map(catalogue.effects.get, (*BY_WORKS, CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, IN_THE_POT, FIRST_GOODS, R_LIT_SHEETS, R_ONE_SHEET, R_LETTERS_DAY, R_DAWN_PRUDENCE, *TURNS, *SAID, *BY_PARTY, *ELSEWHERE)) if e), *(e for e in catalogue.effects.values() if is_gift(e) or e.instead_of or stage_hours(e) in catalogue.cards), *rates_of(catalogue).read, *(e for e in catalogue.effects.values() if shifts(e)), *turns.short(catalogue).values())} | {e.load.worth for e in catalogue.effects.values() if e.load}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
