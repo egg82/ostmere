@@ -78,7 +78,6 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E8": tuple("""
         game:days_courses_up""".split()),
     "E9": tuple("""
-        game:hours_till_wake
         game:days_grace_born
         game:coat_nights
         game:deaths_risen game:william_away game:days_william_next
