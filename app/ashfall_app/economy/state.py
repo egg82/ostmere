@@ -114,7 +114,7 @@ class Ill(Enum):
 
 @dataclass(frozen=True)
 class Case:
-    """One of the sick (EN120)."""
+    """Nothing makes one: `Economy.cases` is always empty and unread, and stays because save format 1 has it."""
 
     kind: Ill
     person: PersonId | None
