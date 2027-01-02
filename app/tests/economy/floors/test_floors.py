@@ -2,7 +2,6 @@
 from dataclasses import replace
 from fractions import Fraction
 
-from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Value
 from ashfall_app.design.effects import Do, Effect, On, Per, StoreTarget
@@ -10,10 +9,8 @@ from ashfall_app.design.ids import PersonId
 from ashfall_app.design.records import Move
 from ashfall_app.economy.cards import Wait, waits
 from ashfall_app.economy.changes import move, pay
-from ashfall_app.economy.plan import plan_of, town_stores
-from ashfall_app.economy.settling.signs import signed
 from ashfall_app.economy.stores import cap
-from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import units
 from tests.economy.small import DAY, HOUR, OPEN, begun, card, rate, small, there, through
 from tests.economy.nights.test_nights import a_day
@@ -128,19 +125,17 @@ def test_the_real_pot_draws_on_the_reserve_down_to_its_floor(made: Catalogue) ->
         assert there(loop.economy, RESERVE) == least
 
 
-def test_only_the_wolf_hair_and_the_reserve_have_a_floor(made: Catalogue) -> None:
+def test_only_these_have_a_floor(made: Catalogue) -> None:
     floored = {t.store for e in made.effects.values() if e.on is On.FLOOR for t in e.reaches if isinstance(t, StoreTarget)}
-    assert floored == {StoreId("wolf_hair"), StoreId(RESERVE)}
+    assert floored == {StoreId("wolf_hair"), StoreId(RESERVE), StoreId("fat")}
 
 
-def test_nothing_draws_a_floored_store_evenly_but_a_reserve(made: Catalogue) -> None:
-    """An evenly-running rate or a card at work takes what is there: only the reserve draw stops at a floor."""
-    assert not drawing_past(made)
-
-
-def drawing_past(made: Catalogue) -> list[str]:
-    plan = plan_of(made)
-    floored = set(plan.floors)
-    rates = [e.id for e in (*plan.even, *plan.nightly) if floored & set(town_stores(e)) and signed(e) < 0]
-    worked: list[Card] = [c for c in plan.standing if c.standing and floored & {s for s, _ in c.standing.takes}]
-    return [*rates, *(str(CardId(c.id)) for c in worked)]
+def test_what_draws_by_the_hour_stops_at_the_floor_and_gets_nothing_under_it() -> None:
+    """At the floor it lives off what comes in, as it does at 0 in a store with no floor."""
+    burns, comes = rate("burns", On.STORE, "hair", -4, Per.HOUR), rate("comes", On.STORE, "hair", 1, Per.HOUR)
+    for held, after in ((15, (12, 12)), (5, (8, 12))):
+        loop = begun(holding(hair=held), small(floor(12), burns, comes))
+        through(loop, 3 * HOUR)
+        first = there(loop.economy, "hair")
+        through(loop, DAY)
+        assert (first, there(loop.economy, "hair")) == after

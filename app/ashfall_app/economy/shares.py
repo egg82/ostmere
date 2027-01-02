@@ -122,7 +122,7 @@ class Held:
     at_least: bool = False
     """It stands at the least that is kept in it, so that job has no more of the rate than the others leave (limits/floors.py)."""
     left_by: tuple[Source, ...] = ()
-    """Lines that work by themselves and leave it all to a started job (852)."""
+    """What draws on it and stands still: lines that work by themselves, for a started job (852), and all of it while the store is under its least."""
 
 
 @dataclass(frozen=True)

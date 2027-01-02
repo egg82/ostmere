@@ -48,7 +48,7 @@ def crossings(at: Instant) -> list[int]:
                  *(gathers_from(at.town, store) or ()), *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
-        out.append(reaches(rate, economy.time, -there))
+        out.append(reaches(rate, economy.time, min(there, floor(at.town, store)) - there))
     out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
     out += [reaches(got, economy.time, left) for x in at.table.lines
             if (left := pool_left(at.town.plan, economy, at.town.facts, x.source)) and (got := counted_by(at.town.plan, x)) > 0]

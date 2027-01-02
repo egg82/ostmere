@@ -27,5 +27,5 @@ def gathers_from(town: Town, store: StoreId) -> tuple[int, int] | None:
 
 
 def spare(town: Town, store: StoreId) -> int:
-    """What a cost or a need can take. A scene's takes go by what is there: the working on the wolves is one, and may go under."""
+    """What a cost, a need or a steady draw can take. A scene's takes go by what is there: the working on the wolves is one, and may go under."""
     return max(0, amount_in(town.economy, store) - floor(town, store))

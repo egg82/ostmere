@@ -104,8 +104,8 @@ def _lines(at: Instant) -> Iterator[tuple[StoreId, int]]:
     yield from ((b.reserve, math.ceil(b.floor * QUANTITY_SCALE) + 1) for b in open_backings(town))
     yield from ((store, left + floor(town, store)) for (_, store), left in (*at.wants.items(), *at.lacks.items()))
     for store, top in at.caps.items():
-        hour = an_hour(at, store)
-        yield from ((store, line) for line in (1, floor(town, store) + 1, hour, top - hour, top, top + 1))
+        hour, least = an_hour(at, store), floor(town, store)
+        yield from ((store, line) for line in (1, least + 1, least + hour, top - hour, top, top + 1))
         yield from ((store, line) for line in gathers_from(town, store) or ())
     for ident in lines_of(town):
         yield from ((store, needs + floor(town, store)) for store, needs in (needs_of(town, rest_of(town.economy, ident)) or {}).items())

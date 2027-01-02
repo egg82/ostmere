@@ -10,6 +10,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..settling.spans import moved, reaches
 from ..shares import NONE, Table
 from ..stores import MEAT, STRIPS, Town, amount_in, cap, cellar_room, own_room
+from .floors import floor
 
 BOTH = (MEAT, STRIPS)
 
@@ -96,12 +97,13 @@ def _asked(town: Town, store: StoreId) -> int:
 
 
 def held_to(town: Town, was: Mapping[StoreId, int], now: dict[StoreId, int], caps: Mapping[StoreId, int]) -> None:
-    """Each at most at its cap, or where it was if that is more. Of the two, one's cap moves with the other, so they are held to the
-    cellar's room between them: what the last second brought past it comes off what rose."""
+    """Each at most at its cap, or where it was if that is more, and at least at its floor, or where it was if that is
+    less. Of the two, one's cap moves with the other, so they are held to the cellar's room between them: what the last second brought past
+    it comes off what rose."""
     shared = BOTH if _room(town) else ()
     for store in now:
         top = max(caps[store], _own(town, store) + _room(town)) if store in shared else caps[store]
-        now[store] = max(0, min(now[store], max(was[store], top)))
+        now[store] = max(min(was[store], floor(town, store)), min(now[store], max(was[store], top)))
     past = _over(town, now) - max(_room(town), _over(town, was)) if shared else 0
     for store in shared:
         less = max(0, min(past, now.get(store, 0) - was.get(store, 0)))
