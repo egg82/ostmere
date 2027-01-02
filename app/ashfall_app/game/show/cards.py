@@ -35,7 +35,7 @@ from ...economy.placing.could import could_work
 from ...economy.placing.party_waits import lacking, ordered, waits_home
 from ...economy.settling.notch import steps_of
 from ...economy.settling.spans import reaches
-from ...economy.stages import by_level, goes, mixable, only_read, reached, rule_takes, takes_hands, under_way
+from ...economy.stages import by_level, goes, mixable, only_read, reached, rule_takes, takes_hands, takes_settings, under_way
 from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
@@ -164,7 +164,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
     lacking = lacks(town, card) if {Wait.TAP, Wait.HELD, Wait.UNFELT} & {*why} or card.standing or lent(town, card) or Wait.PILE in why and later_stage(card, state) else None
     short = () if running or lacking is None else tuple(store for store, _ in lacking.short)
     need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)
-    settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
+    settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings} if takes_settings(state, card, d.facts) else {}
     more, cannot_go, hurts = (None, (), ()) if need else run_waits(d, card) if card.between is not None else (None, *party_waits(d, card))
     made = CardView(
         card=card.id, lines=(*d.card_texts(card), *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,

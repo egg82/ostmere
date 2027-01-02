@@ -153,12 +153,15 @@ const isReady = (row: Row): boolean => row.kind === "tap" && row.ready;
 
 const loads = (view: View, row: Row): boolean => "card" in row && view.cards.some((c) => c.card === row.card && byLoad(c));
 
+/** Nobody works on it: the player is out, on a job that isn't this row's. The server still holds its place. */
+const left = (view: View, row: Row): boolean => view.away_on !== null && !("card" in row && row.card === view.away_on);
+
 /** What the row says under its name: that it is under way, then what ends it or how far it is. One that has the whole day, or whose
  * load lies there, says its time left in place of that, as its card does. An answer's hours say how many are left (SC81). */
 function facts(ctx: ScreenContext, row: Row, on: boolean, view: View, at: number): HTMLElement[] {
   const card = row.kind === "tap" ? view.cards.find((c) => c.card === row.card) : undefined;
   const load = row.kind === "tap" && row.left_s !== null ? tileTime(row.left_s) : null;
-  const said = on || load ? [el("span", "tq-on", load ?? ((stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way")))] : [];
+  const said = on && !left(view, row) || load ? [el("span", "tq-on", load ?? ((stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way")))] : [];
   said.push(...after(ctx, view, row, at).map((words) => el("span", "tq-after", words)));
   if ((row.kind === "hours" ? row.done_work === 0 : row.kind === "tap" && row.answered && !(card && begun(view, card))) && !on) said.push(el("span", "tq-picked", ctx.word("picked_row")));
   if (isReady(row)) said.push(el("span", "tq-on", ctx.word("queue_ready")));
@@ -217,7 +220,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
       if (row.kind === "tap") card = row.card;
       grip.draw(fixed ? null : key);
       const on = view.queued_on === place, said = rowName(ctx, row, on);
-      node.classList.toggle("on", on);
+      node.classList.toggle("on", on && !left(view, row));
       setText(name, row.kind === "mix" ? row.name : said);
       full.hidden = !waits(view, row);
       setText(full, full.hidden ? "" : ctx.word("full"));
