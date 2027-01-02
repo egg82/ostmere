@@ -418,7 +418,6 @@
 {"field": "of", "phrase": "lens_lift", "kind": "card", "ids": ["iv-4/lens_lift"]}
 {"field": "of", "phrase": "lens_office", "kind": "place", "ids": ["game:lens_office"]}
 {"field": "of", "phrase": "lens_strip", "kind": "card", "ids": ["iv-4/lens_strip"]}
-{"field": "of", "phrase": "lens_strip", "rates": ["iv-6/r_cold_shut"], "kind": "card", "ids": ["iv-4/lens_strip", "iv-5/row_strip"]}
 {"field": "of", "phrase": "lens_walk", "kind": "card", "ids": ["iv-4/lens_walk"]}
 {"field": "of", "phrase": "lens_whole", "kind": "state", "ids": ["lens_whole"]}
 {"field": "of", "phrase": "lesson_smith", "kind": "card", "ids": ["iii-3/lesson_smith"]}
