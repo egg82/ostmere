@@ -27,7 +27,7 @@ from .said import called
 
 CANT = "cant_now"
 """The page's word for a `why` that the sheets have no word of its own for."""
-OWN = {Why.LEFT_OUT: "cant_go_this", Why.GONE: "not_in_town", Why.DOG_ALONE: "dog_alone"}
+OWN = {Why.LEFT_OUT: "cant_go_this", Why.GONE: "not_in_town", Why.DOG_ALONE: "dog_alone", Why.BAR_FULL: "grey_bar_full"}
 """Ruling 426."""
 
 

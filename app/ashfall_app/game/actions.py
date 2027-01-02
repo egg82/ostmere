@@ -221,6 +221,8 @@ class Why(Enum):
     """In bed, or up and still kept from this card."""
     DOG_ALONE = "dog_alone"
     """The player goes alone or not at all while the dog is here."""
+    BAR_FULL = "bar_full"
+    """The walk would fill their bar (2045)."""
     PARTY_SIZE = "party_size"
     NOT_OFFERED = "not_offered"
     BAD_SHAPE = "bad_shape"

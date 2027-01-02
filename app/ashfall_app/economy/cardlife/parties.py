@@ -21,6 +21,7 @@ from ..skills.tops import paced
 from ..stages import TOWN, goes_again, only_read, price, sent_by_next, stays_put
 from ..state import Economy, PartyRule, Trip
 from ..stores import Town, acts, number_of
+from .bar import fills as fills_bar
 from .hurts import in_bed, off_work
 from .on_it import on_it as on_it
 from .places import barred, one_or_the_player, places_of
@@ -48,6 +49,8 @@ class Why(Enum):
     """In bed, or up and still kept from this card."""
     ALONE = "dog_alone"
     """The player goes alone or not at all, and this would put somebody beside them."""
+    BAR = "bar_full"
+    """The walk would fill their bar."""
 
 
 @dataclass(frozen=True)
@@ -84,8 +87,8 @@ def busy_with(economy: Economy, catalogue: Catalogue, person: PersonId) -> CardI
     return next((card for card, state in economy.cards.items() if state.trip and person in on_it(catalogue, state)), None)
 
 
-def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
-    """None for somebody who can go."""
+def why_not(town: Town, card: Card, person: PersonId, people: tuple[PersonId, ...] = ()) -> Cant | None:
+    """None for somebody who can go. `people` are the party so far: some walks count for whoever leads alone."""
     whole = next((c for c, s in town.economy.cards.items() if s.whole_day), None) if person == PLAYER else None
     if job := busy_with(town.economy, town.plan.catalogue, person) or whole:
         return Cant(person, Why.BUSY, job)
@@ -95,7 +98,9 @@ def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
         return Cant(person, Why.LEFT_OUT)
     if person == PLAYER and isinstance(card.doer, ByParty) and card.doer.least > 1 and PLAYER not in card.doer.alone and one_or_the_player(town, card):
         return Cant(person, Why.ALONE)
-    return Cant(person, Why.HURT) if person in in_bed(town) or card.id in off_work(town, person) else None
+    if person in in_bed(town) or card.id in off_work(town, person):
+        return Cant(person, Why.HURT)
+    return Cant(person, Why.BAR) if fills_bar(town, card, person, people) else None
 
 
 def _beside(person: PersonId, others: Iterable[PersonId]) -> bool:
@@ -160,6 +165,7 @@ def party_now(town: Town, card: Card) -> Party:
     people = picked or by_rule or ((_apart(free, asked) if apart else free)[:places] if by_itself and not rule else ())
     least = 1 if len(people) == 1 and people[0] in doer.alone else min(doer.least, places)
     along = tuple(p for p in asked if p not in people and all(c.person != p for c in kept_from))
+    cant |= {p: c for p in could if p not in cant and (c := why_not(town, card, p, people or (p,)))}
     if apart:
         cant |= {p: Cant(p, Why.ALONE) for p in could if p not in cant and _beside(p, (*people, *along))}
     missing = [cant[p] for p in people if p in cant] + [c for c in kept_from if c.person == PLAYER]

@@ -30,7 +30,9 @@
 {"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_bowl", "iv-3/r_water_mind"], "kind": "state", "ids": ["water_in"]}
 {"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_bed"], "kind": "event", "ids": ["game:up:water_in"]}
 {"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_load", "iv-2/r_clerks_mark"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
-{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_load", "iv-3/r_water_led"], "kind": "card", "ids": ["iv-3/water_walk"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_load"], "kind": "card", "ids": ["iv-3/water_walk"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_led"], "kind": "card", "ids": ["iv-3/water_walk", "iv-6/ash_walk"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-6/r_deep_led"], "kind": "card", "ids": ["iv-6/deep_clerks"]}
 {"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_work", "iv-3/r_water_work"], "kind": "measured", "ids": ["game:clerks_beside_a_scribe"]}
 {"field": "for", "phrase": "cold night, each dark lamp", "kind": "measured", "ids": ["game:far_lamps_dark"]}
 {"field": "for", "phrase": "cold road", "kind": "measured", "ids": ["game:cold_roads"]}
@@ -167,9 +169,10 @@
 {"field": "for", "phrase": "unsearched_room", "kind": "none", "ids": []}
 {"field": "for", "phrase": "walk", "rates": ["i-7/r_stew_carry", "ii-1/r_edith_eats", "ii-1/r_edith_walks", "ii-1/r_walk_caps", "ii-1/r_walk_stew", "ii-1/r_walk_stew_food", "ii-1/r_walk_stew_raw", "ii-1/r_walked_bags", "ii-7/r_dog_nose", "ii-7/r_way_alone_save", "ii-7/r_way_line_slow", "ii-7/r_way_party", "ii-7/r_way_party_more", "ii-7/r_wayfind_gate"], "kind": "tag", "ids": ["walk"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-2/r_street_paper_few"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
+{"field": "for", "phrase": "walk", "rates": ["iv-1/r_mark_street"], "kind": "card", "ids": ["iv-1/street_walk"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-4/r_keeper_walk"], "kind": "card", "ids": ["iv-4/lens_walk"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-5/r_keeper_walk_row"], "kind": "card", "ids": ["iv-5/row_walk"]}
-{"field": "for", "phrase": "walk", "rates": ["iv-6/r_keeper_walk_deep"], "kind": "card", "ids": ["iv-6/deep_haul"]}
+{"field": "for", "phrase": "walk", "rates": ["iv-6/r_keeper_walk_deep"], "kind": "card", "ids": ["iv-6/deep_haul", "iv-6/deep_clerks"]}
 {"field": "for", "phrase": "walk", "rates": ["v-3/r_stay_hand"], "kind": "event", "ids": ["game:walk"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-1/r_clerk_bread", "iv-1/r_clerk_emptier", "iv-1/r_wasps_door", "iv-2/r_cold_bread", "iv-2/r_warm_edge", "iv-2/r_warm_round", "iv-3/r_route_long", "iv-3/r_route_short"], "kind": "crosses", "ids": []}
 {"field": "for", "phrase": "walk in V-4", "kind": "tag", "ids": ["v4_walk"]}

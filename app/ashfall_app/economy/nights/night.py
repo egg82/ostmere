@@ -12,6 +12,7 @@ from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..bill.first_day import held as held_back
 from ..bill.paying import Billed, take
+from ..cardlife.bar import paled
 from ..cardlife.hurts import healed
 from ..changes import held, shift
 from ..working.feeding import relit
@@ -76,6 +77,10 @@ def mended(dawned: Dawned) -> Economy:
     return healed(dawned.town)
 
 
+def bars_down(dawned: Dawned) -> Economy:
+    return paled(dawned.town)
+
+
 def banked(dawned: Dawned) -> Economy:
     """What a state takes each night (`nightly`): what is at home first and the rest out of its heap, or none where the two together
     hold too few. A tally of the state's own name says that last night was one of those."""
@@ -117,7 +122,7 @@ def printed(dawned: Dawned) -> Economy:
     return dawned.town.economy
 
 
-SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, worked, glass, taught, printed)
+SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, bars_down, banked, worked, glass, taught, printed)
 
 
 def passed(dawned: Dawned) -> Billed:
