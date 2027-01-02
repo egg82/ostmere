@@ -125,4 +125,4 @@ def _there(d: Desk, store: StoreId, takes: int, card: Card) -> int | None:
     if any(isinstance(w, OnStore) and w.store == store and not w.over and freed_at(town, store, lines(town, rule, w)[1]) < need for rule, w in on):
         return None
     when = reaches(_comes_in(d, store, card), d.save.economy.time, need - amount_in(town.economy, store))
-    return None if when is not None and need > cap_at(town, d.at.table, store, when) else before(rate_ends(d, d.at, store), when)
+    return None if when is not None and need > cap_at(town, d.at.table, store, when) else before(rate_ends(d, d.at, store, True), when)

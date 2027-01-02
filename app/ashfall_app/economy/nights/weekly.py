@@ -14,6 +14,7 @@ from ..changes import admitted, shift
 from ..limits.floors import spare
 from ..limits.kinds import by_lots
 from ..limits.pot import dry
+from ..plan import NIGHTFALL
 from ..state import Economy
 from ..stores import Town, acts, amounts, number_of
 
@@ -54,6 +55,13 @@ def on_order(town: Town) -> tuple[tuple[EffectId, StoreId, Fraction], ...]:
         if lots := _payable(town, wanted, moves):
             out += [(name, store, n * lots / wanted) for name, store, n in moves]
     return tuple(out)
+
+
+def lots_due(town: Town) -> dict[StoreId, int]:
+    """The dawn at which the next lots come to each store, if the stores can pay for them as now."""
+    came_at = {state: town.economy.tallies[CAME + state] for state in _lots(town) if CAME + state in town.economy.tallies}
+    return {store: last + SEVEN_DAYS - NIGHTFALL for state, last in came_at.items() if _payable(town, *(found := _set(town, state)))
+            for _, store, n in found[1] if n > 0}
 
 
 def _payable(town: Town, wanted: int, moves: tuple[tuple[EffectId, StoreId, Fraction], ...]) -> int:
