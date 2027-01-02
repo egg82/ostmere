@@ -156,8 +156,9 @@ def _changed(eyes: Eyes, has: dict[CardId, int]) -> dict[CardId, int]:
             return _new(eyes)
         has = {**has, heir: has.get(heir, 0) + free}
     wanted = _wanted(eyes, has)
+    at_share = [x for x in has if eyes.visit.town.catalogue.cards[x].at_share]   # it stands still without one
     for job in wanted:
-        has = _moved(eyes, has, job, set(wanted))
+        has = _moved(eyes, has, job, {*wanted, *at_share})
     return has
 
 
