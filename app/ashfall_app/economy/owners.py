@@ -73,7 +73,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.STORE: {"packs": 1}, On.YIELD: {"loads": 2}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
     # Ruling 1093: what `unread` finds, of the later acts.
-    "1093": {On.TIME: {"state": 23, "person": 22, "crew": 4}, On.MARK: {"mark": 10}, On.LESSER_NEED: {"lesser_need": 16},
+    "1093": {On.TIME: {"state": 23, "person": 22, "crew": 3}, On.MARK: {"mark": 10}, On.LESSER_NEED: {"lesser_need": 16},
              On.SHARE: {"times": 3}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
