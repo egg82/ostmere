@@ -87,7 +87,7 @@
 {"id": "journal.604.2", "in": "journal", "seq": 604, "who": "journal", "when": "seen:T13 & o_lamp=no", "text": "Robert is dead. Lucy asked if I'd go out to Anne, and I said no, so Lucy went. His name is on the board.", "from": "new"}
 {"id": "journal.604.3", "in": "journal", "seq": 604, "who": "journal", "when": "seen:T13", "text": "Robert is dead. I never went out to Anne. Lucy did. His name is on the board.", "from": "new", "silent": true}
 {"id": "journal.605", "in": "journal", "seq": 605, "who": "journal", "when": "seen:map_sheet", "text": "I've drawn the road on a hide, from the gate to the far side of the first hill. I don't know what to draw after that.", "from": "new", "silent": true}
-{"id": "screen.601", "in": "screen", "seq": 601, "who": "telling", "when": "o_light=press & !days:o_light>=1", "text": "The road crew is working at half pace this morning.", "from": "new", "silent": true}
+{"id": "screen.601", "in": "screen", "seq": 601, "who": "telling", "when": "o_light=press & days:o_light>=1 & !days:o_light>=2", "text": "The road crew is working at half pace today.", "from": "new", "silent": true}
 {"id": "screen.602", "in": "screen", "seq": 602, "who": "telling", "when": "seen:T13", "text": "The road crew has one person fewer from today.", "from": "new", "silent": true}
 {"id": "return.i7.3", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_search & !seen:T12 & (player_is=town | martin_is=town | john_is=town)", "text": "Nobody has gone out to look for Robert. Say if you want us to.", "from": "new"}
 {"id": "return.i7.3.2", "in": "return", "seq": 3, "who": "lucy", "when": "seen:B17 & !seen:T12", "text": "Anne's still out at the end of the road.", "from": "new"}

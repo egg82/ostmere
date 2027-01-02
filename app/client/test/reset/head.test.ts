@@ -63,7 +63,7 @@ p = await page(["head/hard"]);
 assert.equal(texts(p, ".season-panel > p").at(-1), "The long wet comes next, in 4 days at most.");
 assert.equal(one(p, ".tile-sign").textContent, "\u2192 The long wet\u2264 4 days");
 p = await page(["head/last_day"]);
-assert.equal(texts(p, ".season-panel > p").at(-1), "The long wet comes next, in a day at most.");
+assert.equal(texts(p, ".season-panel > p").at(-1), "The long wet comes next, any day now.");
 
 // the stores: a group for the town and each outpost
 p = await page(["head/hard"]);
