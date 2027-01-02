@@ -109,11 +109,14 @@ type Order = PartyRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | T
 
 
 def _under(day: Day, rules: tuple[Rule, ...], under: int | None) -> tuple[int, ...]:
-    """Otherwise stays last, so they are counted from it."""
+    """Otherwise stays last, so they are counted from it. As many rules as before are the same ones, one of them changed or two in each other's
+    place; a list grown by a page without the row has its new rule last, so all from the first one that was under Next down stay there."""
     end = next((n for n, rule in enumerate(rules) if isinstance(rule.when, Otherwise)), len(rules))
+    if under is None and len(rules) == len(day.rules):
+        under = len(day.under)
     if under is not None:
         return tuple(range(max(0, end - under), end))
-    were = {day.rules[n] for n in day.under}
+    were = [day.rules[n] for n in day.under]
     return tuple(range(next((n for n, rule in enumerate(rules[:end]) if rule in were), end), end))
 
 
