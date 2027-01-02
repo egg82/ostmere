@@ -167,7 +167,7 @@ class Card(Wire):
     unfilled: Unfilled | None
     """Why the rule that is to fill it sends nobody, as the page's own words name it."""
     needs_home: bool
-    """It needs the player, who is out: it is dimmed and gives no reason of its own (SC86)."""
+    """It needs the player, who is out: it is dimmed, and gives no reason of its own where `away_on` has (SC86)."""
     all_day: bool
     """It has the player's whole day: the strip stands with its time and its bar (SC78)."""
     nobody_on: bool

@@ -579,7 +579,7 @@ export interface components {
             unfilled: components["schemas"]["Unfilled"] | null;
             /**
              * Needs Home
-             * @description It needs the player, who is out: it is dimmed and gives no reason of its own (SC86).
+             * @description It needs the player, who is out: it is dimmed, and gives no reason of its own where `away_on` has (SC86).
              */
             needs_home: boolean;
             /**

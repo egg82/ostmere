@@ -10,7 +10,7 @@ from ...economy.cardlife.places import places_of
 from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of, waits
 from ...economy.hands.called import over
 from ...economy.hands.cut_in import busy_with, cuts_in, line_held
-from ...economy.hands.heads import away, mix_jobs
+from ...economy.hands.heads import away, mix_jobs, stopped
 from ...economy.hands.line_runs import can_begin, price_of
 from ...economy.cardlife.on_it import on_it
 from ...economy.limits.rooms import has_room
@@ -129,6 +129,8 @@ def lacks(town: Town, card: Card) -> Refusal | None:
         return Refusal(Why.BUSY, people=((PLAYER, trip),))
     if later and away(town, card) and PLAYER in in_bed(town):
         return Refusal(Why.HURT, line=LineKey("state:hurt_open"))
+    if later and stopped(town, card):
+        return Refusal(Why.GONE, people=((PLAYER, StateId(Why.GONE.value)),))
     if card.standing:
         return _line_lacks(town, card)
     if not others:
