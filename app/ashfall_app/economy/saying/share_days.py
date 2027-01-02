@@ -1,4 +1,4 @@
-"""How long a job that runs at a share of the player's day has left (1263)."""
+"""How long a job that runs at a share of the player's day has left (1263), and takes at the whole of it (1270)."""
 import math
 from fractions import Fraction
 
@@ -23,8 +23,22 @@ def share_days(town: TownAsked, card: Card) -> Fraction:
         raise NoNumber(f"{card.id} has no share")
     done = state.work.start_value if state.work else state.given
     left = (card.stages - state.stage) * work_of(now, card) - done
-    pace = faster(card, now.facts, now.economy.skills, now.plan.catalogue.effects, now.plan.paced)
     hands = town.at.table.hands.get(card.id) or share * hour_on(now, card.id)
+    return Fraction(max(1, math.ceil(_days(town, card, left, hands))))
+
+
+def full_days(town: TownAsked, card: Card) -> Fraction:
+    """Days of all its stages at the whole of the player's day, not yet whole: the sum adds the way there and back first. Said before
+    the player has gone, so it doesn't ask whether they can be at it."""
+    now = town.at.town
+    if card.stages is None:
+        raise NoNumber(f"{card.id} has no stages")
+    return _days(town, card, card.stages * work_of(now, card), hour_on(now, card.id))
+
+
+def _days(town: TownAsked, card: Card, work: int, hands: Fraction) -> Fraction:
+    now = town.at.town
+    pace = faster(card, now.facts, now.economy.skills, now.plan.catalogue.effects, now.plan.paced)
     if not hands:
         raise NoNumber(f"no hands for {card.id}")
-    return Fraction(max(1, math.ceil(left / (hands * pace * A_DAY * HOUR * RATE_SCALE))))
+    return work / (hands * pace * A_DAY * HOUR * RATE_SCALE)

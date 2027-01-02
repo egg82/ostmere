@@ -114,7 +114,7 @@
 {"stretch": "iv-1", "from": "the stones raid_lost took", "source": "takes:raid_lost.stones"}
 {"stretch": "iv-1", "from": "whole scribes in town: Kate and Prudence, and Denis once he counts as one", "source": "game:scribes_whole"}
 {"stretch": "iv-2", "from": "beds in town with nobody in them, for walked-home clerks", "source": "game:beds_empty"}
-{"stretch": "iv-2", "from": "clerks still at their desks in the stamp office street", "source": "game:clerks_at_desks"}
+{"stretch": "iv-2", "from": "clerks still at their desks in the stamp office street", "source": "max(0, 12 - clerks_in)"}
 {"stretch": "iv-2", "from": "crossing of clerks_first, with every live rate on the crossing, in words with the unit", "source": "flats:clerks_first / 24", "as": "days"}
 {"stretch": "iv-2", "from": "crossing of clerks_home, with every live rate on the crossing, in words with the unit", "source": "flats:clerks_home / 24", "as": "days"}
 {"stretch": "iv-2", "from": "crossing of gate_walk and gate_day, with every live rate on the crossing, in words with the unit", "source": "flats:gate_walk / 24", "as": "days"}
@@ -162,7 +162,7 @@
 {"stretch": "iv-3", "from": "crossing of test_heron, with every live rate on the crossing, in words with the unit", "source": "flats:test_heron / 24", "as": "days"}
 {"stretch": "iv-3", "from": "crossing of water_strip, with every live rate on the crossing, in words with the unit", "source": "flats:water_strip / 24", "as": "days"}
 {"stretch": "iv-3", "from": "crossing of water_walk, with every live rate on the crossing, in words with the unit", "source": "flats:water_walk / 24", "as": "days"}
-{"stretch": "iv-3", "from": "days at the full share, with the crossing", "source": "game:card_days_share"}
+{"stretch": "iv-3", "from": "days at the full share, with the crossing", "source": [{"when": "(o_haul=melter | o_haul=salvager) & stage:lift_long<1", "source": "up(full_days:lift_short + flats:break_boy / 24)"}, {"when": "always", "source": "up(full_days:lift_long + flats:break_boy / 24)"}]}
 {"stretch": "iv-3", "from": "days left at the share that is set, with the crossing", "source": "game:job_days_left", "as": "noun:day"}
 {"stretch": "iv-3", "from": "days since the Clear began", "source": "game:days_clear_began"}
 {"stretch": "iv-3", "from": "days since the board's order was changed", "source": "game:days_order_changed"}
