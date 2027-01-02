@@ -1295,7 +1295,7 @@ export interface components {
             waiting: number[];
             /** @description What "New rule" is filled in with. Null: the Rules page isn't there, or no job can be ruled. */
             new_rule: components["schemas"]["TapRule"] | null;
-            /** @description Under the player's: the town mix that has `new_rule` too. Null: none has anybody who can do its job. */
+            /** @description Under the player's: the town mix that a rule on the need is offered for too. Null: none has anybody who can do one of its jobs. */
             for_mix: components["schemas"]["FeltMix"] | null;
         };
         /**
@@ -1310,6 +1310,8 @@ export interface components {
              * @description Its rules under its name: places in the `rules` of that day.
              */
             waiting: number[];
+            /** @description What its "New rule" is filled in with: the first job of the need that its people can do, which may not be the player's. */
+            new_rule: components["schemas"]["TapRule"];
         };
         /**
          * FeltOut

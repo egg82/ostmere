@@ -45,7 +45,7 @@ def _felt(n: Names, f: FeltView) -> around.Felt:
     return around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone, need_out=f.need_out, brought=_felt_out(f.brought), ends_at=f.ends_at,
                        ends_holding=priced(n, [f.ends_holding])[0] if f.ends_holding else None,
                        helps=list(f.helps), waiting=list(f.waiting), new_rule=None if f.new_rule is None else tap_rule(n, f.new_rule),
-                       for_mix=None if f.for_mix is None else around.FeltMix(owner=f.for_mix.owner, waiting=list(f.for_mix.waiting)))
+                       for_mix=None if f.for_mix is None else around.FeltMix(owner=f.for_mix.owner, waiting=list(f.for_mix.waiting), new_rule=tap_rule(n, f.for_mix.new_rule)))
 
 
 def _felt_out(line: FeltOutView | None) -> around.FeltOut | None:
