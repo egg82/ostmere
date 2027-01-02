@@ -6,7 +6,7 @@ from fractions import Fraction
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact
 from ..design.facts import KeptFacts
-from ..design.ids import PersonId
+from ..design.ids import PersonId, StateId
 from ..design.records import Line
 from ..design.saying.sums import Answer, NoNumber, Numbers
 from ..design.saying.words import listed
@@ -24,6 +24,7 @@ from .save import Save
 
 GAME: Mapping[str, Callable[[Save], Answer]] = {
     "days_played": lambda save: Fraction(_dawn(save.calendar)),
+    "days_clear_began": lambda save: _number(days_of_clear(save)),
     "gate_strips": lambda save: Fraction(sum(n for _, store, n in save.economy.raids.untold if store == STRIPS) // QUANTITY_SCALE),
 }
 """One row for each `game:` name that is built from the calendar, the story or the raids still to be heard.
@@ -73,11 +74,11 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E8": tuple("""
         game:days_courses_up""".split()),
     "E9": tuple("""
-        game:city_walkers_gone game:risky_jobs game:beds_empty
+        game:risky_jobs
         game:daily_jobs game:people_free
-        game:days_clear_began game:days_order_changed game:fingers_lost game:nights_out_share
-        game:card_days_kate game:sheets_finished game:answer_arrives
-        game:days_denis_gate game:days_last_still game:boots_by_fire game:beside_name game:bowls_tonight
+        game:nights_out_share
+        game:sheets_finished game:answer_arrives
+        game:boots_by_fire game:beside_name game:bowls_tonight
         game:days_light_work_left game:days_lying_in_left game:taken_name
         game:clerk_names_left game:party_water_burning
         game:frost_down game:hours_till_wake
@@ -102,6 +103,13 @@ OWED: Mapping[str, tuple[str, ...]] = {
 }
 """The names nothing works out yet, by the item that brings each, a kind of name whole as `kind:`. It may only shrink. A line that
 says one shows story/lines.py's UNKNOWN."""
+
+
+def days_of_clear(save: Save) -> int | None:
+    """Days since this Clear began, None in another season."""
+    if save.story.states.get(StateId("season")) != "clear":
+        return None
+    return _dawn(save.calendar) - save.story.season.turned.dawn
 
 
 def season_left(save: Save) -> int | None:

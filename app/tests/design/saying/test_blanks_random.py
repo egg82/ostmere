@@ -53,12 +53,15 @@ def rolled(made: Catalogue, seed: int) -> Save:
     cards[CardId("smoke_walked")] = CardState(stage=1)   # once begun, somebody's meals go short, so the stock has a number of days
     cards[CardId("crack_1")] = CardState(stage=1, last_trip=Trip((PersonId("sybil"),), (), 0, 1, {}))   # crack_3's lines name who went
     states[StateId("lamps_gone")] = 2   # the cold road's card is only ever asked with a lamp dark
+    cards[CardId("city_walk")] = CardState(stage=1, last_trip=Trip((PersonId("lewis"), PersonId("hugh")), (), 0, 1, {}))   # road_lamp counts who went
+    states[StateId("o_entry")] = states[StateId("entry_is")]   # a later answer keeps no day
+    states[StateId("lawrence_hand")], states[StateId("beds_more")] = "two", False   # neither a lost hand nor an extra bed is counted
     end = save.economy.time + 9 * 86_400
     hurts = tuple(Hurt(PersonId(who), EffectId(f"ii-2/r_cant_{who}"), save.economy.time, end, end) for who in ("martin", "edith"))
     economy = replace(save.economy, stores=stores, cards=cards, hurts=hurts, tallies={**save.economy.tallies, LAMPS_BEFORE: 6})
     season = replace(save.story.season, phase=Season.COUNTING, ends_dawn=save.calendar.days + rng.randrange(2, 10))
     now = since(save.calendar)
-    save = replace(save, story=replace(save.story, season=season, seen={**save.story.seen, **{BeatId(beat): now for beat in ("wolves_1", "fog_turn", "working_stands", "news", "spare", "walk_in", "B35")}},
+    save = replace(save, story=replace(save.story, season=season, seen={**save.story.seen, **{BeatId(beat): now for beat in ("wolves_1", "fog_turn", "working_stands", "news", "spare", "walk_in", "B35", "turn_still", "turn_drift", "turn_clear", "watch_ask", "entry_quiet")}},
                                        since={**save.story.since, **{f"post_{site}": now for site in ("road", "elk", "patch")}}))
     return replace(save, story=replace(save.story, states={**save.story.states, **states}, opened=frozenset(s.id for s in made.stretches)), economy=economy)
 

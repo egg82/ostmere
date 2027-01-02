@@ -190,7 +190,7 @@
 {"stretch": "iv-3", "from": "r_water_mind, the hours a day of minding for each clerk", "source": "abs(rate:iv-3/r_water_mind)"}
 {"stretch": "iv-3", "from": "registry_read's work", "source": "work:registry_read / 24"}
 {"stretch": "iv-3", "from": "registry_read's work, halved by r_reader_half", "source": "work:registry_read / rate:iv-3/r_reader_half / 24"}
-{"stretch": "iv-3", "from": "the card's work for Kate's crew", "source": "game:card_days_kate"}
+{"stretch": "iv-3", "from": "the card's work for Kate's crew", "source": "game:card_days_kate", "as": "noun:day"}
 {"stretch": "iv-3", "from": "the sheets he had finished when the stone was cracked", "source": "game:sheets_finished"}
 {"stretch": "iv-3", "from": "the slots of water_strip", "source": "slots:water_strip"}
 {"stretch": "iv-3", "from": "water_strip's loads, all kinds together", "source": "pays:water_strip.silver + pays:water_strip.old_paper + pays:water_strip.iron"}
