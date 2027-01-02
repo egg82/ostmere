@@ -163,10 +163,10 @@
 {"id": "goal_iv4_hearth_flue", "in": "goal", "seq": 1, "who": "telling", "when": "seen:B41 & stage:watch_hearth>=1 & !done:watch_hearth", "text": "Build the back and sides of the hearth in the reading room", "from": "new"}
 {"id": "goal_iv4_hearth", "in": "goal", "seq": 1, "who": "telling", "when": "seen:B41 & !done:watch_hearth", "text": "Light a fire in the reading room", "from": "path"}
 {"id": "goal_iv4_record", "in": "goal", "seq": 1, "who": "telling", "when": "done:watch_hearth & !seen:B42", "text": "Read the record of the Breaking with Kate", "from": "new"}
-{"id": "goal_iv4_lift", "in": "goal", "seq": 1, "who": "telling", "when": "lens_way=unpick & lens_is=warm", "text": "Unpick the anchor in the lens office", "from": "new"}
+{"id": "goal_iv4_lift", "in": "goal", "seq": 1, "who": "telling", "when": "lens_way=unpick & lens_is=warm", "text": "Unpick the anchor in the lens office", "from": "new", "leads": {"card": "lens_lift"}}
 {"id": "goal_iv4_lens_find", "in": "goal", "seq": 1, "who": "telling", "when": "seen:lens_opens & lens_is=warm & !done:lens_proving", "text": "Find out which room of the lens office its anchor is in", "from": "new"}
 {"id": "goal_iv4_lens_say", "in": "goal", "seq": 1, "who": "telling", "when": "done:lens_proving & lens_is=warm & !lens_way", "text": "Decide what to do about the anchor in the lens office", "from": "new"}
-{"id": "goal_iv4_lens_break", "in": "goal", "seq": 1, "who": "telling", "when": "lens_way=break & lens_is=warm", "text": "Break the anchor in the lens office", "from": "new"}
+{"id": "goal_iv4_lens_break", "in": "goal", "seq": 1, "who": "telling", "when": "lens_way=break & lens_is=warm", "text": "Break the anchor in the lens office", "from": "new", "leads": {"card": "lens_case"}}
 {"id": "goal_iv4_lens_strip", "in": "goal", "seq": 1, "who": "telling", "when": "lens_is=broken & !done:lens_strip", "text": "Send a crew to strip the lens office", "from": "new"}
 {"id": "goal_iv4_watch_denis", "in": "goal", "seq": 1, "who": "telling", "when": "watch_by=denis & (giles_free | davy_free | keepers_way=work)", "text": "Find somebody to take over the watch from Denis", "from": "new"}
 {"id": "goal_iv4_slate", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_keepers | keepers_way=stand", "text": "Decide what the stone keepers should do", "from": "new"}
