@@ -39,17 +39,14 @@
 {"id": "o_row_to_leave.1.v2", "in": "o_row>leave", "seq": 1, "who": "kate", "when": "always", "text": "I'll rub out what I'd put. People can go on fetching the jars, and I'll keep count.", "from": "new"}
 {"id": "card_press_tide", "in": "card:press_tide", "seq": 1, "who": "telling", "when": "always", "text": "Read the tide book", "from": "new"}
 {"id": "card_press_tide_text", "in": "card:press_tide", "seq": 2, "who": "telling", "when": "always", "text": "Kate's crew looks for the answer to one question: \"How high is the room where the anchor is kept?\" Kate can only read one book at a time.", "from": "new"}
-{"id": "card_press_tide_when", "in": "card:press_tide", "seq": 3, "who": "telling", "when": "always", "text": "The answer would reach you {when}.", "from": "new", "fills": {"when": {"from": "when the answer would reach the player, by where they are", "example": "tomorrow morning"}}}
 {"id": "press_tide_1", "in": "press_tide@1", "seq": 1, "who": "telling", "when": "always", "text": "Kate's crew has read the tide book. It says: \"Above the tide.\"", "from": "new"}
 {"id": "built_press_tide", "in": "built:press_tide", "seq": 1, "who": "lucy", "when": "always", "text": "Kate's crew has finished with the tide book. The answer's on the card.", "from": "new"}
 {"id": "card_press_plan", "in": "card:press_plan", "seq": 1, "who": "telling", "when": "always", "text": "Read the lease plan", "from": "new"}
 {"id": "card_press_plan_text", "in": "card:press_plan", "seq": 2, "who": "telling", "when": "always", "text": "Kate's crew looks for the answer to one question: \"Which way does the anchor's room face?\" Kate can only read one book at a time.", "from": "new"}
-{"id": "card_press_plan_when", "in": "card:press_plan", "seq": 3, "who": "telling", "when": "always", "text": "The answer would reach you {when}.", "from": "new", "fills": {"when": {"from": "when the answer would reach the player, by where they are", "example": "tomorrow morning"}}}
 {"id": "press_plan_1", "in": "press_plan@1", "seq": 1, "who": "telling", "when": "always", "text": "Kate's crew has read the lease plan. It says: \"It faces the quay.\"", "from": "new"}
 {"id": "built_press_plan", "in": "built:press_plan", "seq": 1, "who": "lucy", "when": "always", "text": "Kate's crew has finished with the lease plan. The answer's on the card.", "from": "new"}
 {"id": "card_press_keys", "in": "card:press_keys", "seq": 1, "who": "telling", "when": "always", "text": "Read the key book", "from": "new"}
 {"id": "card_press_keys_text", "in": "card:press_keys", "seq": 2, "who": "telling", "when": "always", "text": "Kate's crew looks for the answer to one question: \"Who kept the key to the anchor's room?\" Kate can only read one book at a time.", "from": "new"}
-{"id": "card_press_keys_when", "in": "card:press_keys", "seq": 3, "who": "telling", "when": "always", "text": "The answer would reach you {when}.", "from": "new", "fills": {"when": {"from": "when the answer would reach the player, by where they are", "example": "tomorrow morning"}}}
 {"id": "press_keys_1", "in": "press_keys@1", "seq": 1, "who": "telling", "when": "always", "text": "Kate's crew has read the key book. It says: \"A craftsman kept it.\"", "from": "new"}
 {"id": "built_press_keys", "in": "built:press_keys", "seq": 1, "who": "lucy", "when": "always", "text": "Kate's crew has finished with the key book. The answer's on the card.", "from": "new"}
 {"id": "card_row_tally", "in": "card:row_tally", "seq": 1, "who": "telling", "when": "always", "text": "Search the tally room", "from": "new"}

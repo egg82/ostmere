@@ -5,7 +5,7 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Fact, Join, Name, Value
+from ashfall_app.design.conditions import ALWAYS, Atom, Fact, Join, Name, Value
 from ashfall_app.design.effects import Do, On, Per, StoreTarget
 from ashfall_app.design.ids import EffectId
 from ashfall_app.economy.state import Economy
@@ -62,8 +62,8 @@ def test_nights_of_the_posts_meals_leave_once_and_what_left_comes_back(made: Cat
 
 
 def test_a_cap_raised_once_stays_up(made: Catalogue) -> None:
-    dry = made.effects[EffectId("after-the-ending/r_lead_hall")]
-    done: dict[Name, Value] = {(Fact.OPENED, "after-the-ending"): True, (Fact.DONE, "lead_hall"): True}
+    dry = rate("dry", On.CAP, "beds", 4, Per.ONCE, when=Atom(Fact.DONE, "lead_hall"))
+    done: dict[Name, Value] = {(Fact.DONE, "lead_hall"): True}
     only = replace(made, effects={dry.id: dry}, cards={}, people={}, questions={})
     beds = [cap(begun(holding(beds=1), only, facts).now().town, StoreId("beds")) for facts in ({}, done)]
     assert beds[1] - beds[0] == 4 * QUANTITY_SCALE

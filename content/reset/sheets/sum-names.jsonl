@@ -48,11 +48,8 @@
 {"name": "game:near_runs", "means": "how many near runs"}
 {"name": "game:far_table_give", "means": "the first of o_far_table.broken's gives, to the nearest ten"}
 {"name": "game:city_walkers_gone", "means": "how many went to the city"}
-{"name": "game:risky_jobs", "means": "how many times the player has been sent on a risky job"}
 {"name": "game:scribes_whole", "means": "whole scribes in town: Kate, Prudence, and Denis once he counts"}
 {"name": "game:beds_empty", "means": "beds in town with nobody in them"}
-{"name": "game:daily_jobs", "means": "jobs that need somebody every day"}
-{"name": "game:people_free", "means": "people free to work"}
 {"name": "game:scribes_free", "means": "whole scribes with nobody sitting beside them"}
 {"name": "game:hoard_drawn", "means": "meals r_hoard_draw has moved so far"}
 {"name": "game:trade_clay_sacks", "means": "sacks of clay in the trade_pay load"}
@@ -62,12 +59,9 @@
 {"name": "game:fingers_lost", "means": "fingers lawrence_hand has lost to the nights outside"}
 {"name": "game:nights_out_share", "means": "nights he would be out there at the share that is set"}
 {"name": "game:card_days_kate", "means": "the card's work for Kate's crew"}
-{"name": "game:sheets_finished", "means": "sheets he had finished when the stone was cracked"}
-{"name": "game:answer_arrives", "means": "when the answer would reach the player, by where they are (words)"}
 {"name": "game:share_days_left", "means": "days left at the share that is set"}
 {"name": "game:days_denis_gate", "means": "days since Denis went over to hang the gatehouse door"}
 {"name": "game:days_last_still", "means": "days the last Still took"}
-{"name": "game:boots_by_fire", "means": "pairs of boots by the fire"}
 {"name": "game:beside_name", "means": "name of whoever beside_is holds"}
 {"name": "game:bowls_tonight", "means": "bowls on the table tonight"}
 {"name": "game:days_light_work_left", "means": "days left of light_work"}

@@ -129,7 +129,7 @@
 {"id": "sheets_kate.6.2", "in": "sheets_kate", "seq": 6, "who": "telling", "when": "clerk_is=home", "text": "The clerk with the stamp is at the end of the table. Kate slides each sheet along to her when it's done, and she stamps it.", "from": "new"}
 {"id": "sheets_kate.6.3", "in": "sheets_kate", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "sheets_kate.7", "in": "sheets_kate", "seq": 7, "who": "denis", "when": "always", "text": "How many does that make?", "from": "new"}
-{"id": "sheets_kate.8", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "!names_whole", "text": "There are {n}. I don't know who the others were.", "from": "new", "fills": {"n": {"from": "the sheets he had finished when the stone was cracked", "example": "twelve", "zero": "none"}}}
+{"id": "sheets_kate.8", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "!names_whole", "text": "That's all there are. I don't know who the others were.", "from": "new"}
 {"id": "sheets_kate.8.2", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "always", "text": "Thirty-one, with him. He put himself last.", "from": "new"}
 {"id": "sheets_kate.9", "in": "sheets_kate", "seq": 9, "who": "denis", "when": "always", "text": "Where do they go now?", "from": "new"}
 {"id": "sheets_kate.10", "in": "sheets_kate", "seq": 10, "who": "kate", "when": "bedesman_is=town", "text": "The bedesman wants to borrow them next. I've said yes, if nobody puts a bowl down on them.", "from": "new"}

@@ -133,7 +133,6 @@ IV-2, the structure editor (design session 34). Ruled there unless it says other
 44. How much paper does a walk bring from the stamp office street, and how long does a bundle take the scribes? iv-1's r_find_paper has four bundles in each walker's load for an archivist. For anybody else, two bundles a walk, and for everybody four scribe-hours a bundle: starting sizes proposed by the design session, worked out by nobody.
    Touches r_warm_sorted, which halves those hours.
 45. Which outpost thins first? It is shown where claims first pass the hands there are, which is IV-4.
-   Touches scr_share.
 46. When does the pot's card show the gatehouse crew's food by cart? From the watch in IV-3. Its sheet has r_stay_meals, the player's own meals, and r_watch_sack, one sack sent once. Neither is a crew's meals a day, so IV-3 still wants a rate for that.
    Ruled (design session 35): IV-3 adds it.
    Touches the pot's card, r_gate_casks.

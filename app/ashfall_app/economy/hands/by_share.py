@@ -9,7 +9,7 @@ from ...engine.core.ids import CardId
 from ..stages import players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, under_way
 from ..state import UNTOUCHED, Day
 from ..stores import Town
-from .mixes import has_share, runs, shares_of
+from .mixes import Shares, has_share, runs, shares_of
 
 
 def can_share(card: Card) -> bool:
@@ -25,9 +25,12 @@ def by_share(town: Town, card: Card) -> bool:
 
 
 def share_set(town: Town, card: CardId) -> Fraction:
-    """Its share of the mix that the player's day runs, or goes back to when a tap or a rule's job lets go of their hands."""
-    mix = runs(town, PLAYER).mix or town.economy.days.get(PLAYER, Day(None)).active
-    return shares_of(town, mix).get(card, Fraction(0))
+    return player_shares(town).get(card, Fraction(0))
+
+
+def player_shares(town: Town) -> Shares:
+    """Of the mix that the player's day runs, or goes back to when a tap or a rule's job lets go of their hands."""
+    return shares_of(town, runs(town, PLAYER).mix or town.economy.days.get(PLAYER, Day(None)).active)
 
 
 def lent(town: Town, card: Card) -> bool:

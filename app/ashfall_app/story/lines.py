@@ -31,6 +31,8 @@ BY_ANSWER = frozenset({"game:last_lamp_reach"})
 """Names that differ from one of a card's answers to the next, so that an answer's own words ask them as though it were given."""
 BY_CARD = frozenset({"game:job_days_left", "game:share_days_left"})
 """Names that are the number of the job whose card the line is on."""
+BY_SHARE = frozenset({"game:nights_out_share"})
+"""Names that have no number while no share is set, so that an answer's line that says one is left out, as a card's is (1263)."""
 
 
 class Holds(Protocol):
