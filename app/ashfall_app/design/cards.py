@@ -272,3 +272,6 @@ class BillLine:
     """TURN is the sheets' `pay`: the next payment, whenever that is."""
     after: tuple[CardId, ...] = ()
     """Builds with first call on what the line takes: while one is open, what its pile still wants of a store is set aside."""
+    lowers: StateId | None = None
+    """A card's setting, its values from the highest down, that goes down to what the stores can pay for. `unpaid_sets` marks that it has,
+    until the player moves it or the season ends, and `back` is then what raising it costs."""

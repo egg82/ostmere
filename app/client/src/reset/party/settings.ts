@@ -3,10 +3,13 @@
 import type { Wire } from "../../api/reset";
 import { el, setText, tapFeedback } from "../../ui/dom";
 import type { Action } from "../shell/actions";
+import { held } from "../shell/focus";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
 import type { Part } from "../work/parts";
 import { named } from "../talk/leads";
+import { costNode } from "../questions/cost";
+import { NOTHING } from "../questions/says";
 
 type Setting = Wire["Setting"];
 
@@ -27,7 +30,7 @@ class Choices {
   readonly node = el("div", "choices");
   private readonly buttons = new Map<string, HTMLButtonElement>();
 
-  constructor(s: Setting, label: string, effects: boolean, pick: (option: string) => void) {
+  constructor(ctx: ScreenContext, view: View, s: Setting, label: string, effects: boolean, pick: (option: string) => void) {
     this.node.setAttribute("role", "group");
     this.node.setAttribute("aria-label", label);
     this.node.classList.toggle("with-effects", effects);
@@ -36,8 +39,11 @@ class Choices {
       button.type = "button";
       button.dataset["option"] = o.option;
       button.append(el("span", "choice-name", o.name), ...(effects && o.effect !== null ? [" ", el("span", "choice-effect", o.effect)] : []));
-      button.addEventListener("click", () => pick(o.option));
+      if (o.blocked) button.setAttribute("aria-disabled", "true");
+      button.addEventListener("click", () => { if (!o.blocked) pick(o.option); });
       this.buttons.set(o.option, button);
+      const cost = costNode(ctx, view, { ...NOTHING, cost: o.cost }, o.option, new Set());
+      if (cost) button.append(cost);
       this.node.append(button);
     }
   }
@@ -53,14 +59,14 @@ class Choices {
 }
 
 /** A box for each setting, or for each that several places have; `rows` is given its buttons. */
-function boxes(all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, option: string) => void, placed: (tag: "p" | "span", s: Setting) => HTMLElement): HTMLElement[] {
+function boxes(ctx: ScreenContext, view: View, all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, option: string) => void, placed: (tag: "p" | "span", s: Setting) => HTMLElement): HTMLElement[] {
   return groupsOf(all).map((group) => {
     const first = group[0]!;
     const box = el("div", "setting");
     box.append(el("h4", "part-title", first.name));
     if (group.length === 1) {
       const at = first.at_place;
-      const one = new Choices(first, at ? `${first.name}: ${at.name}` : first.name, true, (o) => wish(first, o));
+      const one = new Choices(ctx, view, first, at ? `${first.name}: ${at.name}` : first.name, true, (o) => wish(first, o));
       rows.set(first.setting, one);
       box.append(...(at ? [placed("p", first)] : []), one.node);
     } else {
@@ -69,7 +75,7 @@ function boxes(all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, op
       const places = el("ul", "setting-places");
       for (const s of group) {
         const row = el("li", "setting-row");
-        const one = new Choices(s, `${s.name}: ${s.at_place!.name}`, false, (o) => wish(s, o));
+        const one = new Choices(ctx, view, s, `${s.name}: ${s.at_place!.name}`, false, (o) => wish(s, o));
         rows.set(s.setting, one);
         row.append(placed("span", s), one.node);
         places.append(row);
@@ -137,11 +143,11 @@ export function pickerPart(ctx: ScreenContext, asks: (setting: string, option: s
       doing.draw();
       if (!doing.busy && !doing.unanswered) wishes.clear();
       const shape = JSON.stringify([here, view.places.map((p) => p.place), shown.map((s) => ({ ...s, option: "" }))]);
-      if (shape !== made) { made = shape; rows.clear(); list.replaceChildren(...boxes(shown, rows, wish, (tag, s) => {
+      if (shape !== made) { const back = held(list); made = shape; rows.clear(); list.replaceChildren(...boxes(ctx, view, shown, rows, wish, (tag, s) => {
         const node = el(tag, "setting-place");
         node.append(named(ctx, view, "place", s.at_place!.id, s.at_place!.name, here));
         return node;
-      })); }   // else the buttons stay, and focus with them
+      })); back?.(list); }   // else the buttons stay, and focus with them
       node.hidden = shown.length === 0;
       show();
     },

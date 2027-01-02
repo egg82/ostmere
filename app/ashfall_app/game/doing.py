@@ -4,9 +4,11 @@ from dataclasses import replace
 
 from ..design.cards import ByParty, Card, SetTo
 from ..design.catalogue import Catalogue
+from ..design.conditions import Fact
 from ..design.evaluate import first
 from ..design.ids import PLAYER, BillId, PersonId
 from ..economy import orders
+from ..economy.bill import lowered
 from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cardlife.parties import comes_off
@@ -26,6 +28,7 @@ from ..economy.placing.party_waits import goes_again_with
 from ..economy.state import QueuedMix
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
+from ..engine.core.ids import StoreId
 from ..story import steps
 from . import answers, sharing
 from .actions import (Action, ChangeSetting, DeleteMix, DropMix, GiveAnswer, OrderJob, OrderList, PayBill, PlacePeople, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder, SetPartyRule,
@@ -167,8 +170,15 @@ def _setting(save: Save, catalogue: Catalogue, action: ChangeSetting, seam: Seam
         return Refusal(Why.GONE)
     if not any(value == action.value and type(value) is type(action.value) for value in first(setting.values, facts.holds) or ()):
         return Refusal(Why.NOT_OFFERED)
-    told = steps.put(save.story, catalogue, facts, {action.state: SetTo(action.value)}, since(save.calendar))
-    return _applied(settled(replace(save, story=told.story), catalogue, seam), catalogue, Chosen(card.id, action.state), seam)
+    line, sets, cost = lowered.line_of(catalogue, action.state), {action.state: SetTo(action.value)}, dict[StoreId, int]()
+    if line is not None and facts.value((Fact.STATE, action.state)) != action.value:
+        town = seam.town(save.economy, catalogue, facts)
+        asked = lowered.raising(town, line, action.value)
+        if short := lacking(town, line, asked):
+            return Refusal(Why.SHORT, short=tuple(short.items()))
+        sets, cost = {**lowered.over(town, line), **sets}, dict(asked.stores)
+    told = steps.put(save.story, catalogue, facts, sets, since(save.calendar))
+    return _applied(settled(replace(save, story=told.story), catalogue, seam), catalogue, Chosen(card.id, action.state, cost), seam)
 
 
 def _sent(catalogue: Catalogue, town: Town, action: Send) -> Change | Refusal:

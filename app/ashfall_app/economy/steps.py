@@ -59,6 +59,8 @@ class Chosen:
 
     card: CardId
     setting: StateId
+    cost: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
+    """What raising it takes, in engine units (bill/lowered.py). There is enough."""
 
 
 @dataclass(frozen=True)
@@ -194,8 +196,8 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = fired(town)
             case Sent(card, people):
                 after = sent(town, card, people)
-            case Chosen(card, setting):
-                after = chosen(town.economy, card, setting)
+            case Chosen(card, setting, cost):
+                after = chosen(paying.paid_now(town, cost), card, setting)
                 after = came(replace(town, economy=after), setting)
             case SeasonTurned(by):
                 billed = paying.season_turned(replace(town, economy=pelts.turned(replace(town, economy=worn(town)), by)), by, lambda at: turned(at, True, night=False)[0])

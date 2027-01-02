@@ -15,10 +15,10 @@ type Change = (v: any) => void;   // a test's edit of a copy of a view
 const base: View = structuredClone(payload<Wire["Shown"]>("place/hard").view);
 const [a, b, c] = base.cards as [Card, Card, Card];
 Object.assign(a, { one_tap: "start", price: [{ store: "s01", name: "paint", one: null, need_units: 100, have_units: 500 }],
-  settings: [{ setting: "t1", name: "Colour", at_place: null, option: "o1", options: [{ option: "o1", name: "Red", effect: null }, { option: "o2", name: "Green", effect: null }], counts_from: null }] });
+  settings: [{ setting: "t1", name: "Colour", at_place: null, option: "o1", options: [{ option: "o1", name: "Red", effect: null, cost: [], blocked: null }, { option: "o2", name: "Green", effect: null, cost: [], blocked: null }], counts_from: null }] });
 Object.assign(c, { queue_as: "run" });
 base.roads = [{ road: "r1", name: "Road", raids: null, loses: [], guards: [], standing: [], turned: null, posted: [], forecast: false,
-  settings: [{ setting: "t2", name: "Boats", at_place: null, option: "big", options: [{ option: "big", name: "Barges", effect: null }, { option: "small", name: "Skiffs", effect: null }], counts_from: null }] }];
+  settings: [{ setting: "t2", name: "Boats", at_place: null, option: "big", options: [{ option: "big", name: "Barges", effect: null, cost: [], blocked: null }, { option: "small", name: "Skiffs", effect: null, cost: [], blocked: null }], counts_from: null }] }];
 base.queued = [{ kind: "run", times: 1, before_rules: false, after_job: null, card: b.card, name: b.name, done_work: 0, left_s: null, work: 100, held: null, kept_stores: [], lacks: [] }];
 base.days[0]!.rules = [{ kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" }];
 base.party_order = { who: "hand", twice: false, me: "never" };

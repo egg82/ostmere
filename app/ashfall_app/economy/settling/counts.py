@@ -26,13 +26,13 @@ ROAD_LAMPS, BRIGHT_LAMPS = Measured("game:road_lamps"), Measured("game:road_lamp
 HAND_LAMPS = Measured("game:road_lamps_by_hand")
 """Until the cold has a way of its own, each lamp on the road is a plain one warmed by hand. The far pair isn't, once `road_oil` is
 set."""
-SUNK_STONE = Measured("game:stone_stretches_sunk")
-"""The stretches under the ash that are stone. Brush goes under first, as it was laid last."""
+SUNK_STONE, SUNK_BRUSH = Measured("game:stone_stretches_sunk"), Measured("game:brush_stretches_sunk")
+"""The stretches under the ash. Brush goes under first, as it was laid last."""
 PAID_STONE, PAID_BRUSH, PAID = Measured("game:stone_stretches_paid"), Measured("game:brush_stretches_paid"), Measured("game:stretches_paid")
 """The soft stretches that the ash leaves, as the card that holds `relay_rule` is set: `sunk_n` goes by it."""
 SAME_AS: Mapping[Target, Target] = {Measured("game:walkers_with_stones"): StateTarget(StateId("coats_stones"))}
 """The words that are one kept state under another name."""
-COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, SUNK_STONE, PAID_STONE, PAID_BRUSH, PAID, *SAME_AS})
+COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, SUNK_STONE, SUNK_BRUSH, PAID_STONE, PAID_BRUSH, PAID, *SAME_AS})
 PLAIN_LAMPS, BOUND_LAMPS = StateTarget(StateId("lamps_plain")), StateTarget(StateId("lamps_bound"))
 DIMMED = {"none": 0, "one": 1, "two": 2}
 FAR_PAIR = 2
@@ -62,8 +62,9 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts) -> int:
     target = SAME_AS.get(target, target)
     if target in (ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS):
         return _road_lamps(facts, target == BRIGHT_LAMPS, target == HAND_LAMPS)
-    if target == SUNK_STONE:
-        return max(0, number(facts.value((Fact.STATE, "sunk_n"))) - number(facts.value((Fact.STATE, "laid_bundles"))))
+    if target in (SUNK_STONE, SUNK_BRUSH):
+        sunk, laid = (number(facts.value((Fact.STATE, name))) for name in ("sunk_n", "laid_bundles"))
+        return min(sunk, laid) if target == SUNK_BRUSH else max(0, sunk - laid)
     if target in (PAID_STONE, PAID_BRUSH, PAID):
         return _paid(facts, target)
     if isinstance(target, StateTarget):

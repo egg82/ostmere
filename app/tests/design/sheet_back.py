@@ -196,7 +196,7 @@ def crew(c: Crew) -> Said:
 def bill(b: BillLine) -> Said:
     again = b.back
     back = "pay" if again is Due.TURN else "answer" if isinstance(again, str) else list(again) if isinstance(again, tuple) else None
-    unpaid = {"sets": sets(b.unpaid_sets), "off": list(b.off), "on": list(b.on), "holds": list(b.holds)}
+    unpaid = {"sets": sets(b.unpaid_sets), "off": list(b.off), "on": list(b.on), "holds": list(b.holds), **({"lowers": b.lowers} if b.lowers else {})}
     return {"id": b.id, "price": list(b.price), "joins": when(b.joins), "leaves": b.leaves and when(b.leaves),
             "seasons": sorted(b.seasons), "pays": sorted(p.value for p in b.pays), "order": b.order, "unpaid": unpaid, "back": back,
             "sets": sets(b.sets), "after": list(b.after)}

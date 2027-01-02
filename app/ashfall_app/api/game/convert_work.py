@@ -92,10 +92,15 @@ def _cannot_go(n: Names, refusals: Iterable[Refusal]) -> list[work.Kept]:
     return [work.Kept(person=who, name=n(Named.PERSON, who), because=n.maybe(Named.KEEPS, by)) for r in refusals for who, by in r.people]
 
 
+def _option(n: Names, s: SettingView, option: str, name: str, does: str | None) -> work.Option:
+    asks = s.costs.get(option)
+    return work.Option(option=option, name=name, effect=does, cost=priced(n, asks.cost) if asks else [], blocked=block(n, asks.refusal) if asks else None)
+
+
 def setting(n: Names, s: SettingView) -> work.Setting:
     return work.Setting(
         setting=s.state, name=n(Named.SETTING, s.state), at_place=None if s.place is None else n.thing(Named.PLACE, s.place),
-        option=s.now, options=[work.Option(option=o, name=name, effect=does) for o, name, does in s.options], counts_from=s.counts_from,
+        option=s.now, options=[_option(n, s, *row) for row in s.options], counts_from=s.counts_from,
     )
 
 

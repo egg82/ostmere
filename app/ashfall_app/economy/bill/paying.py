@@ -1,6 +1,6 @@
-"""The bill taken at its times (EN64). A line is paid whole or not at all, one that can't be paid is passed over for the next, and
-nobody owes. What a line sets goes back to `game`, for the story to put."""
-from collections.abc import Callable
+"""The bill taken at its times (EN64). A line is paid whole or not at all, but for one that `lowers` a setting (bill/lowered.py). One that
+can't be paid is passed over for the next, and nobody owes. What a line sets goes back to `game`, for the story to put."""
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 
 from ...design.cards import BillLine, Due, Sets
@@ -18,7 +18,7 @@ from ..stages import finished
 from ..state import Economy
 from ..cardlife.piles import wanting
 from ..stores import Town
-from . import first_day
+from . import first_day, lowered
 from .lines import unpaid
 from .prices import ENDED, Price, cards_of, in_order, joined, price, question_of
 
@@ -61,15 +61,26 @@ def take(town: Town, due: Due) -> Billed:
 
 
 def pay(town: Town, line: BillLine) -> Billed:
-    """One line now, if there is enough for all of it."""
-    cost = price(town, line)
-    if lacking(town, line, cost):
-        return Billed(replace(town.economy, unpaid=town.economy.unpaid | {line.id}), (line.unpaid_sets,) if line.unpaid_sets else ())
-    for store, n in cost.stores.items():
-        town = replace(town, economy=shift(town, store, -n))
+    """One line now, if there is enough for all of it, or for what its setting can be lowered to."""
+    for here, lowers in lowered.ways(town, line):
+        cost = price(here, line)
+        if not lacking(here, line, cost):
+            economy = _taken(here, cost)
+            return Billed(replace(economy, unpaid=economy.unpaid - {line.id}), tuple(sets for sets in (line.sets, lowers) if sets))
+    return Billed(replace(town.economy, unpaid=town.economy.unpaid | {line.id}), (line.unpaid_sets,) if line.unpaid_sets else ())
+
+
+def _taken(town: Town, cost: Price) -> Economy:
+    town = replace(town, economy=paid_now(town, cost.stores))
     for effect in cost.hours:
         town = replace(town, economy=owe(town, effect))
-    return Billed(replace(town.economy, unpaid=town.economy.unpaid - {line.id}), (line.sets,) if line.sets else ())
+    return town.economy
+
+
+def paid_now(town: Town, stores: Mapping[StoreId, int]) -> Economy:
+    for store, n in stores.items():
+        town = replace(town, economy=shift(town, store, -n))
+    return town.economy
 
 
 def lacking(town: Town, line: BillLine, cost: Price) -> dict[StoreId, int]:
@@ -85,6 +96,8 @@ def lacking(town: Town, line: BillLine, cost: Price) -> dict[StoreId, int]:
 def season_turned(town: Town, by: BeatId | None, afresh: Callable[[Town], Economy]) -> Billed:
     """What the old season's cards were left at, then the new season's cards by `afresh`, then the turn's bill."""
     left, sets = _left_undone(town)
+    season = town.facts.value((Fact.STATE, "season"))
+    sets = (*sets, *(marks for line in town.plan.catalogue.bill if season not in line.seasons and (marks := lowered.over(town, line))))
     town = _supposing(replace(town, economy=first_day.turned(left, town.plan.catalogue, by)), sets)
     town = replace(town, economy=refilled(town))
     town = replace(town, economy=afresh(town))
