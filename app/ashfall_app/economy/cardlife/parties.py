@@ -1,6 +1,6 @@
 """Who goes out on a card, who can't and why, and how long they are gone (EN41, EN42, EN43, EN46, EN106)."""
 import math
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from enum import Enum
 from fractions import Fraction
@@ -8,7 +8,7 @@ from fractions import Fraction
 from ...design.cards import ByParty, Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Fact
-from ...design.effects import PersonTarget, StateTarget
+from ...design.effects import PersonTarget
 from ...design.conditions import Fact
 from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, PersonId
