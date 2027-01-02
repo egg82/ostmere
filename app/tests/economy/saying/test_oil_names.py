@@ -48,9 +48,9 @@ def test_the_reserve_is_what_its_own_store_holds(made: Catalogue, reserve: int, 
 
 
 @pytest.mark.parametrize(("face", "eyes", "burns"), [("open", "stay", Fraction(5)), ("shut", "stay", Fraction(5, 2)),
-                                                     ("open", "dark", Fraction(4))])
+                                                     ("open", "dark", Fraction(0))])
 def test_the_mine_burns_its_faces_lamps_and_ralphs_own(made: Catalogue, face: str, eyes: str, burns: Fraction) -> None:
-    """iv-7's r_ralph_lamp, 1, beside iv-5's 4 or 1.5. In the dark only the face's do."""
+    """iv-7's r_ralph_lamp, 1, beside iv-5's 4 or 1.5. In the dark neither burns."""
     told: dict[Name, Value] = {(Fact.OPENED, "iv-7"): True, (Fact.SEEN, "ralph_offer"): True, (Fact.STATE, "night_face"): face,
                                (Fact.STATE, "ralph_eyes"): eyes}
     assert said(made, "mine_lamp_oil", told, lamp_nights=75) == burns
