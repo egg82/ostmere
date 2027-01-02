@@ -193,8 +193,10 @@ def came_back(town: Town, card: Card, trip: Trip | None, work: Fraction) -> Econ
         town = replace(town, economy=replace(town.economy, last_work=skill))
     mine = PLAYER in trip.people if trip else not isinstance(card.doer, ByParty) and card.doer.crew == PersonTarget(PLAYER)
     learned = town.economy.skills.get(skill, NEW) if skill else NEW
+    if skill is None or not mine:  # A party can be of nobody but the player, who goes along.
+        return town.economy
     more = int(work * HOUR / (len(trip.people) if trip else 1))
-    if skill is None or not mine or not more:
+    if not more:
         return town.economy
     if card.lesson:
         return _with(town.economy, {skill: _save(_at(learned, town.economy.time), more)})
