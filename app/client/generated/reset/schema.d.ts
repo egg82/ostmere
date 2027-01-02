@@ -1020,6 +1020,12 @@ export interface components {
              * @default []
              */
             kept_out: components["schemas"]["Id"][];
+            /**
+             * Under Next
+             * @description On the player's day, how many of `rules`, the last of them before otherwise, stand under Next's row. Null: the day has no such row.
+             * @default null
+             */
+            under_next: number | null;
         };
         /**
          * DayBar
@@ -2847,6 +2853,12 @@ export interface components {
             owner: components["schemas"]["Id"];
             /** Rules */
             rules: components["schemas"]["Rule"][];
+            /**
+             * Under Next
+             * @description How many of the player's, the last of them before otherwise, stand under Next's row. Null: those that stood there and still are in the list.
+             * @default null
+             */
+            under_next: number | null;
         };
         /** Setting */
         Setting: {
@@ -3456,6 +3468,11 @@ export interface components {
             queued_can: boolean;
             /** @description The name of what an answer put in Next that has a step before the rules' next round, while something else has the hands. Null: none has. */
             queued_next: components["schemas"]["Words"] | null;
+            /**
+             * @description The name of the entry of Next that can have the hands now, which the rules under Next wait for. Null: none can, or no rule is under it.
+             * @default null
+             */
+            queued_before: components["schemas"]["Words"] | null;
             /** Orders */
             orders: components["schemas"]["OrderRows"][];
             party_order: components["schemas"]["PartyChoice"] | null;

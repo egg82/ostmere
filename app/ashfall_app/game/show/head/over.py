@@ -8,6 +8,7 @@ from ....design.opening.needs import Need
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ....economy.hands.days import waits_of
 from ....economy.hands.line_runs import full_at, running
+from ....economy.hands.heads import next_takes
 from ....economy.hands.mixes import rule_holds, runs
 from ....economy.hands.times import run_takes
 from ....economy.limits.cellar import cap_at
@@ -101,6 +102,8 @@ def _ruled_until(d: Desk, card: Card, by: int) -> int | None:
     town, last = d.at.town, list[int]()
     day = town.economy.days[PLAYER]
     for n in range(by, len(day.rules)):
+        if n in day.under and by not in day.under and next_takes(town):
+            break
         if not rule_holds(town, day, n):
             continue
         rule = day.rules[n]

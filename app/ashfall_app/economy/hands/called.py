@@ -26,9 +26,9 @@ from .cut_in import begin, given_back, tap_it
 from ..answered import credit, step_over, to_the_rules
 from ..needs import helps
 from .days import one_off, only
-from .heads import away, gone, keeps_from_next, mix_jobs, tappable
+from .heads import away, before_next, gone, keeps_from_next, mix_jobs, next_takes, tappable
 from .line_runs import bar_now, barless, begin_turns, can_begin, left, let_go, rest_of, running, tapped, untapped
-from .mixes import Runs, before_next, controlling, retired, rule_holds, runs
+from .mixes import Runs, controlling, retired, rule_holds, runs
 from .pace import paced, stopped_at_home
 from .until import done_turns, is_there, queued_share
 
@@ -270,7 +270,7 @@ def called(town: Town) -> Economy:
 
 
 def _free(town: Town, day: Day, n: int) -> bool:
-    if going(town.economy):
+    if going(town.economy) or n in day.under and next_takes(town):
         return False
     now = _without_own(town, only(day, range(n)))
     return now.mix is None and now.card is None

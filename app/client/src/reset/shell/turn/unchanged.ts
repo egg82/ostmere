@@ -22,7 +22,7 @@ function reading(action: Action, view: View): unknown {
     case "save_own": return all([mix(view, action.shared), ruled(view, action.owner)]);
     case "run_mix": return all([action.mix === null ? "town" : mix(view, action.mix), ruled(view, action.owner)]);
     case "delete_mix": return all([mix(view, action.mix), holders(view, action.mix)]);
-    case "set_rules": return ruled(view, action.owner)?.rules ?? null;
+    case "set_rules": return view.days.filter((d) => d.owner === action.owner).map((d) => [d.rules, d.under_next ?? 0])[0] ?? null;
     case "set_queue": return queue(view, action);
     case "set_party_rule": return view.party_order && [view.party_order.who, view.party_order.twice, view.party_order.me];
     case "feed_store": return view.stores.find((s) => s.store === action.store)?.drains.map((d) => d.id) ?? null;

@@ -139,7 +139,7 @@ def _lined_up(town: Town, entry: QueuedTap | QueuedRun) -> tuple[Queued, ...]:
     there, and else it is last (914). A step of an answer's hours holds it off as a rule's round does, rule or no rule."""
     economy = town.economy
     queue, now, tap, hours = economy.orders.queue, running(economy), busy_with(town), going(economy)
-    if placed(queue) is not None or not (hours or rule_due(town)):
+    if placed(queue) is not None or not (hours or rule_due(town, under=True)):
         return add_last(queue, entry)
     on = queue.index(hours) if hours else now[0] if now else begun(queue, tap) if tap else None
     n = 0 if on is None else on + 1
@@ -220,7 +220,7 @@ def _put_back(town: Town, entry: Queued, others: tuple[Queued, ...]) -> tuple[Qu
     """The queue with what was cut in on. While a rule holds, the rest of a tapped round has the place before the rules again, alone, and goes on
     before the rule's next one. If another tap has the place, or no rule holds, it is the first of Next (917)."""
     rest = replace(entry, began=None) if isinstance(entry, QueuedTap) else entry
-    if isinstance(rest, QueuedMix | QueuedHours) or not rest.taps or placed(others) is not None or not rule_due(town):
+    if isinstance(rest, QueuedMix | QueuedHours) or not rest.taps or placed(others) is not None or not rule_due(town, under=True):
         return (rest, *others)
     return (replace(rest, times=1, taps=1, before_rules=True), *one_off((rest,), 0), *others)
 

@@ -8,7 +8,7 @@ import type { PartyRule } from "./order";
 import { setRules, type Rule } from "./ruleset";
 
 /** What the player has made of one day, and what of it is still to send. */
-interface Want { rules?: Rule[]; mix?: string; unsent: Set<"rules" | "mix"> }
+interface Want { list?: { rules: Rule[]; under: number | null }; mix?: string; unsent: Set<"rules" | "mix">; /** Next's row was moved, by now or before: a list says where it stands. */ placed: boolean }
 
 export class Ahead {
   private readonly wanted = new Map<string, Want>();
@@ -22,7 +22,13 @@ export class Ahead {
   constructor(private readonly actions: Actions, private readonly doing: Doing, private readonly redraw: () => void,
     private readonly rested: () => void) {}
 
-  rules(owner: string, rules: Rule[]): void { this.want(owner, "rules").rules = rules; this.go(); }
+  /** `under`: how many of them stand under Next. Null: the day has no such row. */
+  rules(owner: string, rules: Rule[], under: number | null): void {
+    const want = this.want(owner, "rules");
+    want.list = { rules, under };
+    want.placed ||= !!under;
+    this.go();
+  }
   mix(owner: string, mix: string): void { this.want(owner, "mix").mix = mix; this.go(); }
 
   party(rule: PartyRule): void { this.order = { rule, unsent: true }; this.go(); }
@@ -42,11 +48,12 @@ export class Ahead {
       this.last.delete(theirs.owner);
       return theirs;
     }
-    return { ...theirs, rules: want.rules ?? theirs.rules, active: want.mix ?? theirs.active };
+    want.placed ||= !!theirs.under_next;
+    return { ...theirs, rules: want.list?.rules ?? theirs.rules, under_next: want.list ? want.list.under : theirs.under_next, active: want.mix ?? theirs.active };
   }
 
   private want(owner: string, what: "rules" | "mix"): Want {
-    const want = this.wanted.get(owner) ?? { unsent: new Set() };
+    const want = this.wanted.get(owner) ?? { unsent: new Set(), placed: false };
     this.wanted.set(owner, want);
     want.unsent.add(what);
     return want;
@@ -67,7 +74,7 @@ export class Ahead {
       for (const what of want.unsent) {
         want.unsent.delete(what);
         if (what === "mix") return { kind: "run_mix", owner, mix: want.mix! };
-        const action = setRules(owner, want.rules!), sign = JSON.stringify(action);
+        const action = setRules(owner, want.list!.rules, want.placed ? want.list!.under : null), sign = JSON.stringify(action);
         // moved and moved back while one was out: the server has it already
         if (sign === this.last.get(owner)) continue;
         this.last.set(owner, sign);

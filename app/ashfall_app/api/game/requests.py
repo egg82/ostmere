@@ -105,6 +105,8 @@ class SetRules(Wire):
     kind: Literal["set_rules"]
     owner: Id
     rules: Annotated[list[Rule], Field(max_length=MOST_ROWS)]
+    under_next: Annotated[int, Field(ge=0, le=MOST_ROWS)] | None = None
+    """How many of the player's, the last of them before otherwise, stand under Next's row. Null: those that stood there and still are in the list."""
 
     @field_validator("rules")
     @classmethod

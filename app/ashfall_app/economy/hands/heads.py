@@ -11,16 +11,17 @@ from ..cardlife.parties import busy_with, needs_player
 from ..cards import WAITS, Wait, is_open, state_of, waits
 from ..food import is_food
 from ..needs.cures import idle_need
-from ..loads.laying import stands
+from ..loads.laying import beside, stands
 from ..loads.lying import by_load
 from ..limits.rooms import CROWDED, has_room
 from ..settling.free import kept_from, lacks
 from ..stages import between, finished, held_word, own_days, runs_by_tap, takes_hands, under_way
-from ..state import MixRule, Queued, QueuedHours, QueuedMix, QueuedRun
+from ..state import Day, MixRule, Otherwise, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town
 from .by_share import lent
+from .days import only
 from .line_runs import can_begin, has_hands, line_takes, waits_to_fill
-from .mixes import line_of, retired, retired_in, rule_holds, shares_of
+from .mixes import can_run, line_of, retired, retired_in, rule_holds, shares_of
 from .pace import stopped_at_home
 from ..placing.on_crew import in_town
 
@@ -163,3 +164,27 @@ def needs_home(town: Town, card: Card) -> bool:
     if isinstance(card.doer, ByParty):
         return needs_player(town, card)
     return runs_by_tap(card) or takes_hands(card, town.facts) or bool(own_days(card, town.facts))
+
+
+def next_takes(town: Town) -> bool:
+    """An entry of Next can have the player's hands now, so the rules under it wait (SC75). A tap that waits before the rules is none of its own."""
+    head = next((entry for entry in town.economy.orders.queue if not (isinstance(entry, QueuedTap | QueuedRun) and entry.before_rules)
+                 and not beside(town, entry) and not cant_start(town, entry)), None)
+    return head is not None and (not isinstance(head, QueuedTap | QueuedRun) or not away(town, town.plan.catalogue.cards[head.card]))
+
+
+def waiting_rules(town: Town, day: Day) -> Day:
+    """The day without the Otherwise rule that runs, and what is after it (679)."""
+    end = next((n for n, rule in enumerate(day.rules)
+                if isinstance(rule, MixRule) and isinstance(rule.when, Otherwise) and can_run(town, rule.mix, None, PLAYER)), len(day.rules))
+    return only(day, range(end))
+
+
+def over_next(town: Town, day: Day) -> Day:
+    """The day without the rules under Next, while something there can have the hands."""
+    return only(day, [n for n in range(len(day.rules)) if n not in day.under]) if day.under and next_takes(town) else day
+
+
+def before_next(town: Town, day: Day) -> Day:
+    """The day as Next sees it: an entry goes after every rule with a condition that isn't under it, and before an Otherwise rule (679)."""
+    return over_next(town, waiting_rules(town, day))

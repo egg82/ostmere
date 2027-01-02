@@ -97,7 +97,7 @@ def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
         return Refusal(why)
     if not all(rule_fits(town, rule, known) for rule in new):
         return Refusal(Why.BAD_SHAPE)
-    return orders.RulesSet(who, action.rules)
+    return orders.RulesSet(who, action.rules, action.under_next)
 
 
 def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refusal:

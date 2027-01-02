@@ -1,8 +1,9 @@
 """The save document. One JSON object, `format` first. Loading reads it as it is: nothing in it is replayed or worked out again."""
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import NoReturn
 
+from ..design.ids import PLAYER
 from ..economy.state import CardShare, Economy, MixRule, MixShare, NeedIs, Otherwise, QueuedHours, QueuedMix, QueuedRun, QueuedTap, SeasonIs, AmountMark, OnStore, ShareMark, SkillAt, StoreAt, StoreShare, TapRule
 from ..story.state import RaidTold, Result, Story
 from .calendar import Calendar
@@ -18,6 +19,10 @@ TAGS = (
 )
 """The word a saved value of each class carries where it could be one of several. Released words stay. A store's rule keeps "store", which an old tap rule is read as;
 "store_shares" went with the second kind, unreleased, and `defaulted` still reads it."""
+
+
+UNDER_NEXT = "under_next"
+"""The tally of how many of the player's rules are under Next's row (SC75). None: the row is under them all."""
 
 
 class SaveFormatError(ValueError):
@@ -53,15 +58,35 @@ def encode(save: Save) -> str:
     """Canonical JSON: equal saves give equal text."""
     if save.format != SAVE_FORMAT:
         raise SaveFormatError(f"a save is written in format {SAVE_FORMAT}, not {save.format}")
-    return json.dumps(save_codec().write(save), ensure_ascii=False, separators=(",", ":"))
+    return json.dumps(_written(save), ensure_ascii=False, separators=(",", ":"))
 
 
 def decode(text: str) -> Save:
     """Raises SaveFormatError. An id the catalogue has lost is kept as it is, and nothing reads it."""
     try:
-        return save_codec().read(defaulted(upgraded(document(text), STEPS, SAVE_FORMAT)), "save")
+        return _under_next(save_codec().read(defaulted(upgraded(document(text), STEPS, SAVE_FORMAT)), "save"))
     except ShapeError as e:
         raise SaveFormatError(str(e)) from e
+
+
+def _written(save: Save) -> Json:
+    """How many rules are under Next goes in a tally, which the image before this one keeps and doesn't read: a new field it would refuse."""
+    economy = save.economy
+    if PLAYER in economy.days and (under := economy.days[PLAYER].under):
+        save = replace(save, economy=replace(economy, tallies={**economy.tallies, UNDER_NEXT: len(under)}))
+    return save_codec().write(save)
+
+
+def _under_next(save: Save) -> Save:
+    economy = save.economy
+    if UNDER_NEXT not in economy.tallies:
+        return save
+    tallies, days = {name: n for name, n in economy.tallies.items() if name != UNDER_NEXT}, economy.days
+    if PLAYER in days:
+        rules = days[PLAYER].rules
+        end = next((n for n, rule in enumerate(rules) if isinstance(rule.when, Otherwise)), len(rules))
+        days = {**days, PLAYER: replace(days[PLAYER], under=tuple(range(max(0, end - economy.tallies[UNDER_NEXT]), end)))}
+    return replace(save, economy=replace(economy, tallies=tallies, days=days))
 
 
 def document(text: str) -> dict[str, Json]:

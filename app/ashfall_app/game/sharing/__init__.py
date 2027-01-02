@@ -118,7 +118,7 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
         steps.append(RunMix(PLAYER, action.mix))
     rules = tuple(r if isinstance(r, TapRule) or r.mix != running else replace(r, mix=action.mix) for r in day.rules)
     if rules != day.rules:
-        steps.append(SetRules(PLAYER, rules))
+        steps.append(SetRules(PLAYER, rules, len(day.under)))
     state = state_of(save.economy, card.id)
     if not every and not card.at_share and not under_way(state) and not state.tapped and not takes_hands(card, town.facts):   # its share starts that one, and leaves the hands
         steps.append(Send(card.id, ()))

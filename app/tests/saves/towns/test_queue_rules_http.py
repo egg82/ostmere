@@ -109,6 +109,16 @@ def _named(rule: dict[str, Any], store: str) -> dict[str, Any]:
     return {**rule, "when": {**rule["when"], "name": store}}
 
 
+def test_a_list_sent_without_the_count_keeps_the_rules_under_next_there(town: Town) -> None:
+    """A page of the image before this one doesn't say it, and adds a rule last."""
+    page = Page(town)
+    a, b, c, d, e = ({"kind": "tap", "and_when": None, "when": {**LOW, "lets_go": {"kind": "units", "units": n}}, "card": "rack"} for n in range(1, 6))
+    said = {"kind": "set_rules", "owner": "player", "rules": [a, b, c], "under_next": 2}
+    lists = [[a, b, c, d], [a, b, e, d], [b, e, d], [e, d], [d, e]]
+    shown = [page.done(said)["days"][0]["under_next"]] + [page.done({"kind": "set_rules", "owner": "player", "rules": rules})["days"][0]["under_next"] for rules in lists]
+    assert shown == [2, 3, 3, 3, 2, 2]
+
+
 def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) -> None:
     page = Page(town)
     rules = [{"kind": "tap", "and_when": None, "when": LOW, "card": "rack"}, {"kind": "mix", "and_when": None, "when": {"kind": "otherwise"}, "mix": "mine"}]

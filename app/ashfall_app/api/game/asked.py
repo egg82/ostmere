@@ -60,7 +60,7 @@ def _mixes(sent: r.SaveMix | r.DeleteMix | r.DropMix | r.RunMix | r.SetRules | r
         case r.RunMix():
             return a.RunMix(PersonId(sent.owner), None if sent.mix is None else MixId(sent.mix))
         case r.SetRules():
-            return a.SetRules(PersonId(sent.owner), tuple(_rule(x) for x in sent.rules))
+            return a.SetRules(PersonId(sent.owner), tuple(_rule(x) for x in sent.rules), sent.under_next)
         case r.SetQueue():
             return a.SetQueue(tuple(_entry(x) for x in sent.queue), sent.tapped)
 

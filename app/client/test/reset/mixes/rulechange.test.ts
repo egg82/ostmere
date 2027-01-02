@@ -64,8 +64,9 @@ open(rows(p)[1]!);
 assert.equal(part(p, 1, ".rule-out").textContent, "Delete");
 assert.deepEqual(await sent(p, () => { press(part(p, 1, ".rule-out")); }), all([low, wet, other]));
 
-// otherwise stays last (SC75): the rule above it has no way down, and it has no way up
+// otherwise stays last (SC75): the last rule goes down past Next and then no further, and otherwise has no way up
 p = await opened();
+await sent(p, () => { step(rows(p)[2]!, 1); });
 assert.equal(menuOf(rows(p)[2]!)[1]!.disabled, true);
 assert.deepEqual(await sent(p, () => { step(rows(p)[2]!, 1); }), []);
 assert.equal(handleOf(rows(p)[3]!), null);

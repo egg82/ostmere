@@ -239,6 +239,8 @@ class Day(Wire):
     kept_out: list[Id] = []
     """The jobs in the saved mixes that are another crew's or person's: a mix that holds one, itself or through another mix, is refused on
     this row. Such a job may have no card in the view; its name is in the mix."""
+    under_next: int | None = None
+    """On the player's day, how many of `rules`, the last of them before otherwise, stand under Next's row. Null: the day has no such row."""
 
 
 class Hands(Wire):
