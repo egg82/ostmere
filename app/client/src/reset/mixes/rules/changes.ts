@@ -4,8 +4,8 @@ import { capOf, firstMarks, marked, untouched } from "./level";
 import type { Hooks } from "./row";
 import type { RuleRow } from "./rulerow";
 import { andOn, close, picked, waitsOn } from "./rulechoices";
-import { isRule, moved, onStore, type Draft, type Rule, type Slot } from "./ruleset";
-import { DRAFT, FALLBACK, ORDER, otherwise, type Shown } from "./shown";
+import { endOf, isRule, isUnder, moved, nextAt, onStore, type Draft, type Rule, type Slot } from "./ruleset";
+import { DRAFT, FALLBACK, NEXT, ORDER, otherwise, type Shown } from "./shown";
 
 export type ToDay = (owner: string, mix: string, made?: (mix: string) => void) => void;
 
@@ -32,7 +32,8 @@ export interface List {
 
 export const idAt = (list: List, n: number): number => [...list.known[n]!.values()][0]!;
 export const rowOf = (list: List, id: number): RuleRow | undefined => list.rows.get(`${list.now!.day.owner} ${id}`);
-const send = (list: List, rules: Rule[]): void => { list.ahead.rules(list.now!.day.owner, rules); };
+const underOf = (list: List): number | null => list.now!.day.under_next ?? null;   // a server of the image before this one has none
+const send = (list: List, rules: Rule[], under = underOf(list)): void => { list.ahead.rules(list.now!.day.owner, rules, under); };
 
 export const isSet = (list: List, id: number) => (slot: Slot): boolean => list.own.has(`${id} ${slot}`);
 const SLOTS: readonly Slot[] = ["when", "and_when"];
@@ -69,21 +70,24 @@ function newMix(list: List, id: number): void {
 function add(list: List): void {
   const { draft } = list;
   if (!draft || !isRule(draft)) return;
-  const rules = list.now!.day.rules, at = rules.findIndex((r) => r.when.kind === "otherwise");
-  const next = at < 0 ? [...rules, draft] : [...rules.slice(0, at), draft, ...rules.slice(at)];
+  const { day } = list.now!, at = nextAt(day);
   list.draft = list.open = null;
-  send(list, next);
-  const made = idAt(list, at < 0 ? next.length - 1 : at);
+  send(list, [...day.rules.slice(0, at), draft, ...day.rules.slice(at)]);
+  const made = idAt(list, at);
   for (const slot of SLOTS) if (list.own.delete(`${DRAFT} ${slot}`)) list.own.add(`${made} ${slot}`);
   rowOf(list, made)?.focus();
 }
 
-/** The rule of this id takes the place of the rule of the id `to`. */
+/** The rule of this id, or Next's row, takes the place of the one of the id `to`: a rule that passes Next changes sides. */
 export function moveRule(list: List, id: number, to: number): void {
-  const at = found(list, id), there = found(list, to);
-  if (!at || !there || at.n === there.n) return;
+  const { day } = list.now!, under = underOf(list);
+  const ids = day.rules.map((_, n) => idAt(list, n));
+  if (under !== null) ids.splice(nextAt(day), 0, NEXT);
+  const from = ids.indexOf(id), there = ids.indexOf(to);
+  if (from < 0 || there < 0 || from === there) return;
+  const now = moved(ids, from, there), rules = now.filter((x) => x !== NEXT).map((x) => found(list, x)!.rule as Rule);
   list.moved = id;
-  send(list, moved(list.now!.day.rules, at.n, there.n));
+  send(list, rules, under === null ? null : Math.max(0, endOf(rules) - now.indexOf(NEXT)));
 }
 
 /** What the button that shuts the open rule does: the new one's Back, or another's close. */
@@ -132,7 +136,8 @@ export function rowHooks(list: List, id: number): Hooks {
       const at = found(list, id);
       if (!at) return;
       list.open = null;
-      send(list, list.now!.day.rules.filter((_, i) => i !== at.n));
+      const { day } = list.now!, under = underOf(list);
+      send(list, day.rules.filter((_, i) => i !== at.n), under !== null && isUnder(day, at.n) ? under - 1 : under);
       const next = list.now!.day.rules.length > at.n ? rowOf(list, idAt(list, at.n)) : undefined;
       if (next) next.focus();
       else list.start.focus();

@@ -5,44 +5,34 @@ from dataclasses import replace
 
 from ...design.cards import Card
 from ...design.ids import PLAYER, CrewId, PersonId
-from ...economy.answered import rules_turn
 from ...economy.bill.prices import on_list
 from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_at
-from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule
 from ...economy.cardlife.theirs import named_alone
-from ...economy.cards import all_day
 from ...economy.crews_mixes import kept_out
-from ...economy.hands.claims import claim_of, going
+from ...economy.hands.claims import going
 from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
-from ...economy.hands.line_runs import has_hands, length, running
-from ...economy.hands.mixes import before_next, controlling, goes_by, retired_in, rule_holds, runs, shares_of, spare, took_place, waiting
+from ...economy.hands.mixes import goes_by, retired_in, rule_holds, runs, shares_of, spare, took_place, waiting
 from ...economy.hands.people import day_key, folk_of, jobs_of_crews, one_named
 from ...economy.placing.on_crew import in_town
-from ...economy.placing.party_waits import waits_for_press
-from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened
 from ...economy.needs.rules_over import job_over, over_by
 from ...economy.placing.stays import stays
-from ...economy.settling.finishing import first_picked, next_ruled, ruled_card
-from ...economy.settling.free import kept_from
+from ...economy.settling.finishing import ruled_card
 from ...economy.shares import NONE, WHOLE
-from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
+from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..actions import Refusal, Why
 from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
-from ..work import DayKind, DayView, QueueRow, QueueView, queues_as
+from ..work import DayKind, DayView, queues_as
 from .desk import Desk
 from .placing.groups import nobodys, town_mixes
-from .head.over import run_left
 from .head.store import lost_share
-from .picked import held_off, lacking_of, lacks, line_waits, mix_row
+from .picked import held_off, lacks, line_waits
 from .tasks.day_rules import background_on, held_up
-from .tasks.hours import hours_row
-from .tasks.loaded import load_left
 
 HOUR = 3600
 ALL = 10_000
@@ -147,7 +137,8 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=background_on(d, day, place) if who == PLAYER else (),
                    own_mix=day.own if day.own in known else None, day_off=stood[1],
                    cannot=nobodys(d, shares_of(d.at.town, now.mix), _those(d, who, whose)) if stood[0] else (),
-                   kept_out=tuple(sorted({goes_by(d.at.town, card) for card in out(key)})))
+                   kept_out=tuple(sorted({goes_by(d.at.town, card) for card in out(key)})),
+                   under_next=sum(n in kept for n in day.under) if who == PLAYER else None)
 
 
 def _people(d: Desk, whose: CrewId) -> tuple[PersonId, ...]:
@@ -187,75 +178,6 @@ def _waiting_lines(d: Desk, cards: Set[CardId], crews: bool) -> tuple[tuple[Card
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
     jobs = tuple(card for card in d.cards if queues_as(card, d.facts))
     return tuple(RuleNeedView(state, d.words.own[f"need:{state}"], curing(d.at.town, need, jobs)) for state, need in opened(d.at.town))
-
-
-def queue(d: Desk) -> QueueView:
-    """The player made each entry, so all are shown, on screen or not. Only what the catalogue no longer has is left out: a sent list
-    replaces the whole one."""
-    entries = d.save.economy.orders.queue
-    kept = [n for n, entry in enumerate(entries) if _has(d, entry)]
-    on, taken = _on(d), all_day(d.at.town)
-    rows = tuple(QueueRow(e, all_day=True) if n == on and isinstance(e, QueuedTap) and e.card in taken else _row(d, e) for n, e in ((n, entries[n]) for n in kept))
-    economy = d.at.town.economy
-    first = None if going(economy) or rules_turn(economy) else first_picked(d.at.town)
-    ahead = next((n for n in kept if entries[n] is first and n != on), None)
-    return QueueView(rows, kept.index(on) if on in kept else None, controlling(d.at.town) is not None, None if ahead is None else kept.index(ahead))
-
-
-def _row(d: Desk, entry: Queued) -> QueueRow:
-    """What it lacks is what its card prints, and nothing for one that has the hands (672)."""
-    if isinstance(entry, QueuedMix):
-        return mix_row(d.at.town, entry)
-    if isinstance(entry, QueuedHours):
-        return hours_row(d, entry)
-    town, card = d.at.town, d.catalogue.cards[entry.card]
-    bar, ahead = (length(town, entry) // RATE_SCALE, run_left(d, entry)) if isinstance(entry, QueuedRun) else (0, None)
-    if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id) and not entry.before_rules:
-        return QueueRow(entry, bar, ahead)
-    if isinstance(entry, QueuedTap) and by_load(card):
-        ahead = load_left(d, card, entry)
-        if entry.began is not None or ahead is not None:
-            return QueueRow(entry, left_s=ahead)
-    lacks = lacking_of(town, card)
-    after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules and not going(town.economy) else None
-    flag = held_off(town, card)
-    kept = () if lacks or flag or has_hands(town.economy, card.id) else kept_from(town, entry)
-    ready = not lacks and not kept and waits_for_press(town, card)
-    return QueueRow(entry, bar, ahead, lacks, one_round.laid(town, card), kept, flag, ready=ready, after=after)
-
-
-def _has(d: Desk, entry: Queued) -> bool:
-    if isinstance(entry, QueuedHours):
-        return claim_of(d.at.town.economy, entry) is not None
-    if not isinstance(entry, QueuedMix):
-        return entry.card in d.catalogue.cards
-    if isinstance(entry.until, SkillAt):
-        return f"skill:{entry.until.skill}" in d.words.own
-    return entry.until.store in d.catalogue.stores
-
-
-def _on(d: Desk) -> int | None:
-    """A run or a step of an answer's hours that has the hands, or the entry of the card that has the whole day, or else the entry that controls: a mix that no tap or
-    rule is over, or a card that hands are on."""
-    if (now := running(d.at.town.economy)) is not None:
-        return now[0]
-    if hours := going(d.at.town.economy):
-        return d.at.town.economy.orders.queue.index(hours)
-    if taken := all_day(d.at.town):
-        return next((n for n, entry in enumerate(d.at.town.economy.orders.queue) if isinstance(entry, QueuedTap) and entry.card in taken), None)
-    head = controlling(d.at.town)
-    if isinstance(head, QueuedMix) and not _ruled(d) or isinstance(head, QueuedTap) and not head.before_rules and d.at.table.hands.get(head.card):
-        return d.at.town.economy.orders.queue.index(head)
-    return None
-
-
-def _ruled(d: Desk) -> bool:
-    """A tap or a rule of the player's day is over the head of the queue: without them the head's mix is what runs."""
-    economy = d.at.town.economy
-    day = economy.days.get(PLAYER, Day(None))
-    bare = replace(economy, orders=replace(economy.orders, queue=()), days={**economy.days, PLAYER: replace(before_next(d.at.town, day), active=None)})
-    now = runs(replace(d.at.town, economy=bare), PLAYER)
-    return now.mix is not None or now.card is not None
 
 
 def bar(d: Desk) -> DayBar:

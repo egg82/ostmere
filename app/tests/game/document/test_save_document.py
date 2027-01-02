@@ -55,6 +55,8 @@ def alphabet() -> None:
 def test_any_part_of_a_save_comes_back_as_it_was(part: type[object], data: st.DataObject):
     """`type` alone makes the values, so a new field is tried without being listed here."""
     value, written = data.draw(st.from_type(part)), codec(part, TAGS)
+    if isinstance(value, Economy):   # the one field that goes by a tally: test_under_next_kept.py
+        value = replace(value, days={who: replace(day, under=()) for who, day in value.days.items()})
     text = json.dumps(written.write(value))
     back = written.read(json.loads(text), "part")
     assert back == value and json.dumps(written.write(back)) == text

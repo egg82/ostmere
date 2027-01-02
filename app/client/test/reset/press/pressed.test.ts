@@ -99,7 +99,7 @@ const kinds: Record<Action["kind"], Case[]> = {
     differs: [(v) => { v.days[0].active = null; }, (v) => { v.days[0].rules = []; }, (v) => { v.mixes[0].parts.pop(); }],
   }],
   set_rules: [{
-    action: { kind: "set_rules", owner: "player", rules: [] },
+    action: { kind: "set_rules", owner: "player", rules: [], under_next: null },
     same: [other, (v) => { v.days[0].passed = [0]; v.days[1].rules = [{ kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" }]; }],
     differs: [(v) => { v.days[0].rules = []; }, (v) => { v.days.splice(0, 1); }],
   }],

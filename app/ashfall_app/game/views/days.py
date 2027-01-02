@@ -97,3 +97,5 @@ class DayView:
     """While `idle`: the jobs in the mix that runs that nobody whose day it is can ever have, as another's or for want of the skill."""
     kept_out: tuple[CardId, ...] = ()
     """The jobs in the saved mixes, on screen or not, for which no mix that holds one can be put on this day (economy/crews_mixes.py)."""
+    under_next: int | None = None
+    """Of the player: how many of `rules`, counted from Otherwise, are under Next's row (SC75). None: the day has no such row."""

@@ -12,10 +12,10 @@ import { Ahead, marksOn } from "./ahead";
 import { found, isSet, moveRule, rowHooks, rowOf, idAt, shutOpen, type List, type ToDay } from "./changes";
 import { canMake, close, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow, type RuleRow } from "./rulerow";
-import { rulesOpen, setRules, type Draft, type Rule } from "./ruleset";
+import { nextAt, rulesOpen, setRules, type Draft, type Rule } from "./ruleset";
 import { nextRow } from "./next";
 import { orderRow } from "./order";
-import { DRAFT, entries, shownOf } from "./shown";
+import { DRAFT, NEXT, entries, shownOf } from "./shown";
 
 /** api/game/requests.py, MOST_ROWS. */
 const MOST_RULES = 200;
@@ -53,12 +53,12 @@ function seenAs(list: List, theirs: Wire["Day"], next: () => number): Wire["Day"
   return marksOn(day, theirs, places(list.known), places(ids(list.known, theirs.rules, next)));
 }
 
-/** Where the rule last moved now stands, for a screen reader. */
+/** Where the row last moved now stands, for a screen reader: a rule among the rules, and Next among them and itself. */
 function rested(ctx: ScreenContext, list: List, place: HTMLElement): void {
-  const { rules } = list.now!.day;
-  const at = rules.findIndex((_, i) => idAt(list, i) === list.moved);
+  const { day } = list.now!, { rules } = day, next = list.moved === NEXT;
+  const at = next ? nextAt(day) : rules.findIndex((_, i) => idAt(list, i) === list.moved);
   list.moved = null;
-  if (at >= 0) setText(place, ctx.word("bar_need", { n: String(at + 1), all: String(rules.filter((r) => r.when.kind !== "otherwise").length) }));
+  if (at >= 0) setText(place, ctx.word("bar_need", { n: String(at + 1), all: String(rules.filter((r) => r.when.kind !== "otherwise").length + Number(next)) }));
 }
 
 const ruleMoves = (ctx: ScreenContext, root: HTMLElement, list: List): Moves => moveRows({
@@ -102,7 +102,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay, drafts: Drafts): Show
   const start = el("button", "quiet-button rule-make");
   const full = el("p", "rule-full");
   const doing = new Doing(ctx, () => { ol.setAttribute("aria-busy", String(doing.busy)); });
-  const withNext = nextRow(ctx), other = mixEntry(ctx, drafts, toDay);
+  const other = mixEntry(ctx, drafts, toDay);
   const place = el("p", "heard-only rule-place");
   place.setAttribute("role", "status");
   const ahead = new Ahead(ctx.actions, doing, () => { list.redraw(); }, () => { rested(ctx, list, place); });
@@ -114,7 +114,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay, drafts: Drafts): Show
     redraw: () => { if (list.now) draw(latest, theirs); },
   };
   const opened = new Layer(() => { shutOpen(list); });
-  const moves = ruleMoves(ctx, node, list), withOrder = orderRow(ctx, list);
+  const moves = ruleMoves(ctx, node, list), withNext = nextRow(ctx, moves), withOrder = orderRow(ctx, list);
   start.type = "button";
   make.append(start, full);
   node.append(ol, doing.said, place);

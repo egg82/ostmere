@@ -25,6 +25,7 @@ from .map.sheets import sheets
 from .desk import TOWN, Desk, desk
 from .folk import townsfolk
 from .names import names
+from .next import queue as rows
 from .head.need import opened_up
 from .places import opened, page_name, places, roads, screens
 from .sound.sounds import sounds
@@ -52,7 +53,7 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     lines = (*(scene.lines if scene else ()), *home, *talk, *(x for e in ended for x in e.lines), *((top,) if top else ()), *stood)
     moved = [s for s, _ in scene.moved] if scene else []
     refusals = [a.refusal for q in asked for a in q.answers if a.refusal] + [c.lacks for c in jobs if c.lacks] + ([refusal] if refusal else [])
-    queue = hands.queue(d)
+    queue = rows.queue(d)
     held = [*(row.held for row in queue.rows if row.held), *(why for day in days for _, why in day.line_waits)]
     words: Mapping[str, str] = {**d.words.page, **questions.reasons(d, (*refusals, *held))}
     drawn = d.town_picture
