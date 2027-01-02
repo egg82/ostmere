@@ -5,6 +5,7 @@ from fractions import Fraction
 
 from ...design.cards import ByParty, Card, Standing
 from ...design.conditions import Fact, Facts
+from ...design.effects import Effect
 from ...design.evaluate import first, reads
 from ...design.facts import KeptFacts
 from ...design.ids import PLAYER, EffectId, OutcomeId
@@ -20,9 +21,9 @@ from ..changes import price as price_of
 from ..hands.gives import an_hour
 from ..plan import plan_of
 from ..settling.by_facts import people_in
-from ..skills.tops import paced
+from ..skills.tops import faster, paced
 from ..stages import OWN_DAYS, own_days, price
-from ..stores import acts_now, amount_in, cap, cut, mouths
+from ..stores import acts_now, amount_in, cap, cut, mouths, used_with
 from .asked import HOUR, TownAsked, amount, of, there
 from .named import NAMED
 from .share_days import full_days, share_days
@@ -90,9 +91,26 @@ def _figure(figures: Mapping[StoreId, Fraction], ref: Ref) -> Answer:
     return there(figures.get(StoreId(ref.parts[1])), ref)
 
 
+def _on_card(town: TownNumbers, card: Card) -> tuple[Effect, ...]:
+    at = town.at.town
+    return tuple(e for e in at.plan.on_card.get(card.id, ()) if acts_now(at, e))
+
+
 def _now(town: TownNumbers, ref: Ref) -> Answer:
+    """What a pair of hands makes of it in an hour, at the pace the working gives them."""
     card, at = town.card(ref), town.at.town
-    return _figure(an_hour(_standing(town, ref), tuple(e for e in at.plan.on_card.get(card.id, ()) if acts_now(at, e)))[1], ref)
+    made = _figure(an_hour(_standing(town, ref), _on_card(town, card))[1], ref)
+    assert isinstance(made, Fraction)
+    return made * faster(card, town.facts, at.economy.skills, town.catalogue.effects, at.plan.paced)
+
+
+def _uses(town: TownNumbers, ref: Ref) -> Answer:
+    """For one of the first thing it makes, less what comes back with it."""
+    card, work, store = town.card(ref), _standing(town, ref), StoreId(ref.parts[1])
+    takes = dict(work.takes)
+    taken = there(takes.get(store), ref)
+    moves = {**takes, **{made: Fraction(1) for made, _ in work.makes[:1]}}
+    return taken + sum((-n if gained else n for gained, moved, n in used_with(town.at.town, card.id, moves, _on_card(town, card)) if moved == store), Fraction(0))
 
 
 def _makes(town: TownNumbers, ref: Ref) -> Answer:
@@ -173,7 +191,7 @@ KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
     "slots": lambda town, ref: Fraction(there(first(_party(town.card(ref), ref).slots, town.facts.holds), ref)),
     "least": lambda town, ref: Fraction(_party(town.card(ref), ref).least),
     "makes": _makes,
-    "uses": lambda town, ref: _figure(dict(_standing(town, ref).takes), ref),
+    "uses": _uses,
     "by_itself": lambda town, ref: there(_standing(town, ref).by_itself, ref),
     "store": lambda town, ref: Fraction(amount_in(town.at.town.economy, StoreId(ref.parts[0])), QUANTITY_SCALE),
     "cap": lambda town, ref: Fraction(cap(town.at.town, StoreId(ref.parts[0])), QUANTITY_SCALE),

@@ -407,8 +407,8 @@
 {"stretch": "iii-2", "from": "input:second_house.timber, all the stages together", "source": "input:second_house.timber*all"}
 {"stretch": "iii-2", "from": "iron that the ore and charcoal in store would make, in words", "source": "game:iron_could_make"}
 {"stretch": "iii-2", "from": "loads of ore in store, in words", "source": "store:ore"}
-{"stretch": "iii-2", "from": "make_iron's makes, iron", "source": "makes:make_iron.iron"}
 {"stretch": "iii-2", "from": "make_iron's takes, charcoal, after the live rates on it", "source": "uses:make_iron.charcoal"}
+{"stretch": "iii-2", "from": "make_iron's makes, iron, after the live rates on it", "source": "now:make_iron.iron"}
 {"stretch": "iii-2", "from": "make_iron's takes, ore", "source": "uses:make_iron.ore"}
 {"stretch": "iii-2", "from": "r_axe_wood", "source": "rate:iii-2/r_axe_wood"}
 {"stretch": "iii-2", "from": "r_cage_chitin", "source": "rate:iii-2/r_cage_chitin"}
