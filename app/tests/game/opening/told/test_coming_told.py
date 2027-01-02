@@ -12,11 +12,12 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Not, Op
 from ashfall_app.design.effects import On
 from ashfall_app.design.ids import OPENING, BeatId
 from ashfall_app.design.parts.levels import Level, Measures
-from ashfall_app.design.records import OnInstant, Screen
+from ashfall_app.design.records import OnInstant, OnVisit, Screen
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import RATE_SCALE, units
 from ashfall_app.game.api import new_save, view, visit
+from ashfall_app.game.calendar import next_dawn
 from ashfall_app.game.save import Save
 from ashfall_app.game.told import ComingView
 from tests.economy.small import DAY, HOUR, rate
@@ -140,9 +141,13 @@ def test_a_scene_with_nothing_to_say_is_no_new_thing() -> None:
     assert coming(on_first_day(silent, ore=4), silent) is None
 
 
-def test_after_the_opening_there_is_none() -> None:
-    made = small({"rich": level(ORE, False, 10)}, rich_now=flag("rich"))
-    save = on_first_day(made, ore=4)
-    assert coming(save, made) is not None
-    after = replace(save, story=replace(save.story, opened=save.story.opened | {made.stretches[1].id}))
-    assert coming(after, made) is None
+def test_after_the_opening_it_is_the_next_dawn_and_only_while_a_scene_waits_for_nothing_else() -> None:
+    def after(when: Condition, lands: OnVisit | OnInstant) -> ComingView | None:
+        made = small({"rich": level(ORE, False, 10)}, rich_now=flag("rich"))
+        made = replace(made, beats={**made.beats, BeatId("rich_now"): replace(made.beats[BeatId("rich_now")], when=when, lands=lands)})
+        save = on_first_day(made, ore=4)
+        return coming(replace(save, story=replace(save.story, opened=save.story.opened | {made.stretches[1].id})), made)
+
+    morning = after(ALWAYS, OnVisit(light=True))
+    assert morning is not None and (morning.at, morning.later) == (next_dawn(start(small()).calendar), False)
+    assert [after(flag("never"), OnVisit(light=True)), after(flag("rich"), OnInstant())] == [None, None]
