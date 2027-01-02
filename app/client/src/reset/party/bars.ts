@@ -5,12 +5,12 @@ import { el } from "../../ui/dom";
 import type { ScreenContext } from "../shell/screen";
 import type { Part } from "../work/parts";
 
-export function walkersBar(ctx: ScreenContext, { now, adds }: Wire["Bar"]): HTMLElement {
+export function walkersBar(ctx: ScreenContext, { percent, adds }: Wire["Bar"]): HTMLElement {
   const node = el("span", "walkers-bar"), track = el("span", "walkers-track");
-  track.style.setProperty("--full", String(now / 100));
-  track.style.setProperty("--then", String(Math.min(100, now + adds) / 100));
+  track.style.setProperty("--full", String(percent / 100));
+  track.style.setProperty("--then", String(Math.min(100, percent + adds) / 100));
   track.setAttribute("aria-hidden", "true");
-  node.append(track, el("b", "walkers-now", ctx.word("odds", { p: String(now) })), ...(adds > 0 ? [" ", el("span", "walkers-adds", `+${ctx.word("odds", { p: String(adds) })}`)] : []));
+  node.append(track, el("b", "walkers-now", ctx.word("odds", { p: String(percent) })), ...(adds > 0 ? [" ", el("span", "walkers-adds", `+${ctx.word("odds", { p: String(adds) })}`)] : []));
   return node;
 }
 

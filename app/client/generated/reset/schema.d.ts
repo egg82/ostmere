@@ -312,8 +312,8 @@ export interface components {
         Bar: {
             person: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
-            /** Now */
-            now: number;
+            /** Percent */
+            percent: number;
             /**
              * Adds
              * @description What the walk would put on it. 0: nothing, or it is shown with no walk.

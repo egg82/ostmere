@@ -85,7 +85,7 @@ def party(n: Names, card_id: str, p: Party) -> work.Party:
 
 
 def _bars(n: Names, bars: Iterable[Bar]) -> list[work.Bar]:
-    return [work.Bar(person=b.person, name=n(Named.PERSON, b.person), now=b.now, adds=b.adds) for b in bars]
+    return [work.Bar(person=b.person, name=n(Named.PERSON, b.person), percent=b.now, adds=b.adds) for b in bars]
 
 
 def _cannot_go(n: Names, refusals: Iterable[Refusal]) -> list[work.Kept]:

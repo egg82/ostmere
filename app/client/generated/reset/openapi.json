@@ -1098,8 +1098,8 @@
           "name": {
             "$ref": "#/components/schemas/Words"
           },
-          "now": {
-            "title": "Now",
+          "percent": {
+            "title": "Percent",
             "type": "integer"
           },
           "adds": {
@@ -1111,7 +1111,7 @@
         "required": [
           "person",
           "name",
-          "now",
+          "percent",
           "adds"
         ],
         "title": "Bar",

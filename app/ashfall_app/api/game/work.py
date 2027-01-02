@@ -98,7 +98,7 @@ class Bar(Wire):
 
     person: Id
     name: Words
-    now: int
+    percent: int
     adds: int
     """What the walk would put on it. 0: nothing, or it is shown with no walk."""
 
