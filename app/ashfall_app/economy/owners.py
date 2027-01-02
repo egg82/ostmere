@@ -74,7 +74,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.STORE: {"packs": 1}, On.YIELD: {"loads": 2}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
     # Ruling 1093: what `unread` finds, of the later acts.
-    "1093": {On.TIME: {"state": 23, "person": 22, "crew": 3}, On.MARK: {"mark": 1}, On.LESSER_NEED: {"lesser_need": 16},
+    "1093": {On.TIME: {"state": 22, "person": 11, "crew": 3}, On.MARK: {"mark": 1}, On.LESSER_NEED: {"lesser_need": 16},
              On.SHARE: {"times": 3}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
@@ -128,10 +128,12 @@ def kind(effect: Effect) -> str | None:
 
 def unread(effect: Effect) -> str | None:
     """What it is about a time, a mark, a lesser need, a share or a split that nothing reads, where its fields say that much. A party
-    reads a time that reaches cards or the crossing (cardlife/parties.py), never one on a state, a person or a crew."""
+    reads a time that reaches cards or the crossing (cardlife/parties.py), and one on a person that says how it lays them up is
+    read by cardlife/hurts.py. Nothing reads another on a state, a person or a crew."""
     if effect.on is On.TIME:
         kinds = (("state", StateTarget), ("person", PersonTarget), ("crew", CrewTarget))
-        return next((word for word, kind_of in kinds if all(isinstance(t, kind_of) for t in effect.reaches)), None)
+        word = next((word for word, kind_of in kinds if all(isinstance(t, kind_of) for t in effect.reaches)), None)
+        return None if word == "person" and effect.hurt else word
     if effect.on is On.MARK and (of_a_walk(effect) or of_a_night(effect)):
         return None
     if effect.on in (On.MARK, On.LESSER_NEED):
