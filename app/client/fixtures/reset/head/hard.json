@@ -1265,7 +1265,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s01",
@@ -1303,7 +1304,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s02",
@@ -1336,7 +1338,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s03",
@@ -1394,7 +1397,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s04",
@@ -1427,7 +1431,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s05",
@@ -1465,7 +1470,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s06",
@@ -1503,7 +1509,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s07",
@@ -1536,7 +1543,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s08",
@@ -1569,7 +1577,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s09",
@@ -1612,7 +1621,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s10",
@@ -1645,7 +1655,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s11",
@@ -1678,7 +1689,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s12",
@@ -1716,7 +1728,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s13",
@@ -1754,7 +1767,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s14",
@@ -1787,7 +1801,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s00",
@@ -1828,7 +1843,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s01",
@@ -1869,7 +1885,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s02",
@@ -1910,7 +1927,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s03",
@@ -1951,7 +1969,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s00",
@@ -1992,7 +2011,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s01",
@@ -2033,7 +2053,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s02",
@@ -2074,7 +2095,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s03",
@@ -2115,7 +2137,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    }
   ],
   "skills": [

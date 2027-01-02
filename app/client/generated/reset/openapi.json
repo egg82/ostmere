@@ -8533,6 +8533,17 @@
               }
             ],
             "description": "How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate."
+          },
+          "kept": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What of it is kept, and for whom, to say where the store is opened up. No part of its rate."
           }
         },
         "required": [
@@ -8555,7 +8566,8 @@
           "rounded_up",
           "find",
           "drains",
-          "wolves"
+          "wolves",
+          "kept"
         ],
         "title": "Store",
         "type": "object"

@@ -25,7 +25,7 @@ from ....economy.settling.spans import reaches
 from ....economy.placing.party_waits import waits_for_press
 from ....economy.stages import under_way
 from ....economy.state import Day, OnStore
-from ....economy.stores import Town
+from ....economy.stores import Town, amount_in
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.units import RATE_SCALE
 from ...actions import Why
@@ -120,5 +120,5 @@ def _there(d: Desk, store: StoreId, takes: int, card: Card) -> int | None:
     on = [(rule, when) for i, rule in enumerate(day.rules) if rule_holds(town, day, i) for when in waits_of(rule)]
     if any(isinstance(w, OnStore) and w.store == store and not w.over and freed_at(town, store, lines(town, rule, w)[1]) < need for rule, w in on):
         return None
-    when = reaches(_comes_in(d, store, card), d.save.economy.time, takes - spare(town, store, card))
+    when = reaches(_comes_in(d, store, card), d.save.economy.time, need - amount_in(town.economy, store))
     return None if when is not None and need > cap_at(town, d.at.table, store, when) else before(rate_ends(d, d.at, store), when)
