@@ -6,7 +6,7 @@ from dataclasses import replace
 from ...design.cards import Card
 from ...engine.core.ids import CardId, StoreId
 from ..hands.days import begun, in_next
-from ..limits.floors import floor, spare
+from ..limits.floors import floor
 from ..loads.lying import by_load
 from ..stages import under_way
 from ..state import Queued, QueuedHours, QueuedMix, QueuedRun, QueuedTap
@@ -92,13 +92,32 @@ def _asked(town: Town, entries: Sequence[Queued]) -> list[Holds]:
     return [(card, store, n) for card, entry in reversed(first.items()) for store, n in takes(town, entry).items()]
 
 
+def not_held(there: int, n: int, least: int) -> int:
+    """What an entry that asks for `n` leaves of `there` to those under it. It holds nothing of the `least` kept from it, which one under it may take."""
+    return there - min(n, max(0, there - least))
+
+
+def _with_held(level: int, n: int, least: int) -> int:
+    """What must be there for `not_held` to leave `level`."""
+    return level if level <= least else level + n
+
+
+def _least(town: Town, card: CardId, store: StoreId) -> int:
+    return floor(town, store, town.plan.catalogue.cards[card])
+
+
 def start_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What each store crosses as an entry can start, or no longer can, with what stands above it held, as measures.Turn."""
-    out, above = list[tuple[StoreId, int]](), dict[StoreId, int]()
-    for _, store, n in _asked(town, town.economy.orders.queue):
-        above[store] = above.get(store, 0) + n
-        out.append((store, above[store] + floor(town, store)))
-    return out
+    asked = _asked(town, town.economy.orders.queue)
+    return [(store, _before(town, asked[:i], store, n + _least(town, card, store))) for i, (card, store, n) in enumerate(asked)]
+
+
+def _before(town: Town, above: Sequence[Holds], store: StoreId, level: int) -> int:
+    """The amount in the store at which those `above` leave `level` of it."""
+    for card, of, n in reversed(above):
+        if of == store:
+            level = _with_held(level, n, _least(town, card, store))
+    return level
 
 
 def kept_from(town: Town, entry: Queued) -> tuple[tuple[StoreId, CardId], ...]:
@@ -109,8 +128,8 @@ def kept_from(town: Town, entry: Queued) -> tuple[tuple[StoreId, CardId], ...]:
     above = _asked(town, queue[:queue.index(entry)] if entry in queue else queue)
     out: list[tuple[StoreId, CardId]] = []
     for store, n in takes(town, entry).items():
-        holders = [(card, held) for card, of, held in above if of == store and card != entry.card]
-        if holders and sum(held for _, held in holders) + n > spare(town, store):
+        holders = [hold for hold in above if hold[1] == store and hold[0] != entry.card]
+        if holders and _before(town, holders, store, n + _least(town, entry.card, store)) > amount_in(town.economy, store):
             out.append((store, holders[0][0]))
     return tuple(out)
 
@@ -119,22 +138,22 @@ def held(town: Town) -> list[Holds]:
     """What each entry holds of what is there, in the list's order and each up to what it takes."""
     out, left = list[Holds](), dict[StoreId, int]()
     for card, store, n in _asked(town, town.economy.orders.queue):
-        there = left.setdefault(store, spare(town, store))
-        if some := min(n, there):
+        there = left.get(store, amount_in(town.economy, store))
+        left[store] = not_held(there, n, _least(town, card, store))
+        if some := there - left[store]:
             out.append((card, store, some))
-            left[store] = there - some
     return out
 
 
 def free(town: Town, store: StoreId, there: int | None = None) -> int:
     """What of the store, or of `there` in it, no entry holds."""
     there = amount_in(town.economy, store) if there is None else there
-    asked = sum(n for _, of, n in _asked(town, town.economy.orders.queue) if of == store)
-    return there - min(asked, max(0, there - floor(town, store)))
+    for card, of, n in _asked(town, town.economy.orders.queue):
+        if of == store:
+            there = not_held(there, n, _least(town, card, store))
+    return there
 
 
 def freed_at(town: Town, store: StoreId, level: int) -> int:
     """The amount in the store at which what is free of it comes to `level`."""
-    if level <= floor(town, store):
-        return level
-    return level + sum(n for _, of, n in _asked(town, town.economy.orders.queue) if of == store)
+    return _before(town, _asked(town, town.economy.orders.queue), store, level)

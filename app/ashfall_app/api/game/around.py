@@ -111,6 +111,8 @@ class Store(Wire):
     """Its rate is about to change, so the page says no time of when it fills or empties."""
     wolves: Words | None
     """How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate."""
+    kept: Words | None
+    """What of it is kept, and for whom, to say where the store is opened up. No part of its rate."""
 
 
 class Skill(Wire):

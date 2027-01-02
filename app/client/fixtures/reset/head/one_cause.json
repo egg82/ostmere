@@ -385,7 +385,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    }
   ],
   "skills": [

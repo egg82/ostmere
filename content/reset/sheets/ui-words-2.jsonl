@@ -504,6 +504,7 @@
 {"id": "cause_step_lamp", "kind": "cause", "text": "The lamp over the step", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_sinking", "kind": "cause", "text": "Sinking causeway stones", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_cat", "kind": "cause", "text": "The cat", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_fat_kept", "kind": "cause", "text": "{n} kept for whoever goes out", "where": "the fat's store where it is opened up, while iv-1/r_fat_kept holds; {n} is that rate's amount", "serves": "SC46", "from": "new"}
 {"id": "cause_town_lamps", "kind": "cause", "text": "Lamps in the town", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_causeway_lamps", "kind": "cause", "text": "Lamps on the causeway", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_city_lamps", "kind": "cause", "text": "Lamps on the city walks", "where": "stores", "serves": "SC46", "from": "new"}

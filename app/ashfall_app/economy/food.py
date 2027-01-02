@@ -64,7 +64,7 @@ def spared(town: Town, card: CardId, price: Mapping[StoreId, int]) -> Mapping[St
             most = sum(out.get(s, 0) for s in rate.instead_of)
             if not isinstance(rate.amount, Measured):
                 most = min(most, int(rate.amount * QUANTITY_SCALE))
-            take = left = min(most, pile.get(own, 0) + spare(town, own))
+            take = left = min(most, pile.get(own, 0) + spare(town, own, town.plan.catalogue.cards[card]))
             for store in rate.instead_of:
                 if cut := min(left, out.get(store, 0)):
                     out[store] -= cut

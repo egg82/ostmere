@@ -86,6 +86,7 @@ function ownLine(ctx: ScreenContext, store: Store): Line {
 function linesOf(ctx: ScreenContext, view: View, store: Store, turned: boolean): Line[] {
   const lines = [...(turned && rateOf(store) !== 0 ? [ownLine(ctx, store)] : []), ...sourceLines(ctx, view, store), ...heldLines(ctx, store), ...ruleLines(ctx, view, store)];
   if (store.wolves !== null) lines.push({ key: "raid", cls: "rate-raid", says: [store.wolves], to: null });
+  if (store.kept !== null) lines.push({ key: "kept", cls: "rate-raid", says: [store.kept], to: null });
   if (rulesOpen(view) && store.at_place === null && canMake(view)) {
     lines.push({ key: "new", cls: "rate-new", says: [ctx.word("new_rule")], to: { page: "rules", id: view.days[0]!.owner, store: store.store } });
   }

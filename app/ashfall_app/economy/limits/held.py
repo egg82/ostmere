@@ -6,11 +6,10 @@ from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..shares import Held, Source, Table, Use, Worker, drawn_on
-from ..state import Economy
 from ..cardlife.aside import first_started, gathers, kept
 from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_out, is_short, open_backings
 from .cellar import packed
-from .floors import gathers_from
+from .floors import floor, gathers_from, spare
 
 EMPTY: Mapping[StoreId, StateId] = {DRY_WOOD: StateId("wood_out"), StoreId("charwood"): StateId("charwood_out"),
                                     StoreId("fat"): StateId("fat_out")}
@@ -21,26 +20,27 @@ FED_LAST: Mapping[StoreId, tuple[EffectId, ...]] = {LAMP_OIL: tuple(EffectId(nam
 from the town's."""
 SPENT: Mapping[StateId, tuple[StoreId, int]] = {StateId("no_pelts"): (StoreId("pelts"), QUANTITY_SCALE),
                                                 StateId("no_fat"): (StoreId("fat"), 1)}
-"""The empty states that stop a rate which draws on the store, and the engine units under which each comes to hold. It holds until there
+"""The empty states that stop a rate which draws on the store, and the engine units above its floor under which each comes to hold. It holds until there
 is an hour of what drew on the store (format.md, "Rates"): such a rate would else stop and start at the mark. The tally of the state's own
 name is the amount that ends it."""
 
 
 def spent(town: Town, state: StateId) -> bool:
     store, under = SPENT[state]
-    return amount_in(town.economy, store) < town.economy.tallies.get(state, under) or store in EMPTY and is_out(town, store)
+    return spare(town, store) < town.economy.tallies.get(state, under) or store in EMPTY and is_out(town, store)
 
 
-def spent_turns(economy: Economy, state: StateId) -> tuple[tuple[StoreId, int], ...]:
+def spent_turns(town: Town, state: StateId) -> tuple[tuple[StoreId, int], ...]:
     store, under = SPENT[state]
-    return (store, under), (store, economy.tallies.get(state, under))
+    least = floor(town, store)
+    return (store, least + under), (store, least + town.economy.tallies.get(state, under))
 
 
-def spent_kept(economy: Economy, hour: Callable[[StoreId], int]) -> dict[str, int]:
+def spent_kept(town: Town, hour: Callable[[StoreId], int]) -> dict[str, int]:
     """`hour` is what everything that draws on a store asks in an hour, 0 where nothing does."""
     out: dict[str, int] = {}
     for state, (store, under) in SPENT.items():
-        there, ends = amount_in(economy, store), economy.tallies.get(state)
+        there, ends = spare(town, store), town.economy.tallies.get(state)
         if ends is None and there < under and (again := hour(store)):
             out[state] = under - 1 + again
         elif ends is not None and there < ends:
@@ -57,14 +57,16 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
     spare_to = {**first, **first_started(town, wants, filled - aside.keys())}
     out: dict[StoreId, Held] = {}
     for store, top in caps.items():
-        there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
+        there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town, store)
         full = store in filled
         least, level = gathers_from(town, store) or (0, 0)
-        job, left_by = aside.get(store, (spare_to.get(store) if full else first.get(store) if there >= least else None, ()))
+        under = tuple(use.source for use in running if any(s == store for s, _ in use.takes)) if there < least else ()
+        job, left_by = (None, under) if under else aside.get(store, (spare_to.get(store) if full else first.get(store) if there >= least else None, ()))
+        kept_from_job = job is None or floor(town, store, town.plan.catalogue.cards[job]) > 0
         half = job is not None and store not in aside and store in drawn and there <= top and there >= least
         wanted_by = _spare_to(wants, store, job)
-        out[store] = Held(full or job is not None and not half, there == 0 or parted and dry, full or parted and not dry, there > top, wanted_by,
-                          behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), job if half else None, there < level, left_by)
+        out[store] = Held(full or job is not None and not half, there <= least or parted and dry, full or parted and not dry, there > top, wanted_by,
+                          behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), job if half else None, there < level and kept_from_job, left_by)
     return out
 
 

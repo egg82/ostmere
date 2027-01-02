@@ -8,7 +8,7 @@ from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..hands.days import only
 from ..hands.mixes import shares_now
-from ..limits.floors import spare
+from ..limits.floors import floor, spare
 from ..settling.once import once
 from ..stages import goes_on
 from ..state import UNTOUCHED, Day, Economy, QueuedRun, QueuedTap, TapRule
@@ -93,16 +93,17 @@ def gathers(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Col
     """By store, the one job that what it wants gathers for (1100): the first of the plan that has started, and else the first entry of Next that
     is short of a store and waits for nothing else but the hands, with what stands above it held (1110). Where that is done over and over, as a line
     or a load is, it has no pile, and the store gathers for none."""
-    from ..settling.free import takes  # deferred: free -> days -> ... -> here
+    from ..settling.free import not_held, takes  # deferred: free -> days -> ... -> here
     ends = {key: n for key, n in with_an_end(town, wants).items() if key[1] in stores}
     out = dict(first_started(town, ends, stores)) if ends else {}
     if not {store for _, store in ends} - out.keys():
         return out
-    piles, above, held = _taking_in(town, wants), dict[StoreId, int](), set[StoreId]()
-    for entry in town.economy.orders.queue:
-        asked = takes(town, entry, piles)
-        above |= {store: above.get(store, 0) + n for store, n in asked.items()}
-        if isinstance(entry, QueuedTap | QueuedRun) and any(above[store] > spare(town, store) for store in asked):
+    piles, left, held = _taking_in(town, wants), dict[StoreId, int](), set[StoreId]()
+    for entry in (e for e in town.economy.orders.queue if isinstance(e, QueuedTap | QueuedRun)):
+        asked, card = takes(town, entry, piles), town.plan.catalogue.cards[entry.card]
+        there = {store: left.get(store, amount_in(town.economy, store)) for store in asked}
+        left |= {store: not_held(there[store], n, floor(town, store, card)) for store, n in asked.items()}
+        if any(n > there[store] - floor(town, store, card) for store, n in asked.items()):
             out |= {store: entry.card for store in asked if (entry.card, store) in ends and store not in out and store not in held}
             held |= asked.keys()
     return out
@@ -139,7 +140,7 @@ def set_aside(town: Town) -> Economy:
         economy = replace(economy, tallies={n: t for n, t in {**economy.tallies, **since}.items() if n not in gone})
     for card, store in found:
         now = replace(town, economy=economy)
-        if (some := min(wants[card, store], spare(now, store))) > 0:
+        if (some := min(wants[card, store], spare(now, store, town.plan.catalogue.cards[card]))) > 0:
             state = economy.cards.get(card, UNTOUCHED)
             economy = replace(economy, stores={**economy.stores, store: put(amount_in(economy, store) - some, economy.time)},
                               cards={**economy.cards, card: replace(state, pile={**state.pile, store: state.pile.get(store, 0) + some})})

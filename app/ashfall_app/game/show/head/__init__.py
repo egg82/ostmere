@@ -31,7 +31,7 @@ from ..desk import Desk
 from ..kept import asked_skills
 from .drains import drains
 from .need import change, lights_at
-from .store import raid_said, store_view
+from .store import kept_said, raid_said, store_view
 
 
 def goal(d: Desk) -> tuple[str | None, Lead | None]:
@@ -149,7 +149,7 @@ def _began(learned: Learned, effects: Mapping[EffectId, Effect], level: int) -> 
 
 def stores(d: Desk) -> tuple[StoreView, ...]:
     camp = _camp_store(d)
-    return tuple(replace(store_view(d, store), camp=store == camp, raid=raid_said(d, store),
+    return tuple(replace(store_view(d, store), camp=store == camp, raid=raid_said(d, store), kept=kept_said(d, store),
                          rounded_up=store in d.catalogue.rounded_up, find=store in d.catalogue.finds,
                          drains=drains(d, store)) for store in d.stores)
 

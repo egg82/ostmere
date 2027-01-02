@@ -73,7 +73,7 @@ def short_of(town: Town, card: Card) -> tuple[tuple[StoreId, int], ...]:
     if under_way(state) or state.tapped and not later_stage(card, state):
         return ()
     rest = ((store, n - state.pile.get(store, 0)) for store, n in asks(town, card, None).items())
-    return tuple((store, n) for store, n in rest if n > spare(town, store))
+    return tuple((store, n) for store, n in rest if n > spare(town, store, card))
 
 
 def _takes(economy: Economy, running: MixId | None, mix: MixId) -> bool:

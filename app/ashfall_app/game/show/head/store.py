@@ -25,7 +25,7 @@ from ....economy.settling.free import held
 from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import moved, reaches
 from ....economy.shares import NONE, Line
-from ....economy.stores import MEAT, NO_CAP, STRIPS, amount_in, cap
+from ....economy.stores import MEAT, NO_CAP, STRIPS, acts, amount_in, cap
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
@@ -152,8 +152,16 @@ def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
     """The second at which what moves the store now is known to end, or to change with the jobs or a need. None: nothing says it does."""
     if (found := d.turning.get(id(at))) is None:
         found = d.turning[id(at)] = at, turning(at)
-    ends = (known_end(d, at, (line for line in at.table.lines if line.store == store)), found[1].get(store))
+    ends = (known_end(d, at, (line for line in at.table.lines if line.store == store)), found[1].get(store), _at_floor(at, store))
     return min((end for end in ends if end is not None), default=None)
+
+
+def _at_floor(at: Instant, store: StoreId) -> int | None:
+    """When it comes to what is kept of it: down, what draws on it stops there, and up, what had stopped draws again."""
+    least, there = floor(at.town, store), amount_in(at.town.economy, store)
+    if not least or there < least and not any(line.store == store and line.want < line.gets for line in at.table.lines):
+        return None
+    return reaches(at.table.rates.get(store, NONE), at.town.economy.time, least - there)
 
 
 def known_end(d: Desk, at: Instant, lines: Iterable[Line]) -> int | None:
@@ -255,7 +263,10 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
             empties = before(ends, _out_by_loads(d, store, there, total - laid))
         elif total >= laid:
             empties = None
-    room = top if top is not None and there > top else 0   # what counts down from past the room is read again as it gets there
+    if least := floor(d.at.town, store):   # what draws on it stops there, so it is never at nothing
+        empties = None
+    # what counts down from past the room, or to what is kept, is read again as it gets there
+    room = top if top is not None and there > top else least if there > least else 0
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),
                      fills, empties, new,
@@ -267,6 +278,14 @@ def _limit(d: Desk, store: StoreId) -> int | None:
     """The engine holds a store with no limit to NO_CAP, and the page is told it has none. One that never held anything is in no table."""
     top = d.at.caps[store] if store in d.at.caps else cap(d.at.town, store)
     return None if top == NO_CAP else top
+
+
+def kept_said(d: Desk, store: StoreId) -> str | None:
+    """What is kept of it, while a floor that has words for that holds (1303)."""
+    for least in d.at.town.plan.floors.get(store, ()):
+        if isinstance(least.shown_as, Cause) and isinstance(least.amount, Fraction) and acts(d.at.town, least):
+            return d.cause(least.shown_as.word).replace("{n}", digits(least.amount)) or None
+    return None
 
 
 def raid_said(d: Desk, store: StoreId) -> str | None:

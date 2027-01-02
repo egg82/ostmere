@@ -48,12 +48,12 @@ def crossings(at: Instant) -> list[int]:
                  *(gathers_from(at.town, store) or ()), *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
         out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
-        out.append(reaches(rate, economy.time, -there))
+        out.append(reaches(rate, economy.time, min(there, floor(at.town, store)) - there))
     out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
     out += [reaches(got, economy.time, left) for x in at.table.lines
             if (left := pool_left(at.town.plan, economy, at.town.facts, x.source)) and (got := counted_by(at.town.plan, x)) > 0]
     for (card, store), left in (*at.wants.items(), *at.lacks.items()):
-        more = left + floor(at.town, store) - amount_in(economy, store)
+        more = left + floor(at.town, store, at.town.plan.catalogue.cards[card]) - amount_in(economy, store)
         out.append(reaches(at.table.rates.get(store, NONE) + at.table.piles.get((card, store), NONE), economy.time, more))
     out += [reaches(hands, economy.time, left_now(economy, economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]

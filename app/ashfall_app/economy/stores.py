@@ -273,15 +273,16 @@ def put(amount: int, time: int) -> Segment:
     return Segment(time, amount, 0)
 
 
-def is_short(economy: Economy, store: StoreId) -> bool:
-    """Empty, or not yet holding an hour's worth again since it was (format.md, "Standing cards"). What a gift leaves there below
+def is_short(town: Town, store: StoreId) -> bool:
+    """At its least or under it, or not yet holding an hour's worth again since it was (format.md, "Standing cards"). What a gift leaves there below
     that is used all the same, at the full pace."""
-    return amount_in(economy, store) == 0 or any(p.store == store for p in economy.pauses)
+    from .limits.floors import spare  # deferred: floors -> stores
+    return spare(town, store) == 0 or any(p.store == store for p in town.economy.pauses)
 
 
 def is_out(town: Town, store: StoreId) -> bool:
     """Short, with nothing behind it (EN124)."""
-    return is_short(town.economy, store) and all(b.store != store for b in open_backings(town))
+    return is_short(town, store) and all(b.store != store for b in open_backings(town))
 
 
 def open_backings(town: Town) -> tuple[Backing, ...]:

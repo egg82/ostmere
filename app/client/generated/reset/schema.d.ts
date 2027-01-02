@@ -3179,6 +3179,8 @@ export interface components {
             drains: components["schemas"]["Drain"][];
             /** @description How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate. */
             wolves: components["schemas"]["Words"] | null;
+            /** @description What of it is kept, and for whom, to say where the store is opened up. No part of its rate. */
+            kept: components["schemas"]["Words"] | null;
         };
         /** StoreAfter */
         StoreAfter: {

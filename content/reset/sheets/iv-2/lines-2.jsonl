@@ -104,9 +104,9 @@
 {"id": "gate_list.4.v2", "in": "gate_list", "seq": 4, "who": "lucy", "when": "always", "text": "Nobody does. Is it past that warm street?", "from": "new"}
 {"id": "gate_list.5", "in": "gate_list", "seq": 5, "who": "lucy", "when": "richard_is=town", "text": "No. They can go round it. That's why anybody can go on this one.", "from": "new"}
 {"id": "gate_list.5.v3", "in": "gate_list", "seq": 5, "who": "kate", "when": "always", "text": "No! It's the next road along, so anybody can go on it.", "from": "new"}
-{"id": "gate_list.6", "in": "gate_list", "seq": 6, "who": "john", "when": "john_is=town", "text": "I'll go. I know the causeway as well as anybody does.", "from": "new"}
+{"id": "gate_list.6", "in": "gate_list", "seq": 6, "who": "john", "when": "john_is=town & !sent:deep_again=john", "text": "I'll go. I know the causeway as well as anybody does.", "from": "new"}
 {"id": "gate_list.6.v2", "in": "gate_list", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "gate_list.7", "in": "gate_list", "seq": 7, "who": "prudence", "when": "prudence_is=town", "text": "I could go as well. I'm certain of the causeway, and I'm fairly sure of the rest.", "from": "new"}
+{"id": "gate_list.7", "in": "gate_list", "seq": 7, "who": "prudence", "when": "prudence_is=town", "text": "I could go. I'm certain of the causeway, and I'm fairly sure of the rest.", "from": "new"}
 {"id": "gate_list.7.v2", "in": "gate_list", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "gate_list.8", "in": "gate_list", "seq": 8, "who": "lucy", "when": "always", "text": "There have to be two of you, at least. Your name's first, and you can cross it off if you're needed here.", "from": "new"}
 {"id": "oil_race.1", "in": "oil_race", "seq": 1, "who": "telling", "when": "always", "text": "It's bright this morning, and there's no wind at all. Maud and Toby are running down to the stream as fast as they can go.", "from": "new"}

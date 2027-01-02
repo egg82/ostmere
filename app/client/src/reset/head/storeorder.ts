@@ -30,8 +30,8 @@ export function wasteAt(view: View, s: Store, now: number): Waste[] {
 /** The entries of Next that hold a whole one of it or more. */
 export const heldOf = (s: Store): Store["held_by"] => s.held_by.filter((h) => h.units >= UNITS_PER_ITEM);
 
-/** Something changes it, or Next holds some of it, so it is a row to press. */
-export const changes = (view: View, s: Store, now: number): boolean => s.now !== null && (heldOf(s).length > 0
+/** Something changes it, Next holds some of it or a part of it is kept, so it is a row to press. */
+export const changes = (view: View, s: Store, now: number): boolean => s.now !== null && (heldOf(s).length > 0 || s.kept !== null
   || !s.find && (s.now.rate !== 0 || s.sources.length > 0 || s.wants.length > 0 || s.drains.some((d) => d.gets_none) || wasteAt(view, s, now).length > 0));
 
 /** Empty and drawn on, falling or to run out, wasting, rising, the rest; and within falling and rising the soonest first. */

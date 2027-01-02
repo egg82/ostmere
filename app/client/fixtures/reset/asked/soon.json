@@ -810,7 +810,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s01",
@@ -850,7 +851,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s02",
@@ -890,7 +892,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s03",
@@ -925,7 +928,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s04",
@@ -965,7 +969,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s05",
@@ -1005,7 +1010,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s06",
@@ -1054,7 +1060,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    },
    {
     "store": "s07",
@@ -1097,7 +1104,8 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "wolves": null
+    "wolves": null,
+    "kept": null
    }
   ],
   "skills": [

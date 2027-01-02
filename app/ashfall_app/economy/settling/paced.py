@@ -72,7 +72,7 @@ def _lands(began: Economy, at: Instant, facts: Facts, was: Landing, until: int, 
         return was
     comes = list[tuple[bool, int, StoreId]]()
     for (name, store), wanted in at.wants.items():
-        if name == card.id and (left := wanted - spare(town, store)) > 0:
+        if name == card.id and (left := wanted - spare(town, store, card)) > 0:
             held = state.pile.get(store, 0) - state_of(began, name).pile.get(store, 0)
             when = then(left, amount_in(economy, store) - amount_in(began, store) + held)
             comes.append((when is None, when or left, store))

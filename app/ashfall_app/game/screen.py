@@ -63,6 +63,8 @@ class StoreView:
     """It comes by a find: the page lists it after the others, and not at all with none left (SC46)."""
     raid: str | None = None
     """How often raids come and what one tonight would take of it. No part of its rate."""
+    kept: str | None = None
+    """What of it is kept, and for whom. No part of its rate."""
     wants: tuple[tuple[str | None, int], ...] = ()
     """An empty store that somebody goes short of: each taker, by row as `sources`, with what it would take (SC46)."""
     carted: int = 0

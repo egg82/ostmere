@@ -28,7 +28,8 @@ def runs(rate: Record, stores: set[str]) -> bool:
 
 def _wrong(rate: Record, stores: set[str], named: dict[str, set[str]]) -> Iterator[str]:
     shown: Record | None = rate.get("shown_as")
-    if runs(rate, stores) != ("shown_as" in rate):
+    floor = (rate.get("acts") or Record()).get("on") == "floor"   # says what it keeps if it has words, and needs none
+    if runs(rate, stores) != ("shown_as" in rate) and not floor:
         yield "it changes a store's rate, and nothing says what it is shown as" if shown is None else "it is no part of a store's rate, so it can't be shown as anything"
     elif shown is not None and (len(shown) != 1 or any(k not in named or v not in named[k] for k, v in shown.items())):
         yield f"it can't be shown as {shown}"
