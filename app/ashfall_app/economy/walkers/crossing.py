@@ -2,8 +2,11 @@
 from collections.abc import Mapping
 from fractions import Fraction
 
-from ...design.cards import Card
+from ...design.cards import ByParty, Card
+from ...design.conditions import Atom, Fact, Op
 from ...design.effects import CardTarget, Do, Effect, Event, Flow, Measured, Per, StateTarget
+from ...design.ids import alone
+from ..state import Trip
 from ..stores import Town, acts, number_of
 
 HOUR = 3600
@@ -11,15 +14,17 @@ SECONDS = {"hours": HOUR, None: 24 * HOUR, "days": 24 * HOUR, "nights": 24 * HOU
 """What a rate on a walk's time counts in. One with no unit is in days (format.md, "Rates")."""
 BOTH_WAYS: Mapping[Event, int] = {Event("game:crossing_one_way"): 2}
 """What happens so many times on one crossing, over the flats and back."""
+AT_WATCH = Atom(Fact.STATE, "at_watch", Op.TRUE, None)
+"""The player is staying over there between jobs, so a party that is only them has no crossing (1294)."""
 
 
-def with_rates(town: Town, card: Card, seconds: int) -> int:
-    return int(sum(hours_of(town, card, seconds)))
+def with_rates(town: Town, card: Card, seconds: int, trip: Trip | None) -> int:
+    return int(sum(hours_of(town, card, seconds, trip)))
 
 
-def hours_of(town: Town, card: Card, seconds: int) -> tuple[Fraction, Fraction]:
+def hours_of(town: Town, card: Card, seconds: int, trip: Trip | None) -> tuple[Fraction, Fraction]:
     """Seconds of its own and of the crossing. A rate that sets the time stands in for the base, those that add to it come on top,
-    and then those that multiply it."""
+    and then those that multiply it. `trip` is who goes, None while nobody would."""
     crossing, own = Fraction(0), Fraction(seconds)
     acting = [e for e in town.plan.on_time if _reaches(card, e) and acts(town, e)]
     for effect in sorted(acting, key=lambda e: (Do.SET, Do.ADD, Do.TAKE, Do.TIMES, Do.DIVIDE).index(e.op)):
@@ -32,7 +37,17 @@ def hours_of(town: Town, card: Card, seconds: int) -> tuple[Fraction, Fraction]:
             crossing += -by if effect.op is Do.TAKE else by
         else:
             own = by if effect.op is Do.SET else own - by if effect.op is Do.TAKE else own + by
+    if town.facts.holds(AT_WATCH) and _the_player(card, trip):
+        crossing = Fraction(0)
     return max(Fraction(0), own), max(Fraction(0), crossing)
+
+
+def _the_player(card: Card, trip: Trip | None) -> bool:
+    """The whole party is the player: those who go, else everybody the card could take."""
+    if trip and (trip.people or trip.along):
+        return alone((*trip.people, *trip.along))
+    doer = card.doer
+    return isinstance(doer, ByParty) and not doer.along and alone((*doer.come, *doer.if_empty))
 
 
 def _reaches(card: Card, effect: Effect) -> bool:

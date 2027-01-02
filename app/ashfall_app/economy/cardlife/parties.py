@@ -234,7 +234,7 @@ def lasts_now(town: Town, card: Card, trip: Trip) -> int | None:
     stages, stage = card.stages or 1, state_of(town.economy, card.id).stage
     if stages > 1 and not first(card.work_hh, town.facts.holds) and not any(price(card, town.facts).values()):
         return 0
-    whole = with_rates(town, card, trip.back_at - trip.left_at)
+    whole = with_rates(town, card, trip.back_at - trip.left_at, trip)
     return whole * (stage + 1) // stages - whole * stage // stages
 
 

@@ -103,12 +103,12 @@ def _makes(town: TownNumbers, ref: Ref) -> Answer:
 
 def _out(town: TownNumbers, ref: Ref) -> Answer:
     card = town.card(ref)
-    return with_rates(town.at.town, card, base(card, town.facts)) / paced(card, town.facts, town.at.town.plan.paced) / HOUR
+    return with_rates(town.at.town, card, base(card, town.facts), goes_now(town.at.town, card)) / paced(card, town.facts, town.at.town.plan.paced) / HOUR
 
 
 def _flats(town: TownNumbers, ref: Ref) -> Answer:
     card = town.card(ref)
-    return hours_of(town.at.town, card, base(card, town.facts))[1] / HOUR
+    return hours_of(town.at.town, card, base(card, town.facts), goes_now(town.at.town, card))[1] / HOUR
 
 
 def _odds(town: TownNumbers, ref: Ref) -> Answer:
