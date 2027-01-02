@@ -7,9 +7,10 @@ from ashfall_app.design.cards import ByParty, Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact
 from ashfall_app.design.effects import CardTarget
-from ashfall_app.design.ids import EffectId
+from ashfall_app.design.evaluate import first, holds
+from ashfall_app.design.ids import PLAYER, EffectId
 from ashfall_app.economy.cardlife import one_round
-from ashfall_app.economy.cards import Wait, send, state_of, waits
+from ashfall_app.economy.cards import Wait, goes_now, send, state_of, waits
 from ashfall_app.economy.state import CardState, Economy
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import units
@@ -49,6 +50,29 @@ def test_every_walk_takes_its_food_from_what_the_kitchen_makes(made: Catalogue, 
         assert loop.run(1) is None
         eats = units(own + 6 * (count - 2))
         assert state_of(loop.economy, card.id).paid == {store: eats} and there(loop.economy, other) == 40, card.id
+
+
+def test_a_price_by_the_head_is_that_of_the_party_that_leaves(made: Catalogue) -> None:
+    """What is shown, waited for and paid. Not one of them falls silently to the price of one person."""
+    counted = [c for c in made.cards.values() if c.inputs and {n for case in c.inputs for n in case.when.reads} == {(Fact.PARTY, c.id)}]
+    assert len(counted) >= 15
+    met = set[tuple[str, int]]()
+    for card in counted:
+        assert isinstance(card.doer, ByParty)
+        for count in range(1, 5):
+            price = {store: units(int(n)) for store, n in (first(card.inputs, lambda when: holds(when, lambda _: count)) or {}).items()}
+            people = tuple(p for p in card.doer.come if p != PLAYER)[:count]
+            for less in (0, 1):
+                stock = send(holding(meals=price[MEALS] // units(1) - less, fat=99, damp_wood=999), card.id, people)
+                loop = town_of(replace(made, effects={}), card, "stewpot", stock)
+                town = loop.now().town
+                row = town.plan.catalogue.cards[card.id]
+                if (trip := goes_now(town, row)) is None:
+                    continue
+                assert trip.people == people and one_round.takes(town, row) == price, (card.id, count)
+                assert loop.run(1) is None and state_of(loop.economy, card.id).paid == ({} if less else price), (card.id, count)
+                met.add((card.id, count))
+    assert len({card for card, count in met if count > 1}) == len(counted)
 
 
 def test_a_walk_with_the_pot_waits_for_meals_and_piles_them(made: Catalogue) -> None:

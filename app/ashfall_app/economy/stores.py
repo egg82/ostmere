@@ -73,7 +73,7 @@ class Town:
     order: Callable[["Town"], tuple[Card, ...]]
     asked: Callable[["Town", StoreId], Fraction]
     cant_start: Callable[["Town", Queued], bool]
-    takes: Callable[["Town", Card], Mapping[StoreId, Fraction]]
+    takes: Callable[["Town", Card, tuple[PersonId, ...] | None], Mapping[StoreId, Fraction]]
     goes_to: Callable[["Town", Mapping[tuple[CardId, StoreId], int], StoreId], CardId | None]
     made_at: Stands = field(init=False, repr=False, compare=False)
 
