@@ -7,14 +7,17 @@ from itertools import accumulate
 from math import prod
 
 from ...design.cards import Card
-from ...design.conditions import Facts
-from ...design.effects import Do, Effect, Meant, On, SkillTarget, Top
+from ...design.conditions import Fact, Facts
+from ...design.effects import Do, Effect, Meant, On, SkillTarget, StateTarget, Top
 from ...design.evaluate import first
 from ...design.ids import EffectId
 from ...engine.core.ids import CardId, SkillId
+from ..settling.counts import number
 from ..state import Learned
 
 HOUR = 3_600
+OF_THE_HEAT = "share_of_forge_heat"
+"""A rate's unit: so much of the forge's heat, which is the pace of every job that goes by Smithing."""
 FASTER = Fraction(11, 10)
 """What a level makes its card's work go by, one on top of the other (engine.md, section 13, 9; numbers/units.md)."""
 STEEPER = Fraction(3, 2)
@@ -104,7 +107,15 @@ def of_the_work(effect: Effect) -> Effect:
 def paced(card: Card, facts: Facts, rates: Mapping[CardId, tuple[Effect, ...]]) -> Fraction:
     """Times the card's pace, by the rates on it that hold (plan.paced), hands and a party that is out alike."""
     held = [rate for rate in rates.get(card.id, ()) if facts.holds(rate.when)]
-    return prod((r.amount for r in held if isinstance(r.amount, Fraction) and not any(r.id in o.takes_over for o in held)), start=Fraction(1))
+    return prod((_times(r, facts) for r in held if not any(r.id in o.takes_over for o in held)), start=Fraction(1))
+
+
+def _times(rate: Effect, facts: Facts) -> Fraction:
+    """What is taken of the forge's heat is added up first: six who take 8 in a hundred each leave 52."""
+    assert isinstance(rate.amount, Fraction)
+    if rate.unit != OF_THE_HEAT:
+        return rate.amount
+    return max(Fraction(0), 1 + rate.amount * sum(number(facts.value((Fact.STATE, t.state))) for t in rate.each if isinstance(t, StateTarget)))
 
 
 def faster(card: Card, facts: Facts, skills: Mapping[SkillId, Learned], effects: Mapping[EffectId, Effect],
