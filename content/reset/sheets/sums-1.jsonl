@@ -523,6 +523,7 @@
 {"stretch": "iii-5", "from": "forge_again's stages at one each 12 hours", "source": "up(stages:forge_again / 2)"}
 {"stretch": "iii-5", "from": "forge_again's stones, all its stages", "source": "input:forge_again.stones*all@forge_kind=deep"}
 {"stretch": "iii-5", "from": "how much more iron the deeper forge makes than the old one, as a percent", "source": "(rate:iii-5/r_forge_deep - 1) * 100"}
+{"stretch": "iii-5", "from": "how much less charcoal the wider forge burns for an iron than the old one, as a percent", "source": "rate:iii-5/r_forge_wide / (0 - rate:iii-2/r_iron_charcoal) * 100"}
 {"stretch": "iii-5", "from": "hunt_melt's hides, halved for a small herd", "source": [{"when": "herd_left=some", "source": "pays:hunt_melt.hides / 2"}, {"when": "always", "source": "pays:hunt_melt.hides"}]}
 {"stretch": "iii-5", "from": "hunt_melt's meals, halved for a small herd", "source": [{"when": "herd_left=some", "source": "pays:hunt_melt.meals / 2"}, {"when": "always", "source": "pays:hunt_melt.meals"}]}
 {"stretch": "iii-5", "from": "input:forge_again.clay over all its stages", "source": "input:forge_again.clay*all"}
