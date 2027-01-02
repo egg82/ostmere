@@ -26,9 +26,11 @@ ROAD_LAMPS, BRIGHT_LAMPS = Measured("game:road_lamps"), Measured("game:road_lamp
 HAND_LAMPS = Measured("game:road_lamps_by_hand")
 """Until the cold has a way of its own, each lamp on the road is a plain one warmed by hand. The far pair isn't, once `road_oil` is
 set."""
+SUNK_STONE = Measured("game:stone_stretches_sunk")
+"""The stretches under the ash that are stone. Brush goes under first, as it was laid last."""
 SAME_AS: Mapping[Target, Target] = {Measured("game:walkers_with_stones"): StateTarget(StateId("coats_stones"))}
 """The words that are one kept state under another name."""
-COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, *SAME_AS})
+COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, SUNK_STONE, *SAME_AS})
 PLAIN_LAMPS, BOUND_LAMPS = StateTarget(StateId("lamps_plain")), StateTarget(StateId("lamps_bound"))
 DIMMED = {"none": 0, "one": 1, "two": 2}
 FAR_PAIR = 2
@@ -58,6 +60,8 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts) -> int:
     target = SAME_AS.get(target, target)
     if target in (ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS):
         return _road_lamps(facts, target == BRIGHT_LAMPS, target == HAND_LAMPS)
+    if target == SUNK_STONE:
+        return max(0, number(facts.value((Fact.STATE, "sunk_n"))) - number(facts.value((Fact.STATE, "laid_bundles"))))
     if isinstance(target, StateTarget):
         n = number(facts.value((Fact.STATE, target.state)))
         if target == BOUND_LAMPS:

@@ -56,7 +56,7 @@ def nobody_does(made: Catalogue) -> Catalogue:
 
 def like_one_that_is_named(made: Catalogue) -> Catalogue:
     """An item owes the rate it is a copy of, and not this one."""
-    return with_rate(made, replace(made.effects[EffectId("iv-4/r_lens_crates")], id=EffectId("new")))
+    return with_rate(made, replace(made.effects[EffectId("v-5/r_crock_keep")], id=EffectId("new")))
 
 
 def turns_a_raid_away(made: Catalogue) -> Catalogue:
@@ -69,7 +69,7 @@ def is_worth_something(made: Catalogue) -> Catalogue:
 
 @pytest.mark.parametrize(("spoil", "says"), [(turns_a_raid_away, r"raids visits \(1\)"), (is_worth_something, r"worth band_worth \(1\)"),
                                              (nobody_counts, r"nothing counts \['new'\]"), (nobody_does, r"store points \(4\)"),
-                                             (like_one_that_is_named, r"store level \(1\)")])
+                                             (like_one_that_is_named, r"store days \(1\)")])
 def test_one_with_nobody_is_refused_as_the_game_loads_it(loaded: Catalogue, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                                                          spoil: Callable[[Catalogue], Catalogue], says: str) -> None:
     (tmp_path / "it.jsonl").touch()

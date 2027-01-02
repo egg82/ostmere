@@ -4,7 +4,7 @@ from ashfall_app.design.effects import Effect, On, Per, PersonTarget
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.hands.hours import is_less
 
-UNNAMED = {"ii-4/r_run_share", "iv-7/r_seat_stone", "iv-7/r_bind_cairn"}
+UNNAMED = {"ii-4/r_run_share"}
 """Left without words on purpose."""
 
 

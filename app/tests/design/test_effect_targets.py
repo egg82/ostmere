@@ -98,7 +98,7 @@ def test_the_meanings_with_no_field_in_acts_are_carried(effects: dict[EffectId, 
 
 def test_a_state_going_up_is_an_event_of_that_state(effects: dict[EffectId, Effect]) -> None:
     got = {t.of for e in effects.values() for t in e.each if isinstance(t, Event) and t.name == "game:up"}
-    assert got == {"clerks_in", "water_in", "keepers_lost"}
+    assert got == {"keepers_lost"}
 
 
 def test_only_a_shown_number_reaches_nothing(effects: dict[EffectId, Effect]) -> None:
@@ -167,8 +167,8 @@ def test_a_gift_of_an_unknown_amount_is_a_problem(files: dict[str, str]) -> None
 
 def test_a_state_going_up_must_be_a_state(files: dict[str, str]) -> None:
     table = files["vocabulary/targets-1.jsonl"] + files["vocabulary/targets-2.jsonl"]
-    assert "game:up:water_in" in table
-    faulty = {p: t.replace("game:up:water_in", "game:up:gone") for p, t in files.items()}
+    assert "game:up:keepers_lost" in table
+    faulty = {p: t.replace("game:up:keepers_lost", "game:up:gone") for p, t in files.items()}
     assert any("no state 'gone'" in p for p in compile_effects(faulty, parse).problems)
 
 

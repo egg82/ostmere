@@ -25,7 +25,7 @@ from ..stages import OWN_DAYS, own_days, price
 from ..stores import acts_now, amount_in, cap, cut, mouths
 from .asked import HOUR, TownAsked, amount, of, there
 from .named import NAMED
-from .share_days import share_days
+from .share_days import full_days, share_days
 
 
 class TownNumbers(TownAsked):
@@ -180,6 +180,7 @@ KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
     "people": lambda town, ref: there(HEADS.get(ref.parts[0]), ref)(town),
     "game": lambda town, ref: there(NAMED.get(ref.parts[0]), ref)(town),
     "share_days": lambda town, ref: share_days(town, town.card(ref)),
+    "full_days": lambda town, ref: full_days(town, town.card(ref)),
 }
 HEADS: Mapping[str, Callable[[TownNumbers], Answer]] = {
     "eating": lambda town: Fraction(mouths(town.at.town)),

@@ -6,7 +6,9 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.facts import KeptFacts
+from ashfall_app.design.ids import StateId
 from ashfall_app.design.records import Line
+from ashfall_app.economy.working.chain import BASES, THIRD
 from ashfall_app.game.api import new_save
 from ashfall_app.game.calendar import since
 from ashfall_app.story.lines import UNKNOWN, fill
@@ -43,9 +45,11 @@ def test_a_list_with_nothing_short_says_no_name(made: Catalogue) -> None:
     assert UNKNOWN in said(made, told(made, "forge", more={"season": "still"}), "card_hold_2_told")
 
 
-def test_the_sicks_thing_going_short_has_no_row_to_name_it(made: Catalogue) -> None:
-    """A question for design (`on_list_sick`): the line says no word of the game's own in its place."""
-    assert UNKNOWN in said(made, told(made, "forge", "wall", "floor", "stones"), "card_hold_2_told")
+def test_every_thing_that_can_stand_on_a_list_has_a_word(made: Catalogue) -> None:
+    """A thing without one is a mark in the line, and nothing else tells of it."""
+    later = [value for name in ("fifth_is", "sixth_is") for value in made.states[StateId(name)].values]
+    things = {place.thing for order in BASES.values() for place in order} | {*THIRD.values(), "sick", *map(str, later)}
+    assert len(things) > len(later) > 0 and [t for t in sorted(things) if f"state:on_list_{t}" not in made.called] == []
 
 
 @pytest.mark.parametrize(("takes", "fifth", "row"), [("floor", "pans", "floor"), ("pans", "hides", "hides"),
