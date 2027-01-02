@@ -215,8 +215,9 @@ lamp = ["_half", "_half | flip | at 8 0"]
 _green = { lit = "gyf", o = "lead0", l = "lead1", h = "lead3", g = "green2", y = "green3", f = "bone4", rows = ".....ooo .....ohl ......ol ....oooo ..oohhll .ohhllll oooooooo .olgygol .olgyyoy .ooooyyo .olgyyyo .olyyffo .olyyofo .oyyoyfo .ooyyyof .olgyyyo .olggygo oooooooo ohhhllll oooooooo" }
 lamp_green = ["_green", "_green | flip | at 8 0"]
 _table = "hall_inside.table | trim | size 46 16"
-table_unlit = ["_table | at 0 14", "lamp | unlit | mul 0.5 0.5 0.55 | at 15 0"]
-table_lit = ["_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 0", "lamp | at 15 0"]
+_lower = "rect 1 1 ink | fade 0.004 | at 0 30"
+table_unlit = ["_lower", "_table | at 0 14", "lamp | unlit | mul 0.5 0.5 0.55 | at 15 0"]
+table_lit = ["_lower", "_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 0", "lamp | at 15 0"]
 pair = "lamp | each 0,0 28,0"
 one_out = ["lamp", "lamp | unlit | mul 0.45 0.45 0.55 | at 28 0"]
 _page = ["rect 14 10 wooddark", "rect 12 8 bone | at 1 1", "rect 8 1 ink | each 3,3 3,5 3,7"]

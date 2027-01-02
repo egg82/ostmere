@@ -1,7 +1,7 @@
 [written_sheet]
 sheet = "1"
 _leaf = "sheet | size 24 30"
-weighted = ["rect 26 4 bone | at 0 29", "rect 26 1 ink | at 0 31", "_leaf | at 1 0", "flat_stone.stone | size 16 10 | at 5 17"]
+weighted = ["rect 26 4 bone | at 0 29", "rect 26 1 ink | at 0 31", "_leaf | at 1 0", "flat_stone.stone | size 16 10 | at 5 17", "rect 1 1 ink | fade 0.004 | at 0 38"]
 lamp_page = ["rect 24 40 straw", "rect 22 38 bone | at 1 1", "rect 7 7 ink | each 4,4 4,13 4,22 4,31", "rect 5 5 bone | each 5,5 5,14 5,23 5,32", "rect 4 3 soot | at 5 6", "line 5 9 9 5 soot", "rect 7 1 stonedark | each 13,8 13,17 13,26 13,35"]
 
 [torn_writing]
@@ -47,7 +47,8 @@ drying = ["rect 2 5 wooddark | each 2,14 46,14", "_table", "_sheet | each 3,1 23
 
 [office_cupboards]
 _row = "1 | halve"
-rows = ["_row", "_row | mul 0.92 0.92 0.94 | at 0 36"]
+_back = "_row | mul 0.4 0.4 0.46"
+rows = ["_back", "_row | sub 0 0 16 31", "_row | mul 0.84 0.84 0.88 | sub 16 0 17 31 | at 16 0", "_row | mul 0.69 0.69 0.74 | sub 33 0 16 31 | at 33 0", "_row | mul 0.55 0.55 0.61 | sub 49 0 16 31 | at 49 0"]
 _burned = "_row | ramp char"
 burned = ["_burned | sub 0 0 32 31", "_burned | sub 32 8 34 23 | at 32 8", "_burned | sub 66 0 30 31 | clear 8 0 9 14 | clear 4 0 14 6 | at 66 0", "_burned | sub 96 14 30 17 | clear 0 0 6 4 | clear 20 0 10 7 | at 96 14", "rect 2 1 ember1 | lit | each 14,29 72,28 110,30"]
 

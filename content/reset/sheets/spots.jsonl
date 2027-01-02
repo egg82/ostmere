@@ -205,8 +205,8 @@
 {"id": "watch_door", "picture": "gatehouse", "at": [200, 186], "for": "the door, the arch and the step", "holds": 5, "row": [-16, 0], "footprint": {"w": 30, "h": 54}, "box": [196, 120, 226, 174], "during": "seen:gate_house"}
 {"id": "watch_beds", "picture": "gatehouse", "at": [30, 130], "for": "the sleeping room", "holds": 9, "row": [18, 0], "during": "done:sleep_room"}
 {"id": "watch_tables", "picture": "gatehouse", "at": [250, 204], "for": "the sorting tables", "holds": 6, "row": [18, 0], "footprint": {"w": 100, "h": 30}, "box": [250, 150, 350, 180], "during": "seen:gate_house"}
-{"id": "watch_reading", "picture": "gatehouse", "at": [370, 130], "for": "the reading room, with its table and hearth", "holds": 6, "row": [16, 0], "footprint": {"w": 104, "h": 40}, "box": [366, 60, 470, 100], "during": "done:watch_room"}
-{"id": "watch_registry", "picture": "gatehouse", "at": [440, 200], "for": "the iron door and the presses", "holds": 4, "row": [-16, 0], "footprint": {"w": 60, "h": 50}, "box": [410, 140, 470, 190], "during": "seen:gate_house"}
+{"id": "watch_reading", "picture": "gatehouse", "at": [390, 130], "for": "the reading room, with its table and hearth", "holds": 6, "row": [32, 0], "rows": {"of": 3, "step": [16, -8]}, "footprint": {"w": 128, "h": 92}, "box": [352, 114, 480, 206], "during": "done:watch_room"}
+{"id": "watch_registry", "picture": "gatehouse", "at": [440, 122], "for": "the iron door and the presses", "holds": 4, "row": [-16, 0], "footprint": {"w": 60, "h": 50}, "box": [410, 56, 470, 106], "during": "seen:gate_house"}
 {"id": "watch_roof", "picture": "gatehouse", "at": [60, 50], "for": "the roof", "holds": 9, "row": [18, 0], "during": "done:sleep_room"}
 {"id": "office_floor", "picture": "office", "at": [100, 240], "for": "the walk between the desks", "holds": 8, "row": [24, 0], "during": "done:city_walk"}
 {"id": "office_desks", "picture": "office", "at": [80, 150], "for": "the desks, benches or stools, a clerk at each", "holds": 8, "row": [40, 0], "footprint": {"w": 340, "h": 32}, "box": [70, 110, 410, 142], "during": "done:city_walk"}

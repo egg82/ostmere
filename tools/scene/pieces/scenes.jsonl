@@ -663,7 +663,7 @@
 {"record": "iv-3/read_roof", "piece": "stone_house", "day": "post_read", "night": "post_read_lamp", "fit": "near", "wants": "the gatehouse's own wall, and the table seen under the roof"}
 {"record": "iv-3/watch_greens", "piece": "greens", "layer": "ground", "day": "watch_bed", "night": "watch_bed", "fit": "near", "wants": "a frame of squared timber, by a trough"}
 {"record": "iv-3/watch_bedstones", "piece": "warm_stones", "layer": "ground", "day": "bed_stones_sacked", "night": "bed_stones_apart", "fit": "near", "wants": "flat stones of their own, and the beds they lie at the foot of"}
-{"record": "iv-3/watch_readlamp", "piece": "leaded_lamp", "day": "table_unlit", "night": "table_lit", "fit": "near", "wants": "the walkway's own glass lamp"}
+{"record": "iv-3/watch_readlamp", "foot": [398, 208], "piece": "leaded_lamp", "day": "table_unlit", "night": "table_lit", "fit": "near", "wants": "the walkway's own glass lamp"}
 {"record": "iv-3/city_end_lamps", "piece": "road_lamps", "day": "ashore_dark", "night": "ashore_lit", "fit": "near", "wants": "the walkway's own lamps"}
 {"record": "iv-3/seed_shelf", "piece": "stoppered_jar", "day": "shelf_seed", "night": "shelf_seed", "fit": "near", "wants": "a jar that looks old, seed seen in it"}
 {"record": "iv-3/two_bowls", "piece": "wooden_bowls", "day": "two", "night": null, "fit": "best", "wants": null}
@@ -678,7 +678,7 @@
 {"record": "iv-3/ward_stone_heron", "day": "heron_side", "night": "heron_side", "fit": "near", "wants": "a small cat cut on the underneath"}
 {"record": "iv-3/hall_kettle", "piece": "crocks_and_pots", "day": "kettle_hung", "night": "kettle_hung_steam", "fit": "near", "wants": "a kettle with a spout and a handle"}
 {"record": "iv-3/registry_presses", "day": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "night": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "fit": "near", "wants": "frost on the handles, and only the nearest shelves burned through"}
-{"record": "iv-3/hollow_forms", "piece": "old_papers", "day": "forms_round", "night": "forms_round_lit", "fit": "near", "wants": "forms with ruled boxes, in squared piles"}
+{"record": "iv-3/hollow_forms", "foot": [412, 166], "piece": "old_papers", "day": "forms_round", "night": "forms_round_lit", "fit": "near", "wants": "forms with ruled boxes, in squared piles"}
 {"record": "iv-3/chronicle_gap", "piece": "sealed_book", "day": "ruled_gap", "night": "closed", "fit": "near", "wants": "the chronicle's own binding"}
 {"record": "iv-3/board_top", "piece": "tally_boards", "day": "top_wiped", "night": "top_wiped", "fit": "near", "wants": "names written beside the jobs"}
 {"record": "iv-3/snare_lamp", "piece": "near_snares", "day": null, "night": "lamp_walk", "fit": "near", "wants": "the lamp seen to go from stake to stake"}
@@ -704,7 +704,7 @@
 {"record": "iv-4/lens_office_cold", "day": "workshop_cold", "night": "workshop_cold", "fit": "best", "wants": null}
 {"record": "iv-4/lens_office_slow", "day": "workshop_idle", "night": "workshop_idle", "fit": "near", "wants": "frost as far as the step, and one lamp at night"}
 {"record": "iv-4/lens_crates", "piece": "glaziers_crate", "day": "straw_stack", "night": "straw_stack", "fit": "near", "wants": "slatted crates of their own"}
-{"record": "iv-4/hearth_building", "piece": "cut_stones", "day": "laid_out", "night": "laid_out", "fit": "near", "wants": "a cloth over wet clay, drawn as cloth"}
+{"record": "iv-4/hearth_building", "foot": [416, 164], "piece": "cut_stones", "day": "laid_out", "night": "laid_out", "fit": "near", "wants": "a cloth over wet clay, drawn as cloth"}
 {"record": "iv-4/reading_hearth", "piece": "round_hearth", "day": "reading", "night": "reading_lamp", "fit": "near", "wants": "a low stone hearth of the pack's own"}
 {"record": "iv-5/still_fog_flats", "layer": "cover", "foot": [240, 288], "day": "flats", "night": "flats", "fit": "near", "wants": "two lamps showing in the fog, and two small blue lights at night"}
 {"record": "iv-5/lamps_blue", "piece": "road_lamps", "day": "blue_row", "night": "blue_row_night", "fit": "near", "wants": "the town's own lamps with a small flame of their own"}
@@ -712,7 +712,7 @@
 {"record": "iv-5/fog_sacks_watch", "piece": "sacks", "day": "boarded_two", "night": "boarded_two", "fit": "best", "wants": null}
 {"record": "iv-5/bed_warm_end", "piece": "pole_cot", "day": "warm_day", "night": "warm_night", "fit": "near", "wants": "the hall's own bed, and a kettle on a hearthstone"}
 {"record": "iv-5/old_oil_shed", "day": "jar", "night": "jar", "fit": "near", "wants": "a row of jars, as many as there are"}
-{"record": "iv-5/page_at_watch", "piece": "written_sheet", "day": "weighted", "night": "weighted", "fit": "best", "wants": null}
+{"record": "iv-5/page_at_watch", "foot": [376, 210], "piece": "written_sheet", "day": "weighted", "night": "weighted", "fit": "best", "wants": null}
 {"record": "iv-5/page_on_shelf", "piece": "sealed_book", "day": "folder_shelf", "night": "folder_shelf", "fit": "near", "wants": "the reading room's own shelf"}
 {"record": "iv-5/sorrel_fire_still", "day": "round_thin", "night": "round_thin", "fit": "near", "wants": "the ring of stones, the wood box and straw, and the small fire at night"}
 {"record": "iv-5/grace_cradle_prop", "piece": "cradle", "day": [{"when": "cradle_kind=rocks", "state": "rockers"}, {"when": "!seen:grace_cradle", "state": "wedged"}, {"when": "always", "state": "plain"}], "night": [{"when": "cradle_kind=rocks", "state": "rockers"}, {"when": "!seen:grace_cradle", "state": "wedged"}, {"when": "always", "state": "plain"}], "fit": "best", "wants": null}
