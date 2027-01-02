@@ -8,10 +8,10 @@ from ...design.cards import ByParty, Card
 from ...design.conditions import Atom, Fact, Join, Value
 from ...design.evaluate import first
 from ...design.effects import Do
-from ...design.ids import PLAYER, PLAYER_IS, PersonId, StateId
+from ...design.ids import PLAYER, PersonId, StateId
 from ...design.saying.sums import NoNumber
 from ...design.parts.worked_out import left_at
-from ...economy.cardlife import bar, one_round
+from ...economy.cardlife import one_round
 from ...economy.cardlife.comes_round import goes_at
 from ...economy.cardlife.theirs import Named as Doers, only_one, theirs, waits_for_player
 from ...economy.cardlife.parties import comes_off, party_now, restarts, together, why_not
@@ -35,14 +35,14 @@ from ...economy.placing.could import could_work
 from ...economy.placing.party_waits import lacking, ordered, waits_home
 from ...economy.settling.notch import steps_of
 from ...economy.settling.spans import reaches
-from ...economy.stages import TOWN, by_level, goes, mixable, only_read, reached, rule_takes, takes_hands, under_way
+from ...economy.stages import by_level, goes, mixable, only_read, reached, rule_takes, takes_hands, under_way
 from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
 from ...story.lines import word
 from ..page import CardLook
-from ..views.choices import Bar, CardView, Hour
-from .party import if_empty
+from ..views.choices import CardView, Hour
+from .party import bars_of, if_empty
 from .picked import could_go, lacks, not_built, waits_to_be_sent
 from .seen import could_start
 from ..sharing import asks_share, later_stage, short_of, tapped_short
@@ -181,16 +181,8 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         times=times_done(d.save.economy, card, d.facts, (d.catalogue.cards[old] for old in places_taken(d.at.town).get(card.id, ()))), progress=progress(d, card, state, turn),
         gives=tuple(sorted(store for store in d.catalogue.named_stores if gives(card, store, d.facts.holds))),
         makes=_amounts(d, one_round.makes(town, card)), makes_whole=() if card.standing else tuple(s for s, n in _amounts(d, one_round.makes(town, card)) if past_room(town, s, n, card.comes_again)),
-        hour=_hour(d, state, one_round.an_hour(d.at.town, card)), round_hour=_hour(d, state, one_round.round_by_hour(d.at.town, card)),
-        bars=_bars(d) if card.bars else ())
+        hour=_hour(d, state, one_round.an_hour(d.at.town, card)), round_hour=_hour(d, state, one_round.round_by_hour(d.at.town, card)), bars=bars_of(d) if card.bars else ())
     return by_days(d, card, state, made)
-
-
-def _bars(d: Desk) -> tuple[Bar, ...]:
-    """Whoever has something on theirs, and the player while they are away."""
-    town = d.at.town
-    away = (PLAYER,) if d.facts.value((Fact.STATE, PLAYER_IS)) != TOWN else ()
-    return tuple(Bar(p, bar.stands(town, p)) for p in (*away, *sorted(d.met - {PLAYER})) if p == PLAYER or bar.stands(town, p))
 
 
 def _hour(d: Desk, state: CardState, said: tuple[Mapping[StoreId, int], Mapping[StoreId, int]] | None) -> Hour | None:

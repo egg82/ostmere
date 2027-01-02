@@ -14,7 +14,7 @@ from ..design.parts.worked_out import left_at
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
-from .cardlife.bar import walked
+from .walkers.bar import walked
 from .cardlife.comes_round import not_yet
 from .cardlife.odds import odds_now, parts
 from .changes import ends

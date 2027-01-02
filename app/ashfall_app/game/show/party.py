@@ -6,14 +6,17 @@ from dataclasses import replace
 
 from ...design.cards import ByParty, Card
 from ...design.catalogue import Catalogue
-from ...design.ids import PLAYER, PersonId
-from ...economy.cardlife import bar, one_round, parties
+from ...design.conditions import Fact
+from ...design.ids import PLAYER, PLAYER_IS, PersonId
+from ...economy.cardlife import one_round, parties
 from ...economy.cardlife.odds import odds_now
 from ...economy.cards import set_now, state_of
 from ...economy.placing.party_waits import waits_home
 from ...economy.skills.tops import paced
+from ...economy.stages import TOWN
 from ...economy.state import Trip
 from ...economy.stores import Town
+from ...economy.walkers import bar
 from ...engine.core.ids import CardId, StoreId
 from ..actions import Refusal, Why
 from ..known import Seam
@@ -75,6 +78,13 @@ def _asked(d: Desk, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Re
         food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=tuple(h for h in hurts_of(d.at.town, now.cant) if h.person in d.met), names=_names(d, got, card, others, unknown),
         bars=_bars(d.at.town, card, now.people, named, tuple(p for p, _ in others)),
         halves=halves(d, (*(why for _, why in others if isinstance(why, Refusal)), *((unnamed(got.refusal, d.met),) if got.refusal else ()))))
+
+
+def bars_of(d: Desk) -> tuple[Bar, ...]:
+    """Whoever has something on theirs, and the player while they are away."""
+    town = d.at.town
+    away = (PLAYER,) if d.facts.value((Fact.STATE, PLAYER_IS)) != TOWN else ()
+    return tuple(Bar(p, bar.stands(town, p)) for p in (*away, *sorted(d.met - {PLAYER})) if p == PLAYER or bar.stands(town, p))
 
 
 def _bars(town: Town, card: Card, people: tuple[PersonId, ...], named: tuple[PersonId, ...], others: tuple[PersonId, ...]) -> tuple[Bar, ...]:

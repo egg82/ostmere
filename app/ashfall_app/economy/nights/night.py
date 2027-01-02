@@ -12,7 +12,7 @@ from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..bill.first_day import held as held_back
 from ..bill.paying import Billed, take
-from ..cardlife.bar import paled
+from ..walkers.bar import paled
 from ..cardlife.hurts import healed
 from ..changes import held, shift
 from ..working.feeding import relit

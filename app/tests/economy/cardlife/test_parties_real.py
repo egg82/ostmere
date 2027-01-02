@@ -11,7 +11,7 @@ from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import Meant, On, StateTarget
 from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import EffectId, PersonId, StateId
-from ashfall_app.economy.cardlife import bar
+from ashfall_app.economy.walkers import bar
 from ashfall_app.economy.cardlife.parties import Why, party_now
 from ashfall_app.economy.cards import send, state_of
 from ashfall_app.economy.loop import NOW

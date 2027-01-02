@@ -10,7 +10,7 @@ from ..design.compile.cards import stage_hours
 from ..design.compile.heaps import at_place, on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId
-from .cardlife.bar import of_a_night, of_a_walk
+from .walkers.bar import of_a_night, of_a_walk
 from .cardlife.odds import built
 from .cardlife.places import seats
 from .food import IN_THE_POT

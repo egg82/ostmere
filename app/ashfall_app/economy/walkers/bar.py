@@ -13,7 +13,7 @@ from ..settling.by_facts import people_in
 from ..stages import TOWN
 from ..state import Economy, Trip
 from ..stores import Town, acts
-from .on_it import on_it
+from ..cardlife.on_it import on_it
 
 BAR = "bar:"
 """A tally by person. Absent at 0."""

@@ -21,7 +21,7 @@ from ..skills.tops import paced
 from ..stages import TOWN, goes_again, only_read, price, sent_by_next, stays_put
 from ..state import Economy, PartyRule, Trip
 from ..stores import Town, acts, number_of
-from .bar import fills as fills_bar
+from ..walkers.bar import fills as fills_bar
 from .hurts import in_bed, off_work
 from .on_it import on_it as on_it
 from .places import barred, one_or_the_player, places_of
