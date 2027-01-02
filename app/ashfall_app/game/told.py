@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from enum import Enum
 
-from ..design.ids import BeatId, OutcomeId, PersonId, StateId, StretchId
+from ..design.ids import BeatId, CrewId, OutcomeId, PersonId, StateId, StretchId
 from ..design.opening.needs import Tone
 from ..design.opening.opens import PagePart
 from ..design.records import HomePart
@@ -214,6 +214,15 @@ class FeltOutView:
 
 
 @dataclass(frozen=True)
+class FeltMixView:
+    """The town mix that a rule on the need is offered for too: the one with the most people among those with somebody who can do `new_rule`'s job."""
+
+    owner: CrewId
+    waiting: tuple[int, ...]
+    """As FeltView.waiting, by their place among the mix's own rules."""
+
+
+@dataclass(frozen=True)
 class FeltView:
     """A need of the player's own that is on (cold, hungry, tired)."""
 
@@ -235,6 +244,7 @@ class FeltView:
     waiting: tuple[int, ...] = ()
     """Which of the player's rules wait on it or on the store behind it, by their place among the player's."""
     new_rule: TapRule | None = None
+    for_mix: FeltMixView | None = None
 
 
 @dataclass(frozen=True)

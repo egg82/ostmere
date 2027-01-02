@@ -191,6 +191,15 @@ class FeltOut(Wire):
     """Where a tap on it goes: the store that is short. Null: the words are only said."""
 
 
+class FeltMix(Wire):
+    """The town mix that a rule on the need is offered for as well as for the player."""
+
+    owner: Id
+    """Whose of `days` it is."""
+    waiting: list[int]
+    """Its rules under its name: places in the `rules` of that day."""
+
+
 class Felt(Wire):
     """A need of the player's own that is on: a chip at the head of the page. One that is off or hasn't opened isn't sent."""
 
@@ -213,6 +222,8 @@ class Felt(Wire):
     """The player's rules under "Rule": places in the `rules` of the first of `days`."""
     new_rule: TapRule | None
     """What "New rule" is filled in with. Null: the Rules page isn't there, or no job can be ruled."""
+    for_mix: FeltMix | None
+    """Under the player's: the town mix that has `new_rule` too. Null: none has anybody who can do its job."""
 
 
 class Camp(Wire):

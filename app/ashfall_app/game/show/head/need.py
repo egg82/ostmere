@@ -1,11 +1,11 @@
-"""What an opened need says (SC83): why, the jobs that end it and the player's rules that wait on it."""
+"""What an opened need says (SC83): why, the jobs that end it and the rules that wait on it, the player's and a town mix's."""
 import math
 from collections.abc import Sequence
 from dataclasses import replace
 from fractions import Fraction
 
 from ....design.effects import StoreTarget
-from ....design.ids import EffectId, StateId
+from ....design.ids import CrewId, EffectId, StateId
 from ....design.opening.needs import Need, Tone
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ....economy.limits.held import gone_out
@@ -15,16 +15,18 @@ from ....economy.needs.town import RESTED, has_left, on as town_needs_on, turns
 from ....economy.hands.days import waits_of
 from ....economy.state import NeedIs, OnStore, Rule, TapRule
 from ....economy.stores import DRY_WOOD, amount_in, cap
-from ....engine.core.ids import StoreId
+from ....engine.core.ids import CardId, StoreId
 from ....engine.core.units import QUANTITY_SCALE
-from ...told import Beside, FeltOutView, FeltView, LinkTo, RuleNeedView
-from ...work import WORK
+from ...handover.rule_names import can_name
+from ...told import Beside, FeltMixView, FeltOutView, FeltView, LinkTo, RuleNeedView
+from ...work import WORK, DayKind, DayView
 from ..desk import Desk
+from ..placing.groups import nobodys
 from .over import need_over
 
 
-def opened_up(d: Desk, felt: tuple[FeltView, ...], jobs: tuple[RuleNeedView, ...], rules: Sequence[Rule], ruled: bool) -> tuple[FeltView, ...]:
-    """`jobs` as rule_needs has them, `rules` the player's as sent, `ruled` while the Rules page is there."""
+def opened_up(d: Desk, felt: tuple[FeltView, ...], jobs: tuple[RuleNeedView, ...], days: tuple[DayView, ...], ruled: bool) -> tuple[FeltView, ...]:
+    """`jobs` as rule_needs has them, `days` the player's first, `ruled` while the Rules page is there."""
     needs, helps = dict(opened(d.at.town)), {n.state: n.cards for n in jobs}
     town = {StateId(need.id): entry for need, entry in town_needs_on(d.at.town)}
     out: list[FeltView] = []
@@ -33,8 +35,15 @@ def opened_up(d: Desk, felt: tuple[FeltView, ...], jobs: tuple[RuleNeedView, ...
         behind = _behind(d, need, entry)
         why = _why(d, one.state, need, entry) if entry else _why_opening(d, one, behind)
         new = TapRule(NeedIs(one.state), cards[0]) if ruled and cards else None
-        out.append(replace(one, brought=why, ends_at=_ends_at(d, need, entry), ends_holding=_ends_holding(d, entry), helps=helping(d.at.town, cards, d.at.full), waiting=_waiting(rules, one.state, behind), new_rule=new))
+        out.append(replace(one, brought=why, ends_at=_ends_at(d, need, entry), ends_holding=_ends_holding(d, entry), helps=helping(d.at.town, cards, d.at.full), waiting=_waiting(days[0].rules, one.state, behind), new_rule=new,
+                           for_mix=_for_mix(d, days, one.state, behind, new.card) if new else None))
     return tuple(out)
+
+
+def _for_mix(d: Desk, days: tuple[DayView, ...], state: StateId, behind: StoreId | None, card: CardId) -> FeltMixView | None:
+    able = [day for day in days if day.kind is DayKind.TOWN_MIX and can_name(d.at.town, CrewId(day.who), card) and not nobodys(d, (card,), day.people)]
+    most = max(able, key=lambda day: len(day.people), default=None)
+    return None if most is None else FeltMixView(CrewId(most.who), _waiting(most.rules, state, behind))
 
 
 def _behind(d: Desk, need: Need | TownNeed, entry: NeedOn | None) -> StoreId | None:

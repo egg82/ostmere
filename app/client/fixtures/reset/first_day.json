@@ -939,7 +939,8 @@
     "ends_holding": null,
     "helps": [],
     "waiting": [],
-    "new_rule": null
+    "new_rule": null,
+    "for_mix": null
    },
    {
     "need": "n02",
@@ -952,7 +953,8 @@
     "ends_holding": null,
     "helps": [],
     "waiting": [],
-    "new_rule": null
+    "new_rule": null,
+    "for_mix": null
    },
    {
     "need": "n03",
@@ -965,7 +967,8 @@
     "ends_holding": null,
     "helps": [],
     "waiting": [],
-    "new_rule": null
+    "new_rule": null,
+    "for_mix": null
    }
   ],
   "rule_needs": [],

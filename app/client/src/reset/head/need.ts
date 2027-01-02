@@ -1,8 +1,6 @@
-// An opened need (SC83): why, the amount of a store it ends at and when it will be over, the tiles of the jobs that end it, as on Tasks, and the player's rules that wait on it, as the Rules page has
-// them at rest. A part with nothing in it has no heading.
-import { el, keyed, only, setText, tapFeedback } from "../../ui/dom";
-import { restLine, type Rest } from "../mixes/rules/rest";
-import { shownOf } from "../mixes/rules/shown";
+// An opened need (SC83): why, the amount of a store it ends at and when it will be over, the tiles of the jobs that end it, as on Tasks, and the rules that wait on it, the player's
+// and under them a town mix's (needrules.ts). A part with nothing in it has no heading.
+import { el, only, setText, tapFeedback } from "../../ui/dom";
 import { heldAt } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
@@ -13,9 +11,9 @@ import { Looked } from "../work/looked";
 import { moveRow } from "../work/opened/moved";
 import { opens } from "../sound/press";
 import { storeOf, taken } from "./moves";
+import { NeedRules } from "./needrules";
 
 type Need = View["felt"][number];
-interface RuleLine { node: HTMLLIElement; rest: Rest }
 
 function part(cls: string, ...body: HTMLElement[]) {
   const node = el("section", cls), title = el("h2", "group-title");
@@ -31,27 +29,25 @@ export class NeedPanel {
   private readonly holds = el("ul", "price");
   private readonly held = el("li");
   private readonly cards = el("ul", "card-list");
-  private readonly rules = el("ol", "rule-list");
-  private readonly make = el("button", "quiet-button need-new");
+  private readonly mine: NeedRules;
+  private readonly towns: NeedRules;
   private readonly why = part("need-why", this.line, this.said, this.holds, this.over);
   private readonly helps = part("need-helps", this.cards);
-  private readonly rule = part("need-rule", this.rules, this.make);
+  private readonly rule: ReturnType<typeof part>;
+  private readonly town: ReturnType<typeof part>;
   private readonly looked: Looked;
   private rows = new Map<string, CardRow>();
-  private lines = new Map<string, RuleLine>();
   private go: (() => void) | null = null;
-  private filled: Need["new_rule"] = null;
-  private owner = "";
 
   constructor(private readonly ctx: ScreenContext) {
     this.looked = new Looked(ctx);
-    this.line.type = this.make.type = "button";
-    opens(this.line, this.make);
+    this.mine = new NeedRules(ctx);
+    this.towns = new NeedRules(ctx);
+    this.rule = part("need-rule", ...this.mine.nodes);
+    this.town = part("need-rule need-town", ...this.towns.nodes);
+    this.line.type = "button";
+    opens(this.line);
     this.line.addEventListener("click", () => { tapFeedback(); this.go?.(); });
-    this.make.addEventListener("click", () => {
-      tapFeedback();
-      if (this.filled) ctx.goTo({ page: "rules", id: this.owner, filled: this.filled });
-    });
     this.node.hidden = true;
     this.holds.append(this.held);
   }
@@ -60,7 +56,7 @@ export class NeedPanel {
   draw(view: View, need: Need | null): void {
     if (!need && this.node.hidden) return;
     this.node.hidden = !need;
-    only(this.node, need ? [this.why.node, this.helps.node, this.rule.node] : []);   // empty while it is shut
+    only(this.node, need ? [this.why.node, this.helps.node, this.rule.node, this.town.node] : []);   // empty while it is shut
     if (!need) this.looked.left();
     this.drawWhy(view, need);
     this.drawHelps(view, need);
@@ -104,34 +100,13 @@ export class NeedPanel {
   }
 
   private drawRules(view: View, need: Need | null): void {
-    const day = view.days[0];
-    const at = day ? need?.waiting ?? [] : [];
-    this.owner = day?.owner ?? "";
-    this.filled = need?.new_rule ?? null;
-    this.lines = keyed(this.rules, at, String, this.lines, (n) => this.ruleLine(n));
-    for (const n of at) {
-      const { node, rest } = this.lines.get(String(n))!;
-      const shown = shownOf(this.ctx, { view, day: day! }, { rule: day!.rules[n]!, id: n, n, number: String(n + 1) }, null, () => false);
-      node.classList.toggle("on", shown.on);
-      node.classList.toggle("passed", shown.passed);
-      rest.draw(shown);
-    }
-    this.rule.node.hidden = at.length === 0 && !this.filled;
-    this.make.hidden = !this.filled;
+    const day = view.days[0], town = need?.for_mix ?? null, theirs = town ? view.days.find((d) => d.owner === town.owner) : undefined;
+    const at = day ? need?.waiting ?? [] : [], filled = need?.new_rule ?? null;
+    this.mine.draw(view, day, at, filled);
+    this.rule.node.hidden = at.length === 0 && !filled;
     setText(this.rule.title, this.ctx.word("heading/need_rule"));
-    if (this.filled) setText(this.make, this.ctx.word("new_rule"));
-  }
-
-  /** A row leads to its rule on Rules, and a mix's name to the mix. */
-  private ruleLine(n: number): RuleLine {
-    const node = el("li", "rule-row");
-    const rest = restLine(this.ctx, {
-      toggle: () => { this.ctx.goTo({ page: "rules", id: this.owner, rule: n }); },
-      openMix: (mix) => { this.ctx.goTo({ page: "day", id: this.owner, mix }); },
-    }, () => now!);
-    let now: Parameters<Rest["draw"]>[0] | null = null;
-    rest.tap.removeAttribute("aria-expanded");
-    node.append(rest.node);
-    return { node, rest: { ...rest, draw: (shown) => { now = shown; rest.draw(shown); } } };
+    this.town.node.hidden = !theirs;
+    setText(this.town.title, theirs?.name ?? "");
+    this.towns.draw(view, theirs, theirs && town ? town.waiting : [], theirs ? filled : null);
   }
 }
