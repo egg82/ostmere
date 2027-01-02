@@ -26,6 +26,7 @@
 {"id": "pair_at", "kind": "choice", "values": ["gate", "town", "camp"], "about": "Where Isabella and Hugh are now. Unset: nobody has met them.", "read_later": ["iii-9", "iv-1", "v-1", "the-close"]}
 {"id": "o_split", "kind": "choice", "values": ["in", "camp", "left"], "about": "The first answer about Isabella and Hugh. left: they were inside by the third morning, and nobody says who lifted the bar.", "read_later": ["iii-9", "the-close"]}
 {"id": "pair_changed", "kind": "flag", "about": "Isabella and Hugh have been asked to change once, which is all they can be.", "read_later": ["iii-9"]}
+{"id": "brush_wanted", "kind": "flag", "about": "Brush stretches have to be laid again each Drift, so bundles can be tied whatever the next stretch is built on.", "read_later": []}
 {"id": "pair_settled", "kind": "flag", "about": "Isabella and Hugh have settled where they are for good. III-9 sets it.", "read_later": ["iii-9", "the-close"]}
 {"id": "o_haul", "kind": "choice", "values": ["archivist", "salvager", "melter"], "about": "The fourth path pick, what the scavengers carry home first. Unset: not picked yet.", "read_later": ["iii-9", "iv-1", "v-1", "the-close"]}
 {"id": "o_lay", "kind": "choice", "values": ["stone", "fascines", "piles", "left"], "about": "The first answer about what the causeway is laid with. left: stone, and Lucy chose it.", "read_later": ["the-close"]}
