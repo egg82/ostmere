@@ -4,10 +4,11 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...engine.core.ids import CardId, LineKey
-from ...design.conditions import Facts
-from ...design.evaluate import first
+from ...design.conditions import Fact, Facts
+from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, PersonId
-from ...design.records import HOME_SEQ, Beat, HomePart
+from ...design.records import HOME_SEQ, Beat, HomePart, OnStage
+from ...design.scenes.landing import works_past
 from ...design.sides import point
 from ...economy.cards import state_of
 from ...economy.loads import brought
@@ -24,7 +25,7 @@ from ..told import Beside, EndedView, HomeSpoken, HurtView, SceneView, Spoken, T
 from ..town import drawn, town_light
 from ..town.figures import face_of
 from ..town.guests import Staged
-from ..town.now import now_of
+from ..town.now import now_of, trips_away
 from ..views.notes import NoteView
 from .before import before, kept_back
 from .leads import OnScreen
@@ -70,11 +71,26 @@ def backdrop(d: Desk, scene: Scene) -> Picture | None:
     if picture is None:
         return None
     now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
-    out = left_out(beat, work.facts, tuple(line for said in scene.lines if (line := d.words.lines.get(said.line)) is not None))
+    lines = tuple(line for said in scene.lines if (line := d.words.lines.get(said.line)) is not None)
+    out = left_out(beat, work.facts, lines, _out_on_a_job(d, beat, work.facts))
     who = tuple(person for person in beat.who if person not in out)
     there = drawn(d.catalogue, work.facts, picture, _light(d, beat, start.facts), replace(now, scene=who, asked=(), built=()),
                   told=d.facts, staged=Staged(who, beat.seats, (*beat.heard, *out), beat.stands))
     return there and replace(there, figures=tuple(f for f in there.figures if f.person in who or f.person in d.met))
+
+
+def _out_on_a_job(d: Desk, beat: Beat, facts: Facts) -> frozenset[PersonId]:
+    """Who had left the town as the scene happened. Not those on a job it is a part of, nor the party whose coming home it tells, some of
+    whom may be out again on another: of the card it lands on, or of one whose `sent:` says whether it plays or who is in it."""
+    cards, at = d.real.economy.cards, d.real.page.happened.get(beat.id)
+    gone = {person for card, trip in trips_away(d.catalogue, d.real.economy).items()
+            if (at is None or trip.left_at < at) and not works_past(d.catalogue, beat, d.catalogue.cards[card], facts)
+            for person in (*trip.people, *trip.along)}
+    told = {CardId(name) for when in (beat.when, *(when for _, when in beat.leaves_out)) for fact, name in reads(when) if fact is Fact.SENT}
+    if isinstance(beat.lands, OnStage):
+        told.add(beat.lands.card)
+    trips = (trip for card in told if (state := cards.get(card)) for trip in (state.trip, state.last_trip) if trip)
+    return frozenset(gone.difference(person for trip in trips for person in (*trip.people, *trip.along)))
 
 
 def _light(d: Desk, beat: Beat, start: Facts) -> Light:

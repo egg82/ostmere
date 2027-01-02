@@ -1,12 +1,15 @@
 """A scene is told over its own picture (SC12): its backdrop, in its light, with its people, at the moment it tells of."""
 from dataclasses import replace
 
+import pytest
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Not
 from ashfall_app.design.ids import PLAYER, BeatId, PersonId, StretchId
-from ashfall_app.design.records import Screen
+from ashfall_app.design.records import Line, OnStage, Screen
+from ashfall_app.economy.state import CardState, Trip
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import advance, view, visit
 from ashfall_app.game.drawn import Light, Picture
 from ashfall_app.game.save import Save
@@ -105,3 +108,22 @@ def test_somebody_nobody_has_met_is_not_in_a_scenes_picture_unless_the_scene_has
     now = view(met, made_)
     assert now.scene is not None and now.scene.picture is not None and her in {f.person for f in now.scene.picture.figures}
     assert (Named.PERSON, "cat") in now.names
+
+
+@pytest.mark.parametrize(("lands", "says", "crosses", "left", "there"), [
+    ("visit", "telling", True, -9, False), ("visit", "ann", True, -9, True), ("walk", "telling", True, -9, True),
+    ("home", "telling", True, -9, True), ("visit", "telling", False, -9, True), ("visit", "telling", True, 0, True)])
+def test_1305_whoever_is_out_on_a_job_and_says_nothing_is_not_in_a_scenes_picture(lands: str, says: str, crosses: bool, left: int, there: bool) -> None:
+    """Unless the scene is that job's, or tells their coming home from the one before it. A job in the town takes nobody away, and nor does
+    one that they leave on once the scene has happened."""
+    made_ = book("a")
+    save, a = unread(made_), BeatId("a")
+    lines: dict[object, tuple[Line, ...]] = {**made_.lines, "a": tuple(replace(x, who=says) for x in made_.lines["a"])}
+    beat = made_.beats[a] if lands == "visit" else replace(made_.beats[a], lands=OnStage(CardId(lands), 1))
+    made_ = replace(made_, beats={a: beat}, lines=lines, cards={CardId(c): replace(small.card(c), crosses=crosses) for c in ("walk", "home")})
+    at = save.economy.time
+    cards = {CardId("walk"): CardState(trip=Trip((ANN,), (), at + left, at + 99, {})), CardId("home"): CardState(stage=1, last_trip=Trip((ANN,), (), 0, 1, {}))}
+    save = replace(save, page=replace(save.page, happened={a: at}), economy=replace(save.economy, cards={**save.economy.cards, **cards}))
+    got = view(save, made_).scene
+    assert got is not None and got.picture is not None
+    assert (ANN in {f.person for f in got.picture.figures}) is there

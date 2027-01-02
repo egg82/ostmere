@@ -9,6 +9,7 @@ from ...economy.loop import Instant
 from ...economy.hands.bar import day_off
 from ...economy.settling.by_facts import people_in, said_hurt
 from ...economy.stages import finished
+from ...economy.state import Economy, Trip
 from ...engine.core.ids import CardId
 from ...story.state import Since, Story
 from ..drawn import FigureView, FocusView
@@ -41,13 +42,18 @@ def burnt_out(at: Instant) -> frozenset[str]:
     return frozenset(name for store in EMPTY for name in stopped(at.table, store))
 
 
+def trips_away(catalogue: Catalogue, economy: Economy) -> dict[CardId, Trip]:
+    """Those that take their party out of the town. A party at work in it has a trip too."""
+    return {card: state.trip for card, state in economy.cards.items() if state.trip is not None and card in catalogue.cards
+            and (catalogue.cards[card].hours_out is not None or catalogue.cards[card].crosses)}
+
+
 def now_of(catalogue: Catalogue, story: Story, at: Instant) -> Now:
     def newest(when: Since | None) -> tuple[int, int]:
         return (when.dawn, when.visited) if when else (-1, -1)
 
     economy = at.town.economy
-    trips = {card: state.trip for card, state in economy.cards.items() if state.trip is not None and card in catalogue.cards
-             and (catalogue.cards[card].hours_out is not None or catalogue.cards[card].crosses)}
+    trips = trips_away(catalogue, economy)
     running = {person: tuple(card for card in hands if card in catalogue.cards and card not in trips) for person, hands in at.table.each.items() if hands}
     built = [card for card, state in economy.cards.items() if card in catalogue.cards and finished(state, catalogue.cards[card])]
     asked = sorted(reversed([*story.asked.items()]), key=lambda one: newest(one[1].first), reverse=True)
