@@ -8,6 +8,7 @@ from ...design.effects import CardTarget, Do, Effect, Event, Flow, Measured, Per
 from ...design.ids import alone
 from ..state import Trip
 from ..stores import Town, acts, number_of
+from .road_loads import UNPLACED, unplaced
 
 HOUR = 3600
 SECONDS = {"hours": HOUR, None: 24 * HOUR, "days": 24 * HOUR, "nights": 24 * HOUR}
@@ -32,7 +33,7 @@ def hours_of(town: Town, card: Card, seconds: int, trip: Trip | None) -> tuple[F
         if effect.op is Do.TIMES or effect.op is Do.DIVIDE:
             own = own * effect.amount if effect.op is Do.TIMES else own / effect.amount
             continue
-        by = effect.amount * SECONDS[effect.unit] * _times(town, effect)
+        by = effect.amount * SECONDS[effect.unit] * _times(town, effect, card, trip)
         if Flow.CROSSING in effect.reaches:
             crossing += -by if effect.op is Do.TAKE else by
         else:
@@ -57,13 +58,15 @@ def _reaches(card: Card, effect: Effect) -> bool:
     counted = [t for t in effect.each if isinstance(t, CardTarget)]
     if effect.per not in (Per.EACH, Per.STANDING) or counted and at not in counted:
         return False
-    if any(isinstance(t, Event) and t not in BOTH_WAYS or isinstance(t, Measured) for t in effect.each):
+    if any(isinstance(t, Event) and t not in BOTH_WAYS or isinstance(t, Measured) and t != UNPLACED for t in effect.each):
         return False
     return at in effect.reaches or card.crosses and Flow.CROSSING in effect.reaches
 
 
-def _times(town: Town, effect: Effect) -> Fraction:
-    """Once for the trip, or once for each of what a state counts."""
+def _times(town: Town, effect: Effect, card: Card, trip: Trip | None) -> Fraction:
+    """Once for the trip, or once for each of what a state counts, or of the loads that the party has no room for."""
+    if UNPLACED in effect.each:
+        return unplaced(town, card, trip)
     if any(isinstance(t, StateTarget) for t in effect.each):
         return number_of(town, effect.each)
     return Fraction(max((BOTH_WAYS[t] for t in effect.each if isinstance(t, Event)), default=1))

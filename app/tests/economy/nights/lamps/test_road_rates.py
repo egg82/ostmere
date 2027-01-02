@@ -1,4 +1,4 @@
-"""The rates that count the road's lamps besides its oil: loads, the spirit's bowls and the player's share, against the sheets' amounts."""
+"""The rates that count the road's lamps besides its oil: the spirit's bowls and the player's share, against the sheets' amounts."""
 from dataclasses import replace
 from fractions import Fraction
 
@@ -32,7 +32,7 @@ def moved(made: Catalogue, rate: str, facts: dict[Name, Value], dark: bool = Fal
 
 
 @pytest.mark.parametrize(("rate", "lit", "dark"), [
-    ("iv-7/r_load_oil", -12, -10), ("v-1/r_spirit_food", -24, -20), ("iv-7/r_beacon_share", 12, 10)])
+    ("v-1/r_spirit_food", -24, -20), ("iv-7/r_beacon_share", 12, 10)])
 def test_a_rate_counts_twelve_lamps_and_ten_with_the_far_pair_dark(made: Catalogue, rate: str, lit: int, dark: int) -> None:
     assert moved(made, rate, BOUND) == lit
     assert moved(made, rate, BOUND, dark=True) == dark

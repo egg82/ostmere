@@ -435,7 +435,7 @@
 {"stretch": "iv-7", "from": "the lamps, the second-cairn card", "source": "6"}
 {"stretch": "iv-7", "from": "the lamps, the third-cairn card", "source": "4"}
 {"stretch": "iv-7", "from": "the loads on this stretch, by iv-7's gaps.txt, gap 60", "source": "game:stretch_loads"}
-{"stretch": "iv-7", "from": "the loads the party that is set can carry, less its food, by iv-7's gaps.txt, gap 60", "source": "game:party_loads_less_food"}
+{"stretch": "iv-7", "from": "the loads the party that is set can carry, less its food, by iv-7's gaps.txt, gap 60", "source": "game:party_loads_less_food", "as": "words"}
 {"stretch": "iv-7", "from": "what the road's lamps burn in a night, as they stand", "source": "game:road_burn_as_stands"}
 {"stretch": "v-1", "from": "days away", "source": "away"}
 {"stretch": "v-1", "from": "days since Grace was born", "source": "game:days_grace_born"}

@@ -28,9 +28,11 @@ HAND_LAMPS = Measured("game:road_lamps_by_hand")
 set."""
 SUNK_STONE = Measured("game:stone_stretches_sunk")
 """The stretches under the ash that are stone. Brush goes under first, as it was laid last."""
+PAID_STONE, PAID_BRUSH, PAID = Measured("game:stone_stretches_paid"), Measured("game:brush_stretches_paid"), Measured("game:stretches_paid")
+"""The soft stretches that the ash leaves, as the card that holds `relay_rule` is set: `sunk_n` goes by it."""
 SAME_AS: Mapping[Target, Target] = {Measured("game:walkers_with_stones"): StateTarget(StateId("coats_stones"))}
 """The words that are one kept state under another name."""
-COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, SUNK_STONE, *SAME_AS})
+COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, SUNK_STONE, PAID_STONE, PAID_BRUSH, PAID, *SAME_AS})
 PLAIN_LAMPS, BOUND_LAMPS = StateTarget(StateId("lamps_plain")), StateTarget(StateId("lamps_bound"))
 DIMMED = {"none": 0, "one": 1, "two": 2}
 FAR_PAIR = 2
@@ -62,6 +64,8 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts) -> int:
         return _road_lamps(facts, target == BRIGHT_LAMPS, target == HAND_LAMPS)
     if target == SUNK_STONE:
         return max(0, number(facts.value((Fact.STATE, "sunk_n"))) - number(facts.value((Fact.STATE, "laid_bundles"))))
+    if target in (PAID_STONE, PAID_BRUSH, PAID):
+        return _paid(facts, target)
     if isinstance(target, StateTarget):
         n = number(facts.value((Fact.STATE, target.state)))
         if target == BOUND_LAMPS:
@@ -70,6 +74,13 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts) -> int:
     if isinstance(target, CardTarget):
         return number(facts.value((Fact.STAGE, target.card)))
     return 0
+
+
+def _paid(facts: KeptFacts, which: Target) -> int:
+    """The newest go under first, and brush is newer than stone."""
+    soft, sunk, laid = (number(facts.value((Fact.STATE, name))) for name in ("soft_n", "sunk_n", "laid_bundles"))
+    brush = max(0, min(laid, soft) - sunk)
+    return brush if which == PAID_BRUSH else soft - sunk - (brush if which == PAID_STONE else 0)
 
 
 def unwaited(effect: Effect, facts: KeptFacts) -> int:

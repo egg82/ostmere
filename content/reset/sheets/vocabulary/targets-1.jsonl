@@ -155,6 +155,7 @@
 {"field": "for", "phrase": "stone section", "kind": "none", "ids": []}
 {"field": "for", "phrase": "stretch", "kind": "measured", "ids": ["game:road_stretches"]}
 {"field": "for", "phrase": "stretch of the road", "kind": "measured", "ids": ["game:road_stretches"]}
+{"field": "for", "phrase": "stretch_lamp", "kind": "measured", "ids": ["game:stretch_lamps"]}
 {"field": "for", "phrase": "sunk_brush_stretch", "kind": "measured", "ids": ["game:brush_stretches_sunk"]}
 {"field": "for", "phrase": "sunk_stone_stretch", "kind": "measured", "ids": ["game:stone_stretches_sunk"]}
 {"field": "for", "phrase": "sunk_stretch", "kind": "state", "ids": ["sunk_n"]}
@@ -448,6 +449,7 @@
 {"field": "of", "phrase": "meals", "kind": "store", "ids": ["meals"]}
 {"field": "of", "phrase": "meat", "kind": "store", "ids": ["meat"]}
 {"field": "of", "phrase": "meet_walk", "kind": "card", "ids": ["iii-2/meet_walk"]}
+{"field": "of", "phrase": "mine", "on": ["hours"], "kind": "crew", "ids": ["mine"]}
 {"field": "of", "phrase": "mining", "kind": "skill", "ids": ["mining"]}
 {"field": "of", "phrase": "mourner_hair", "kind": "store", "ids": ["mourner_hair"]}
 {"field": "of", "phrase": "names", "kind": "store", "ids": ["names"]}
