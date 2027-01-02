@@ -1,7 +1,7 @@
 """The save document. One JSON object, `format` first. Loading reads it as it is: nothing in it is replayed or worked out again."""
 import json
 from dataclasses import dataclass, field, replace
-from typing import Any, NoReturn
+from typing import NoReturn
 
 from ..design.ids import PLAYER
 from ..economy.state import CardShare, Economy, MixRule, MixShare, NeedIs, Otherwise, QueuedHours, QueuedMix, QueuedRun, QueuedTap, SeasonIs, AmountMark, OnStore, ShareMark, SkillAt, StoreAt, StoreShare, TapRule
@@ -74,10 +74,7 @@ def _written(save: Save) -> Json:
     economy = save.economy
     if PLAYER in economy.days and (under := economy.days[PLAYER].under):
         save = replace(save, economy=replace(economy, tallies={**economy.tallies, UNDER_NEXT: len(under)}))
-    doc: Any = save_codec().write(save)
-    for day in doc["economy"]["days"].values():
-        del day["under"]
-    return doc
+    return save_codec().write(save)
 
 
 def _under_next(save: Save) -> Save:

@@ -269,7 +269,7 @@ class Day:
     """The story put `active` on it, and the player has neither saved that mix since nor chosen one (EN81): ask mixes.set_by_player."""
     own: MixId | None = None
     """The mix of their own that they left for a town mix or a crew, so that one press puts them back on it. The economy never reads it."""
-    under: tuple[int, ...] = ()
+    under: tuple[int, ...] = field(default=(), metadata={"written": False})
     """The positions in `rules` of those that the player put under Next (SC75). The save has their number in a tally (game/save.py)."""
 
 
