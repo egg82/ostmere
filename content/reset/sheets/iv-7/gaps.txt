@@ -212,7 +212,7 @@ a housing with its lens | 1
 a lamp's oil for the stretch | 1
 a full ration | a quarter of what the party carries
 half a ration | an eighth of what the party carries
-the housings two keepers carry | 2 fewer for the setters, on the second stretch as far as the sixth cairn; none fewer with edge_is=back
+the housings two keepers carry | 1 fewer for the setters for each lamp of the second stretch, as far as the sixth cairn; none fewer with edge_is=back
 a load nobody can carry | the stretch is 6 hours longer (r_party_late)
 The ruling had a full ration as one load for every four people and half as one for eight. The settled words on the cards, and math/act-4.md, have it as one load in every four, so that is what stands. Three setters carry 10, which is 7.5 besides a full ration, and 8.75 besides half. A stretch has 2 loads for each lamp: 2 or 4 at every third cairn, 4 at every second, 8 at every cairn. A plain party of three is on time on every stretch at every third and every second. At every cairn it is half a load over on a full ration, which counts as one, and on time on half.
 61. What the ration costs. math/act-4.md has no food for a night out, only the carrying. Proposed by the design session, worked out by nobody: one of meat or fat a setter a night, and half of that on half (r_ration_food, r_ration_food_half). An input can't read how many go, so it's a rate, and the road's cards print it.

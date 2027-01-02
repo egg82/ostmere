@@ -356,7 +356,7 @@
 {"stretch": "iv-6", "from": "r_ash_keep_cord", "source": "abs(rate:iv-6/r_ash_keep_cord)"}
 {"stretch": "iv-6", "from": "r_ash_keep_days", "source": "abs(rate:iv-6/r_ash_keep_days)", "as": "article"}
 {"stretch": "iv-6", "from": "r_ash_keep_stone", "source": "abs(rate:iv-6/r_ash_keep_stone)"}
-{"stretch": "iv-6", "from": "r_ash_round", "source": "rate:iv-6/r_ash_round", "as": "article"}
+{"stretch": "iv-6", "from": "r_ash_round", "source": "rate:iv-6/r_ash_round"}
 {"stretch": "iv-6", "from": "r_clerks_bowl", "source": "abs(rate:iv-2/r_clerks_bowl)"}
 {"stretch": "iv-6", "from": "r_clerks_mind", "source": "abs(rate:iv-2/r_clerks_mind)", "as": "roughly"}
 {"stretch": "iv-6", "from": "r_cold_burn_wood, in carts of 96", "source": "abs(rate:iv-6/r_cold_burn_wood) / 96", "as": "noun:cart"}
@@ -435,7 +435,7 @@
 {"stretch": "iv-7", "from": "the lamps, the second-cairn card", "source": "6"}
 {"stretch": "iv-7", "from": "the lamps, the third-cairn card", "source": "4"}
 {"stretch": "iv-7", "from": "the loads on this stretch, by iv-7's gaps.txt, gap 60", "source": "game:stretch_loads"}
-{"stretch": "iv-7", "from": "the loads the party that is set can carry, less its food, by iv-7's gaps.txt, gap 60", "source": "game:party_loads_less_food", "as": "words"}
+{"stretch": "iv-7", "from": "the loads the party that is set can carry, less its food, by iv-7's gaps.txt, gap 60", "source": "game:party_loads_less_food", "as": "exact"}
 {"stretch": "iv-7", "from": "what the road's lamps burn in a night, as they stand", "source": "game:road_burn_as_stands"}
 {"stretch": "v-1", "from": "days away", "source": "away"}
 {"stretch": "v-1", "from": "days since Grace was born", "source": "game:days_grace_born"}

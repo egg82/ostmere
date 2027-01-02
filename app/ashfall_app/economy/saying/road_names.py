@@ -4,7 +4,7 @@ from collections.abc import Callable, Mapping
 from fractions import Fraction
 
 from ...design.conditions import Fact
-from ...design.cards import Card
+from ...design.cards import ByParty, Card
 from ...design.ids import EffectId, PlaceId
 from ...design.saying.sums import Answer, NoNumber
 from ...engine.core.ids import CardId
@@ -13,7 +13,7 @@ from ..cards import goes_now, state_of
 from ..nights.counted import CARTS_ROBBED
 from ..plan import POST_FUEL
 from ..stages import finished
-from ..walkers.road_loads import on_stretch, room
+from ..walkers.road_loads import on_stretch, room, size
 from .asked import TownAsked, amount
 
 SIXTH = 5
@@ -42,8 +42,10 @@ def _stretch(town: TownAsked) -> Card:
 
 
 def _party_room(town: TownAsked) -> Fraction:
+    """Of the smallest party that may go, while nobody would."""
     card = _stretch(town)
-    return room(town.at.town, card, goes_now(town.at.town, card))
+    trip = goes_now(town.at.town, card)
+    return room(town.at.town, card, size(trip) if trip else card.doer.least if isinstance(card.doer, ByParty) else 0)
 
 
 STRETCH_CARDS = CardId("road_1"), CardId("road_2"), CardId("road_3")
