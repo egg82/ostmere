@@ -7,9 +7,9 @@ from hashlib import sha256
 from ...design.ids import LONG_WORK, LONG_WORK_ROWS, BeatId
 from ...design.parts.marks import PageMark
 from ...design.records import Slot
+from ...design.saying.versions import versions
 from ...design.until_change.same import Same
 from ...engine.core.ids import LineKey
-from ...story.lines import versions
 from ...story.questions import shown
 from ...story.state import Said
 from ..views.book import BookPart, PageView, PartView

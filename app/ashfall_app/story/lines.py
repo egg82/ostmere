@@ -1,24 +1,22 @@
-"""Which version of a line plays (EN71), and a line as the player sees it (EN73)."""
+"""A line as the player sees it (EN73)."""
 import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 from fractions import Fraction
 from functools import partial
-from itertools import groupby
 from math import ceil, floor
-from typing import Protocol
 
 from ..design.catalogue import Catalogue
-from ..design.conditions import Condition, Fact, Facts, Value
+from ..design.conditions import Fact, Facts, Value
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
 from ..design.ids import BUILT, PLAYER, BeatId, PersonId, StateId
 from ..design.records import Blank, Line, Screen, Slot
 from ..design.saying.sums import Answer, NeverOut, NoNumber, comes_to
+from ..design.saying.versions import versions
 from ..design.saying.words import digits, nearest, said, words
 from ..design.sets import applied
 from ..design.sum_language import Node, Ref, nodes
-from ..design.until_change.same import Same
 from ..engine.core.ids import CardId, OfferId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .reading import Working
@@ -33,38 +31,6 @@ BY_CARD = frozenset({"game:job_days_left", "game:share_days_left"})
 """Names that are the number of the job whose card the line is on."""
 BY_SHARE = frozenset({"game:nights_out_share"})
 """Names that have no number while no share is set, so that an answer's line that says one is left out, as a card's is (1263)."""
-
-
-class Holds(Protocol):
-    def holds(self, when: Condition) -> bool: ...
-
-
-def speaks(line: Line, facts: Holds) -> bool:
-    """Its `when` holds, and nothing hushes it (EN12)."""
-    return facts.holds(line.hush) and facts.holds(line.when)
-
-
-def _any(line: Line) -> bool:
-    return True
-
-
-_HELD = Same[dict[Slot | str, tuple[Line, ...]]]()
-
-
-def versions(catalogue: Catalogue, where: Slot | str, facts: Facts, fits: Callable[[Line], bool] = _any) -> tuple[Line, ...]:
-    """For each `seq`, the first version that holds, of those that `fits` lets in."""
-    if fits is _any and isinstance(facts, KeptFacts):
-        known = _HELD.of(facts.stands, dict[Slot | str, tuple[Line, ...]])
-        if where not in known:
-            known[where] = _versions(catalogue, where, facts, fits)
-        return known[where]
-    return _versions(catalogue, where, facts, fits)
-
-
-def _versions(catalogue: Catalogue, where: Slot | str, facts: Facts, fits: Callable[[Line], bool]) -> tuple[Line, ...]:
-    by_seq = groupby(filter(fits, catalogue.lines.get(where, ())), key=lambda line: line.seq)
-    held = (next((line for line in group if speaks(line, facts)), None) for _, group in by_seq)
-    return tuple(line for line in held if line is not None)
 
 
 BLANK = re.compile(r"\{([^{}]*)\}")

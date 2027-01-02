@@ -9,8 +9,8 @@ from ..design.effects import Effect
 from ..design.ids import StateId
 from ..design.records import Answer, Move, Question
 from ..design.parts.worked_out import left_at
+from ..design.saying.versions import versions
 from ..engine.core.ids import AnswerId, LineKey, OfferId
-from .lines import versions
 from .reading import Working
 from .results import said
 from .state import Answered, Asked, Reply, Said, Since, Story
