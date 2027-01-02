@@ -4,9 +4,10 @@ from dataclasses import replace
 
 from ..design.ids import BeatId
 from ..design.records import Beat, Line
+from ..design.saying.versions import versions
 from ..design.scenes.landing import landing
 from ..engine.core.ids import LineKey
-from .lines import fill, versions
+from .lines import fill
 from .reading import Working
 from .state import HANDED, Finish, Result, Said
 

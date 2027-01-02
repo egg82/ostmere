@@ -3,9 +3,10 @@ from dataclasses import replace
 
 from ..design.conditions import Fact
 from ..design.records import HOME_SEQ, HomePart, Line, Slot
+from ..design.saying.versions import speaks, versions
 from ..design.scenes.landing import last_stage
 from ..engine.core.ids import CardId, LineKey
-from .lines import fill, speaks, versions
+from .lines import fill
 from .reading import Working
 from .results import said
 from .state import Said

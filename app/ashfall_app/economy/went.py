@@ -7,16 +7,22 @@ from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import CardTarget, Effect, On
 from ..design.facts import KeptFacts
-from ..design.ids import WALK_ALONE, PersonId, StateId, alone
+from ..design.ids import PLAYER, WALK_ALONE, PersonId, StateId, alone
 from ..design.parts.worked_out import counted
+from ..design.records import Beat
+from ..design.scenes.landing import works_past
+from ..design.scenes.waiting import lines_of, needed, ready
 from ..design.until_change.same import Same
 from ..engine.core.ids import CardId
+from .cardlife.on_it import on_it
+from .stages import goes_round
 from .state import CardState, Economy, Trip
 from .stores import Town, acts
 
 HOME = "home:"
 """A tally by person: when they were last back from a job. Absent for somebody who has been on none."""
 _HELD: Same[Mapping[CardId, tuple[Effect, ...]]] = Same()
+_SCENES: Same[Mapping[PersonId, tuple[Beat, ...]]] = Same()
 
 
 class _Over:
@@ -111,3 +117,32 @@ def kept_home(town: Town, card: CardId) -> frozenset[PersonId]:
         if carried and carried.last_trip and acts(town, effect):
             out.update(carried.last_trip.people)
     return frozenset(out)
+
+
+def _scenes(catalogue: Catalogue) -> Mapping[PersonId, tuple[Beat, ...]]:
+    """Those that may need each person."""
+    out: dict[PersonId, tuple[Beat, ...]] = {}
+    for beat in catalogue.beats.values():
+        for person in {*beat.who, *beat.waits_for}:
+            out[person] = (*out.get(person, ()), beat)
+    return out
+
+
+def awaited(town: Town, card: CardId) -> frozenset[PersonId]:
+    """Whoever a job that goes round by itself doesn't take for another round, as a scene that could play waits for them (EN19)."""
+    last = town.economy.cards[card].last_trip if card in town.economy.cards else None
+    if last is None or not goes_round(town.plan.catalogue.cards[card]):
+        return frozenset()
+    scenes = _SCENES.of(town.plan.catalogue, lambda: _scenes(town.plan.catalogue))
+    return frozenset(p for p in last.people if p != PLAYER and any(_waits_for(town, beat, p, card) for beat in scenes.get(p, ())))
+
+
+def _waits_for(town: Town, beat: Beat, person: PersonId, card: CardId) -> bool:
+    """Not while somebody else it needs is out on a job that they won't be kept from next time: nobody stands still for that."""
+    catalogue, facts = town.plan.catalogue, town.facts
+    if not ready(beat, catalogue, facts) or works_past(catalogue, beat, catalogue.cards[card], facts):
+        return False
+    people = needed(beat, facts, lines_of(beat, catalogue, facts))
+    out = {c: on for c, state in town.economy.cards.items() if (on := people.intersection(on_it(catalogue, state)))}
+    return person in people and all(works_past(catalogue, beat, catalogue.cards[c], facts) or goes_round(catalogue.cards[c]) and PLAYER not in on
+                                    for c, on in out.items())

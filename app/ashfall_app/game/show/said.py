@@ -9,6 +9,7 @@ from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, PersonId
 from ...design.records import HOME_SEQ, Beat, HomePart, OnStage
 from ...design.scenes.landing import works_past
+from ...design.scenes.waiting import left_out
 from ...design.sides import point
 from ...economy.cards import state_of
 from ...economy.loads import brought
@@ -16,7 +17,6 @@ from ...economy.loop import Loop
 from ...economy.stages import finished, unlisted
 from ...story.lines import called as story_called
 from ...story.reading import Working
-from ...story.scenes import left_out
 from ...story.state import RaidTold, Said, Scene
 from ...story.talk import ONCE_SHOWN
 from ..drawn import Light, Picture

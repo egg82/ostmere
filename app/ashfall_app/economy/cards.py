@@ -35,7 +35,7 @@ from .needs.cures import idle_need
 from .skills.learning import came_back, drilled
 from .skills.tops import faster
 from .stores import Town, amount_in, put, shut
-from .went import as_set, back_home, before_marks, kept_home
+from .went import as_set, awaited, back_home, before_marks, kept_home
 
 HOUR = 3600
 DAY = 24 * HOUR
@@ -199,11 +199,11 @@ def left_out(town: Town, card: Card, people: tuple[PersonId, ...]) -> bool:
 
 @once
 def leaves_out(town: Town, card: Card) -> frozenset[PersonId]:
-    """Whoever the card or a state that keeps people off every walk names now (EN106)."""
+    """Whoever the card or a state that keeps people off every walk names now (EN106), and whom a scene waits for."""
     assert isinstance(card.doer, ByParty)
     holding = [m.who for m in card.doer.leaves_out if town.facts.holds(m.when)]
     named = [w.person if isinstance(w, PersonTarget) else town.facts.value((Fact.STATE, w.state)) for w in holding if isinstance(w, PersonTarget | StateTarget)]
-    return frozenset(PersonId(p) for p in named if isinstance(p, str)) | kept_home(town, card.id)
+    return frozenset(PersonId(p) for p in named if isinstance(p, str)) | kept_home(town, card.id) | awaited(town, card.id)
 
 
 def _alone(town: Town, card: Card) -> Trip | None:

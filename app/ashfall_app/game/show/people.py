@@ -3,8 +3,8 @@ from collections.abc import Iterator, Mapping
 
 from ...design.ids import PLAYER, PersonId, person_slot
 from ...design.records import Line
+from ...design.saying.versions import versions
 from ...engine.core.ids import LineKey
-from ...story.lines import versions
 from ...story.state import Said
 from ..views.book import PageView
 from ..town.met import in_order

@@ -269,8 +269,6 @@
 {"stretch": "iv-5", "from": "hours_out of row_sealing, with the live rates on it, in words with the unit", "source": "(out:row_sealing - flats:row_sealing) / 24", "as": "days"}
 {"stretch": "iv-5", "from": "hours_out of row_strip, with the live rates on it, in words with the unit", "source": "(out:row_strip - flats:row_strip) / 24", "as": "days"}
 {"stretch": "iv-5", "from": "hours_out of row_tally, with the live rates on it, in words with the unit", "source": "(out:row_tally - flats:row_tally) / 24", "as": "days"}
-{"stretch": "iv-5", "from": "nights of charcoal at the watch", "source": "store:charcoal / game:watch_sacks_night"}
-{"stretch": "iv-5", "from": "nights of charcoal in the town's woodshed", "source": "game:woodshed_nights"}
 {"stretch": "iv-5", "from": "nights the causeway and the walks would have burned the jars that were lost, at r_old_oil_burn, or at r_old_oil_burn_clear once the Still is over", "source": "game:jars_burned_nights"}
 {"stretch": "iv-5", "from": "nights the jars last, at r_old_oil_burn, or at r_old_oil_burn_clear out of the Still, with the word night or nights", "source": [{"when": "season=still", "source": "down(game:old_oil / rate:iv-5/r_old_oil_burn)"}, {"when": "always", "source": "down(game:old_oil / rate:iv-5/r_old_oil_burn_clear)"}], "as": "noun:night"}
 {"stretch": "iv-5", "from": "nights the store lasts with every face open, with the word night or nights", "source": "game:store_nights", "as": "noun:night"}
@@ -311,7 +309,6 @@
 {"stretch": "iv-5", "from": "taken_is", "source": "game:taken_name"}
 {"stretch": "iv-5", "from": "the loads that row_strip pays", "source": "pays:row_strip.silver + pays:row_strip.iron"}
 {"stretch": "iv-5", "from": "the old oil left, in lamp-nights, over r_jar, rounded up", "source": "up(game:old_oil / rate:iv-5/r_jar)", "as": "words"}
-{"stretch": "iv-5", "from": "the season card's count", "source": "game:season_card_count"}
 {"stretch": "iv-5", "from": "the slots of row_strip", "source": "slots:row_strip"}
 {"stretch": "iv-5", "from": "the slots of row_walk", "source": "slots:row_walk"}
 {"stretch": "iv-5", "from": "the stages of row_lift", "source": "stages:row_lift"}
@@ -340,7 +337,6 @@
 {"stretch": "iv-6", "from": "hours_out of water_burning, with the live rates on it, in words with the unit", "source": "(out:water_burning - flats:water_burning) / 24", "as": "days"}
 {"stretch": "iv-6", "from": "hours_out of water_strip_last, with the live rates on it, in words with the unit", "source": "(out:water_strip_last - flats:water_strip_last) / 24", "as": "days"}
 {"stretch": "iv-6", "from": "iii-8 r_bundles_rot times the bundles in one brush section (input:section.bundles), rounded up", "source": "up(rate:iii-8/r_bundles_rot * input:section.bundles@lay_way=fascines)", "as": "words"}
-{"stretch": "iv-6", "from": "names found for the water office's clerks who are still there", "source": "game:clerk_names_left"}
 {"stretch": "iv-6", "from": "pays of water_strip_last", "source": "pays:water_strip_last.silver + pays:water_strip_last.old_paper + pays:water_strip_last.iron"}
 {"stretch": "iv-6", "from": "r_ash_again_cord", "source": "abs(rate:iv-6/r_ash_again_cord)"}
 {"stretch": "iv-6", "from": "r_ash_again_stone", "source": "abs(rate:iv-6/r_ash_again_stone)"}
@@ -373,7 +369,6 @@
 {"stretch": "iv-6", "from": "sunk_n, as a word that opens a sentence", "source": "sunk_n", "as": "capital"}
 {"stretch": "iv-6", "from": "the loads in the deep stacks when nobody had been", "source": "24"}
 {"stretch": "iv-6", "from": "the party that would go on water_burning, with the word person or people", "source": "game:party_water_burning", "as": "noun:person"}
-{"stretch": "iv-6", "from": "the season card's count", "source": "game:season_card_count"}
 {"stretch": "iv-6", "from": "the slots of deep_haul", "source": "slots:deep_haul"}
 {"stretch": "iv-6", "from": "the slots of deep_strip", "source": "slots:deep_strip"}
 {"stretch": "iv-6", "from": "the slots of water_burning", "source": "slots:water_burning"}
@@ -419,7 +414,6 @@
 {"stretch": "iv-7", "from": "strip_lead's makes, lead", "source": "makes:strip_lead.lead"}
 {"stretch": "iv-7", "from": "the days until the furthest lamps go out, from what is in the oil store", "source": "game:days_lamps_out"}
 {"stretch": "iv-7", "from": "the floor of Constance's reserve of oil, after she has raised it a step", "source": "rate:iv-7/r_oil_floor + rate:iv-7/r_oil_floor_raised"}
-{"stretch": "iv-7", "from": "the hours until the player wakes, from the party's walk home", "source": "game:hours_till_wake"}
 {"stretch": "iv-7", "from": "the lamps at the spacing that is set", "source": [{"when": "spacing=third", "source": "4"}, {"when": "spacing=every", "source": "12"}, {"when": "always", "source": "6"}]}
 {"stretch": "iv-7", "from": "the lamps, the every-cairn card", "source": "12"}
 {"stretch": "iv-7", "from": "the lamps, the second-cairn card", "source": "6"}
@@ -456,7 +450,6 @@
 {"stretch": "v-1", "from": "the card cold_streets", "source": "1", "as": "noun:load"}
 {"stretch": "v-1", "from": "the hours on the warm stone's card", "source": "rate:iv-7/r_warm_stone_hours"}
 {"stretch": "v-1", "from": "the people a burning of cold streets takes", "source": "2"}
-{"stretch": "v-1", "from": "the season card's count", "source": "game:season_card_count"}
 {"stretch": "v-1", "from": "times the player has died and got up again", "source": "game:deaths_risen"}
 {"stretch": "v-2", "from": "cart-days a load to the hollow", "source": "5"}
 {"stretch": "v-2", "from": "cart-days a load to the last cairn", "source": "3"}

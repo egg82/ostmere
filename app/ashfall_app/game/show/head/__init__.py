@@ -14,6 +14,7 @@ from ....design.parts.levels import Level
 from ....design.parts.tap import Lead
 from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, WorkedOut
 from ....design.records import Slot
+from ....design.saying.versions import speaks
 from ....design.saying.words import digits
 from ....economy.needs.town import at_pace, fires_out, handed, on as town_needs_on
 from ....economy.skills.learning import SkillNow, skill_of, skills_now
@@ -23,7 +24,6 @@ from ....economy.stores import amount_in
 from ....engine.core.ids import CardId, LineKey, SkillId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
-from ....story.lines import speaks
 from ...told import CampView, EndView, FeltView, Spoken, Voice
 from ...screen import SkillView, StoreView
 from ...views.choices import CardView

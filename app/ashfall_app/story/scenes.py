@@ -1,18 +1,19 @@
 """Which scenes a visit plays, and what playing one does (EN15 to EN21)."""
-from collections.abc import Callable, Container, Iterable, Iterator, Mapping, Set
+from collections.abc import Callable, Container, Iterator, Mapping, Set
 from dataclasses import dataclass, replace
 
-from ..design.conditions import Fact, Facts
+from ..design.conditions import Fact
 from ..design.effects import Effect
-from ..design.ids import PLAYER, BeatId, PersonId, StateId
+from ..design.ids import BeatId, StateId
 from ..design.records import Beat, Line, Move, OnInstant, OnStage, OnVisit
 from ..design.scenes.landing import works_past
 from ..design.scenes.moves import Held, come_to, of_the_whole
+from ..design.scenes.waiting import lines_of, needed
 from ..design.parts.worked_out import counted
 from ..engine.core.ids import CardId, StoreId
 from . import away
 from .dropping import stage_done
-from .lines import UNKNOWN, fill, versions
+from .lines import UNKNOWN, fill, names_the_absent
 from .reading import Working
 from .results import said
 from .state import Progress, Scene
@@ -43,7 +44,7 @@ def at_light(work: Working) -> tuple[Beat, ...]:
 
 def in_the_morning(work: Working) -> bool:
     """One of those that hasn't been told yet and has something to say."""
-    return any(b.id not in work.story.seen and any(line.text for line in _lines(b, work)) for b in at_light(work))
+    return any(b.id not in work.story.seen and any(line.text for line in lines_of(b, work.catalogue, work.facts)) for b in at_light(work))
 
 
 def kept_back(work: Working) -> frozenset[BeatId]:
@@ -110,17 +111,9 @@ def kept_away(beat: Beat, work: Working, lines: tuple[Line, ...] | None = None) 
     has already picked them."""
     if not work.facts.holds(beat.hush):
         return True
-    lines = _lines(beat, work) if lines is None else lines
-    speakers = {PersonId(line.who) for line in lines} & set(beat.who)
-    needed = (speakers | set(beat.waits_for) | ({PLAYER} & set(beat.who))) - left_out(beat, work.facts, lines)
-    jobs = {card for person in needed if (card := work.facts.busy(person)) is not None}
+    lines = lines_of(beat, work.catalogue, work.facts) if lines is None else lines
+    jobs = {card for person in needed(beat, work.facts, lines) if (card := work.facts.busy(person)) is not None}
     return any(not works_past(work.catalogue, beat, work.catalogue.cards[card], work.facts) for card in jobs)
-
-
-def left_out(beat: Beat, facts: Facts, lines: Iterable[Line], out: frozenset[PersonId] = frozenset()) -> frozenset[PersonId]:
-    """Who isn't there: those its sheet leaves out (ruling 1209), and those `out` on a job (ruling 1305), whom only its picture goes by.
-    Whoever says one of `lines`, the scene's own, always is."""
-    return (out | frozenset(person for person, when in beat.leaves_out if facts.holds(when))) - {PersonId(line.who) for line in lines}
 
 
 @dataclass(frozen=True)
@@ -137,7 +130,8 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
         if before.facts.holds(clear.when):
             before.clear(clear)
     begun = tuple(of_the_whole(m, store(m.store), before.catalogue.effects, before.facts) for m in beat.moves)
-    lines, first, work = _lines(beat, before), beat.id not in before.story.seen, before.copy()
+    lines = tuple(line for line in lines_of(beat, before.catalogue, before.facts) if not names_the_absent(before, line))
+    first, work = beat.id not in before.story.seen, before.copy()
     applied, states = (*(line.sets for line in lines), beat.sets), work.story.states
     named = frozenset(name for sets in applied for name in sets)
     work.keep(_counts_of_a_place(beat, before))
@@ -184,12 +178,6 @@ def _landed(beat: Beat, work: Working, light: Container[BeatId]) -> bool:
     if not isinstance(beat.lands, OnStage):
         return not beat.lands.light or beat.id in light
     return stage_done(work.catalogue, work.facts, work.story, beat)
-
-
-def _lines(beat: Beat, work: Working) -> tuple[Line, ...]:
-    """A scene that `says` a state has the lines of its value, and none when it has no value (EN18)."""
-    where = beat.id if beat.says is None else work.facts.value((Fact.STATE, beat.says))
-    return () if where is None else versions(work.catalogue, str(where), work.facts)
 
 
 def _unread(work: Working, waiting: bool = False) -> int:
