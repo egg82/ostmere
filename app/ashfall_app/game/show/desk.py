@@ -14,6 +14,7 @@ from ...design.parts.tap import Lead
 from ...design.records import Blank, Line, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
+from ...design.saying.versions import versions
 from ...design.scenes.moves import Held
 from ...design.sides import listed, parts
 from ...design.until_change.same import Same
@@ -25,7 +26,7 @@ from ...economy.loop import Instant, Loop
 from ...economy.stages import TOWN as TOWN, finished, goes, unlisted
 from ...economy.stores import Town, shut
 from ...engine.core.ids import CardId, LineKey, StoreId
-from ...story.lines import UNKNOWN, TELLING, fill, versions
+from ...story.lines import UNKNOWN, TELLING, fill
 from ...story.reading import Working
 from ..blanks import numbers
 from ..drawn import Light, Picture

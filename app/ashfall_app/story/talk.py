@@ -11,8 +11,9 @@ from ..design.conditions import Atom, Condition, Fact, Facts, Not, Op
 from ..design.evaluate import holds
 from ..design.ids import PlaceId, StretchId
 from ..design.records import Line, Slot
+from ..design.saying.versions import speaks, versions
 from ..engine.core.ids import LineKey, StoreId
-from .lines import UNKNOWN, fill, speaks, versions
+from .lines import UNKNOWN, fill
 from .reading import Working
 from .results import said
 from .state import RaidSaid, Said, Story

@@ -124,7 +124,7 @@ class Beat:
     heard: tuple[PersonId, ...] = ()  # those of `who` whom the scene only hears: not drawn, and only a line of theirs meets them (SC52)
     stands: Mapping[str, tuple[str, str | None]] = field(default_factory=dict[str, tuple[str, str | None]])  # who: spot, pose; record: spot, side
     light_only: bool = False  # being out at a light never keeps it for later (ruling 1216)
-    leaves_out: tuple[tuple[PersonId, Condition], ...] = ()  # those of `who` who aren't there while it holds (story/scenes.py `left_out`, ruling 1209)
+    leaves_out: tuple[tuple[PersonId, Condition], ...] = ()  # those of `who` who aren't there while it holds (design/scenes/waiting.py `left_out`, ruling 1209)
 
 
 class Slot(Enum):

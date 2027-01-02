@@ -3,9 +3,10 @@ from ....design.catalogue import Catalogue
 from ....design.conditions import Fact
 from ....design.ids import StateId
 from ....design.records import Screen
+from ....design.saying.versions import Holds
 from ....design.sides import parts
 from ....engine.core.ids import LineKey
-from ....story.lines import Holds, fill
+from ....story.lines import fill
 from ...work import SettingView
 from ..desk import Desk
 

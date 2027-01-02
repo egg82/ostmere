@@ -88,7 +88,7 @@ IV-7, SECOND HALF (the seventh cairn to the morning after). Names: o_setters is 
 
 B45, EVERY WAY IT CAN STAND when the party leaves the last lit lamp. First row that fits. "Alone" is Florence, who went out by herself at first light, after the party had turned back.
 Who leads | far slot | at the last cairn | lost_is | counted at the lamp | last_lamp_is | what becomes of the player
-player | the player, whatever the card says | nobody by dark; Florence, alone | florence | one short: the player | waiting, lit, where they fell | falls short of the cairn, and wakes at home about when the party is back (36 hours)
+player | the player, whatever the card says | nobody by dark; Florence, alone | florence | one short: the player | waiting, lit, where they fell | falls short of the cairn, and wakes at home the next night, as the party gets back
 Lucy | the player, on the road | nobody by dark; Florence, alone | florence | one short: the player | seated | the same
 Lucy | giles, and he can go | Giles | giles | one short: Giles | seated | walks back with them, or hears it at the gate
 Lucy | sybil, and she can go | Sybil | sybil | one short: Sybil | seated | the same
@@ -126,7 +126,7 @@ The night they go out without it is in the first table (Out), by pick and spacin
    Ruled (design session 39): yes.
 29. Who does their work, in hours a day: the casting bench 4, the cold store 1. Nobody's numbers; worked out by nobody. Proposed: starting sizes.
    Ruled (design session 39): yes, as starting sizes.
-30. The hours until the player wakes: 36, from V-1's day and a half's walk. Proposed: yes; the real game counts it from the party's walk home.
+30. When the player wakes: B45 says the middle of the next night, as the party gets home, and their hands are free from one_short, the first visit after the next dawn. The cards say that and no hours (design session 119).
    Ruled (design session 39): yes.
 31. Andrew's word comes to Ralph. With Ralph not in town, or William away. Proposed: to Anne; and Denis brings it in with the carts.
    Ruled (design session 39): yes.
@@ -175,7 +175,7 @@ SCENES, THE THIRD PART (last_lamp, B45, one_short; lines-6 and lines-7).
    Ruled (design session 41): yes.
 46. Last_lamp at home. Proposed, and done: Denis slept up there the night before and tells it when he gets in, so the party has been waiting a day. He is in the beat's `who` now, and in one_short's.
    Ruled (design session 41): yes.
-47. How long the party waits for Florence the next day. The player wakes after thirty-six hours, about when the party gets home, so they can't wait until dark. Proposed, and done: "for as long as Lucy would let them", with no hours.
+47. How long the party waits for Florence the next day. The player wakes the next night, as the party gets home, so they can't wait until dark. Proposed, and done: "for as long as Lucy would let them", with no hours.
    Ruled (design session 41): yes.
 48. Anne's line about the broken rule ("I said nobody goes past a lamp alone, and I said it to her face...") is settled in cast/voices.md and in no path file, so it's marked new. It plays on the morning after, only where went_alone.
    Ruled (design session 41): yes.

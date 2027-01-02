@@ -651,12 +651,12 @@
 {"record": "iv-3/ward_tag", "piece": "maps", "day": "ward_tag", "night": "ward_tag_lamp", "fit": "near", "wants": "four drawings of things round the tag, and a brass tag of its own"}
 {"record": "iv-3/fount_heron", "day": "heron", "night": "heron", "fit": "near", "wants": "a faint warmth over it at night"}
 {"record": "iv-3/fount_ewer", "foot": [236, 184], "day": "ewer", "night": "ewer", "fit": "near", "wants": "a faint warmth over it at night"}
-{"record": "iv-3/fount_fish", "foot": [376, 184], "day": "dry", "night": "dry", "fit": "near", "wants": "a stone fish in the basin, and a faint warmth over it at night"}
+{"record": "iv-3/fount_fish", "foot": [376, 184], "day": "fish", "night": "fish", "fit": "near", "wants": "a faint warmth over it at night"}
 {"record": "iv-3/fount_boy", "foot": [376, 286], "day": "boy_dry", "night": "boy_dry", "fit": "near", "wants": "a faint warmth over it at night"}
 {"record": "iv-3/fount_cold_one", "foot": [48, 182], "day": "dry", "night": "dry", "fit": "near", "wants": "a plain stone white with frost, its basin spilling into the next"}
 {"record": "iv-3/fount_cold_two", "foot": [236, 286], "day": "dry", "night": "dry", "fit": "near", "wants": "a plain stone white with frost, its basin spilling into the next"}
 {"record": "iv-3/fountain_cat", "piece": "grey_cats", "day": "cat", "night": "cat", "fit": "near", "wants": "the cat curled up asleep"}
-{"record": "iv-3/fish_cracked", "foot": [398, 190], "piece": "fountains", "day": "fish_halves", "night": "fish_halves", "fit": "near", "wants": "a fish stone of its own, and the seed store's door"}
+{"record": "iv-3/fish_cracked", "foot": [398, 190], "piece": "fountains", "day": "fish_halves", "night": "fish_halves", "fit": "near", "wants": "a fish broken along a crack"}
 {"record": "iv-3/ewer_cracked", "foot": [258, 184], "piece": "fountains", "day": "ewer_halves", "night": "ewer_halves", "fit": "near", "wants": "a ewer broken along a crack"}
 {"record": "iv-3/boy_cracked", "foot": [398, 286], "piece": "fountains", "day": "boy_halves", "night": "boy_halves", "fit": "near", "wants": "a boy broken along a crack"}
 {"record": "iv-3/sleep_roof", "piece": "stone_house", "day": "post_sleep", "night": "post_sleep_smoke", "fit": "near", "wants": "the gatehouse's own wall, and a roof of round poles"}
