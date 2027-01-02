@@ -241,3 +241,4 @@ bell_1 = { a = "brass1", b = "brass2", c = "brass0", rows = "..a.. .aba. .aba. .
 bell_2 = "bell_1 | flip"
 _bell = "bell_1 | size 18 24"
 bells_hung = ["rect 86 4 wooddark", "rect 1 10 cord | each 14,4 42,4", "rect 1 16 cord | at 70 4", "_bell | each 5,13 33,13", "_bell | at 61 19"]
+bells_row = ["rect 119 4 wooddark", "rect 1 10 cord | each 9,4 59,4 109,4", "_bell | each 0,13 50,13 100,13", "rect 1 1 ink | fade 0.004 | at 59 53"]
