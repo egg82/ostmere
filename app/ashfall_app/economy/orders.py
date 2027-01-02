@@ -111,8 +111,10 @@ type Order = PartyRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | T
 def _under(day: Day, rules: tuple[Rule, ...], under: int | None) -> tuple[int, ...]:
     """Otherwise stays last, so they are counted from it."""
     end = next((n for n, rule in enumerate(rules) if isinstance(rule.when, Otherwise)), len(rules))
+    if under is not None:
+        return tuple(range(max(0, end - under), end))
     were = {day.rules[n] for n in day.under}
-    return tuple(range(max(0, end - (sum(rule in were for rule in rules[:end]) if under is None else under)), end))
+    return tuple(range(next((n for n, rule in enumerate(rules[:end]) if rule in were), end), end))
 
 
 def ordered(town: Town, order: Order) -> Economy:
