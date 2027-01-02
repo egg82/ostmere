@@ -11,6 +11,8 @@ from ..settling.counts import COUNTED
 HAND_HOURS = StoreId("hand_hours")
 A_DAY = 24
 """Hand-hours in everybody's day (format.md, "Rates")."""
+SHARE_OF_LOST = "share_of_lost"
+"""The unit of a rate that gives back a part of what the others take from somebody's pace."""
 _IN_HOURS: Mapping[str | None, Fraction] = {"percent": Fraction(A_DAY, 100), "fraction": Fraction(A_DAY), "hand_hours": Fraction(1),
                                            "hours": Fraction(1), "days": Fraction(A_DAY), "people": Fraction(A_DAY),
                                            "people_days": Fraction(A_DAY), "evenings": Fraction(6)}
@@ -105,6 +107,11 @@ def owed_once(effect: Effect, trips: Set[CardId]) -> bool:
 def owed_anew(effect: Effect) -> bool:
     """Hours of whomever it names, each time its own `when` comes to hold (516)."""
     return effect.per is Per.EACH and effect.each == (COMES_TO_HOLD,) and _takes_of_somebody(effect)
+
+
+def gives_back(effect: Effect) -> bool:
+    """A part of what is lost of a pace comes back in one step, as its `when` first holds (fires.py), and stays."""
+    return effect.on is On.SPEED and effect.op is Do.ADD and effect.per is Per.ONCE and effect.unit == SHARE_OF_LOST
 
 
 def first_share(effect: Effect) -> bool:

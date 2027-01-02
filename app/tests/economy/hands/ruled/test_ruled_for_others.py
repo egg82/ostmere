@@ -47,7 +47,7 @@ def test_whoever_cant_goes_on_with_the_mix(monkeypatch: pytest.MonkeyPatch) -> N
     def hurt(_: Town, who: PersonId) -> set[CardId]:
         return {QUARRY.id} if who == BOB else set()
 
-    monkeypatch.setattr(people, "off_work", hurt)
+    monkeypatch.setattr(people, "kept_off", hurt)
     for rule in (TapRule(LOW, QUARRY.id), MixRule(LOW, QUARRIES.id)):
         assert on(STONE, rule) == {ANN: {QUARRY.id}, BOB: {CardId("walls")}}
 

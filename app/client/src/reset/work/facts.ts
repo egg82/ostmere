@@ -129,6 +129,9 @@ export function handsText(ctx: ScreenContext, card: Job): string {
 /** The job that the player's own hands are on. */
 export const inHand = (view: View): Card | undefined => view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
 
+/** It needs the player, who is out on a job: the top of Tasks has said so (SC86). Away with no job, the card says it. */
+export const toldAbove = (view: View, card: Card): boolean => card.needs_home && view.away_on !== null;
+
 /** The job that has the player's whole day, the one they are out on among them (SC78, SC86): the mix comes after it. */
 export const dayJob = (view: View): Card | undefined =>
   view.cards.find((c) => c.card === view.away_on) ?? view.cards.find((c) => c.card === view.days[0]?.job && c.all_day);

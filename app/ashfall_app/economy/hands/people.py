@@ -10,7 +10,6 @@ from ...design.effects import CrewTarget, Do
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...design.until_change.same import Same, both
 from ...engine.core.ids import CardId
-from ..cardlife.hurts import off_work
 from ..cardlife.own_jobs import firsts, makers, rounds
 from ..cards import all_day, is_open, state_of
 from .claims import after_claims, parts_of
@@ -18,7 +17,7 @@ from ..placing import split, town_mixes
 from ..placing.on_crew import Crews
 from .line_runs import held_line
 from .mixes import Runs, Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
-from .pace import abilities, cannot, fit, skill_pace
+from .pace import abilities, cannot, fit, kept_off, skill_pace, stopped_at_home
 from ..noting.reads import ByReads
 from ..settling.once import by_facts
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
@@ -126,7 +125,7 @@ class Folk(Crews):
         """The jobs that a rule on their day, or on this crew's of theirs, has them on. Past any other they go on with the mix."""
         if (who, crew) not in self._can:
             theirs = (card.id for card in self.for_crew.get(crew, ())) if crew else ()
-            self._can[who, crew] = frozenset((*self.for_all, *self.own(who), *theirs)) - self.cant_of(who) - off_work(self.town, who)
+            self._can[who, crew] = frozenset((*self.for_all, *self.own(who), *theirs)) - self.cant_of(who) - kept_off(self.town, who)
         return self._can[who, crew]
 
     @cached_property
@@ -186,7 +185,7 @@ class Folk(Crews):
         crew, cant = self.crew_of.get(who), self.cant_of(who)
         open_ = tuple(card for card in (*self.for_all, *self.own(who)) if card not in cant)
         theirs = {card.id for card in self.for_crew.get(crew, ())} - cant if crew else set[CardId]()
-        can, off = self.can(who, crew), off_work(self.town, who)
+        can, off = self.can(who, crew), kept_off(self.town, who)
         mine, idle = shares_now(self.town, who, can), idle_by_choice(self.town, who, crew, can)
         own, work = self._that_can(mine, {*open_, *theirs}), self.work_of(crew, but=cant, off=off) if crew else ()
         if work and crew and not mine and not idle and (also := rounds(self.town, who, self.own(who))):
@@ -211,7 +210,8 @@ class Folk(Crews):
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""
-        return () if who in self.away or who == PLAYER and all_day(self.town) else self._claims.get(who, ())
+        stopped = stopped_at_home(self.town) if who == PLAYER else ()
+        return () if who in self.away or who == PLAYER and all_day(self.town) else tuple(part for part in self._claims.get(who, ()) if part.card not in stopped)
 
     @cached_property
     def _claims(self) -> Mapping[PersonId, tuple[Part, ...]]:
@@ -267,7 +267,7 @@ def _hands(town: Town) -> tuple[Worker, ...]:
     out: dict[Alike, list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
         able = fit(town, who) * folk.quick(who)
-        for part, plans, on in folk.times_of(who, off_work(town, who)):
+        for part, plans, on in folk.times_of(who, kept_off(town, who)):
             if able and (plans or on):
                 paces = {card: by for plan in plans for card in plan if (by := skill_pace(town, who, cards[card])) != WHOLE}
                 out.setdefault((tuple(tuple(plan.items()) for plan in plans), on, tuple(paces.items())), []).append((who, able * part))

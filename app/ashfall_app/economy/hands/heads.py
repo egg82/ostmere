@@ -21,6 +21,7 @@ from ..stores import Town
 from .by_share import lent
 from .line_runs import can_begin, has_hands, line_takes, waits_to_fill
 from .mixes import line_of, retired, retired_in, rule_holds, shares_of
+from .pace import stopped_at_home
 from ..placing.on_crew import in_town
 
 HANDS = frozenset((Wait.TAP, Wait.DAY))
@@ -37,10 +38,12 @@ def cant_start(town: Town, entry: Queued) -> bool:
         return entry.to is None and gone(town)
     if isinstance(entry, QueuedMix):
         jobs = mix_jobs(town, entry.mix)
-        return bool(retired_in(town, entry.mix)) or bool(jobs) and all(_job_waits(town, card) for card in jobs)
+        return bool(retired_in(town, entry.mix)) or bool(jobs) and all(stopped(town, card) or _job_waits(town, card) for card in jobs)
+    card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
+    if stopped(town, card):
+        return True
     if isinstance(entry, QueuedRun):
         return not has_hands(town.economy, entry.card) and (not can_begin(town, entry.card) or bool(kept_from(town, entry)))
-    card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
     if by_load(card):
         return not stands(town, card) or bool(kept_from(town, entry))
     if under_way(state) and (card.stretch == OPENING or is_open(town, card)):
@@ -70,10 +73,10 @@ def queued_takes(town: Town, store: StoreId) -> bool:
                for entry in town.economy.orders.queue if isinstance(entry, QueuedMix) for card in mix_jobs(town, entry.mix))
 
 
-def stuck(town: Town, mix: MixId, able: Able) -> bool:
-    """It has jobs and none can go on now for who is `able` to do those, so a rule on it is passed over (1158)."""
+def stuck(town: Town, mix: MixId, able: Able, off: Set[CardId] = frozenset()) -> bool:
+    """It has jobs and none can go on now for who is `able` to do those, so a rule on it is passed over (1158). `off`: what stops for the player."""
     jobs = mix_jobs(town, mix)
-    return bool(jobs) and all(_cant_go_on(town, card, able) or CROWDED + card.id in town.economy.tallies for card in jobs)
+    return bool(jobs) and all(card.id in off or _cant_go_on(town, card, able) or CROWDED + card.id in town.economy.tallies for card in jobs)
 
 
 def _cant_go_on(town: Town, card: Card, able: Able) -> bool:
@@ -140,7 +143,12 @@ def gone(town: Town) -> bool:
 
 def away(town: Town, card: Card) -> bool:
     """Nothing of a later stretch is begun or paid for by an entry or a rule while the player is gone: a tap isn't taken then either."""
-    return card.stretch != OPENING and not card.passes and gone(town)
+    return card.stretch != OPENING and not card.passes and (gone(town) or stopped(town, card))
+
+
+def stopped(town: Town, card: Card) -> bool:
+    """A job of the player's own hands at home, which is none while they stay away."""
+    return card.stretch != OPENING and not card.passes and card.id in stopped_at_home(town) and (runs_by_tap(card) or takes_hands(card, town.facts))
 
 
 def keeps_from_next(town: Town, card: Card) -> bool:
