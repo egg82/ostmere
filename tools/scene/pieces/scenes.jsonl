@@ -649,8 +649,8 @@
 {"record": "iv-2/dead_book", "foot": [350, 141], "day": "on_bench", "night": "on_bench", "fit": "near", "wants": "the pen beside the book, and the book shut"}
 {"record": "iv-2/daybook_bed", "piece": "sealed_book", "day": "shut", "night": "shut", "fit": "best", "wants": null}
 {"record": "iv-3/ward_tag", "piece": "maps", "day": "ward_tag", "night": "ward_tag_lamp", "fit": "near", "wants": "four drawings of things round the tag, and a brass tag of its own"}
-{"record": "iv-3/fount_heron", "day": "heron", "night": "heron", "fit": "near", "wants": "the basin dry, and a faint warmth over it at night"}
-{"record": "iv-3/fount_ewer", "foot": [236, 184], "day": "ewer", "night": "ewer", "fit": "near", "wants": "the basin dry, and a faint warmth over it at night"}
+{"record": "iv-3/fount_heron", "day": "heron", "night": "heron", "fit": "near", "wants": "a faint warmth over it at night"}
+{"record": "iv-3/fount_ewer", "foot": [236, 184], "day": "ewer", "night": "ewer", "fit": "near", "wants": "a faint warmth over it at night"}
 {"record": "iv-3/fount_fish", "foot": [376, 184], "day": "dry", "night": "dry", "fit": "near", "wants": "a stone fish in the basin, and a faint warmth over it at night"}
 {"record": "iv-3/fount_boy", "foot": [376, 286], "day": "boy_dry", "night": "boy_dry", "fit": "near", "wants": "a faint warmth over it at night"}
 {"record": "iv-3/fount_cold_one", "foot": [48, 182], "day": "dry", "night": "dry", "fit": "near", "wants": "a plain stone white with frost, its basin spilling into the next"}
