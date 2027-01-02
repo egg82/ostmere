@@ -25,7 +25,7 @@ from ...economy.loop import Instant, Loop
 from ...economy.stages import TOWN as TOWN, finished, goes, unlisted
 from ...economy.stores import Town, shut
 from ...engine.core.ids import CardId, LineKey, StoreId
-from ...story.lines import TELLING, fill, versions
+from ...story.lines import UNKNOWN, TELLING, fill, versions
 from ...story.reading import Working
 from ..blanks import numbers
 from ..drawn import Light, Picture
@@ -234,6 +234,11 @@ class Desk:
 
     def texts(self, where: str) -> tuple[str, ...]:
         return tuple(self.text(line) for line in versions(self.catalogue, where, self.facts) if line.text)
+
+    def card_texts(self, card: Card) -> tuple[str, ...]:
+        """What it says under its name. Of a job at a share, a line whose number is of the share isn't said while there is none (1263)."""
+        lines = self.texts(f"card:{card.id}")[1:]
+        return tuple(line for line in lines if UNKNOWN not in line) if card.at_share else lines
 
     def line(self, key: LineKey) -> str:
         """A record names a line's first version (389). This is the one that holds. Empty: none does, or there is no such line."""

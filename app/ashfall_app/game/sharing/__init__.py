@@ -8,12 +8,13 @@ from ...design.cards import ByParty, Card
 from ...design.catalogue import Catalogue
 from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER, CrewId, PersonId
-from ...economy.cards import asks, is_open, state_of
+from ...economy.cards import asks, is_open, left_out, state_of
 from ...economy.hands.first_shares import others_mixes
+from ...economy.hands.by_share import share_set
 from ...economy.hands.mixes import has_share, runs
 from ...economy.hands.people import anothers, day_key, jobs_of_crews
 from ...economy.limits.floors import spare
-from ...economy.stages import between, mixable, own_days, started_once, takes_hands, taps, under_way
+from ...economy.stages import between, mixable, needs_met, own_days, started_once, takes_hands, taps, under_way
 from ...economy.state import CardShare, CardState, Day, Economy, Mix, QueuedMix, TapRule
 from ...economy.stores import Town
 from ...engine.core.ids import MixId, StoreId
@@ -31,16 +32,22 @@ type Do = Callable[[Save, Catalogue, Action, Seam], Given | Refusal]
 
 def asks_share(town: Town, card: Card) -> bool:
     """A job after the opening that the player's running mix would work and has no share of (765): begun already, waiting for a
-    tap, or tapped while short of a store and not begun. Not one whose people are picked, a crew's, one with no work in it or a line."""
+    tap, or tapped while short of a store and not begun. One that runs at its share has no tap, and asks wherever the player could begin it (1263).
+    Not one whose people are picked, a crew's, one with no work in it or a line."""
     picked = isinstance(card.doer, ByParty) and not card.at_share
     if card.stretch == OPENING or picked or card.standing is not None or own_days(card, town.facts) or not first(card.work_hh, town.facts.holds):
         return False
     state = state_of(town.economy, card.id)
-    if not mixable(state, card) or has_share(_untapped(town, card), PLAYER, card.id):
+    if not mixable(state, card) or (share_set(town, card.id) if card.at_share else has_share(_untapped(town, card), PLAYER, card.id)):
         return False
     if card.id in anothers(town) or any(card.id in jobs for jobs in jobs_of_crews(town)[0].values()):
         return False
-    return under_way(state) or taps(card, town.facts) and between(state, card) and is_open(town, card)
+    return under_way(state) or (_begins(town, card, state) if card.at_share else taps(card, town.facts)) and between(state, card) and is_open(town, card)
+
+
+def _begins(town: Town, card: Card, state: CardState) -> bool:
+    """A share would start its next stage, the stores aside."""
+    return needs_met(state, card, town.facts) and not left_out(town, card, (PLAYER,))
 
 
 def _untapped(town: Town, card: Card) -> Town:
@@ -113,7 +120,7 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
     if rules != day.rules:
         steps.append(SetRules(PLAYER, rules, len(day.under)))
     state = state_of(save.economy, card.id)
-    if not every and not under_way(state) and not state.tapped and not takes_hands(card, town.facts):   # its share starts that one, and leaves the hands
+    if not every and not card.at_share and not under_way(state) and not state.tapped and not takes_hands(card, town.facts):   # its share starts that one, and leaves the hands
         steps.append(Send(card.id, ()))
     given = Given(_queued(_copied(save, running, action.mix), running, action.mix), ())
     return _each(given, catalogue, steps, seam, do)
