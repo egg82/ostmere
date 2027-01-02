@@ -5,12 +5,15 @@ from fractions import Fraction
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
-from ashfall_app.design.ids import EffectId, PersonId
+from ashfall_app.design.ids import PLAYER, EffectId, PersonId, StateId
 from ashfall_app.economy.hands.pace import fit
 from ashfall_app.economy.hands.people import hands_now
 from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.loop import Loop
+from ashfall_app.economy.needs.town import LEFT
 from ashfall_app.economy.shares import NONE
+from ashfall_app.economy.state import CardShare, Day, Economy, Mix, MixRule, NeedIs, QueuedRun
+from ashfall_app.engine.core.ids import CardId, MixId
 from tests.economy.towns import facts_of, holding
 
 FAMILY = ("thomasina", "richard", "john", "ivo")
@@ -70,3 +73,20 @@ def test_a_rate_on_whoever_a_state_names_is_on_all_their_hours_and_what_came_bac
         return fit(Loop(economy, made, facts_of(made, facts)).now().town, PersonId("lewis"))
     usual = pace(taken_is="hugh")
     assert (pace(), pace(back=True), pace(back=True, retrained=True)) == (usual * Fraction(3, 4), usual * Fraction(7, 8), usual)
+
+
+def test_on_the_road_the_players_work_at_home_stops_and_rest_and_all_they_saved_stay(made: Catalogue) -> None:
+    roots, rest, both = CardId("dig_roots"), CardId("rest_town"), MixId("m_both")
+    mixes = (Mix(both, "", (CardShare(roots, 6000), CardShare(rest, 4000))), Mix(MixId("m_roots"), "", (CardShare(roots, 10000),)))
+    was = Day(both, (MixRule(NeedIs(StateId("tired")), MixId("m_roots")),))
+    held = holding(roots=5, meals=50)
+    held = replace(held, mixes=mixes, tallies={LEFT + "tired": 0}, days={PLAYER: was}, orders=replace(held.orders, queue=(QueuedRun(roots, times=3),)))
+
+    def gone_on(held: Economy, where: str) -> tuple[Economy, set[CardId]]:
+        facts: dict[Name, Value] = {(Fact.OPENED, f"{act}-{n}"): True for act in ("i", "iv") for n in range(1, 3)}
+        facts.update({(Fact.STATE, "season"): "clear", (Fact.STATE, "player_is"): where, (Fact.STATE, "tired"): True, (Fact.STATE, "cart_news"): True})
+        now = Loop(held, made, facts_of(made, facts)).now()
+        return now.town.economy, {card for card, part in now.table.each.get(PLAYER, {}).items() if part}
+    there, on = gone_on(held, "road")
+    assert on == {rest} and (there.mixes, there.days[PLAYER].rules, there.days[PLAYER].active, there.orders) == (mixes, was.rules, both, held.orders)
+    assert gone_on(there, "town")[1] == {roots}

@@ -29,7 +29,7 @@ from .days import one_off, only
 from .heads import away, gone, keeps_from_next, mix_jobs, tappable
 from .line_runs import bar_now, barless, begin_turns, can_begin, left, let_go, rest_of, running, tapped, untapped
 from .mixes import Runs, before_next, controlling, retired, rule_holds, runs
-from .pace import paced
+from .pace import paced, stopped_at_home
 from .until import done_turns, is_there, queued_share
 
 
@@ -41,7 +41,7 @@ MIX_GONE = "mix_gone:"
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (paced, stepped, _left, closed, _bar_full, let_go, _handed, _goes_first, _takes_turns, _finishing, set_aside, started, called, _laid_next, _next):
+    for step in (paced, stepped, _left, closed, _bar_full, let_go, _stopped, _handed, _goes_first, _takes_turns, _finishing, set_aside, started, called, _laid_next, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -59,6 +59,12 @@ def _finishing(town: Town) -> Economy:
     return finishing(town, called)
 
 
+def _stopped(town: Town) -> Economy:
+    """The hands leave a job at home while the player stays away. What is done of it is kept, and goes on once they are back."""
+    day = town.economy.days.get(PLAYER, Day(None))
+    return town.economy if day.tap is None or day.tap not in stopped_at_home(town) or all_day(town) else untapped(town.economy)
+
+
 def _handed(town: Town) -> Economy:
     """A card that has the player's whole day has the hands. Else a bar that a share began, or that was cut in on, has all of them once its
     card is tapped."""
@@ -67,7 +73,7 @@ def _handed(town: Town) -> Economy:
         return _given_up(economy, day, taken[0])
     for card, state in economy.cards.items():
         job = town.plan.catalogue.cards[card]
-        if day.tap is None and not going(economy) and state.tapped and not started_once(job) and takes_hands(job, town.facts) and under_way(state):
+        if day.tap is None and not going(economy) and state.tapped and not started_once(job) and takes_hands(job, town.facts) and under_way(state) and card not in stopped_at_home(town):
             return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card)})
     return economy
 
