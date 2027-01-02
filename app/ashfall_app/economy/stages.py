@@ -29,6 +29,11 @@ def goes_again(state: CardState, card: Card) -> bool:
     return card.between is not None and state.stage >= (card.stages or 0)
 
 
+def goes_round(card: Card) -> bool:
+    """Its people go out on it again by themselves."""
+    return card.stages is None or card.between is not None
+
+
 def next_goers(card: Card, state: CardState) -> tuple[PersonId, ...] | None:
     """Whoever was picked goes again on an unlimited card (EN38), but never the player by themselves, whom it takes away (SC81)."""
     if card.stages is None and card.between is None and state.trip and state.next_party and PLAYER in state.trip.people:
