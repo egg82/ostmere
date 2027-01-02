@@ -44,19 +44,19 @@ class Runs:
 def runs(town: Town, who: PersonId | CrewId, able: Set[CardId] | None = None) -> Runs:
     """`able`: what somebody whose day it is can do, whom a rule on any other job passes by. None: whoever it is. The player's go by `can_begin`, and
     anybody else's passes on while a store that its job takes waits to fill, or the job has no room. For a rule on a mix see `_can_run`."""
-    day = town.economy.days.get(who, UNSET)
-    passed = list[int]()
+    from .pace import stopped_at_home  # deferred: pace -> here
+    day, passed, stopped = town.economy.days.get(who, UNSET), list[int](), stopped_at_home(town) if who == PLAYER else frozenset[CardId]()
     if (tap := in_hand(town, day)) is not None:
         return Runs(None, (), tap)
     for n, rule in enumerate(day.rules):
         if isinstance(rule, TapRule):
             if (card := line_of(town, day, n)) is not None:
-                can = town.facts.holds(card.when) and not retired(town, rule.card)
+                can = town.facts.holds(card.when) and not retired(town, rule.card) and rule.card not in stopped
                 if can and (can_begin(town, rule.card) if who == PLAYER else (able is None or rule.card in able) and not waits_to_fill(town, card) and CROWDED + rule.card not in town.economy.tallies):
                     return Runs(None, tuple(passed), rule.card, n)
                 passed.append(n)
         elif rule_holds(town, day, n):
-            if _can_run(town, rule.mix, None if who == PLAYER else able):
+            if _can_run(town, rule.mix, None if who == PLAYER else able, who):
                 if isinstance(rule.when, Otherwise) and who == PLAYER and queued_mix(town):
                     break
                 return Runs(rule.mix, tuple(passed), by=n)
@@ -82,7 +82,7 @@ def in_hand(town: Town, day: Day) -> CardId | None:
 def before_next(town: Town, day: Day) -> Day:
     """The day as Next sees it: an entry goes after every rule with a condition and before an Otherwise rule (679)."""
     end = next((n for n, rule in enumerate(day.rules)
-                if isinstance(rule, MixRule) and isinstance(rule.when, Otherwise) and _can_run(town, rule.mix)), len(day.rules))
+                if isinstance(rule, MixRule) and isinstance(rule.when, Otherwise) and _can_run(town, rule.mix, None, PLAYER)), len(day.rules))
     return only(day, range(end))
 
 
@@ -139,11 +139,11 @@ def ran_out(town: Town, card: CardId) -> bool:
     return work is not None and work.out_of is not None and retired(town, card)
 
 
-def _can_run(town: Town, mix: MixId, able: Set[CardId] | None = None) -> bool:
-    """A rule's mix runs: it hasn't stopped, and one of its jobs can go on now, for who is `able` to do that (1158). One that has
-    been emptied runs too, and the day is idle under it (802)."""
-    from .heads import stuck  # deferred: heads -> here
-    return not retired_in(town, mix) and not stuck(town, mix, able)
+def _can_run(town: Town, mix: MixId, able: Set[CardId] | None, who: PersonId | CrewId) -> bool:
+    """A rule's mix runs: it hasn't stopped, and one of its jobs can go on now, for who is `able` to do that (1158), and that the
+    player isn't away from. One that has been emptied runs too, and the day is idle under it (802)."""
+    from .heads import stopped_at_home, stuck  # deferred: heads -> here
+    return not retired_in(town, mix) and not stuck(town, mix, able, stopped_at_home(town) if who == PLAYER else frozenset())
 
 
 def retired(town: Town, card: CardId) -> bool:
