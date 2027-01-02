@@ -79,7 +79,7 @@ pictures; a picture draws them wherever their records put them.
 | `steps`, `state` | the entry points and the economy's share of a save | 48 49 |
 | `loop`, `live`, `plan` | event by event at constant rates; facts that change while it runs; what is looked up once per catalogue | 51 79 |
 | `cards`, `stages`, `again` | a card's life, where it stands, and a card that starts afresh or closes an older one | 37 38 39 50 65 105 |
-| `cardlife/` | one part each: `parties.py` (who goes, who can't and why, for how long; `on_it` is who a job keeps), `away.py`, `sick.py` | 41 42 43 46 90 92 96 106 121 |
+| `cardlife/` | one part each: `parties.py` (who goes, who can't and why, for how long; `on_it` is who a job keeps), `away.py` | 41 42 43 46 90 92 96 106 |
 | `went`, `food` | facts as a party left with them (`acts_on` asks whether a rate acts for a trip), and what it takes with it | 40 |
 | `changes`, `orders` | what a visit changes (costs, gifts, takes) and what the player orders (mixes, rules, places, splits) | 21 35 |
 | `shares`, `stores` | the one table of what fills and draws on each store, and its caps and piles | 35 56 112 115 116 124 125 |

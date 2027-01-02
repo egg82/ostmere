@@ -17,7 +17,6 @@ from ..design.until_change.same import Same
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.odds import can_hurt
-from .cardlife.sick import for_one, given
 from .food import ATE, COOKED
 from .hands.claims import owe
 from .hands.hours import cost_in_hours
@@ -266,11 +265,8 @@ def refilled(town: Town) -> Economy:
 
 
 def claimed(town: Town, effect: Effect) -> Economy:
-    """A cost or gift that is no amount in a store: hours owed from now (EN139), or days off somebody's sickness. Any other comes to
-    nothing yet."""
-    if cost_in_hours(effect):
-        return owe(town, effect)
-    return given(town.economy, effect) if for_one(effect) else town.economy
+    """A cost or gift that is no amount in a store: hours owed from now (EN139). Any other comes to nothing yet."""
+    return owe(town, effect) if cost_in_hours(effect) else town.economy
 
 
 def show(economy: Economy, cards: tuple[CardId, ...]) -> Economy:
