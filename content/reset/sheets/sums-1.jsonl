@@ -759,7 +759,9 @@
 {"stretch": "iv-2", "from": "r_mouth_alone, as a percent longer", "source": "(rate:iv-2/r_mouth_alone - 1) * 100"}
 {"stretch": "iv-2", "from": "r_warm_sorted, as a percent less", "source": "(1 - 1 / rate:iv-2/r_warm_sorted) * 100"}
 {"stretch": "iv-4", "from": "r_down_ore, as a percent more", "source": "(rate:iv-4/r_down_ore - 1) * 100"}
-{"stretch": "iv-4", "from": "r_keeper_hands, in digits", "source": "rate:iv-4/r_keeper_hands"}
+{"stretch": "iv-4", "from": "r_keeper_haul", "source": "rate:iv-4/r_keeper_haul"}
+{"stretch": "iv-4", "from": "r_keeper_paper", "source": "rate:iv-4/r_keeper_paper"}
+{"stretch": "iv-4", "from": "r_chest_draw", "source": "abs(rate:iv-4/r_chest_draw)"}
 {"stretch": "iv-4", "from": "r_keeper_heat, as a fraction of the forge's heat in digits", "source": "abs(rate:iv-4/r_keeper_heat)", "as": "over"}
 {"stretch": "iv-4", "from": "r_mouth_alone, as a percent longer", "source": "(rate:iv-2/r_mouth_alone - 1) * 100"}
 {"stretch": "iv-5", "from": "r_mouth_alone, as a percent longer", "source": "(rate:iv-2/r_mouth_alone - 1) * 100"}

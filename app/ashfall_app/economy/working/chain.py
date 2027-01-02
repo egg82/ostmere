@@ -15,6 +15,7 @@ from ...design.until_change.same import Same
 from ...design.parts.worked_out import FEEDS, OF_THE_ORDER
 from ...engine.core.ids import CardId
 from ..plan import Plan
+from ..settling.counts import number
 
 MEASURES = "measures"
 WORKING = CardTarget(CardId("anchor"), None)
@@ -143,12 +144,13 @@ def exact(amount: object) -> Fraction:
 
 def moves_now(plan: Plan, facts: "InForce") -> Fraction:
     rates = [e for e in rates_of(plan.catalogue).moving if _acts(plan, facts, e)]
-    whole = sum((exact(e.amount) for e in rates if e.on is On.YIELD and e.op in (Do.SET, Do.ADD)), NONE)
+    whole = sum((exact(e.amount) for e in rates if e.on is On.YIELD and e.op in (Do.SET, Do.ADD) and not e.each), NONE)
     whole = min([whole, *(exact(e.amount) for e in rates if e.on is On.CAP)])
     for e in rates:
         if e.op is Do.TIMES:
             whole *= exact(e.amount)
-    return whole
+    drawn = sum((exact(e.amount) * number(facts.state(t.state)) for e in rates for t in e.each if isinstance(t, StateTarget)), NONE)
+    return max(NONE, whole + drawn)
 
 
 def order_now(plan: Plan, facts: "InForce") -> tuple[Place, ...]:

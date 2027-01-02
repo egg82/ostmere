@@ -699,6 +699,7 @@
 {"field": "for", "value": "ward_stone_seated", "what": "each ward-stone seated under a lamp"}
 {"field": "for", "value": "watch_crew", "what": "each of the crew living at the gatehouse, the player left out"}
 {"field": "for", "value": "week_hurt", "what": "each week that somebody is laid up"}
+{"field": "for", "value": "hauling_keeper", "what": "each stone keeper who brings something home, keepers_hauling of them"}
 {"field": "for", "value": "working_keeper", "what": "each stone keeper at work, keepers_out of them unless `what` leaves some out"}
 {"field": "scope", "value": "dig_ore", "what": "the play iii-1 id"}
 {"field": "scope", "value": "every walk in V-4: the five searches and cairn_unpick", "what": "only the five cairn searches and cairn_unpick"}
