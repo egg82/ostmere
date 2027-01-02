@@ -34,7 +34,7 @@ def usual_party(count: int = 40) -> k.Party:
     going = [ORLA, SUNNIVA, PIM]
     return k.Party(
         card="c20", going=going, along=[], unnamed=0, odds=odds(62), blocked=None, cannot_go=[], trip=2 * DAY, cold=[], coats=[ORLA.id], food_units=12 * Q,
-        fuel=[amount(6, 3)], hurts=hurts(), others=[k.Candidate(person=t.person, name=t.name, kept=t.kept, odds=None if t.kept else odds(62 + i % 4))
+        fuel=[amount(6, 3)], hurts=hurts(), bars=[], others=[k.Candidate(person=t.person, name=t.name, kept=t.kept, odds=None if t.kept else odds(62 + i % 4))
                                      for i, t in enumerate(everybody(count)) if t.person not in {g.id for g in going}])
 
 
