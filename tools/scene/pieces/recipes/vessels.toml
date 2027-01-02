@@ -234,6 +234,7 @@ crock = ["3 | trim | ramp stone | size 20 13 | at -2 8", "2 | sub 0 0 16 13"]
 
 [small_boat]
 boat = "1"
+in_butt = ["water_butt.butt", "boat | trim | size 10 10 | at 2 -6"]
 
 [round_lens]
 lens = ["oval 18 18 iron0", "oval 16 16 iron2 | at 1 1", "oval 12 12 iron0 | at 3 3", "oval 10 10 ice2 | at 4 4", "line 6 9 9 6 ice3", "line 6 10 10 6 ice3", "rect 2 1 ice1 | at 9 12", "rect 3 1 iron3 | at 5 1"]

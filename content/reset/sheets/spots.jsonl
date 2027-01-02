@@ -195,6 +195,10 @@
 {"id": "flats_towers", "picture": "flats", "at": [360, 60], "for": "the towers", "holds": 0, "footprint": {"w": 116, "h": 44}, "box": [360, 16, 476, 60], "during": "city_open"}
 {"id": "square_floor", "picture": "square", "at": [130, 220], "for": "the square, before the fountains", "holds": 11, "row": [20, 0], "during": "city_open"}
 {"id": "square_fountains", "picture": "square", "at": [120, 190], "for": "six basins in three pairs, the heron at the left", "holds": 3, "row": [40, 0], "footprint": {"w": 220, "h": 52}, "box": [100, 130, 320, 182], "during": "done:city_walk"}
+{"id": "square_heron", "picture": "square", "at": [144, 220], "for": "the front rim of the heron's basin", "holds": 0, "during": "iv-3 to after-the-ending"}
+{"id": "square_ewer", "picture": "square", "at": [250, 184], "for": "the front rim of the ewer's basin", "holds": 0, "during": "iv-3 to after-the-ending"}
+{"id": "square_fish", "picture": "square", "at": [390, 184], "for": "the front rim of the fish's basin", "holds": 0, "during": "iv-3 to after-the-ending"}
+{"id": "square_boy", "picture": "square", "at": [390, 286], "for": "the front rim of the boy's basin", "holds": 0, "during": "iv-3 to after-the-ending"}
 {"id": "square_street", "picture": "square", "at": [390, 200], "for": "the street that leads off, with its door", "holds": 9, "row": [-16, 0], "footprint": {"w": 136, "h": 50}, "box": [340, 60, 476, 110], "during": "city_open"}
 {"id": "square_north", "picture": "square", "at": [40, 110], "for": "the north gate", "holds": 9, "row": [18, 0], "footprint": {"w": 50, "h": 62}, "box": [20, 40, 70, 102], "during": "from iv-7"}
 {"id": "watch_yard", "picture": "gatehouse", "at": [40, 240], "for": "the yard", "holds": 11, "row": [20, 0], "during": "seen:gate_house"}
