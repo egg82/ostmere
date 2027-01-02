@@ -91,8 +91,6 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:spoons_silver game:far_place_name game:places_outside game:player_name game:page_first_name game:page_second_name
         game:hearth_points_stone
         game:hearth_points_charwood game:hearth_points_ruddle game:hearth_points_records game:hearth_points_cauk""".split()),
-    "E10": tuple("""
-        game:season_card_count""".split()),
     "S1": tuple("""
         game:carts_watch_week game:carts_town game:half_loads game:loads_on_road
         game:loads_arrived_week game:bar_last_read game:short_bar_place""".split()),

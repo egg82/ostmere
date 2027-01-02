@@ -1238,6 +1238,7 @@
 {"piece": "road_lamps", "state": "last_on_ash_night", "file": "last_on_ash_night", "frames": null, "ms": null, "flames": "last_on_ash_night_flames"}
 {"piece": "road_lamps", "state": "lit", "file": "lit", "frames": null, "ms": null, "flames": "lit_flames"}
 {"piece": "road_lamps", "state": "lit_aside", "file": "lit_aside", "frames": null, "ms": null, "flames": "lit_aside_flames"}
+{"piece": "road_lamps", "state": "lit_right", "file": "lit_right", "frames": null, "ms": null, "flames": "lit_right_flames"}
 {"piece": "road_lamps", "state": "low_0", "file": "low_0", "frames": null, "ms": null, "flames": "low_0_flames"}
 {"piece": "road_lamps", "state": "low_2", "file": "low_2", "frames": null, "ms": null, "flames": "low_2_flames"}
 {"piece": "road_lamps", "state": "low_3", "file": "low_3", "frames": null, "ms": null, "flames": "low_3_flames"}

@@ -113,6 +113,9 @@ door_dark = ["dark", "_under"]
 door_lit = ["lit", "_under"]
 dark_aside = ["_hung | at -22 -5", "dark | at -22 0", "rect 1 1 ink | fade 0.004 | at 29 10"]
 lit_aside = ["_hung | at -22 -5", "lit | at -22 0", "rect 1 1 ink | fade 0.004 | at 29 10"]
+# From iv-2 boards stand where that one hangs, so it goes on the door's other post.
+dark_right = ["_hung | at 20 -5", "dark | at 20 0", "rect 1 1 ink | fade 0.004 | at -13 10"]
+lit_right = ["_hung | at 20 -5", "lit | at 20 0", "rect 1 1 ink | fade 0.004 | at -13 10"]
 hooked_dark = ["_hung | at 0 -36", "dark | at 0 -31", "rect 1 1 ink | fade 0.004 | at 0 -1"]
 hooked_lit = ["_hung | at 0 -36", "lit | at 0 -31", "rect 1 1 ink | fade 0.004 | at 0 -1"]
 framed = ["_frame", "rect 16 2 ink", "rect 14 1 stonedark | at 1 0", "rect 1 3 stonedark | at 7 2", "lit | at 4 4"]
@@ -241,8 +244,9 @@ lamp = ["_half", "_half | flip | at 8 0"]
 _green = { lit = "gyf", o = "lead0", l = "lead1", h = "lead3", g = "green2", y = "green3", f = "bone4", rows = ".....ooo .....ohl ......ol ....oooo ..oohhll .ohhllll oooooooo .olgygol .olgyyoy .ooooyyo .olgyyyo .olyyffo .olyyofo .oyyoyfo .ooyyyof .olgyyyo .olggygo oooooooo ohhhllll oooooooo" }
 lamp_green = ["_green", "_green | flip | at 8 0"]
 _table = "hall_inside.table | trim | size 46 16"
-table_unlit = ["_table | at 0 14", "lamp | unlit | mul 0.5 0.5 0.55 | at 15 0"]
-table_lit = ["_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 0", "lamp | at 15 0"]
+_lower = "rect 1 1 ink | fade 0.004 | at 0 30"
+table_unlit = ["_lower", "_table | at 0 14", "lamp | unlit | mul 0.5 0.5 0.55 | at 15 0"]
+table_lit = ["_lower", "_table | at 0 14", "oval 34 24 glow | fade 0.25 | at 6 0", "lamp | at 15 0"]
 pair = "lamp | each 0,0 28,0"
 one_out = ["lamp", "lamp | unlit | mul 0.45 0.45 0.55 | at 28 0"]
 _page = ["rect 14 10 wooddark", "rect 12 8 bone | at 1 1", "rect 8 1 ink | each 3,3 3,5 3,7"]
