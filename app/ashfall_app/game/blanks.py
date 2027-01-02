@@ -75,8 +75,8 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E9": tuple("""
         game:city_walkers_gone game:risky_jobs game:scribes_whole game:beds_empty game:clerks_at_desks
         game:daily_jobs game:people_free game:scribes_free
-        game:job_days_left game:days_clear_began game:days_order_changed game:fingers_lost game:nights_out_share
-        game:card_days_kate game:sheets_finished game:answer_arrives game:share_days_left
+        game:days_clear_began game:days_order_changed game:fingers_lost game:nights_out_share
+        game:card_days_kate game:card_days_share game:sheets_finished game:answer_arrives
         game:days_denis_gate game:days_last_still game:boots_by_fire game:beside_name game:bowls_tonight
         game:days_light_work_left game:days_lying_in_left game:taken_name
         game:clerk_names_left game:party_water_burning game:watson_time

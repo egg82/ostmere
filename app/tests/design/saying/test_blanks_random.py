@@ -25,7 +25,7 @@ from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.show.desk import kept
-from ashfall_app.story.lines import UNKNOWN, fill, versions, worth
+from ashfall_app.story.lines import BY_CARD, UNKNOWN, fill, versions, worth
 from ashfall_app.story.reading import Working
 from ashfall_app.story.state import Season
 
@@ -65,7 +65,7 @@ def excused(made: Catalogue, blank: Blank, facts: KeptFacts) -> bool:
         match node:
             case Say() | Count() if facts.value((Fact.STATE, node.state)) is None:
                 return True
-            case Ref() if owed(node) is not None:
+            case Ref() if owed(node) is not None or node.text in BY_CARD:
                 return True
             case Ref() if node.kind in READ and facts.value((READ[node.kind], node.parts[0])) is None:
                 return True

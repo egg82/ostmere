@@ -162,8 +162,8 @@
 {"stretch": "iv-3", "from": "crossing of test_heron, with every live rate on the crossing, in words with the unit", "source": "flats:test_heron / 24", "as": "days"}
 {"stretch": "iv-3", "from": "crossing of water_strip, with every live rate on the crossing, in words with the unit", "source": "flats:water_strip / 24", "as": "days"}
 {"stretch": "iv-3", "from": "crossing of water_walk, with every live rate on the crossing, in words with the unit", "source": "flats:water_walk / 24", "as": "days"}
-{"stretch": "iv-3", "from": "days at the share that is set, with the crossing", "source": "game:job_days_left"}
-{"stretch": "iv-3", "from": "days left at the share that is set, with the crossing", "source": "game:job_days_left"}
+{"stretch": "iv-3", "from": "days at the share that is set, with the crossing", "source": "game:card_days_share"}
+{"stretch": "iv-3", "from": "days left at the share that is set, with the crossing", "source": "game:job_days_left", "as": "noun:day"}
 {"stretch": "iv-3", "from": "days since the Clear began", "source": "game:days_clear_began"}
 {"stretch": "iv-3", "from": "days since the board's order was changed", "source": "game:days_order_changed"}
 {"stretch": "iv-3", "from": "hours_out of break_boy, with the live rates on it, in words with the unit", "source": "(out:break_boy - flats:break_boy) / 24", "as": "days"}
@@ -202,7 +202,7 @@
 {"stretch": "iv-4", "from": "crossing of lens_proving, with every live rate on the crossing, in words with the unit", "source": "flats:lens_proving / 24", "as": "days"}
 {"stretch": "iv-4", "from": "crossing of lens_store, with every live rate on the crossing, in words with the unit", "source": "flats:lens_store / 24", "as": "days"}
 {"stretch": "iv-4", "from": "crossing of lens_strip, with every live rate on the crossing, in words with the unit", "source": "flats:lens_strip / 24", "as": "days"}
-{"stretch": "iv-4", "from": "days left at the share that is set", "source": "game:share_days_left"}
+{"stretch": "iv-4", "from": "days left at the share that is set", "source": "game:share_days_left", "as": "noun:day"}
 {"stretch": "iv-4", "from": "days since Denis went over to hang the gatehouse door", "source": "game:days_denis_gate"}
 {"stretch": "iv-4", "from": "days the last Still took", "source": "game:days_last_still"}
 {"stretch": "iv-4", "from": "hours_out of lens_closet, with the live rates on it, in words with the unit", "source": "(out:lens_closet - flats:lens_closet) / 24", "as": "days"}
@@ -269,7 +269,7 @@
 {"stretch": "iv-5", "from": "crossing of row_strip, with every live rate on the crossing, in words with the unit", "source": "flats:row_strip / 24", "as": "days"}
 {"stretch": "iv-5", "from": "crossing of row_tally, with every live rate on the crossing, in words with the unit", "source": "flats:row_tally / 24", "as": "days"}
 {"stretch": "iv-5", "from": "days from the end of lying_in to the end of light_work", "source": "game:days_light_work_left - game:days_lying_in_left"}
-{"stretch": "iv-5", "from": "days left at the share that is set", "source": "game:share_days_left"}
+{"stretch": "iv-5", "from": "days left at the share that is set", "source": "game:share_days_left", "as": "noun:day"}
 {"stretch": "iv-5", "from": "days left of light_work", "source": "game:days_light_work_left"}
 {"stretch": "iv-5", "from": "days left of lying_in", "source": "game:days_lying_in_left"}
 {"stretch": "iv-5", "from": "hours_out and crossing of row_strip as one sum", "source": "out:row_strip / 24", "as": "days"}

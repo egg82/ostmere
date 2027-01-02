@@ -39,7 +39,7 @@ from ...economy.stages import by_level, goes, mixable, only_read, reached, rule_
 from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
-from ...story.lines import word
+from ...story.lines import UNKNOWN, word
 from ..page import CardLook
 from ..views.choices import CardView, Hour
 from .party import if_empty
@@ -97,7 +97,7 @@ def _asking(d: Desk, card: CardView) -> CardView:
     there is nothing to start: a share is asked once the stores can pay (784). Where a tap has the hands, the share is only offered."""
     job = d.catalogue.cards[card.card]
     state, hands = state_of(d.save.economy, card.card), takes_hands(job, d.facts)
-    waiting = tapped_short(state) or hands and under_way(state)
+    waiting = tapped_short(state) or hands and under_way(state) or job.at_share
     if not ((card.nobody_on or card.one_tap is CardTap.START or waiting) and asks_share(d.at.town, job)):
         return card
     if short_of(d.at.town, job):
@@ -167,7 +167,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     more, cannot_go, hurts = (None, (), ()) if need else run_waits(d, card) if card.between is not None else (None, *party_waits(d, card))
     made = CardView(
-        card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
+        card=card.id, lines=(*_told(d, card), *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
         inputs=tuple((store, one_round.towards(town, state, store), n) for store, n in wants.items()), laid=laid, gathered_at=gathered_at(d, card.id, wants, laid), least=party.least if party else 0,
         most=places_of(d.at.town, card) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, goes_at=goes_at(d.save.economy, d.catalogue, card), place=card.place, in_sight=card.on_tasks, group=_group(town, card, running, why, changes), changes=changes,
@@ -206,6 +206,12 @@ def _upside(d: Desk, card: Card) -> str | None:
     for mark, by in zip(("{pct}", "{pct_b}"), _done_times(d, card.id), strict=False):
         said = said.replace(mark, change(by))
     return None if "{" in said else said
+
+
+def _told(d: Desk, card: Card) -> tuple[str, ...]:
+    """What the card says under its name. Of a job at a share, a line whose number is of the share isn't said while there is none (1263)."""
+    lines = d.texts(f"card:{card.id}")[1:]
+    return tuple(line for line in lines if UNKNOWN not in line) if card.at_share else lines
 
 
 def _left(d: Desk, card: Card) -> tuple[str, ...]:
