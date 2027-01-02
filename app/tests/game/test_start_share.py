@@ -141,6 +141,7 @@ def test_a_job_that_runs_at_a_share_asks_where_it_can_be_begun_and_again_only_on
         assert not any(UNKNOWN in line for line in lines)
         return any("a day more" in line or "days more" in line for line in lines)
     assert not card(view(at(False), made), lift).share_ask and card(view(at(True), made), lift).share_ask and not days(at(True))
+    assert card(view(at(True), made), lift).most == 0, "nobody is picked for it, and a mix is offered it"
     share = tuple(replace(p, card=lift) if p.card == JOB else p for p in parts(offered))
     going = did(at(True), made, StartShare(lift, MAIN, share))
     assert state_of(going.economy, lift).work is not None and not card(view(going, made), lift).share_ask and days(going)
