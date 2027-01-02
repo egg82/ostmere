@@ -3643,7 +3643,7 @@
                 "type": "null"
               }
             ],
-            "description": "Under the player's: the town mix that has `new_rule` too. Null: none has anybody who can do its job."
+            "description": "Under the player's: the town mix that a rule on the need is offered for too. Null: none has anybody who can do one of its jobs."
           }
         },
         "required": [
@@ -3678,11 +3678,16 @@
             },
             "title": "Waiting",
             "type": "array"
+          },
+          "new_rule": {
+            "$ref": "#/components/schemas/TapRule",
+            "description": "What its \"New rule\" is filled in with: the first job of the need that its people can do, which may not be the player's."
           }
         },
         "required": [
           "owner",
-          "waiting"
+          "waiting",
+          "new_rule"
         ],
         "title": "FeltMix",
         "type": "object"
