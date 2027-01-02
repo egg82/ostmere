@@ -22,7 +22,7 @@ def largest(town: Town, store: StoreId) -> Fraction:
     season's bill can take at once is one cost too. No price is worked out that can't take of the store."""
     catalogue = town.plan.catalogue
     takers = _TAKERS.of(catalogue, lambda: _takers(catalogue)).get(store, frozenset())
-    single = [*(town.takes(town, card) for card in town.builds if card.id in takers), *answers_take(catalogue, town.facts)]
+    single = [*(town.takes(town, card, None) for card in town.builds if card.id in takers), *answers_take(catalogue, town.facts)]
     if store in _BILLED.of(catalogue, lambda: _billed(catalogue)):
         single.append(at_once(town))
     return max((NONE, *(price[store] for price in single if store in price)))

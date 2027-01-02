@@ -216,7 +216,7 @@ class Desk:
         if self.first_day:
             return tuple(s for s, when in self.catalogue.opens.stores.items() if self.facts.holds(when))
         there, looked = self.save.economy.stores, self.real.page.looked.stores
-        asked = {store for card in self.cards for store in self.at.town.takes(self.at.town, card)}
+        asked = {store for card in self.cards for store in self.at.town.takes(self.at.town, card, None)}
         had = {s for s, seg in there.items() if not self.held or s in looked or seg.start_value}
         return tuple(sorted((had | asked) & self.catalogue.shown_stores))
 

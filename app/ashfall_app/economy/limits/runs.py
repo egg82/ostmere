@@ -10,7 +10,7 @@ from ...design.effects import CardTarget, Do, Effect, On, Per, StateTarget, Stor
 from ...design.cards import Card
 from ...design.conditions import ALWAYS, Fact
 from ...design.records import Move
-from ...design.ids import BeatId
+from ...design.ids import BeatId, PersonId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.segments import Segment, value_at
@@ -33,6 +33,7 @@ WORTH = frozenset({(Do.SET, "points"), (Do.TIMES, None), (Do.ADD, OF_FIRST)})
 WORTH_SCALE = DAY * 1000
 """A point of worth as a segment keeps it, so that a day's few hundredths of a load come back a whole number each second."""
 _RUNS, _BEDS, _LOADS = Same[tuple[Effect, ...]](), Same[tuple[Effect, ...]](), Same[tuple[Effect, ...]]()
+_BY_PARTY = Same[frozenset[CardId]]()
 
 
 def of_runs(catalogue: Catalogue) -> tuple[Effect, ...]:
@@ -92,11 +93,27 @@ def loads_in(town: Town, card: CardId, store: StoreId, taken: int) -> int:
     return taken // size if size else 0
 
 
+def _by_party(catalogue: Catalogue) -> frozenset[CardId]:
+    """Cards whose inputs go by who leaves on them, or by how many."""
+    return frozenset(c.id for c in catalogue.cards.values() if any({(Fact.PARTY, c.id), (Fact.SENT, c.id)} & case.when.reads for case in c.inputs))
+
+
+def takes(town: Town, card: Card, people: tuple[PersonId, ...] | None) -> Mapping[StoreId, Fraction]:
+    """What the next stage takes from the stores if `people` leave on it. None: whoever would go now. A party that is out is in the facts."""
+    from ..cards import goes_now, state_of  # deferred: cards -> here
+    if card.id not in _BY_PARTY.of(town.plan.catalogue, lambda: _by_party(town.plan.catalogue)) or state_of(town.economy, card.id).trip:
+        return _takes(town, card, ())
+    if people is None:
+        people = trip.people if (trip := goes_now(town, card)) else ()
+    return _takes(town, card, people)
+
+
 @once
-def takes(town: Town, card: Card) -> Mapping[StoreId, Fraction]:
-    """What the next stage takes from the stores: the card's inputs, and for a card priced in points, roots for what its clay and
-    its bed don't make up of the price today, rounded up once (EN88)."""
-    out = stewed(town, card.id, price(card, town.facts))
+def _takes(town: Town, card: Card, people: tuple[PersonId, ...]) -> Mapping[StoreId, Fraction]:
+    """The card's inputs, and for a card priced in points, roots for what its clay and its bed don't make up of the price today, rounded up
+    once (EN88)."""
+    facts = town.facts.supposing({(Fact.SENT, card.id): frozenset(str(p) for p in people), (Fact.PARTY, card.id): len(people)}) if people else town.facts
+    out = stewed(town, card.id, price(card, facts))
     if card.id not in town.plan.catalogue.priced_in_points or (found := price_of(town, card.id)) is None:
         return out
     loads = loads_in(town, card.id, CLAY, int(out.get(CLAY, Fraction(0)) * QUANTITY_SCALE))

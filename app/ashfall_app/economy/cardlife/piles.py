@@ -15,7 +15,7 @@ def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
     out: dict[tuple[CardId, StoreId], int] = {}
     for card in (c for c in town.builds if puts_by(town.economy, town.plan.catalogue, c)):
         pile = town.economy.cards.get(card.id, UNTOUCHED).pile
-        for store, n in town.takes(town, card).items():
+        for store, n in town.takes(town, card, None).items():
             if (left := int(n * QUANTITY_SCALE) - pile.get(store, 0)) > 0:
                 out[card.id, store] = left
     return out

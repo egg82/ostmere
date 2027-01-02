@@ -9,7 +9,7 @@ from ...design.effects import Effect
 from ...design.facts import KeptFacts
 from ...design.ids import PLAYER, EffectId, PersonId, StateId
 from ...economy import steps
-from ...economy.cards import asks, state_of
+from ...economy.cards import asks, goes_now, state_of
 from ...economy.hands.until import units
 from ...economy.limits.floors import floor, spare
 from ...economy.limits.levels import to_come
@@ -154,7 +154,7 @@ def _of_store(d: Desk, at: Instant, store: StoreId) -> Iterator[GoalView]:
     town, there = at.town, amount_in(at.town.economy, store)
     room, name = cap(town, store), d.words.own.get(f"item:{store}", "")
     asked = [n - state_of(town.economy, card.id).pile.get(store, 0) + floor(town, store, card) for card in d.cards
-             if (n := asks(town, card, None).get(store))]
+             if (n := asks(town, card, goes_now(town, card), feeds=False).get(store))]
     levels = [StoreAt(store, min(open_))] if (open_ := [n for n in asked if there < n <= room]) else []
     shares = [StoreShare(store, bp) for bp in SHARES] if room < NO_CAP else []
     ends = rate_ends(d, at, store)

@@ -68,11 +68,11 @@ def state_of(economy: Economy, card: CardId) -> CardState:
     return economy.cards.get(card, UNTOUCHED)
 
 
-def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
-    """What starting takes, from the pile and then the store: the stage's price, and food for those who leave with it."""
-    out = {store: int(n * QUANTITY_SCALE) for store, n in town.takes(town, card).items() if n}
+def asks(town: Town, card: Card, trip: Trip | None, feeds: bool = True) -> Mapping[StoreId, int]:
+    """What starting takes, from the pile and then the store: the stage's price for those who leave with it, and their food unless `feeds` is off."""
+    out = {store: int(n * QUANTITY_SCALE) for store, n in town.takes(town, card, trip.people if trip else ()).items() if n}
     if state_of(town.economy, card.id).trip is None:
-        out = spared(town, card.id, fed(town, card, trip, out) if trip else out)
+        out = spared(town, card.id, fed(town, card, trip, out) if trip and feeds else out)
     return {store: n for store, n in out.items() if n}
 
 
