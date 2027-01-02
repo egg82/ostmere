@@ -7,11 +7,16 @@ from ...design.ids import PLAYER
 from ...design.saying.sums import NoNumber
 from ...engine.core.units import RATE_SCALE
 from ..cards import left_out, state_of, work_of
-from ..hands.by_share import share_set
+from ..hands.by_share import player_shares, share_set
+from ..hands.claims import after_claims
 from ..hands.hours import A_DAY
+from ..hands.pace import fit
+from ..hands.people import folk_of
 from ..placing.could import hour_on
 from ..settling.spans import reaches
+from ..shares import WHOLE
 from ..skills.tops import faster
+from ..stores import Town
 from .asked import HOUR, TownAsked
 
 
@@ -40,8 +45,15 @@ def _to_go(town: TownAsked, card: Card) -> tuple[int, Fraction]:
         raise NoNumber(f"{card.id} has no share")
     done = state.work.start_value if state.work else state.given
     left = (card.stages - state.stage) * work_of(now, card) - done
-    hands = town.at.table.hands.get(card.id) or share * hour_on(now, card.id)
-    return left, hands
+    return left, town.at.table.hands.get(card.id) or _once_on(now, card, share)
+
+
+def _once_on(town: Town, card: Card, share: Fraction) -> Fraction:
+    """The hands that its share gives a job that waits, as the table would: what the player owes comes first, and they are as quick as they are
+    today. While that leaves none of the day, or they rest, as if it didn't."""
+    folk = folk_of(town)
+    mine = after_claims((player_shares(town),), folk.claims_of(PLAYER), True)[0].get(card.id)
+    return (mine or share) * (fit(town, PLAYER) or WHOLE) * folk.quick(PLAYER, card)
 
 
 def full_days(town: TownAsked, card: Card) -> Fraction:
