@@ -25,12 +25,11 @@
 {"field": "for", "phrase": "change over", "kind": "event", "ids": ["game:change:o_nets"]}
 {"field": "for", "phrase": "chest_stone", "kind": "state", "ids": ["keepers_out"]}
 {"field": "for", "phrase": "city_end_lamps", "kind": "card", "ids": ["iv-3/watch_lamps"]}
-{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_bowl", "iv-2/r_clerks_mind"], "kind": "state", "ids": ["clerks_in"]}
-{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_bowl", "iv-3/r_water_mind"], "kind": "state", "ids": ["water_in"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_bowl", "iv-2/r_clerks_mind", "iv-2/r_clerks_work"], "kind": "state", "ids": ["clerks_in"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_bowl", "iv-3/r_water_mind", "iv-3/r_water_work"], "kind": "state", "ids": ["water_in"]}
 {"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_mark"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
 {"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_led"], "kind": "card", "ids": ["iv-3/water_walk", "iv-6/ash_walk"]}
 {"field": "for", "phrase": "clerk", "rates": ["iv-6/r_deep_led"], "kind": "card", "ids": ["iv-6/deep_clerks"]}
-{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_work", "iv-3/r_water_work"], "kind": "measured", "ids": ["game:clerks_beside_a_scribe"]}
 {"field": "for", "phrase": "cold night, each dark lamp", "kind": "measured", "ids": ["game:far_lamps_dark"]}
 {"field": "for", "phrase": "cold road", "kind": "measured", "ids": ["game:cold_roads"]}
 {"field": "for", "phrase": "cold_keeper", "kind": "state", "ids": ["keepers_out"]}
@@ -201,6 +200,7 @@
 {"field": "for", "phrase": "ward_stone_seated", "kind": "event", "ids": ["game:stone_seated"]}
 {"field": "for", "phrase": "watch_crew", "kind": "measured", "ids": ["game:watch_crew"]}
 {"field": "for", "phrase": "week_hurt", "kind": "event", "ids": ["game:hurt"]}
+{"field": "for", "phrase": "working_keeper", "rates": ["iv-4/r_keeper_heat"], "kind": "state", "ids": ["keepers_out"]}
 {"field": "for", "phrase": "working_keeper", "kind": "measured", "ids": ["game:keepers_working"]}
 {"field": "of", "phrase": "ambrose", "kind": "person", "ids": ["ambrose"]}
 {"field": "of", "phrase": "anchor", "kind": "card", "ids": ["iii-4/anchor"]}

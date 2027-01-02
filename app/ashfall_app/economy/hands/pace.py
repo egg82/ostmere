@@ -17,7 +17,7 @@ from ..cardlife.hurts import in_bed, off_work
 from ..limits.kinds import paced_cards
 from ..needs.felt import pace, slowing
 from ..needs.town import at_pace, slower
-from ..placing import turns
+from ..placing import scribes, turns
 from ..placing.on_crew import Crews
 from ..settling.by_facts import people_in
 from ..settling.once import by_facts, once
@@ -227,7 +227,19 @@ def fit(town: Town, who: PersonId) -> Fraction:
 
 
 @once
+def whole_scribes(town: Town) -> tuple[PersonId, ...]:
+    return scribes.whole(town, _own_days(town), frozenset(in_bed(town)))
+
+
+@once
 def of_their_days(town: Town) -> Mapping[object, Fraction]:
+    """Each day beside everybody's, with what a clerk beside them does."""
+    days = _own_days(town)
+    return {**days, **{who: days.get(who, WHOLE) + n / A_DAY for who, n in zip(whole_scribes(town), scribes.clerks(town), strict=False)}}
+
+
+@once
+def _own_days(town: Town) -> Mapping[object, Fraction]:
     """Each day beside everybody's that a rate is on: the last that sets it, and what others add, times what multiplies that."""
     out = dict[object, tuple[Fraction, Fraction, Fraction]]()
     for effect in town.plan.day_changes:
