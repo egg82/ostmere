@@ -6,7 +6,6 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from ....design.ids import PLAYER
-from ....design.parts.town_needs import FiresOut, StoreEmpty
 from ....economy.answered import credit, rules_turn, take_off
 from ....economy.cards import paces
 from ....economy.hands.called import begins, full_at, marks
@@ -18,17 +17,16 @@ from ....economy.limits.rooms import has_room, running_now
 from ....economy.loads.laying import can_lay, lay_turns, price
 from ....economy.loads.lying import by_load, count_of, lies
 from ....economy.needs.rules_over import live_taps
-from ....economy.needs.town import fires_out, handed, turns
 from ....economy.plan import NIGHTFALL
 from ....economy.settling import notch
 from ....economy.settling.instant import Instant
 from ....economy.settling.moving import after as settled
 from ....economy.settling.spans import moved, reaches
-from ....economy.shares import NONE
 from ....economy.stages import started_once
 from ....economy.state import Day, Economy, QueuedHours
-from ....economy.stores import Town, amount_in, cap, put
+from ....economy.stores import Town, amount_in, cap
 from ....engine.core.ids import CardId, MixId, StoreId
+from .crossed import needs, second, with_amount
 
 Hands = tuple[CardId | None, MixId | QueuedHours | None]
 """The job in hand, and the mix that runs or the answer's hours that have a step under way."""
@@ -43,7 +41,7 @@ def turning(at: Instant) -> dict[StoreId, int]:
     turn, lit = _light(at)
     for store in lit:
         out[store] = min(turn, out.get(store, turn))
-    if (when := min((t for t in _needs(at) if t is not None), default=None)) is not None:
+    if (when := min((t for t in needs(at) if t is not None), default=None)) is not None:
         worked = {str(card) for cards in at.table.each.values() for card in cards}
         for line in at.table.lines:
             if line.source in worked:
@@ -72,60 +70,6 @@ def _light(at: Instant) -> tuple[int, set[StoreId]]:
     return dusk + NIGHTFALL if dark else dusk, {store for use in changed for store, _ in (*use.takes, *use.makes)}
 
 
-def _needs(at: Instant) -> Iterable[int | None]:
-    """When hunger, or a fire with nothing to burn, comes or goes, at the rates of now (EN56)."""
-    town = at.town
-    if not handed(town):
-        return
-    marks = dict(turns(town))
-    for need in town.plan.catalogue.town_needs:
-        for entry in need.on:
-            if not town.facts.holds(entry.when):
-                continue
-            match entry.brought:
-                case StoreEmpty(store):
-                    yield _second(at, store, marks.get(store, 1))
-                case FiresOut(count, of) if fires_out(at.table, of) < count:
-                    yield from (_burnt(at, line.store) for line in at.table.lines if line.source in of and line.want < 0 and line.gets)
-                case _:
-                    pass
-
-
-def _burnt(at: Instant, store: StoreId) -> int | None:
-    """When a fire that burns of the store has nothing: as it is at nothing, or with nothing there as the loads that bring to it end."""
-    if amount_in(at.town.economy, store):
-        return _second(at, store, 1)
-    ends = [_load_end(at, CardId(line.source)) for line in at.table.lines if line.store == store and line.gets > 0]
-    known = [end for end in ends if end is not None]
-    return max(known) if known and len(known) == len(ends) else None
-
-
-def _load_end(at: Instant, name: CardId) -> int | None:
-    """When the load that lies on the job ends and no rule can lay the next."""
-    town = at.town
-    card = town.plan.catalogue.cards.get(name)
-    if card is None or not by_load(card):
-        return None
-    ruled = any(card.id == ruled for _, ruled in live_taps(town))
-    if ruled and can_lay(_there(town, count_of(card), 0), card):
-        return None
-    return reaches(at.table.rates.get(count_of(card), NONE), town.economy.time, -lies(town.economy.stores, card))
-
-
-def _second(at: Instant, store: StoreId, mark: int) -> int | None:
-    """When the store crosses the mark at the rate of now, as `crossings` has it."""
-    rate, now = at.table.rates.get(store, NONE), at.town.economy.time
-    if not rate:
-        return None
-    found = reaches(rate, now, (mark if rate > 0 else mark - 1) - amount_in(at.town.economy, store))
-    return found if found is not None and found > now else None
-
-
-def _there(town: Town, store: StoreId, amount: int) -> Town:
-    stores = {**town.economy.stores, store: put(amount, town.economy.time)}
-    return replace(town, economy=replace(town.economy, stores=stores))
-
-
 def _latched(town: Town) -> Town:
     """With the player's rules on or let go as the amounts have them."""
     day = town.economy.days.get(PLAYER, Day(None))
@@ -139,7 +83,7 @@ def _by(at: Instant, when: int) -> Town:
     town = at.town
     for store, rate in at.table.rates.items():
         there = amount_in(town.economy, store) + moved(rate, at.town.economy.time, when)
-        town = _there(town, store, max(0, min(there, at.caps[store])))
+        town = with_amount(town, store, max(0, min(there, at.caps[store])))
     return _latched(town)
 
 
@@ -250,9 +194,9 @@ def _hands(at: Instant) -> Iterable[tuple[int, set[StoreId]]]:
             yield end, stirred(was, then, paid=set())
     stays, paid_now, laid_now = over(town)
     for store, mark in dict.fromkeys(marks(town)):
-        if (when := _second(at, store, mark)) is None:
+        if (when := second(at, store, mark)) is None:
             continue
-        there = _there(town, store, mark if at.table.rates[store] > 0 else mark - 1)
+        there = with_amount(town, store, mark if at.table.rates[store] > 0 else mark - 1)
         then, paid, laid = over(_latched(there))
         if laid - laid_now:   # a load wants no hands, so it waits for no end of a round
             yield when, _moved(at, laid - laid_now)
@@ -268,12 +212,12 @@ def _stopped(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
         if card is None or card.standing is None or by_load(card):
             continue
         rising = {store: cap(town, store) for store, _ in card.standing.makes if amount_in(town.economy, store) < cap(town, store)}
-        times = [_second(at, store, top) for store, top in rising.items()]
+        times = [second(at, store, top) for store, top in rising.items()]
         if not times or None in times:
             continue
         full = town
         for store, top in rising.items():
-            full = _there(full, store, top)
+            full = with_amount(full, store, top)
         if not has_room(full, card):
             yield max(t for t in times if t is not None and t > now), (card.id,)
 
@@ -284,5 +228,5 @@ def _laid(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
     asked = [card for _, card in live_taps(town)]
     cards = [card for name in dict.fromkeys(asked) if by_load(card := town.plan.catalogue.cards[name]) and not lies(town.economy.stores, card)]
     for store, mark in lay_turns(town):
-        if (when := _second(at, store, mark)) is not None:
-            yield when, tuple(card.id for card in cards if store in price(card) and can_lay(_there(town, store, mark), card))
+        if (when := second(at, store, mark)) is not None:
+            yield when, tuple(card.id for card in cards if store in price(card) and can_lay(with_amount(town, store, mark), card))
