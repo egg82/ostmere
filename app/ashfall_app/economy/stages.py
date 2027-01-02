@@ -24,6 +24,11 @@ def finished(state: CardState, card: Card) -> bool:
     return card.stages is not None and card.between is None and state.stage >= card.stages
 
 
+def takes_settings(state: CardState, card: Card, facts: Facts) -> bool:
+    """Its settings can be changed. A round still out outlasts this: a card stays open for it after its `when` has stopped holding."""
+    return not finished(state, card) and facts.holds(card.when)
+
+
 def goes_again(state: CardState, card: Card) -> bool:
     """It has had its first, and goes by itself from then on (EN89)."""
     return card.between is not None and state.stage >= (card.stages or 0)

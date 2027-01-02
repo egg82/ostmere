@@ -21,7 +21,7 @@ from ..economy.hands.people import crews_now, day_key
 from ..economy.limits.held import draining
 from ..economy.loads.lying import by_load
 from ..economy.settling.notch import steps_of
-from ..economy.stages import between, counts_taps, finished, takes_hands, taps
+from ..economy.stages import between, counts_taps, takes_hands, takes_settings, taps
 from ..economy.placing.party_waits import goes_again_with
 from ..economy.state import QueuedMix
 from ..economy.steps import Change, Chosen, Sent
@@ -160,7 +160,7 @@ def _shown(save: Save, catalogue: Catalogue, action: SceneShown, seam: Seam) -> 
 
 def _setting(save: Save, catalogue: Catalogue, action: ChangeSetting, seam: Seam) -> Given | Refusal:
     card, facts = catalogue.cards.get(action.card), facts_of(save, catalogue, seam)
-    if card is None or finished(state_of(save.economy, card.id), card) or not facts.holds(card.when):
+    if card is None or not takes_settings(state_of(save.economy, card.id), card, facts):
         return Refusal(Why.GONE)
     setting = next((s for s in card.settings if s.state == action.state), None)
     if setting is None:
