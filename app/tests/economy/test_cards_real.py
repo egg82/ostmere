@@ -196,4 +196,5 @@ def test_a_pace_on_a_skill_scoped_to_a_person_is_of_their_hours_alone(made: Cata
 def test_a_pace_that_names_a_skill_alone_is_its_jobs_unless_a_field_says_otherwise(made: Catalogue) -> None:
     cards = made.cards.values()
     turned = {e.id for e in made.effects.values() if paces(of_the_skill(e, cards)) and not paces(e)}
-    assert turned == {"iii-6/r_lens", "iii-6/r_floor_whole", "iii-6/r_reading_whole", "iii-7/r_letters_sort"}
+    assert turned == {"iii-3/r_smith_lewis", "iii-6/r_lens", "iii-6/r_floor_whole", "iii-6/r_reading_whole", "iii-7/r_letters_sort", "iv-1/r_lost_smith",
+                      "iv-2/r_again_lewis"}

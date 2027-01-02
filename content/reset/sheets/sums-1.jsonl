@@ -469,6 +469,8 @@
 {"stretch": "iii-3", "from": "r_loft_rest, as a percent", "source": "rate:ii-4/r_loft_rest"}
 {"stretch": "iii-3", "from": "r_roofs_hall", "source": "rate:ii-4/r_roofs_hall"}
 {"stretch": "iii-3", "from": "r_smith_lewis, as a number of times", "source": "rate:iii-3/r_smith_lewis"}
+{"stretch": "iii-3", "from": "r_smith_martin, as a percent more", "source": "(rate:iii-3/r_smith_martin - 1) * 100"}
+{"stretch": "iv-2", "from": "r_again_martin, as a percent more", "source": "(rate:iv-2/r_again_martin - 1) * 100"}
 {"stretch": "iii-3", "from": "r_under_room", "source": "rate:ii-4/r_under_room"}
 {"stretch": "iii-3", "from": "the meals stored in the hall, 100 or all of it if there is less", "source": "min(100, store:meals)"}
 {"stretch": "iii-3", "from": "work_hh of lesson_smith", "source": "work:lesson_smith"}
