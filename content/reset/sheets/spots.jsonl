@@ -103,7 +103,8 @@
 {"id": "hall_table", "picture": "hall", "at": [150, 140], "for": "the long table, with a bench on each side", "holds": 0, "footprint": {"w": 250, "h": 22}, "box": [150, 118, 400, 140], "during": "always"}
 {"id": "hall_bench_back", "picture": "hall", "at": [180, 96], "for": "seats behind the table; the first is the door end", "holds": 13, "row": [19, 0], "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
 {"id": "hall_bench_front", "picture": "hall", "at": [180, 158], "for": "seats in front of the table", "holds": 13, "row": [19, 0], "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
-{"id": "hall_kate", "picture": "hall", "at": [408, 132], "for": "Kate's end of the table; the hearth end", "holds": 3, "row": [0, 16], "during": "seen:B33", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
+{"id": "hall_kate", "picture": "hall", "at": [408, 132], "for": "Kate's end of the table; the hearth end", "holds": 3, "row": [0, 16], "during": "seen:B33", "instead": [{"when": "hall_down", "spot": "rack_roof"}, {"when": "seen:road_morning", "spot": "hall_kate_book"}]}
+{"id": "hall_kate_book", "picture": "hall", "at": [392, 146], "for": "Kate's place from act iv on: the table's end by the book, with whoever sits by her along its front", "holds": 3, "row": [-26, 14], "during": "seen:road_morning", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
 {"id": "hall_queue", "picture": "hall", "at": [396, 198], "for": "people waiting at Kate's table or the pot, in the walk beside it", "holds": 9, "row": [-44, 3], "rows": {"of": 5, "step": [-22, 44]}, "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
 {"id": "hall_hearth", "picture": "hall", "at": [466, 150], "for": "the inner hearth, at the warm end", "holds": 0, "footprint": {"w": 36, "h": 46}, "box": [430, 104, 466, 150], "during": "stage:hall_hearth>=1"}
 {"id": "hall_by_hearth", "picture": "hall", "at": [424, 172], "for": "on the low bench by the hearth", "holds": 4, "row": [14, 0], "during": "always", "instead": [{"when": "hall_down", "spot": "rack_roof"}]}
@@ -217,7 +218,7 @@
 {"id": "stacks_stools", "picture": "deep_stacks", "at": [300, 200], "for": "the clerks' stools", "holds": 0, "footprint": {"w": 170, "h": 80}, "box": [300, 170, 470, 250], "during": "seen:desk_found"}
 {"id": "stacks_shelves", "picture": "deep_stacks", "at": [40, 90], "for": "the four shelves", "holds": 1, "footprint": {"w": 400, "h": 44}, "box": [40, 40, 440, 84], "during": "seen:desk_found"}
 {"id": "lamps_near", "picture": "lamp_road", "at": [60, 210], "for": "the road at the first cairns, a whole party walking", "holds": 16, "row": [18, 0], "during": "seen:north_gate"}
-{"id": "lamps_cairn", "picture": "lamp_road", "at": [160, 170], "for": "a cairn: the fifth to the eighth, drawn as one", "holds": 15, "row": [11, 0], "footprint": {"w": 24, "h": 54}, "box": [130, 110, 154, 164], "during": "from iv-7"}
+{"id": "lamps_cairn", "picture": "lamp_road", "at": [206, 170], "for": "a cairn: the fifth to the eighth, drawn as one", "holds": 15, "row": [11, 0], "footprint": {"w": 24, "h": 54}, "box": [130, 110, 154, 164], "during": "from iv-7"}
 {"id": "lamps_last_lit", "picture": "lamp_road", "at": [330, 170], "for": "round the last lit lamp", "holds": 11, "row": [13, 0], "during": "from iv-7"}
 {"id": "lamps_line", "picture": "lamp_road", "at": [100, 80], "for": "the lamps going away, and the sky", "holds": 0, "footprint": {"w": 410, "h": 50}, "box": [60, 30, 470, 80], "during": "stage:road_1>=1"}
 {"id": "lamps_scarp", "picture": "lamp_road", "at": [300, 250], "for": "the scarps and the first rise", "holds": 6, "row": [18, 0], "during": "from v-1"}
