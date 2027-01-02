@@ -76,15 +76,12 @@
 {"id": "ward_only_booked.2", "in": "card:ward_case", "seq": 13, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "card_press_ward", "in": "card:press_ward", "seq": 1, "who": "telling", "when": "always", "text": "Read the ward book", "from": "new"}
 {"id": "card_press_ward_text", "in": "card:press_ward", "seq": 2, "who": "telling", "when": "always", "text": "Kate's crew looks for the answer to one question: \"When was it sealed?\" Kate can only read one book at a time.", "from": "new"}
-{"id": "card_press_ward_when", "in": "card:press_ward", "seq": 3, "who": "telling", "when": "always", "text": "The answer would reach you {when}.", "from": "new", "fills": {"when": {"from": "when the answer would reach the player, by where they are", "example": "tomorrow morning"}}}
 {"id": "press_ward_1", "in": "press_ward@1", "seq": 1, "who": "telling", "when": "always", "text": "Kate's crew has read the ward book. It says: \"Sealed in a Still.\"", "from": "new"}
 {"id": "card_press_mason", "in": "card:press_mason", "seq": 1, "who": "telling", "when": "always", "text": "Read the masons' book", "from": "new"}
 {"id": "card_press_mason_text", "in": "card:press_mason", "seq": 2, "who": "telling", "when": "always", "text": "Kate's crew looks for the answer to one question: \"Which way does it face?\" Kate can only read one book at a time.", "from": "new"}
-{"id": "card_press_mason_when", "in": "card:press_mason", "seq": 3, "who": "telling", "when": "always", "text": "The answer would reach you {when}.", "from": "new", "fills": {"when": {"from": "when the answer would reach the player, by where they are", "example": "tomorrow morning"}}}
 {"id": "press_mason_1", "in": "press_mason@1", "seq": 1, "who": "telling", "when": "always", "text": "Kate's crew has read the masons' book. It says: \"It faces the Tallyhouse door.\"", "from": "new"}
 {"id": "card_press_water", "in": "card:press_water", "seq": 1, "who": "telling", "when": "always", "text": "Read the water book", "from": "new"}
 {"id": "card_press_water_text", "in": "card:press_water", "seq": 2, "who": "telling", "when": "always", "text": "Kate's crew looks for the answer to one question: \"Where does it stand in its pair?\" Kate can only read one book at a time.", "from": "new"}
-{"id": "card_press_water_when", "in": "card:press_water", "seq": 3, "who": "telling", "when": "always", "text": "The answer would reach you {when}.", "from": "new", "fills": {"when": {"from": "when the answer would reach the player, by where they are", "example": "tomorrow morning"}}}
 {"id": "press_water_1", "in": "press_water@1", "seq": 1, "who": "telling", "when": "always", "text": "Kate's crew has read the water book. It says: \"The second of its pair.\"", "from": "new"}
 {"id": "card_test_heron", "in": "card:test_heron", "seq": 1, "who": "telling", "when": "always", "text": "Put your hand on the heron", "from": "new"}
 {"id": "test_heron_1", "in": "test_heron@1", "seq": 1, "who": "telling", "when": "always", "text": "You know what the heron holds shut. It's the Tallyhouse's inner door.", "from": "new", "after_scene": true}

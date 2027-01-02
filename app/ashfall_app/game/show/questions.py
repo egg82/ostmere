@@ -5,10 +5,12 @@ from fractions import Fraction
 from ...design.effects import CardTarget, Effect, PersonTarget, PlaceTarget, StoreTarget
 from ...design.ids import PLAYER, ROW_OF, PersonId
 from ...design.records import Question, Slot
+from ...design.sum_language import Ref, nodes
 from ...economy.changes import claimed
 from ...economy.state import Claim
 from ...engine.core.ids import LineKey, StoreId
 from ...story import questions
+from ...story.lines import BY_SHARE, UNKNOWN
 from ...story.questions import Choice, Shown
 from ..actions import Refusal, Why
 from ..answers import refused, starts
@@ -92,7 +94,7 @@ def questions_lines(d: Desk, where: str, taken: set[tuple[Slot | str, Fraction]]
 
 def _answer(d: Desk, q: Question, choice: Choice) -> AnswerView:
     """One that is greyed says why, and not what it would be."""
-    lines = tuple(_worded(d, key) for key in choice.answer.card)
+    lines = tuple(words for key in choice.answer.card if UNKNOWN not in (words := _worded(d, key)) or not _of_share(d, key))
     due = d.known.due(choice.cost, d.facts)
     cost: tuple[tuple[StoreId, int, int], ...] = tuple((store, n, d.known.store(store, d.facts).stock) for store, n in due.items())
     refusal = refused(choice, d.known, d.facts)
@@ -106,6 +108,11 @@ def _worded(d: Desk, key: LineKey) -> str:
     if not words:
         raise ValueError(f"no version of {key} holds, and a button and its text always have one")
     return words
+
+
+def _of_share(d: Desk, key: LineKey) -> bool:
+    sums = (d.catalogue.sums[case.value].body for blank in d.words.lines[key].blanks.values() for case in blank.sum)
+    return any(isinstance(ref, Ref) and ref.text in BY_SHARE for body in sums for ref in nodes(body))
 
 
 def _hours(d: Desk, cost: tuple[Effect, ...]) -> int:

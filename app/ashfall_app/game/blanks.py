@@ -74,11 +74,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E8": tuple("""
         game:days_courses_up""".split()),
     "E9": tuple("""
-        game:risky_jobs
-        game:daily_jobs game:people_free
-        game:nights_out_share
-        game:sheets_finished game:answer_arrives
-        game:boots_by_fire game:beside_name game:bowls_tonight
+        game:beside_name game:bowls_tonight
         game:days_light_work_left game:days_lying_in_left game:taken_name
         game:clerk_names_left game:party_water_burning
         game:frost_down game:hours_till_wake

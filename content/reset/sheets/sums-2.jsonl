@@ -86,7 +86,6 @@
 {"stretch": "iv-1", "from": "days:o_hugh, in words", "source": "days:o_hugh"}
 {"stretch": "iv-1", "from": "everybody who eats in town tonight, the clerk with them", "source": "people:eating"}
 {"stretch": "iv-1", "from": "how many people live in the town", "source": "people:town"}
-{"stretch": "iv-1", "from": "how many times the player has been sent on a risky job", "source": "game:risky_jobs"}
 {"stretch": "iv-1", "from": "how many went to the city", "source": "game:city_walkers_gone"}
 {"stretch": "iv-1", "from": "meals in city_walk's inputs, for each who goes", "source": "input:city_walk.meals@2 / 2"}
 {"stretch": "iv-1", "from": "meals in street_walk's inputs, for each who goes", "source": "input:street_walk.meals@2 / 2"}
@@ -133,9 +132,7 @@
 {"stretch": "iv-2", "from": "hours_out of search_cellar, with the live rates on it, in words with the unit", "source": "(out:search_cellar - flats:search_cellar) / 24", "as": "days"}
 {"stretch": "iv-2", "from": "hours_out of search_upper, with the live rates on it, in words with the unit", "source": "(out:search_upper - flats:search_upper) / 24", "as": "days"}
 {"stretch": "iv-2", "from": "hours_out of stamp_case, with the live rates on it, in words with the unit", "source": "(out:stamp_case - flats:stamp_case) / 24", "as": "days"}
-{"stretch": "iv-2", "from": "jobs that need somebody every day", "source": "game:daily_jobs"}
 {"stretch": "iv-2", "from": "meals in gate_walk's inputs, for each who goes", "source": "input:gate_walk.meals@2 / 2"}
-{"stretch": "iv-2", "from": "people free to work", "source": "game:people_free"}
 {"stretch": "iv-2", "from": "r_again_ralph", "source": "rate:iv-2/r_again_ralph"}
 {"stretch": "iv-2", "from": "r_beside_shows", "source": "abs(rate:iv-2/r_beside_shows)"}
 {"stretch": "iv-2", "from": "r_clerks_bowl", "source": "abs(rate:iv-2/r_clerks_bowl)"}
@@ -149,7 +146,6 @@
 {"stretch": "iv-2", "from": "stages x work_hh of gate_well", "source": "work:gate_well * stages:gate_well"}
 {"stretch": "iv-2", "from": "stages x work_hh of teach_him", "source": "work:teach_him * stages:teach_him"}
 {"stretch": "iv-2", "from": "twelve less street_loads", "source": "12 - street_loads"}
-{"stretch": "iv-2", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
 {"stretch": "iv-2", "from": "whole scribes with nobody sitting beside them", "source": "game:scribes_free"}
 {"stretch": "iv-2", "from": "work and crossing of gate_walk and gate_day as one sum", "source": "(out:gate_walk + there:gate_day) / 24"}
 {"stretch": "iv-2", "from": "work_hh of lesson_over", "source": "work:lesson_over"}
@@ -191,10 +187,8 @@
 {"stretch": "iv-3", "from": "registry_read's work", "source": "work:registry_read / 24"}
 {"stretch": "iv-3", "from": "registry_read's work, halved by r_reader_half", "source": "work:registry_read / rate:iv-3/r_reader_half / 24"}
 {"stretch": "iv-3", "from": "the card's work for Kate's crew", "source": "game:card_days_kate", "as": "noun:day"}
-{"stretch": "iv-3", "from": "the sheets he had finished when the stone was cracked", "source": "game:sheets_finished"}
 {"stretch": "iv-3", "from": "the slots of water_strip", "source": "slots:water_strip"}
 {"stretch": "iv-3", "from": "water_strip's loads, all kinds together", "source": "pays:water_strip.silver + pays:water_strip.old_paper + pays:water_strip.iron"}
-{"stretch": "iv-3", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
 {"stretch": "iv-4", "from": "cost:o_alice_letter.send.hand_hours", "source": "cost:o_alice_letter.send.hand_hours"}
 {"stretch": "iv-4", "from": "crossing of lens_closet, with every live rate on the crossing, in words with the unit", "source": "flats:lens_closet / 24", "as": "days"}
 {"stretch": "iv-4", "from": "crossing of lens_grind, with every live rate on the crossing, in words with the unit", "source": "flats:lens_grind / 24", "as": "days"}
@@ -211,7 +205,6 @@
 {"stretch": "iv-4", "from": "hours_out of lens_proving, with the live rates on it, in words with the unit", "source": "(out:lens_proving - flats:lens_proving) / 24", "as": "days"}
 {"stretch": "iv-4", "from": "hours_out of lens_store, with the live rates on it, in words with the unit", "source": "(out:lens_store - flats:lens_store) / 24", "as": "days"}
 {"stretch": "iv-4", "from": "hours_out of lens_strip, with the live rates on it, in words with the unit", "source": "(out:lens_strip - flats:lens_strip) / 24", "as": "days"}
-{"stretch": "iv-4", "from": "pairs of boots by the fire", "source": "game:boots_by_fire"}
 {"stretch": "iv-4", "from": "r_chest_hours", "source": "rate:iv-4/r_chest_hours"}
 {"stretch": "iv-4", "from": "r_down_escort", "source": "rate:iv-4/r_down_escort"}
 {"stretch": "iv-4", "from": "r_hearth_wood", "source": "rate:iv-4/r_hearth_wood"}
@@ -258,7 +251,6 @@
 {"stretch": "iv-4", "from": "the slots of lens_strip", "source": "slots:lens_strip"}
 {"stretch": "iv-4", "from": "the slots of lens_walk", "source": "slots:lens_walk"}
 {"stretch": "iv-4", "from": "the stages of lens_lift", "source": "stages:lens_lift"}
-{"stretch": "iv-4", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
 {"stretch": "iv-4", "from": "work and crossing of lens_strip as one sum", "source": "out:lens_strip / 24"}
 {"stretch": "iv-5", "from": "beside_is", "source": "game:beside_name"}
 {"stretch": "iv-5", "from": "bowls on the table tonight", "source": "game:bowls_tonight"}
@@ -324,7 +316,6 @@
 {"stretch": "iv-5", "from": "the slots of row_walk", "source": "slots:row_walk"}
 {"stretch": "iv-5", "from": "the stages of row_lift", "source": "stages:row_lift"}
 {"stretch": "iv-5", "from": "told_lost", "source": "told_lost"}
-{"stretch": "iv-5", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
 {"stretch": "iv-5", "from": "work_hh of row_case, in days", "source": "work:row_case / 24", "as": "noun:day"}
 {"stretch": "iv-6", "from": "crossing of ash_walk, with every live rate on the crossing, in words with the unit", "source": "flats:ash_walk / 24", "as": "days"}
 {"stretch": "iv-6", "from": "crossing of deep_clerks, with every live rate on the crossing, in words with the unit", "source": "flats:deep_clerks / 24", "as": "days"}
@@ -391,7 +382,6 @@
 {"stretch": "iv-6", "from": "the slots of worst_load", "source": "slots:worst_load"}
 {"stretch": "iv-6", "from": "thirty-one less water_in", "source": "31 - water_in"}
 {"stretch": "iv-6", "from": "twenty-four less deep_loads", "source": "24 - deep_loads"}
-{"stretch": "iv-6", "from": "when the answer would reach the player, by where they are", "source": "game:answer_arrives"}
 {"stretch": "iv-6", "from": "work and crossing of ash_walk as one sum", "source": "out:ash_walk / 24"}
 {"stretch": "iv-6", "from": "work and crossing of deep_clerks as one sum", "source": "out:deep_clerks / 24"}
 {"stretch": "iv-6", "from": "work and crossing of deep_strip as one sum", "source": "out:deep_strip / 24"}

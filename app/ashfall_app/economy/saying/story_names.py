@@ -13,6 +13,7 @@ from ..hands.pace import whole_scribes
 from ..limits.kinds import IN_HOURS
 from ..placing.scribes import clerks
 from .asked import TownAsked, amount
+from .share_days import nights_till
 
 
 def _days_baldwin_came(town: TownAsked) -> Fraction:
@@ -105,6 +106,16 @@ def _card_days_kate(town: TownAsked) -> Fraction:
     return work / IN_HOURS["crew_days"]
 
 
+def _nights_out(town: TownAsked) -> Fraction:
+    """Till the stone is out, at the share that is set. He has five fingers on the hand."""
+    stone = next((card for name in STONE if town.facts.holds((card := town.catalogue.cards[CardId(name)]).when)), None)
+    if stone is None:
+        raise NoNumber("no stone is being worked")
+    return Fraction(min(5, nights_till(town, stone)))
+
+
+STONE = "lift_long", "lift_short"
+"""The same job in two lengths, of which one is open."""
 SPARE_BEDS = 4
 """Spare for walked-home clerks at the act's start (path IV-1; the state beds_full is full at this many)."""
 FINGERS = "whole", "one", "two", "three"
@@ -116,5 +127,5 @@ STORY_NAMES: Mapping[str, Callable[[TownAsked], Answer]] = {
     "wards_paid": _wards_paid,
     "beds_empty": _beds_empty, "card_days_kate": _card_days_kate, "city_walkers_gone": _city_walkers_gone,
     "days_denis_gate": lambda town: Fraction(_days_since(town, "watch_ask")), "days_last_still": _days_last_still,
-    "days_order_changed": _days_order_changed, "fingers_lost": _fingers_lost,
+    "nights_out_share": _nights_out, "days_order_changed": _days_order_changed, "fingers_lost": _fingers_lost,
 }
