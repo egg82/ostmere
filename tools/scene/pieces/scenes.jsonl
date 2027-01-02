@@ -679,7 +679,7 @@
 {"record": "iv-3/hall_kettle", "piece": "crocks_and_pots", "day": "kettle_hung", "night": "kettle_hung_steam", "fit": "near", "wants": "a kettle with a spout and a handle"}
 {"record": "iv-3/registry_presses", "day": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "night": [{"when": "ward_is=broken", "state": "burned"}, {"when": "always", "state": "rows"}], "fit": "near", "wants": "frost on the handles"}
 {"record": "iv-3/hollow_forms", "foot": [412, 166], "piece": "old_papers", "day": "forms_round", "night": "forms_round_lit", "fit": "near", "wants": "forms with ruled boxes, in squared piles"}
-{"record": "iv-3/chronicle_gap", "piece": "sealed_book", "day": "ruled_gap", "night": "closed", "fit": "near", "wants": "the chronicle's own binding"}
+{"record": "iv-3/chronicle_gap", "piece": "sealed_book", "day": "ruled_gap_flat", "night": "closed_flat", "fit": "near", "wants": "the chronicle's own binding", "foot": [298, 141]}
 {"record": "iv-3/board_top", "piece": "tally_boards", "day": "top_wiped", "night": "top_wiped", "fit": "near", "wants": "names written beside the jobs"}
 {"record": "iv-3/snare_lamp", "piece": "near_snares", "day": null, "night": "lamp_walk", "fit": "near", "wants": "the lamp seen to go from stake to stake"}
 {"record": "iv-4/ambrose_bed", "piece": "pole_cot", "day": "heaped", "night": "heaped_lamp", "fit": "near", "wants": "the hall's own beds, and the lamp on the floor"}
@@ -739,7 +739,7 @@
 {"record": "iv-6/water_fire_place", "foot": [300, 222], "piece": "burned_bones", "layer": "ground", "day": "scorched", "night": "scorched", "fit": "best", "wants": null}
 {"record": "iv-6/lead_basin", "piece": "tubs", "day": "basin_water", "night": "basin_turned", "fit": "near", "wants": "a basin of its own"}
 {"record": "iv-6/stamped_rota", "day": "stamped", "night": "stamped", "fit": "near", "wants": "a written rota with the stamp in one corner"}
-{"record": "iv-6/map_north", "piece": "maps", "day": "north", "night": "north_rolled", "fit": "best", "wants": null}
+{"record": "iv-6/map_north", "piece": "maps", "day": "north_flat", "night": "north_rolled_flat", "fit": "best", "wants": null, "foot": [262, 141]}
 {"record": "iv-6/hoe_handle", "day": "stick", "night": "stick", "fit": "best", "wants": null}
 {"record": "iv-7/drift_iv7", "piece": "black_ash", "day": "ash_falling", "night": "ash_falling_night", "fit": "near", "wants": "the lamps clear and yellow at night"}
 {"record": "iv-7/housing_moulds", "day": "dark", "night": "dark", "fit": "near", "wants": "the box mould, the basin and a row of grey housings"}
