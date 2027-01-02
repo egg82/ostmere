@@ -107,6 +107,6 @@ export class NeedPanel {
     setText(this.rule.title, this.ctx.word("heading/need_rule"));
     this.town.node.hidden = !theirs;
     setText(this.town.title, theirs?.name ?? "");
-    this.towns.draw(view, theirs, theirs && town ? town.waiting : [], theirs ? filled : null);
+    this.towns.draw(view, theirs, theirs && town ? town.waiting : [], theirs && town ? town.new_rule : null);
   }
 }

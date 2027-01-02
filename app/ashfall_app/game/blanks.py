@@ -39,11 +39,14 @@ def _named(catalogue: Catalogue, facts: KeptFacts, person: str) -> str:
     return called(catalogue.named.get(person, ()), PersonId(person), facts)
 
 
-def _deep_down(catalogue: Catalogue, facts: KeptFacts) -> Answer:
-    person = facts.value((Fact.STATE, "deep_down"))
-    if not isinstance(person, str):
-        raise NoNumber("nobody is down below")
-    return _named(catalogue, facts, person)
+def _held(state: str) -> Callable[[Catalogue, KeptFacts], Answer]:
+    """Whoever a state holds, by name."""
+    def who(catalogue: Catalogue, facts: KeptFacts) -> Answer:
+        person = facts.value((Fact.STATE, state))
+        if not isinstance(person, str):
+            raise NoNumber(f"{state} holds nobody")
+        return _named(catalogue, facts, person)
+    return who
 
 
 def _post_dwellers(catalogue: Catalogue, facts: KeptFacts) -> Answer:
@@ -66,7 +69,8 @@ WALKERS = "davy", "lettice", "baldwin", "nest"
 CRACKS = "crack_1", "crack_2", "crack_3"
 """The trips down, in the order they are made."""
 WHO: Mapping[str, Callable[[Catalogue, KeptFacts], Answer]] = {
-    "deep_down_name": _deep_down, "post_dwellers": _post_dwellers, "crack_walker": _crack_walker}
+    "deep_down_name": _held("deep_down"), "post_dwellers": _post_dwellers, "crack_walker": _crack_walker,
+    "taken_name": _held("taken_is"), "beside_name": _held("beside_is")}
 """The `game:` names that are people, called as the sheets call them by the facts the line is said by."""
 
 OWED: Mapping[str, tuple[str, ...]] = {
@@ -74,10 +78,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E8": tuple("""
         game:days_courses_up""".split()),
     "E9": tuple("""
-        game:beside_name game:bowls_tonight
-        game:days_light_work_left game:days_lying_in_left game:taken_name
-        game:clerk_names_left game:party_water_burning
-        game:frost_down game:hours_till_wake
+        game:clerk_names_left game:hours_till_wake
         game:days_grace_born
         game:watch_sacks_night game:woodshed_nights game:coat_nights
         game:deaths_risen game:william_away game:days_william_next

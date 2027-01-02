@@ -198,6 +198,8 @@ class FeltMix(Wire):
     """Whose of `days` it is."""
     waiting: list[int]
     """Its rules under its name: places in the `rules` of that day."""
+    new_rule: TapRule
+    """What its "New rule" is filled in with: the first job of the need that its people can do, which may not be the player's."""
 
 
 class Felt(Wire):
@@ -223,7 +225,7 @@ class Felt(Wire):
     new_rule: TapRule | None
     """What "New rule" is filled in with. Null: the Rules page isn't there, or no job can be ruled."""
     for_mix: FeltMix | None
-    """Under the player's: the town mix that has `new_rule` too. Null: none has anybody who can do its job."""
+    """Under the player's: the town mix that a rule on the need is offered for too. Null: none has anybody who can do one of its jobs."""
 
 
 class Camp(Wire):

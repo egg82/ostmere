@@ -215,11 +215,13 @@ class FeltOutView:
 
 @dataclass(frozen=True)
 class FeltMixView:
-    """The town mix that a rule on the need is offered for too: the one with the most people among those with somebody who can do `new_rule`'s job."""
+    """The town mix that a rule on the need is offered for too: the one with the most people among those with somebody who can do one of its jobs."""
 
     owner: CrewId
     waiting: tuple[int, ...]
     """As FeltView.waiting, by their place among the mix's own rules."""
+    new_rule: TapRule
+    """The mix's own: the first of the jobs that its people can do, which may not be the player's."""
 
 
 @dataclass(frozen=True)

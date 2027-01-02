@@ -9,6 +9,7 @@ from ...design.ids import BeatId, EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import listed
 from ...engine.core.ids import AnswerId, CardId, OfferId
+from ..cards import goes_now
 from ..hands.pace import whole_scribes
 from ..limits.kinds import IN_HOURS
 from ..placing.scribes import clerks
@@ -114,11 +115,40 @@ def _nights_out(town: TownAsked) -> Fraction:
     return Fraction(min(5, nights_till(town, stone)))
 
 
+def _since_birth(town: TownAsked) -> int:
+    """As the states lying_in and light_work count it: from whichever of the two scenes was first."""
+    return max((days for scene in ("birth_night", "night_far")
+                if isinstance(days := town.facts.value((Fact.DAYS, BeatId(scene))), int)), default=0)
+
+
+def _lying_in_days(town: TownAsked) -> Fraction:
+    effects = town.catalogue.effects
+    hard = town.facts.value((Fact.STATE, "birth_was")) == "hard"
+    return amount(effects[EffectId("iv-5/r_lying_in")]) + (amount(effects[EffectId("iv-5/r_lying_in_hard")]) if hard else 0)
+
+
+def _days_left(states: tuple[str, ...], length: Callable[[TownAsked], Fraction]) -> Callable[[TownAsked], Answer]:
+    def left(town: TownAsked) -> Fraction:
+        if not any(town.facts.holds(Atom(Fact.STATE, state)) for state in states):
+            raise NoNumber(f"none of {states} holds")
+        return length(town) - _since_birth(town)
+    return left
+
+
+def _party_water_burning(town: TownAsked) -> Fraction:
+    trip = goes_now(town.at.town, town.catalogue.cards[CardId("water_burning")])
+    if trip is None:
+        raise NoNumber("nobody would go")
+    return Fraction(len(trip.people))
+
+
 STONE = "lift_long", "lift_short"
 """The same job in two lengths, of which one is open."""
 SPARE_BEDS = 4
 """Spare for walked-home clerks at the act's start (path IV-1; the state beds_full is full at this many)."""
 FINGERS = "whole", "one", "two", "three"
+FROST_DAYS = 2
+"""As far as the state frost_down counts (`days:…<2` in its rule)."""
 STORY_NAMES: Mapping[str, Callable[[TownAsked], Answer]] = {
     "scribes_whole": lambda town: Fraction(len(whole_scribes(town.at.town))), "scribes_free": _scribes_free,
     "days_baldwin_came": _days_baldwin_came,
@@ -128,4 +158,7 @@ STORY_NAMES: Mapping[str, Callable[[TownAsked], Answer]] = {
     "beds_empty": _beds_empty, "card_days_kate": _card_days_kate, "city_walkers_gone": _city_walkers_gone,
     "days_denis_gate": lambda town: Fraction(_days_since(town, "watch_ask")), "days_last_still": _days_last_still,
     "nights_out_share": _nights_out, "days_order_changed": _days_order_changed, "fingers_lost": _fingers_lost,
+    "days_lying_in_left": _days_left(("lying_in",), _lying_in_days),
+    "days_light_work_left": _days_left(("lying_in", "light_work"), lambda town: amount(town.catalogue.effects[EffectId("iv-5/r_light_work")])),
+    "party_water_burning": _party_water_burning, "frost_down": lambda town: Fraction(FROST_DAYS),
 }
