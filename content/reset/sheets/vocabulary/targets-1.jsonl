@@ -448,6 +448,7 @@
 {"field": "of", "phrase": "meals", "kind": "store", "ids": ["meals"]}
 {"field": "of", "phrase": "meat", "kind": "store", "ids": ["meat"]}
 {"field": "of", "phrase": "meet_walk", "kind": "card", "ids": ["iii-2/meet_walk"]}
+{"field": "of", "phrase": "mine", "on": ["hours"], "kind": "crew", "ids": ["mine"]}
 {"field": "of", "phrase": "mining", "kind": "skill", "ids": ["mining"]}
 {"field": "of", "phrase": "mourner_hair", "kind": "store", "ids": ["mourner_hair"]}
 {"field": "of", "phrase": "names", "kind": "store", "ids": ["names"]}
