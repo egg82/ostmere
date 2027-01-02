@@ -290,6 +290,7 @@
 {"stretch": "ii-6", "from": "o_swarm.drop's moth dust", "source": "80"}
 {"stretch": "ii-6", "from": "pale ash in the store", "source": "store:pale_ash"}
 {"stretch": "ii-6", "from": "r_bend_lamp", "source": "abs(rate:ii-6/r_bend_lamp)"}
+{"stretch": "ii-6", "from": "r_bend_found", "source": "rate:ii-6/r_bend_found", "as": "noun:hour"}
 {"stretch": "ii-6", "from": "r_bend_true", "source": "rate:ii-6/r_bend_true", "as": "noun:hour"}
 {"stretch": "ii-6", "from": "r_burned_film, as a percent", "source": "rate:ii-6/r_burned_film * 100"}
 {"stretch": "ii-6", "from": "r_burned_film, in a hundred", "source": "rate:ii-6/r_burned_film * 100"}
