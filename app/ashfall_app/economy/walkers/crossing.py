@@ -1,12 +1,13 @@
 """How long a card's walk takes with the rates on its time: its own seconds, and the crossing's."""
 from collections.abc import Mapping
+from dataclasses import replace
 from fractions import Fraction
 
 from ...design.cards import ByParty, Card
 from ...design.conditions import Atom, Fact, Op
 from ...design.effects import CardTarget, Do, Effect, Event, Flow, Measured, Per, StateTarget
 from ...design.ids import alone
-from ..state import Trip
+from ..state import Economy, Trip
 from ..stores import Town, acts, number_of
 from .road_loads import UNPLACED, unplaced
 
@@ -41,6 +42,20 @@ def hours_of(town: Town, card: Card, seconds: int, trip: Trip | None) -> tuple[F
     if town.facts.holds(AT_WATCH) and _the_player(card, trip):
         crossing = Fraction(0)
     return max(Fraction(0), own), max(Fraction(0), crossing)
+
+
+def half(town: Town, card: Card, trip: Trip | None) -> int:
+    """Seconds of the one way over the flats, there or back."""
+    return int(hours_of(town, card, 0, trip)[1] / 2)
+
+
+def set_out(town: Town, card: Card) -> Economy:
+    """A party on a job in a street has just left: its `back_at` is when what it does over there is done (cardlife/same_stay.py)."""
+    state = town.economy.cards[card.id]
+    if state.trip is None or state.ends is None or card.street is None or not card.crosses or (card.stages or 1) > 1:
+        return town.economy
+    trip = replace(state.trip, back_at=state.ends - half(town, card, state.trip))
+    return replace(town.economy, cards={**town.economy.cards, card.id: replace(state, trip=trip)})
 
 
 def _the_player(card: Card, trip: Trip | None) -> bool:

@@ -63,7 +63,7 @@ class Known:
         economy = self.raw
         times = [economy.dusk, *(when for hurt in economy.hurts for when in (hurt.bed_until, hurt.work_until)),
                  *(load.lands_at for load in economy.loads), *coming(economy, self.ways[0][1].town.plan.catalogue), *(state.ends for state in economy.cards.values() if state.ends is not None),
-                 *(since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL))]
+                 *(state.trip.back_at for state in economy.cards.values() if state.trip), *(since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL))]
         return min((when for when in times if when > economy.time), default=economy.time)
 
     @cached_property

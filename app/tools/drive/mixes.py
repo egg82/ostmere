@@ -119,7 +119,8 @@ def _wanted(eyes: Eyes, has: dict[CardId, int]) -> list[CardId]:
     """What the page names for a need that is felt, what somebody eats or burns and is low, then what a goal's job lacks and nothing in
     the mix brings."""
     used = [MEALS, *(s.store for s in eyes.view.stores if s.drains)]
-    out = [card for need in eyes.view.felt for card in need.helps if card in eyes.takes and eyes.makes(card)]   # a rest goes by Next
+    out = [card for need in eyes.view.felt for card in need.helps   # a rest goes by Next, and more hands don't help a job that is short itself
+           if card in eyes.takes and eyes.makes(card) and card not in eyes.waits]
     out += [job for store in dict.fromkeys(used) if store in eyes.low and (job := eyes.job_for(store))]
     out += [job for job in eyes.for_goal() if job not in has]
     return list(dict.fromkeys(out))[:CHANGES]

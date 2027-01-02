@@ -15,6 +15,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .walkers.bar import walked
+from .walkers.crossing import set_out
 from .cardlife.comes_round import not_yet
 from .cardlife.odds import odds_now, parts
 from .changes import ends
@@ -161,6 +162,7 @@ def started(town: Town) -> Economy:
             town = replace(town, economy=start(town, card))
             if before is None and (trip := state_of(town.economy, card.id).trip):
                 town = replace(town, economy=taken_along(town, card, trip))
+                town = replace(town, economy=set_out(town, card))
     return town.economy
 
 

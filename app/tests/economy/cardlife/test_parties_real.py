@@ -71,7 +71,7 @@ def test_only_a_card_that_crosses_takes_the_day_over_the_flats(made: Catalogue) 
     for name in ("search_upper", "lens_loft", "deep_walk", "tahr_hunt"):
         card = made.cards[CardId(name)]
         base, more = hours_gone(made, card), hours_gone(made, card, "iv-2/r_trip")
-        assert base and more == base + (DAY if sheets[name].get("crosses") else 0)
+        assert base and more == base + (0 if not sheets[name].get("crosses") else DAY // 2 if card.street else DAY)  # told over there in a street
 
 
 def test_every_state_that_keeps_people_home_is_on_every_walk(made: Catalogue) -> None:
