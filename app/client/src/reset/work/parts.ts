@@ -2,6 +2,7 @@
 // view, so one that holds a control keeps the control's node. To add one, write it in a file of its own and add its row to PARTS.
 import { el } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
+import { barsPart } from "../party/bars";
 import { boardPart } from "../party/board";
 import { changeablePart } from "../questions/changeable";
 import { askPart } from "./ask";
@@ -36,4 +37,4 @@ function wordsPart(ctx: ScreenContext): Part {
 }
 
 /** Settings and the party board go before the button (SC27 to SC30). */
-export const PARTS: readonly ((ctx: ScreenContext) => Part)[] = [wordsPart, stagesPart, whoPart, settingsPart, changeablePart, boardPart, askPart, tapPart, takeBackPart];
+export const PARTS: readonly ((ctx: ScreenContext) => Part)[] = [wordsPart, barsPart, stagesPart, whoPart, settingsPart, changeablePart, boardPart, askPart, tapPart, takeBackPart];

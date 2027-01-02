@@ -102,6 +102,8 @@ def _word(d: Desk, why: Why, short_of: int | None) -> str:
     page = d.words.page
     if why is Why.PARTY_SIZE and short_of is not None:
         return page.get("need_more_people", "").replace("{n}", str(short_of)) if short_of > 0 else page.get("party_full", "")
+    if why is Why.BAR_FULL and f"state:{OWN[why]}" not in d.words.own:
+        why = Why.LEFT_OUT   # the sheets have no word for it yet, and this one is true of it
     return d.words.own.get(f"state:{OWN.get(why, CANT)}", page.get(CANT, ""))
 
 

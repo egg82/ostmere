@@ -189,6 +189,8 @@ class Card:
     between: EffectId | None = None
     """The rate that says how long after one party left the next goes by itself (EN89). Once it has had its first, it has no last."""
     home_between: bool = False
+    bars: bool = False
+    """It shows the walkers' bars."""
     """Its party carries its loads: while the next one can't be paid for, they are at home (the targets' "hauler" row)."""
     more_hh: Cases[Fraction] = ()
     """Hand-hours that rates ask of each stage on top of `work_hh`, each while it holds."""

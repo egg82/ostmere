@@ -21,6 +21,13 @@
 .could-go.kept > .candidate[aria-disabled="true"] > .person-box { height: 0; margin-top: .95rem; border: 0; border-top: 2px solid var(--ink-dim); }
 .could-go.kept > .candidate[aria-disabled="true"] .person-name { font-weight: 400; color: var(--ink-dim); }
 .could-go.kept > .candidate[aria-disabled="true"] > .face { filter: grayscale(1); opacity: .55; }
+.walkers-bar { display: flex; align-items: center; gap: .4rem; }
+.walkers-track { flex: 1 1 0; max-width: 9rem; height: 4px; background: var(--track); position: relative; }
+.walkers-track::before, .walkers-track::after { content: ""; position: absolute; inset: 0; background: var(--ink-dim); transform: scaleX(var(--full)); transform-origin: 0 0; }
+.walkers-track::before { transform: scaleX(var(--then)); opacity: .45; }
+.walkers-now { min-width: 2.6rem; text-align: right; color: var(--ink-hi); }
+.walkers-bars { list-style: none; margin: .6rem 0 0; padding: 0; font-variant-numeric: tabular-nums; }
+.walkers-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: .5rem; padding: .15rem 0; }
 .why-kept { display: block; color: var(--ink); }
 .with-them { display: flex; flex-wrap: wrap; gap: .1rem .3rem; }
 .figure { display: inline-flex; align-items: center; gap: .3rem; min-width: 4rem; font-weight: 700; color: var(--ink-hi); }

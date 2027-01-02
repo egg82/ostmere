@@ -93,6 +93,16 @@ class Candidate(Wire):
     """With them along, or in the one's place on a card that takes one. Null: they can't go, there is no room, or the card has no odds."""
 
 
+class Bar(Wire):
+    """A walker's bar, 0 to 100."""
+
+    person: Id
+    name: Words
+    now: int
+    adds: int
+    """What the walk would put on it. 0: nothing, or it is shown with no walk."""
+
+
 class Party(Wire):
     """One party on one card, before anybody is sent."""
 
@@ -119,6 +129,8 @@ class Party(Wire):
     fuel: list[Amount]
     hurts: list[Hurt]
     """Those a hurt keeps from this card, in the party or not. These times say why better than `kept` and `because` do."""
+    bars: list[Bar]
+    """Of `going` and `others`, each of these as if they went too. Empty: the card's walks put nothing on anybody's."""
 
 
 class Hour(Wire):
@@ -242,3 +254,5 @@ class Card(Wire):
     round_hour: Hour | None
     """What the round of a job that never ends takes and makes in an hour at it, at the pace a mix works it, for "Add job". Null: the job
     ends, has no round (`hour` says it) or is a party's."""
+    bars: list[Bar]
+    """Of everybody who has one, on the card that shows them. Empty on every other."""

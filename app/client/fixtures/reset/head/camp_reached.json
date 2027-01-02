@@ -136,7 +136,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c02",
@@ -250,7 +251,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c03",
@@ -371,7 +373,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c04",
@@ -471,7 +474,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    }
   ],
   "others_jobs": [],

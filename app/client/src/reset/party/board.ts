@@ -9,6 +9,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
 import type { Card } from "../work/facts";
 import type { Drawn, Part } from "../work/parts";
+import { walkersBar } from "./bars";
 import { Foot } from "./foot";
 import { hurtOf } from "./hurt";
 import { oddsWith, outcomesOf } from "./odds";
@@ -118,9 +119,10 @@ class Board implements Part {
     const hurt = this.last && hurtOf(this.ctx, this.last, t.id);
     const now = party?.others.find((o) => o.person === t.id);
     const under = party && !picked && now?.odds?.known ? oddsWith(this.ctx, outcomesOf(party), party.odds?.chances ?? null, now.odds.chances) : [];
+    const bar = this.last?.bars.find((b) => b.person === t.id);
     this.rows.get(t.id)!.draw({
       name: t.name, picked, full: card.most > 1 && ids.length >= card.most, under,
-      kept: hurt ?? other?.kept ?? this.last?.cannot_go.find((k) => k.person === t.id)?.because ?? null, hurt: hurt !== null,
+      kept: hurt ?? other?.kept ?? this.last?.cannot_go.find((k) => k.person === t.id)?.because ?? null, hurt: hurt !== null, bar: bar ? walkersBar(this.ctx, bar) : null,
     });
   }
 

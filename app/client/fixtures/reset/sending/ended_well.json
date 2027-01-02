@@ -874,7 +874,8 @@
        "bed_until": 17193600,
        "work_until": 17539200
       }
-     ]
+     ],
+     "bars": []
     },
     "usual": [
      "p00",
@@ -925,7 +926,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c21",
@@ -998,7 +1000,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c22",
@@ -1071,7 +1074,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c23",
@@ -1145,7 +1149,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c24",
@@ -1220,7 +1225,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c25",
@@ -1294,7 +1300,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c26",
@@ -1365,7 +1372,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    }
   ],
   "others_jobs": [],

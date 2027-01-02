@@ -132,7 +132,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c01",
@@ -232,7 +233,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c02",
@@ -332,7 +334,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c03",
@@ -432,7 +435,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c04",
@@ -532,7 +536,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c05",
@@ -632,7 +637,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c06",
@@ -732,7 +738,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c07",
@@ -832,7 +839,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c08",
@@ -927,7 +935,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c09",
@@ -1022,7 +1031,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c10",
@@ -1117,7 +1127,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    },
    {
     "card": "c11",
@@ -1212,7 +1223,8 @@
     "makes_whole": [],
     "hour": null,
     "fill": null,
-    "round_hour": null
+    "round_hour": null,
+    "bars": []
    }
   ],
   "others_jobs": [],

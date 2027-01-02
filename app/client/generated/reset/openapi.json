@@ -1088,6 +1088,35 @@
         "description": "A moment, in seconds since the save began.",
         "type": "integer"
       },
+      "Bar": {
+        "additionalProperties": false,
+        "description": "A walker's bar, 0 to 100.",
+        "properties": {
+          "person": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "now": {
+            "title": "Now",
+            "type": "integer"
+          },
+          "adds": {
+            "description": "What the walk would put on it. 0: nothing, or it is shown with no walk.",
+            "title": "Adds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "person",
+          "name",
+          "now",
+          "adds"
+        ],
+        "title": "Bar",
+        "type": "object"
+      },
       "BeginRequest": {
         "additionalProperties": false,
         "description": "A new game, for a browser or an account that has none. One that has a game keeps it and opens it.",
@@ -2162,6 +2191,14 @@
               }
             ],
             "description": "What the round of a job that never ends takes and makes in an hour at it, at the pace a mix works it, for \"Add job\". Null: the job\nends, has no round (`hour` says it) or is a party's."
+          },
+          "bars": {
+            "description": "Of everybody who has one, on the card that shows them. Empty on every other.",
+            "items": {
+              "$ref": "#/components/schemas/Bar"
+            },
+            "title": "Bars",
+            "type": "array"
           }
         },
         "required": [
@@ -2228,7 +2265,8 @@
           "makes_whole",
           "hour",
           "fill",
-          "round_hour"
+          "round_hour",
+          "bars"
         ],
         "title": "Card",
         "type": "object"
@@ -5701,6 +5739,14 @@
             },
             "title": "Hurts",
             "type": "array"
+          },
+          "bars": {
+            "description": "Of `going` and `others`, each of these as if they went too. Empty: the card's walks put nothing on anybody's.",
+            "items": {
+              "$ref": "#/components/schemas/Bar"
+            },
+            "title": "Bars",
+            "type": "array"
           }
         },
         "required": [
@@ -5717,7 +5763,8 @@
           "coats",
           "food_units",
           "fuel",
-          "hurts"
+          "hurts",
+          "bars"
         ],
         "title": "Party",
         "type": "object"
@@ -9565,6 +9612,7 @@
           "left_out",
           "hurt",
           "dog_alone",
+          "bar_full",
           "party_size",
           "not_offered",
           "bad_shape",
