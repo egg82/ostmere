@@ -14,7 +14,6 @@ from ...design.sum_language import Ref
 from ...engine.core.ids import AnswerId, OfferId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..cardlife.odds import odds_of, percents
-from ..cardlife.parties import hours_of, with_rates
 from ..cards import base, goes_now, state_of
 from ..changes import price as price_of
 from ..hands.gives import an_hour
@@ -23,6 +22,7 @@ from ..settling.by_facts import people_in
 from ..skills.tops import paced
 from ..stages import OWN_DAYS, own_days, price
 from ..stores import acts_now, amount_in, cap, cut, mouths
+from ..walkers.crossing import hours_of, with_rates
 from .asked import HOUR, TownAsked, amount, of, there
 from .named import NAMED
 from .share_days import full_days, share_days
