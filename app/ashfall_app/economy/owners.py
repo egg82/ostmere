@@ -10,6 +10,7 @@ from ..design.compile.cards import stage_hours
 from ..design.compile.heaps import at_place, on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId
+from .walkers.bar import of_a_night, of_a_walk
 from .cardlife.odds import built
 from .cardlife.places import seats
 from .food import IN_THE_POT
@@ -73,7 +74,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.STORE: {"packs": 1}, On.YIELD: {"loads": 2}},
     "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
     # Ruling 1093: what `unread` finds, of the later acts.
-    "1093": {On.TIME: {"state": 22, "person": 11, "crew": 3}, On.MARK: {"mark": 10}, On.LESSER_NEED: {"lesser_need": 16},
+    "1093": {On.TIME: {"state": 22, "person": 11, "crew": 3}, On.MARK: {"mark": 1}, On.LESSER_NEED: {"lesser_need": 16},
              On.SHARE: {"times": 3}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
@@ -133,6 +134,8 @@ def unread(effect: Effect) -> str | None:
         kinds = (("state", StateTarget), ("person", PersonTarget), ("crew", CrewTarget))
         word = next((word for word, kind_of in kinds if all(isinstance(t, kind_of) for t in effect.reaches)), None)
         return None if word == "person" and effect.hurt else word
+    if effect.on is On.MARK and (of_a_walk(effect) or of_a_night(effect)):
+        return None
     if effect.on in (On.MARK, On.LESSER_NEED):
         return effect.on.value
     if effect.on is On.SHARE and effect.op is Do.TIMES:

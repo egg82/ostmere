@@ -42,7 +42,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...story.lines import word
 from ..page import CardLook
 from ..views.choices import CardView, Hour
-from .party import if_empty
+from .party import bars_of, if_empty
 from .picked import could_go, lacks, not_built, waits_to_be_sent
 from .seen import could_start
 from ..sharing import asks_share, later_stage, short_of, tapped_short
@@ -181,7 +181,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         times=times_done(d.save.economy, card, d.facts, (d.catalogue.cards[old] for old in places_taken(d.at.town).get(card.id, ()))), progress=progress(d, card, state, turn),
         gives=tuple(sorted(store for store in d.catalogue.named_stores if gives(card, store, d.facts.holds))),
         makes=_amounts(d, one_round.makes(town, card)), makes_whole=() if card.standing else tuple(s for s, n in _amounts(d, one_round.makes(town, card)) if past_room(town, s, n, card.comes_again)),
-        hour=_hour(d, state, one_round.an_hour(d.at.town, card)), round_hour=_hour(d, state, one_round.round_by_hour(d.at.town, card)))
+        hour=_hour(d, state, one_round.an_hour(d.at.town, card)), round_hour=_hour(d, state, one_round.round_by_hour(d.at.town, card)), bars=bars_of(d) if card.bars else ())
     return by_days(d, card, state, made)
 
 

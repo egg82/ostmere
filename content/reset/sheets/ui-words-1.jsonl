@@ -100,7 +100,7 @@
 {"id": "map_stair", "kind": "screen", "text": "Lamps on the deep stair: {n}", "where": "the lift's page", "serves": "SC3", "from": "new", "fills": {"n": "stage:lampway"}}
 {"id": "party_four", "kind": "screen", "text": "There's room for a fourth person.", "where": "party board, deep walks", "serves": "SC3", "from": "new"}
 {"id": "post_quiet_line", "kind": "screen", "text": "If nobody sits up at the Ashwood post, raiders on the road get away with more.", "where": "raid line", "serves": "SC3", "from": "new"}
-{"id": "bar_says", "kind": "screen", "text": "{name}'s bar is at {n} out of 100.", "where": "the walkers' bar, for a screen reader", "serves": "SC3", "from": "new"}
+{"id": "bar_says", "kind": "state", "text": "{name}'s bar is at {n} out of 100.", "where": "the walkers' bar, for a screen reader", "serves": "SC27", "from": "new"}
 {"id": "hunt_wolf=won", "kind": "outcome", "text": "the wolf is killed", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
 {"id": "got_away", "kind": "outcome", "text": "it gets away", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
 {"id": "knocked_down", "kind": "outcome", "text": "somebody is knocked down", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}

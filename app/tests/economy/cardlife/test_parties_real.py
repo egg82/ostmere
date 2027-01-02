@@ -10,7 +10,9 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import Meant, On, StateTarget
 from ashfall_app.design.evaluate import first
-from ashfall_app.design.ids import EffectId, StateId
+from ashfall_app.design.ids import EffectId, PersonId, StateId
+from ashfall_app.economy.walkers import bar
+from ashfall_app.economy.cardlife.parties import Why, party_now
 from ashfall_app.economy.cards import send, state_of
 from ashfall_app.economy.loop import NOW
 from ashfall_app.economy.stages import goes
@@ -88,3 +90,24 @@ def test_the_times_that_are_not_a_trips_own_say_which(made: Catalogue) -> None:
     meant = {e.id: e.meant for e in made.effects.values() if e.on is On.TIME and e.meant}
     assert meant == {"iii-8/r_run_days": Meant.BETWEEN,
                      **{i: Meant.WORK for i in ("i-6/r_cart", "i-6/r_robert_bench", "i-7/r_bread_road", "i-7/r_press_tired", "i-7/r_lead_martin")}}
+
+
+def test_walks_fill_a_bar_until_one_more_would_and_the_nights_at_home_empty_it(made: Catalogue) -> None:
+    """2045, by the sheets' own rates: one that bar.py no longer knows moves nothing, and nobody would see it."""
+    card = made.cards[CardId("lens_walk")]
+    assert isinstance(card.doer, ByParty)
+    only = replace(card, when=ALWAYS, outcomes=(), doer=replace(card.doer, leaves_out=()))
+    acting = {EffectId(e): replace(made.effects[EffectId(e)], when=ALWAYS) for e in ("iv-1/r_mark_room", "iv-1/r_mark_night")}
+    town = replace(made, cards={card.id: only}, effects=acting, people={p: (Case(ALWAYS, True),) for p in made.people}, questions={}, states={})
+    who = tuple(map(PersonId, ("player", "hugh", "lewis")))
+    stock = holding(**{str(s): 900 for case in card.inputs for s in case.value})
+    loop = Played(send(replace(stock, tallies={"bar:hugh": 15, "bar:giles": 15}), card.id, who), town, OPEN, NOW)
+    assert loop.run(40 * DAY)
+    assert {name: n for name, n in loop.economy.tallies.items() if name.startswith(bar.BAR)} == {"bar:hugh": 50, "bar:lewis": 35, "bar:giles": 15}
+
+    def kept(hugh: int) -> dict[str, Why]:
+        home = replace(loop.now().town, economy=replace(stock, tallies={"bar:hugh": hugh}))
+        return {c.person: c.why for c in party_now(replace(home, economy=send(home.economy, card.id, who)), only).cant}
+    assert kept(65) == {"hugh": Why.BAR} and kept(64) == {}
+    at_home = replace(loop.now().town, economy=replace(stock, tallies={"bar:hugh": 65, "bar:lewis": 15}))
+    assert bar.paled(at_home).tallies == {"bar:hugh": 50}
