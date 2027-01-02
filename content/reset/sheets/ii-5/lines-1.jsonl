@@ -288,7 +288,7 @@
 {"id": "card_build_2_me", "in": "card:card_build_2_me", "seq": 1, "who": "telling", "when": "always", "text": "An evening of yours, up under the hall's roof with a lamp.", "from": "new"}
 {"id": "o_build_2_me.1", "in": "o_build_2=me", "seq": 1, "who": "richard", "when": "always", "text": "Will you go up first, and take the lamp with you?", "from": "new"}
 {"id": "btn_build_2_richard", "in": "card:btn_build_2_richard", "seq": 1, "who": "telling", "when": "always", "text": "Let Richard learn it", "from": "new"}
-{"id": "card_build_2_richard", "in": "card:card_build_2_richard", "seq": 1, "who": "telling", "when": "(o_build=richard | o_build=left)", "text": "An evening of Richard's. It's his second lesson, so after this he looks after the palisade and the roofs himself. He'll say a day ahead what's going to fall.", "from": "new"}
+{"id": "card_build_2_richard", "in": "card:card_build_2_richard", "seq": 1, "who": "telling", "when": "(o_build=richard | o_build=left)", "text": "An evening of Richard's. It's his second lesson, so after this he looks after the palisade and the roofs himself.", "from": "new"}
 {"id": "card_build_2_richard.2", "in": "card:card_build_2_richard", "seq": 1, "who": "telling", "when": "always", "text": "An evening of Richard's, up under the hall's roof.", "from": "new"}
 {"id": "o_build_2_richard.1", "in": "o_build_2=richard", "seq": 1, "who": "richard", "when": "always", "text": "Will somebody hold the ladder for me?", "from": "new"}
 {"id": "o_build_2_left.1", "in": "o_build_2=left", "seq": 1, "who": "richard", "when": "always", "text": "Shall I go up by myself, then? Isn't one of those poles a thumb short of the wall?", "from": "new"}

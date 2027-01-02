@@ -23,7 +23,7 @@ class EffectSheets:
     problems: list[str] = field(default_factory=list[str])
 
 
-NARROWED = frozenset({"i-6/r_ash_beds_crop", "ii-6/r_bend_found", "iv-5/r_birth_odds_both", "iv-5/r_birth_odds_one",
+NARROWED = frozenset({"i-6/r_ash_beds_crop", "iv-5/r_birth_odds_both", "iv-5/r_birth_odds_one",
                       "iv-6/r_ash_lamps"})
 """The rates that a phrase of the targets still gives a condition their own `when` doesn't say (ruling 1092). It only shrinks."""
 type Sheets = Mapping[str, list[tuple[str, Record]]]
