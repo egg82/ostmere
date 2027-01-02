@@ -205,7 +205,7 @@ def line_waits(town: Town, card: Card) -> Refusal | None:
 
 def _short_of(town: Town, card: Card, takes: Mapping[StoreId, int]) -> tuple[tuple[StoreId, int], ...]:
     pile = state_of(town.economy, card.id).pile
-    return tuple((s, less) for s, n in takes.items() if (less := n - pile.get(s, 0) - spare(town, s)) > 0)
+    return tuple((s, less) for s, n in takes.items() if (less := n - pile.get(s, 0) - spare(town, s, card)) > 0)
 
 
 def _cant_start(town: Town, card: Card, takes: Mapping[StoreId, int]) -> Refusal | None:
@@ -235,6 +235,5 @@ def mix_row(town: Town, entry: QueuedMix) -> QueueRow:
 
 def lacking_of(town: Town, card: Card) -> tuple[tuple[StoreId, int, int], ...]:
     """Each store that has less than one round takes: what there is towards it, and what it takes."""
-    state = state_of(town.economy, card.id)
     return tuple((store, have, need) for store, need in one_round.takes(town, card).items()
-                 if (have := one_round.towards(town, state, store)) is None or have < need)
+                 if (have := one_round.towards(town, card, store)) is None or have < need)

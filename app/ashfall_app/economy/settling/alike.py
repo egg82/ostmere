@@ -102,7 +102,7 @@ def _lines(at: Instant) -> Iterator[tuple[StoreId, int]]:
     yield from marks(town)
     yield from ((pause.store, pause.resume_at) for pause in town.economy.pauses)
     yield from ((b.reserve, math.ceil(b.floor * QUANTITY_SCALE) + 1) for b in open_backings(town))
-    yield from ((store, left + floor(town, store)) for (_, store), left in (*at.wants.items(), *at.lacks.items()))
+    yield from ((store, left + floor(town, store, town.plan.catalogue.cards[card])) for (card, store), left in (*at.wants.items(), *at.lacks.items()))
     for store, top in at.caps.items():
         hour, least = an_hour(at, store), floor(town, store)
         yield from ((store, line) for line in (1, least + 1, least + hour, top - hour, top, top + 1))
@@ -187,7 +187,7 @@ def _same_want(known: Known, was: Economy, now: Economy, card: CardId, store: St
         for left in (of.get((card, store)) for of in (at.wants, at.lacks)):
             if left is None:
                 continue
-            whole, least = left + _pile(before, card).get(store, 0), floor(at.town, store)
+            whole, least = left + _pile(before, card).get(store, 0), floor(at.town, store, at.town.plan.catalogue.cards[card])
             a, b = (whole - _pile(of, card).get(store, 0) for of in (was, now))
             if a <= 0 or b <= 0 or (amount_in(was, store) >= a + least) != (amount_in(now, store) >= b + least):
                 return False

@@ -86,7 +86,7 @@ def goes_now(town: Town, card: Card) -> Trip | None:
 def lacking(town: Town, card: Card) -> tuple[StoreId, ...]:
     """The stores where the pile and what is there come to less than that. A store always has room for the largest single price."""
     pile = state_of(town.economy, card.id).pile
-    return tuple(store for store, n in asks(town, card, goes_now(town, card)).items() if n - pile.get(store, 0) > spare(town, store))
+    return tuple(store for store, n in asks(town, card, goes_now(town, card)).items() if n - pile.get(store, 0) > spare(town, store, card))
 
 
 def _untapped(town: Town, card: Card) -> bool:

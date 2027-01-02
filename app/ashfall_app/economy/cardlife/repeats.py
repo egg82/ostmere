@@ -93,10 +93,11 @@ def asked(at: Instant) -> Iterator[int]:
     """When a store comes to hold what a card or a line needs to begin, or no longer does, and when a hurt is over. The loop doesn't stop
     for all of these: as a bar ends is when they are read."""
     town, economy = at.town, at.town.economy
-    marks = [(store, left) for (_, store), left in (*at.wants.items(), *at.lacks.items())]
-    marks += [need for card in lines_of(town) for need in (needs_of(town, rest_of(economy, card)) or {}).items()]
-    for store, needs in marks:
-        rate, more = at.table.rates.get(store, NONE), needs + floor(town, store) - amount_in(economy, store)
+    cards = town.plan.catalogue.cards
+    marks = [(store, left + floor(town, store, cards[card])) for (card, store), left in (*at.wants.items(), *at.lacks.items())]
+    marks += [(store, n + floor(town, store)) for card in lines_of(town) for store, n in (needs_of(town, rest_of(economy, card)) or {}).items()]
+    for store, mark in marks:
+        rate, more = at.table.rates.get(store, NONE), mark - amount_in(economy, store)
         if (when := reaches(rate, economy.time, more if rate > 0 else more - 1)) is not None:
             yield when
     yield from (when for hurt in economy.hurts for when in (hurt.bed_until, hurt.work_until) if when > economy.time)

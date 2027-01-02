@@ -110,7 +110,7 @@ class _Watch:
                 was[store] = is_so
         waits = dict[CardId, list[tuple[bool, Fraction, StoreId]]]()
         for (card, store), left in at.wants.items():
-            if (more := left - spare(at.town, store)) > 0 and card in self._stage and self._at_stage(economy, card) == self._stage[card]:
+            if (more := left - spare(at.town, store, at.town.plan.catalogue.cards[card])) > 0 and card in self._stage and self._at_stage(economy, card) == self._stage[card]:
                 comes = at.table.rates.get(store, Fraction(0)) + at.table.piles.get((card, store), Fraction(0))
                 waits.setdefault(card, []).append((comes <= 0, more / comes if comes > 0 else Fraction(more), store))
         self.short |= {card: max(stores)[2] for card, stores in waits.items()}
@@ -153,7 +153,7 @@ def _by_mix(save: Save, catalogue: Catalogue) -> tuple[Desk, Instant]:
 def _of_store(d: Desk, at: Instant, store: StoreId) -> Iterator[GoalView]:
     town, there = at.town, amount_in(at.town.economy, store)
     room, name = cap(town, store), d.words.own.get(f"item:{store}", "")
-    asked = [n - state_of(town.economy, card.id).pile.get(store, 0) + floor(town, store) for card in d.cards
+    asked = [n - state_of(town.economy, card.id).pile.get(store, 0) + floor(town, store, card) for card in d.cards
              if (n := asks(town, card, None).get(store))]
     levels = [StoreAt(store, min(open_))] if (open_ := [n for n in asked if there < n <= room]) else []
     shares = [StoreShare(store, bp) for bp in SHARES] if room < NO_CAP else []

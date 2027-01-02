@@ -62,10 +62,11 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
         least, level = gathers_from(town, store) or (0, 0)
         under = tuple(use.source for use in running if any(s == store for s, _ in use.takes)) if there < least else ()
         job, left_by = (None, under) if under else aside.get(store, (spare_to.get(store) if full else first.get(store) if there >= least else None, ()))
+        kept_from_job = job is None or floor(town, store, town.plan.catalogue.cards[job]) > 0
         half = job is not None and store not in aside and store in drawn and there <= top and there >= least
         wanted_by = _spare_to(wants, store, job)
         out[store] = Held(full or job is not None and not half, there <= least or parted and dry, full or parted and not dry, there > top, wanted_by,
-                          behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), job if half else None, there < level, left_by)
+                          behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), job if half else None, there < level and kept_from_job, left_by)
     return out
 
 
