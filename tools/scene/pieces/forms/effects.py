@@ -21,7 +21,7 @@ from pieces.forms.drawn import (
 from pieces.forms.frost import FIRE, STONE, film, rime
 from pieces.forms.late import made as late, vapours
 from pieces.forms.late.roof_caps import roof_caps
-from pieces.forms.land import short_drying_wall
+from pieces.forms.land import road_crust, short_drying_wall
 from pieces.forms.tracks import scraped
 from pieces.ops import CLEAR, mul, remap, trim
 from pieces.palette import INKS, RAMPS, Rgb
@@ -250,7 +250,7 @@ def crusted_ash(_: Sequence[Image.Image]) -> States:
             gap = far[1] - far[0]
             return (RAMPS["ash"][0] if gap < 1 else INKS[top] if gap < 2.4 else RAMPS["ash"][3 if (x * 5 + y * 3) % 11 else 2]), 255
         return painted(48, 48, dot)
-    return {"tile": tile("wool"), "shine": tile("white")}
+    return {"tile": tile("wool"), "shine": tile("white"), "road": road_crust("ash"), "road_shine": road_crust("frost")}
 
 
 def red_line(_: Sequence[Image.Image]) -> States:
