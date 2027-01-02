@@ -1,1 +1,1 @@
-"""The walkers' bar."""
+"""The walkers' bar, and the time their walk takes."""

@@ -8,7 +8,7 @@ from fractions import Fraction
 from ...design.cards import ByParty, Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Fact
-from ...design.effects import CardTarget, Do, Effect, Event, Flow, Measured, Per, PersonTarget, StateTarget
+from ...design.effects import PersonTarget, StateTarget
 from ...design.conditions import Fact
 from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, PersonId
@@ -20,19 +20,13 @@ from ..settling.once import once
 from ..skills.tops import paced
 from ..stages import TOWN, goes_again, only_read, price, sent_by_next, stays_put
 from ..state import Economy, PartyRule, Trip
-from ..stores import Town, acts, number_of
+from ..stores import Town
 from ..walkers.bar import fills as fills_bar
+from ..walkers.crossing import with_rates
 from .hurts import in_bed, off_work
 from .on_it import on_it as on_it
 from .places import barred, one_or_the_player, places_of
 from .standing import Unfilled, fills, rule_for
-
-HOUR = 3600
-SECONDS = {"hours": HOUR, None: 24 * HOUR, "days": 24 * HOUR, "nights": 24 * HOUR}
-"""What a rate on a walk's time counts in. One with no unit is in days (format.md, "Rates")."""
-BOTH_WAYS: Mapping[Event, int] = {Event("game:crossing_one_way"): 2}
-"""What happens so many times on one crossing, over the flats and back."""
-
 
 TO_THE_CAMP = (PersonId("isabella"), "pair_at", "camp", ("pair_changed", "pair_settled"))
 """Who lives elsewhere for good once a state says where and either flag holds. No sheet has a field for it (830)."""
@@ -240,7 +234,7 @@ def lasts_now(town: Town, card: Card, trip: Trip) -> int | None:
     stages, stage = card.stages or 1, state_of(town.economy, card.id).stage
     if stages > 1 and not first(card.work_hh, town.facts.holds) and not any(price(card, town.facts).values()):
         return 0
-    whole = with_rates(town, card, trip.back_at - trip.left_at)
+    whole = with_rates(town, card, trip.back_at - trip.left_at, trip)
     return whole * (stage + 1) // stages - whole * stage // stages
 
 
@@ -257,44 +251,3 @@ def repaced(town: Town) -> Economy:
             ends = town.economy.time + math.ceil(Fraction((state.ends - town.economy.time) * was, pace))
             out[name] = replace(state, ends=ends, work=replace(state.work, rate=0 if pace == RATE_SCALE else pace))
     return replace(town.economy, cards={**town.economy.cards, **out}) if out else town.economy
-
-
-def with_rates(town: Town, card: Card, seconds: int) -> int:
-    return int(sum(hours_of(town, card, seconds)))
-
-
-def hours_of(town: Town, card: Card, seconds: int) -> tuple[Fraction, Fraction]:
-    """Seconds of its own and of the crossing. A rate that sets the time stands in for the base, those that add to it come on top,
-    and then those that multiply it."""
-    crossing, own = Fraction(0), Fraction(seconds)
-    acting = [e for e in town.plan.on_time if _reaches(card, e) and acts(town, e)]
-    for effect in sorted(acting, key=lambda e: (Do.SET, Do.ADD, Do.TAKE, Do.TIMES, Do.DIVIDE).index(e.op)):
-        assert isinstance(effect.amount, Fraction)
-        if effect.op is Do.TIMES or effect.op is Do.DIVIDE:
-            own = own * effect.amount if effect.op is Do.TIMES else own / effect.amount
-            continue
-        by = effect.amount * SECONDS[effect.unit] * _times(town, effect)
-        if Flow.CROSSING in effect.reaches:
-            crossing += -by if effect.op is Do.TAKE else by
-        else:
-            own = by if effect.op is Do.SET else own - by if effect.op is Do.TAKE else own + by
-    return max(Fraction(0), own), max(Fraction(0), crossing)
-
-
-def _reaches(card: Card, effect: Effect) -> bool:
-    at = CardTarget(card.id)
-    if effect.meant is not None or effect.unit not in SECONDS or effect.within and any(isinstance(w, CardTarget) for w in effect.within) and at not in effect.within:
-        return False
-    counted = [t for t in effect.each if isinstance(t, CardTarget)]
-    if effect.per not in (Per.EACH, Per.STANDING) or counted and at not in counted:
-        return False
-    if any(isinstance(t, Event) and t not in BOTH_WAYS or isinstance(t, Measured) for t in effect.each):
-        return False
-    return at in effect.reaches or card.crosses and Flow.CROSSING in effect.reaches
-
-
-def _times(town: Town, effect: Effect) -> Fraction:
-    """Once for the trip, or once for each of what a state counts."""
-    if any(isinstance(t, StateTarget) for t in effect.each):
-        return number_of(town, effect.each)
-    return Fraction(max((BOTH_WAYS[t] for t in effect.each if isinstance(t, Event)), default=1))
