@@ -13,6 +13,7 @@ from ..cards import goes_now
 from ..hands.pace import whole_scribes
 from ..limits.kinds import IN_HOURS
 from ..placing.scribes import clerks
+from ..stores import mouths
 from .asked import TownAsked, amount
 from .share_days import nights_till
 
@@ -23,6 +24,11 @@ def _days_baldwin_came(town: TownAsked) -> Fraction:
     if not isinstance(days, int):
         raise NoNumber("nobody has walked in")
     return Fraction(days + 1)
+
+
+def _bowls_tonight(town: TownAsked) -> Fraction:
+    """With the clerk's while she is at home, who is on nobody's roster."""
+    return Fraction(mouths(town.at.town) + (town.facts.value((Fact.STATE, "clerk_is")) == "home"))
 
 
 def _far_table_give(town: TownAsked) -> Fraction:
@@ -151,7 +157,7 @@ FROST_DAYS = 2
 """As far as the state frost_down counts (`days:…<2` in its rule)."""
 STORY_NAMES: Mapping[str, Callable[[TownAsked], Answer]] = {
     "scribes_whole": lambda town: Fraction(len(whole_scribes(town.at.town))), "scribes_free": _scribes_free,
-    "days_baldwin_came": _days_baldwin_came,
+    "days_baldwin_came": _days_baldwin_came, "bowls_tonight": _bowls_tonight,
     "days_run_west": lambda town: amount(town.catalogue.effects[EffectId("iii-8/r_william_days")]),
     "far_table_give": _far_table_give,
     "wards_paid": _wards_paid,

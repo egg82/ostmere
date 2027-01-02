@@ -271,7 +271,6 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "bank_stones": _bank_stones, "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "pages_gone": _pages_gone, "great_workings": _great_workings,
     "beds_planted": lambda town: Fraction(amount_in(town.at.town.economy, StoreId(BEDS)), QUANTITY_SCALE),
     "meals_eaten_day": lambda town: mouths(town.at.town) * EATS * DAY,
-    "bowls_tonight": lambda town: Fraction(mouths(town.at.town)),
     "meals_made_day": lambda town: town.at.day(MEALS).comes,
     "rest_days_edith": _off_work("edith"), "rest_days_martin": _off_work("martin"), "days_since_post_stage": _post_stage,
     "pack_size": _pack, "map_sheets": _map_sheets,

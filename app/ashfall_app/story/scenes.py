@@ -13,7 +13,7 @@ from ..design.parts.worked_out import counted
 from ..engine.core.ids import CardId, StoreId
 from . import away
 from .dropping import stage_done
-from .lines import UNKNOWN, fill
+from .lines import UNKNOWN, fill, names_the_absent
 from .reading import Working
 from .results import said
 from .state import Progress, Scene
@@ -130,7 +130,8 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
         if before.facts.holds(clear.when):
             before.clear(clear)
     begun = tuple(of_the_whole(m, store(m.store), before.catalogue.effects, before.facts) for m in beat.moves)
-    lines, first, work = lines_of(beat, before.catalogue, before.facts), beat.id not in before.story.seen, before.copy()
+    lines = tuple(line for line in lines_of(beat, before.catalogue, before.facts) if not names_the_absent(before, line))
+    first, work = beat.id not in before.story.seen, before.copy()
     applied, states = (*(line.sets for line in lines), beat.sets), work.story.states
     named = frozenset(name for sets in applied for name in sets)
     work.keep(_counts_of_a_place(beat, before))
