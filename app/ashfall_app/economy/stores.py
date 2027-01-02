@@ -1,6 +1,6 @@
 """What holds of the stores now: what fills and draws on them, their caps, the piles that open builds hold (EN35) and which of
 them live off what comes in (EN56)."""
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from functools import cached_property
@@ -209,15 +209,20 @@ def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
     pace *= WHOLE if by_itself else faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects, town.plan.paced)
     takes, makes = {s: n * pace * first_made for s, n in draws_on(card)}, {s: n * pace for s, n in given.items() if n}
     moves = {**takes, **makes}
-    for effect in town.plan.with_use.get(card.id, ()):
+    for gained, store, n in used_with(town, card.id, moves, rates):
+        side = makes if gained else takes
+        side[store] = side.get(store, NONE) + n
+    return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself, carries=(work.makes[0][0], work.out_of) if work.out_of else None)
+
+
+def used_with(town: Town, card: CardId, moves: Mapping[StoreId, Fraction], rates: tuple[Effect, ...]) -> Iterator[tuple[bool, StoreId, Fraction]]:
+    """What comes with the things a card uses and makes (`moves`) by the rules on now: whether it is given or taken as well, and how much."""
+    for effect in town.plan.with_use.get(card, ()):
         if acts(town, effect):
             count = sum((moves.get(t.store, NONE) for t in effect.each if isinstance(t, StoreTarget)), NONE)
             for store, n in amounts(town, replace(effect, each=())):
                 if n:
-                    side = makes if n > 0 else takes
-                    came = shared(store, n * count, rates) if n > 0 and effect.on is On.YIELD else abs(n) * count
-                    side[store] = side.get(store, NONE) + came
-    return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself, carries=(work.makes[0][0], work.out_of) if work.out_of else None)
+                    yield n > 0, store, shared(store, n * count, rates) if n > 0 and effect.on is On.YIELD else abs(n) * count
 
 
 @once

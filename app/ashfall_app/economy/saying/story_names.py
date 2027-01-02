@@ -7,6 +7,8 @@ from ...design.ids import EffectId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import listed
 from ...engine.core.ids import AnswerId, OfferId
+from ..hands.pace import whole_scribes
+from ..placing.scribes import clerks
 from .asked import TownAsked, amount
 
 
@@ -35,7 +37,13 @@ def _wards_paid(town: TownAsked) -> str:
     return listed(paid)
 
 
+def _scribes_free(town: TownAsked) -> Answer:
+    """A clerk who can't write sits beside nobody."""
+    return Fraction(max(0, len(whole_scribes(town.at.town)) - sum(n > 0 for n in clerks(town.at.town))))
+
+
 STORY_NAMES: Mapping[str, Callable[[TownAsked], Answer]] = {
+    "scribes_whole": lambda town: Fraction(len(whole_scribes(town.at.town))), "scribes_free": _scribes_free,
     "days_baldwin_came": _days_baldwin_came,
     "days_run_west": lambda town: amount(town.catalogue.effects[EffectId("iii-8/r_william_days")]),
     "far_table_give": _far_table_give,

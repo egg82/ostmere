@@ -14,6 +14,7 @@ from ...design.until_change.same import Same
 from ...engine.core.ids import CardId, StoreId
 from ..hands.hours import HAND_HOURS
 from ..nights.jars import in_jars as in_jars
+from ..skills.tops import OF_THE_HEAT
 from .later import town_stores
 
 IN_HOURS: Mapping[str, int] = {"hand_hours": 1, "people_days": 24}
@@ -88,10 +89,10 @@ def an_hour_set(effect: Effect, catalogue: Catalogue) -> Effect:
 
 
 def paces(effect: Effect) -> bool:
-    """So many times the pace of the work of the cards it names, by hand or with a party that is out. One that goes by how many
-    there are of something is not this."""
-    return (effect.on is On.SPEED and effect.op is Do.TIMES and isinstance(effect.amount, Fraction)
-            and not effect.each and bool(paced_cards(effect)))
+    """So many times the pace of the work of the cards it names, by hand or with a party that is out, or a share of the forge's heat
+    for each of a state's count (`tops.paced`). Any other that goes by how many there are of something is not this."""
+    times = effect.op is Do.TIMES and not effect.each or effect.unit == OF_THE_HEAT and all(isinstance(t, StateTarget) for t in effect.each)
+    return effect.on is On.SPEED and times and isinstance(effect.amount, Fraction) and bool(paced_cards(effect))
 
 
 def by_pace(rates: Iterable[Effect]) -> dict[CardId, tuple[Effect, ...]]:
