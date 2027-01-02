@@ -166,7 +166,7 @@
 {"id": "btn_want_catherine_one", "in": "card:o_want_catherine", "seq": 2, "who": "telling", "when": "always", "from": "new", "text": "Build one room"}
 {"id": "card_want_catherine_one", "in": "card:o_want_catherine", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "There's one room with the stream running through it, and the town keeps hours for it."}
 {"id": "btn_want_catherine_two", "in": "card:o_want_catherine", "seq": 4, "who": "telling", "when": "always", "from": "new", "text": "Build two rooms"}
-{"id": "card_want_catherine_two", "in": "card:o_want_catherine", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "There are two rooms, side by side, and 50% less waiting. It takes 2x the stone."}
+{"id": "card_want_catherine_two", "in": "card:o_want_catherine", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "There are two rooms, side by side. It takes 2x the stone."}
 {"id": "btn_want_catherine_no", "in": "card:o_want_catherine", "seq": 6, "who": "telling", "when": "always", "from": "new", "text": "Not this season"}
 {"id": "card_want_catherine_no", "in": "card:o_want_catherine", "seq": 7, "who": "telling", "when": "always", "from": "new", "text": "People go on washing at the tub, in turns."}
 {"id": "row_o_want_catherine", "in": "row:o_want_catherine", "seq": 1, "who": "telling", "when": "always", "text": "How big is the wash-house?", "from": "new"}

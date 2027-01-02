@@ -69,7 +69,6 @@
 {"name": "game:jars_burned_nights", "means": "nights the causeway and walks would have burned the jars that were lost"}
 {"name": "game:store_nights", "means": "nights the store lasts, as the line supposes it (faces open, shut, old oil)"}
 {"name": "game:taken_name", "means": "name of whoever taken_is holds"}
-{"name": "game:season_card_count", "means": "the season card's count"}
 {"name": "game:clerk_names_left", "means": "names found for the water office's clerks who are still there"}
 {"name": "game:party_water_burning", "means": "how many would go on water_burning"}
 {"name": "game:frost_down", "means": "how far frost_down counts"}
