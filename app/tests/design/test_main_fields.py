@@ -29,7 +29,7 @@ def rate(made: Catalogue, name: str) -> Effect:
 
 def test_a_rates_new_fields(made: Catalogue) -> None:
     meals, oil = StoreId("reserve_meals"), StoreId("reserve_oil")
-    assert {e.id for e in made.effects.values() if e.on is On.FLOOR} == {"iii-9/r_floor", "iii-9/r_floor_none", "ii-5/r_hair_hold"}
+    assert {e.id for e in made.effects.values() if e.on is On.FLOOR} == {"iii-9/r_floor", "iii-9/r_floor_none", "ii-5/r_hair_hold", "iv-1/r_fat_kept"}
     assert rate(made, "iii-9/r_floor").reaches == (StoreTarget(meals),)
     assert rate(made, "iv-7/r_oil_floor").reaches == (StoreTarget(oil),)
     assert rate(made, "iii-9/r_reserve_draw").out_of == meals
