@@ -1,13 +1,16 @@
 """The `game:` names that count from what the story has set down: a day it keeps, a figure or a name on one of its sheets."""
 from collections.abc import Callable, Mapping
 from fractions import Fraction
+from itertools import pairwise
 
 from ...design.conditions import Atom, Fact
-from ...design.ids import EffectId
+from ...design.cards import SetTo
+from ...design.ids import BeatId, EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import listed
-from ...engine.core.ids import AnswerId, OfferId
+from ...engine.core.ids import AnswerId, CardId, OfferId
 from ..hands.pace import whole_scribes
+from ..limits.kinds import IN_HOURS
 from ..placing.scribes import clerks
 from .asked import TownAsked, amount
 
@@ -42,10 +45,76 @@ def _scribes_free(town: TownAsked) -> Answer:
     return Fraction(max(0, len(whole_scribes(town.at.town)) - sum(n > 0 for n in clerks(town.at.town))))
 
 
+def _beds_empty(town: TownAsked) -> Fraction:
+    """Of the beds spare for walked-home clerks, by what the state beds_full counts. Past `beds_more` nothing says how many there are."""
+    if town.facts.holds(Atom(Fact.STATE, "beds_more")):
+        raise NoNumber("the beds aren't counted")
+    taken = int(town.facts.holds(Atom(Fact.STATE, "clerk_is", against="home")))
+    for count in ("clerks_in", "water_in", "deep_in"):
+        number = town.facts.value((Fact.STATE, count))
+        taken += number if isinstance(number, int) else 0
+    return Fraction(max(0, SPARE_BEDS - taken))
+
+
+def _city_walkers_gone(town: TownAsked) -> Fraction:
+    went = town.facts.value((Fact.SENT, CardId("city_walk")))
+    if not isinstance(went, frozenset) or not went:
+        raise NoNumber("nobody has walked to the city")
+    return Fraction(len(went))
+
+
+def _days_since(town: TownAsked, scene: str) -> int:
+    days = town.facts.value((Fact.DAYS, BeatId(scene)))
+    if not isinstance(days, int):
+        raise NoNumber(f"{scene} hasn't played")
+    return days
+
+
+def _days_order_changed(town: TownAsked) -> Fraction:
+    """A later answer that raises who is told changes the order too, and no day is kept for that."""
+    if town.facts.value((Fact.STATE, "o_entry")) != town.facts.value((Fact.STATE, "entry_is")):
+        raise NoNumber("the order changed on a day that wasn't kept")
+    return Fraction(_days_since(town, "entry_quiet"))
+
+
+def _days_last_still(town: TownAsked) -> Fraction:
+    """From the scene that turned it to the scene that turned the season after it."""
+    season = StateId("season")
+    turns = sorted(((ago, to.value) for beat in town.catalogue.beats.values()
+                    if isinstance(to := beat.sets.get(season), SetTo) and isinstance(ago := town.facts.value((Fact.DAYS, beat.id)), int)),
+                   key=lambda turn: -turn[0])
+    for (began, to), (ended, _) in reversed(tuple(pairwise(turns))):
+        if to == "still":
+            return Fraction(began - ended)
+    raise NoNumber("no Still has ended")
+
+
+def _fingers_lost(town: TownAsked) -> Fraction:
+    """`gone` is the whole hand, and no count."""
+    hand = town.facts.value((Fact.STATE, "lawrence_hand"))
+    if not isinstance(hand, str) or hand not in FINGERS:
+        raise NoNumber("no count of fingers")
+    return Fraction(FINGERS.index(hand))
+
+
+def _card_days_kate(town: TownAsked) -> Fraction:
+    """A name looked up, in days of the crew that looks (48 hand-hours, path IV-3)."""
+    work = town.catalogue.cards[CardId("clerk_name")].work(town.facts.holds)
+    if work is None:
+        raise NoNumber("clerk_name has no work")
+    return work / IN_HOURS["crew_days"]
+
+
+SPARE_BEDS = 4
+"""Spare for walked-home clerks at the act's start (path IV-1; the state beds_full is full at this many)."""
+FINGERS = "whole", "one", "two", "three"
 STORY_NAMES: Mapping[str, Callable[[TownAsked], Answer]] = {
     "scribes_whole": lambda town: Fraction(len(whole_scribes(town.at.town))), "scribes_free": _scribes_free,
     "days_baldwin_came": _days_baldwin_came,
     "days_run_west": lambda town: amount(town.catalogue.effects[EffectId("iii-8/r_william_days")]),
     "far_table_give": _far_table_give,
     "wards_paid": _wards_paid,
+    "beds_empty": _beds_empty, "card_days_kate": _card_days_kate, "city_walkers_gone": _city_walkers_gone,
+    "days_denis_gate": lambda town: Fraction(_days_since(town, "watch_ask")), "days_last_still": _days_last_still,
+    "days_order_changed": _days_order_changed, "fingers_lost": _fingers_lost,
 }
