@@ -72,6 +72,7 @@
 {"id": "gate_inside", "picture": "town", "at": [250, 176], "for": "inside the gate, on the ruin side: the guard and whoever works there", "holds": 5, "row": [-30, 0], "rows": {"of": 3, "step": [-15, 26]}, "during": "i-3 to after-the-ending"}
 {"id": "gate_waiting", "picture": "town", "at": [330, 200], "for": "inside the gate, on the hut side: people who have come in and wait, six in one row. After the ending the six arrivals stand here, though their records say only \"the gate\"", "holds": 6, "row": [20, 0], "during": "i-3 to after-the-ending"}
 {"id": "gate_outside", "picture": "town", "at": [270, 147], "for": "just outside the gate; the four AT_GATE spots of I-3 are (270,147), (284,148), (297,147), (322,146)", "holds": 4, "row": [14, 0], "during": "i-3 to after-the-ending"}
+{"id": "gate_benches", "picture": "town", "at": [308, 202], "for": "the benches inside the gate, on the hut side: two rows, the back one a head higher", "holds": 12, "row": [27, 0], "rows": {"of": 6, "step": [13, -34]}, "during": "from iv-1"}
 {"id": "road_head", "picture": "town", "at": [300, 132], "for": "the start of the road, past the gate", "holds": 4, "row": [14, -3], "during": "i-5 to after-the-ending"}
 {"id": "track", "picture": "town", "at": [288, 125], "for": "the track up to the crest", "holds": 2, "row": [8, -6], "during": "i-1 to after-the-ending"}
 {"id": "field", "picture": "town", "at": [291, 93], "for": "the field, far off", "holds": 1, "during": "i-1 to after-the-ending"}
@@ -190,7 +191,7 @@
 {"id": "flats_far_end", "picture": "flats", "at": [456, 204], "for": "the far end, by the city", "holds": 4, "row": [-14, 0], "during": "from iii-9"}
 {"id": "flats_pale", "picture": "flats", "at": [230, 240], "for": "the pale stones", "holds": 4, "row": [18, 0], "during": "seen:sorrel_stone"}
 {"id": "flats_nets", "picture": "flats", "at": [300, 270], "for": "the wet ground, with the pegs and nets", "holds": 4, "row": [18, 0], "during": "from iii-1"}
-{"id": "flats_pile", "picture": "flats", "at": [30, 150], "for": "the stone pile, the quarry track and the bank it is cut from", "holds": 3, "row": [18, 0], "footprint": {"w": 100, "h": 26}, "box": [20, 170, 120, 196], "during": "from iii-9"}
+{"id": "flats_pile", "picture": "flats", "at": [30, 150], "for": "the stone pile, the quarry track and the bank it is cut from", "holds": 7, "row": [32, 0], "rows": {"of": 3, "step": [16, 38]}, "day_seats": [[30, 150], [62, 150], [94, 150], [46, 188], [78, 188], [110, 188], [142, 188]], "footprint": {"w": 100, "h": 26}, "box": [20, 170, 120, 196], "during": "from iii-9"}
 {"id": "flats_towers", "picture": "flats", "at": [360, 60], "for": "the towers", "holds": 0, "footprint": {"w": 116, "h": 44}, "box": [360, 16, 476, 60], "during": "city_open"}
 {"id": "square_floor", "picture": "square", "at": [130, 220], "for": "the square, before the fountains", "holds": 11, "row": [20, 0], "during": "city_open"}
 {"id": "square_fountains", "picture": "square", "at": [120, 190], "for": "six basins in three pairs, the heron at the left", "holds": 3, "row": [40, 0], "footprint": {"w": 220, "h": 52}, "box": [100, 130, 320, 182], "during": "done:city_walk"}
