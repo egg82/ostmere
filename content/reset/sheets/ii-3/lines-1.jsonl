@@ -123,17 +123,20 @@
 {"id": "card_barley_told.2", "in": "card:o_barley", "seq": 2, "who": "telling", "when": "always", "text": "There's enough for {n} beds. A new bed feeds people after {d} days, and what's in the ground stays there.", "from": "new", "fills": {"n": {"from": "beds the seed makes", "example": "8"}, "d": {"from": "days before a sown bed feeds anybody", "example": "four"}}}
 {"id": "btn_barley_sow", "in": "card:o_barley=sow", "seq": 1, "who": "telling", "when": "always", "text": "Sow it all", "from": "path"}
 {"id": "card_barley_sow", "in": "card:o_barley=sow", "seq": 2, "who": "telling", "when": "always", "text": "Every bit of warm ground near home is full. The bowls are thin for {d} days unless the stores cover it, and then there's more food than you eat.", "from": "new", "fills": {"d": {"from": "days before a sown bed feeds anybody", "example": "four"}}}
+{"id": "btn_barley_half.2", "in": "card:o_barley=half", "seq": 1, "who": "telling", "when": "bag_way=grind", "text": "Sow a third", "from": "path"}
 {"id": "btn_barley_half", "in": "card:o_barley=half", "seq": 1, "who": "telling", "when": "always", "text": "Sow half", "from": "path"}
 {"id": "card_barley_half", "in": "card:o_barley=half", "seq": 2, "who": "telling", "when": "always", "text": "The bowls stay about as they are. The rest is kept for warm ground by the post, or for another day here.", "from": "new"}
 {"id": "btn_barley_eat", "in": "card:o_barley=eat", "seq": 1, "who": "telling", "when": "always", "text": "Eat it", "from": "path"}
 {"id": "card_barley_eat", "in": "card:o_barley=eat", "seq": 2, "who": "telling", "when": "always", "text": "Full bowls now. There'll be no new beds until Mary has saved seed again, and that's a season away.", "from": "new"}
-{"id": "btn_barley_rest_sow", "in": "card:o_barley>sow", "seq": 1, "who": "telling", "when": "always", "text": "Sow the other half", "from": "new"}
+{"id": "btn_barley_rest_sow", "in": "card:o_barley>sow", "seq": 1, "who": "telling", "when": "always", "text": "Sow the rest", "from": "new"}
 {"id": "card_barley_rest_sow", "in": "card:o_barley>sow", "seq": 2, "who": "telling", "when": "always", "text": "{n} more beds at home. There's no seed left for the post.", "from": "new", "fills": {"n": {"from": "the beds the rest of the seed makes", "example": "4"}}}
-{"id": "btn_barley_rest_eat", "in": "card:o_barley>eat", "seq": 1, "who": "telling", "when": "always", "text": "Eat the other half", "from": "new"}
+{"id": "btn_barley_rest_eat", "in": "card:o_barley>eat", "seq": 1, "who": "telling", "when": "always", "text": "Eat the rest", "from": "new"}
 {"id": "card_barley_rest_eat", "in": "card:o_barley>eat", "seq": 2, "who": "telling", "when": "always", "text": "A few more meals now. There's no seed left for anywhere.", "from": "new"}
 {"id": "o_barley_sow.1", "in": "o_barley=sow", "seq": 1, "who": "mary", "when": "always", "text": "All of it. Good. Tell them about the bowls, Lucy. I'll be in the beds.", "from": "new"}
+{"id": "o_barley_half.2", "in": "o_barley=half", "seq": 1, "who": "mary", "when": "bag_way=grind", "text": "A third, then. I'm tying the rest up with red cord and putting it behind the crocks. Behind the crocks, everybody.", "from": "new"}
 {"id": "o_barley_half.1", "in": "o_barley=half", "seq": 1, "who": "mary", "when": "always", "text": "Half, then. I'm tying the rest up with red cord and putting it behind the crocks. Behind the crocks, everybody.", "from": "new"}
 {"id": "o_barley_eat.1", "in": "o_barley=eat", "seq": 1, "who": "lucy", "when": "always", "text": "Then it goes in the pot tonight. Mary, where's the big spoon?", "from": "new"}
+{"id": "o_barley_left.2", "in": "o_barley=left", "seq": 1, "who": "mary", "when": "bag_way=grind", "text": "Nobody told me, so I'm sowing a third. The rest is tied up behind the crocks, if anybody asks you.", "from": "new"}
 {"id": "o_barley_left.1", "in": "o_barley=left", "seq": 1, "who": "mary", "when": "always", "text": "Nobody told me, so I'm sowing half. The rest is tied up behind the crocks, if anybody asks you.", "from": "new"}
 {"id": "o_barley_rest_sow.1", "in": "o_barley>sow", "seq": 1, "who": "mary", "when": "always", "text": "I'll get it from behind the crocks.", "from": "new"}
 {"id": "o_barley_rest_eat.1", "in": "o_barley>eat", "seq": 1, "who": "mary", "when": "always", "text": "It'll be barley tonight, then. I've kept the cord.", "from": "new"}

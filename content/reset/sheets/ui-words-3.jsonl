@@ -258,6 +258,7 @@
 {"id": "on_list_floor", "kind": "state", "text": "the floor stones", "where": "in the lines that name what stands on a working's list", "serves": "EN58", "from": "new"}
 {"id": "on_list_reading", "kind": "state", "text": "the reading lamps", "where": "in the lines that name what stands on a working's list", "serves": "EN58", "from": "new"}
 {"id": "on_list_small", "kind": "state", "text": "the children's bed", "where": "in the lines that name what stands on a working's list", "serves": "EN58", "from": "new"}
+{"id": "on_list_sick", "kind": "state", "text": "the sick's share", "where": "in the lines that name what stands on a working's list", "serves": "EN58", "from": "new"}
 {"id": "on_list_pans", "kind": "state", "text": "the salt pans", "where": "in the lines that name what stands on a working's list", "serves": "EN58", "from": "new"}
 {"id": "on_list_hides", "kind": "state", "text": "the drying hides", "where": "in the lines that name what stands on a working's list", "serves": "EN58", "from": "new"}
 {"id": "on_list_camp_lamps", "kind": "state", "text": "the camp's watch lamps", "where": "in the lines that name what stands on a working's list", "serves": "EN58", "from": "new"}
