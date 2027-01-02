@@ -48,7 +48,7 @@
 {"field": "scope", "phrase": "warm_beds", "kind": "card", "ids": ["i-6/warm_beds"]}
 {"field": "scope", "phrase": "warm_ground", "kind": "card", "ids": ["ii-1/warm_ground"]}
 {"field": "scope", "phrase": "warmed bed", "kind": "place", "ids": ["game:beds"]}
-{"field": "scope", "phrase": "watch", "rates": ["iv-3/r_watch_plain", "iv-4/r_keeper_watch_beside", "iv-4/r_keeper_watch_two", "iv-4/r_watch_hands", "iv-4/r_watch_hands_none", "iv-5/r_naming_home", "iv-5/r_oil_watch"], "kind": "place", "ids": ["watch"]}
+{"field": "scope", "phrase": "watch", "rates": ["iv-3/r_watch_plain", "iv-4/r_keeper_watch_beside", "iv-4/r_keeper_watch_two", "iv-4/r_watch_hands", "iv-4/r_watch_hands_none", "iv-5/r_oil_watch"], "kind": "place", "ids": ["watch"]}
 {"field": "scope", "phrase": "watch", "rates": ["iii-8/r_camp_far_watch", "iii-8/r_fed_lamps"], "kind": "card", "ids": ["iii-8/camp"]}
 {"field": "scope", "phrase": "watch beside the rope", "kind": "card", "ids": ["iii-9/gate_wider"]}
 {"field": "scope", "phrase": "watch_bed", "kind": "card", "ids": ["iv-3/watch_bed"]}

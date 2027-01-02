@@ -26,11 +26,10 @@
 {"field": "for", "phrase": "chest_stone", "kind": "state", "ids": ["keepers_out"]}
 {"field": "for", "phrase": "city_end_lamps", "kind": "card", "ids": ["iv-3/watch_lamps"]}
 {"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_bowl", "iv-2/r_clerks_mind"], "kind": "state", "ids": ["clerks_in"]}
-{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_bed"], "kind": "event", "ids": ["game:up:clerks_in"]}
 {"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_bowl", "iv-3/r_water_mind"], "kind": "state", "ids": ["water_in"]}
-{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_bed"], "kind": "event", "ids": ["game:up:water_in"]}
-{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_load", "iv-2/r_clerks_mark"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
-{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_load", "iv-3/r_water_led"], "kind": "card", "ids": ["iv-3/water_walk"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_mark"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-3/r_water_led"], "kind": "card", "ids": ["iv-3/water_walk", "iv-6/ash_walk"]}
+{"field": "for", "phrase": "clerk", "rates": ["iv-6/r_deep_led"], "kind": "card", "ids": ["iv-6/deep_clerks"]}
 {"field": "for", "phrase": "clerk", "rates": ["iv-2/r_clerks_work", "iv-3/r_water_work"], "kind": "measured", "ids": ["game:clerks_beside_a_scribe"]}
 {"field": "for", "phrase": "cold night, each dark lamp", "kind": "measured", "ids": ["game:far_lamps_dark"]}
 {"field": "for", "phrase": "cold road", "kind": "measured", "ids": ["game:cold_roads"]}
@@ -167,11 +166,12 @@
 {"field": "for", "phrase": "unsearched_room", "kind": "none", "ids": []}
 {"field": "for", "phrase": "walk", "rates": ["i-7/r_stew_carry", "ii-1/r_edith_eats", "ii-1/r_edith_walks", "ii-1/r_walk_caps", "ii-1/r_walk_stew", "ii-1/r_walk_stew_food", "ii-1/r_walk_stew_raw", "ii-1/r_walked_bags", "ii-7/r_dog_nose", "ii-7/r_way_alone_save", "ii-7/r_way_line_slow", "ii-7/r_way_party", "ii-7/r_way_party_more", "ii-7/r_wayfind_gate"], "kind": "tag", "ids": ["walk"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-2/r_street_paper_few"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
+{"field": "for", "phrase": "walk", "rates": ["iv-1/r_mark_street"], "kind": "card", "ids": ["iv-1/street_walk"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-4/r_keeper_walk"], "kind": "card", "ids": ["iv-4/lens_walk"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-5/r_keeper_walk_row"], "kind": "card", "ids": ["iv-5/row_walk"]}
-{"field": "for", "phrase": "walk", "rates": ["iv-6/r_keeper_walk_deep"], "kind": "card", "ids": ["iv-6/deep_haul"]}
+{"field": "for", "phrase": "walk", "rates": ["iv-6/r_keeper_walk_deep"], "kind": "card", "ids": ["iv-6/deep_haul", "iv-6/deep_clerks"]}
 {"field": "for", "phrase": "walk", "rates": ["v-3/r_stay_hand"], "kind": "event", "ids": ["game:walk"]}
-{"field": "for", "phrase": "walk", "rates": ["iv-1/r_clerk_bread", "iv-1/r_clerk_emptier", "iv-1/r_wasps_door", "iv-2/r_cold_bread", "iv-2/r_warm_edge", "iv-2/r_warm_round", "iv-3/r_route_long", "iv-3/r_route_short"], "kind": "crosses", "ids": []}
+{"field": "for", "phrase": "walk", "rates": ["iv-1/r_clerk_bread", "iv-1/r_wasps_door", "iv-2/r_cold_bread", "iv-2/r_warm_edge", "iv-2/r_warm_round", "iv-3/r_route_long", "iv-3/r_route_short", "iv-6/r_ash_round", "iv-6/r_ash_round_2", "iv-6/r_ash_round_3", "iv-6/r_ash_round_4"], "kind": "crosses", "ids": []}
 {"field": "for", "phrase": "walk in V-4", "kind": "tag", "ids": ["v4_walk"]}
 {"field": "for", "phrase": "walk in the walker's place", "kind": "event", "ids": ["game:walk"]}
 {"field": "for", "phrase": "walk into the city", "kind": "card", "ids": ["iv-2/near_street", "iv-4/lens_walk", "iv-5/row_walk", "iv-6/deep_haul", "after-the-ending/walk_city"]}
@@ -270,7 +270,6 @@
 {"field": "of", "phrase": "clerk_name", "kind": "card", "ids": ["iv-3/clerk_name"]}
 {"field": "of", "phrase": "clerk_steps", "kind": "state", "ids": ["clerk_steps"]}
 {"field": "of", "phrase": "clerks_first", "kind": "card", "ids": ["iv-2/clerks_first"]}
-{"field": "of", "phrase": "clerks_first", "rates": ["iv-2/r_clerks_load"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
 {"field": "of", "phrase": "cold_gear", "kind": "card", "ids": ["v-1/cold_gear"]}
 {"field": "of", "phrase": "cold_lit", "kind": "state", "ids": ["cold_lit"]}
 {"field": "of", "phrase": "combat", "kind": "skill", "ids": ["combat"]}
@@ -590,8 +589,8 @@
 {"field": "of", "phrase": "ulric", "kind": "person", "ids": ["ulric"]}
 {"field": "of", "phrase": "ulric_is", "kind": "state", "ids": ["ulric_is"]}
 {"field": "of", "phrase": "vincent", "kind": "person", "ids": ["vincent"]}
+{"field": "of", "phrase": "press_cards", "kind": "card", "ids": ["iv-2/press_lease", "iv-2/press_day", "iv-3/press_ward", "iv-3/press_mason", "iv-3/press_water", "iv-4/press_order", "iv-4/press_builder", "iv-4/press_seal", "iv-5/press_tide", "iv-5/press_plan", "iv-5/press_keys", "iv-6/press_seating", "iv-6/press_entry", "iv-6/press_opened"]}
 {"field": "of", "phrase": "walk", "kind": "tag", "ids": ["walk"]}
-{"field": "of", "phrase": "walk", "rates": ["iv-7/r_edge_wind"], "kind": "card", "ids": ["iv-7/road_2"]}
 {"field": "of", "phrase": "walked_meat", "kind": "store", "ids": ["walked_meat"]}
 {"field": "of", "phrase": "dried_caps", "kind": "store", "ids": ["dried_caps"]}
 {"field": "of", "phrase": "walker", "kind": "measured", "ids": ["game:walker"]}

@@ -6,7 +6,7 @@ from ...economy.cardlife.odds import percents
 from ...engine.core.ids import StoreId
 from ...game.actions import Refusal, Why
 from ...economy.steps import Odds
-from ...game.views.choices import AnswerView, Asked, CardView, Hour, Party, QuestionView
+from ...game.views.choices import AnswerView, Asked, Bar, CardView, Hour, Party, QuestionView
 from ...game.work import WORK, Named, SettingView
 from . import questions, work
 from .base import Gathering
@@ -80,8 +80,12 @@ def party(n: Names, card_id: str, p: Party) -> work.Party:
                                odds=None if isinstance(x, Refusal) else _odds(n, x)) for who, x in p.others],
         blocked=block(n, p.refusal),
         cannot_go=_cannot_go(n, (p.refusal,) if p.refusal else ()),
-        trip=p.out or 0, cold=list(p.cold), coats=list(p.coats), food_units=p.food, fuel=n.amounts(p.fuel), hurts=hurts(n, p.hurts),
+        trip=p.out or 0, cold=list(p.cold), coats=list(p.coats), food_units=p.food, fuel=n.amounts(p.fuel), hurts=hurts(n, p.hurts), bars=_bars(n, p.bars),
     )
+
+
+def _bars(n: Names, bars: Iterable[Bar]) -> list[work.Bar]:
+    return [work.Bar(person=b.person, name=n(Named.PERSON, b.person), percent=b.now, adds=b.adds) for b in bars]
 
 
 def _cannot_go(n: Names, refusals: Iterable[Refusal]) -> list[work.Kept]:
@@ -112,5 +116,5 @@ def card(n: Names, c: CardView) -> work.Card:
         settings=[setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
         work=c.work, unfilled=c.unfilled, nobody_on=c.nobody_on, all_day=c.all_day, needs_home=c.needs_home, no_room=c.no_room, laid_for=n.maybe_thing(Named.CARD, c.laid_for) if c.laid_for else None, share_ask=c.share_ask, tap_takes=c.tap_takes, rest_takes=c.rest_takes, steps=c.steps, step_ends_at=c.step_ends_at, one_tap=c.one_tap, blocked=block(n, c.lacks), unmet_need=c.unmet_need, unmet_halves=None if c.unmet_halves is None else _need(c.unmet_halves), unmet_link=None if c.unmet_link is None else link(c.unmet_link), goes_at=c.goes_at, cannot_go=_cannot_go(n, c.cannot_go), hurts=hurts(n, c.hurts), mixable=c.mixable, rule_takes=c.rule_takes, press=c.press, crews_job=c.crews_job, theirs=None if c.theirs is None else [n.thing(kind, who) for kind, who in c.theirs], job_order=c.job_order, queue_as=c.queue_as, cuts_in=c.cuts_in, in_next=c.in_next, may_queue=c.may_queue, opens_at=c.opens_at, glows=c.glows, in_sight=c.in_sight, fill=None if c.fill is None else n.motion(c.fill),
         times=c.times, progress=n.progress(c.progress), work_a_day=c.work_a_day, gives=n.things(Named.STORE, c.gives), makes=n.amounts(c.makes), makes_whole=list(c.makes_whole),
-        hour=_hour(n, c.hour), round_hour=_hour(n, c.round_hour),
+        hour=_hour(n, c.hour), round_hour=_hour(n, c.round_hour), bars=_bars(n, c.bars),
     )

@@ -306,6 +306,21 @@ export interface components {
         /** @description A moment, in seconds since the save began. */
         At: number;
         /**
+         * Bar
+         * @description A walker's bar, 0 to 100.
+         */
+        Bar: {
+            person: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            /** Percent */
+            percent: number;
+            /**
+             * Adds
+             * @description What the walk would put on it. 0: nothing, or it is shown with no walk.
+             */
+            adds: number;
+        };
+        /**
          * BeginRequest
          * @description A new game, for a browser or an account that has none. One that has a game keeps it and opens it.
          */
@@ -722,6 +737,11 @@ export interface components {
              *     ends, has no round (`hour` says it) or is a party's.
              */
             round_hour: components["schemas"]["Hour"] | null;
+            /**
+             * Bars
+             * @description Of everybody who has one, on the card that shows them. Empty on every other.
+             */
+            bars: components["schemas"]["Bar"][];
         };
         /**
          * CardChange
@@ -2083,6 +2103,11 @@ export interface components {
              * @description Those a hurt keeps from this card, in the party or not. These times say why better than `kept` and `because` do.
              */
             hurts: components["schemas"]["Hurt"][];
+            /**
+             * Bars
+             * @description Of `going` and `others`, each of these as if they went too. Empty: the card's walks put nothing on anybody's.
+             */
+            bars: components["schemas"]["Bar"][];
         };
         /** PartyChoice */
         PartyChoice: {
@@ -3570,7 +3595,7 @@ export interface components {
          * Why
          * @enum {string}
          */
-        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "hurt" | "dog_alone" | "party_size" | "not_offered" | "bad_shape" | "unknown_card" | "queue_full" | "queued" | "not_built";
+        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "hurt" | "dog_alone" | "bar_full" | "party_size" | "not_offered" | "bad_shape" | "unknown_card" | "queue_full" | "queued" | "not_built";
         /**
          * Word
          * @description One of the page's own words that this view needs, by its id in the sheets. A heading is `heading/<id>`, since

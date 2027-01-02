@@ -6,7 +6,7 @@ from fractions import Fraction
 from ashfall_app.design.cards import Again, ByParty, Card, EachSeason
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact
-from ashfall_app.design.effects import Do, On
+from ashfall_app.design.effects import Do, On, PersonTarget, SkillTarget
 from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.cardlife.odds import can_hurt
 from ashfall_app.economy.cards import Wait, send, state_of, waits
@@ -16,7 +16,7 @@ from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.economy.steps import Dawn, LightCame, Watched, apply, dawn
 from ashfall_app.economy.went import as_it_went
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.engine.core.ids import CardId, SkillId
 from tests.economy.small import DAY, HOUR, OPEN, begun, there
 from tests.economy.towns import facts_of, holding
 
@@ -188,7 +188,8 @@ def test_the_paces_that_name_a_skill_alone_reach_its_jobs_and_multiply(made: Cat
 
 def test_a_pace_on_a_skill_scoped_to_a_person_is_of_their_hours_alone(made: Catalogue) -> None:
     only, (press,) = alone(made, "press_ward")
-    rate = replace(made.effects[EffectId("iv-2/r_press_two")], when=ALWAYS)
+    rate = replace(made.effects[EffectId("iv-2/r_press_two")], when=ALWAYS,
+                   reaches=(SkillTarget(SkillId("scribing")),), within=(PersonTarget(PersonId("kate")),))
     at = begun(holding(), replace(only, effects={rate.id: rate}, people=made.people)).now().town
     assert [skill_pace(at, PersonId(who), press) for who in ("kate", "piers", "player")] == [2, 1, 1]
 

@@ -14,6 +14,7 @@ from ..design.parts.worked_out import left_at
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from .walkers.bar import walked
 from .cardlife.comes_round import not_yet
 from .cardlife.odds import odds_now, parts
 from .changes import ends
@@ -253,6 +254,7 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     economy = back_home(economy, (*state.trip.people, *state.trip.along)) if last and state.trip and not card.at_share else economy
     home = card.home_between and not last and state.trip is not None
     economy = back_home(economy, (*state.trip.people, *state.trip.along)) if home and state.trip else economy
+    economy = walked(town, economy, card.id, state.trip) if state.trip and (last and not card.at_share or home) else economy
     trip = replace(state.trip, back_at=economy.time) if state.trip and (last or home) else state.trip
     after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP and not runs_by_tap(card), before=before_marks(town, card.id) if last else {}, trip=None if last or home else trip,
                     last_trip=trip if last or home else state.last_trip, next_party=trip.people if home and trip else next_goers(card, state) if last else state.next_party, owed=last or between_loads(town, card, stage))

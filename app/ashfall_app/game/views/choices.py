@@ -79,6 +79,16 @@ class QuestionView:
 
 
 @dataclass(frozen=True)
+class Bar:
+    """A walker's bar (2045), 0 to 100."""
+
+    person: PersonId
+    now: int
+    adds: int = 0
+    """What the walk puts on it, for the party it is shown with."""
+
+
+@dataclass(frozen=True)
 class Party:
     """One party on one card, before anybody is sent: all that the card has to say of it (SC27, SC28, EN101)."""
 
@@ -107,6 +117,8 @@ class Party:
     """The need lines that `names` holds for a card, each apart."""
     along: tuple[str, ...] = ()
     """Those who go along with `people`, by name, each as said in the middle of a sentence."""
+    bars: tuple[Bar, ...] = ()
+    """Of `people` and `others`, each of these as if they went too. Empty for a card whose walks put nothing on a bar."""
 
 
 @dataclass(frozen=True)
@@ -230,3 +242,5 @@ class CardView:
     steps: int | None = None
     step_ends_at: int | None = None
     """The equal steps of a build's stage, each a tap, before it is begun too. None: as `rest_takes`, whether or not the player can work now."""
+    bars: tuple[Bar, ...] = ()
+    """Of everybody who has one, on the card that shows them."""

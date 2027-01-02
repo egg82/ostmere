@@ -15,7 +15,7 @@ Wrong = Callable[[str], Iterator[str]]
 
 def problems(card: Record, wrong: Wrong, cards: set[str], crews: set[str], opening: bool = False) -> Iterator[str]:
     """`cards` is every card so far, and `crews` every crew a card may name. Only the opening has cards that start again at a `tap`, or with no `who`."""
-    for field, allowed in (("lands", ("light",)), ("heat", ("full",)), ("crosses", (True,)), ("street", STREETS)):
+    for field, allowed in (("lands", ("light",)), ("heat", ("full",)), ("crosses", (True,)), ("bars", (True,)), ("street", STREETS)):
         if field in card and card[field] not in allowed:
             yield f"{field} can't be {card[field]!r}"
     if not (opening and card.get("again") == "tap"):

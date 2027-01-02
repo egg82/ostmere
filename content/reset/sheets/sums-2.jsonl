@@ -103,7 +103,7 @@
 {"stretch": "iv-1", "from": "r_relay_richard", "source": "abs(rate:iv-1/r_relay_richard)"}
 {"stretch": "iv-1", "from": "r_relay_sybil", "source": "abs(rate:iv-1/r_relay_sybil)"}
 {"stretch": "iv-1", "from": "r_second_days", "source": "rate:iv-1/r_second_days"}
-{"stretch": "iv-1", "from": "r_second_weeks", "source": "rate:iv-1/r_second_weeks", "as": "noun:season"}
+{"stretch": "iv-1", "from": "r_second_weeks", "source": "rate:iv-1/r_second_weeks / 28", "as": "noun:season"}
 {"stretch": "iv-1", "from": "r_sink, times sinking", "source": "abs(rate:iv-1/r_sink) * sinking"}
 {"stretch": "iv-1", "from": "r_wasps_cut", "source": "rate:iv-1/r_wasps_cut"}
 {"stretch": "iv-1", "from": "r_wasps_late", "source": "rate:iv-1/r_wasps_late"}
@@ -114,7 +114,7 @@
 {"stretch": "iv-1", "from": "the stones raid_lost took", "source": "takes:raid_lost.stones"}
 {"stretch": "iv-1", "from": "whole scribes in town: Kate and Prudence, and Denis once he counts as one", "source": "game:scribes_whole"}
 {"stretch": "iv-2", "from": "beds in town with nobody in them, for walked-home clerks", "source": "game:beds_empty"}
-{"stretch": "iv-2", "from": "clerks still at their desks in the stamp office street", "source": "game:clerks_at_desks"}
+{"stretch": "iv-2", "from": "clerks still at their desks in the stamp office street", "source": "max(0, 12 - clerks_in)"}
 {"stretch": "iv-2", "from": "crossing of clerks_first, with every live rate on the crossing, in words with the unit", "source": "flats:clerks_first / 24", "as": "days"}
 {"stretch": "iv-2", "from": "crossing of clerks_home, with every live rate on the crossing, in words with the unit", "source": "flats:clerks_home / 24", "as": "days"}
 {"stretch": "iv-2", "from": "crossing of gate_walk and gate_day, with every live rate on the crossing, in words with the unit", "source": "flats:gate_walk / 24", "as": "days"}
@@ -162,7 +162,7 @@
 {"stretch": "iv-3", "from": "crossing of test_heron, with every live rate on the crossing, in words with the unit", "source": "flats:test_heron / 24", "as": "days"}
 {"stretch": "iv-3", "from": "crossing of water_strip, with every live rate on the crossing, in words with the unit", "source": "flats:water_strip / 24", "as": "days"}
 {"stretch": "iv-3", "from": "crossing of water_walk, with every live rate on the crossing, in words with the unit", "source": "flats:water_walk / 24", "as": "days"}
-{"stretch": "iv-3", "from": "days at the share that is set, with the crossing", "source": "game:card_days_share"}
+{"stretch": "iv-3", "from": "days at the full share, with the crossing", "source": [{"when": "(o_haul=melter | o_haul=salvager) & stage:lift_long<1", "source": "up(full_days:lift_short + flats:break_boy / 24)"}, {"when": "always", "source": "up(full_days:lift_long + flats:break_boy / 24)"}]}
 {"stretch": "iv-3", "from": "days left at the share that is set, with the crossing", "source": "game:job_days_left", "as": "noun:day"}
 {"stretch": "iv-3", "from": "days since the Clear began", "source": "game:days_clear_began"}
 {"stretch": "iv-3", "from": "days since the board's order was changed", "source": "game:days_order_changed"}
@@ -189,7 +189,7 @@
 {"stretch": "iv-3", "from": "r_water_led, what goes on the bar of whoever leads one out", "source": "rate:iv-3/r_water_led"}
 {"stretch": "iv-3", "from": "r_water_mind, the hours a day of minding for each clerk", "source": "abs(rate:iv-3/r_water_mind)"}
 {"stretch": "iv-3", "from": "registry_read's work", "source": "work:registry_read / 24"}
-{"stretch": "iv-3", "from": "registry_read's work, halved by r_reader_half", "source": "work:registry_read * rate:iv-3/r_reader_half / 24"}
+{"stretch": "iv-3", "from": "registry_read's work, halved by r_reader_half", "source": "work:registry_read / rate:iv-3/r_reader_half / 24"}
 {"stretch": "iv-3", "from": "the card's work for Kate's crew", "source": "game:card_days_kate"}
 {"stretch": "iv-3", "from": "the sheets he had finished when the stone was cracked", "source": "game:sheets_finished"}
 {"stretch": "iv-3", "from": "the slots of water_strip", "source": "slots:water_strip"}
@@ -249,7 +249,6 @@
 {"stretch": "iv-4", "from": "r_teller_kate times r_teller_nobook", "source": "rate:iii-8/r_teller_kate * rate:iii-8/r_teller_nobook"}
 {"stretch": "iv-4", "from": "r_teller_kate_cost", "source": "abs(rate:iii-8/r_teller_kate_cost)"}
 {"stretch": "iv-4", "from": "r_teller_runs", "source": "abs(rate:iii-8/r_teller_runs)"}
-{"stretch": "iv-4", "from": "r_watch_davy", "source": "rate:iv-4/r_watch_davy", "as": "fraction"}
 {"stretch": "iv-4", "from": "r_watch_giles", "source": "abs(rate:iv-4/r_watch_giles)"}
 {"stretch": "iv-4", "from": "r_watch_giles_home", "source": "abs(rate:iv-4/r_watch_giles_home)"}
 {"stretch": "iv-4", "from": "r_watch_hands", "source": "rate:iv-4/r_watch_hands"}
@@ -375,8 +374,6 @@
 {"stretch": "iv-6", "from": "r_oldest_sum_bowls, or the real game's count", "source": "rate:iv-6/r_oldest_sum_bowls"}
 {"stretch": "iv-6", "from": "r_oldest_sum_clerks less deep_in", "source": "rate:iv-6/r_oldest_sum_clerks - deep_in"}
 {"stretch": "iv-6", "from": "r_oldest_sum_scribes, or the real game's count", "source": "game:scribes_free"}
-{"stretch": "iv-6", "from": "r_shelf_boy_denis", "source": "rate:iv-6/r_shelf_boy_denis"}
-{"stretch": "iv-6", "from": "r_shelf_boy_letters", "source": "abs(rate:iv-6/r_shelf_boy_letters)"}
 {"stretch": "iv-6", "from": "r_water_bowl", "source": "abs(rate:iv-3/r_water_bowl)"}
 {"stretch": "iv-6", "from": "r_water_led", "source": "rate:iv-3/r_water_led"}
 {"stretch": "iv-6", "from": "r_water_mind", "source": "abs(rate:iv-3/r_water_mind)", "as": "roughly"}
