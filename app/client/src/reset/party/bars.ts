@@ -6,13 +6,14 @@ import type { ScreenContext } from "../shell/screen";
 import type { Part } from "../work/parts";
 
 /** What is seen of it is hidden from a screen reader, which hears it in words. */
-export function walkersBar(ctx: ScreenContext, { name, percent, adds }: Wire["Bar"]): HTMLElement {
+export function walkersBar(ctx: ScreenContext, { person, name, percent, adds }: Wire["Bar"]): HTMLElement {
   const node = el("span", "walkers-bar"), track = el("span", "walkers-track");
   track.style.setProperty("--full", String(percent / 100));
   track.style.setProperty("--then", String(Math.min(100, percent + adds) / 100));
   const seen = [track, el("b", "walkers-now", String(percent)), ...(adds > 0 ? [el("span", "walkers-adds", `+${adds}`)] : [])];
   for (const part of seen) part.setAttribute("aria-hidden", "true");
-  const heard = [ctx.word("bar_says", { name, n: String(percent) }), ...(adds > 0 ? [ctx.word("bar_adds", { n: String(adds) })] : [])];
+  const says = person === "player" ? ctx.word("bar_says_you", { n: String(percent) }) : ctx.word("bar_says", { name, n: String(percent) });
+  const heard = [says, ...(adds > 0 ? [ctx.word("bar_adds", { n: String(adds) })] : [])];
   node.append(...seen, el("span", "heard-only", heard.join(" ")));
   return node;
 }
