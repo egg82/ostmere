@@ -41,6 +41,11 @@ def at_light(work: Working) -> tuple[Beat, ...]:
     return tuple(b for b in work.catalogue.beats.values() if isinstance(b.lands, OnVisit) and b.lands.light and _can_play(b, work, work.catalogue.beats))
 
 
+def in_the_morning(work: Working) -> bool:
+    """One of those that hasn't been told yet and has something to say."""
+    return any(b.id not in work.story.seen and any(line.text for line in _lines(b, work)) for b in at_light(work))
+
+
 def kept_back(work: Working) -> frozenset[BeatId]:
     """At a light: the scenes that would land now if the player were at home (ruling 1216)."""
     if not away.is_out(work):

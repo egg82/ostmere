@@ -24,7 +24,9 @@ from ...economy.steps import Forecast, Landing, Step, Stop
 from ...economy.stores import NO_CAP, Town, amount_in, cap
 from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import RATE_SCALE
+from ...story.scenes import in_the_morning
 from ..actions import Action, GiveAnswer, Refusal, SceneShown, Why
+from ..calendar import next_dawn
 from ..doing import do
 from ..going import go, here
 from ..known import Seam
@@ -204,9 +206,9 @@ class _Then:
 
 def coming(d: Desk) -> ComingView | None:
     """The first second at which a scene of the opening that has something to say lands, by the clock and today's rates alone. Whatever
-    waits for the player as well isn't known to come."""
+    waits for the player as well isn't known to come. After the opening, the next dawn if a scene waits for nothing else (1300)."""
     if not d.first_day:
-        return None
+        return _at_dawn(d)
     at_rest = _without_hands(d)
     facts, catalogue, now = at_rest.town.facts, d.catalogue, d.save.economy.time
     waits = [b for b in catalogue.lands_now if b.id not in d.save.story.seen and not facts.holds(b.when)
@@ -221,6 +223,15 @@ def coming(d: Desk) -> ComingView | None:
         if any(then.holds(b.when) and then.holds(b.hush) for b in waits):
             return ComingView(at, at - now >= FAR)
     return None
+
+
+def _at_dawn(d: Desk) -> ComingView | None:
+    """Not while a question is open or a scene unread, nor once the dawn has come and the scene waits for the page to be opened."""
+    story, calendar = d.real.story, d.real.calendar
+    if story.asked or story.unread or calendar.dawns > calendar.visited_days[-1] or not in_the_morning(d.work):
+        return None
+    at = next_dawn(calendar)
+    return ComingView(at, at - d.real.economy.time >= FAR)
 
 
 def _without_hands(d: Desk) -> Instant:
