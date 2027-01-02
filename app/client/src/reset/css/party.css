@@ -66,6 +66,9 @@
 .choice[aria-pressed="true"] { background: var(--press); box-shadow: inset 0 0 0 2px var(--ember-hot); }
 .choice[aria-pressed="true"]::before { border-color: var(--ember-hot); background: var(--ember-hot); box-shadow: inset 0 0 0 2px var(--press); }
 :is(.choice, .candidate, .person-undo)[aria-busy="true"] { box-shadow: inset 0 0 0 2px var(--ink-dim); cursor: progress; }
+.choice[aria-disabled="true"] { cursor: default; background: none; box-shadow: inset 0 0 0 1px var(--rule); }   /* as a greyed answer */
+.choice[aria-disabled="true"] :is(.choice-name, .cost, .price b) { color: var(--ink-dim); }
+.choice[aria-disabled="true"]::before { height: 0; margin-top: .65em; border-width: 1px; border-radius: 0; }
 .choice-name { display: block; font-weight: 500; color: var(--ink-hi); }
 .choice-effect { display: block; font-size: var(--t-meta); }
 .effects { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem .75rem; margin: 0; font-size: var(--t-meta); }

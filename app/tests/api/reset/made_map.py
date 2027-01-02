@@ -49,8 +49,8 @@ def road(t: Thing, goes: a.Said | None, loses: list[Amount], costs: bool, paid: 
 
 
 BOATS = k.Setting(setting="s9", name="Boats on the run", at_place=None, option="big", counts_from=None,
-                  options=[k.Option(option="big", name="Barges", effect="A barge takes 3 days and carries more."),
-                           k.Option(option="small", name="Skiffs", effect="Skiffs go 2x as often and carry less.")])
+                  options=[k.Option(option="big", name="Barges", effect="A barge takes 3 days and carries more.", cost=[], blocked=None),
+                           k.Option(option="small", name="Skiffs", effect="Skiffs go 2x as often and carry less.", cost=[], blocked=None)])
 
 
 def roads(costs: bool = True) -> list[a.Road]:

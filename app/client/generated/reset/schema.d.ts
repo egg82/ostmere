@@ -2014,6 +2014,12 @@ export interface components {
             name: components["schemas"]["Words"];
             /** @description What choosing it changes. Null: the sheets don't say. */
             effect: components["schemas"]["Words"] | null;
+            /**
+             * Cost
+             * @description What the stores give as it is picked.
+             */
+            cost: components["schemas"]["Price"][];
+            blocked: components["schemas"]["Block"] | null;
         };
         /**
          * OrderJob

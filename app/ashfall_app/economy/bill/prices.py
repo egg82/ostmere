@@ -1,5 +1,5 @@
 """Which lines the bill has now, in the order it takes them, and what each costs as things are."""
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
@@ -100,17 +100,21 @@ def price(town: Town, line: BillLine) -> Price:
     facts, question = as_paid(town), question_of(town, line)
     if question is not None:
         return _answer(town, line, question)
-    town = replace(town, facts=facts)
+    # A line that sets something lays one thing again, and its rate's `each` counts every such thing there is.
+    return rates(replace(town, facts=facts), line.price, one=bool(line.sets))
+
+
+def rates(town: Town, names: Iterable[str], one: bool = False) -> Price:
+    """What those of them that are rates come to now. `one`: for a single one of the things that a rate counts."""
     stores, hours = dict[StoreId, int](), list[Effect]()
-    for effect in (e for name in line.price if (e := town.plan.catalogue.effects.get(EffectId(name))) and acts(town, e)):
+    for effect in (e for name in names if (e := town.plan.catalogue.effects.get(EffectId(name))) and acts(town, e)):
         if not counted(effect):
             continue
         if effect.on is On.HOURS or StoreTarget(HAND_HOURS) in effect.reaches or effect.unit in IN_HOURS:
             assert isinstance(effect.amount, Fraction) and effect.unit is not None
             hours.append(replace(effect, unit="hand_hours", amount=effect.amount * IN_HOURS[effect.unit]))
             continue
-        # A line that sets something lays one thing again, and its rate's `each` counts every such thing there is.
-        _add(stores, amounts(town, replace(effect, each=()) if line.sets else effect))
+        _add(stores, amounts(town, replace(effect, each=()) if one else effect))
     return Price(stores, tuple(hours))
 
 

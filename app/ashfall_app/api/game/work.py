@@ -55,6 +55,9 @@ class Option(Wire):
     name: Words
     effect: Words | None
     """What choosing it changes. Null: the sheets don't say."""
+    cost: list[Price]
+    """What the stores give as it is picked."""
+    blocked: Block | None
 
 
 class Setting(Wire):

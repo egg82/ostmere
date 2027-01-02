@@ -63,10 +63,10 @@ def sent() -> Over:
 
 def settings(coat: str = "slow") -> Over:
     """`c27` has two settings, and `c28` one for each of four places, with three things to choose from."""
-    speeds = [k.Option(option="slow", name="Slowly", effect="Uses half the paint, and takes a day more."),
-              k.Option(option="fast", name="Fast", effect="Done by tonight.")]
-    colours = [k.Option(option="red", name="Red", effect="Two coats, and everybody can see it from the hill."),
-               k.Option(option="blue", name="Pale blue", effect="One coat."), k.Option(option="none", name="Leave it", effect="No paint is used.")]
+    speeds = [k.Option(option="slow", name="Slowly", effect="Uses half the paint, and takes a day more.", cost=[], blocked=None),
+              k.Option(option="fast", name="Fast", effect="Done by tonight.", cost=[], blocked=None)]
+    colours = [k.Option(option="red", name="Red", effect="Two coats, and everybody can see it from the hill.", cost=[], blocked=None),
+               k.Option(option="blue", name="Pale blue", effect="One coat.", cost=[], blocked=None), k.Option(option="none", name="Leave it", effect="No paint is used.", cost=[], blocked=None)]
     both = [k.Setting(setting="v1", name="How to paint", at_place=None, option=coat, options=speeds, counts_from="From the next coat."),
             k.Setting(setting="v2", name="What colour", at_place=None, option="red", options=colours, counts_from="From the next door.")]
     each = [k.Setting(setting=f"v{i + 3}", name="What colour", at_place=t, option=("red", "none", "blue", "red")[i], options=colours,

@@ -831,12 +831,16 @@
        {
         "option": "big",
         "name": "Barges",
-        "effect": "A barge takes 3 days and carries more."
+        "effect": "A barge takes 3 days and carries more.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "small",
         "name": "Skiffs",
-        "effect": "Skiffs go 2x as often and carry less."
+        "effect": "Skiffs go 2x as often and carry less.",
+        "cost": [],
+        "blocked": null
        }
       ],
       "counts_from": null

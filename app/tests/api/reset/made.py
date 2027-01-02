@@ -175,8 +175,8 @@ def party(known: bool = True) -> k.Party:
 
 
 def thirty_cards() -> r.Shown:
-    options = [k.Option(option="slow", name="Slowly", effect="Uses half the paint, and takes a day more."),
-               k.Option(option="fast", name="Fast", effect="Done by tonight.")]
+    options = [k.Option(option="slow", name="Slowly", effect="Uses half the paint, and takes a day more.", cost=[], blocked=None),
+               k.Option(option="fast", name="Fast", effect="Done by tonight.", cost=[], blocked=None)]
     setting = [k.Setting(setting=f"v{i}", name="How to paint", at_place=t, option="slow", options=options, counts_from="From the next coat.")
                for i, t in enumerate((MILL, QUAY))]
     stages = [k.Stage(stage=i, done=i < 3, takes=[amount(1, 6), amount(5, 2)],

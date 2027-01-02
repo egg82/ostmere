@@ -5566,12 +5566,32 @@
               }
             ],
             "description": "What choosing it changes. Null: the sheets don't say."
+          },
+          "cost": {
+            "description": "What the stores give as it is picked.",
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Cost",
+            "type": "array"
+          },
+          "blocked": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Block"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "option",
           "name",
-          "effect"
+          "effect",
+          "cost",
+          "blocked"
         ],
         "title": "Option",
         "type": "object"

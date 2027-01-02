@@ -97,12 +97,16 @@
        {
         "option": "slow",
         "name": "Slowly",
-        "effect": "Uses half the paint, and takes a day more."
+        "effect": "Uses half the paint, and takes a day more.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "fast",
         "name": "Fast",
-        "effect": "Done by tonight."
+        "effect": "Done by tonight.",
+        "cost": [],
+        "blocked": null
        }
       ],
       "counts_from": "From the next coat."
@@ -116,17 +120,23 @@
        {
         "option": "red",
         "name": "Red",
-        "effect": "Two coats, and everybody can see it from the hill."
+        "effect": "Two coats, and everybody can see it from the hill.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "blue",
         "name": "Pale blue",
-        "effect": "One coat."
+        "effect": "One coat.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "none",
         "name": "Leave it",
-        "effect": "No paint is used."
+        "effect": "No paint is used.",
+        "cost": [],
+        "blocked": null
        }
       ],
       "counts_from": "From the next door."
@@ -240,17 +250,23 @@
        {
         "option": "red",
         "name": "Red",
-        "effect": "Two coats, and everybody can see it from the hill."
+        "effect": "Two coats, and everybody can see it from the hill.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "blue",
         "name": "Pale blue",
-        "effect": "One coat."
+        "effect": "One coat.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "none",
         "name": "Leave it",
-        "effect": "No paint is used."
+        "effect": "No paint is used.",
+        "cost": [],
+        "blocked": null
        }
       ],
       "counts_from": "From the next cart."
@@ -267,17 +283,23 @@
        {
         "option": "red",
         "name": "Red",
-        "effect": "Two coats, and everybody can see it from the hill."
+        "effect": "Two coats, and everybody can see it from the hill.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "blue",
         "name": "Pale blue",
-        "effect": "One coat."
+        "effect": "One coat.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "none",
         "name": "Leave it",
-        "effect": "No paint is used."
+        "effect": "No paint is used.",
+        "cost": [],
+        "blocked": null
        }
       ],
       "counts_from": "From the next cart."
@@ -294,17 +316,23 @@
        {
         "option": "red",
         "name": "Red",
-        "effect": "Two coats, and everybody can see it from the hill."
+        "effect": "Two coats, and everybody can see it from the hill.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "blue",
         "name": "Pale blue",
-        "effect": "One coat."
+        "effect": "One coat.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "none",
         "name": "Leave it",
-        "effect": "No paint is used."
+        "effect": "No paint is used.",
+        "cost": [],
+        "blocked": null
        }
       ],
       "counts_from": "From the next cart."
@@ -321,17 +349,23 @@
        {
         "option": "red",
         "name": "Red",
-        "effect": "Two coats, and everybody can see it from the hill."
+        "effect": "Two coats, and everybody can see it from the hill.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "blue",
         "name": "Pale blue",
-        "effect": "One coat."
+        "effect": "One coat.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "none",
         "name": "Leave it",
-        "effect": "No paint is used."
+        "effect": "No paint is used.",
+        "cost": [],
+        "blocked": null
        }
       ],
       "counts_from": "From the next cart."

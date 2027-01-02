@@ -25,8 +25,7 @@ from ...economy.hands.days import in_next
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
 from ...economy.hands.mixes import places_taken, shares_of
-from ...economy.hands.people import folk_of
-from ...economy.hands.people import anothers, jobs_of_crews, one_named
+from ...economy.hands.people import anothers, folk_of, jobs_of_crews, one_named
 from ...economy.hands.times import bar_shown, tap_takes, times_done
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room, laid_for
@@ -54,6 +53,7 @@ from .tasks.fill import fill
 from .tasks.loaded import load_shown
 from .kept import found_at, party_waits, run_waits, waited_on
 from .sound.sounds import press_of
+from .places.raising import costs
 from .next.opens import gathered_at, may_queue, opens_at, step_ends_at
 from .head import change
 
@@ -284,7 +284,7 @@ def _settings(d: Desk, card: Card, values: Mapping[StateId, tuple[Value, ...]]) 
         rows = tuple((written(v), words, None) for v in options if (words := _option(d, state, v)))
         now = d.facts.value(left_at(state))
         if rows and f"setting:{state}" in d.words.own and not isinstance(now, frozenset):
-            out.append(SettingView(state, None, written(now), rows, None))
+            out.append(SettingView(state, None, written(now), rows, None, {written(v): cost for v, cost in costs(d, state, options).items()}))
     return tuple(out)
 
 

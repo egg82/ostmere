@@ -3202,12 +3202,16 @@
        {
         "option": "slow",
         "name": "Slowly",
-        "effect": "Uses half the paint, and takes a day more."
+        "effect": "Uses half the paint, and takes a day more.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "fast",
         "name": "Fast",
-        "effect": "Done by tonight."
+        "effect": "Done by tonight.",
+        "cost": [],
+        "blocked": null
        }
       ],
       "counts_from": "From the next coat."
@@ -3224,12 +3228,16 @@
        {
         "option": "slow",
         "name": "Slowly",
-        "effect": "Uses half the paint, and takes a day more."
+        "effect": "Uses half the paint, and takes a day more.",
+        "cost": [],
+        "blocked": null
        },
        {
         "option": "fast",
         "name": "Fast",
-        "effect": "Done by tonight."
+        "effect": "Done by tonight.",
+        "cost": [],
+        "blocked": null
        }
       ],
       "counts_from": "From the next coat."

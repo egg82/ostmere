@@ -5,7 +5,7 @@ from enum import Enum
 
 from ..design.cards import ByCrew, ByParty, Card
 from ..design.conditions import Facts
-from ..design.ids import OPENING, PlaceId, StateId
+from ..design.ids import OPENING, StateId
 from ..economy.cardlife import same_stay, theirs
 from ..economy.cards import Wait, state_of, waits
 from ..economy.loads.lying import by_load
@@ -22,6 +22,7 @@ from ..economy.state import AmountMark as AmountMark, Mark as Mark, OnStore as O
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .actions import Refusal
 from .views.days import ClaimView as ClaimView, DayKind as DayKind, DayView as DayView, Progress
+from .views.settings import SettingView as SettingView
 
 
 class CardGroup(Enum):
@@ -134,19 +135,6 @@ class StageView:
     done: bool
     takes: tuple[tuple[StoreId, int], ...]
     waits: tuple[str, ...]
-
-
-@dataclass(frozen=True)
-class SettingView:
-    """One setting, on its place's row where a card has one for each place (SC30)."""
-
-    state: StateId
-    place: PlaceId | None
-    now: str
-    """The id of the option in force."""
-    options: tuple[tuple[str, str, str | None], ...]
-    """Each value written as text, its name, and what it changes, in words. None: the sheets don't say."""
-    counts_from: str | None
 
 
 @dataclass(frozen=True)
