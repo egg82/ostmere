@@ -12,7 +12,6 @@ OWED_RATES: Mapping[str, tuple[str, ...]] = {
     "S1": ("ii-7/r_post_bare", "v-3/r_ounce_turned", "v-3/r_house_turned"),
     "S2": ("ii-7/r_edward_beds",),
     "S3": ("iv-7/r_crack_lens",),
-    "S4": ("iv-6/r_cold_shut",),
     "S5": ("iv-6/r_cold_burn_wood",),
     "S6": ("v-2/r_gully_cauk", "v-3/r_lit_cauk", "v-5/r_house_far_cauk", "v-5/r_crock_keep", "v-5/r_crock_gone",
            "v-3/r_piece_cauk", "v-3/r_new_claim", "v-4/r_ward_cauk", "v-5/r_partner"),
