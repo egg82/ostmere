@@ -147,6 +147,13 @@ class Source:
             return tuple(Case(self.when(c["when"]), make(c[key])) for c in listed)
         return (Case(ALWAYS, make(value)),)
 
+    def always_one[T](self, value: Any, key: str, make: Callable[[Any], T]) -> Cases[T]:
+        """`cases`, whose last always holds."""
+        cases = self.cases(value, key, make)
+        if cases[-1].when != ALWAYS:
+            raise ValueError(f"no {key} that always holds")
+        return cases
+
     def moves(self, record: Json) -> tuple[Move, ...]:
         """`gives`, then `takes`."""
         return tuple(self._move(g, key == "takes") for key in ("gives", "takes") for g in record.get(key, ()))

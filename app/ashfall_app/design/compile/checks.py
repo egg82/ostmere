@@ -129,6 +129,7 @@ def stood(made: Catalogue) -> Iterator[str]:
         if spot is not None and (name, spot) not in rows:
             yield f"{name}: seats {spot}, which is no row of it"
     for beat in made.beats.values():
+        told_in = tuple(dict.fromkeys(case.value for case in beat.backdrop))
         for person in beat.heard:
             if person not in beat.who:
                 yield f"{beat.id}: heard {person}, who is not in its who"
@@ -137,19 +138,20 @@ def stood(made: Catalogue) -> Iterator[str]:
                 yield f"{beat.id}: leaves out {person}, who is not in its who, or never there"
         for who, (spot, pose) in beat.stands.items():
             known = posed if who in beat.who else {"day", "night"} if who in things else None
-            if known is None or (beat.backdrop, spot) not in rows or pose not in (None, *known):
-                yield f"{beat.id}: stands {who}: not of its who or a scene record, or no such row of {beat.backdrop}, pose or side"
+            for picture in told_in:
+                if known is None or (picture, spot) not in rows or pose not in (None, *known):
+                    yield f"{beat.id}: stands {who}: not of its who or a scene record, or no such row of {picture}, pose or side"
         across = isinstance(beat.seats, tuple)
         named = beat.seats if isinstance(beat.seats, tuple) else (beat.seats,) if beat.seats is not None else ()
         if across and (len(named) != 2 or len(set(named)) != 2):
             yield f"{beat.id}: a list of seats is two rows"
-        for spot in named:
-            if (beat.backdrop, spot) not in rows:
-                yield f"{beat.id}: seats {spot}, which is no row of {beat.backdrop}"
-            elif across and rows[beat.backdrop, spot] < (len(beat.who) + 1) // 2:
+        for picture, spot in product(told_in, named):
+            if (picture, spot) not in rows:
+                yield f"{beat.id}: seats {spot}, which is no row of {picture}"
+            elif across and rows[picture, spot] < (len(beat.who) + 1) // 2:
                 yield f"{beat.id}: seats {spot}, which has no room for half of its who"
-        if beat.backdrop != "town" and beat.backdrop in pictures and not (beat.seats or pictures[beat.backdrop]):
-            yield f"{beat.id}: its backdrop {beat.backdrop} has no seats"
+        yield from (f"{beat.id}: its backdrop {picture} has no seats" for picture in told_in
+                    if picture != "town" and picture in pictures and not (beat.seats or pictures[picture]))
 
 
 def besides(made: Catalogue) -> Iterator[str]:

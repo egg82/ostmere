@@ -21,7 +21,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     for sheet in sheets:
         names.add(sheet)
         drawn |= {s["id"] for s in sheet["scene"]}
-        out += [f"{sheet.id}: {x}" for x in (*_pages(sheet, places, pictures), *_stands(sheet, ids, drawn, names), *_leads(sheet, places, names))]
+        out += [f"{sheet.id}: {x}" for x in (*_pages(sheet, places, pictures, names), *_stands(sheet, ids, drawn, names), *_leads(sheet, places, names))]
     for page in pages:
         out += [f"page {page['place']}: {w}" for key, listed in (("name", None), ("picture", pictures)) for w in _cases(page[key], key, listed, names)]
     for page in (p for p in pages if p["place"] != "town"):
@@ -43,10 +43,16 @@ def _rows(seats: str | list[str] | None) -> list[str] | list[str | None]:
     return seats if isinstance(seats, list) else [seats]
 
 
+def _told_in(beat: Record) -> list[str | None]:
+    """Every picture a scene can be told in, each once."""
+    said: str | list[Record] | None = beat.get("backdrop")
+    return list(dict.fromkeys(c["picture"] for c in said)) if isinstance(said, list) else [said]
+
+
 def _seats(sheets: list[Sheet], pictures: list[Record], home: dict[str, str | None]) -> Iterator[str]:
     """Whoever has no spot in a scene's picture has somewhere to stand: a spot of that picture, the scene's own or the picture's."""
     usual = {p["picture"]: p.get("seats") for p in pictures}
-    told = [(f"{s.id}: beats {b['id']}", b["backdrop"], b.get("seats", usual.get(b["backdrop"]))) for s in sheets for b in s["beats"] if b.get("backdrop") in usual.keys() - {"town"}]
+    told = [(f"{s.id}: beats {b['id']}", name, b.get("seats", usual.get(name))) for s in sheets for b in s["beats"] for name in _told_in(b) if name in usual.keys() - {"town"}]
     rows = ((who, picture, row) for who, picture, seats in told for row in _rows(seats))
     yield from (f"{who}: no seats called {row} in {picture}" for who, picture, row in rows if home.get(row or "") != picture)
 
@@ -55,10 +61,10 @@ def tap(there: Record | bool, spots: set[str]) -> bool:
     return isinstance(there, dict) and set(there) == {"name", "spot"} and bool(str(there["name"]).strip()) and there["spot"] in spots - UNMARKED
 
 
-def _pages(sheet: Sheet, places: set[str], pictures: set[str]) -> Iterator[str]:
+def _pages(sheet: Sheet, places: set[str], pictures: set[str], names: Names) -> Iterator[str]:
     for kind in ("beats", "offers", "play"):
         yield from (f"{kind} {r['id']}: no page called {r.get('place')}" for r in sheet[kind] if r.get("place") not in places)
-    yield from (f"beats {b['id']}: no picture called {b.get('backdrop')}" for b in sheet["beats"] if b.get("backdrop") not in pictures)
+    yield from (f"beats {b['id']}: {w}" for b in sheet["beats"] for w in _cases(b.get("backdrop"), "picture", pictures, names))
 
 
 def _all_in(name: str | list[str], known: set[str], many: bool) -> bool:
