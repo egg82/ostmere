@@ -214,12 +214,6 @@ def has_share(town: Town, who: PersonId | CrewId, card: CardId) -> bool:
     return shares_now(town, who).get(card, NONE) > 0
 
 
-def share_set(town: Town, card: CardId) -> Fraction:
-    """Its share of the mix that the player's day runs, or goes back to when a tap or a rule's job lets go of their hands."""
-    mix = runs(town, PLAYER).mix or town.economy.days.get(PLAYER, Day(None)).active
-    return shares_of(town, mix).get(card, NONE)
-
-
 def idle_by_choice(town: Town, who: PersonId, crew: CrewId | None, able: Set[CardId] | None = None) -> bool:
     """The mix that is on their day has nothing in it (789), or they have no share of their own and their crew's has: idle time,
     which no other job takes."""

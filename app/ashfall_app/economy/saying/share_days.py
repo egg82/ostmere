@@ -7,8 +7,8 @@ from ...design.ids import PLAYER
 from ...design.saying.sums import NoNumber
 from ...engine.core.units import RATE_SCALE
 from ..cards import left_out, state_of, work_of
+from ..hands.by_share import share_set
 from ..hands.hours import A_DAY
-from ..hands.mixes import share_set
 from ..placing.could import hour_on
 from ..skills.tops import faster
 from .asked import HOUR, TownAsked

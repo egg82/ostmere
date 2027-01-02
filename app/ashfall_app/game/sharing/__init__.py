@@ -10,7 +10,8 @@ from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER, CrewId, PersonId
 from ...economy.cards import asks, is_open, left_out, state_of
 from ...economy.hands.first_shares import others_mixes
-from ...economy.hands.mixes import has_share, runs, share_set
+from ...economy.hands.by_share import share_set
+from ...economy.hands.mixes import has_share, runs
 from ...economy.hands.people import anothers, day_key, jobs_of_crews
 from ...economy.limits.floors import spare
 from ...economy.stages import between, mixable, needs_met, own_days, started_once, takes_hands, taps, under_way
