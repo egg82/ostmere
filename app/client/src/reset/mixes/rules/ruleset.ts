@@ -24,11 +24,23 @@ const unnamed = (rule: Rule): Rule => {
   return rule.kind === "tap" ? { ...rule, when, and_when, name: null } : { ...rule, when, and_when };
 };
 
-export const setRules = (owner: string, rules: readonly Rule[]): Action => ({ kind: "set_rules", owner, rules: rules.map(unnamed) });
+/** `under`: how many of the rules stand under Next. Null: it isn't said, and a server of the image before this one takes no list that says it. */
+export const setRules = (owner: string, rules: readonly Rule[], under: number | null = null): Action =>
+  ({ kind: "set_rules", owner, rules: rules.map(unnamed), ...(under === null ? {} : { under_next: under }) }) as Action;
 
-/** The list with the rule at `at` one place up or down, or null at an end. */
-export function moved(rules: readonly Rule[], from: number, to: number): Rule[] {
-  const next = [...rules];
+/** Where the rules end: otherwise stays last. */
+export function endOf(rules: readonly { when: Draft["when"] }[]): number {
+  const other = rules.findIndex((r) => r.when?.kind === "otherwise");
+  return other < 0 ? rules.length : other;
+}
+/** The place among the day's rules that Next's row stands before, which is otherwise's on a day without the row. */
+export const nextAt = ({ rules, under_next }: Pick<Wire["Day"], "rules" | "under_next">): number => Math.max(0, endOf(rules) - (under_next ?? 0));
+/** The rule at that place stands under Next. */
+export const isUnder = (day: Wire["Day"], n: number): boolean => n >= nextAt(day) && n < endOf(day.rules);
+
+/** The list with what is at `from` put at `to`. */
+export function moved<T>(rows: readonly T[], from: number, to: number): T[] {
+  const next = [...rows];
   next.splice(to, 0, ...next.splice(from, 1));
   return next;
 }

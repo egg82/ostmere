@@ -16,7 +16,7 @@ from ...economy.crews_mixes import kept_out
 from ...economy.hands.claims import claim_of, going
 from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
-from ...economy.hands.heads import before_next
+from ...economy.hands.heads import before_next, next_takes
 from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import controlling, goes_by, retired_in, rule_holds, runs, shares_of, spare, took_place, waiting
 from ...economy.hands.people import day_key, folk_of, jobs_of_crews, one_named
@@ -148,7 +148,8 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None, background_on=background_on(d, day, place) if who == PLAYER else (),
                    own_mix=day.own if day.own in known else None, day_off=stood[1],
                    cannot=nobodys(d, shares_of(d.at.town, now.mix), _those(d, who, whose)) if stood[0] else (),
-                   kept_out=tuple(sorted({goes_by(d.at.town, card) for card in out(key)})))
+                   kept_out=tuple(sorted({goes_by(d.at.town, card) for card in out(key)})),
+                   under_next=sum(n in kept for n in day.under) if who == PLAYER else None)
 
 
 def _people(d: Desk, whose: CrewId) -> tuple[PersonId, ...]:
@@ -200,7 +201,19 @@ def queue(d: Desk) -> QueueView:
     economy = d.at.town.economy
     first = None if going(economy) or rules_turn(economy) else first_picked(d.at.town)
     ahead = next((n for n in kept if entries[n] is first and n != on), None)
-    return QueueView(rows, kept.index(on) if on in kept else None, controlling(d.at.town) is not None, None if ahead is None else kept.index(ahead))
+    head = _before_under(d)
+    before = next((n for n in kept if entries[n] is head), None)
+    return QueueView(rows, kept.index(on) if on in kept else None, controlling(d.at.town) is not None, None if ahead is None else kept.index(ahead),
+                     None if before is None else kept.index(before))
+
+
+def _before_under(d: Desk) -> Queued | None:
+    """The entry of Next that the rules under it wait for. A tap that waits before the rules is none of Next's own."""
+    economy = d.at.town.economy
+    if not economy.days.get(PLAYER, Day(None)).under or not next_takes(d.at.town):
+        return None
+    own = tuple(e for e in economy.orders.queue if not (isinstance(e, QueuedTap | QueuedRun) and e.before_rules))
+    return controlling(replace(d.at.town, economy=replace(economy, orders=replace(economy.orders, queue=own))))
 
 
 def _row(d: Desk, entry: Queued) -> QueueRow:

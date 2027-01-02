@@ -13,11 +13,11 @@
 .drag-ghost[data-move] { list-style: none; background-color: var(--raise); }
 
 .tq-row > .row-menu { flex: 1 0 100%; }
-.rule-row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: start; }
+:is(.rule-row, .rule-next) { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: start; }
 .rule-row > .row-grip { grid-column: 1; grid-row: 1; align-self: center; }
+.rule-next > .tq-queue-list { grid-column: 2; grid-row: 1; min-width: 0; }
 .rule-row > .rule-line { grid-column: 2; grid-row: 1; padding-left: .25rem; }
-.rule-row > :is(.rule-body, .row-menu) { grid-column: 1 / -1; }
-.rule-next { padding-left: 2.75rem; }
+:is(.rule-row, .rule-next) > :is(.rule-body, .row-menu) { grid-column: 1 / -1; }
 :is(.mix-rows, .drag-ghost).mt, .mix-rows .mt { padding-left: calc(5px + 2.75rem); }
 .mt > .row-grip { position: absolute; z-index: 1; left: 5px; top: .25rem; }
 .mt .mt-tap::after { left: calc(5px + 2.75rem); }

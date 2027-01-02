@@ -210,6 +210,8 @@ class QueueView:
     can: bool = False
     """An entry can start now."""
     next: int | None = None  # the row of an answer's with a step before the rules' next round, while something else has the hands
+    before: int | None = None
+    """The row that can have the hands while rules are under Next, which they wait for."""
 
 
 class ScreenKind(Enum):

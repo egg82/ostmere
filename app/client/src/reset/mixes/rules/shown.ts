@@ -12,7 +12,7 @@ import { afterJob, jobInHand } from "../list/list";
 import { capOf, goesAt, ruleMarks, untouched } from "./level";
 import type { RuleShown, Thing } from "./row";
 import { andGroups, useGroups, useId, waitGroups, waitId } from "./rulechoices";
-import { onStore, type Draft, type Rule, type Slot, type StoreRule } from "./ruleset";
+import { endOf, isUnder, nextAt, onStore, type Draft, type Rule, type Slot, type StoreRule } from "./ruleset";
 import { dayHurt } from "../../party/hurt";
 
 /** The row of a rule that isn't in the list yet, and of otherwise where no rule says it: its mix, or the way to a first one. */
@@ -20,6 +20,8 @@ export const DRAFT = -1;
 export const FALLBACK = -2;
 /** The row for jobs with one place (order.ts). */
 export const ORDER = -3;
+/** Next's row (next.ts). */
+export const NEXT = -4;
 
 export interface Shown { view: View; day: Wire["Day"] }
 export interface Entry { rule: Draft; id: number; n: number; number: string }
@@ -27,14 +29,15 @@ export interface Entry { rule: Draft; id: number; n: number; number: string }
 /** A rule takes over from a run at once, so nothing comes "after" one. */
 const onRun = ({ queued, queued_on }: View): boolean => queued_on !== null && queued[queued_on]?.kind === "run";
 
-/** While a job or a rule has the day's hands, what runs once it is done: a rule's place, Next, or otherwise. */
+/** While a job or a rule has the day's hands, what runs once it is done: a rule's place, Next, or otherwise. The rules under Next
+ *  have their turn once nothing of it can have the hands. */
 function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
   // Next, and a run of it, are the player's alone
   const own = day.owner === view.days[0]?.owner, ruled = ruleAhead(day) !== null;
   if (!ruled && (day.rule_on !== null || day.job === null && !(own && hoursOn(view)) || (own && onRun(view)))) return null;
   const rule = ruled ? undefined : day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
-  if (rule !== undefined) return rule;
-  return own && view.queued_can && waitingIn(view) > 0 ? "next" : "otherwise";
+  if (rule !== undefined && !(isUnder(day, rule) && view.queued_before)) return rule;
+  return own && view.queued_can && waitingIn(view) > 0 ? "next" : rule ?? "otherwise";
 }
 
 const OVER = { need: "rule_need_over", store: "rule_store_over", job: "rule_job_over" } as const;
@@ -58,10 +61,10 @@ export function nextSays(ctx: ScreenContext, seen: Shown): string {
 
 /** Of a rule that holds and isn't on: the one that runs once the round in hand is done says after what, which is the job tapped to go
  *  before the rules where one waits (914), else the job in hand (1031). What an answer put in Next goes after both where it has the next
- *  step (1202). A later one says which rule is first. */
+ *  step (1202). One under Next says after what of Next. A later one says which rule is first. */
 function heldSaid(ctx: ScreenContext, seen: Shown, n: number): string {
-  const { view, day } = seen, then = turn(seen), on = day.rule_on;
-  if (on === null && typeof then !== "number") return "";
+  const { view, day } = seen, then = turn(seen), on = day.rule_on, next = isUnder(day, n) ? view.queued_before ?? null : null;
+  if (on === null && typeof then !== "number" && next === null) return "";
   const behind = (first: number): string => ctx.word("rule_behind", { n: String(first + 1) });
   if (on !== null && on < n) return behind(on);
   const first = day.holding.find((m) => !day.passed.includes(m) && !day.background_on.includes(m))!;
@@ -69,7 +72,7 @@ function heldSaid(ctx: ScreenContext, seen: Shown, n: number): string {
   const own = day.owner === view.days[0]!.owner, hours = hoursOn(view) !== undefined;
   const goes = (r: View["queued"][number]): boolean => afterRound(r) !== null || hours && "before_rules" in r && r.before_rules;
   const tapped = own ? view.queued.flatMap((r, i) => (i !== view.queued_on && goes(r) && "name" in r ? [r.name] : [])) : [];
-  const job = (own ? view.queued_next : null) ?? tapped[0] ?? jobInHand(view, day);
+  const job = next ?? (own ? view.queued_next : null) ?? tapped[0] ?? jobInHand(view, day);
   return job === undefined || dayHurt(ctx, view, day) ? "" : ctx.word("rule_after", { job });
 }
 
@@ -191,12 +194,14 @@ export const otherwise = (mix: string | null): Draft => {
   return mix === null ? { kind: null, when, and_when: null } : { kind: "mix", when, and_when: null, mix };
 };
 
-/** The list's rows in order: the rules, the new one before otherwise, and otherwise's mix where no rule says it. */
+/** Where Next's row stands among these, and the row for jobs with one place right before it. */
+export const nextIn = ({ day }: Shown, all: readonly Entry[]): number => endOf(all.map((e) => e.rule)) - (day.under_next ?? 0);
+
+/** The list's rows in order: the rules, the new one right above Next, and otherwise's mix where no rule says it. */
 export function entries(seen: Shown, draft: Draft | null, idAt: (n: number) => number): Entry[] {
   const { rules, active } = seen.day;
   const out: Omit<Entry, "number">[] = rules.map((rule, n) => ({ rule, id: idAt(n), n }));
-  const other = rules.findIndex((r) => r.when.kind === "otherwise");
-  if (draft) out.splice(other < 0 ? out.length : other, 0, { rule: draft, id: DRAFT, n: DRAFT });
-  if (other < 0 && (active !== null || partOpen(seen.view, "mix"))) out.push({ rule: otherwise(active), id: FALLBACK, n: FALLBACK });
+  if (draft) out.splice(nextAt(seen.day), 0, { rule: draft, id: DRAFT, n: DRAFT });
+  if (endOf(rules) === rules.length && (active !== null || partOpen(seen.view, "mix"))) out.push({ rule: otherwise(active), id: FALLBACK, n: FALLBACK });
   return out.map((e, at) => ({ ...e, number: e.rule.when?.kind === "otherwise" ? "" : String(at + 1) }));
 }

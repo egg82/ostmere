@@ -6,7 +6,7 @@ import type { WordId } from "../../shell/words";
 import { rowHooks, type List } from "./changes";
 import { chooser } from "./choose";
 import { arrow, button } from "./row";
-import { ORDER, type Entry, type Shown } from "./shown";
+import { ORDER, nextIn, type Entry, type Shown } from "./shown";
 
 export type PartyRule = NonNullable<View["party_order"]>;
 
@@ -76,7 +76,7 @@ function row(ctx: ScreenContext, toggle: (on: boolean) => void, pick: (rule: Par
   };
 }
 
-/** The rows' nodes, with this one in the player's own day, before Next and otherwise. */
+/** The rows' nodes, with this one in the player's own day, right before Next. */
 export function orderRow(ctx: ScreenContext, list: List): (seen: Shown, all: Entry[], rows: HTMLElement[]) => HTMLElement[] {
   const order = list.order = row(ctx, rowHooks(list, ORDER).toggle, (rule) => { list.ahead.party(rule); });
   return (seen, all, rows) => {
@@ -87,8 +87,7 @@ export function orderRow(ctx: ScreenContext, list: List): (seen: Shown, all: Ent
       return rows;
     }
     order.draw(rule, list.open === ORDER);
-    const other = all.findIndex((e) => e.rule.when?.kind === "otherwise");
-    const at = other < 0 ? rows.length : other;
+    const at = nextIn(seen, all);
     return [...rows.slice(0, at), order.node, ...rows.slice(at)];
   };
 }

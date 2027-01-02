@@ -65,6 +65,8 @@ class View(Wire):
     """An entry of the queue can start now, so Next has a turn coming."""
     queued_next: Words | None
     """The name of what an answer put in Next that has a step before the rules' next round, while something else has the hands. Null: none has."""
+    queued_before: Words | None = None
+    """The name of the entry of Next that can have the hands now, which the rules under Next wait for. Null: none can, or no rule is under it."""
     orders: list[OrderRows]
     party_order: PartyChoice | None
     bill: BillCard | None
