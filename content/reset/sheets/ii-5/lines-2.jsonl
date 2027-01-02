@@ -11,12 +11,12 @@
 {"id": "wolves_1.9", "in": "wolves_1", "seq": 9, "who": "richard", "when": "always", "text": "Which of these wolves is meant to be minding the gate?", "from": "path"}
 {"id": "wolves_1.10", "in": "wolves_1", "seq": 10, "who": "lucy", "when": "always", "text": "Leave the cart there, Nicholas. And somebody take hold of Ivo.", "from": "new"}
 {"id": "wolves_1.11", "in": "wolves_1", "seq": 11, "who": "telling", "when": "always", "text": "While the wolves are here, every load is carried in from the gate by hand. That's {n} hours of somebody's day for each cart.", "from": "new", "fills": {"n": {"from": "r_yard_carts", "example": "six"}}}
-{"id": "sign_clear.1", "in": "sign_clear", "seq": 1, "who": "telling", "when": "lettice_is=hurt", "text": "Lucy has brought an empty basket to Lettice's bed, to show her.", "from": "new"}
+{"id": "sign_clear.1", "in": "sign_clear", "seq": 1, "who": "telling", "when": "lettice_is=hurt & !days:pick_caps>=21", "text": "Lucy has brought an empty basket to Lettice's bed, to show her.", "from": "new"}
 {"id": "sign_clear.1.2", "in": "sign_clear", "seq": 1, "who": "telling", "when": "lettice_is=post", "text": "Lettice has come in from the Ashwood post with a load. She turns her basket upside down, and nothing falls out.", "from": "new"}
 {"id": "sign_clear.1.3", "in": "sign_clear", "seq": 1, "who": "telling", "when": "always", "text": "Lettice is back from the trunks. She turns her basket upside down, and nothing falls out.", "from": "new"}
-{"id": "sign_clear.2", "in": "sign_clear", "seq": 2, "who": "lucy", "when": "lettice_is=hurt", "text": "There's nothing new at the trunks since yesterday. The old caps have all split down the middle.", "from": "new"}
+{"id": "sign_clear.2", "in": "sign_clear", "seq": 2, "who": "lucy", "when": "lettice_is=hurt & !days:pick_caps>=21", "text": "There's nothing new at the trunks since yesterday. The old caps have all split down the middle.", "from": "new"}
 {"id": "sign_clear.2.2", "in": "sign_clear", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "sign_clear.3", "in": "sign_clear", "seq": 3, "who": "lettice", "when": "lettice_is=hurt", "text": "Then there's a frost coming. On the twentieth day of the road they split like that, and three nights later the water froze in our cups.", "from": "new"}
+{"id": "sign_clear.3", "in": "sign_clear", "seq": 3, "who": "lettice", "when": "lettice_is=hurt & !days:pick_caps>=21", "text": "Then there's a frost coming. On the twentieth day of the road they split like that, and three nights later the water froze in our cups.", "from": "new"}
 {"id": "sign_clear.3.2", "in": "sign_clear", "seq": 3, "who": "lettice", "when": "always", "text": "There are no new caps since yesterday, and the old ones have split, so there's a frost coming. On the twentieth day of the road they split like that, and three nights later the water froze in our cups.", "from": "path"}
 {"id": "sign_clear.4", "in": "sign_clear", "seq": 4, "who": "lucy", "when": "always", "text": "Is it three nights every time?", "from": "new"}
 {"id": "sign_clear.5", "in": "sign_clear", "seq": 5, "who": "lettice", "when": "always", "text": "I've only seen it the once. It won't be more.", "from": "new"}
@@ -150,7 +150,7 @@
 {"id": "clear_turn.1", "in": "clear_turn", "seq": 1, "who": "telling", "when": "always", "text": "There's no wind. Every roof has a white edge on it, and there's a skin of ice on the trough.", "from": "new"}
 {"id": "clear_turn.2", "in": "clear_turn", "seq": 2, "who": "telling", "when": "pack_sits", "text": "The wolves have white backs.", "from": "new"}
 {"id": "clear_turn.2.2", "in": "clear_turn", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "clear_turn.3.bed", "in": "clear_turn", "seq": 3, "who": "telling", "when": "lettice_is=hurt", "text": "Lettice calls out from her bed, \"That's the frost. I'd know it with my eyes shut.\"", "from": "new"}
+{"id": "clear_turn.3.bed", "in": "clear_turn", "seq": 3, "who": "telling", "when": "lettice_is=hurt & !days:pick_caps>=21", "text": "Lettice calls out from her bed, \"That's the frost. I'd know it with my eyes shut.\"", "from": "new"}
 {"id": "clear_turn.3", "in": "clear_turn", "seq": 3, "who": "lettice", "when": "always", "text": "That's the frost. I'd know it with my eyes shut.", "from": "new"}
 {"id": "clear_turn.4", "in": "clear_turn", "seq": 4, "who": "mary", "when": "always", "text": "Would somebody bring that crock in? It'll split.", "from": "new"}
 {"id": "clear_turn.5", "in": "clear_turn", "seq": 5, "who": "edward", "when": "always", "text": "I'd forgotten how much sky there was.", "from": "new"}
