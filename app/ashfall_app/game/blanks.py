@@ -79,7 +79,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:card_days_kate game:sheets_finished game:answer_arrives
         game:days_denis_gate game:days_last_still game:boots_by_fire game:beside_name game:bowls_tonight
         game:days_light_work_left game:days_lying_in_left game:taken_name
-        game:clerk_names_left game:party_water_burning game:watson_time
+        game:clerk_names_left game:party_water_burning
         game:frost_down game:hours_till_wake
         game:stretch_loads game:party_loads_less_food game:days_grace_born
         game:watch_sacks_night game:woodshed_nights game:coat_nights
