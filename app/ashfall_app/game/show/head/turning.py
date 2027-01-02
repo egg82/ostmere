@@ -1,7 +1,8 @@
 """The second at which a known change of the player's own job first changes what moves a store (953, 1083): a round in hand over with
 something else behind it, Next moving on, a rule's mark reached, a load laid, a card paid for. Each is the engine's own second, and
-what it changes is what the engine's own steps give. A job with no room left stops too, and hunger or a fire with nothing to burn
-comes or goes. A time stands for "at this pace": it stays through a change of anybody else's, and through tiredness."""
+what it changes is what the engine's own steps give. A job with no room left stops too, one that runs out of what it
+takes slows or stops, and hunger or a fire with nothing to burn comes or goes. A time stands for "at this pace": it stays through a
+change of anybody else's, and through tiredness."""
 from collections.abc import Iterable
 from dataclasses import replace
 
@@ -16,7 +17,7 @@ from ....economy.hands.line_runs import bar_now, barless, left, length, rate_of,
 from ....economy.hands.mixes import latched, runs, shares_of
 from ....economy.hands.days import begun
 from ....economy.hands.times import OF, WORKED, round_on
-from ....economy.limits.floors import spare
+from ....economy.limits.floors import floor, spare
 from ....economy.limits.rooms import RULED, has_room, running_now
 from ....economy.loads.laying import can_lay, lay_turns, price
 from ....economy.loads.lying import by_load, count_of, lies
@@ -26,10 +27,10 @@ from ....economy.settling import notch
 from ....economy.settling.instant import Instant
 from ....economy.settling.moving import after as settled
 from ....economy.settling.spans import moved, reaches
-from ....economy.shares import NONE
+from ....economy.shares import NONE, parted
 from ....economy.stages import started_once
 from ....economy.state import Day, Economy, QueuedHours
-from ....economy.stores import Town, amount_in, cap
+from ....economy.stores import Town, amount_in, cap, open_backings
 from ....engine.core.ids import CardId, MixId, StoreId
 from .crossed import needs, second, with_amount
 
@@ -40,7 +41,7 @@ Hands = tuple[CardId | None, MixId | QueuedHours | None]
 def turning(at: Instant) -> dict[StoreId, int]:
     """Of each store that such a change moves, the first second of one."""
     out = dict[StoreId, int]()
-    for when, stores in (*_hands(at), *_gathered(at), *((when, _moved(at, cards)) for when, cards in (*_stopped(at), *_laid(at)))):
+    for when, stores in (*_hands(at), *_gathered(at), *_run_dry(at), *((when, _moved(at, cards)) for when, cards in (*_stopped(at), *_laid(at)))):
         for store in stores:
             out[store] = min(when, out.get(store, when))
     turn, lit = _light(at)
@@ -268,6 +269,21 @@ def _stopped(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
             full = with_amount(full, store, top)
         if not has_room(full, card):
             yield max(t for t in times if t is not None and t > now), (card.id,)
+
+
+def _run_dry(at: Instant) -> Iterable[tuple[int, set[StoreId]]]:
+    """A store comes to the least that is kept of it, and what its part of what still comes in doesn't feed slows or stops, whoever does it.
+    A full store holds back what comes in, a low one doesn't; what a taker itself brings back isn't counted."""
+    town, backed = at.town, {b.store for b in open_backings(at.town)}
+    for store, rate in at.table.rates.items():
+        if rate >= 0 or store in backed or (when := second(at, store, floor(town, store) + 1)) is None:
+            continue
+        lines = [line for line in at.table.lines if line.store == store]
+        takes = {line.source: line for line in lines if line.gets < 0}
+        comes = sum((line.want for line in lines if line.want > 0 and line.source not in takes), NONE)
+        left = parted(comes, {source: -line.gets for source, line in takes.items()}, town.economy.orders.splits.get(store, {}))
+        fed = {source: left[source] / -line.want for source, line in takes.items()}   # of its full pace
+        yield when, {line.store for line in at.table.lines if line.source in fed and abs(line.want) * fed[line.source] < abs(line.gets)}
 
 
 def _laid(at: Instant) -> Iterable[tuple[int, tuple[CardId, ...]]]:
