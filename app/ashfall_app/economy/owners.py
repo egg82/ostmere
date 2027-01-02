@@ -52,7 +52,7 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"snares": 1},
-           On.NEED: {"hand_hours": 3, "days": 1, "people": 8, "percent": 2},
+           On.NEED: {"days": 1, "people": 8, "percent": 2},
            # A cost that i-2/r_mary_wall takes already.
            On.YIELD: {"percent": 2}, On.HOURS: {"claim": 6, "visit": 9}},
     "E5": {On.CAP: {"people": 4, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},

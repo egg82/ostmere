@@ -4007,6 +4007,10 @@
     "text": "{name}'s bar is at {n} out of 100."
    },
    {
+    "word": "bar_says_you",
+    "text": "Your bar is at {n} out of 100."
+   },
+   {
     "word": "bar_adds",
     "text": "This walk would add {n}."
    },
