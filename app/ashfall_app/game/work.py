@@ -6,7 +6,7 @@ from enum import Enum
 from ..design.cards import ByCrew, ByParty, Card
 from ..design.conditions import Facts
 from ..design.ids import OPENING, PlaceId, StateId
-from ..economy.cardlife.theirs import waits_for_player
+from ..economy.cardlife import same_stay, theirs
 from ..economy.cards import Wait, state_of, waits
 from ..economy.loads.lying import by_load
 from ..economy.placing.party_waits import goes_again_with, lacking, ordered, waits_home
@@ -14,8 +14,7 @@ from ..economy.stages import only_takes, own_days, runs_by_tap, takes_hands, tap
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
 from ..economy.state import Queued, Until
-from ..economy.state import NeedIs as NeedIs
-from ..economy.state import Otherwise as Otherwise
+from ..economy.state import NeedIs as NeedIs, Otherwise as Otherwise
 from ..economy.state import RuleKind as RuleKind
 from ..economy.state import SeasonIs as SeasonIs
 from ..economy.stores import Town
@@ -111,7 +110,7 @@ def _party_order(town: Town, card: Card) -> JobOrder | None:
         return None
     if ordered(town, card):
         return JobOrder.STANDS
-    if not waits_home(town, card):
+    if not waits_home(town, card) or same_stay.takes_one_more(town, card):
         return None
     return JobOrder.OPEN if goes_again_with(town, card) else JobOrder.PICK
 
@@ -124,7 +123,7 @@ def order_of(town: Town, card: Card) -> JobOrder | None:
         return None
     if state_of(town.economy, card.id).tapped:
         return JobOrder.STANDS if Wait.PILE in waits(town, card) else None
-    return JobOrder.OPEN if waits_for_player(town, card) else None
+    return JobOrder.OPEN if theirs.waits_for_player(town, card) else None
 
 
 @dataclass(frozen=True)
@@ -200,6 +199,7 @@ class QueueRow:
     """How many they are worked in."""
     ends: int | None = None
     """When the step under way ends."""
+    stay: tuple[int, int] | None = None  # of a second job in one stay over there (EN92): when it starts, and when the player is home after it
 
 
 @dataclass(frozen=True)

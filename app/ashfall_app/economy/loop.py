@@ -14,7 +14,7 @@ from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now, rising
 from .cardlife.parties import lasts_now, leaves_now, repaced
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
-from .cardlife.same_stay import goes_on, goes_on_with
+from .cardlife.same_stay import goes_on, goes_on_with, home_now, told_there, walking_home, walks_home
 from .cardlife.rounds import GO_ON, Over as Over, unnoticed
 from .cardlife.comes_round import coming
 from .cards import finish, state_of
@@ -225,18 +225,23 @@ class Loop:
             ends = self._moves(at, [to, *events(at), *(when for when, _ in finishes)], seen is None)
             if done and done[0] <= ends[-1]:
                 there, card = replace(at.town, economy=self.economy), self.plan.catalogue.cards[done[1]]
+                if walking_home(was := state_of(self.economy, card.id)):
+                    self.economy = home_now(self.economy, card.id)
+                    continue
                 if nothing_over(self.plan.catalogue, card, self.economy.tallies):
                     self.economy = came_home_empty(there, card)
                     continue
                 if stops_short(there, card):
                     self.economy = held_up(self.economy, card.id)
                     continue
-                then = goes_on_with(there, card.id)
+                then, walks = goes_on_with(there, card.id), told_there(there, card.id)
                 self.economy, told = finish(there, card)
                 if then:
                     begun = goes_on(replace(there, economy=self.economy), card, then)
                     self._left(begun)
                     self.economy = begun
+                elif walks:
+                    self.economy = walks_home(was, self.economy, card.id)
                 self.earlier += earlier(told, ends)
                 return told
 

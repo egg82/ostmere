@@ -1,4 +1,4 @@
-"""EN92: one more job in the same stay crosses the flats once, and a third waits until they are home."""
+"""EN92: one more job in the same stay crosses the flats once, and a third waits until they are home. The first is told as it is done over there."""
 from dataclasses import replace
 
 import pytest
@@ -39,8 +39,8 @@ def ends(streets: str, price: int = 1, old: bool = False) -> dict[CardId, tuple[
 
 @pytest.mark.parametrize(("streets", "price", "old", "done"), [
     ("sss", 1, False, {A: (0, 36), B: (36, 72)}),
-    ("sts", 1, False, {A: (0, 48)}),
-    ("sss", 9, False, {A: (0, 48)}),
+    ("sts", 1, False, {A: (0, 36)}),
+    ("sss", 9, False, {A: (0, 36)}),
     ("sss", 1, True, {A: (0, 48)}),
 ])
 def test_the_entry_behind_it_in_that_street_saves_a_crossing(streets: str, price: int, old: bool, done: dict[CardId, tuple[int, int]]) -> None:

@@ -5,7 +5,7 @@ from dataclasses import replace
 from ...engine.core.ids import CardId
 from ...engine.core.units import QUANTITY_SCALE
 from ..answered import RULES_TURN
-from ..cardlife.same_stay import done_there, goes_on_with
+from ..cardlife.same_stay import done_there, told_there
 from ..cards import paces
 from ..hands.called import counted, marks, moving_turns
 from ..hands.claims import left_now, worked
@@ -28,7 +28,7 @@ from .spans import moved, reaches
 def finishes_at(at: Instant) -> list[tuple[int, CardId]]:
     """When the stage under way of each card finishes at these rates. `steps.run` rolls for what comes of it."""
     economy = at.town.economy
-    due = [(economy.time if goes_on_with(at.town, card) else state.ends, card) for card, state in economy.cards.items() if state.ends is not None and not state.held]
+    due = [(economy.time if told_there(at.town, card) else state.ends, card) for card, state in economy.cards.items() if state.ends is not None and not state.held]
     due += [(economy.time, card) for card, state in economy.cards.items() if state.held and state.lit]
     for card, (hands, left) in paces(at.town, at.table.hands).items():
         when = reaches(hands, economy.time, left) if left else economy.time
