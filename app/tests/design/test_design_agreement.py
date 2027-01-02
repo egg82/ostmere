@@ -20,7 +20,7 @@ from tests.design.design_sheets import Design, design
 from tests.design.worlds import NOBODY, Domain, OfRun, make_run
 
 GROUPS = 16
-DRAWS = 30
+DRAWS = 40
 LEANS = (0.1, 0.5, 0.9)
 """How likely a yes-or-no name is to be yes, one of these a draw, so that long `&`s and `|`s both turn."""
 BOTH_FLOOR = 0.71
