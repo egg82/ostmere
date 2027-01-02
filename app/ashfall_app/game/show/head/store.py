@@ -148,11 +148,11 @@ def lost_share(d: Desk, store: StoreId) -> Fraction:
     return max(over - used, NONE) / over if over else NONE
 
 
-def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
+def rate_ends(d: Desk, at: Instant, store: StoreId, fills: bool = False) -> int | None:
     """The second at which what moves the store now is known to end, or to change with the jobs or a need. None: nothing says it does."""
     if (found := d.turning.get(id(at))) is None:
-        found = d.turning[id(at)] = at, turning(at)
-    ends = (known_end(d, at, (line for line in at.table.lines if line.store == store)), found[1].get(store), _at_floor(at, store))
+        found = d.turning[id(at)] = at, *turning(at)
+    ends = (known_end(d, at, (line for line in at.table.lines if line.store == store)), (found[2] if fills else found[1]).get(store), _at_floor(at, store))
     return min((end for end in ends if end is not None), default=None)
 
 
@@ -257,14 +257,14 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     fills, empties = _times(d, store, there, top, rate + laid, total, sum(n for _, n in taken))
     ends = rate_ends(d, d.at, store)
     # a time goes the way of the figure beside it, and none stands beside 0 (956)
-    fills, empties = before(ends, fills if summed > 0 else None), before(ends, empties if summed < 0 else None)
+    fills, empties = before(rate_ends(d, d.at, store, True), fills if summed > 0 else None), before(ends, empties if summed < 0 else None)
     if laid and summed < 0:   # the loads' steady pace (`laid`) is not how they take it
         if not taken:
             empties = before(ends, _out_by_loads(d, store, there, total - laid))
         elif total >= laid:
             empties = None
-    if least := floor(d.at.town, store):   # what draws on it stops there, so it is never at nothing
-        empties = None
+    least, out = floor(d.at.town, store), reaches(rate, economy.time, -there)   # what draws on it stops at the least, so it is never at nothing
+    empties = None if least else out if empties is None and summed < 0 and out == ends else empties
     # what counts down from past the room, or to what is kept, is read again as it gets there
     room = top if top is not None and there > top else least if there > least else 0
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None

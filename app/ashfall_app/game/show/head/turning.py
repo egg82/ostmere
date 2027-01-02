@@ -1,7 +1,8 @@
 """The second at which a known change of the player's own job first changes what moves a store (953, 1083): a round in hand over with
 something else behind it, Next moving on, a rule's mark reached, a load laid, a card paid for. Each is the engine's own second, and
-what it changes is what the engine's own steps give. A job with no room left stops too, and hunger or a fire with nothing to burn
-comes or goes. A time stands for "at this pace": it stays through a change of anybody else's, and through tiredness."""
+what it changes is what the engine's own steps give. A job with no room left stops too, one that runs out of what it
+takes slows or stops, and hunger or a fire with nothing to burn comes or goes. A time stands for "at this pace": it stays through a
+change of anybody else's, and through tiredness."""
 from collections.abc import Iterable
 from dataclasses import replace
 
@@ -31,14 +32,15 @@ from ....economy.stages import started_once
 from ....economy.state import Day, Economy, QueuedHours
 from ....economy.stores import Town, amount_in, cap
 from ....engine.core.ids import CardId, MixId, StoreId
-from .crossed import needs, second, with_amount
+from .crossed import needs, run_dry, second, with_amount
 
 Hands = tuple[CardId | None, MixId | QueuedHours | None]
 """The job in hand, and the mix that runs or the answer's hours that have a step under way."""
 
 
-def turning(at: Instant) -> dict[StoreId, int]:
-    """Of each store that such a change moves, the first second of one."""
+def turning(at: Instant) -> tuple[dict[StoreId, int], dict[StoreId, int]]:
+    """Of each store that such a change moves, the first second of one, and the first that can keep it from filling: it is full all the sooner
+    where a job that runs dry takes of it."""
     out = dict[StoreId, int]()
     for when, stores in (*_hands(at), *_gathered(at), *((when, _moved(at, cards)) for when, cards in (*_stopped(at), *_laid(at)))):
         for store in stores:
@@ -51,7 +53,13 @@ def turning(at: Instant) -> dict[StoreId, int]:
         for line in at.table.lines:
             if line.source in worked:
                 out[line.store] = min(when, out.get(line.store, when))
-    return out
+    fills = dict(out)
+    for when, moves in run_dry(at):
+        for store, more in moves:
+            out[store] = min(when, out.get(store, when))
+            if more < 0:
+                fills[store] = min(when, fills.get(store, when))
+    return out, fills
 
 
 def _moved(at: Instant, cards: Iterable[CardId]) -> set[StoreId]:

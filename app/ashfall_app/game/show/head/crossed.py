@@ -1,16 +1,19 @@
-"""When a store crosses a mark at the rate of now, and when a need of the town comes or goes by that."""
+"""When a store crosses a mark at the rate of now, and when a need of the town comes or goes or a job runs out by that."""
 from collections.abc import Iterable
 from dataclasses import replace
+from fractions import Fraction
 
 from ....design.parts.town_needs import FiresOut, StoreEmpty
+from ....economy.limits.floors import floor
 from ....economy.loads.laying import can_lay
 from ....economy.loads.lying import by_load, count_of, lies
 from ....economy.needs.rules_over import live_taps
 from ....economy.needs.town import fires_out, handed, turns
+from ....economy.nights.weekly import lots_due
 from ....economy.settling.instant import Instant
 from ....economy.settling.spans import reaches
-from ....economy.shares import NONE
-from ....economy.stores import Town, amount_in, put
+from ....economy.shares import NONE, parted
+from ....economy.stores import Town, amount_in, open_backings, put
 from ....engine.core.ids import CardId, StoreId
 
 
@@ -52,6 +55,23 @@ def _load_end(at: Instant, name: CardId) -> int | None:
     if ruled and can_lay(with_amount(town, count_of(card), 0), card):
         return None
     return reaches(at.table.rates.get(count_of(card), NONE), town.economy.time, -lies(town.economy.stores, card))
+
+
+def run_dry(at: Instant) -> Iterable[tuple[int, list[tuple[StoreId, Fraction]]]]:
+    """A store comes to the least that is kept of it before a week's lots bring more, and what its part of what still comes in doesn't feed
+    slows or stops, whoever does it: how much more of each store there is an hour by each line then. A full store holds back what comes in, a
+    low one doesn't; what a taker itself brings back isn't counted."""
+    town, backed, due = at.town, {b.store for b in open_backings(at.town)}, lots_due(at.town)
+    for store, rate in at.table.rates.items():
+        if rate >= 0 or store in backed or (when := second(at, store, floor(town, store) + 1)) is None or when >= due.get(store, when + 1):
+            continue
+        lines = [line for line in at.table.lines if line.store == store]
+        takes = {line.source: line for line in lines if line.gets < 0}
+        comes = sum((line.want for line in lines if line.want > 0 and line.source not in takes), NONE)
+        left = parted(comes, {source: -line.gets for source, line in takes.items()}, town.economy.orders.splits.get(store, {}))
+        fed = {source: left[source] / -line.want for source, line in takes.items()}   # of its full pace
+        yield when, [(line.store, line.want * fed[line.source] - line.gets) for line in at.table.lines
+                     if line.source in fed and abs(line.want) * fed[line.source] < abs(line.gets)]
 
 
 def second(at: Instant, store: StoreId, mark: int) -> int | None:

@@ -157,7 +157,7 @@ def _of_store(d: Desk, at: Instant, store: StoreId) -> Iterator[GoalView]:
              if (n := asks(town, card, goes_now(town, card), feeds=False).get(store))]
     levels = [StoreAt(store, min(open_))] if (open_ := [n for n in asked if there < n <= room]) else []
     shares = [StoreShare(store, bp) for bp in SHARES] if room < NO_CAP else []
-    ends = rate_ends(d, at, store)
+    ends = rate_ends(d, at, store, True)
     for until in (*levels, *shares):
         top = units(town, until)
         if top <= there:   # a share that is held already, as a store past its room holds them all

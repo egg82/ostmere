@@ -83,7 +83,7 @@ def _no_room(d: Desk, card: Card) -> int | None:
         return None
     tops = {store: cap(town, store) for store, _ in room_turns(town, card)}
     rising = {store: top for store, top in tops.items() if amount_in(town.economy, store) < top}
-    times = {store: before(rate_ends(d, d.at, store), fills_at(d, store, d.at.table.rates.get(store, NONE))) for store in rising}
+    times = {store: before(rate_ends(d, d.at, store, True), fills_at(d, store, d.at.table.rates.get(store, NONE))) for store in rising}
     known = [t for t in times.values() if t is not None]
     if not known or len(known) != len(times):
         return None
