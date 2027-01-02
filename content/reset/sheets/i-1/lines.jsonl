@@ -106,7 +106,7 @@
 {"id": "goal.1.3", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:K2", "text": "Follow the old track out of the gap.", "from": "new", "leads": {"card": "field_track"}}
 {"id": "goal.1.4", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_bank", "text": "Choose how to bank the hearth for the night.", "from": "new"}
 {"id": "goal.1.5", "in": "goal", "seq": 1, "who": "telling", "when": "!done:clay_hearth", "text": "Build the clay hearth. Layers done: {n} of 3.", "from": "new", "fills": {"n": "stage:clay_hearth"}}
-{"id": "goal.1.6", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B5", "text": "See the hearth through its first night.", "from": "new"}
+{"id": "goal.1.6", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B5", "text": "Leave the hearth burning through its first night, and look in again in the morning.", "from": "new"}
 {"id": "goal.1.7", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Find out what's warming the ground.", "from": "new"}
 {"id": "nag.1", "in": "nag", "seq": 1, "who": "lucy", "when": "!seen:K1 & visited:start>=7", "text": "Somebody has to walk round the outside of this camp, so we know how many ways in there are.", "from": "new", "silent": true}
 {"id": "nag.2", "in": "nag", "seq": 2, "who": "lucy", "when": "visited:K1>=7 & !seen:K2", "text": "Nobody knows where that track goes. Follow it to the end, and then we'll know what might come back along it.", "from": "new", "silent": true}
