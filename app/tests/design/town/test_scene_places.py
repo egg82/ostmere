@@ -82,13 +82,13 @@ def test_every_beat_has_its_picture_and_everybody_a_place_in_it(made: Catalogue)
     posed = {r.id for r in reach.people if any(parts(r.fields.get(side)) for side in ("day", "night"))}
     seats = {s.id for s in made.screens if s.kind == "pictures" and s.fields.get("seats")}
 
-    def stands(b: Beat, who: str) -> bool:
+    def stands(b: Beat, picture: str, who: str) -> bool:
         """A spot of their own, or ruling 565's: the seats, or in the town next to somebody who has a spot."""
-        if b.backdrop in of[PersonId(who)]:
+        if picture in of[PersonId(who)]:
             return True
-        room = b.seats or b.backdrop in seats or (b.backdrop == "town" and any("town" in of.get(p, ()) for p in (PLAYER, *b.who)))
+        room = b.seats or picture in seats or (picture == "town" and any("town" in of.get(p, ()) for p in (PLAYER, *b.who)))
         return who in posed and bool(room)
-    found = [(str(b.id), "picture") for b in made.beats.values() if b.backdrop not in pictures and b.id not in away]
-    found += [(str(b.id), str(who)) for b in made.beats.values() if b.backdrop in pictures for who in b.who
-              if not stands(b, who)]
+    told = [(b, case.value) for b in made.beats.values() for case in b.backdrop]
+    found = [(str(b.id), "picture") for b, picture in told if picture not in pictures and b.id not in away]
+    found += [(str(b.id), str(who)) for b, picture in told if picture in pictures for who in b.who if not stands(b, picture, who)]
     assert found == []

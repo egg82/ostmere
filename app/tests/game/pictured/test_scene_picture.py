@@ -32,7 +32,7 @@ def book(*beats: str, light: str = "day", backdrop: str = "town", lit: str | Non
         pages=[{"place": "town", "name": [{"when": f"set_{beats[0]}", "name": "New"}, {"when": "always", "name": "Old"}],
                 "opens": "always", "picture": "town"}],
         pictures=[one("town"), one("map", "as the Map tab")])
-    made_beats = tuple(replace(small.beat(b), light=light, backdrop=backdrop, who=(PersonId(PLAYER), ANN), sets=small.sets(**{f"set_{b}": True}))
+    made_beats = tuple(replace(small.beat(b), light=light, backdrop=(Case(ALWAYS, backdrop),), who=(PersonId(PLAYER), ANN), sets=small.sets(**{f"set_{b}": True}))
                        for b in beats)
     got = small.catalogue(beats=made_beats, states=(*(small.state(s) for s in states), small.state("fire")))
     stretches = got.stretches
@@ -62,6 +62,9 @@ def things(picture: Picture) -> list[str]:
 
 def test_the_words_of_the_picture_are_those_from_before_the_scene() -> None:
     made_ = book("B1")
+    assert told(made_, unread(made_)).shows == "Old"
+    cases = (Case(Atom(Fact.STATE, "set_B1"), "map"), Case(ALWAYS, "town"))
+    made_ = replace(made_, beats={i: replace(b, backdrop=cases) for i, b in made_.beats.items()})
     assert told(made_, unread(made_)).shows == "Old"
 
 
