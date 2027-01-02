@@ -18,8 +18,9 @@ export function barsPart(): Part {
   return {
     node,
     draw: ({ card }) => {
-      node.hidden = card.bars.length === 0;
-      node.replaceChildren(...card.bars.map((b) => {
+      const bars = card.bars ?? [];   // a server of the image before this one sends none
+      node.hidden = bars.length === 0;
+      node.replaceChildren(...bars.map((b) => {
         const row = el("li", "walkers-row");
         row.append(el("span", "person-name", b.name), " ", walkersBar(b));
         return row;
