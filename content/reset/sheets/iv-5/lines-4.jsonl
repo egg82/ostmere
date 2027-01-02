@@ -315,14 +315,14 @@
 {"id": "grace_cradle.8.v2", "in": "grace_cradle", "seq": 8, "who": "telling", "when": "always", "text": "You sit down. For a good while nobody wants you for anything.", "from": "new"}
 {"id": "goal_iv5_night", "in": "goal", "seq": 1, "who": "telling", "when": "full_days & !night_over", "text": "Wait for Thomasina's baby. Catherine says it's nearly time.", "from": "new"}
 {"id": "goal_iv5_night.v2", "in": "goal", "seq": 1, "who": "telling", "when": "full_days", "text": "Be there for the naming, when everybody's home.", "from": "new"}
-{"id": "goal_iv5_row", "in": "goal", "seq": 1, "who": "telling", "when": "row_way=unpick & row_is=shut & at_watch", "text": "Unpick the anchor in the chandlery, and go home with the carts.", "from": "new"}
-{"id": "goal_iv5_lens", "in": "goal", "seq": 1, "who": "telling", "when": "lens_way=unpick & lens_is=warm & at_watch", "text": "Unpick the anchor in the lens office, and go home with the carts.", "from": "new"}
+{"id": "goal_iv5_row", "in": "goal", "seq": 1, "who": "telling", "when": "row_way=unpick & row_is=shut & at_watch", "text": "Unpick the anchor in the chandlery, and go home with the carts.", "from": "new", "leads": {"card": "row_lift"}}
+{"id": "goal_iv5_lens", "in": "goal", "seq": 1, "who": "telling", "when": "lens_way=unpick & lens_is=warm & at_watch", "text": "Unpick the anchor in the lens office, and go home with the carts.", "from": "new", "leads": {"card": "lens_lift"}}
 {"id": "goal_iv5_home", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & seen:naming & !seen:grace_cradle & lying_in", "text": "Go home across the flats. Thomasina and Grace are lying in, and you haven't been to see them.", "from": "new"}
 {"id": "goal_iv5_home.v3", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & seen:naming & !seen:grace_cradle", "text": "Go home across the flats. You haven't been to see Thomasina and Grace since the naming.", "from": "new"}
 {"id": "goal_iv5_home.v2", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & seen:naming & !seen:B43", "text": "Go home across the flats, and have an evening there.", "from": "new"}
 {"id": "goal_iv5_ask", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_tell", "text": "Choose whether Sorrel hears what the page says about them.", "from": "new"}
 {"id": "goal_iv5_row.v2", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_row", "text": "Choose what's done about the chandlery's anchor.", "from": "new"}
-{"id": "goal_iv5_row.v3", "in": "goal", "seq": 1, "who": "telling", "when": "row_way=break & row_is=shut", "text": "Break the anchor in the chandlery.", "from": "new"}
+{"id": "goal_iv5_row.v3", "in": "goal", "seq": 1, "who": "telling", "when": "row_way=break & row_is=shut", "text": "Break the anchor in the chandlery.", "from": "new", "leads": {"card": "row_case"}}
 {"id": "goal_iv5_row.v4", "in": "goal", "seq": 1, "who": "telling", "when": "row_way=unpick & row_is=shut & stage:row_lift>=1", "text": "Go back over to the chandlery. Its anchor is waiting there, half out of the bench.", "from": "new"}
 {"id": "goal_iv5_left_stamp_case", "in": "goal", "seq": 1, "who": "telling", "when": "street_way=break & first_case=warm & !party:stamp_case>=1", "text": "Break the anchor in the stamp office street.", "leads": {"card": "stamp_case"}, "from": "new"}
 {"id": "goal_iv5_left_lens_case", "in": "goal", "seq": 1, "who": "telling", "when": "lens_way=break & lens_is=warm & !party:lens_case>=1", "text": "Break the anchor in the lens office.", "leads": {"card": "lens_case"}, "from": "new"}

@@ -97,7 +97,7 @@ def _asking(d: Desk, card: CardView) -> CardView:
     there is nothing to start: a share is asked once the stores can pay (784). Where a tap has the hands, the share is only offered."""
     job = d.catalogue.cards[card.card]
     state, hands = state_of(d.save.economy, card.card), takes_hands(job, d.facts)
-    waiting = tapped_short(state) or hands and under_way(state)
+    waiting = tapped_short(state) or hands and under_way(state) or job.at_share
     if not ((card.nobody_on or card.one_tap is CardTap.START or waiting) and asks_share(d.at.town, job)):
         return card
     if short_of(d.at.town, job):
@@ -160,14 +160,14 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
     running, trip = under_way(state) or state.trip is not None, state.trip
     wants, laid = dict(_amounts(d, one_round.takes(town, card))), one_round.laid(town, card)
     changes = _changes(reached(state, card), takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or card.on_tasks or d.first_day else ()
-    party = card.doer if isinstance(card.doer, ByParty) and not only_read(card) else None
+    party = card.doer if isinstance(card.doer, ByParty) and not only_read(card) and not card.at_share else None
     lacking = lacks(town, card) if {Wait.TAP, Wait.HELD, Wait.UNFELT} & {*why} or card.standing or lent(town, card) or Wait.PILE in why and later_stage(card, state) else None
     short = () if running or lacking is None else tuple(store for store, _ in lacking.short)
     need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     more, cannot_go, hurts = (None, (), ()) if need else run_waits(d, card) if card.between is not None else (None, *party_waits(d, card))
     made = CardView(
-        card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
+        card=card.id, lines=(*d.card_texts(card), *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
         inputs=tuple((store, one_round.towards(town, state, store), n) for store, n in wants.items()), laid=laid, gathered_at=gathered_at(d, card.id, wants, laid), least=party.least if party else 0,
         most=places_of(d.at.town, card) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, goes_at=goes_at(d.save.economy, d.catalogue, card), place=card.place, in_sight=card.on_tasks, group=_group(town, card, running, why, changes), changes=changes,

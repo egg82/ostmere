@@ -22,11 +22,11 @@ from ashfall_app.game.views.choices import Party
 from .see import offers
 
 ACTIONS = codec(a.GiveAnswer | a.Send | a.OrderJob | a.SceneShown | a.SetQueue | a.SetRules | a.SaveMix | a.RunMix | a.DeleteMix | a.PlacePeople
-                | a.NewTownMix | a.NameTownMix | a.DeleteTownMix,
+                | a.NewTownMix | a.NameTownMix | a.DeleteTownMix | a.StartShare,
                 (*TAGS, (a.GiveAnswer, "answer"), (a.Send, "send"), (a.OrderJob, "order_job"), (a.SceneShown, "scene"), (a.SetQueue, "queue"), (a.SetRules, "rules"),
                  (a.SaveMix, "save_mix"), (a.RunMix, "run_mix"),
                  (a.DeleteMix, "delete_mix"), (a.PlacePeople, "place"), (a.NewTownMix, "new_town_mix"), (a.NameTownMix, "name_town_mix"),
-                 (a.DeleteTownMix, "delete_town_mix")))
+                 (a.DeleteTownMix, "delete_town_mix"), (a.StartShare, "start_share")))
 """What the player can send. A policy that sends another adds it here."""
 
 type Line = dict[str, Json]

@@ -391,7 +391,7 @@
 {"id": "goal_now.v11", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_water", "text": "Say how the gatehouse should get its water.", "from": "new"}
 {"id": "goal_now.v12", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_daybook", "text": "Say what should happen to Thompson's daybook.", "from": "new"}
 {"id": "goal_now.v13", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_street", "text": "Say what should be done about the warm street.", "from": "new"}
-{"id": "goal_break", "in": "goal", "seq": 1, "who": "telling", "when": "street_way=break & first_case=warm", "text": "Break the anchor in the stamp office street.", "from": "new"}
+{"id": "goal_break", "in": "goal", "seq": 1, "who": "telling", "when": "street_way=break & first_case=warm", "text": "Break the anchor in the stamp office street.", "from": "new", "leads": {"card": "stamp_case"}}
 {"id": "goal_street", "in": "goal", "seq": 1, "who": "telling", "when": "seen:case_opens & first_case=warm & seen:lid & !street_way", "text": "Say what should be done about the warm street.", "from": "new"}
 {"id": "goal_street.v2", "in": "goal", "seq": 1, "who": "telling", "when": "seen:case_opens & first_case=warm & !street_way", "text": "Find the anchor in the stamp office street.", "from": "new"}
 {"id": "goal_watch", "in": "goal", "seq": 1, "who": "telling", "when": "seen:case_opens & !done:watch_footings", "text": "Put footings in for a watch at the gatehouse.", "from": "new"}
