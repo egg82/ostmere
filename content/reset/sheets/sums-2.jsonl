@@ -309,7 +309,6 @@
 {"stretch": "iv-5", "from": "taken_is", "source": "game:taken_name"}
 {"stretch": "iv-5", "from": "the loads that row_strip pays", "source": "pays:row_strip.silver + pays:row_strip.iron"}
 {"stretch": "iv-5", "from": "the old oil left, in lamp-nights, over r_jar, rounded up", "source": "up(game:old_oil / rate:iv-5/r_jar)", "as": "words"}
-{"stretch": "iv-5", "from": "the season card's count", "source": "game:season_card_count"}
 {"stretch": "iv-5", "from": "the slots of row_strip", "source": "slots:row_strip"}
 {"stretch": "iv-5", "from": "the slots of row_walk", "source": "slots:row_walk"}
 {"stretch": "iv-5", "from": "the stages of row_lift", "source": "stages:row_lift"}
@@ -370,7 +369,6 @@
 {"stretch": "iv-6", "from": "sunk_n, as a word that opens a sentence", "source": "sunk_n", "as": "capital"}
 {"stretch": "iv-6", "from": "the loads in the deep stacks when nobody had been", "source": "24"}
 {"stretch": "iv-6", "from": "the party that would go on water_burning, with the word person or people", "source": "game:party_water_burning", "as": "noun:person"}
-{"stretch": "iv-6", "from": "the season card's count", "source": "game:season_card_count"}
 {"stretch": "iv-6", "from": "the slots of deep_haul", "source": "slots:deep_haul"}
 {"stretch": "iv-6", "from": "the slots of deep_strip", "source": "slots:deep_strip"}
 {"stretch": "iv-6", "from": "the slots of water_burning", "source": "slots:water_burning"}
@@ -452,7 +450,6 @@
 {"stretch": "v-1", "from": "the card cold_streets", "source": "1", "as": "noun:load"}
 {"stretch": "v-1", "from": "the hours on the warm stone's card", "source": "rate:iv-7/r_warm_stone_hours"}
 {"stretch": "v-1", "from": "the people a burning of cold streets takes", "source": "2"}
-{"stretch": "v-1", "from": "the season card's count", "source": "game:season_card_count"}
 {"stretch": "v-1", "from": "times the player has died and got up again", "source": "game:deaths_risen"}
 {"stretch": "v-2", "from": "cart-days a load to the hollow", "source": "5"}
 {"stretch": "v-2", "from": "cart-days a load to the last cairn", "source": "3"}
