@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
-from ..design.ids import BillId, ConsumerId, CrewId, EffectId, PersonId
+from ..design.ids import PLAYER, BillId, ConsumerId, CrewId, EffectId, PersonId
 from ..engine.core.ids import CardId, MixId, StoreId
 from .changes import unlaid
 from .hands.cut_in import queued
@@ -10,7 +10,7 @@ from .hands.mixes import delete_mix
 from .hands.people import one_named
 from .nights.counted import sized
 from .placing import town_mixes
-from .state import Day, Economy, Mix, PartyRule, Queued, Rule, TapRule
+from .state import Day, Economy, Mix, Otherwise, PartyRule, Queued, Rule, TapRule
 from .stores import Town
 
 
@@ -36,6 +36,8 @@ class MixRun:
 class RulesSet:
     who: PersonId | CrewId
     rules: tuple[Rule, ...]
+    under: int | None = None
+    """How many of the player's rules are under Next. None: those that were, and are there still."""
 
 
 @dataclass(frozen=True)
@@ -106,6 +108,13 @@ class CartsSized:
 type Order = PartyRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | TownMixNamed | TownMixDeleted | StoreSplit | StoreFed | BillOrdered | QueueSet | TakenBack | CartsSized
 
 
+def _under(day: Day, rules: tuple[Rule, ...], under: int | None) -> tuple[int, ...]:
+    """Otherwise stays last, so they are counted from it."""
+    end = next((n for n, rule in enumerate(rules) if isinstance(rule.when, Otherwise)), len(rules))
+    were = {day.rules[n] for n in day.under}
+    return tuple(range(max(0, end - (sum(rule in were for rule in rules[:end]) if under is None else under)), end))
+
+
 def ordered(town: Town, order: Order) -> Economy:
     economy = town.economy
     match order:
@@ -120,14 +129,14 @@ def ordered(town: Town, order: Order) -> Economy:
             # a day with nothing left in it has no row, as before anything was set
             days = {**economy.days, who: day} if day != Day(None) else {w: d for w, d in economy.days.items() if w != who}
             return replace(economy, days=days, placed=town_mixes.back_on(economy, who, one_named(town)) if mix else economy.placed)
-        case RulesSet(who, rules):
+        case RulesSet(who, rules, under):
             day = economy.days.get(who, Day(None))
             held, and_held = [replace(day.rules[n], and_when=None) for n in day.on], [_second(day.rules[n]) for n in day.and_on]
             on = tuple(n for n, rule in enumerate(rules) if replace(rule, and_when=None) in held)
             and_on = tuple(n for n, rule in enumerate(rules) if _second(rule) in and_held)
             given = [rule for n, rule in enumerate(day.rules) if n not in day.made]
             made = tuple(n for n, rule in enumerate(rules) if rule not in given)
-            return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on, and_on=and_on, made=made)})
+            return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on, and_on=and_on, made=made, under=_under(day, rules, under) if who == PLAYER else ())})
         case Placed(people, to):
             return town_mixes.placed(economy, people, to, one_named(town))
         case TownMixNamed(mix, name):

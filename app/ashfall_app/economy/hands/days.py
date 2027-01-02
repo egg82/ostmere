@@ -269,6 +269,8 @@ class Day:
     """The story put `active` on it, and the player has neither saved that mix since nor chosen one (EN81): ask mixes.set_by_player."""
     own: MixId | None = None
     """The mix of their own that they left for a town mix or a crew, so that one press puts them back on it. The economy never reads it."""
+    under: tuple[int, ...] = ()
+    """The positions in `rules` of those that the player put under Next (SC75). The save has their number in a tally (game/save.py)."""
 
 
 UNSET = Day(None)
@@ -284,4 +286,4 @@ def only(day: Day, kept: Sequence[int]) -> Day:
     """The day with the rules at those positions alone, and all that it knows of each by its position."""
     def places(of: tuple[int, ...]) -> tuple[int, ...]:
         return tuple(new for new, old in enumerate(kept) if old in of)
-    return replace(day, rules=tuple(day.rules[n] for n in kept), on=places(day.on), and_on=places(day.and_on), made=places(day.made))
+    return replace(day, rules=tuple(day.rules[n] for n in kept), on=places(day.on), and_on=places(day.and_on), made=places(day.made), under=places(day.under))

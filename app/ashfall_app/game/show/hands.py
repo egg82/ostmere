@@ -16,8 +16,9 @@ from ...economy.crews_mixes import kept_out
 from ...economy.hands.claims import claim_of, going
 from ...economy.hands.bar import bar_of, day_off, stands_idle, unfilled
 from ...economy.hands.days import waits_of
+from ...economy.hands.heads import before_next
 from ...economy.hands.line_runs import has_hands, length, running
-from ...economy.hands.mixes import before_next, controlling, goes_by, retired_in, rule_holds, runs, shares_of, spare, took_place, waiting
+from ...economy.hands.mixes import controlling, goes_by, retired_in, rule_holds, runs, shares_of, spare, took_place, waiting
 from ...economy.hands.people import day_key, folk_of, jobs_of_crews, one_named
 from ...economy.placing.on_crew import in_town
 from ...economy.placing.party_waits import waits_for_press

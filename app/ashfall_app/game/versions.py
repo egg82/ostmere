@@ -121,7 +121,7 @@ def _one_party(orders: dict[str, Json]) -> dict[str, Json]:
 
 
 def _left_none(day: Json) -> Json:
-    return {"own": None} | day if isinstance(day, dict) else day
+    return {"own": None, "under": []} | day if isinstance(day, dict) else day
 
 
 def _who_set(who: str, day: Json, mixes: Json) -> Json:

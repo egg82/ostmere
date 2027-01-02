@@ -16,9 +16,9 @@ from ..stores import Town
 from ..hands import line_runs
 from ..answered import credit, had_turn, picked, rules_turn
 from ..hands.days import begun, credited, waits_of
-from ..hands.heads import away, tappable
+from ..hands.heads import away, over_next, tappable, waiting_rules
 from ..hands.line_runs import Each, can_begin, length, put_in, rate_of, run_now, running, whole
-from ..hands.mixes import Runs, before_next, retired, rule_holds, ruled, runs, waiting
+from ..hands.mixes import Runs, retired, rule_holds, ruled, runs, waiting
 from ..hands.times import OF, TIMES, WORKED, cut_rounds, round_on
 from .notch import mark_after
 from .spans import moved, reaches
@@ -80,20 +80,23 @@ def joined_late(town: Town, before: tuple[Queued, ...]) -> Economy:
     return replace(town.economy, orders=replace(town.economy.orders, queue=queue))
 
 
-def rules_alone(town: Town) -> tuple[Town, Runs]:
-    """As it is once the hands leave what they are on, with nothing in Next and no mix of the player's own, and what runs then."""
+def rules_alone(town: Town, under: bool = False) -> tuple[Town, Runs]:
+    """As it is once the hands leave what they are on, with nothing in Next and no mix of the player's own, and what runs then. The rules under Next
+    are left out while something there can have the hands, but not with `under`."""
     economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
     cards = economy.cards
     if day.tap is not None and day.tap in cards and not started_once(town.plan.catalogue.cards[day.tap]):
         cards = {**cards, day.tap: replace(cards[day.tap], tapped=False)}
-    alone = replace(before_next(town, day), tap=None, step=None, active=None)
+    alone = replace(waiting_rules(town, day), tap=None, step=None, active=None)
+    if alone.under and not under:
+        alone = over_next(replace(town, economy=replace(economy, cards=cards, days={**economy.days, PLAYER: alone})), alone)
     bare = replace(town, economy=replace(economy, cards=cards, orders=replace(economy.orders, queue=()), days={**economy.days, PLAYER: alone}))
     return bare, runs(bare, PLAYER)
 
 
-def next_ruled(town: Town) -> CardId | None:
+def next_ruled(town: Town, under: bool = False) -> CardId | None:
     """The job that the first rule that holds and can run gives the hands to, where that isn't a mix."""
-    bare, now = rules_alone(town)
+    bare, now = rules_alone(town, under)
     day = bare.economy.days[PLAYER]
     for n, rule in enumerate(day.rules):
         if n == now.by:
@@ -105,9 +108,9 @@ def next_ruled(town: Town) -> CardId | None:
     return None
 
 
-def rule_due(town: Town) -> bool:
-    """A rule has the hands, or would have them once they are free. One that goes after Next doesn't count."""
-    return next_ruled(town) is not None or rules_alone(town)[1].mix is not None
+def rule_due(town: Town, under: bool = False) -> bool:
+    """A rule has the hands, or would have them once they are free. One that goes after Next doesn't count, but for a tap, which goes before both (`under`)."""
+    return next_ruled(town, under) is not None or rules_alone(town, under)[1].mix is not None
 
 
 def first_picked(town: Town) -> QueuedTap | QueuedHours | None:
